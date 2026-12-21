@@ -24,5 +24,12 @@ public final class Payloads {
 				IncursionSyncPayload::encode, IncursionSyncPayload::decode, IncursionSyncPayload::handle);
 		CHANNEL.registerMessage(2, PowerSyncPayload.class,
 				PowerSyncPayload::encode, PowerSyncPayload::decode, PowerSyncPayload::handle);
+		// TODO TEMPLATE: pacotes do sistema de capacetes (menu/estado/selecao).
+		CHANNEL.registerMessage(3, TemplateOpenPayload.class,
+				TemplateOpenPayload::encode, TemplateOpenPayload::decode, TemplateOpenPayload::handle);
+		CHANNEL.registerMessage(4, TemplateSelectPayload.class,
+				TemplateSelectPayload::encode, TemplateSelectPayload::decode, TemplateSelectPayload::handle);
+		CHANNEL.registerMessage(5, TemplateStatePayload.class,
+				TemplateStatePayload::encode, TemplateStatePayload::decode, TemplateStatePayload::handle);
 	}
 }

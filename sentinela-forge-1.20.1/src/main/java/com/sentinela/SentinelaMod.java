@@ -7,6 +7,15 @@ import com.sentinela.power.PowerManager;
 import com.sentinela.registry.ModBlocks;
 import com.sentinela.registry.ModEntities;
 import com.sentinela.registry.ModItems;
+import com.sentinela.template.HeroTemplateCommand;
+import com.sentinela.template.PlayerHeroData;
+import com.sentinela.template.TemplateHelmetItem;
+import com.sentinela.net.TemplateOpenPayload;
+import com.sentinela.net.TemplateStatePayload;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.network.PacketDistributor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
@@ -50,12 +59,19 @@ public class SentinelaMod {
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerLogout);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerStopped);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onRegisterCommands);
+		// Robustez de respawn (morte/troca de dimensao) + deteccao do capacete template.
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerClone);
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerRespawn);
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerChangedDimension);
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onEquipmentChange);
 	}
 
 	private static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
 			event.accept(ModItems.EARTH_FRAGMENT.get());
 			event.accept(ModBlocks.CORRUPTED_BLOCK.get());
+			// TODO TEMPLATE: entrada de TESTE do capacete placeholder (sem poderes).
+			event.accept(ModItems.TEMPLATE_HELMET.get());
 		}
 	}
 
@@ -81,6 +97,14 @@ public class SentinelaMod {
 			// Garante que o voo salvo de uma sessao anterior nao fique "fantasma":
 			// se o estado novo diz que nao esta voando, desliga o voo do jogo.
 			PowerManager.syncAbilities(player);
+			PowerManager.syncState(player);
+			// TODO TEMPLATE: menu de selecao abre so na primeira entrada do jogador.
+			if (!PlayerHeroData.isMenuDone(player)) {
+				Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new TemplateOpenPayload());
+			} else {
+				Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+						new TemplateStatePayload(true, PlayerHeroData.getHelmetId(player)));
+			}
 		}
 	}
 
@@ -97,5 +121,49 @@ public class SentinelaMod {
 
 	private static void onRegisterCommands(RegisterCommandsEvent event) {
 		IncursionCommand.register(event.getDispatcher());
+		// TODO TEMPLATE: comandos de teste do sistema de capacetes (/herotemplate).
+		HeroTemplateCommand.register(event.getDispatcher());
+	}
+
+	// ------------------------------------------- respawn / troca de dimensao
+
+	/** Copia os dados do template no respawn e zera estados temporarios. */
+	private static void onPlayerClone(PlayerEvent.Clone event) {
+		if (event.getOriginal() != null && event.getEntity() != null) {
+			PlayerHeroData.copyOnClone(event.getOriginal(), event.getEntity());
+		}
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PowerManager.onPlayerRespawn(player);
+		}
+	}
+
+	/** Depois do respawn: re-sincroniza habilidades e estado (evita voo/poderes "fantasma"). */
+	private static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PowerManager.syncAbilities(player);
+			PowerManager.syncState(player);
+			IncursionManager.syncTo(player);
+		}
+	}
+
+	/** Depois de trocar de dimensao: mesma re-sincronizacao do respawn. */
+	private static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PowerManager.syncAbilities(player);
+			PowerManager.syncState(player);
+			IncursionManager.syncTo(player);
+		}
+	}
+
+	// TODO TEMPLATE: deteccao de equipar/desequipar do capacete placeholder.
+	// SO mostra uma mensagem de debug — NAO concede nenhum poder ou atributo.
+	private static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player && event.getSlot() == EquipmentSlot.HEAD) {
+			if (event.getTo().getItem() instanceof TemplateHelmetItem) {
+				player.displayClientMessage(Component.translatable("msg.sentinela.template_equipped"), true);
+			} else if (event.getFrom().getItem() instanceof TemplateHelmetItem) {
+				player.displayClientMessage(Component.translatable("msg.sentinela.template_removed"), true);
+			}
+		}
 	}
 }

@@ -20,4 +20,9 @@ public final class ModItems {
 			() -> new EarthFragmentItem(new Item.Properties()
 					.stacksTo(1)
 					.rarity(Rarity.EPIC)));
+
+	// TODO TEMPLATE: capacete placeholder de TESTE (sem poderes/atributos).
+	// NAO e um herói; obter apenas por /give ou aba criativa de teste.
+	public static final RegistryObject<Item> TEMPLATE_HELMET = ITEMS.register("template_helmet",
+			() -> new com.sentinela.template.TemplateHelmetItem(new Item.Properties()));
 }

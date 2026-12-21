@@ -77,6 +77,8 @@ public class SentinelaClient {
 		if (client.player == null || client.level == null) {
 			return;
 		}
+		// TODO TEMPLATE: abre o menu de selecao quando o servidor pedir.
+		TemplateClient.tick(client);
 
 		while (flightKey.consumeClick()) {
 			send(ActionPayload.FLIGHT);

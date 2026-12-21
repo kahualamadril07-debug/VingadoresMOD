@@ -62,6 +62,20 @@ public final class PowerManager {
 		get(player).energy = Config.ENERGY_MAX;
 	}
 
+	/** Zera estados temporarios no respawn (nada de "segurar" ou escudo atravessando a morte). */
+	public static void onPlayerRespawn(ServerPlayer player) {
+		PowerState s = get(player);
+		s.holding = false;
+		s.shieldTicks = 0;
+	}
+
+	/** Reenvia o estado dos poderes para o cliente (login, respawn e troca de dimensao). */
+	public static void syncState(ServerPlayer player) {
+		PowerState s = get(player);
+		Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+				new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding));
+	}
+
 	/**
 	 * Chamado quando o jogador entra: se o estado novo diz que ele nao esta voando,
 	 * desliga o voo do jogo (evita "voo fantasma" salvo da sessao anterior).

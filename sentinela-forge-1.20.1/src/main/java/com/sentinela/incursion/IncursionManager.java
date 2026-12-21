@@ -265,9 +265,10 @@ public final class IncursionManager {
 				for (ServerPlayer p : List.copyOf(server.overworld().players())) {
 					// Se IMPACT_KILLS, o impacto causa dano antes do teleporte.
 					// Quem esta no Modo Total sobrevive (e o premio do Total).
-					if (Config.IMPACT_KILLS && !PowerManager.isTotal(p) && !p.getAbilities().instabuild) {
-						p.hurt(server.overworld().damageSources().explosion(null), 20.0f);
-					}
+				if (Config.IMPACT_KILLS && !PowerManager.isTotal(p) && !p.getAbilities().instabuild) {
+					// generic(): fonte de dano segura (explosion(null) podia estourar em alguns loaders).
+					p.hurt(server.overworld().damageSources().generic(), 20.0f);
+				}
 					// A colisao leva todos os jogadores para o ceu de fragmentos, inclusive quem
 					// estava no Modo Total ou em criativo: o impacto muda a fase da aventura.
 					server.getCommands().performPrefixedCommand(

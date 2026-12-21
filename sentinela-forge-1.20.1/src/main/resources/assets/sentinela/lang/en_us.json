@@ -36,5 +36,14 @@
   "entity.sentinela.soldado_da_terra_2": "Earth 2 Soldier",
   "entity.sentinela.o_vazio": "The Void",
   "dimension.sentinela.espaco": "Space",
-  "entity.sentinela.sentinela": "Sentinel"
+  "entity.sentinela.sentinela": "Sentinel",
+  "item.sentinela.template_helmet": "Template Helmet (no powers)",
+  "msg.sentinela.template_equipped": "Template equipped (no powers)",
+  "msg.sentinela.template_removed": "Template removed",
+  "msg.sentinela.template_invalid_selection": "Invalid selection (no hero registered)",
+  "screen.sentinela.template_menu_title": "Hero Selection — TEMPLATE",
+  "screen.sentinela.template_slot": "TEMPLATE SLOT",
+  "screen.sentinela.template_no_heroes": "No hero implemented yet",
+  "screen.sentinela.template_continue": "Continue without hero",
+  "screen.sentinela.template_crafter_soon": "Helmet Crafter (coming soon)"
 }

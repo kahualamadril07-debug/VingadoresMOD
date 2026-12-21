@@ -70,6 +70,8 @@ jobs:
           send "/incursao set 0.85"
           send "/incursao corromper"
           send "/setblock 5 100 5 sentinela:corrupted_block"
+          send "/herotemplate menu"
+          send "/herotemplate reset"
           sleep 30
           send "/incursao stop"
           sleep 5

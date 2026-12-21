@@ -36,5 +36,14 @@
   "entity.sentinela.soldado_da_terra_2": "Soldado da Terra 2",
   "entity.sentinela.o_vazio": "O Vazio",
   "dimension.sentinela.espaco": "Espaço",
-  "entity.sentinela.sentinela": "Sentinela"
+  "entity.sentinela.sentinela": "Sentinela",
+  "item.sentinela.template_helmet": "Capacete Template (sem poderes)",
+  "msg.sentinela.template_equipped": "Template equipado (sem poderes)",
+  "msg.sentinela.template_removed": "Template removido",
+  "msg.sentinela.template_invalid_selection": "Seleção inválida (nenhum herói registrado)",
+  "screen.sentinela.template_menu_title": "Seleção de Herói — TEMPLATE",
+  "screen.sentinela.template_slot": "SLOT TEMPLATE",
+  "screen.sentinela.template_no_heroes": "Nenhum herói implementado ainda",
+  "screen.sentinela.template_continue": "Continuar sem herói",
+  "screen.sentinela.template_crafter_soon": "Criador de Capacetes (em breve)"
 }
