@@ -71,5 +71,18 @@
   "screen.sentinela.hero_legend_route": "Rota = tem final próprio para a Incursão",
   "screen.sentinela.hero_legend_support": "Apoio = ajuda nas missões e na Incursão",
   "screen.sentinela.hero_coming": "Poderes em breve — ícones temporários",
-  "msg.sentinela.hero_chosen": "Herói escolhido: %s (poderes em breve)"
+  "msg.sentinela.hero_chosen": "Herói escolhido: %s (poderes em breve)",
+  "msg.sentinela.deadpool.chimichanga": "Chimichanga! 🌯",
+  "msg.sentinela.deadpool.pulo": "Pulo Duplo!",
+  "msg.sentinela.deadpool.pistolas": "Pistolas Malucas!",
+  "msg.sentinela.deadpool.sem_alvo": "Nenhum inimigo perto...",
+  "msg.sentinela.deadpool.provocacao": "Provocação! Venham atrás de mim!",
+  "msg.sentinela.deadpool.provocacao_fim": "Provocação acabou.",
+  "msg.sentinela.deadpool.blink": "Blink do Cinto!",
+  "msg.sentinela.deadpool.ult": "QUARTA PAREDE!",
+  "msg.sentinela.deadpool.ult_fim": "Quarta parede restaurada.",
+  "msg.sentinela.deadpool.ult_1": "Isso ia no script?",
+  "msg.sentinela.deadpool.ult_2": "Não conta pro roteirista!",
+  "msg.sentinela.deadpool.ult_3": "Uau, que dramatico...",
+  "msg.sentinela.deadpool.cooldown": "Recarregando... (%s s)"
 }

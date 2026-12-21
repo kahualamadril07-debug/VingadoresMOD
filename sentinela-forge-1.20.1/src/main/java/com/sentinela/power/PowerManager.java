@@ -128,6 +128,11 @@ public final class PowerManager {
 	// ------------------------------------------------------------------ acoes
 
 	public static void handleAction(ServerPlayer player, int action) {
+		// Roteamento por capacete: o Deadpool usa as mesmas teclas com moveset próprio.
+		if (com.sentinela.heroes.DeadpoolPowers.isDeadpool(player)) {
+			com.sentinela.heroes.DeadpoolPowers.handle(player, action);
+			return;
+		}
 		PowerState s = get(player);
 		switch (action) {
 			case ActionPayload.FLIGHT -> toggleFlight(player, s);
@@ -417,6 +422,18 @@ public final class PowerManager {
 				continue;
 			}
 			ServerLevel level = p.serverLevel();
+
+			// Capacete do Deadpool: moveset próprio (sem voo, sem segurar a Terra 2).
+			if (com.sentinela.heroes.DeadpoolPowers.isDeadpool(p)) {
+				s.holding = false;
+				s.totalTicks = 0;
+				s.shieldTicks = 0;
+				if (s.flight) {
+					s.flight = false;
+					syncAbilities(p);
+				}
+				com.sentinela.heroes.DeadpoolPowers.tick(p);
+			}
 
 			if (s.returnCooldown > 0) s.returnCooldown--;
 			if (s.blastCooldown > 0) s.blastCooldown--;
