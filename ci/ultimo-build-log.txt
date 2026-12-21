@@ -25,14 +25,14 @@ Executing steps
  > Running 'listLibraries'
  > Running 'rename'
 Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/joined/rename/output.jar
-[20:27:21] [main/INFO]: Writing debug log file accesstransform.log
-[20:27:21] [main/INFO]: Access Transformer processor running version 8.2.14
-[20:27:21] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg]
-[20:27:21] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar
-[20:27:21] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
-[20:27:21] [main/INFO]: Transformer file /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg
-[20:27:21] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, overwriting
-[20:27:25] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
+[21:25:43] [main/INFO]: Writing debug log file accesstransform.log
+[21:25:43] [main/INFO]: Access Transformer processor running version 8.2.14
+[21:25:43] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg]
+[21:25:43] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar
+[21:25:43] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
+[21:25:43] [main/INFO]: Transformer file /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg
+[21:25:43] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, overwriting
+[21:25:46] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
 Creating SRG -> MCP TSRG
 Note: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7)
 Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
@@ -40,41 +40,18 @@ Note: Loading searge mappings from /home/runner/work/sentinela-incursao/sentinel
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:123: error: cannot find symbol
+	private static void onPlayerSave(PlayerEvent.Save event) {
+	                                            ^
+  symbol:   class Save
+  location: class PlayerEvent
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:16: error: TemplateArmorMaterial is not abstract and does not override abstract method getRepairIngredient() in ArmorMaterial
-public class TemplateArmorMaterial implements ArmorMaterial {
-       ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:38: error: getEquipSound() in TemplateArmorMaterial cannot implement getEquipSound() in ArmorMaterial
-	public Holder<SoundEvent> getEquipSound() {
-	                          ^
-  return type Holder<SoundEvent> is not compatible with SoundEvent
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:37: error: method does not override or implement a method from a supertype
-	@Override
-	^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:39: error: incompatible types: SoundEvent cannot be converted to Holder<SoundEvent>
-		return SoundEvents.ARMOR_EQUIP_LEATHER;
-		                  ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:42: error: method does not override or implement a method from a supertype
-	@Override
-	^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
-			^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:44: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-		return new ResourceLocation(MOD_ID, path);
-		       ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:48: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
-		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-		                                           ^
-Note: /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-5 errors
-3 warnings
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797884626654.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797888208434.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -91,29 +68,12 @@ Execution failed for task ':compileJava'.
   Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg
   Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
   Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
-  Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrgNote: Recompile with -Xlint:deprecation for details./home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:37: error: method does not override or implement a method from a supertype
-  	@Override
-  	^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:42: error: method does not override or implement a method from a supertype
-  	@Override
-  	^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:39: error: incompatible types: SoundEvent cannot be converted to Holder<SoundEvent>
-  		return SoundEvents.ARMOR_EQUIP_LEATHER;
-  		                  ^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-  			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
-  			^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:44: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-  		return new ResourceLocation(MOD_ID, path);
-  		       ^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:48: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
-  		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-  		                                           ^Note: /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java uses or overrides a deprecated API./home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:38: error: getEquipSound() in TemplateArmorMaterial cannot implement getEquipSound() in ArmorMaterial
-  	public Holder<SoundEvent> getEquipSound() {
-  	                          ^
-    return type Holder<SoundEvent> is not compatible with SoundEvent/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/template/TemplateArmorMaterial.java:16: error: TemplateArmorMaterial is not abstract and does not override abstract method getRepairIngredient() in ArmorMaterial
-  public class TemplateArmorMaterial implements ArmorMaterial {
-         ^
-  5 errors
-  3 warnings
+  Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:123: error: cannot find symbol
+  	private static void onPlayerSave(PlayerEvent.Save event) {
+  	                                            ^
+    symbol:   class Save
+    location: class PlayerEvent
+  1 error
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
@@ -125,5 +85,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 59s
+BUILD FAILED in 2m 33s
 4 actionable tasks: 4 executed
