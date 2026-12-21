@@ -26,7 +26,7 @@ public class CorruptedBlock extends Block {
 	}
 
 	@Override
-	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!IncursionManager.isActive()) {
 			return;
 		}

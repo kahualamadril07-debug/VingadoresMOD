@@ -18,6 +18,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import net.minecraft.resources.ResourceLocation;
 
@@ -41,12 +43,20 @@ public class SentinelaMod {
 		ModEntities.ENTITY_TYPES.register(modBus);
 		modBus.addListener(this::commonSetup);
 		modBus.addListener(ModEntities::registerAttributes);
+		modBus.addListener(SentinelaMod::onBuildTabContents);
 
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerTick);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerLogin);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerLogout);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerStopped);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onRegisterCommands);
+	}
+
+	private static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
+		if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+			event.accept(ModItems.EARTH_FRAGMENT.get());
+			event.accept(ModBlocks.CORRUPTED_BLOCK.get());
+		}
 	}
 
 	private void commonSetup(final FMLCommonSetupEvent event) {
