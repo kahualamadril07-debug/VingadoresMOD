@@ -71,6 +71,9 @@ public final class PowerManager {
 			case ActionPayload.TOTAL_MODE -> startTotal(player, s);
 			case ActionPayload.HOLD_START -> startHold(player, s);
 			case ActionPayload.HOLD_STOP -> s.holding = false;
+            case ActionPayload.ENERGY_BLAST -> energyBlast(player, s);
+            case ActionPayload.FORCE_FIELD -> forceField(player, s);
+            case ActionPayload.NOVA_DASH -> novaDash(player, s);
 			default -> { }
 		}
 	}
@@ -93,6 +96,82 @@ public final class PowerManager {
 			abilities.setFlySpeed(0.05f);
 		}
 		p.sendAbilitiesUpdate();
+	}
+
+	// ---------------------------------------------------------- rajada de energia
+
+	private static void energyBlast(ServerPlayerEntity p, PowerState s) {
+		if (s.blastCooldown > 0 || !spendEnergy(p, s, 18.0f)) return;
+		ServerWorld world = p.getServerWorld();
+		Vec3d eye = p.getEyePos();
+		Vec3d look = p.getRotationVec(1.0f).normalize();
+		int hits = 0;
+		for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class,
+				p.getBoundingBox().stretch(look.multiply(24.0)).expand(3.0),
+				e -> e != p && e.isAlive())) {
+			Vec3d delta = target.getBoundingBox().getCenter().subtract(eye);
+			double distance = delta.length();
+			if (distance > 24.0 || distance < 0.01 || delta.normalize().dotProduct(look) < 0.88) continue;
+			if (target.damage(world.getDamageSources().playerAttack(p), s.totalTicks > 0 ? 28.0f : 16.0f)) {
+				Vec3d push = look.multiply(1.35).add(0, 0.25, 0);
+				target.addVelocity(push.x, push.y, push.z);
+				target.velocityModified = true;
+				target.setFireTicks(Math.max(target.getFireTicks(), 40));
+				hits++;
+			}
+		}
+		Vec3d end = eye.add(look.multiply(5.0));
+		world.spawnParticles(ParticleTypes.FLASH, end.x, end.y, end.z, 1, 0, 0, 0, 0);
+		world.spawnParticles(GOLD, end.x, end.y, end.z, 35, 0.45, 0.45, 0.45, 0.12);
+		world.spawnParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 18, 0.35, 0.35, 0.35, 0.16);
+		world.playSound(null, p.getBlockPos(), SoundEvents.ENTITY_GUARDIAN_ATTACK, SoundCategory.PLAYERS, 1.4f, 0.65f);
+		s.blastCooldown = 40;
+		p.sendMessage(Text.literal(hits > 0 ? "Rajada de energia!" : "Rajada disparada!"), true);
+	}
+
+	// ---------------------------------------------------------- campo de forca
+
+	private static void forceField(ServerPlayerEntity p, PowerState s) {
+		if (s.shieldTicks > 0) {
+			s.shieldTicks = 0;
+			p.sendMessage(Text.literal("Campo de força desativado."), true);
+			return;
+		}
+		if (s.shieldCooldown > 0 || !spendEnergy(p, s, 24.0f)) return;
+		s.shieldTicks = 20 * 8;
+		s.shieldCooldown = 20 * 18;
+		ServerWorld world = p.getServerWorld();
+		world.spawnParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
+		world.spawnParticles(GOLD, p.getX(), p.getY() + 1, p.getZ(), 65, 1.1, 1.0, 1.1, 0.08);
+		world.playSound(null, p.getBlockPos(), SoundEvents.ITEM_TOTEM_USE, SoundCategory.PLAYERS, 1.0f, 1.6f);
+		p.sendMessage(Text.literal("Campo de força ativado por 8 segundos."), true);
+	}
+
+	// ---------------------------------------------------------- investida nova
+
+	private static void novaDash(ServerPlayerEntity p, PowerState s) {
+		if (s.dashCooldown > 0 || !spendEnergy(p, s, 12.0f)) return;
+		Vec3d look = p.getRotationVec(1.0f).normalize();
+		Vec3d velocity = look.multiply(s.totalTicks > 0 ? 3.5 : 2.5).add(0, 0.22, 0);
+		p.setVelocity(velocity);
+		p.velocityModified = true;
+		p.fallDistance = 0;
+		ServerWorld world = p.getServerWorld();
+		world.spawnParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
+		world.spawnParticles(GOLD, p.getX(), p.getY() + 0.8, p.getZ(), 28, 0.45, 0.65, 0.45, 0.12);
+		world.spawnParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 0.8, p.getZ(), 16, 0.35, 0.5, 0.35, 0.18);
+		world.playSound(null, p.getBlockPos(), SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, SoundCategory.PLAYERS, 1.1f, 0.8f);
+		s.dashCooldown = 30;
+	}
+
+	private static boolean spendEnergy(ServerPlayerEntity p, PowerState s, float cost) {
+		if (s.totalTicks > 0) return true;
+		if (s.energy < cost) {
+			p.sendMessage(Text.translatable("msg.sentinela.no_energy"), true);
+			return false;
+		}
+		s.energy -= cost;
+		return true;
 	}
 
 	// ---------------------------------------------------------- devolver missil
@@ -250,8 +329,18 @@ public final class PowerManager {
 			}
 			ServerWorld world = p.getServerWorld();
 
-			if (s.returnCooldown > 0) {
-				s.returnCooldown--;
+			if (s.returnCooldown > 0) s.returnCooldown--;
+            if (s.blastCooldown > 0) s.blastCooldown--;
+            if (s.shieldCooldown > 0) s.shieldCooldown--;
+            if (s.dashCooldown > 0) s.dashCooldown--;
+			if (s.shieldTicks > 0) {
+				s.shieldTicks--;
+				p.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 3, 3, false, false, true));
+				if (p.age % 3 == 0) {
+					world.spawnParticles(GOLD, p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.75, 1.0, 0.75, 0.02);
+					world.spawnParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.7, 0.8, 0.7, 0.01);
+				}
+				if (s.shieldTicks == 0) p.sendMessage(Text.literal("Campo de força encerrado."), true);
 			}
 			// reaplica o voo depois de respawn / troca de dimensao
 			if (s.flight && !p.getAbilities().allowFlying) {

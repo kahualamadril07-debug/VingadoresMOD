@@ -29,5 +29,12 @@
   "msg.sentinela.victory": "A Terra 2 recuou!",
   "msg.sentinela.victory_sub": "Você impediu a incursão",
   "msg.sentinela.impact": "A TERRA 2 COLIDIU",
-  "msg.sentinela.stopped": "Incursão cancelada"
+  "msg.sentinela.stopped": "Incursão cancelada",
+  "key.sentinela.energy_blast": "Rajada de energia",
+  "key.sentinela.force_field": "Campo de força",
+  "key.sentinela.nova_dash": "Investida Nova",
+  "entity.sentinela.soldado_da_terra_2": "Soldado da Terra 2",
+  "entity.sentinela.o_vazio": "O Vazio",
+  "dimension.sentinela.espaco": "Espaço",
+  "entity.sentinela.sentinela": "Sentinela"
 }

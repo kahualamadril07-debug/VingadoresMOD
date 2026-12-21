@@ -2,7 +2,7 @@
 
 Você é o Sentinela. A **Terra 2** aparece no céu, desce até o impacto e solta mísseis e corrupção. Segure-a, devolva os mísseis e purifique o mundo antes que ela colida.
 
-> **Status:** esqueleto completo, mas **ainda não foi compilado nem rodado**. O ambiente onde foi escrito não tinha acesso ao Maven. Espere corrigir um ou outro erro de compilação na primeira vez (veja "Pontos a conferir").
+> **Status desta entrega:** sistemas e registros implementados no código-fonte; a compilação e o teste dentro do Minecraft ainda precisam ser executados em um ambiente com acesso ao Gradle/Maven. Não trate como `.jar` validado até passar pelo build.
 
 ## Como abrir e testar
 
@@ -29,12 +29,19 @@ Você é o Sentinela. A **Terra 2** aparece no céu, desce até o impacto e solt
 | `G` | Alternar voo |
 | `V` | **Devolver míssil**: pegue o míssil à sua frente (até 16 blocos) e mande de volta à Terra 2. Custa 15 de energia. Cada míssil que chega empurra a Terra 2 para longe. |
 | `B` | **Modo Sentinela Total** (30 s): precisa de energia 100%. Voo rápido, força, resistência, purifica a corrupção em volta, empurra inimigos, sobrevive ao impacto. |
+| `R` | Rajada de energia (18 energia; dano e empurrão em inimigos à frente) |
+| `F` | Campo de força (24 energia; resistência por 8 segundos, recarga de 18 segundos) |
+| `C` | Investida Nova (12 energia; impulso na direção da mira) |
 | `H` (segurar) | **Segurar a Terra 2**: olhe para o céu. Só funciona depois que ela passa de 35% de proximidade. Gasta energia, empurra o planeta e abre o **túnel de energia** (veja abaixo) ligando você a ele. |
 
 ## O que cada coisa faz
 
-- **Incursão** (`incursion/IncursionManager`): a proximidade sobe sozinha até 1 em 6 minutos. Em 1 = impacto (mata quem não está no Modo Total). Abaixo de 0.10 = vitória. Fases em 40%, 60% e 80%.
+- **Incursão** (`incursion/IncursionManager`): a proximidade sobe sozinha até 1 em 6 minutos. Em 1 = impacto e todos os jogadores no Overworld são enviados para a dimensão Espaço. Abaixo de 0.10 = vitória. Fases em 40%, 60% e 80%.
 - **Mísseis** (`entity/MissileEntity`): caem do céu em direção aos jogadores, cada vez mais rápido. Explodem e deixam corrupção.
+- **Soldados da Terra 2**: agora registrados como entidades GeckoLib, aparecem em ondas nas fases e perseguem/atacam jogadores.
+- **Sentinela**: o modelo também tem uma entidade de visualização/teste, invocável com `/summon sentinela:sentinela`; os poderes são aplicados ao jogador.
+- **O Vazio**: chefe invocado na fase final, com vida e dano maiores.
+- **Dimensão Espaço** (`sentinela:espaco`): dimensão de ilhas do End representando fragmentos de Terras destruídas; na colisão, jogadores são enviados para lá em vez de simplesmente morrerem. Entre por comandos com `/execute in sentinela:espaco run tp @s 0 120 0`.
 - **Corrupção** (`block/`): o bloco se espalha durante a incursão e deixa lento quem pisa. O Modo Total e a vitória purificam.
 - **Céu** (`client/SkyRenderer`): Terra 2 que cresce e sobe no céu, brilho laranja e rachaduras de fogo. Mais a tinta vermelha (HUD), tremor de câmera e cinzas.
 - **Efeito de segurar** (`client/HoldEffectRenderer`): túnel de buraco de minhoca em funil, com malha de grade, ligando você à Terra 2; seis arcos de energia em espiral (azul-esverdeados e dourados); núcleo dourado-branco no eixo; anéis ovais pulsando nas duas bocas; faíscas vermelhas e laranjas subindo (`SentinelaClient.holdParticles`); névoa dourada na tela. Com energia alta as cores são azul/verde-água e dourado; quando a energia acaba viram laranja e vermelho. Para ajustar o visual, mexa nas constantes no topo do arquivo (`NEAR_RADIUS`, `THROAT_RADIUS`, `RIBBONS`...).
@@ -47,8 +54,7 @@ Foram copiados para `src/main/resources/assets/sentinela/` (namespace trocado de
 - `geo/entity/*.geo.json`, `animations/entity/*.animation.json`, `textures/entity/*.png` (com `_glowmask`)
 - Os `.bbmodel` originais estão em `blockbench/` para editar.
 
-**Em uso agora:** só o **míssil** (`MissileRenderer`, com a camada de brilho `AutoGlowingGeoLayer` e a animação `boost`).
-**Já nos assets, sem código ainda:** Sentinela (traje), Soldado da Terra 2 e O Vazio.
+**Em uso agora:** míssil, Soldado da Terra 2, Sentinela (entidade de visualização invocável) e O Vazio, todos com renderizadores GeckoLib. O modelo do Sentinela ainda não substitui automaticamente a skin do jogador; os poderes e HUD funcionam sobre o jogador; durante o voo, um mixin aplica uma pose de super-herói com braços estendidos e pernas recolhidas.
 
 ## Pontos a conferir na primeira compilação
 
@@ -56,14 +62,15 @@ Foram copiados para `src/main/resources/assets/sentinela/` (namespace trocado de
 2. Se o míssil aparecer apontando para o lado errado, troque o sinal do pitch no mesmo método.
 3. `SkyRenderer` assume que `context.matrixStack()` já traz a rotação da câmera (é o caso no Fabric API 0.116 para 1.21.1). Se o planeta ficar "colado" na tela em vez de no céu, é aqui.
 4. `HoldEffectRenderer` monta a malha com `BufferBuilder.vertex(x, y, z).texture(u, v).color(r, g, b, a)`; se a versão dos mappings pedir outra forma de `color`, ajuste no método `vertex`. Se o túnel aparecer torto ou fora do lugar, é o mesmo caso do item 3.
-5. As versões em `gradle.properties` (Fabric API `0.116.14+1.21.1`, GeckoLib `4.8.2`, Loom `1.9-SNAPSHOT`) vieram de pesquisa na web. Se alguma não resolver, use a mais próxima disponível.
+5. As versões em `gradle.properties` usam Fabric API `0.116.14+1.21.1` e GeckoLib `4.8.2`; o plugin Fabric Loom está fixado em `1.9.2`.
 
-## Próximos passos sugeridos
+## Limitações desta revisão
 
-1. Soldados da Terra 2 (mob com o modelo e animações `walk`/`attack`/`portal_descend`) descendo em ondas, no gancho `IncursionManager.onPhase`.
-2. Zonas de gravidade zero em cada fase (mesmo gancho).
-3. Traje do Sentinela no jogador (renderer próprio com o modelo `sentinela`).
-4. O Vazio como chefe, com o modelo `o_vazio`.
-5. Dimensão do espaço (datapack + céu só com estrelas e a Terra 2).
-6. Tingir o céu de verdade (precisa de mixin), hoje é só uma tinta na tela.
-7. Salvar o estado da incursão em disco (hoje some ao fechar o mundo).
+- O planeta Terra 2 no céu continua sendo uma representação visual em billboard; a geração da dimensão Espaço usa as ilhas do End como base.
+- Os efeitos de combate usam partículas e shaders/geometry disponíveis no jogo, sem adicionar arquivos de textura de partículas. Para VFX totalmente próprios em geometria, ainda é necessária uma etapa dedicada de renderização.
+- O modelo GeckoLib completo do Sentinela ainda não substitui a skin/armadura do jogador; o mixin aplica a pose de voo ao modelo padrão.
+- A compilação não foi executada neste ambiente; teste com JDK 21 e corrija qualquer incompatibilidade de mappings/GeckoLib que o Gradle apontar.
+
+As duas imagens 64x64 recebidas foram preservadas em `blockbench/referencias/` como referências. Elas não substituem automaticamente os atlas UV 128x128 usados pelos modelos GeckoLib, para evitar texturas desalinhadas.
+
+**Compilação:** este ZIP contém o projeto Gradle, mas não inclui o executável do wrapper. Para gerar o `.jar`, abra a pasta no IntelliJ IDEA ou execute `gradle build` com Gradle 8.10.2 e JDK 21. O `.jar` ficará em `build/libs/`.

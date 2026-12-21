@@ -29,11 +29,15 @@ import org.lwjgl.glfw.GLFW;
 public class SentinelaClient implements ClientModInitializer {
 	private static final String CATEGORY = "key.categories.sentinela";
 	private static final DustParticleEffect RED_SPARK = new DustParticleEffect(new Vector3f(1.0f, 0.2f, 0.05f), 1.0f);
+	private static final DustParticleEffect FLIGHT_GLOW = new DustParticleEffect(new Vector3f(0.25f, 0.85f, 1.0f), 1.25f);
 
 	private static KeyBinding flightKey;
 	private static KeyBinding returnKey;
 	private static KeyBinding totalKey;
 	private static KeyBinding holdKey;
+    private static KeyBinding blastKey;
+    private static KeyBinding shieldKey;
+    private static KeyBinding dashKey;
 	private static boolean holdSent;
 
 	@Override
@@ -44,6 +48,9 @@ public class SentinelaClient implements ClientModInitializer {
 				new KeyBinding("key.sentinela.return_missile", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY));
 		totalKey = KeyBindingHelper.registerKeyBinding(
 				new KeyBinding("key.sentinela.total_mode", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_B, CATEGORY));
+		blastKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.sentinela.energy_blast", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY));
+        shieldKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.sentinela.force_field", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, CATEGORY));
+        dashKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.sentinela.nova_dash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, CATEGORY));
 		holdKey = KeyBindingHelper.registerKeyBinding(
 				new KeyBinding("key.sentinela.hold_earth", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY));
 
@@ -63,6 +70,12 @@ public class SentinelaClient implements ClientModInitializer {
 		HudRenderCallback.EVENT.register(HudRenderer::render);
 		WorldRenderEvents.AFTER_SETUP.register(SkyRenderer::render);
 		EntityRendererRegistry.register(ModEntities.MISSILE, MissileRenderer::new);
+        EntityRendererRegistry.register(ModEntities.EARTH_SOLDIER,
+                ctx -> new IncursionMobRenderer<>(ctx, "soldado_da_terra_2"));
+        EntityRendererRegistry.register(ModEntities.SENTINELA,
+                ctx -> new IncursionMobRenderer<>(ctx, "sentinela"));
+        EntityRendererRegistry.register(ModEntities.VOID,
+                ctx -> new IncursionMobRenderer<>(ctx, "o_vazio"));
 	}
 
 	private static void tick(MinecraftClient client) {
@@ -80,12 +93,23 @@ public class SentinelaClient implements ClientModInitializer {
 		while (totalKey.wasPressed()) {
 			send(ActionPayload.TOTAL_MODE);
 		}
+		while (blastKey.wasPressed()) send(ActionPayload.ENERGY_BLAST);
+		while (shieldKey.wasPressed()) send(ActionPayload.FORCE_FIELD);
+		while (dashKey.wasPressed()) send(ActionPayload.NOVA_DASH);
 		boolean down = holdKey.isPressed() && client.currentScreen == null;
 		if (down != holdSent) {
 			holdSent = down;
 			send(down ? ActionPayload.HOLD_START : ActionPayload.HOLD_STOP);
 		}
 
+		if (ClientState.flight && client.player.getAbilities().flying && client.player.age % 2 == 0) {
+			Vec3d back = client.player.getRotationVec(1.0f).multiply(-0.85);
+			double x = client.player.getX() + back.x;
+			double y = client.player.getY() + 0.9 + back.y;
+			double z = client.player.getZ() + back.z;
+			client.world.addParticle(FLIGHT_GLOW, x, y, z, back.x * 0.08, back.y * 0.08, back.z * 0.08);
+			client.world.addParticle(RED_SPARK, x, y - 0.12, z, back.x * 0.04, back.y * 0.04, back.z * 0.04);
+		}
 		if (client.world.getRegistryKey() == World.OVERWORLD && ClientState.display > 0.05f) {
 			shakeAndEmbers(client.player, client.world);
 		}

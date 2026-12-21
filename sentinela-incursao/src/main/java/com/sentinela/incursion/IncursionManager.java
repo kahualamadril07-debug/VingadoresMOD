@@ -3,6 +3,8 @@ package com.sentinela.incursion;
 import com.sentinela.Config;
 import com.sentinela.block.CorruptionHelper;
 import com.sentinela.entity.MissileEntity;
+import com.sentinela.entity.EarthSoldierEntity;
+import com.sentinela.entity.VoidEntity;
 import com.sentinela.net.IncursionSyncPayload;
 import com.sentinela.power.PowerManager;
 import com.sentinela.registry.ModEntities;
@@ -157,7 +159,30 @@ public final class IncursionManager {
 		for (ServerPlayerEntity p : server.getOverworld().getPlayers()) {
 			CorruptionHelper.seed(p.getServerWorld(), p.getBlockPos(), 24, 6);
 		}
-		// GANCHO: aqui entram as zonas de gravidade zero e os soldados da Terra 2 (proximos passos).
+		// Ondas reais de soldados: cada fase aumenta a quantidade e a ameaca.
+        for (ServerPlayerEntity player : server.getOverworld().getPlayers()) {
+            int soldiers = 2 + newPhase * 2;
+            for (int i = 0; i < soldiers; i++) {
+                EarthSoldierEntity mob = ModEntities.EARTH_SOLDIER.create(server.getOverworld());
+                if (mob != null) {
+                    double angle = (Math.PI * 2.0 * i) / soldiers;
+                    mob.refreshPositionAndAngles(player.getX() + Math.cos(angle) * (9 + newPhase * 2),
+                        player.getY() + 1, player.getZ() + Math.sin(angle) * (9 + newPhase * 2),
+                        (float)(angle * 180.0 / Math.PI), 0);
+                    mob.setPersistent();
+                    server.getOverworld().spawnEntity(mob);
+                }
+            }
+            if (newPhase >= 3) {
+                VoidEntity boss = ModEntities.VOID.create(server.getOverworld());
+                if (boss != null) {
+                    boss.refreshPositionAndAngles(player.getX() + 14, player.getY() + 2, player.getZ() + 14, 0, 0);
+                    boss.setPersistent();
+                    server.getOverworld().spawnEntity(boss);
+                    player.sendMessage(Text.literal("O VAZIO atravessou a incursao!"), false);
+                }
+            }
+        }
 	}
 
 	/** Faz um missil cair do ceu em direcao a um jogador. Tambem usado pelo comando /incursao missil. */
@@ -192,11 +217,13 @@ public final class IncursionManager {
 			case IMPACT -> {
 				title(server, Text.translatable("msg.sentinela.impact"), Text.empty());
 				playAll(server, SoundEvents.ENTITY_DRAGON_FIREBALL_EXPLODE, 0.5f);
-				for (ServerPlayerEntity p : server.getOverworld().getPlayers()) {
-					if (p.isCreative() || p.isSpectator() || PowerManager.isTotal(p)) {
-						continue;
-					}
-					p.damage(p.getServerWorld().getDamageSources().genericKill(), Float.MAX_VALUE);
+				for (ServerPlayerEntity p : List.copyOf(server.getOverworld().getPlayers())) {
+					// A colisao leva todos os jogadores para o ceu de fragmentos, inclusive quem
+					// estava no Modo Total ou em criativo: o impacto muda a fase da aventura.
+					server.getCommandManager().executeWithPrefix(
+							server.getCommandSource().withEntity(p),
+							"execute in sentinela:espaco run tp @s 0 120 0");
+					p.sendMessage(Text.literal("A Terra 2 colidiu. Voce foi arremessado para o Espaco."), false);
 				}
 			}
 			case CANCEL -> title(server, Text.translatable("msg.sentinela.stopped"), Text.empty());

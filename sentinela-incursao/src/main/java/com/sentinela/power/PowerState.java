@@ -10,4 +10,8 @@ public class PowerState {
 	/** Ticks restantes do Modo Sentinela Total (0 = desligado). */
 	public int totalTicks;
 	public int returnCooldown;
+    public int blastCooldown;
+    public int shieldCooldown;
+    public int dashCooldown;
+    public int shieldTicks;
 }

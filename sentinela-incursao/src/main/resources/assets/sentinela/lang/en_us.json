@@ -29,5 +29,12 @@
   "msg.sentinela.victory": "Earth 2 retreated!",
   "msg.sentinela.victory_sub": "You stopped the incursion",
   "msg.sentinela.impact": "EARTH 2 COLLIDED",
-  "msg.sentinela.stopped": "Incursion cancelled"
+  "msg.sentinela.stopped": "Incursion cancelled",
+  "key.sentinela.energy_blast": "Energy Blast",
+  "key.sentinela.force_field": "Force Field",
+  "key.sentinela.nova_dash": "Nova Dash",
+  "entity.sentinela.soldado_da_terra_2": "Earth 2 Soldier",
+  "entity.sentinela.o_vazio": "The Void",
+  "dimension.sentinela.espaco": "Space",
+  "entity.sentinela.sentinela": "Sentinel"
 }
