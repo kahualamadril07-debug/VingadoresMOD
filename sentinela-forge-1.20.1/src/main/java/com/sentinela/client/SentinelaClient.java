@@ -49,15 +49,15 @@ public class SentinelaClient {
 	@SubscribeEvent
 	public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
 		// Efeitos especiais com texturas PRÓPRIAS do mod (pacote fx_*).
-		event.register(ModParticles.FX_GLOW.get(),
+		event.registerSpriteSet(ModParticles.FX_GLOW.get(),
 				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.82f, 0.39f, 0.50f, 0.00f, 0.03f, 20));
-		event.register(ModParticles.FX_RING.get(),
+		event.registerSpriteSet(ModParticles.FX_RING.get(),
 				sprites -> new FxParticle.Provider(sprites, 0.39f, 0.88f, 1.00f, 1.20f, 0.00f, 0.14f, 16));
-		event.register(ModParticles.FX_STREAK.get(),
+		event.registerSpriteSet(ModParticles.FX_STREAK.get(),
 				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.85f, 0.50f, 0.70f, 0.02f, 0.00f, 12));
-		event.register(ModParticles.FX_SPARK.get(),
+		event.registerSpriteSet(ModParticles.FX_SPARK.get(),
 				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.59f, 0.20f, 0.35f, 0.12f, -0.01f, 15));
-		event.register(ModParticles.FX_SMOKE.get(),
+		event.registerSpriteSet(ModParticles.FX_SMOKE.get(),
 				sprites -> new FxParticle.Provider(sprites, 0.72f, 0.69f, 0.83f, 1.00f, -0.01f, 0.05f, 30));
 	}
 
