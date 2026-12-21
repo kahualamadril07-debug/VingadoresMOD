@@ -3,6 +3,7 @@ package com.sentinela.entity;
 import com.sentinela.Config;
 import com.sentinela.block.CorruptionHelper;
 import com.sentinela.incursion.IncursionManager;
+import com.sentinela.registry.ModParticles;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -169,10 +170,10 @@ public class MissileEntity extends Projectile implements GeoEntity {
 		double x = this.getX() + back.x;
 		double y = this.getY() + this.getBbHeight() * 0.5 + back.y;
 		double z = this.getZ() + back.z;
-		level.addParticle(ParticleTypes.FLAME, x, y, z, -vel.x * 0.1, -vel.y * 0.1, -vel.z * 0.1);
-		level.addParticle(ParticleTypes.LARGE_SMOKE, x, y, z, 0.0, 0.0, 0.0);
+		level.addParticle(ModParticles.FX_GLOW.get(), x, y, z, -vel.x * 0.1, -vel.y * 0.1, -vel.z * 0.1);
+		level.addParticle(ModParticles.FX_SMOKE.get(), x, y, z, 0.0, 0.0, 0.0);
 		if (isReturned()) {
-			level.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.0, 0.0);
+			level.addParticle(ModParticles.FX_STREAK.get(), x, y, z, 0.0, 0.0, 0.0);
 		}
 	}
 
@@ -210,8 +211,11 @@ public class MissileEntity extends Projectile implements GeoEntity {
 	/** Missil devolvido que chega la em cima: explode no ceu e empurra a Terra 2 para longe. */
 	private void arriveAtEarth2() {
 		if (this.level() instanceof ServerLevel level) {
-			level.sendParticles(ParticleTypes.FLASH, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
-			level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 2, 2.0, 2.0, 2.0, 0);
+			// Impacto com efeitos proprios (sem flash/explosao padrao do Minecraft).
+			level.sendParticles(ModParticles.FX_RING.get(), this.getX(), this.getY() + 0.8, this.getZ(), 2, 0.25, 0.15, 0.25, 0);
+			level.sendParticles(ModParticles.FX_SMOKE.get(), this.getX(), this.getY() + 0.6, this.getZ(), 10, 1.2, 0.8, 1.2, 0.05);
+			level.sendParticles(ModParticles.FX_SPARK.get(), this.getX(), this.getY() + 0.8, this.getZ(), 16, 1.5, 1.0, 1.5, 0.3);
+			level.sendParticles(ModParticles.FX_GLOW.get(), this.getX(), this.getY() + 0.8, this.getZ(), 6, 0.6, 0.5, 0.6, 0.1);
 			level.playSound(null, this.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE,
 					SoundSource.HOSTILE, 4.0f, 0.7f);
 			IncursionManager.push(Config.MISSILE_PUSH);

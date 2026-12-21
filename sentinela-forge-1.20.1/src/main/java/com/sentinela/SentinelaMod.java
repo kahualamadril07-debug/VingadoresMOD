@@ -7,6 +7,7 @@ import com.sentinela.power.PowerManager;
 import com.sentinela.registry.ModBlocks;
 import com.sentinela.registry.ModEntities;
 import com.sentinela.registry.ModItems;
+import com.sentinela.registry.ModParticles;
 import com.sentinela.template.HeroTemplateCommand;
 import com.sentinela.template.PlayerHeroData;
 import com.sentinela.template.TemplateHelmetItem;
@@ -49,6 +50,7 @@ public class SentinelaMod {
 		ModBlocks.BLOCKS.register(modBus);
 		ModBlocks.BLOCK_ITEMS.register(modBus);
 		ModItems.ITEMS.register(modBus);
+		ModParticles.PARTICLES.register(modBus);
 		ModEntities.ENTITY_TYPES.register(modBus);
 		modBus.addListener(this::commonSetup);
 		modBus.addListener(ModEntities::registerAttributes);

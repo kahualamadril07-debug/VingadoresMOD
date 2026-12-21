@@ -1,6 +1,7 @@
 package com.sentinela.heroes;
 
 import com.sentinela.entity.MissileEntity;
+import com.sentinela.registry.ModParticles;
 import com.sentinela.template.TemplateHelmetItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -129,9 +130,17 @@ public final class DeadpoolPowers {
 					&& living.distanceTo(p) <= 20.0) {
 				living.hurt(p.damageSources().playerAttack(p), 1.5f);
 				living.knockback(0.15, living.getX() - p.getX(), living.getZ() - p.getZ());
-				level.sendParticles(ParticleTypes.CRIT,
+				level.sendParticles(ModParticles.FX_SPARK.get(),
 						living.getX(), living.getY() + living.getBbHeight() * 0.6, living.getZ(),
 						6, 0.2, 0.2, 0.2, 0.05);
+				// Rastro do tiro (textura propria fx_streak) entre o jogador e o alvo.
+				for (double t = 0.25; t <= 1.0; t += 0.25) {
+					level.sendParticles(ModParticles.FX_STREAK.get(),
+							p.getX() + (living.getX() - p.getX()) * t,
+							p.getY() + 1.2 + ((living.getY() + living.getBbHeight() * 0.6) - (p.getY() + 1.2)) * t,
+							p.getZ() + (living.getZ() - p.getZ()) * t,
+							1, 0, 0, 0, 0);
+				}
 				level.playSound(null, living.getX(), living.getY(), living.getZ(),
 						SoundEvents.DISPENSER_LAUNCH, SoundSource.PLAYERS, 0.6f, 1.4f);
 			}
@@ -146,8 +155,10 @@ public final class DeadpoolPowers {
 					target.hurt(p.damageSources().playerAttack(p), 2.0f);
 					target.knockback(0.4, target.getX() - p.getX(), target.getZ() - p.getZ());
 				}
-				level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY() + 1.0, p.getZ(),
-						4, 1.2, 0.4, 1.2, 0.0);
+				level.sendParticles(ModParticles.FX_RING.get(), p.getX(), p.getY() + 1.0, p.getZ(),
+						3, 0.3, 0.15, 0.3, 0.0);
+				level.sendParticles(ModParticles.FX_SPARK.get(), p.getX(), p.getY() + 1.0, p.getZ(),
+						8, 2.2, 0.6, 2.2, 0.15);
 				level.playSound(null, p.getX(), p.getY(), p.getZ(),
 						SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8f, 1.1f);
 			}
@@ -155,7 +166,7 @@ public final class DeadpoolPowers {
 			for (Projectile proj : level.getEntitiesOfClass(Projectile.class,
 					p.getBoundingBox().inflate(4.0), e -> e.isAlive() && !(e instanceof MissileEntity))) {
 				proj.discard();
-				level.sendParticles(ParticleTypes.CRIT,
+				level.sendParticles(ModParticles.FX_SPARK.get(),
 						proj.getX(), proj.getY(), proj.getZ(), 8, 0.2, 0.2, 0.2, 0.1);
 				level.playSound(null, proj.getX(), proj.getY(), proj.getZ(),
 						SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.5f, 1.6f);
@@ -238,8 +249,8 @@ public final class DeadpoolPowers {
 				0.55,
 				p.getDeltaMovement().z * 1.1 + look.z * 0.5);
 		p.hurtMarked = true;
-		((ServerLevel) p.level()).sendParticles(ParticleTypes.CLOUD,
-				p.getX(), p.getY() + 0.2, p.getZ(), 10, 0.3, 0.1, 0.3, 0.05);
+		((ServerLevel) p.level()).sendParticles(ModParticles.FX_SMOKE.get(),
+				p.getX(), p.getY() + 0.2, p.getZ(), 8, 0.3, 0.1, 0.3, 0.05);
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.pulo"), true);
 	}
 
@@ -255,8 +266,10 @@ public final class DeadpoolPowers {
 		p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 0, false, true));
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
 				SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.2f);
-		((ServerLevel) p.level()).sendParticles(ParticleTypes.ENCHANT,
-				p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.8, 1.0, 0.8, 0.2);
+		for (int h = 0; h < 6; h++) {
+			((ServerLevel) p.level()).sendParticles(ModParticles.FX_GLOW.get(),
+					p.getX(), p.getY() + 0.4 + h * 0.55, p.getZ(), 2, 0.35, 0.1, 0.35, 0.02);
+		}
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.ult"), true);
 	}
 
@@ -315,9 +328,10 @@ public final class DeadpoolPowers {
 				break;
 			}
 		}
-		level.sendParticles(ParticleTypes.PORTAL, p.getX(), p.getY() + 1.0, p.getZ(), 20, 0.5, 0.8, 0.5, 0.2);
+		level.sendParticles(ModParticles.FX_SPARK.get(), p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.5, 0.8, 0.5, 0.2);
 		p.teleportTo(dest.x, bestY, dest.z);
-		level.sendParticles(ParticleTypes.PORTAL, dest.x, bestY + 1.0, dest.z, 20, 0.5, 0.8, 0.5, 0.2);
+		level.sendParticles(ModParticles.FX_SPARK.get(), dest.x, bestY + 1.0, dest.z, 24, 0.5, 0.8, 0.5, 0.2);
+		level.sendParticles(ModParticles.FX_GLOW.get(), dest.x, bestY + 1.0, dest.z, 3, 0.2, 0.4, 0.2, 0.05);
 		level.playSound(null, dest.x, bestY, dest.z,
 				SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.1f);
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.blink"), true);

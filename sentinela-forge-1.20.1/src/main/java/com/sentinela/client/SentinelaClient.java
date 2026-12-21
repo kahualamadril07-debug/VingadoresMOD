@@ -3,9 +3,11 @@ package com.sentinela.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.sentinela.Config;
 import com.sentinela.entity.MissileEntity;
+import com.sentinela.fx.FxParticle;
 import com.sentinela.net.ActionPayload;
 import com.sentinela.net.Payloads;
 import com.sentinela.registry.ModEntities;
+import com.sentinela.registry.ModParticles;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -42,6 +45,21 @@ public class SentinelaClient {
 	private static KeyMapping shieldKey;
 	private static KeyMapping dashKey;
 	private static boolean holdSent;
+
+	@SubscribeEvent
+	public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
+		// Efeitos especiais com texturas PRÓPRIAS do mod (pacote fx_*).
+		event.register(ModParticles.FX_GLOW.get(),
+				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.82f, 0.39f, 0.50f, 0.00f, 0.03f, 20));
+		event.register(ModParticles.FX_RING.get(),
+				sprites -> new FxParticle.Provider(sprites, 0.39f, 0.88f, 1.00f, 1.20f, 0.00f, 0.14f, 16));
+		event.register(ModParticles.FX_STREAK.get(),
+				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.85f, 0.50f, 0.70f, 0.02f, 0.00f, 12));
+		event.register(ModParticles.FX_SPARK.get(),
+				sprites -> new FxParticle.Provider(sprites, 1.00f, 0.59f, 0.20f, 0.35f, 0.12f, -0.01f, 15));
+		event.register(ModParticles.FX_SMOKE.get(),
+				sprites -> new FxParticle.Provider(sprites, 0.72f, 0.69f, 0.83f, 1.00f, -0.01f, 0.05f, 30));
+	}
 
 	@SubscribeEvent
 	public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
