@@ -64,7 +64,6 @@ public class SentinelaMod {
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerRespawn);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerChangedDimension);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onEquipmentChange);
-		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerSave);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerStarted);
 	}
 
@@ -116,13 +115,6 @@ public class SentinelaMod {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			PowerManager.saveTo(player);
 			PowerManager.remove(player.getUUID());
-		}
-	}
-
-	/** Autosave do jogador: energia/voo sempre gravados (nunca "recarga gratis" ao relogar). */
-	private static void onPlayerSave(PlayerEvent.Save event) {
-		if (event.getEntity() instanceof ServerPlayer player) {
-			PowerManager.saveTo(player);
 		}
 	}
 
