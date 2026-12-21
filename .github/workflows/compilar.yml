@@ -26,11 +26,12 @@ jobs:
           gradle-version: '8.12'
 
       - name: Compilar mod
+        working-directory: ./sentinela-incursao
         run: gradle build --no-daemon
 
       - name: Disponibilizar arquivo JAR
         uses: actions/upload-artifact@v4
         with:
           name: Sentinela-Incursao-1.21.1
-          path: build/libs/*.jar
+          path: sentinela-incursao/build/libs/*.jar
           if-no-files-found: error
