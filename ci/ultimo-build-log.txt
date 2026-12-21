@@ -1,108 +1,27 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-
-> Configure project :
-MixinGradle did not locate the diffplug APT plugin, skipping eclipse task configuration
-
-> Task :downloadMcpConfig
-> Task :extractSrg
-> Task :createMcpToSrg
-
-> Task :compileJava
-Setting up MCP environment
-Initializing steps
-Executing steps
- > Running 'downloadManifest'
- > Running 'downloadJson'
- > Running 'downloadClient'
- > Running 'downloadServer'
- > Running 'extractServer'
- > Running 'downloadClientMappings'
- > Running 'mergeMappings'
- > Running 'stripClient'
- > Running 'stripServer'
- > Running 'merge'
- > Running 'listLibraries'
- > Running 'rename'
-Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/joined/rename/output.jar
-[17:44:08] [main/INFO]: Writing debug log file accesstransform.log
-[17:44:08] [main/INFO]: Access Transformer processor running version 8.2.14
-[17:44:08] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg]
-[17:44:08] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar
-[17:44:08] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
-[17:44:08] [main/INFO]: Transformer file /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg
-[17:44:08] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, overwriting
-[17:44:12] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
-Creating SRG -> MCP TSRG
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
-			^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:33: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-		return new ResourceLocation(MOD_ID, path);
-		       ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:37: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
-		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-		                                           ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java:29: error: randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in CorruptedBlock cannot override randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in BlockBehaviour
-	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-	               ^
-  attempting to assign weaker access privileges; was public
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModItems.java:22: error: cannot find symbol
-					.tab(CreativeModeTabs.TOOLS_AND_UTILITIES)
-					^
-  symbol:   method tab(ResourceKey<CreativeModeTab>)
-  location: class Properties
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModBlocks.java:39: error: cannot find symbol
-				new Item.Properties().tab(CreativeModeTabs.TOOLS_AND_UTILITIES)));
-				                     ^
-  symbol:   method tab(ResourceKey<CreativeModeTab>)
-  location: class Properties
-3 errors
-3 warnings
-
-> Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797874903407.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/reports/problems/problems-report.html
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797875532580.json
 
 FAILURE: Build failed with an exception.
 
+* Where:
+Build file '/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build.gradle' line: 5
+
 * What went wrong:
-Execution failed for task ':compileJava'.
-> Compilation failed; see the compiler output below.
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java:29: error: randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in CorruptedBlock cannot override randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in BlockBehaviour
-  	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-  	               ^
-    attempting to assign weaker access privileges; was public/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModItems.java:22: error: cannot find symbol
-  					.tab(CreativeModeTabs.TOOLS_AND_UTILITIES)
-  					^
-    symbol:   method tab(ResourceKey<CreativeModeTab>)
-    location: class Properties
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModBlocks.java:39: error: cannot find symbol
-  				new Item.Properties().tab(CreativeModeTabs.TOOLS_AND_UTILITIES)));
-  				                     ^
-    symbol:   method tab(ResourceKey<CreativeModeTab>)
-    location: class Properties/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-  			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
-  			^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:33: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
-  		return new ResourceLocation(MOD_ID, path);
-  		       ^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:37: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
-  		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-  		                                           ^
-  3 errors
-  3 warnings
+Plugin [id: 'org.spongepowered.mixin', version: '0.7-SNAPSHOT'] was not found in any of the following sources:
+
+- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+- Included Builds (No included builds contain this plugin)
+- Plugin Repositories (could not resolve plugin artifact 'org.spongepowered.mixin:org.spongepowered.mixin.gradle.plugin:0.7-SNAPSHOT')
+  Searched in the following repositories:
+    Gradle Central Plugin Repository
+    maven(https://maven.minecraftforge.net/)
+    maven2(https://repo.spongepowered.org/repository/maven-public/)
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
 
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 2m 50s
-4 actionable tasks: 4 executed
+BUILD FAILED in 1m 43s
