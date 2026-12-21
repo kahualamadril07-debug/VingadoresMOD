@@ -1,0 +1,300 @@
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:144: error: updateRotation() in MissileEntity cannot override updateRotation() in Projectile
+  	private void updateRotation() {
+  	             ^
+    attempting to assign weaker access privileges; was protected
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java:29: error: randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in CorruptedBlock cannot override randomTick(BlockState,ServerLevel,BlockPos,RandomSource) in BlockBehaviour
+  	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+  	               ^
+    attempting to assign weaker access privileges; was public/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:46: error: level has private access in Entity
+  		if (this.level.isClientSide && this.tickCount % 8 == 0) {
+  		        ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:47: error: level has private access in Entity
+  			this.level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE,
+  			    ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:109: error: level has private access in Entity
+  		Level level = this.level;
+  		                  ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:188: error: level has private access in Entity
+  		if (!(this.level instanceof ServerLevel level)) {
+  		          ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:200: error: level has private access in Entity
+  		if (this.level instanceof ServerLevel level) {
+  		        ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:113: error: invalid method reference
+  			HitResult hit = ProjectileUtil.getHitResult(this, this::canHit);
+  			                                                  ^
+    cannot find symbol
+      symbol:   method canHit()
+      location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/HoldEffectRenderer.java:263: error: invalid method reference
+  		RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+  		                       ^
+    cannot find symbol
+      symbol:   method getPositionTexColorProgram()
+      location: class GameRenderer
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SkyRenderer.java:90: error: invalid method reference
+  		RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+  		                       ^
+    cannot find symbol
+      symbol:   method getPositionTexColorProgram()
+      location: class GameRenderer/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:7: error: package software.bernie.geckolib.animatable.instance does not exist
+  import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+                                                     ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:8: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.AnimatableManager;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:9: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.AnimationController;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:10: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.RawAnimation;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:28: error: package AnimatableManager does not exist
+  	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+  	                                                 ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:25: error: package software.bernie.geckolib.animatable.instance does not exist
+  import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+                                                     ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:26: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.AnimatableManager;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:27: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.AnimationController;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:28: error: package software.bernie.geckolib.animation does not exist
+  import software.bernie.geckolib.animation.RawAnimation;
+                                           ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:211: error: package AnimatableManager does not exist
+  	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+  	                                                 ^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/MissileRenderer.java:32: error: method applyRotations in class GeoEntityRenderer<T> cannot be applied to given types;
+  		super.applyRotations(animatable, poseStack, ageInTicks, rotationYaw, partialTick, nativeScale);
+  		     ^
+    required: MissileEntity,PoseStack,float,float,float
+    found:    MissileEntity,PoseStack,float,float,float,float
+    reason: actual and formal argument lists differ in length
+    where T is a type-variable:
+      T extends Entity,GeoAnimatable declared in class GeoEntityRenderer/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:101: error: method does not override or implement a method from a supertype
+  	@Override
+  	^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/MissileRenderer.java:28: error: method does not override or implement a method from a supertype
+  	@Override
+  	^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:15: error: cannot find symbol
+  	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+  	              ^
+    symbol:   class AnimatableInstanceCache
+    location: class IncursionMobEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:39: error: cannot find symbol
+  	public AnimatableInstanceCache getAnimatableInstanceCache() {
+  	       ^
+    symbol:   class AnimatableInstanceCache
+    location: class IncursionMobEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:36: error: cannot find symbol
+  	private static final RawAnimation BOOST = RawAnimation.begin().thenLoop("animation.missil.boost");
+  	                     ^
+    symbol:   class RawAnimation
+    location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:38: error: cannot find symbol
+  	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+  	              ^
+    symbol:   class AnimatableInstanceCache
+    location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:216: error: cannot find symbol
+  	public AnimatableInstanceCache getAnimatableInstanceCache() {
+  	       ^
+    symbol:   class AnimatableInstanceCache
+    location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/VoidEntity.java:4: error: cannot find symbol
+  import net.minecraft.world.entity.ai.goal.LookAtTargetGoal;
+                                           ^
+    symbol:   class LookAtTargetGoal
+    location: package net.minecraft.world.entity.ai.goal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/VoidEntity.java:6: error: cannot find symbol
+  import net.minecraft.world.entity.ai.goal.NearestAttackTargetGoal;
+                                           ^
+    symbol:   class NearestAttackTargetGoal
+    location: package net.minecraft.world.entity.ai.goal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/EarthSoldierEntity.java:4: error: cannot find symbol
+  import net.minecraft.world.entity.ai.goal.LookAtTargetGoal;
+                                           ^
+    symbol:   class LookAtTargetGoal
+    location: package net.minecraft.world.entity.ai.goal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/EarthSoldierEntity.java:6: error: cannot find symbol
+  import net.minecraft.world.entity.ai.goal.NearestAttackTargetGoal;
+                                           ^
+    symbol:   class NearestAttackTargetGoal
+    location: package net.minecraft.world.entity.ai.goal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/SentinelaEntity.java:4: error: cannot find symbol
+  import net.minecraft.world.entity.ai.goal.LookAtTargetGoal;
+                                           ^
+    symbol:   class LookAtTargetGoal
+    location: package net.minecraft.world.entity.ai.goal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/power/PowerManager.java:22: error: cannot find symbol
+  import net.minecraft.world.entity.ai.attributes.Abilities;
+                                                 ^
+    symbol:   class Abilities
+    location: package net.minecraft.world.entity.ai.attributes
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:21: error: cannot find symbol
+  import net.minecraftforge.fml.server.ServerLifecycleHooks;
+                                      ^
+    symbol:   class ServerLifecycleHooks
+    location: package net.minecraftforge.fml.server
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:29: error: cannot find symbol
+  		controllers.add(new AnimationController<>(this, "movement", 3, state -> {
+  		                    ^
+    symbol:   class AnimationController
+    location: class IncursionMobEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:32: error: cannot find symbol
+  				return state.setAndContinue(RawAnimation.begin().thenLoop(movingAnimationName()));
+  				                            ^
+    symbol:   variable RawAnimation
+    location: class IncursionMobEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/IncursionMobEntity.java:34: error: cannot find symbol
+  			return state.setAndContinue(RawAnimation.begin().thenLoop("animation." + name + ".idle"));
+  			                            ^
+    symbol:   variable RawAnimation
+    location: class IncursionMobEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:36: error: cannot find symbol
+  	private static final RawAnimation BOOST = RawAnimation.begin().thenLoop("animation.missil.boost");
+  	                                          ^
+    symbol:   variable RawAnimation
+    location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:212: error: cannot find symbol
+  		controllers.add(new AnimationController<>(this, "main", 0, state -> state.setAndContinue(BOOST)));
+  		                    ^
+    symbol:   class AnimationController
+    location: class MissileEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/VoidEntity.java:18: error: cannot find symbol
+  		this.goalSelector.addGoal(2, new LookAtTargetGoal(this, Player.class, 24.0f));
+  		                                 ^
+    symbol:   class LookAtTargetGoal
+    location: class VoidEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/VoidEntity.java:19: error: cannot find symbol
+  		this.targetSelector.addGoal(1, new NearestAttackTargetGoal<>(this, Player.class, true));
+  		                                   ^
+    symbol:   class NearestAttackTargetGoal
+    location: class VoidEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/EarthSoldierEntity.java:19: error: cannot find symbol
+  		this.goalSelector.addGoal(2, new LookAtTargetGoal(this, Player.class, 18.0f));
+  		                                 ^
+    symbol:   class LookAtTargetGoal
+    location: class EarthSoldierEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/EarthSoldierEntity.java:21: error: cannot find symbol
+  		this.targetSelector.addGoal(1, new NearestAttackTargetGoal<>(this, Player.class, true));
+  		                                   ^
+    symbol:   class NearestAttackTargetGoal
+    location: class EarthSoldierEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/SentinelaEntity.java:19: error: cannot find symbol
+  		this.goalSelector.addGoal(2, new LookAtTargetGoal(this, Player.class, 20.0f));
+  		                                 ^
+    symbol:   class LookAtTargetGoal
+    location: class SentinelaEntity
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/power/PowerManager.java:72: error: cannot find symbol
+  			Abilities abilities = player.getAbilities();
+  			^
+    symbol:   class Abilities
+    location: class PowerManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/power/PowerManager.java:113: error: cannot find symbol
+  		Abilities abilities = p.getAbilities();
+  		^
+    symbol:   class Abilities
+    location: class PowerManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/HoldEffectRenderer.java:266: error: cannot find symbol
+  			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+  			                                     ^
+    symbol:   variable SrcFactor
+    location: class GlStateManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/HoldEffectRenderer.java:266: error: cannot find symbol
+  			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+  			                                                                         ^
+    symbol:   variable DstFactor
+    location: class GlStateManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SkyRenderer.java:93: error: cannot find symbol
+  			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+  			                                     ^
+    symbol:   variable SrcFactor
+    location: class GlStateManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SkyRenderer.java:93: error: cannot find symbol
+  			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+  			                                                                         ^
+    symbol:   variable DstFactor
+    location: class GlStateManager
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:60: error: cannot find symbol
+  		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+  		                         ^
+    symbol:   variable ServerLifecycleHooks
+    location: class SentinelaMod
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModItems.java:22: error: cannot find symbol
+  					.tab(CreativeModeTab.TAB_TOOLS)
+  					                    ^
+    symbol:   variable TAB_TOOLS
+    location: class CreativeModeTab
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModBlocks.java:29: error: cannot find symbol
+  					.instrument(NoteBlockInstrument.BASE_DRUM)
+  					                               ^
+    symbol:   variable BASE_DRUM
+    location: class NoteBlockInstrument
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/registry/ModBlocks.java:39: error: cannot find symbol
+  				new Item.Properties().tab(CreativeModeTab.TAB_TOOLS)));
+  				                                         ^
+    symbol:   variable TAB_TOOLS
+    location: class CreativeModeTab/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/power/PowerManager.java:266: error: cannot find symbol
+  		for (Entity e : level.getOtherEntities(p, p.getBoundingBox().inflate(10.0), x -> x instanceof LivingEntity)) {
+  		                     ^
+    symbol:   method getOtherEntities(ServerPlayer,AABB,(x)->x ins[...]ntity)
+    location: variable level of type ServerLevel
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/power/PowerManager.java:286: error: cannot find symbol
+  				mob.igniteForSeconds(3.0f);
+  				   ^
+    symbol:   method igniteForSeconds(float)
+    location: variable mob of type Monster
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/HoldEffectRenderer.java:273: error: cannot find symbol
+  		BufferBuilder buf = Tesselator.getInstance().getBuffer();
+  		                                            ^
+    symbol:   method getBuffer()
+    location: class Tesselator
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SkyRenderer.java:100: error: cannot find symbol
+  		BufferBuilder buf = Tesselator.getInstance().getBuffer();
+  		                                            ^
+    symbol:   method getBuffer()
+    location: class Tesselator
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:93: error: cannot find symbol
+  		boolean down = holdKey.isPressed() && client.screen == null;
+  		                      ^
+    symbol:   method isPressed()
+    location: variable holdKey of type KeyMapping
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/incursion/IncursionManager.java:225: error: cannot find symbol
+  		BlockPos top = level.getTopPosition(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz));
+  		                    ^
+    symbol:   method getTopPosition(Types,BlockPos)
+    location: variable level of type ServerLevel
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptionHelper.java:60: error: cannot find symbol
+  			BlockPos top = level.getTopPosition(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
+  			                    ^
+    symbol:   method getTopPosition(Types,BlockPos)
+    location: variable level of type ServerLevel/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/entity/MissileEntity.java:113: error: incompatible types: MissileEntity cannot be converted to Vec3
+  			HitResult hit = ProjectileUtil.getHitResult(this, this::canHit);
+  			                                            ^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+  			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
+  			^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:33: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+  		return new ResourceLocation(MOD_ID, path);
+  		       ^
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:37: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+  		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+  		                                           ^
+  63 errors
+  3 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 57s
+4 actionable tasks: 4 executed
