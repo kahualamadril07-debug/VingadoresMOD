@@ -53,10 +53,21 @@ jobs:
         if: success()
         run: |
           mkdir -p ci/jar
+          # Garante o refmap do mixin dentro do jar (a pose de voo depende dele no jar reobfuscado)
+          REF=$(find sentinela-forge-1.20.1/build -name "*refmap*.json" | head -1)
+          if [ -n "$REF" ]; then
+            echo "refmap encontrado em: $REF"
+            mkdir -p /tmp/refinject
+            cp "$REF" /tmp/refinject/sentinela.refmap.json
+            jar uf sentinela-forge-1.20.1/build/libs/sentinela-1.0.0.jar -C /tmp/refinject sentinela.refmap.json
+            cp "$REF" ci/sentinela.refmap.json
+          else
+            echo "AVISO: nenhum refmap gerado pelo build" | tee ci/refmap-AUSENTE.txt
+          fi
           cp sentinela-forge-1.20.1/build/libs/*.jar ci/jar/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ci/jar
+          git add ci/
           git commit -m "ci: jar do build Forge 1.20.1 [skip ci]" || exit 0
           git push
 
