@@ -25,14 +25,14 @@ Executing steps
  > Running 'listLibraries'
  > Running 'rename'
 Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/joined/rename/output.jar
-[22:59:34] [main/INFO]: Writing debug log file accesstransform.log
-[22:59:34] [main/INFO]: Access Transformer processor running version 8.2.14
-[22:59:34] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg]
-[22:59:34] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar
-[22:59:34] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
-[22:59:34] [main/INFO]: Transformer file /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg
-[22:59:34] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, overwriting
-[22:59:38] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
+[23:45:03] [main/INFO]: Writing debug log file accesstransform.log
+[23:45:03] [main/INFO]: Access Transformer processor running version 8.2.14
+[23:45:03] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg]
+[23:45:03] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-injected.jar
+[23:45:03] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
+[23:45:03] [main/INFO]: Transformer file /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/_atJar_4/parent_at.cfg
+[23:45:03] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar, overwriting
+[23:45:06] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.32_mapped_official_1.20.1/forge-1.20.1-47.4.32_mapped_official_1.20.1.jar
 Creating SRG -> MCP TSRG
 Note: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7)
 Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
@@ -43,26 +43,47 @@ Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
 Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/heroes/DeadpoolPowers.java:291: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
-				SoundEvents.RAID_HORN, SoundSource.PLAYERS, 0.8f, 1.4f);
-				           ^
 /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
 			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
 			^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:44: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:52: error: cannot find symbol
+		event.register(ModParticles.FX_GLOW.get(),
+		     ^
+  symbol:   method register(SimpleParticleType,(sprites)-[...], 20))
+  location: variable event of type RegisterParticleProvidersEvent
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:54: error: cannot find symbol
+		event.register(ModParticles.FX_RING.get(),
+		     ^
+  symbol:   method register(SimpleParticleType,(sprites)-[...], 16))
+  location: variable event of type RegisterParticleProvidersEvent
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:56: error: cannot find symbol
+		event.register(ModParticles.FX_STREAK.get(),
+		     ^
+  symbol:   method register(SimpleParticleType,(sprites)-[...], 12))
+  location: variable event of type RegisterParticleProvidersEvent
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:58: error: cannot find symbol
+		event.register(ModParticles.FX_SPARK.get(),
+		     ^
+  symbol:   method register(SimpleParticleType,(sprites)-[...], 15))
+  location: variable event of type RegisterParticleProvidersEvent
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:60: error: cannot find symbol
+		event.register(ModParticles.FX_SMOKE.get(),
+		     ^
+  symbol:   method register(SimpleParticleType,(sprites)-[...], 30))
+  location: variable event of type RegisterParticleProvidersEvent
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:45: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
 		return new ResourceLocation(MOD_ID, path);
 		       ^
-/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:48: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:49: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
 		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		                                           ^
 Note: /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-1 error
+5 errors
 3 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797893829421.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797896572631.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -71,7 +92,7 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava'.
 > Compilation failed; see the compiler output below.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full outputNote: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7)
+  Note: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7)
   Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
   Note: Loading searge mappings from /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/createMcpToSrg/output.tsrg
   Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
@@ -79,18 +100,40 @@ Execution failed for task ':compileJava'.
   Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrg
   Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
   Note: Writing refmap to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-refmap.json
-  Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrgNote: Recompile with -Xlint:deprecation for details./home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/heroes/DeadpoolPowers.java:291: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
-  				SoundEvents.RAID_HORN, SoundSource.PLAYERS, 0.8f, 1.4f);
-  				           ^/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+  Note: Writing searge composite mappings to /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/build/tmp/compileJava/compileJava-mappings.tsrgNote: Recompile with -Xlint:deprecation for details./home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:52: error: cannot find symbol
+  		event.register(ModParticles.FX_GLOW.get(),
+  		     ^
+    symbol:   method register(SimpleParticleType,(sprites)-[...], 20))
+    location: variable event of type RegisterParticleProvidersEvent
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:54: error: cannot find symbol
+  		event.register(ModParticles.FX_RING.get(),
+  		     ^
+    symbol:   method register(SimpleParticleType,(sprites)-[...], 16))
+    location: variable event of type RegisterParticleProvidersEvent
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:56: error: cannot find symbol
+  		event.register(ModParticles.FX_STREAK.get(),
+  		     ^
+    symbol:   method register(SimpleParticleType,(sprites)-[...], 12))
+    location: variable event of type RegisterParticleProvidersEvent
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:58: error: cannot find symbol
+  		event.register(ModParticles.FX_SPARK.get(),
+  		     ^
+    symbol:   method register(SimpleParticleType,(sprites)-[...], 15))
+    location: variable event of type RegisterParticleProvidersEvent
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/client/SentinelaClient.java:60: error: cannot find symbol
+  		event.register(ModParticles.FX_SMOKE.get(),
+  		     ^
+    symbol:   method register(SimpleParticleType,(sprites)-[...], 30))
+    location: variable event of type RegisterParticleProvidersEvent/home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/net/Payloads.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
   			new ResourceLocation(SentinelaMod.MOD_ID, "main"),
   			^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:44: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:45: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
   		return new ResourceLocation(MOD_ID, path);
   		       ^
-  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:48: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+  /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/SentinelaMod.java:49: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
   		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
   		                                           ^Note: /home/runner/work/sentinela-incursao/sentinela-incursao/sentinela-forge-1.20.1/src/main/java/com/sentinela/block/CorruptedBlock.java uses or overrides a deprecated API.
-  1 error
+  5 errors
   3 warnings
 
 * Try:
@@ -103,5 +146,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 52s
+BUILD FAILED in 2m 35s
 4 actionable tasks: 4 executed
