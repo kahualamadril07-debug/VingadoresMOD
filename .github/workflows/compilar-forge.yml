@@ -52,15 +52,41 @@ jobs:
           cp ../sentinela-forge-1.20.1/build/libs/sentinela-1.0.0.jar mods/
           GEC=$(find ~/.gradle/caches -name 'geckolib-forge-1.20.1-*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -1)
           cp "$GEC" mods/ || echo "geckolib nao encontrado no cache"
-          timeout 300 bash run.sh nogui > server-out.txt 2>&1 || true
-          echo "=== SMOKE TEST: criar mundo ===" > ../ci/smoke-test-log.txt
+          mkfifo cmdfifo
+          exec 3<> cmdfifo
+          ( timeout 540 bash run.sh nogui < cmdfifo > server-out.txt 2>&1 || true ) &
+          SRVPID=$!
+          # espera o mundo criar
+          for i in $(seq 1 72); do grep -q "Done (" server-out.txt && break; sleep 5; done
+          # cenario de jogo: entidades, dimensao Espaco, bloco corrompido e a incursao
+          send() { echo "$1" >&3; sleep 2; }
+          send "/gamerule randomTickSpeed 100"
+          send "/summon sentinela:soldado_da_terra_2"
+          send "/summon sentinela:o_vazio"
+          send "/summon sentinela:missile"
+          send "/summon sentinela:sentinela"
+          send "/execute in sentinela:espaco run summon minecraft:zombie 0 120 0"
+          send "/incursao start"
+          send "/incursao set 0.85"
+          send "/incursao corromper"
+          send "/setblock 5 100 5 sentinela:corrupted_block"
+          sleep 30
+          send "/incursao stop"
+          sleep 5
+          send "stop"
+          wait $SRVPID || true
+          echo "=== SMOKE TEST: criar mundo + jogar ===" > ../ci/smoke-test-log.txt
           if grep -q "Done (" server-out.txt; then
             echo "RESULTADO: MUNDO CRIADO COM SUCESSO" >> ../ci/smoke-test-log.txt
           else
             echo "RESULTADO: FALHOU ao criar o mundo (ver tail abaixo)" >> ../ci/smoke-test-log.txt
           fi
+          ERROS=$(grep -cE "ERROR|Exception|FATAL" server-out.txt || true)
+          echo "Linhas com ERROR/Exception/FATAL: $ERROS" >> ../ci/smoke-test-log.txt
           echo "" >> ../ci/smoke-test-log.txt
-          tail -150 server-out.txt >> ../ci/smoke-test-log.txt
+          grep -nE "ERROR|Exception|FATAL" server-out.txt | head -20 >> ../ci/smoke-test-log.txt
+          echo "" >> ../ci/smoke-test-log.txt
+          tail -80 server-out.txt >> ../ci/smoke-test-log.txt
           tail -30 server-out.txt
 
       # O sandbox que consome este repo nao alcanca o blob storage do Actions,
