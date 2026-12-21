@@ -1,6 +1,5 @@
 package com.sentinela.template;
 
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -35,12 +34,12 @@ public class TemplateArmorMaterial implements ArmorMaterial {
 	}
 
 	@Override
-	public Holder<SoundEvent> getEquipSound() {
+	public SoundEvent getEquipSound() {
 		return SoundEvents.ARMOR_EQUIP_LEATHER;
 	}
 
 	@Override
-	public Ingredient getIngredient() {
+	public Ingredient getRepairIngredient() {
 		return Ingredient.of(); // sem material de reparo (sem receitas).
 	}
 
