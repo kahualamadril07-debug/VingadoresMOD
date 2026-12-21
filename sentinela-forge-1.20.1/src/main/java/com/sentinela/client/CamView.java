@@ -37,6 +37,9 @@ final class CamView {
 	}
 
 	void vertex(BufferBuilder buf, Vector3f p, float u, float v, float r, float g, float b, float a) {
-		buf.vertex(mat, p.x, p.y, p.z).color(r, g, b, Mth.clamp(a, 0.0f, 1.0f)).uv(u, v).endVertex();
+		// ORDEM IMPORTA: os elementos do formato POSITION_TEX_COLOR sao preenchidos
+		// na ordem posicao -> uv -> cor (igual o GuiGraphics do vanilla). Fora de ordem,
+		// o endVertex dispara "Not filled all elements of the vertex" e crasha o jogo.
+		buf.vertex(mat, p.x, p.y, p.z).uv(u, v).color(r, g, b, Mth.clamp(a, 0.0f, 1.0f)).endVertex();
 	}
 }
