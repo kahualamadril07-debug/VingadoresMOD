@@ -23,7 +23,7 @@ public final class ModBlocks {
 			DeferredRegister.create(ForgeRegistries.ITEMS, SentinelaMod.MOD_ID);
 
 	public static final RegistryObject<Block> CORRUPTED_BLOCK = register("corrupted_block",
-			new CorruptedBlock(BlockBehaviour.Properties.of()
+			() -> new CorruptedBlock(BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_RED)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.strength(1.5f, 6.0f)
@@ -31,8 +31,10 @@ public final class ModBlocks {
 					.lightLevel(state -> 5)
 					.randomTicks()));
 
-	private static RegistryObject<Block> register(String name, Block block) {
-		RegistryObject<Block> registered = BLOCKS.register(name, () -> block);
+	private static RegistryObject<Block> register(String name, java.util.function.Supplier<Block> supplier) {
+		// IMPORTANTE: o bloco so pode ser CONSTRUIDO dentro do supplier (durante o
+		// Register<Block>); construir cedo demais dispara "Registry is already frozen".
+		RegistryObject<Block> registered = BLOCKS.register(name, supplier);
 		// Bloco primeiro, depois o item: e a ordem que o jogo espera.
 		BLOCK_ITEMS.register(name, () -> new BlockItem(registered.get(),
 				new Item.Properties()));
