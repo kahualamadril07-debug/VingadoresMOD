@@ -288,7 +288,7 @@ public final class DeadpoolPowers {
 		s.provocacaoCd = 20 * 20;
 		s.tauntTicks = 20 * 10;
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
-				SoundEvents.RAID_HORN, SoundSource.PLAYERS, 0.8f, 1.4f);
+				SoundEvents.RAID_HORN.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.provocacao"), true);
 	}
 
