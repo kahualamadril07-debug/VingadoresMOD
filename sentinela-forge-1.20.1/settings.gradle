@@ -3,7 +3,16 @@ pluginManagement {
         gradlePluginPortal()
         maven { url = 'https://maven.minecraftforge.net/' }
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven { url = 'https://repo.spongepowered.org/maven/' }
+        mavenCentral()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            // Evita o artefato "plugin marker" (flaky no repo Sponge) e resolve o modulo real.
+            if (requested.id.id == 'org.spongepowered.mixin') {
+                useModule('org.spongepowered:mixingradle:0.7-SNAPSHOT')
+            }
+        }
     }
 }
-
-rootProject.name = 'sentinela-forge-1.20.1'
+rootProject.name = 'sentinela-incursao-forge-1.20.1'
