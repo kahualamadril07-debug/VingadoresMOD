@@ -90,7 +90,7 @@ public class SentinelaClient {
 		while (blastKey.consumeClick()) send(ActionPayload.ENERGY_BLAST);
 		while (shieldKey.consumeClick()) send(ActionPayload.FORCE_FIELD);
 		while (dashKey.consumeClick()) send(ActionPayload.NOVA_DASH);
-		boolean down = holdKey.isPressed() && client.screen == null;
+		boolean down = holdKey.isDown() && client.screen == null;
 		if (down != holdSent) {
 			holdSent = down;
 			send(down ? ActionPayload.HOLD_START : ActionPayload.HOLD_STOP);

@@ -3,7 +3,7 @@ package com.sentinela.registry;
 import com.sentinela.SentinelaMod;
 import com.sentinela.item.EarthFragmentItem;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,7 +19,7 @@ public final class ModItems {
 	/** Usar este item inicia a incursao (alternativa ao comando /incursao start). */
 	public static final RegistryObject<Item> EARTH_FRAGMENT = ITEMS.register("earth_fragment",
 			() -> new EarthFragmentItem(new Item.Properties()
-					.tab(CreativeModeTab.TAB_TOOLS)
+					.tab(CreativeModeTabs.TOOLS_AND_UTILITIES)
 					.stacksTo(1)
 					.rarity(Rarity.EPIC)));
 }

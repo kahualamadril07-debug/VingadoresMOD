@@ -19,7 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Abilities;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PacketDistributor;
@@ -263,7 +263,7 @@ public final class PowerManager {
 		level.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 2.0f, 1.4f);
 
 		// onda de choque: empurra tudo em volta
-		for (Entity e : level.getOtherEntities(p, p.getBoundingBox().inflate(10.0), x -> x instanceof LivingEntity)) {
+		for (Entity e : level.getEntities(p, p.getBoundingBox().inflate(10.0), x -> x instanceof LivingEntity)) {
 			Vec3 push = e.position().subtract(p.position()).multiply(1.0, 0.0, 1.0);
 			push = push.lengthSqr() > 1.0E-4 ? push.normalize() : new Vec3(0, 0, 1);
 			e.setDeltaMovement(e.getDeltaMovement().add(push.x * 1.6, 0.7, push.z * 1.6));
@@ -283,7 +283,7 @@ public final class PowerManager {
 			p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 1, false, false, true));
 			CorruptionHelper.purify(level, p.blockPosition(), Config.PURIFY_RADIUS);
 			for (Monster mob : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(6.0), m -> true)) {
-				mob.igniteForSeconds(3.0f);
+				mob.setSecondsOnFire(3);
 			}
 		}
 

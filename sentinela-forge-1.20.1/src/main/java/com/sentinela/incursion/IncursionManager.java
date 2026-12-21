@@ -222,7 +222,7 @@ public final class IncursionManager {
 		if (!level.hasChunk(bx >> 4, bz >> 4)) {
 			return fallbackY;
 		}
-		BlockPos top = level.getTopPosition(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz));
+		BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz));
 		return top.getY() + 1.0;
 	}
 

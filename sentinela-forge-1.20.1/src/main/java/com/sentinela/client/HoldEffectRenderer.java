@@ -260,17 +260,17 @@ final class HoldEffectRenderer {
 	}
 
 	private static void begin(ResourceLocation texture, boolean additive) {
-		RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+		RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
 		RenderSystem.setShaderTexture(0, texture);
 		if (additive) {
-			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+			RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
 		} else {
 			RenderSystem.defaultBlendFunc();
 		}
 	}
 
 	private static BufferBuilder quads() {
-		BufferBuilder buf = Tesselator.getInstance().getBuffer();
+		BufferBuilder buf = Tesselator.getInstance().getBuilder();
 		buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
 		return buf;
 	}

@@ -27,9 +27,9 @@ public class MissileRenderer extends GeoEntityRenderer<MissileEntity> {
 	 */
 	@Override
 	public void applyRotations(MissileEntity animatable, PoseStack poseStack, float ageInTicks,
-							   float rotationYaw, float partialTick, float nativeScale) {
+							   float rotationYaw, float partialTick) {
 		poseStack.translate(0.0, animatable.getBbHeight() * 0.5, 0.0);
-		super.applyRotations(animatable, poseStack, ageInTicks, rotationYaw, partialTick, nativeScale);
+		super.applyRotations(animatable, poseStack, ageInTicks, rotationYaw, partialTick);
 		float pitch = Mth.lerp(partialTick, animatable.xRotO, animatable.getXRot());
 		poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
 	}

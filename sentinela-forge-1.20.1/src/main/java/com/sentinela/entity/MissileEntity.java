@@ -16,16 +16,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
@@ -99,18 +100,20 @@ public class MissileEntity extends Projectile implements GeoEntity {
 	}
 
 	@Override
-	public boolean shouldRender(double distance) {
-		return distance < 400.0 * 400.0;
-	}
-
-	@Override
 	public void tick() {
 		super.tick();
-		Level level = this.level;
+		Level level = this.level();
 		Vec3 vel = this.getDeltaMovement();
 
 		if (!level.isClientSide) {
-			HitResult hit = ProjectileUtil.getHitResult(this, this::canHit);
+			Vec3 start = this.position();
+			Vec3 end = start.add(vel);
+			HitResult hit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+			EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(level, this, start, end,
+					this.getBoundingBox().expandTowards(vel).inflate(1.0), this::canHitEntity);
+			if (entityHit != null) {
+				hit = entityHit;
+			}
 			if (hit.getType() != HitResult.Type.MISS && this.isAlive()) {
 				this.onHit(hit);
 			}
@@ -121,7 +124,7 @@ public class MissileEntity extends Projectile implements GeoEntity {
 		}
 
 		this.setPos(this.getX() + vel.x, this.getY() + vel.y, this.getZ() + vel.z);
-		updateRotation();
+		faceMotion();
 
 		if (level.isClientSide) {
 			spawnTrail(level, vel);
@@ -141,7 +144,7 @@ public class MissileEntity extends Projectile implements GeoEntity {
 	}
 
 	/** Rotaciona o missil para a direcao do voo (mesma formula do aim). */
-	private void updateRotation() {
+	private void faceMotion() {
 		Vec3 vel = this.getDeltaMovement();
 		if (vel.lengthSqr() < 1.0E-7) {
 			return;
@@ -185,7 +188,7 @@ public class MissileEntity extends Projectile implements GeoEntity {
 	}
 
 	private void detonate() {
-		if (!(this.level instanceof ServerLevel level)) {
+		if (!(this.level() instanceof ServerLevel level)) {
 			return;
 		}
 		level.explode(this, this.getX(), this.getY(), this.getZ(), 3.0f, Level.ExplosionInteraction.NONE);
@@ -197,7 +200,7 @@ public class MissileEntity extends Projectile implements GeoEntity {
 
 	/** Missil devolvido que chega la em cima: explode no ceu e empurra a Terra 2 para longe. */
 	private void arriveAtEarth2() {
-		if (this.level instanceof ServerLevel level) {
+		if (this.level() instanceof ServerLevel level) {
 			level.sendParticles(ParticleTypes.FLASH, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
 			level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 2, 2.0, 2.0, 2.0, 0);
 			level.playSound(null, this.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE,

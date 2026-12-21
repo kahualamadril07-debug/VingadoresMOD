@@ -87,17 +87,17 @@ public final class SkyRenderer {
 		if (a <= 0.004f) {
 			return;
 		}
-		RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+		RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
 		RenderSystem.setShaderTexture(0, texture);
 		if (additive) {
-			RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+			RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
 		} else {
 			RenderSystem.defaultBlendFunc();
 		}
 
 		float cos = (float) Math.cos(rotation);
 		float sin = (float) Math.sin(rotation);
-		BufferBuilder buf = Tesselator.getInstance().getBuffer();
+		BufferBuilder buf = Tesselator.getInstance().getBuilder();
 		buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
 		corner(view, buf, c, -hw, -hh, cos, sin, 0.0f, 1.0f, r, g, b, a);
 		corner(view, buf, c, hw, -hh, cos, sin, 1.0f, 1.0f, r, g, b, a);

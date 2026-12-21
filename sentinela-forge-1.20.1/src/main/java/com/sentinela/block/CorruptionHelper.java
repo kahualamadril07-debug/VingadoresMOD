@@ -57,7 +57,7 @@ public final class CorruptionHelper {
 			if (!level.hasChunk(x >> 4, z >> 4)) {
 				continue;
 			}
-			BlockPos top = level.getTopPosition(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
+			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
 			corruptSphere(level, top, 2);
 			level.sendParticles(ParticleTypes.LARGE_SMOKE, x + 0.5, top.getY() + 1.2, z + 0.5, 6, 0.6, 0.4, 0.6, 0.02);
 		}

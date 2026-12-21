@@ -4,10 +4,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** Base para os inimigos animados da incursao. */
@@ -43,8 +43,8 @@ public abstract class IncursionMobEntity extends PathfinderMob implements GeoEnt
 	@Override
 	public void tick() {
 		super.tick();
-		if (this.level.isClientSide && this.tickCount % 8 == 0) {
-			this.level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE,
+		if (this.level().isClientSide && this.tickCount % 8 == 0) {
+			this.level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE,
 					getX(), getY() + getBbHeight() * .7, getZ(), 0, .015, 0);
 		}
 	}

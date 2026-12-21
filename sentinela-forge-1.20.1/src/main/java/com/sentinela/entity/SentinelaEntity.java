@@ -1,7 +1,7 @@
 package com.sentinela.entity;
 
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.goal.LookAtTargetGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -16,7 +16,7 @@ public class SentinelaEntity extends IncursionMobEntity {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new RandomStrollGoal(this, 0.7));
-		this.goalSelector.addGoal(2, new LookAtTargetGoal(this, Player.class, 20.0f));
+		this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 20.0f));
 	}
 
 	@Override

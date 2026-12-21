@@ -4,7 +4,7 @@ import com.sentinela.SentinelaMod;
 import com.sentinela.block.CorruptedBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -26,7 +26,7 @@ public final class ModBlocks {
 	public static final RegistryObject<Block> CORRUPTED_BLOCK = register("corrupted_block",
 			new CorruptedBlock(BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_RED)
-					.instrument(NoteBlockInstrument.BASE_DRUM)
+					.instrument(NoteBlockInstrument.BASEDRUM)
 					.strength(1.5f, 6.0f)
 					.sound(SoundType.NETHERRACK)
 					.lightLevel(state -> 5)
@@ -36,7 +36,7 @@ public final class ModBlocks {
 		RegistryObject<Block> registered = BLOCKS.register(name, () -> block);
 		// Bloco primeiro, depois o item: e a ordem que o jogo espera.
 		BLOCK_ITEMS.register(name, () -> new BlockItem(registered.get(),
-				new Item.Properties().tab(CreativeModeTab.TAB_TOOLS)));
+				new Item.Properties().tab(CreativeModeTabs.TOOLS_AND_UTILITIES)));
 		return registered;
 	}
 }
