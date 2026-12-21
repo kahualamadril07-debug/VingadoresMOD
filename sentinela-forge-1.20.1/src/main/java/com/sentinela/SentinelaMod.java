@@ -73,6 +73,10 @@ public class SentinelaMod {
 			event.accept(ModBlocks.CORRUPTED_BLOCK.get());
 			// TODO TEMPLATE: entrada de TESTE do capacete placeholder (sem poderes).
 			event.accept(ModItems.TEMPLATE_HELMET.get());
+			// Capacetes dos 10 heróis do menu (identidade visual, sem poderes ainda).
+			for (net.minecraft.world.item.Item helmet : ModItems.heroHelmets()) {
+				event.accept(helmet);
+			}
 		}
 	}
 
@@ -165,12 +169,17 @@ public class SentinelaMod {
 		}
 	}
 
-	// TODO TEMPLATE: deteccao de equipar/desequipar do capacete placeholder.
-	// SO mostra uma mensagem de debug — NAO concede nenhum poder ou atributo.
+	// Detecta equipar/desequipar do capacete-herói/template.
+	// Só mostra mensagem — nenhum poder ou atributo é concedido ainda.
 	private static void onEquipmentChange(LivingEquipmentChangeEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player && event.getSlot() == EquipmentSlot.HEAD) {
-			if (event.getTo().getItem() instanceof TemplateHelmetItem) {
-				player.displayClientMessage(Component.translatable("msg.sentinela.template_equipped"), true);
+			if (event.getTo().getItem() instanceof TemplateHelmetItem helmet) {
+				if (helmet.heroId() != null && com.sentinela.template.HeroRegistry.isRegistered(helmet.heroId())) {
+					player.displayClientMessage(Component.translatable("msg.sentinela.hero_chosen",
+							Component.translatable(com.sentinela.template.HeroRegistry.get(helmet.heroId()).nameKey())), true);
+				} else {
+					player.displayClientMessage(Component.translatable("msg.sentinela.template_equipped"), true);
+				}
 			} else if (event.getFrom().getItem() instanceof TemplateHelmetItem) {
 				player.displayClientMessage(Component.translatable("msg.sentinela.template_removed"), true);
 			}

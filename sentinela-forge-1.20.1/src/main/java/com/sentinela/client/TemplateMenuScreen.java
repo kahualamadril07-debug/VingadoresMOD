@@ -2,72 +2,100 @@ package com.sentinela.client;
 
 import com.sentinela.net.Payloads;
 import com.sentinela.net.TemplateSelectPayload;
+import com.sentinela.template.HeroRegistry;
+import com.sentinela.template.TemplateHero;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * TODO TEMPLATE: tela de seleção de herói (MENU TEMPLATE).
+ * Tela de seleção de herói — abre quando o jogador cria/entra no mapa pela
+ * primeira vez. Mostra as abas (cards) dos 10 heróis do PLANO-PROJETO.md.
  *
- * Esta tela mostra APENAS um card placeholder. Não existe nenhum herói, nem
- * seleção jogável, nem poderes. O único botão real confirma "continuar sem herói".
- *
- * REGRA: NÃO adicionar heróis nesta tela. Quando heróis existirem no futuro,
- * eles apareceriam como cards aqui (ver TODO TEMPLATE abaixo).
+ * Escolher um herói salva a seleção e entrega o capacete-herói (identidade
+ * visual). Poderes NÃO estão implementados ainda — um herói por vez, sempre
+ * com plano aprovado antes. Os ícones dos capacetes são placeholder.
  */
 public class TemplateMenuScreen extends Screen {
 
+	/** Quantidade de colunas da grade de heróis. */
+	private static final int COLS = 2;
+
 	public TemplateMenuScreen() {
-		super(Component.translatable("screen.sentinela.template_menu_title"));
+		super(Component.translatable("screen.sentinela.hero_title"));
 	}
 
 	@Override
 	protected void init() {
 		int cx = this.width / 2;
-		int cy = this.height / 2;
 
-		// Botão principal: continuar sem herói (única escolha possível hoje).
+		List<TemplateHero> heroes = new ArrayList<>(HeroRegistry.all().values());
+
+		// Grade de abas: 2 colunas x 5 linhas com os 10 heróis.
+		int btnW = 200;
+		int btnH = 20;
+		int gap = 4;
+		int rows = (heroes.size() + COLS - 1) / COLS;
+		int gridW = COLS * btnW + (COLS - 1) * gap;
+		int gridH = rows * btnH + (rows - 1) * gap;
+		int startY = Math.max(28, (this.height - gridH) / 2 - 30);
+		int startX = cx - gridW / 2;
+
+		for (int i = 0; i < heroes.size(); i++) {
+			TemplateHero hero = heroes.get(i);
+			int col = i % COLS;
+			int row = i / COLS;
+			int x = startX + col * (btnW + gap);
+			int y = startY + row * (btnH + gap);
+
+			this.addRenderableWidget(Button.builder(
+							Component.translatable(hero.nameKey()),
+							btn -> this.choose(hero.id()))
+					.bounds(x, y, btnW, btnH)
+					.build());
+		}
+
+		// Continuar sem herói (nenhuma vantagem, nenhum capacete).
 		this.addRenderableWidget(Button.builder(
 						Component.translatable("screen.sentinela.template_continue"),
-						btn -> {
-							// Confirma "nenhum herói" e fecha. O servidor salva e não reabre mais.
-							Payloads.CHANNEL.sendToServer(new TemplateSelectPayload("none"));
-							this.onClose();
-						})
-				.bounds(cx - 100, cy + 40, 200, 20)
+						btn -> this.choose("none"))
+				.bounds(cx - 100, startY + gridH + 12, 200, 20)
 				.build());
 
-		// TODO TEMPLATE: botão DESABILITADO do futuro "Criador de Capacetes".
-		// Sem receita, sem item novo, sem cópia/cor/símbolo — só o placeholder.
+		// Criador de Capacetes: futuro (TODO TEMPLATE), ainda desabilitado.
 		this.addRenderableWidget(Button.builder(
 						Component.translatable("screen.sentinela.template_crafter_soon"),
 						btn -> { /* nada: placeholder desabilitado */ })
-				.bounds(cx - 100, cy + 68, 200, 20)
+				.bounds(cx - 100, startY + gridH + 36, 200, 20)
 				.build()
 		).active = false;
+	}
+
+	/** Escolhe o herói (ou "none"), envia ao servidor e fecha. */
+	private void choose(String heroId) {
+		Payloads.CHANNEL.sendToServer(new TemplateSelectPayload(heroId));
+		this.onClose();
 	}
 
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		this.renderBackground(g);
 		int cx = this.width / 2;
-		int cy = this.height / 2;
 
-		// Card placeholder do slot de herói.
-		int cardW = 220;
-		int cardH = 90;
-		int x0 = cx - cardW / 2;
-		int y0 = cy - 70;
-		g.fill(x0 - 2, y0 - 2, x0 + cardW + 2, y0 + cardH + 2, 0xFF000000);
-		g.fill(x0, y0, x0 + cardW, y0 + cardH, 0xFF1B1730);
-		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.template_slot"),
-				cx, y0 + 18, 0xFFFFB060);
-		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.template_no_heroes"),
-				cx, y0 + 48, 0xFFB7B0D4);
+		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.hero_title"),
+				cx, 8, 0xFFFFB060);
 
-		// TODO TEMPLATE: no futuro, os cards de heróis registrados em HeroRegistry
-		// apareceriam aqui. NENHUM herói foi criado — apenas o template.
+		// Legenda das categorias + aviso de poderes/ícones em breve.
+		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.hero_legend_route"),
+				cx, this.height - 44, 0xFFB7B0D4);
+		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.hero_legend_support"),
+				cx, this.height - 34, 0xFFB7B0D4);
+		g.drawCenteredString(this.font, Component.translatable("screen.sentinela.hero_coming"),
+				cx, this.height - 22, 0xFF8F86B4);
 
 		super.render(g, mouseX, mouseY, partialTick);
 	}
@@ -79,7 +107,7 @@ public class TemplateMenuScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		// Esc fecha sem confirmar: o menu volta a abrir no próximo login
+		// Esc fecha sem escolher: o menu volta a abrir no próximo login
 		// (o servidor só marca menuDone quando a seleção chega).
 		super.onClose();
 	}

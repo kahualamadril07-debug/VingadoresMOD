@@ -1,23 +1,44 @@
 package com.sentinela.template;
 
 /**
- * TODO TEMPLATE: classe base genérica para um futuro herói jogável.
+ * Definição de um herói do menu de seleção (abas escolhidas ao criar o mapa).
  *
- * PROPOSITALMENTE VAZIA — este é apenas o esqueleto do sistema.
- * NÃO criar heróis aqui. NENHUM herói, poder, moveset, atributo ou traje
- * foi criado neste template; isto serve só para o futuro.
+ * IMPORTANTE: isto é só a IDENTIDADE do herói (nome, categoria, rosto).
+ * Nenhum poder, moveset, atributo ou traje está implementado — os poderes
+ * chegam um herói por vez, sempre com plano aprovado antes (PLANO-PROJETO.md).
  */
 public class TemplateHero {
 	private final String id;
+	private final String nameKey;
+	private final boolean route;
+	private final boolean coversFace;
 
-	public TemplateHero(String id) {
+	/**
+	 * @param id         id curto (ex.: "sentinela")
+	 * @param nameKey    chave de tradução do nome (ex.: "hero.sentinela.sentinela")
+	 * @param route      true = herói de ROTA (final próprio na Incursão); false = APOIO
+	 * @param coversFace true = máscara/capacete cobre o rosto; false = rosto do jogador aparece
+	 */
+	public TemplateHero(String id, String nameKey, boolean route, boolean coversFace) {
 		this.id = id;
+		this.nameKey = nameKey;
+		this.route = route;
+		this.coversFace = coversFace;
 	}
 
 	public String id() {
 		return id;
 	}
 
-	// TODO TEMPLATE: no futuro, campos como nome exibido, modelo, capacete
-	// vinculado e regras de gameplay entrarão aqui. NÃO implementar agora.
+	public String nameKey() {
+		return nameKey;
+	}
+
+	public boolean isRoute() {
+		return route;
+	}
+
+	public boolean coversFace() {
+		return coversFace;
+	}
 }

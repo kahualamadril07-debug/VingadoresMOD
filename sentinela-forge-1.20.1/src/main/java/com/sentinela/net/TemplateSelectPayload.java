@@ -35,15 +35,36 @@ public record TemplateSelectPayload(String helmetId) {
 			String id = msg.helmetId() == null ? "" : msg.helmetId().trim();
 			boolean valid = id.isEmpty() || PlayerHeroData.NO_HELMET.equals(id) || HeroRegistry.isRegistered(id);
 			if (!valid) {
-				// TODO TEMPLATE: seleção desconhecida é rejeitada em silêncio (sem crash).
+				// Seleção desconhecida é rejeitada em silêncio (sem crash).
 				sender.displayClientMessage(Component.translatable("msg.sentinela.template_invalid_selection"), true);
 				return;
 			}
-			PlayerHeroData.setHelmetId(sender, id.isEmpty() ? PlayerHeroData.NO_HELMET : id);
+			String chosen = id.isEmpty() ? PlayerHeroData.NO_HELMET : id;
+			PlayerHeroData.setHelmetId(sender, chosen);
 			PlayerHeroData.setMenuDone(sender);
+			giveHeroHelmet(sender, chosen);
 			Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sender),
 					new TemplateStatePayload(true, PlayerHeroData.getHelmetId(sender)));
 		});
 		ctx.get().setPacketHandled(true);
+	}
+
+	/**
+	 * Entrega o capacete do herói escolhido (um só por jogador: tira os antigos).
+	 * "none" apenas remove os capacetes — nenhuma vantagem é dada.
+	 */
+	private static void giveHeroHelmet(ServerPlayer player, String heroId) {
+		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+			net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
+			if (!stack.isEmpty() && stack.getItem() instanceof com.sentinela.template.TemplateHelmetItem) {
+				player.getInventory().setItem(slot, net.minecraft.world.item.ItemStack.EMPTY);
+			}
+		}
+		if (HeroRegistry.isRegistered(heroId)) {
+			net.minecraft.world.item.Item helmet = com.sentinela.registry.ModItems.heroHelmet(heroId);
+			if (helmet != null) {
+				player.getInventory().add(new net.minecraft.world.item.ItemStack(helmet));
+			}
+		}
 	}
 }
