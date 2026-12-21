@@ -30,6 +30,13 @@ import org.joml.Vector3f;
 public final class SkyRenderer {
 	private SkyRenderer() {}
 
+	/**
+	 * Rede de seguranca: se o desenho customizado do ceu estourar por QUALQUER motivo
+	 * (OptiFine/shaders, driver de video, mod conflitante), o jogo NUNCA crasha —
+	 * o efeito e so desligado com um aviso no log.
+	 */
+	private static volatile boolean broken;
+
 	private static final ResourceLocation PLANET = SentinelaMod.id("textures/environment/terra2.png");
 	private static final ResourceLocation FIRE = SentinelaMod.id("textures/environment/terra2_fire.png");
 	private static final ResourceLocation GLOW = SentinelaMod.id("textures/environment/glow.png");
@@ -38,6 +45,19 @@ public final class SkyRenderer {
 	private static final float DIST = 90.0f;
 
 	public static void render(RenderLevelStageEvent event) {
+		if (broken) {
+			return;
+		}
+		try {
+			renderSafe(event);
+		} catch (Throwable t) {
+			broken = true;
+			com.mojang.logging.LogUtils.getLogger().error(
+					"[Sentinela] Efeito de ceu desligado apos erro (o jogo continua normal): {}", t.toString());
+		}
+	}
+
+	private static void renderSafe(RenderLevelStageEvent event) {
 		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
 			return;
 		}
