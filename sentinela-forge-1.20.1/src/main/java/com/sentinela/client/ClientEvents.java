@@ -1,0 +1,32 @@
+package com.sentinela.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Eventos do bus do Forge no cliente: tick de efeitos, HUD e desenho do ceu. */
+@Mod.EventBusSubscriber(modid = com.sentinela.SentinelaMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class ClientEvents {
+	private ClientEvents() {}
+
+	@SubscribeEvent
+	public static void onClientTick(TickEvent.ClientTickEvent event) {
+		if (event.phase == TickEvent.Phase.END) {
+			SentinelaClient.tick(Minecraft.getInstance());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onRenderGui(RenderGuiEvent.Post event) {
+		HudRenderer.render(event.getGuiGraphics(), event.getPartialTick());
+	}
+
+	@SubscribeEvent
+	public static void onRenderLevelStage(RenderLevelStageEvent event) {
+		SkyRenderer.render(event);
+	}
+}

@@ -1,0 +1,38 @@
+
+name: Compilar Sentinela Incursao (Forge 1.20.1)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/3a486ce2-sentinela-incursao]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle 8.12
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Compilar mod Forge
+        working-directory: ./sentinela-forge-1.20.1
+        run: gradle build --no-daemon
+
+      - name: Disponibilizar arquivo JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sentinela-Incursao-Forge-1.20.1
+          path: sentinela-forge-1.20.1/build/libs/*.jar
+          if-no-files-found: error
