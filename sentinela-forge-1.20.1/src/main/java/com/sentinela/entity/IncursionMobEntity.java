@@ -43,7 +43,7 @@ public abstract class IncursionMobEntity extends PathfinderMob implements GeoEnt
 	@Override
 	public void tick() {
 		super.tick();
-		if (this.level().isClientSide && this.tickCount % 8 == 0) {
+		if (this.level().isClientSide && this.tickCount % 12 == 0) {
 			this.level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE,
 					getX(), getY() + getBbHeight() * .7, getZ(), 0, .015, 0);
 		}

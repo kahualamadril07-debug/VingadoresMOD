@@ -416,7 +416,7 @@ public final class PowerManager {
 				aura(p, total, level);
 			}
 
-			if (server.getTickCount() % 4 == 0) {
+			if (server.getTickCount() % 5 == 0) {
 				Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
 						new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding));
 			}

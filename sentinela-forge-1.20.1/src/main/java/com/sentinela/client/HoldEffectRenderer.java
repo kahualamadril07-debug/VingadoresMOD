@@ -35,11 +35,11 @@ final class HoldEffectRenderer {
 	private static final ResourceLocation RING = SentinelaMod.id("textures/environment/ring.png");
 
 	private static final float D0 = 3.0f;
-	private static final int AROUND = 32;
-	private static final int ALONG = 40;
-	private static final int RIBBONS = 6;
-	private static final int SAMPLES = 40;
-	private static final int GLOWS = 16;
+	private static final int AROUND = 24;
+	private static final int ALONG = 28;
+	private static final int RIBBONS = 5;
+	private static final int SAMPLES = 28;
+	private static final int GLOWS = 12;
 
 	private static final float NEAR_RADIUS = 9.0f;
 	private static final float THROAT_RADIUS = 3.2f;
