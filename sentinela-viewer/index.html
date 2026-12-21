@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinela Viewer — Modelos &amp; Efeitos</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>Sentinela<span> viewer</span></h1>
+      <nav id="tabs">
+        <button class="tab active" data-tab="modelos">🧍 Modelos</button>
+        <button class="tab" data-tab="efeitos">✨ Efeitos</button>
+        <button class="tab" data-tab="ceu">🌑 Céu</button>
+      </nav>
+
+      <section id="panel-modelos" class="panel active">
+        <label>Modelo</label>
+        <select id="sel-model"></select>
+        <label>Animação</label>
+        <select id="sel-anim"></select>
+        <div class="row">
+          <button id="btn-play">⏸ Pausar</button>
+          <button id="btn-restart">↺ Reiniciar</button>
+        </div>
+        <label>Velocidade <span id="speed-val">1.0×</span></label>
+        <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1" />
+        <div class="row">
+          <label class="check"><input type="checkbox" id="chk-glow" checked /> Glowmask</label>
+          <label class="check"><input type="checkbox" id="chk-grid" checked /> Grade</label>
+          <label class="check"><input type="checkbox" id="chk-rot" /> Girar câmera</label>
+        </div>
+        <p class="hint">Arraste para girar · scroll para zoom</p>
+        <div id="anim-list"></div>
+      </section>
+
+      <section id="panel-efeitos" class="panel">
+        <label>Efeito</label>
+        <select id="sel-fx"></select>
+        <label>Tamanho <span id="fx-size-val">1.0×</span></label>
+        <input id="fx-size" type="range" min="0.3" max="3" step="0.1" value="1" />
+        <label>Velocidade <span id="fx-speed-val">1.0×</span></label>
+        <input id="fx-speed" type="range" min="0.1" max="3" step="0.1" value="1" />
+        <div class="row">
+          <button id="btn-fx-replay">▶ Repetir</button>
+          <label class="check"><input type="checkbox" id="chk-fx-loop" checked /> Loop</label>
+        </div>
+        <p class="hint" id="fx-desc"></p>
+      </section>
+
+      <section id="panel-ceu" class="panel">
+        <label>Presets do céu</label>
+        <select id="sel-sky">
+          <option value="incursao">Invasão (vermelho Total)</option>
+          <option value="crepusculo">Crepúsculo da Terra 2</option>
+          <option value="vazio">Vazio estelar</option>
+        </select>
+        <label>Intensidade da névoa <span id="fog-val">0.5</span></label>
+        <input id="fog" type="range" min="0" max="1" step="0.05" value="0.5" />
+        <label>Estrelas <span id="stars-val">1.0×</span></label>
+        <input id="stars" type="range" min="0" max="2" step="0.1" value="1" />
+        <div class="row">
+          <label class="check"><input type="checkbox" id="chk-planet" checked /> Terra 2</label>
+          <label class="check"><input type="checkbox" id="chk-sky-rot" checked /> Órbita lenta</label>
+        </div>
+        <p class="hint">O céu é procedural + texturas reais do mod (terra2, terra2_fire, streak).</p>
+      </section>
+    </aside>
+    <main id="viewport">
+      <div id="loading">carregando…</div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
