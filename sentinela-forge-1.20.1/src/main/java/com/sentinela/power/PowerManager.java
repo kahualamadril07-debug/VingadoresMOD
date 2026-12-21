@@ -76,6 +76,38 @@ public final class PowerManager {
 				new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding));
 	}
 
+	// ------------------------------------------------- persistencia (relogar/reiniciar)
+
+	/** Carrega energia/voo salvos do jogador. Chamado no login ANTES do syncAbilities. */
+	public static void loadFrom(ServerPlayer player) {
+		net.minecraft.nbt.CompoundTag tag = player.getPersistentData().getCompound("sentinela_power");
+		if (tag.contains("energy", 99)) {
+			PowerState s = get(player);
+			s.energy = Math.max(0.0f, Math.min(Config.ENERGY_MAX, tag.getFloat("energy")));
+			s.flight = tag.getBoolean("flight");
+		}
+	}
+
+	/** Salva energia/voo no jogador (logout, autosave e clone). */
+	public static void saveTo(ServerPlayer player) {
+		PowerState s = get(player);
+		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+		tag.putFloat("energy", s.energy);
+		tag.putBoolean("flight", s.flight);
+		player.getPersistentData().put("sentinela_power", tag);
+	}
+
+	/** No respawn: copia os dados salvos e zera estados temporarios. */
+	public static void copyOnClone(net.minecraft.world.entity.player.Player oldPlayer, net.minecraft.world.entity.player.Player newPlayer) {
+		if (oldPlayer.getPersistentData().contains("sentinela_power", 10)) {
+			newPlayer.getPersistentData().put("sentinela_power",
+					oldPlayer.getPersistentData().getCompound("sentinela_power").copy());
+		}
+		PowerState s = get((ServerPlayer) newPlayer);
+		s.holding = false;
+		s.shieldTicks = 0;
+	}
+
 	/**
 	 * Chamado quando o jogador entra: se o estado novo diz que ele nao esta voando,
 	 * desliga o voo do jogo (evita "voo fantasma" salvo da sessao anterior).
@@ -314,6 +346,11 @@ public final class PowerManager {
 	// ---------------------------------------------------- segurar a Terra 2
 
 	private static void startHold(ServerPlayer p, PowerState s) {
+		// So no Overworld: sem se esconder no Espaco para empurrar a Terra 2 de gratis.
+		if (p.serverLevel().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+			p.displayClientMessage(Component.translatable("msg.sentinela.hold_only_overworld"), true);
+			return;
+		}
 		if (!IncursionManager.isActive()) {
 			p.displayClientMessage(Component.translatable("msg.sentinela.no_incursion"), true);
 			return;
@@ -335,6 +372,10 @@ public final class PowerManager {
 
 	private static void tickHold(ServerPlayer p, PowerState s, ServerLevel level) {
 		if (!s.holding) {
+			return;
+		}
+		// Fora do Overworld o empurrao pausa (anti-exploit), mas segurar continua.
+		if (p.serverLevel().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
 			return;
 		}
 		boolean total = s.totalTicks > 0;

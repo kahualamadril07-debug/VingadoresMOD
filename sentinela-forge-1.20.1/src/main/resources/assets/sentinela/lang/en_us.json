@@ -45,5 +45,6 @@
   "screen.sentinela.template_slot": "TEMPLATE SLOT",
   "screen.sentinela.template_no_heroes": "No hero implemented yet",
   "screen.sentinela.template_continue": "Continue without hero",
-  "screen.sentinela.template_crafter_soon": "Helmet Crafter (coming soon)"
+  "screen.sentinela.template_crafter_soon": "Helmet Crafter (coming soon)",
+  "msg.sentinela.hold_only_overworld": "Holding Terra 2 only works in the Overworld"
 }

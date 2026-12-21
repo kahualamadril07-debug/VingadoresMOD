@@ -22,6 +22,8 @@ public final class HeroTemplateCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("herotemplate")
+				// So OP/criador pode usar (mesma trava do /incursao).
+				.requires(source -> source.hasPermission(2))
 				.then(Commands.literal("menu").executes(ctx -> {
 					ServerPlayer player;
 					try {

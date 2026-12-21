@@ -89,6 +89,11 @@ public class MissileEntity extends Projectile implements GeoEntity {
 		nbt.putBoolean("Returned", isReturned());
 		nbt.putInt("Life", life);
 		nbt.putInt("ReturnedAge", returnedAge);
+		// Velocidade explicita: sem restaurar o movimento o missil fica CONGELADO
+		// no ar apos reiniciar o servidor (ele nao tem gravidade para cair sozinho).
+		nbt.putDouble("VX", this.getDeltaMovement().x);
+		nbt.putDouble("VY", this.getDeltaMovement().y);
+		nbt.putDouble("VZ", this.getDeltaMovement().z);
 	}
 
 	@Override
@@ -97,6 +102,10 @@ public class MissileEntity extends Projectile implements GeoEntity {
 		this.entityData.set(RETURNED, nbt.getBoolean("Returned"));
 		this.life = nbt.getInt("Life");
 		this.returnedAge = nbt.getInt("ReturnedAge");
+		if (nbt.contains("VX", 99)) {
+			this.setDeltaMovement(new Vec3(nbt.getDouble("VX"), nbt.getDouble("VY"), nbt.getDouble("VZ")));
+			this.hasImpulse = true;
+		}
 	}
 
 	@Override

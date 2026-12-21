@@ -64,6 +64,8 @@ public class SentinelaMod {
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerRespawn);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerChangedDimension);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onEquipmentChange);
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerSave);
+		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerStarted);
 	}
 
 	private static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
@@ -94,6 +96,8 @@ public class SentinelaMod {
 	private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			IncursionManager.syncTo(player);
+			// Carrega energia/voo salvos ANTES de sincronizar (sem recarga gratis ao relogar).
+			PowerManager.loadFrom(player);
 			// Garante que o voo salvo de uma sessao anterior nao fique "fantasma":
 			// se o estado novo diz que nao esta voando, desliga o voo do jogo.
 			PowerManager.syncAbilities(player);
@@ -110,8 +114,21 @@ public class SentinelaMod {
 
 	private static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
+			PowerManager.saveTo(player);
 			PowerManager.remove(player.getUUID());
 		}
+	}
+
+	/** Autosave do jogador: energia/voo sempre gravados (nunca "recarga gratis" ao relogar). */
+	private static void onPlayerSave(PlayerEvent.Save event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PowerManager.saveTo(player);
+		}
+	}
+
+	/** Ao ligar o servidor: restaura a incursao que estava em andamento. */
+	private static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+		IncursionManager.restore(event.getServer());
 	}
 
 	private static void onServerStopped(ServerStoppedEvent event) {
@@ -131,6 +148,7 @@ public class SentinelaMod {
 	private static void onPlayerClone(PlayerEvent.Clone event) {
 		if (event.getOriginal() != null && event.getEntity() != null) {
 			PlayerHeroData.copyOnClone(event.getOriginal(), event.getEntity());
+			PowerManager.copyOnClone(event.getOriginal(), event.getEntity());
 		}
 		if (event.getEntity() instanceof ServerPlayer player) {
 			PowerManager.onPlayerRespawn(player);

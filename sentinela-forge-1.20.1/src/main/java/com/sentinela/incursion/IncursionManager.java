@@ -87,6 +87,7 @@ public final class IncursionManager {
 		title(server, Component.translatable("msg.sentinela.incursion_start"), Component.translatable("msg.sentinela.incursion_start_sub"));
 		playAll(server, SoundEvents.WITHER_SPAWN, 0.6f);
 		syncAll(server);
+		saveState(server);
 	}
 
 	public static void cancel(MinecraftServer server) {
@@ -104,6 +105,7 @@ public final class IncursionManager {
 		// acima do limiar de vitoria (antes, /incursao set 0 vencia instantaneamente).
 		closeness = Mth.clamp(value, Config.VICTORY_CLOSENESS + 0.01f, 1.0f);
 		syncAll(server);
+		saveState(server);
 	}
 
 	/** Empurra a Terra 2 para longe (valor positivo = recua). */
@@ -153,6 +155,9 @@ public final class IncursionManager {
 
 		if (tick % 10 == 0) {
 			syncAll(server);
+		}
+		if (tick % 100 == 0) {
+			saveState(server);
 		}
 
 		if (closeness >= 1.0f) {
@@ -282,6 +287,7 @@ public final class IncursionManager {
 		// Limpa os inimigos/misseis da incursao: antes eles ficavam para sempre no mundo.
 		cleanupEntities(server);
 		syncAll(server);
+		saveState(server);
 	}
 
 	private static void cleanupEntities(MinecraftServer server) {
@@ -302,6 +308,36 @@ public final class IncursionManager {
 	public static void syncTo(ServerPlayer player) {
 		Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
 				new IncursionSyncPayload(active, closeness, phase));
+	}
+
+	// ------------------------------------------------- persistencia em disco
+
+	private static IncursionSavedData data(MinecraftServer server) {
+		return server.overworld().getDataStorage()
+				.computeIfAbsent(IncursionSavedData::load, IncursionSavedData::new, "sentinela_incursion");
+	}
+
+	/** Grava o estado atual da incursao no disco (sobrevive a reinicio do servidor). */
+	public static void saveState(MinecraftServer server) {
+		IncursionSavedData d = data(server);
+		d.active = active;
+		d.closeness = closeness;
+		d.phase = phase;
+		d.maxPhase = maxPhase;
+		d.tick = tick;
+		d.missileTimer = missileTimer;
+		d.setDirty();
+	}
+
+	/** Chamado ao ligar o servidor: restaura a incursao que estava em andamento. */
+	public static void restore(MinecraftServer server) {
+		IncursionSavedData d = data(server);
+		active = d.active;
+		closeness = d.closeness;
+		phase = d.phase;
+		maxPhase = d.maxPhase;
+		tick = d.tick;
+		missileTimer = d.missileTimer;
 	}
 
 	private static void syncAll(MinecraftServer server) {

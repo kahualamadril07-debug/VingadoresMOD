@@ -72,6 +72,15 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
+    // Garante o refmap do mixin dentro do jar em builds LOCAIS tambem
+    // (antes so o CI injetava a mao; sem refmap a pose de voo some em producao).
+    from(provider {
+        def refmaps = fileTree(dir: layout.buildDirectory.get().asFile, include: "**/${mod_id}.refmap.json").files
+        return refmaps.collect { it.parentFile }.unique()
+    }) {
+        include "${mod_id}.refmap.json"
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
     manifest {
         attributes([
                 'Specification-Title'   : mod_id,

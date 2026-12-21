@@ -45,5 +45,6 @@
   "screen.sentinela.template_slot": "SLOT TEMPLATE",
   "screen.sentinela.template_no_heroes": "Nenhum herói implementado ainda",
   "screen.sentinela.template_continue": "Continuar sem herói",
-  "screen.sentinela.template_crafter_soon": "Criador de Capacetes (em breve)"
+  "screen.sentinela.template_crafter_soon": "Criador de Capacetes (em breve)",
+  "msg.sentinela.hold_only_overworld": "Segurar a Terra 2 só funciona no Overworld"
 }
