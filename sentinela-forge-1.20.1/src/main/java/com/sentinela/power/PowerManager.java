@@ -573,7 +573,7 @@ public final class PowerManager {
 
 			if (server.getTickCount() % 5 == 0) {
 				Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
-						new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding));
+						new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding, s.speed, s.shieldTicks));
 			}
 			// Autosave a cada 10s: energia/voo nunca viram "recarga gratis" ao relogar.
 			if (server.getTickCount() % 200 == 0) {
