@@ -34,7 +34,7 @@ public final class IncursionCommand {
 						p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.sentinela.espaco_volta"), true);
 					} else {
 						net.minecraft.server.level.ServerLevel esp = server.getLevel(
-								new net.minecraft.resources.ResourceLocation("sentinela", "espaco"));
+								net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation("sentinela", "espaco")));
 						if (esp != null) {
 							p.teleportTo(esp, 0.5, 120, 0.5, p.getYRot(), p.getXRot());
 							p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.sentinela.espaco_ida"), true);
