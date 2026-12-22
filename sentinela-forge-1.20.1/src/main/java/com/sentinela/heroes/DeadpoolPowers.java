@@ -101,6 +101,11 @@ public final class DeadpoolPowers {
 		}
 	}
 
+	/** Limpa o estado do jogador no logout (sem vazamento de memória entre sessões). */
+	public static void remove(java.util.UUID playerId) {
+		STATES.remove(playerId);
+	}
+
 	// ------------------------------------------------------------- passiva + ticks
 
 	/** Tick principal (chamado do PowerManager.tick quando o capacete é do Deadpool). */

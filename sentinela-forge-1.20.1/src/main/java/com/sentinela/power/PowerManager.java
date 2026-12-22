@@ -53,6 +53,7 @@ public final class PowerManager {
 	}
 
 	public static void remove(UUID id) {
+		com.sentinela.heroes.DeadpoolPowers.remove(id);
 		STATES.remove(id);
 	}
 
