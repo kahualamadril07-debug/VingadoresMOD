@@ -68,5 +68,9 @@
   "msg.sentinela.raio_fim": "Beam overheated! Recharging...",
   "msg.sentinela.sem_energia": "No energy!",
   "msg.sentinela.energia_baixa": "Low energy!",
-  "msg.sentinela.raio_ativo": "Beam active!"
+  "msg.sentinela.raio_ativo": "Beam active!",
+  "key.sentinela.speed": "Super Speed",
+  "key.sentinela.punch": "Charged Punch (hold)",
+  "msg.sentinela.velocidade_on": "SUPER SPEED!",
+  "msg.sentinela.velocidade_off": "Normal speed"
 }

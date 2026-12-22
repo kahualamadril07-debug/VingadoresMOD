@@ -75,7 +75,7 @@ public final class PowerManager {
 	public static void syncState(ServerPlayer player) {
 		PowerState s = get(player);
 		Payloads.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
-				new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding));
+				new PowerSyncPayload(s.energy, s.flight, s.totalTicks, s.holding, s.speed, s.shieldTicks));
 	}
 
 	// ------------------------------------------------- persistencia (relogar/reiniciar)
@@ -142,6 +142,9 @@ public final class PowerManager {
 			case ActionPayload.NOVA_DASH -> novaDash(player, s);
 			case ActionPayload.RAIO_START -> com.sentinela.power.RaioBeam.start(player);
 			case ActionPayload.RAIO_STOP -> com.sentinela.power.RaioBeam.stop(player);
+			case ActionPayload.SPEED_TOGGLE -> toggleSpeed(player, s);
+			case ActionPayload.PUNCH_START -> s.charging = true;
+			case ActionPayload.PUNCH_STOP -> doPunch(player, s);
 			default -> { }
 		}
 	}
@@ -295,6 +298,7 @@ public final class PowerManager {
 	// ---------------------------------------------------------- modo total
 
 	private static void startTotal(ServerPlayer p, PowerState s) {
+		if (!gastar(p, s, 25.0f)) return;
 		if (s.totalTicks > 0) {
 			return;
 		}
@@ -320,6 +324,73 @@ public final class PowerManager {
 			e.hasImpulse = true;
 		}
 		p.displayClientMessage(Component.translatable("msg.sentinela.total_start"), true);
+	}
+
+	private static final net.minecraft.world.entity.ai.attributes.AttributeModifier SPEED_MOD =
+			new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+					java.util.UUID.fromString("9f1c1d5e-5a4e-4f7a-9d2b-6c8e0a1b3c7d"),
+					"sentinela_speed", 3.2,
+					net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION);
+
+	private static void toggleSpeed(ServerPlayer p, PowerState s) {
+		s.speed = !s.speed;
+		var attr = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+		if (s.speed) {
+			if (!gastar(p, s, 10.0f)) {
+				s.speed = false;
+				return;
+			}
+			attr.addTransientModifier(SPEED_MOD);
+			p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
+					SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 0.5f, 1.5f);
+			p.displayClientMessage(Component.translatable("msg.sentinela.velocidade_on"), true);
+		} else {
+			attr.removeModifier(SPEED_MOD);
+			p.displayClientMessage(Component.translatable("msg.sentinela.velocidade_off"), true);
+		}
+		syncState(p);
+	}
+
+	private static void doPunch(ServerPlayer p, PowerState s) {
+		int charge = s.punchCharge;
+		s.punchCharge = 0;
+		s.charging = false;
+		float k = Math.min(1.0f, charge / 60.0f);
+		if (!gastar(p, s, 12.0f + 10.0f * k)) {
+			return;
+		}
+		net.minecraft.world.phys.Vec3 look = p.getViewVector(1.0f);
+		net.minecraft.world.phys.Vec3 from = p.getEyePosition();
+		LivingEntity target = null;
+		double best = 4.5;
+		for (Entity e : p.level().getEntities(p, p.getBoundingBox().inflate(5), e2 -> e2 instanceof LivingEntity)) {
+			net.minecraft.world.phys.Vec3 d = e.position().add(0, e.getBbHeight() / 2.0, 0).subtract(from);
+			double dist = d.length();
+			if (dist > 0.1 && dist < best && d.normalize().dot(look) > 0.72) {
+				best = dist;
+				target = (LivingEntity) e;
+			}
+		}
+		ServerLevel level = p.serverLevel();
+		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
+				SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0f, 0.7f);
+		if (target != null) {
+			target.hurt(p.damageSources().playerAttack(p), 8.0f + 26.0f * k);
+			target.knockback(1.2 + 5.5 * k, target.getX() - p.getX(), target.getZ() - p.getZ());
+			target.setDeltaMovement(target.getDeltaMovement().add(0, 0.45 + 0.85 * k, 0));
+			level.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 1.0, target.getZ(), 1, 0, 0, 0, 0);
+			for (int i = 0; i < 16 + (int) (20 * k); i++) {
+				double a = 2 * Math.PI * i / (16 + 20 * k);
+				level.sendParticles(GOLD,
+						target.getX() + Math.cos(a) * (1.2 + 2.5 * k),
+						target.getY() + 0.3,
+						target.getZ() + Math.sin(a) * (1.2 + 2.5 * k),
+						1, 0.05, 0.05, 0.05, 0.15);
+			}
+			level.playSound(null, target.getX(), target.getY(), target.getZ(),
+					SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.8f, 0.6f);
+		}
+		syncState(p);
 	}
 
 	private static boolean gastar(ServerPlayer p, PowerState s, float custo) {
@@ -448,6 +519,17 @@ public final class PowerManager {
 			// Regeneracao do Sentinela.
 			if (p.tickCount % 40 == 0 && p.getHealth() < p.getMaxHealth()) {
 				p.heal(1.0f);
+			}
+			// Super velocidade: drena energia; sem energia desliga.
+			if (s.speed) {
+				s.energy = Math.max(0.0f, s.energy - 0.5f);
+				if (s.energy <= 0.0f) {
+					toggleSpeed(p, s);
+				}
+			}
+			// Carga do soco.
+			if (s.charging && s.punchCharge < 60) {
+				s.punchCharge++;
 			}
 
 			if (s.returnCooldown > 0) s.returnCooldown--;

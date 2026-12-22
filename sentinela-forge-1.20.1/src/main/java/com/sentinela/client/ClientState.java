@@ -12,6 +12,8 @@ public final class ClientState {
 	public static boolean flight;
 	public static int totalTicks;
 	public static boolean holding;
+	public static boolean speed;
+	public static int shieldTicks;
 
 	// suavizados
 	/** Proximidade "desenhada": sobe/desce devagar, entao a Terra 2 recua suavemente na vitoria. */

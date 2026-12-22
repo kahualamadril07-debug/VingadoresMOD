@@ -68,5 +68,9 @@
   "msg.sentinela.raio_fim": "Raio superaqueceu! Recarregando...",
   "msg.sentinela.sem_energia": "Sem energia!",
   "msg.sentinela.energia_baixa": "Energia baixa!",
-  "msg.sentinela.raio_ativo": "Raio ativo!"
+  "msg.sentinela.raio_ativo": "Raio ativo!",
+  "key.sentinela.speed": "Super Velocidade",
+  "key.sentinela.punch": "Soco Carregado (segurar)",
+  "msg.sentinela.velocidade_on": "SUPER VELOCIDADE!",
+  "msg.sentinela.velocidade_off": "Velocidade normal"
 }

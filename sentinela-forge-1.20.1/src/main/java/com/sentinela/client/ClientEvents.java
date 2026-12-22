@@ -31,6 +31,13 @@ public final class ClientEvents {
 			event.setBlue(0.03f);
 			return;
 		}
+		// Poder Estelar: ceu/fogua brilham em dourado.
+		if (ClientState.totalTicks > 0 && net.minecraft.client.Minecraft.getInstance().level != null
+				&& net.minecraft.client.Minecraft.getInstance().level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+			event.setRed(event.getRed() + (1.00f - event.getRed()) * 0.25f);
+			event.setGreen(event.getGreen() + (0.92f - event.getGreen()) * 0.25f);
+			event.setBlue(event.getBlue() + (0.65f - event.getBlue()) * 0.25f);
+		}
 		float t = ClientState.display;
 		if (t <= 0.01f) {
 			return;
@@ -42,6 +49,15 @@ public final class ClientEvents {
 	}
 
 	@SubscribeEvent
+	public static void onComputeFov(net.minecraftforge.client.event.ViewportEvent.ComputeFov event) {
+		// Super velocidade: FOV aumenta correndo.
+		if (ClientState.speed && net.minecraft.client.Minecraft.getInstance().player != null
+				&& net.minecraft.client.Minecraft.getInstance().player.getDeltaMovement().horizontalDistance() > 0.18) {
+			event.setFOV(event.getFOV() * 1.22f);
+		}
+	}
+
+	@SubscribeEvent
 	public static void onRenderGui(RenderGuiEvent.Post event) {
 		HudRenderer.render(event.getGuiGraphics(), event.getPartialTick());
 	}
@@ -50,5 +66,6 @@ public final class ClientEvents {
 	public static void onRenderLevelStage(RenderLevelStageEvent event) {
 		SkyRenderer.render(event);
 		BeamRenderer.render(event);
+		ShieldRenderer.render(event);
 	}
 }

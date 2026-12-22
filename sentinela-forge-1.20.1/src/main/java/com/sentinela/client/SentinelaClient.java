@@ -42,6 +42,8 @@ public class SentinelaClient {
 	private static KeyMapping totalKey;
 	private static KeyMapping holdKey;
 	private static KeyMapping raioKey;
+	private static KeyMapping speedKey;
+	private static KeyMapping punchKey;
 	private static KeyMapping blastKey;
 	private static KeyMapping shieldKey;
 	private static KeyMapping dashKey;
@@ -79,6 +81,8 @@ public class SentinelaClient {
 	public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
 		flightKey = new KeyMapping("key.sentinela.flight", GLFW.GLFW_KEY_G, CATEGORY);
 		raioKey = new KeyMapping("key.sentinela.raio", GLFW.GLFW_KEY_X, CATEGORY);
+		speedKey = new KeyMapping("key.sentinela.speed", GLFW.GLFW_KEY_N, CATEGORY);
+		punchKey = new KeyMapping("key.sentinela.punch", GLFW.GLFW_KEY_Z, CATEGORY);
 		returnKey = new KeyMapping("key.sentinela.return_missile", GLFW.GLFW_KEY_V, CATEGORY);
 		totalKey = new KeyMapping("key.sentinela.total_mode", GLFW.GLFW_KEY_B, CATEGORY);
 		blastKey = new KeyMapping("key.sentinela.energy_blast", GLFW.GLFW_KEY_R, CATEGORY);
@@ -131,6 +135,16 @@ public class SentinelaClient {
 			com.sentinela.client.BeamRenderer.localCasting = raioDown;
 			send(raioDown ? ActionPayload.RAIO_START : ActionPayload.RAIO_STOP);
 		}
+		while (speedKey.consumeClick()) {
+			send(ActionPayload.SPEED_TOGGLE);
+			AbilityHud.trigger('N', 1);
+		}
+		boolean punchDown = punchKey.isDown() && client.screen == null;
+		if (punchDown != AbilityHud.punchHeld) {
+			AbilityHud.punchHeld = punchDown;
+			send(punchDown ? ActionPayload.PUNCH_START : ActionPayload.PUNCH_STOP);
+		}
+		AbilityHud.punchCharge = punchDown ? Math.min(60, AbilityHud.punchCharge + 1) : 0;
 		boolean down = holdKey.isDown() && client.screen == null;
 		if (down != holdSent) {
 			holdSent = down;

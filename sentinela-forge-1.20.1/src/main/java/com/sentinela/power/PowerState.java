@@ -14,4 +14,7 @@ public class PowerState {
 	public int shieldCooldown;
 	public int dashCooldown;
 	public int shieldTicks;
+	public boolean speed;
+	public boolean charging;
+	public int punchCharge;
 }

@@ -25,6 +25,14 @@ public final class AbilityHud {
 	private static long lastAlertMs;
 	private static boolean wasCasting;
 
+	public static boolean punchHeld;
+	public static int punchCharge;
+	private static int flashT;
+
+	public static void flash(int frames) {
+		flashT = Math.max(flashT, frames);
+	}
+
 	public static void trigger(char key, int seconds) {
 		CD.put(key, seconds * 20);
 		CD_MAX.put(key, seconds * 20);
@@ -56,8 +64,12 @@ public final class AbilityHud {
 		}
 
 		int w = ctx.guiWidth(), h = ctx.guiHeight();
+		if (flashT > 0) {
+			ctx.fill(0, 0, w, h, ((int) (flashT / 14.0f * 170) << 24) | 0xFFF4D890);
+			flashT--;
+		}
 		// fila de icones: X R F C B H
-		char[] keys = {'X', 'R', 'F', 'C', 'B', 'H'};
+		char[] keys = {'X', 'R', 'F', 'C', 'B', 'H', 'N', 'Z'};
 		int size = 16, gap = 3;
 		int total = keys.length * (size + gap) - gap;
 		int x0 = w / 2 - total / 2, y0 = h - 22;
@@ -85,6 +97,11 @@ public final class AbilityHud {
 			}
 		}
 		wasCasting = BeamRenderer.localCasting;
+		if (punchHeld && punchCharge > 4) {
+			float c2 = Math.min(1.0f, punchCharge / 60.0f);
+			int bw2 = total;
+			ctx.fill(w / 2 - bw2 / 2, y0 - 6, w / 2 - bw2 / 2 + (int) (bw2 * c2), y0 - 3, 0xFFFF6030);
+		}
 		// alertas flutuantes
 		int ay = h / 2 - 60;
 		for (String s : ALERTS) {

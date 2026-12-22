@@ -25,6 +25,7 @@ public final class FlightTrailFx {
 	private FlightTrailFx() {}
 
 	private static boolean wasFlying;
+	private static boolean wasTotal;
 
 	@SubscribeEvent
 	public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -40,7 +41,31 @@ public final class FlightTrailFx {
 		boolean suit = p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof TemplateHelmetItem;
 		boolean flying = p.getAbilities().flying;
 		if (!suit) {
-			wasFlying = flying;
+			// Super velocidade: rastro + vento.
+		if (ClientState.speed && p.tickCount % 2 == 0 && p.getDeltaMovement().horizontalDistance() > 0.22) {
+			Vec3 back = p.getDeltaMovement().scale(-1.4);
+			mc.level.addParticle(ModParticles.FX_GLOW.get(),
+					p.getX() + back.x, p.getY() + 0.4 + back.y, p.getZ() + back.z, 0, 0, 0);
+			if (p.tickCount % 40 == 0) {
+				p.playSound(net.minecraft.sounds.SoundEvents.ELYTRA_FLYING, 0.35f, 1.7f);
+			}
+		}
+		// Poder Estelar: aura dourada subindo + flash na ativacao.
+		boolean total = ClientState.totalTicks > 0;
+		if (total) {
+			if (!wasTotal) {
+				AbilityHud.flash(14);
+				p.playSound(net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.15f);
+			}
+			if (p.tickCount % 2 == 0) {
+				double a = (p.tickCount % 12) / 12.0 * Math.PI * 2;
+				mc.level.addParticle(ModParticles.FX_GLOW.get(),
+						p.getX() + Math.cos(a) * 0.8, p.getY() + (p.tickCount % 10) * 0.22, p.getZ() + Math.sin(a) * 0.8,
+						0, 0.05, 0);
+			}
+		}
+		wasTotal = total;
+		wasFlying = flying;
 			return;
 		}
 
