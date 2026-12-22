@@ -27,7 +27,7 @@ import java.util.UUID;
  *  - no Espaco, voar alem de Y=330 te traz de volta ao Overworld (reentrada).
  * Chega com queda lenta nos dois sentidos. Cooldown de 5s.
  */
-@Mod.EventBusSubscriber(modid = SentinelaMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = SentinelaMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SpaceTravel {
 	private SpaceTravel() {}
 
