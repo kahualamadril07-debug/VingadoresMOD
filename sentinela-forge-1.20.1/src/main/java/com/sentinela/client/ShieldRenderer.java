@@ -32,7 +32,7 @@ public final class ShieldRenderer {
 		float pt = event.getPartialTick();
 		Vec3 pos = mc.player.getPosition(pt).add(0, mc.player.getBbHeight() * 0.5, 0);
 		float rot = (ClientState.time + pt) * 0.02f;
-		float pulse = 0.12f + 0.05f * (float) Math.sin((ClientState.time + pt) * 0.15f);
+		float pulse = 0.07f + 0.03f * (float) Math.sin((ClientState.time + pt) * 0.15f);
 
 		RenderSystem.enableBlend();
 		RenderSystem.depthMask(false);
@@ -41,6 +41,7 @@ public final class ShieldRenderer {
 				com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
 		RenderSystem.setShader(GameRenderer::getPositionColorShader);
 
+		CamView view = new CamView(event);
 		BufferBuilder buf = Tesselator.getInstance().getBuilder();
 		buf.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
 		float cosR = (float) Math.cos(rot), sinR = (float) Math.sin(rot);
@@ -49,7 +50,7 @@ public final class ShieldRenderer {
 			for (int ix = 0; ix < SEG; ix++) {
 				double u0 = 2 * Math.PI * ix / SEG, u1 = 2 * Math.PI * (ix + 1) / SEG;
 				float[] p00 = pt(u0, v0), p10 = pt(u1, v0), p11 = pt(u1, v1), p01 = pt(u0, v1);
-				quad(buf, pos, cosR, sinR, p00, p10, p11, p01, pulse);
+				quad(view, buf, pos, cosR, sinR, p00, p10, p11, p01, pulse);
 			}
 		}
 		BufferUploader.drawWithShader(buf.end());
@@ -64,25 +65,25 @@ public final class ShieldRenderer {
 		return new float[]{(float) (Math.sin(v) * Math.cos(u)), (float) Math.cos(v), (float) (Math.sin(v) * Math.sin(u))};
 	}
 
-	private static void quad(BufferBuilder buf, Vec3 c, float cosR, float sinR,
+	private static void quad(CamView view, BufferBuilder buf, Vec3 c, float cosR, float sinR,
 			float[] a, float[] b, float[] d, float[] e, float alpha) {
-		tri(buf, c, cosR, sinR, a, b, d, alpha);
-		tri(buf, c, cosR, sinR, a, d, e, alpha);
+		tri(view, buf, c, cosR, sinR, a, b, d, alpha);
+		tri(view, buf, c, cosR, sinR, a, d, e, alpha);
 	}
 
-	private static void tri(BufferBuilder buf, Vec3 c, float cosR, float sinR,
+	private static void tri(CamView view, BufferBuilder buf, Vec3 c, float cosR, float sinR,
 			float[] a, float[] b, float[] d, float alpha) {
-		v(buf, c, cosR, sinR, a, alpha);
-		v(buf, c, cosR, sinR, b, alpha);
-		v(buf, c, cosR, sinR, d, alpha);
+		v(view, buf, c, cosR, sinR, a, alpha);
+		v(view, buf, c, cosR, sinR, b, alpha);
+		v(view, buf, c, cosR, sinR, d, alpha);
 	}
 
-	private static void v(BufferBuilder buf, Vec3 c, float cosR, float sinR, float[] n, float alpha) {
+	private static void v(CamView view, BufferBuilder buf, Vec3 c, float cosR, float sinR, float[] n, float alpha) {
 		float rx = n[0] * cosR + n[2] * sinR, rz = -n[0] * sinR + n[2] * cosR;
 		// brilho nas bordas: mais forte onde a normal aponta de lado
 		float edge = 0.45f + 0.55f * (1.0f - Math.abs(n[1]));
 		float r = 0.95f * edge, g = 0.82f * edge, b = 0.35f * edge;
-		buf.vertex(c.x + rx * 1.18f, c.y + n[1] * 1.18f, c.z + rz * 1.18f)
+		buf.vertex(view.mat, c.x + rx * 1.18f, c.y + n[1] * 1.18f, c.z + rz * 1.18f)
 				.color(r, g, b, alpha).endVertex();
 	}
 }

@@ -54,7 +54,7 @@ public final class FlightTrailFx {
 		boolean total = ClientState.totalTicks > 0;
 		if (total) {
 			if (!wasTotal) {
-				AbilityHud.flash(14);
+				AbilityHud.flash(8);
 				p.playSound(net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.15f);
 			}
 			if (p.tickCount % 2 == 0) {

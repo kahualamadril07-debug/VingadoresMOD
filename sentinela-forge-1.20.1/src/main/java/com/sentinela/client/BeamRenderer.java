@@ -61,6 +61,7 @@ public final class BeamRenderer {
 		RenderSystem.disableCull();
 		RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
 
+		CamView view = new CamView(event);
 		// eixo do feixe
 		Vector3f a = new Vector3f((float) eye.x, (float) eye.y, (float) eye.z);
 		Vector3f b = new Vector3f((float) end.x, (float) end.y, (float) end.z);
@@ -77,13 +78,13 @@ public final class BeamRenderer {
 
 			float charge = charge();
 			// brilho externo (largo, fraco)
-			quadPair(buf, a, b, side1, side2, 0.30f + charge * 0.28f, 1.0f, 0.80f, 0.22f, 0.16f);
+			quadPair(buf, view.mat, a, b, side1, side2, 0.30f + charge * 0.28f, 1.0f, 0.80f, 0.22f, 0.16f);
 			// nucleo (fino, branco-ouro)
-			quadPair(buf, a, b, side1, side2, 0.075f + charge * 0.09f, 1.0f, 0.97f, 0.85f, 0.72f);
+			quadPair(buf, view.mat, a, b, side1, side2, 0.075f + charge * 0.09f, 1.0f, 0.97f, 0.85f, 0.72f);
 
 			// orbe de impacto
-			orb(buf, b, 0.42f, 1.0f, 0.88f, 0.35f, 0.45f);
-			orb(buf, b, 0.16f, 1.0f, 1.0f, 0.95f, 0.9f);
+			orb(buf, view.mat, b, 0.42f, 1.0f, 0.88f, 0.35f, 0.45f);
+			orb(buf, view.mat, b, 0.16f, 1.0f, 1.0f, 0.95f, 0.9f);
 		}
 
 		RenderSystem.defaultBlendFunc();
@@ -93,16 +94,16 @@ public final class BeamRenderer {
 	}
 
 	/** Duas quads cruzadas (X) ao longo do feixe. */
-	private static void quadPair(BufferBuilder buf, Vector3f a, Vector3f b,
+	private static void quadPair(BufferBuilder buf, org.joml.Matrix4f mat, Vector3f a, Vector3f b,
 			Vector3f s1, Vector3f s2, float w, float r, float g, float bl, float alpha) {
 		RenderSystem.setShader(GameRenderer::getPositionColorShader);
 		buf.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
-		quad(buf, a, b, s1, w, r, g, bl, alpha);
-		quad(buf, a, b, s2, w, r, g, bl, alpha);
+		quad(buf, mat, a, b, s1, w, r, g, bl, alpha);
+		quad(buf, mat, a, b, s2, w, r, g, bl, alpha);
 		BufferUploader.drawWithShader(buf.end());
 	}
 
-	private static void quad(BufferBuilder buf, Vector3f a, Vector3f b, Vector3f side, float w,
+	private static void quad(BufferBuilder buf, org.joml.Matrix4f mat, Vector3f a, Vector3f b, Vector3f side, float w,
 			float r, float g, float bl, float alpha) {
 		Vector3f o = new Vector3f(side).mul(w);
 		v(buf, new Vector3f(a).add(o), r, g, bl, alpha * 0.25f);
@@ -114,7 +115,7 @@ public final class BeamRenderer {
 	}
 
 	/** Orbe barato: quadricula em cruz menor no impacto. */
-	private static void orb(BufferBuilder buf, Vector3f c, float size,
+	private static void orb(BufferBuilder buf, org.joml.Matrix4f mat, Vector3f c, float size,
 			float r, float g, float bl, float alpha) {
 		RenderSystem.setShader(GameRenderer::getPositionColorShader);
 		buf.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
@@ -134,7 +135,7 @@ public final class BeamRenderer {
 		BufferUploader.drawWithShader(buf.end());
 	}
 
-	private static void v(BufferBuilder buf, Vector3f p, float r, float g, float b, float a) {
-		buf.vertex(p.x, p.y, p.z).color(r, g, b, a).endVertex();
+	private static void v(BufferBuilder buf, org.joml.Matrix4f mat, Vector3f p, float r, float g, float b, float a) {
+		buf.vertex(mat, p.x, p.y, p.z).color(r, g, b, a).endVertex();
 	}
 }

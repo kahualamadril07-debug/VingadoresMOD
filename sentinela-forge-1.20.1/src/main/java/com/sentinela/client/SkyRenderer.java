@@ -180,12 +180,12 @@ public final class SkyRenderer {
 				Vector3f q1 = ringPt(a1, r0, cosT, sinT).add(p);
 				Vector3f q2 = ringPt(a1, r1, cosT, sinT).add(p);
 				Vector3f q3 = ringPt(a0, r1, cosT, sinT).add(p);
-				vc(buf, q0, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
-				vc(buf, q1, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
-				vc(buf, q2, r, g, b, 0.8f);
-				vc(buf, q0, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
-				vc(buf, q2, r, g, b, 0.8f);
-				vc(buf, q3, r, g, b, 0.8f);
+				vc(view, buf, q0, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
+				vc(view, buf, q1, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
+				vc(view, buf, q2, r, g, b, 0.8f);
+				vc(view, buf, q0, r * 0.85f, g * 0.82f, b * 0.7f, 0.8f);
+				vc(view, buf, q2, r, g, b, 0.8f);
+				vc(view, buf, q3, r, g, b, 0.8f);
 			}
 		}
 		BufferUploader.drawWithShader(buf.end());
@@ -224,7 +224,7 @@ public final class SkyRenderer {
 				float hot = 0.85f + 0.15f * (float) Math.sin(rx * 8 + rz * 6 + rotY * 5);
 				cr = r * hot; cg = g * hot; cb = b * hot;
 			}
-			vc(buf, new Vector3f(
+			vc(view, buf, new Vector3f(
 					center.x + rx * radius,
 					center.y + ny * radius,
 					center.z + rz * radius), cr * lam, cg * lam, cb * lam, alpha);
@@ -232,8 +232,8 @@ public final class SkyRenderer {
 		BufferUploader.drawWithShader(buf.end());
 	}
 
-	private static void vc(BufferBuilder buf, Vector3f p, float r, float g, float b, float a) {
-		buf.vertex(p.x, p.y, p.z).color(r, g, b, a).endVertex();
+	private static void vc(CamView view, BufferBuilder buf, Vector3f p, float r, float g, float b, float a) {
+		buf.vertex(view.mat, p.x, p.y, p.z).color(r, g, b, a).endVertex();
 	}
 
 	private static Vector3f dirAt(float yawDeg, float pitchDeg) {

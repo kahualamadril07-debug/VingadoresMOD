@@ -43,6 +43,10 @@ public final class AbilityHud {
 		if (now - lastAlertMs < 2500 || ALERTS.contains(text)) {
 			return;
 		}
+		while (ALERTS.size() >= 2) {
+			ALERTS.remove(0);
+			ALERT_T.remove(0);
+		}
 		lastAlertMs = now;
 		ALERTS.add(text);
 		ALERT_T.add(80);
@@ -65,14 +69,14 @@ public final class AbilityHud {
 
 		int w = ctx.guiWidth(), h = ctx.guiHeight();
 		if (flashT > 0) {
-			ctx.fill(0, 0, w, h, ((int) (flashT / 14.0f * 170) << 24) | 0xFFF4D890);
+			ctx.fill(0, 0, w, h, ((int) (flashT / 8.0f * 80) << 24) | 0xFFF4D890);
 			flashT--;
 		}
 		// fila de icones: X R F C B H
 		char[] keys = {'X', 'R', 'F', 'C', 'B', 'H', 'N', 'Z'};
-		int size = 16, gap = 3;
+		int size = 14, gap = 3;
 		int total = keys.length * (size + gap) - gap;
-		int x0 = w / 2 - total / 2, y0 = h - 22;
+		int x0 = w / 2 - total / 2, y0 = h - 52;
 		for (char k : keys) {
 			boolean onCd = CD.containsKey(k);
 			int col = onCd ? 0x66404040 : 0x9920242C;
@@ -103,7 +107,7 @@ public final class AbilityHud {
 			ctx.fill(w / 2 - bw2 / 2, y0 - 6, w / 2 - bw2 / 2 + (int) (bw2 * c2), y0 - 3, 0xFFFF6030);
 		}
 		// alertas flutuantes
-		int ay = h / 2 - 60;
+		int ay = h / 2 - 90;
 		for (String s : ALERTS) {
 			ctx.drawCenteredString(mc.font, s, w / 2, ay, 0xFFFFD87A);
 			ay += 12;
@@ -111,7 +115,7 @@ public final class AbilityHud {
 		// velocidade
 		if (mc.player != null) {
 			double v = mc.player.getDeltaMovement().horizontalDistance() * 20.0;
-			ctx.drawString(mc.font, String.format("%.1f b/s", v), 6, h - 42, 0xFF9FD8FF);
+			ctx.drawString(mc.font, String.format("%.0f b/s", v), w - 42, 4, 0x999FD8FF);
 		}
 		// alerta de energia baixa
 		if (ClientState.energy < 20f) {
