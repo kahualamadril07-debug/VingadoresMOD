@@ -110,7 +110,7 @@ public final class RaioBeam {
 
 	private static void runBeam(ServerPlayer p, int ticks) {
 		ServerLevel level = p.serverLevel();
-		com.sentinela.power.PowerManager.PowerState ps = com.sentinela.power.PowerManager.get(p);
+		PowerState ps = PowerManager.get(p);
 		ps.energy = Math.max(0.0f, ps.energy - 1.5f);
 		if (ps.energy <= 0.0f) {
 			stop(p);
