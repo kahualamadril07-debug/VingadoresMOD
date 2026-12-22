@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinelão — Painel de Controle</title>
+<style>
+  :root { --bg:#12141c; --card:#1c2030; --line:#2c3145; --red:#e2231a; --gold:#f5c542; --ok:#4caf50; --txt:#e8eaf0; --dim:#9aa1b5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font-family:'Segoe UI',sans-serif; display:flex; min-height:100vh; }
+  nav { width:230px; background:#161926; border-right:1px solid var(--line); padding:22px 14px; position:sticky; top:0; height:100vh; }
+  nav h1 { font-size:19px; color:var(--red); margin-bottom:4px; }
+  nav .ver { font-size:11px; color:var(--dim); margin-bottom:22px; }
+  nav a { display:block; color:var(--dim); text-decoration:none; padding:10px 12px; border-radius:8px; margin:3px 0; font-size:14px; }
+  nav a:hover, nav a.ativo { background:var(--card); color:var(--gold); }
+  main { flex:1; padding:30px 38px; max-width:1100px; }
+  section { margin-bottom:42px; scroll-margin-top:20px; }
+  h2 { font-size:22px; margin-bottom:16px; color:var(--gold); }
+  .pills { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 26px; }
+  .pill { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 16px; font-size:13px; }
+  .pill b { color:var(--ok); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .card h3 { font-size:16px; margin-bottom:8px; color:var(--txt); }
+  .card p { font-size:13px; color:var(--dim); line-height:1.55; }
+  .stat { text-align:center; padding:22px 10px; }
+  .stat .num { font-size:32px; font-weight:700; color:var(--gold); }
+  .stat .lbl { font-size:12px; color:var(--dim); margin-top:6px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; }
+  th, td { padding:11px 14px; text-align:left; font-size:13px; border-bottom:1px solid var(--line); }
+  th { background:#22263a; color:var(--gold); font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  .tecla { display:inline-block; background:#2a2f45; border:1px solid #3a4160; border-radius:6px; padding:2px 10px; font-weight:700; color:var(--gold); }
+  img.render { width:100%; border-radius:10px; border:1px solid var(--line); background:#0e1016; }
+  .dois { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .badge { display:inline-block; font-size:11px; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  .badge.ferro { background:#5c1512; color:#ff9d92; }
+  .badge.verde { background:#123a20; color:#7ee2a0; }
+  a.link { color:var(--gold); }
+  .hero-img { width:100%; border-radius:12px; margin-bottom:12px; border:1px solid var(--line); }
+  footer { color:var(--dim); font-size:12px; padding:18px 0; border-top:1px solid var(--line); }
+  .passos li { margin:8px 0 8px 18px; color:var(--dim); font-size:13.5px; line-height:1.6; }
+</style>
+</head>
+<body>
+<nav>
+  <h1>🦸 Sentinelão</h1>
+  <div class="ver">Painel de Controle · v1.0 · Forge 1.20.1</div>
+  <a href="#visao" class="ativo">📊 Visão Geral</a>
+  <a href="#herois">🦸 Heróis</a>
+  <a href="#poderes">⚡ Poderes &amp; Teclas</a>
+  <a href="#modelos">🧊 Modelos 3D</a>
+  <a href="#assets">🎨 Skins &amp; Ícones</a>
+  <a href="#diagnostico">🩺 Diagnóstico</a>
+  <a href="#instalar">🚀 Instalar</a>
+</nav>
+<main>
+
+<section id="visao">
+  <h2>📊 Visão Geral</h2>
+  <div class="pills">
+    <div class="pill">Build: <b>✅ verde</b></div>
+    <div class="pill">Minecraft 1.20.1 · Forge 47.4</div>
+    <div class="pill">Java 17 · Gradle 8.12</div>
+    <div class="pill">2 heróis jogáveis</div>
+    <div class="pill">10 poderes + Modo Total</div>
+    <div class="pill">Incursão com fases, chefes e mísseis</div>
+  </div>
+  <div class="grid">
+    <div class="card stat"><div class="num">55</div><div class="lbl">arquivos Java auditados</div></div>
+    <div class="card stat"><div class="num">2</div><div class="lbl">ciclos de diagnóstico</div></div>
+    <div class="card stat"><div class="num">0</div><div class="lbl">bugs abertos</div></div>
+    <div class="card stat"><div class="num">1</div><div class="lbl">crash corrigido (raio × mísseis)</div></div>
+  </div>
+</section>
+
+<section id="herois">
+  <h2>🦸 Heróis</h2>
+  <div class="dois">
+    <div class="card">
+      <img class="hero-img" src="renders/sentinela.png" alt="Sentinela">
+      <h3>SENTINELA <span class="badge verde">original</span></h3>
+      <p>Herói original com skin enviada por você. Voo supersônico, raio carregável, escudo esférico,
+         investida, mísseis e o <b>Modo Total</b> (transformação com onda de choque).</p>
+    </div>
+    <div class="card">
+      <img class="hero-img" src="renders/homem_de_ferro.png" alt="Homem de Ferro">
+      <h3>HOMEM DE FERRO <span class="badge ferro">do Sind</span></h3>
+      <p>Skin <b>Mark 3 clássica</b> (vermelho/ouro) importada do datapack Sind, com faceplate desenhada,
+         peças 3D (foguetes, peitoral, canhões) e feixe <b>vermelho/ouro de repulsor</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="poderes">
+  <h2>⚡ Poderes &amp; Teclas</h2>
+  <table>
+    <tr><th>Tecla</th><th>Poder</th><th>Custo</th><th>Efeito</th></tr>
+    <tr><td><span class="tecla">G</span></td><td>Voo</td><td>0</td><td>Liga/desliga o voo supersônico (efeitos nos pés)</td></tr>
+    <tr><td><span class="tecla">X</span></td><td>Raio carregável</td><td>6/s</td><td>Feixe contínuo (segure) — vermelho/ouro com o Homem de Ferro</td></tr>
+    <tr><td><span class="tecla">R</span></td><td>Explosão de energia</td><td>12</td><td>Onda que queima e empurra em volta</td></tr>
+    <tr><td><span class="tecla">F</span></td><td>Escudo</td><td>8</td><td>Esfera 3D azul (protege 6s, recarrega depois)</td></tr>
+    <tr><td><span class="tecla">C</span></td><td>Investida nova</td><td>10</td><td>Onda de energia enquanto corre</td></tr>
+    <tr><td><span class="tecla">B</span></td><td>Poder Estelar</td><td>25</td><td>Pulso que nocauteia e atordoa</td></tr>
+    <tr><td><span class="tecla">V</span></td><td>Míssil</td><td>15</td><td>Dispara; de novo = devolve mísseis no céu</td></tr>
+    <tr><td><span class="tecla">H</span></td><td>Olhar a Terra 2</td><td>0</td><td>Câmera mira no planeta (cresce com a incursão)</td></tr>
+    <tr><td><span class="tecla">N</span></td><td>Super Velocidade</td><td>10</td><td>4× mais rápido por 20s (pós-imagens)</td></tr>
+    <tr><td><span class="tecla">Z</span></td><td>Soco carregado</td><td>12</td><td>Segure para carregar (até 3s) e solte</td></tr>
+    <tr><td><span class="tecla">Espaço×2</span></td><td>Modo Total</td><td>50</td><td>Transformação 90s (voo travado, poderes grátis)</td></tr>
+    <tr><td><span class="tecla">Botão dir.</span></td><td>Raio rápido</td><td>6</td><td>Disparo curto da mão</td></tr>
+  </table>
+  <p style="margin-top:12px;color:var(--dim);font-size:13px">
+    Passivas: sem dano de queda · Resistência 3 · Absorção 2 · Força do soco ×1.45 · velocidade-máx no voo.
+  </p>
+</section>
+
+<section id="modelos">
+  <h2>🧊 Modelos 3D (render com textura real)</h2>
+  <p style="color:var(--dim);font-size:13.5px;margin-bottom:14px">
+    Renderizador próprio que desenha o modelo do jogador com as <b>skins reais do mod</b> — o mesmo que o jogo mostra.
+    No Homem de Ferro, as placas douradas/vermelhas são as <b>peças 3D do traje</b> (foguetes, peitoral, canhões).
+  </p>
+  <img class="render" src="renders/homem_de_ferro.png" alt="Homem de Ferro em 4 ângulos">
+  <div style="height:14px"></div>
+  <img class="render" src="renders/sentinela.png" alt="Sentinela em 4 ângulos">
+</section>
+
+<section id="assets">
+  <h2>🎨 Skins &amp; Ícones</h2>
+  <img class="render" src="renders/skins.png" alt="Skins">
+  <div style="height:14px"></div>
+  <img class="render" src="renders/icones.png" alt="Ícones">
+</section>
+
+<section id="diagnostico">
+  <h2>🩺 Diagnóstico (2 ciclos)</h2>
+  <div class="grid">
+    <div class="card"><h3>🔴 Crash corrigido</h3><p>O raio derrubava o jogo se acertasse perto de mísseis/flechas
+      (<code>ClassCastException</code>) — filtro <code>instanceof LivingEntity</code> aplicado.</p></div>
+    <div class="card"><h3>✅ Código</h3><p>55 arquivos: sintaxe, chamadas de rede, sobras de edição — limpos.</p></div>
+    <div class="card"><h3>✅ Recursos</h3><p>Texturas, idiomas e modelos JSON — todos válidos e completos.</p></div>
+    <div class="card"><h3>✅ Comportamento</h3><p>Rede autoritativa, cooldowns no servidor, limpeza no logout — verificados.</p></div>
+  </div>
+  <p style="margin-top:14px"><a class="link" href="diagnostico.md">📄 Ver o diagnóstico completo →</a></p>
+</section>
+
+<section id="instalar">
+  <h2>🚀 Instalar</h2>
+  <ul class="passos">
+    <li>Baixe o <b>sentinela-1.0.0.jar</b> da pasta <code>ci/jar/</code> do repositório</li>
+    <li>Instale o <b>Forge 1.20.1</b> (versão 47.4+) no seu Minecraft</li>
+    <li>Coloque o jar na pasta <code>mods</code></li>
+    <li>Entre no jogo, pegue o <b>capacete</b> (menu criativo ou comando) e equipe!</li>
+  </ul>
+</section>
+
+<footer>Sentinelão · Painel gerado automaticamente a partir do código do mod · atualizado a cada build</footer>
+</main>
+<script>
+  const links = document.querySelectorAll('nav a');
+  const secs = [...document.querySelectorAll('section')];
+  addEventListener('scroll', () => {
+    let atual = secs[0].id;
+    for (const s of secs) if (s.getBoundingClientRect().top < 140) atual = s.id;
+    links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + atual));
+  });
+</script>
+</body>
+</html>
