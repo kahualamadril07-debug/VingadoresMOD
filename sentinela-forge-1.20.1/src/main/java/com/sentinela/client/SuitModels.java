@@ -33,7 +33,7 @@ public final class SuitModels {
 					new ModelPart.Cube((int) b[0], (int) b[1], b[2] * scale, b[3] * scale + offY, b[4] * scale,
 							b[5] * scale, b[6] * scale, b[7] * scale,
 							b[8] * scale, b[9] * scale, b[10] * scale,
-							false, texW, texH)), Map.of());
+							false, texW, texH, java.util.Set.of())), Map.of());
 			p.visible = true;
 			parts.add(p);
 		}
