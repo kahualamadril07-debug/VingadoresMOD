@@ -30,7 +30,7 @@ public final class BeamRenderer {
 	private static final float DIST = 60.0f;
 
 	public static void render(RenderLevelStageEvent event) {
-		if (!localCasting || event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT) {
+		if (!localCasting || event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
 			return;
 		}
 		Minecraft mc = Minecraft.getInstance();

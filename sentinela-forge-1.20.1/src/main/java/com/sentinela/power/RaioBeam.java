@@ -122,7 +122,7 @@ public final class RaioBeam {
 		if (ticks % 2 == 0) {
 			AABB box = new AABB(eye, end).inflate(1.6);
 			DamageSource src = p.damageSources().playerAttack(p);
-			for (Entity e : level.getEntities(p, box, LivingEntity::isAlive)) {
+			for (Entity e : level.getEntities(p, box, e -> e.isAlive())) {
 				Vec3 pos = e.getEyePosition();
 				if (distanceToRay(eye, look, pos) < 1.35 + e.getBbWidth() * 0.5) {
 					e.hurt(src, 3.5f);
