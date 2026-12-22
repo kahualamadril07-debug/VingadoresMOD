@@ -67,7 +67,6 @@ public class SentinelaMod {
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onPlayerChangedDimension);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onEquipmentChange);
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onServerStarted);
-		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onLivingHurt);
 	}
 
 
