@@ -56,9 +56,7 @@ public record TemplateSelectPayload(String helmetId) {
 	private static void giveHeroHelmet(ServerPlayer player, String heroId) {
 		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
 			net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
-			if (!stack.isEmpty() && (stack.getItem() instanceof com.sentinela.template.TemplateHelmetItem
-					|| stack.is(com.sentinela.registry.ModItems.PISTOLA.get())
-					|| stack.is(com.sentinela.registry.ModItems.KATANAS.get()))) {
+			if (!stack.isEmpty() && (stack.getItem() instanceof com.sentinela.template.TemplateHelmetItem)) {
 				player.getInventory().setItem(slot, net.minecraft.world.item.ItemStack.EMPTY);
 			}
 		}
@@ -66,13 +64,6 @@ public record TemplateSelectPayload(String helmetId) {
 			net.minecraft.world.item.Item helmet = com.sentinela.registry.ModItems.heroHelmet(heroId);
 			if (helmet != null) {
 				player.getInventory().add(new net.minecraft.world.item.ItemStack(helmet));
-			}
-			// Deadpool entra em campo com as duas pistolas (modelo 3D nas mãos).
-			if ("deadpool".equals(heroId)) {
-				player.getInventory().add(new net.minecraft.world.item.ItemStack(
-						com.sentinela.registry.ModItems.PISTOLA.get(), 2));
-				player.getInventory().add(new net.minecraft.world.item.ItemStack(
-						com.sentinela.registry.ModItems.KATANAS.get(), 2));
 			}
 		}
 	}
