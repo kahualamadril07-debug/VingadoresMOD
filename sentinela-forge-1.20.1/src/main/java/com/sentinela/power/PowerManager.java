@@ -1,5 +1,7 @@
 package com.sentinela.power;
 
+import com.sentinela.registry.ModParticles;
+
 import com.sentinela.Config;
 import com.sentinela.block.CorruptionHelper;
 import com.sentinela.entity.MissileEntity;
@@ -197,9 +199,9 @@ public final class PowerManager {
 			}
 		}
 		Vec3 end = eye.add(look.scale(5.0));
-		level.sendParticles(ParticleTypes.FLASH, end.x, end.y, end.z, 1, 0, 0, 0, 0);
-		level.sendParticles(GOLD, end.x, end.y, end.z, 35, 0.45, 0.45, 0.45, 0.12);
-		level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 18, 0.35, 0.35, 0.35, 0.16);
+		level.sendParticles(ModParticles.FX_RING.get(), end.x, end.y, end.z, 2, 0.3, 0.3, 0.3, 0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), end.x, end.y, end.z, 14, 0.45, 0.45, 0.45, 0.12);
+		level.sendParticles(ModParticles.FX_STREAK.get(), end.x, end.y, end.z, 8, 0.35, 0.35, 0.35, 0.16);
 		level.playSound(null, p.blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.PLAYERS, 1.4f, 0.65f);
 		s.blastCooldown = 40;
 		p.displayClientMessage(Component.literal(hits > 0 ? "Rajada de energia!" : "Rajada disparada!"), true);
@@ -219,8 +221,8 @@ public final class PowerManager {
 		s.shieldTicks = 20 * 8;
 		// A recarga de 10 s comeca quando o campo termina (ver tick), nao agora.
 		ServerLevel level = p.serverLevel();
-		level.sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
-		level.sendParticles(GOLD, p.getX(), p.getY() + 1, p.getZ(), 65, 1.1, 1.0, 1.1, 0.08);
+		level.sendParticles(ModParticles.FX_RING.get(), p.getX(), p.getY() + 1, p.getZ(), 2, 0.2, 0.2, 0.2, 0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 1, p.getZ(), 22, 1.1, 1.0, 1.1, 0.08);
 		level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.6f);
 		p.displayClientMessage(Component.literal("Campo de força ativado por 8 segundos."), true);
 	}
@@ -235,9 +237,9 @@ public final class PowerManager {
 		p.hasImpulse = true;
 		p.fallDistance = 0;
 		ServerLevel level = p.serverLevel();
-		level.sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
-		level.sendParticles(GOLD, p.getX(), p.getY() + 0.8, p.getZ(), 28, 0.45, 0.65, 0.45, 0.12);
-		level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 0.8, p.getZ(), 16, 0.35, 0.5, 0.35, 0.18);
+		level.sendParticles(ModParticles.FX_RING.get(), p.getX(), p.getY() + 1, p.getZ(), 2, 0.2, 0.2, 0.2, 0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 0.8, p.getZ(), 10, 0.45, 0.65, 0.45, 0.12);
+		level.sendParticles(ModParticles.FX_STREAK.get(), p.getX(), p.getY() + 0.8, p.getZ(), 10, 0.35, 0.5, 0.35, 0.18);
 		level.playSound(null, p.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.1f, 0.8f);
 		s.dashCooldown = 30;
 	}
@@ -287,8 +289,8 @@ public final class PowerManager {
 		}
 		s.returnCooldown = Config.RETURN_COOLDOWN;
 
-		level.sendParticles(ParticleTypes.FLASH, missile.getX(), missile.getY(), missile.getZ(), 1, 0, 0, 0, 0);
-		level.sendParticles(GOLD, missile.getX(), missile.getY(), missile.getZ(), 20, 0.5, 0.5, 0.5, 0.0);
+		level.sendParticles(ModParticles.FX_RING.get(), missile.getX(), missile.getY(), missile.getZ(), 2, 0.4, 0.4, 0.4, 0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), missile.getX(), missile.getY(), missile.getZ(), 10, 0.5, 0.5, 0.5, 0.0);
 		level.playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.2f, 1.2f);
 		p.displayClientMessage(Component.translatable("msg.sentinela.missile_returned"), true);
 	}
@@ -308,9 +310,9 @@ public final class PowerManager {
 		applyFlight(p, s);
 
 		ServerLevel level = p.serverLevel();
-		level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
-		level.sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
-		level.sendParticles(GOLD, p.getX(), p.getY() + 1.0, p.getZ(), 80, 1.5, 1.0, 1.5, 0.1);
+		level.sendParticles(ModParticles.FX_SMOKE.get(), p.getX(), p.getY() + 1.0, p.getZ(), 6, 1.0, 0.8, 1.0, 0.05);
+		level.sendParticles(ModParticles.FX_RING.get(), p.getX(), p.getY() + 1.0, p.getZ(), 4, 0.6, 0.4, 0.6, 0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 1.0, p.getZ(), 26, 1.5, 1.0, 1.5, 0.1);
 		level.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 2.0f, 1.4f);
 
 		// onda de choque: empurra tudo em volta
@@ -406,8 +408,8 @@ public final class PowerManager {
 
 		Vec3 eye = p.getEyePosition();
 		Vec3 look = p.getViewVector(1.0f);
-		level.sendParticles(GOLD, eye.x + look.x, eye.y + look.y - 0.4, eye.z + look.z, 3, 0.3, 0.3, 0.3, 0.02);
-		level.sendParticles(ParticleTypes.END_ROD, eye.x + look.x * 2, eye.y + look.y * 2, eye.z + look.z * 2, 1, 0.2, 0.2, 0.2, 0.05);
+		level.sendParticles(ModParticles.FX_GLOW.get(), eye.x + look.x, eye.y + look.y - 0.4, eye.z + look.z, 3, 0.3, 0.3, 0.3, 0.02);
+		level.sendParticles(ModParticles.FX_STREAK.get(), eye.x + look.x * 2, eye.y + look.y * 2, eye.z + look.z * 2, 1, 0.2, 0.2, 0.2, 0.05);
 	}
 
 	// ------------------------------------------------------------------ tick
@@ -447,8 +449,8 @@ public final class PowerManager {
 					p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3, false, false, true));
 				}
 				if (p.tickCount % 3 == 0) {
-					level.sendParticles(GOLD, p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.75, 1.0, 0.75, 0.02);
-					level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.7, 0.8, 0.7, 0.01);
+					level.sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.75, 1.0, 0.75, 0.02);
+					level.sendParticles(ModParticles.FX_RING.get(), p.getX(), p.getY() + 1.0, p.getZ(), 1, 0.7, 0.8, 0.7, 0.01);
 				}
 				if (s.shieldTicks == 0) {
 					s.shieldCooldown = 20 * 10;
@@ -489,9 +491,9 @@ public final class PowerManager {
 		if (p.tickCount % 2 != 0) {
 			return;
 		}
-		level.sendParticles(GOLD, p.getX(), p.getY() + 0.9, p.getZ(), total ? 8 : 3, 0.35, 0.6, 0.35, 0.0);
+		level.sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 0.9, p.getZ(), total ? 8 : 3, 0.35, 0.6, 0.35, 0.0);
 		if (total) {
-			level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.5, 0.8, 0.5, 0.03);
+			level.sendParticles(ModParticles.FX_STREAK.get(), p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.5, 0.8, 0.5, 0.03);
 		}
 	}
 }
