@@ -49,5 +49,6 @@ public final class ClientEvents {
 	@SubscribeEvent
 	public static void onRenderLevelStage(RenderLevelStageEvent event) {
 		SkyRenderer.render(event);
+		BeamRenderer.render(event);
 	}
 }

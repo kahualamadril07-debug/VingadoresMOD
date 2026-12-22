@@ -146,6 +146,8 @@ public final class PowerManager {
 			case ActionPayload.ENERGY_BLAST -> energyBlast(player, s);
 			case ActionPayload.FORCE_FIELD -> forceField(player, s);
 			case ActionPayload.NOVA_DASH -> novaDash(player, s);
+			case ActionPayload.RAIO_START -> com.sentinela.power.RaioBeam.start(player);
+			case ActionPayload.RAIO_STOP -> com.sentinela.power.RaioBeam.stop(player);
 			default -> { }
 		}
 	}

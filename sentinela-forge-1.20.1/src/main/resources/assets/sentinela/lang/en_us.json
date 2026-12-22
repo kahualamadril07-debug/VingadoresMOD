@@ -88,5 +88,8 @@
   "item.sentinela.pistola": "Deadpool Pistol",
   "msg.sentinela.espaco_ida": "Welcome to Space! Use /espaco to go back.",
   "msg.sentinela.espaco_volta": "Back to the Overworld!",
-  "item.sentinela.katana": "Deadpool Katanas"
+  "item.sentinela.katana": "Deadpool Katanas",
+  "key.sentinela.raio": "Energy Beam (hold)",
+  "msg.sentinela.raio_cd": "Beam recharging... (%s s)",
+  "msg.sentinela.raio_fim": "Beam overheated! Recharging..."
 }

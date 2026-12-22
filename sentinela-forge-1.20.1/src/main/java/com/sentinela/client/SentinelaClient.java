@@ -41,6 +41,7 @@ public class SentinelaClient {
 	private static KeyMapping returnKey;
 	private static KeyMapping totalKey;
 	private static KeyMapping holdKey;
+	private static KeyMapping raioKey;
 	private static KeyMapping blastKey;
 	private static KeyMapping shieldKey;
 	private static KeyMapping dashKey;
@@ -77,6 +78,7 @@ public class SentinelaClient {
 	@SubscribeEvent
 	public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
 		flightKey = new KeyMapping("key.sentinela.flight", GLFW.GLFW_KEY_G, CATEGORY);
+		raioKey = new KeyMapping("key.sentinela.raio", GLFW.GLFW_KEY_X, CATEGORY);
 		returnKey = new KeyMapping("key.sentinela.return_missile", GLFW.GLFW_KEY_V, CATEGORY);
 		totalKey = new KeyMapping("key.sentinela.total_mode", GLFW.GLFW_KEY_B, CATEGORY);
 		blastKey = new KeyMapping("key.sentinela.energy_blast", GLFW.GLFW_KEY_R, CATEGORY);
@@ -123,6 +125,11 @@ public class SentinelaClient {
 		while (blastKey.consumeClick()) send(ActionPayload.ENERGY_BLAST);
 		while (shieldKey.consumeClick()) send(ActionPayload.FORCE_FIELD);
 		while (dashKey.consumeClick()) send(ActionPayload.NOVA_DASH);
+		boolean raioDown = raioKey.isDown() && client.screen == null;
+		if (raioDown != com.sentinela.client.BeamRenderer.localCasting) {
+			com.sentinela.client.BeamRenderer.localCasting = raioDown;
+			send(raioDown ? ActionPayload.RAIO_START : ActionPayload.RAIO_STOP);
+		}
 		boolean down = holdKey.isDown() && client.screen == null;
 		if (down != holdSent) {
 			holdSent = down;

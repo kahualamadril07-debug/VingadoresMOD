@@ -16,6 +16,8 @@ public record ActionPayload(int action) {
 	public static final int ENERGY_BLAST = 5;
 	public static final int FORCE_FIELD = 6;
 	public static final int NOVA_DASH = 7;
+	public static final int RAIO_START = 8;
+	public static final int RAIO_STOP = 9;
 
 	public static void encode(ActionPayload msg, FriendlyByteBuf buf) {
 		buf.writeVarInt(msg.action);

@@ -88,5 +88,8 @@
   "item.sentinela.pistola": "Pistola do Deadpool",
   "msg.sentinela.espaco_ida": "Bem-vindo ao Espaço! Use /espaco para voltar.",
   "msg.sentinela.espaco_volta": "De volta ao Overworld!",
-  "item.sentinela.katana": "Katanas do Deadpool"
+  "item.sentinela.katana": "Katanas do Deadpool",
+  "key.sentinela.raio": "Raio de Energia (segurar)",
+  "msg.sentinela.raio_cd": "Raio recarregando... (%s s)",
+  "msg.sentinela.raio_fim": "Raio superaqueceu! Recarregando..."
 }
