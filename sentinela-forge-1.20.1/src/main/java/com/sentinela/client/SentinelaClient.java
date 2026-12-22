@@ -151,8 +151,8 @@ public class SentinelaClient {
 					.add(v.scale(Math.sin(angle) * radius));
 			Vec3 vel = dir.scale(0.5 + random.nextDouble() * 0.8);
 			ParticleOptions type = switch (i % 3) {
-				case 0 -> ParticleTypes.FLAME;
-				case 1 -> ParticleTypes.ELECTRIC_SPARK;
+				case 0 -> ModParticles.FX_GLOW.get();
+				case 1 -> ModParticles.FX_SPARK.get();
 				default -> RED_SPARK;
 			};
 			world.addParticle(type, p.x, p.y, p.z, vel.x, vel.y, vel.z);
@@ -179,9 +179,9 @@ public class SentinelaClient {
 			double y = player.getY() + 4.0 + random.nextDouble() * 8.0;
 			double z = player.getZ() + (random.nextDouble() - 0.5) * 28.0;
 			if (random.nextInt(3) == 0) {
-				world.addParticle(ParticleTypes.FLAME, x, y, z, 0.0, -0.04, 0.0);
+				world.addParticle(ModParticles.FX_GLOW.get(), x, y, z, 0.0, -0.04, 0.0);
 			} else {
-				world.addParticle(ParticleTypes.ASH, x, y, z, 0.0, -0.02, 0.0);
+				world.addParticle(ModParticles.FX_SMOKE.get(), x, y, z, 0.0, -0.02, 0.0);
 			}
 		}
 	}

@@ -59,7 +59,7 @@ public final class CorruptionHelper {
 			}
 			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
 			corruptSphere(level, top, 2);
-			level.sendParticles(ParticleTypes.LARGE_SMOKE, x + 0.5, top.getY() + 1.2, z + 0.5, 6, 0.6, 0.4, 0.6, 0.02);
+			level.sendParticles(com.sentinela.registry.ModParticles.FX_SMOKE.get(), x + 0.5, top.getY() + 1.2, z + 0.5, 6, 0.6, 0.4, 0.6, 0.02);
 		}
 	}
 
@@ -83,7 +83,7 @@ public final class CorruptionHelper {
 							: Blocks.STONE.defaultBlockState();
 					level.setBlockAndUpdate(pos, replacement);
 					if (count % 5 == 0) {
-						level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,
+						level.sendParticles(com.sentinela.registry.ModParticles.FX_STREAK.get(), pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,
 								1, 0.2, 0.2, 0.2, 0.03);
 					}
 					count++;

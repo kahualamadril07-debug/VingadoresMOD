@@ -51,7 +51,7 @@ public class CorruptedBlock extends Block {
 		}
 		double x = pos.getX() + random.nextDouble();
 		double z = pos.getZ() + random.nextDouble();
-		level.addParticle(random.nextBoolean() ? ParticleTypes.ASH : ParticleTypes.SMALL_FLAME,
+		level.addParticle(random.nextBoolean() ? com.sentinela.registry.ModParticles.FX_SMOKE.get() : com.sentinela.registry.ModParticles.FX_GLOW.get(),
 				x, pos.getY() + 1.05, z, 0.0, 0.03, 0.0);
 	}
 }
