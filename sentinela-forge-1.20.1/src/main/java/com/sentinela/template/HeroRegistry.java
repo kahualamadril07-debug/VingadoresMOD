@@ -21,7 +21,6 @@ public final class HeroRegistry {
 		Map<String, TemplateHero> map = new LinkedHashMap<>();
 		// id, chave do nome, é de rota?, cobre o rosto?
 		map.put("sentinela", new TemplateHero("sentinela", "hero.sentinela.sentinela", true, false));
-		map.put("deadpool", new TemplateHero("deadpool", "hero.sentinela.deadpool", false, true));
 		HEROES = Collections.unmodifiableMap(map);
 	}
 

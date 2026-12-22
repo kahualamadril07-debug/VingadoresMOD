@@ -70,18 +70,11 @@ public class SentinelaMod {
 		MinecraftForge.EVENT_BUS.addListener(SentinelaMod::onLivingHurt);
 	}
 
-	/** Fator de Cura do Deadpool: marcar combate quando ele leva dano. */
-	private static void onLivingHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) {
-			com.sentinela.heroes.DeadpoolPowers.onHurt(player);
-		}
-	}
 
 	private static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
 			event.accept(ModItems.EARTH_FRAGMENT.get());
 			event.accept(ModBlocks.CORRUPTED_BLOCK.get());
-			event.accept(ModItems.PISTOLA.get());
 			// Capacetes dos 10 heróis do menu (identidade visual, sem poderes ainda).
 			for (net.minecraft.world.item.Item helmet : ModItems.heroHelmets()) {
 				event.accept(helmet);

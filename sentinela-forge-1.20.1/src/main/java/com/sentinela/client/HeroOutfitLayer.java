@@ -26,7 +26,7 @@ import java.util.Set;
 public class HeroOutfitLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
 	/** Heróis que já têm skin no mod (assets/sentinela/textures/skins/<id>.png). */
-	private static final Set<String> WITH_SKIN = Set.of("sentinela", "deadpool");
+	private static final Set<String> WITH_SKIN = Set.of("sentinela");
 
 	private final PlayerModel<AbstractClientPlayer> outfit;
 
