@@ -51,8 +51,6 @@ public final class ModItems {
 
 	// TODO TEMPLATE: capacete placeholder de TESTE (sem poderes/atributos).
 	// NAO e um herói; obter apenas por /give ou aba criativa de teste.
-	public static final RegistryObject<Item> TEMPLATE_HELMET = ITEMS.register("template_helmet",
-			() -> new com.sentinela.template.TemplateHelmetItem(new Item.Properties()));
 
 	/** Pistolas do Deadpool (modelo 3D nas mãos; entregues com o capacete dele). */
 	public static final RegistryObject<Item> PISTOLA = ITEMS.register("pistola",
@@ -65,13 +63,5 @@ public final class ModItems {
 	// Capacetes dos 10 herois do menu (PLANO-PROJETO.md). Identidade visual SEM
 	// poderes ainda; icones placeholder ate o usuario enviar os definitivos.
 	public static final RegistryObject<Item> HELMET_SENTINELA = registerHeroHelmet("sentinela");
-	public static final RegistryObject<Item> HELMET_REED = registerHeroHelmet("reed");
-	public static final RegistryObject<Item> HELMET_LOKI = registerHeroHelmet("loki");
-	public static final RegistryObject<Item> HELMET_ESTRANHO = registerHeroHelmet("estranho");
-	public static final RegistryObject<Item> HELMET_FERRO = registerHeroHelmet("ferro");
-	public static final RegistryObject<Item> HELMET_DESTINO = registerHeroHelmet("destino");
-	public static final RegistryObject<Item> HELMET_CAPITAO = registerHeroHelmet("capitao");
-	public static final RegistryObject<Item> HELMET_HULK = registerHeroHelmet("hulk");
-	public static final RegistryObject<Item> HELMET_PANTERA = registerHeroHelmet("pantera");
 	public static final RegistryObject<Item> HELMET_DEADPOOL = registerHeroHelmet("deadpool");
 }
