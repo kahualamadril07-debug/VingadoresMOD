@@ -26,16 +26,20 @@ public final class SuitModels {
 			new ResourceLocation("sentinela", "textures/skins/homem_de_ferro.png");
 	private static final Map<String, ModelPart[]> CACHE = new HashMap<>();
 
-	private static ModelPart[] build(float[][] boxes, int texW, int texH, float scale, float offY) {
+	private static ModelPart[] build(float[][] boxes, int texW, int texH, float ox, float oy, float oz) {
 		List<ModelPart> parts = new ArrayList<>();
 		for (float[] b : boxes) {
-			ModelPart p = new ModelPart(List.of(
-					new ModelPart.Cube((int) b[0], (int) b[1], b[2] * scale, b[3] * scale + offY, b[4] * scale,
-							b[5] * scale, b[6] * scale, b[7] * scale,
-							b[8] * scale, b[9] * scale, b[10] * scale,
-							false, texW, texH, java.util.Set.of())), Map.of());
-			p.visible = true;
-			parts.add(p);
+			// peca original + espelho (lado esquerdo do corpo)
+			for (int m = 0; m < 2; m++) {
+				float x = m == 0 ? b[2] + ox : -b[2] - b[5] - ox;
+				ModelPart p = new ModelPart(List.of(
+						new ModelPart.Cube((int) b[0], (int) b[1], x, b[3] + oy, b[4] + oz,
+								b[5], b[6], b[7],
+								b[8], b[9], b[10],
+								false, texW, texH, java.util.Set.of())), Map.of());
+				p.visible = true;
+				parts.add(p);
+			}
 		}
 		return parts.toArray(new ModelPart[0]);
 	}
@@ -43,16 +47,15 @@ public final class SuitModels {
 	public static void render(PoseStack pose, MultiBufferSource buffers, int light,
 			AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> model) {
 		ModelPart[] arms = CACHE.computeIfAbsent("arms",
-				k -> build(SuitBoxes.ARMROCKET, SuitBoxes.ARMROCKET_TEXW, SuitBoxes.ARMROCKET_TEXH, 1.0f, 0f));
+				k -> build(SuitBoxes.ARMROCKET, SuitBoxes.ARMROCKET_TEXW, SuitBoxes.ARMROCKET_TEXH, 0f, 0f, 0f));
 		ModelPart[] body = CACHE.computeIfAbsent("body",
-				k -> build(SuitBoxes.BULKCHEST, SuitBoxes.BULKCHEST_TEXW, SuitBoxes.BULKCHEST_TEXH, 1.0f, 0f));
+				k -> build(SuitBoxes.BULKCHEST, SuitBoxes.BULKCHEST_TEXW, SuitBoxes.BULKCHEST_TEXH, 0f, 2f, 0f));
 		ModelPart[] cannons = CACHE.computeIfAbsent("cannons",
-				k -> build(SuitBoxes.CANNONS, SuitBoxes.CANNONS_TEXW, SuitBoxes.CANNONS_TEXH, 1.0f, 0f));
+				k -> build(SuitBoxes.CANNONS, SuitBoxes.CANNONS_TEXW, SuitBoxes.CANNONS_TEXH, 0f, 3f, -1.5f));
 
 		pose.pushPose();
 		pose.scale(1.025f, 1.025f, 1.025f);
 		VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));
-		// peitoral + canhoes no corpo
 		for (ModelPart p : body) {
 			p.copyFrom(model.body);
 			p.render(pose, buf, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
@@ -61,13 +64,8 @@ public final class SuitModels {
 			p.copyFrom(model.body);
 			p.render(pose, buf, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
 		}
-		// foguetes nos dois bracos
 		for (ModelPart p : arms) {
-			p.copyFrom(model.rightArm);
-			p.render(pose, buf, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-		}
-		for (ModelPart p : arms) {
-			p.copyFrom(model.leftArm);
+			p.copyFrom(model.body);
 			p.render(pose, buf, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
 		}
 		pose.popPose();
