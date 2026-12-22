@@ -87,5 +87,6 @@
   "msg.sentinela.deadpool.cooldown": "Recarregando... (%s s)",
   "item.sentinela.pistola": "Pistola do Deadpool",
   "msg.sentinela.espaco_ida": "Bem-vindo ao Espaço! Use /espaco para voltar.",
-  "msg.sentinela.espaco_volta": "De volta ao Overworld!"
+  "msg.sentinela.espaco_volta": "De volta ao Overworld!",
+  "item.sentinela.katana": "Katanas do Deadpool"
 }

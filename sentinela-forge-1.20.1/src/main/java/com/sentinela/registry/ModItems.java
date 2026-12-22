@@ -58,6 +58,10 @@ public final class ModItems {
 	public static final RegistryObject<Item> PISTOLA = ITEMS.register("pistola",
 			() -> new Item(new Item.Properties().stacksTo(2)));
 
+	public static final RegistryObject<Item> KATANAS = ITEMS.register("katana",
+			() -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.IRON, 4, -2.4f,
+					new Item.Properties().stacksTo(2)));
+
 	// Capacetes dos 10 herois do menu (PLANO-PROJETO.md). Identidade visual SEM
 	// poderes ainda; icones placeholder ate o usuario enviar os definitivos.
 	public static final RegistryObject<Item> HELMET_SENTINELA = registerHeroHelmet("sentinela");
