@@ -43,6 +43,7 @@ public final class HudRenderer {
 	}
 
 	private static void drawEnergy(GuiGraphics ctx, Minecraft mc, int h) {
+		AbilityHud.render(ctx, mc);
 		// FLASH branco do pop-up da Terra 2 (nave saindo do hiperespaco)
 		float cFlash = ClientState.display;
 		if (cFlash > 0.13f && cFlash < 0.45f) {

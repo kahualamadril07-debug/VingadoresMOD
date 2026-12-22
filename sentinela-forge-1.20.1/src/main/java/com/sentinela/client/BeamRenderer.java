@@ -27,12 +27,21 @@ public final class BeamRenderer {
 	/** Ligar/desligar quando o jogador local segura a tecla do raio. */
 	public static volatile boolean localCasting;
 
+	private static int frames;
+
+	/** 0..1 — quanto tempo o jogador ja esta segurando o raio (carga). */
+	public static float charge() {
+		return Math.min(1.0f, frames / 60.0f);
+	}
+
 	private static final float DIST = 60.0f;
 
 	public static void render(RenderLevelStageEvent event) {
 		if (!localCasting || event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+			frames++;
 			return;
 		}
+		frames++;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null) {
 			return;
@@ -66,10 +75,11 @@ public final class BeamRenderer {
 
 			BufferBuilder buf = Tesselator.getInstance().getBuilder();
 
+			float charge = charge();
 			// brilho externo (largo, fraco)
-			quadPair(buf, a, b, side1, side2, 0.30f, 1.0f, 0.80f, 0.22f, 0.16f);
+			quadPair(buf, a, b, side1, side2, 0.30f + charge * 0.28f, 1.0f, 0.80f, 0.22f, 0.16f);
 			// nucleo (fino, branco-ouro)
-			quadPair(buf, a, b, side1, side2, 0.075f, 1.0f, 0.97f, 0.85f, 0.72f);
+			quadPair(buf, a, b, side1, side2, 0.075f + charge * 0.09f, 1.0f, 0.97f, 0.85f, 0.72f);
 
 			// orbe de impacto
 			orb(buf, b, 0.42f, 1.0f, 0.88f, 0.35f, 0.45f);

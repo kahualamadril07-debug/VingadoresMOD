@@ -65,5 +65,8 @@
   "msg.sentinela.espaco_volta": "De volta ao Overworld!",
   "key.sentinela.raio": "Raio de Energia (segurar)",
   "msg.sentinela.raio_cd": "Raio recarregando... (%s s)",
-  "msg.sentinela.raio_fim": "Raio superaqueceu! Recarregando..."
+  "msg.sentinela.raio_fim": "Raio superaqueceu! Recarregando...",
+  "msg.sentinela.sem_energia": "Sem energia!",
+  "msg.sentinela.energia_baixa": "Energia baixa!",
+  "msg.sentinela.raio_ativo": "Raio ativo!"
 }

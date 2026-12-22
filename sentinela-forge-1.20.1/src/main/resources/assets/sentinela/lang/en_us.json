@@ -65,5 +65,8 @@
   "msg.sentinela.espaco_volta": "Back to the Overworld!",
   "key.sentinela.raio": "Energy Beam (hold)",
   "msg.sentinela.raio_cd": "Beam recharging... (%s s)",
-  "msg.sentinela.raio_fim": "Beam overheated! Recharging..."
+  "msg.sentinela.raio_fim": "Beam overheated! Recharging...",
+  "msg.sentinela.sem_energia": "No energy!",
+  "msg.sentinela.energia_baixa": "Low energy!",
+  "msg.sentinela.raio_ativo": "Beam active!"
 }

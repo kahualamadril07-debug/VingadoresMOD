@@ -110,6 +110,13 @@ public final class RaioBeam {
 
 	private static void runBeam(ServerPlayer p, int ticks) {
 		ServerLevel level = p.serverLevel();
+		com.sentinela.power.PowerManager.PowerState ps = com.sentinela.power.PowerManager.get(p);
+		ps.energy = Math.max(0.0f, ps.energy - 1.5f);
+		if (ps.energy <= 0.0f) {
+			stop(p);
+			p.displayClientMessage(Component.translatable("msg.sentinela.sem_energia"), true);
+			return;
+		}
 		Vec3 eye = p.getEyePosition();
 		Vec3 look = p.getViewVector(1.0f);
 		Vec3 end = eye.add(look.scale(60));

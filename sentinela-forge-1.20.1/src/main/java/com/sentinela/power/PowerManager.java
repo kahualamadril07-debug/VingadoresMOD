@@ -322,6 +322,15 @@ public final class PowerManager {
 		p.displayClientMessage(Component.translatable("msg.sentinela.total_start"), true);
 	}
 
+	private static boolean gastar(ServerPlayer p, PowerState s, float custo) {
+		if (s.energy < custo) {
+			p.displayClientMessage(Component.translatable("msg.sentinela.sem_energia"), true);
+			return false;
+		}
+		s.energy -= custo;
+		return true;
+	}
+
 	private static void tickTotal(ServerPlayer p, PowerState s, ServerLevel level) {
 		s.totalTicks--;
 		s.energy = Config.ENERGY_MAX;
@@ -427,6 +436,18 @@ public final class PowerManager {
 			if (p.tickCount % 40 == 0) {
 				p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 1, false, true));
 				p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1, false, true));
+			}
+			// Energia: regeneracao + fraqueza quando quase vazia (mecanica de traje dos mods de heroi).
+			if (!s.holding && s.totalTicks == 0 && s.energy < Config.ENERGY_MAX) {
+				s.energy = Math.min(Config.ENERGY_MAX, s.energy + 0.25f);
+			}
+			if (s.energy < Config.ENERGY_MAX * 0.2f) {
+				p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40, 0, false, true));
+			}
+			// Regeneracao do Sentinela.
+			if (p.tickCount % 40 == 0 && p.getHealth() < p.getMaxHealth()) {
+				p.heal(1.0f);
 			}
 
 			if (s.returnCooldown > 0) s.returnCooldown--;

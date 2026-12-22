@@ -121,10 +121,11 @@ public class SentinelaClient {
 		}
 		while (totalKey.consumeClick()) {
 			send(ActionPayload.TOTAL_MODE);
+			AbilityHud.trigger('B', 10);
 		}
-		while (blastKey.consumeClick()) send(ActionPayload.ENERGY_BLAST);
-		while (shieldKey.consumeClick()) send(ActionPayload.FORCE_FIELD);
-		while (dashKey.consumeClick()) send(ActionPayload.NOVA_DASH);
+		while (blastKey.consumeClick()) { send(ActionPayload.ENERGY_BLAST); AbilityHud.trigger('R', 3); }
+		while (shieldKey.consumeClick()) { send(ActionPayload.FORCE_FIELD); AbilityHud.trigger('F', 5); }
+		while (dashKey.consumeClick()) { send(ActionPayload.NOVA_DASH); AbilityHud.trigger('C', 4); }
 		boolean raioDown = raioKey.isDown() && client.screen == null;
 		if (raioDown != com.sentinela.client.BeamRenderer.localCasting) {
 			com.sentinela.client.BeamRenderer.localCasting = raioDown;
