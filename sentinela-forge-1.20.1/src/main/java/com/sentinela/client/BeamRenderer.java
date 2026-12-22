@@ -106,12 +106,12 @@ public final class BeamRenderer {
 	private static void quad(BufferBuilder buf, org.joml.Matrix4f mat, Vector3f a, Vector3f b, Vector3f side, float w,
 			float r, float g, float bl, float alpha) {
 		Vector3f o = new Vector3f(side).mul(w);
-		v(buf, new Vector3f(a).add(o), r, g, bl, alpha * 0.25f);
-		v(buf, new Vector3f(a).sub(o), r, g, bl, alpha * 0.25f);
-		v(buf, new Vector3f(b).sub(o), r, g, bl, alpha);
-		v(buf, new Vector3f(a).add(o), r, g, bl, alpha * 0.25f);
-		v(buf, new Vector3f(b).sub(o), r, g, bl, alpha);
-		v(buf, new Vector3f(b).add(o), r, g, bl, alpha);
+		v(buf, mat, new Vector3f(a).add(o), r, g, bl, alpha * 0.25f);
+		v(buf, mat, new Vector3f(a).sub(o), r, g, bl, alpha * 0.25f);
+		v(buf, mat, new Vector3f(b).sub(o), r, g, bl, alpha);
+		v(buf, mat, new Vector3f(a).add(o), r, g, bl, alpha * 0.25f);
+		v(buf, mat, new Vector3f(b).sub(o), r, g, bl, alpha);
+		v(buf, mat, new Vector3f(b).add(o), r, g, bl, alpha);
 	}
 
 	/** Orbe barato: quadricula em cruz menor no impacto. */
@@ -120,18 +120,18 @@ public final class BeamRenderer {
 		RenderSystem.setShader(GameRenderer::getPositionColorShader);
 		buf.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
 		float h = size * 0.5f;
-		v(buf, new Vector3f(c.x - h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x + h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x + h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x - h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x + h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x - h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y - h, c.z - h), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y - h, c.z + h), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y + h, c.z + h), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y - h, c.z - h), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y + h, c.z + h), r, g, bl, alpha * 0.35f);
-		v(buf, new Vector3f(c.x, c.y + h, c.z - h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x - h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x + h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x + h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x - h, c.y - h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x + h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x - h, c.y + h, c.z), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y - h, c.z - h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y - h, c.z + h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y + h, c.z + h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y - h, c.z - h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y + h, c.z + h), r, g, bl, alpha * 0.35f);
+		v(buf, mat, new Vector3f(c.x, c.y + h, c.z - h), r, g, bl, alpha * 0.35f);
 		BufferUploader.drawWithShader(buf.end());
 	}
 
