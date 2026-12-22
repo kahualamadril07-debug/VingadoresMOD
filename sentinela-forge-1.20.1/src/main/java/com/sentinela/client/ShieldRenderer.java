@@ -83,7 +83,7 @@ public final class ShieldRenderer {
 		// brilho nas bordas: mais forte onde a normal aponta de lado
 		float edge = 0.45f + 0.55f * (1.0f - Math.abs(n[1]));
 		float r = 0.95f * edge, g = 0.82f * edge, b = 0.35f * edge;
-		buf.vertex(view.mat, c.x + rx * 1.18f, c.y + n[1] * 1.18f, c.z + rz * 1.18f)
+		buf.vertex(view.mat, (float) (c.x + rx * 1.18f), (float) (c.y + n[1] * 1.18f), (float) (c.z + rz * 1.18f))
 				.color(r, g, b, alpha).endVertex();
 	}
 }
