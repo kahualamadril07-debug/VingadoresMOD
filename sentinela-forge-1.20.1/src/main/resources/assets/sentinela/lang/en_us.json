@@ -72,5 +72,7 @@
   "key.sentinela.speed": "Super Speed",
   "key.sentinela.punch": "Charged Punch (hold)",
   "msg.sentinela.velocidade_on": "SUPER SPEED!",
-  "msg.sentinela.velocidade_off": "Normal speed"
+  "msg.sentinela.velocidade_off": "Normal speed",
+  "hero.sentinela.homem_de_ferro": "Iron Man",
+  "item.sentinela.helmet_homem_de_ferro": "Iron Man Helmet"
 }

@@ -79,10 +79,15 @@ public final class BeamRenderer {
 			BufferBuilder buf = Tesselator.getInstance().getBuilder();
 
 			float charge = charge();
+			boolean iron = mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
+					.getItem() instanceof com.sentinela.template.TemplateHelmetItem th
+					&& "homem_de_ferro".equals(th.heroId());
+			float gr = iron ? 1.0f : 0.80f, gg = iron ? 0.35f : 0.80f, gb = iron ? 0.22f : 0.22f;
+			float cr = 1.0f, cg = iron ? 0.85f : 0.97f, cb = iron ? 0.70f : 0.72f;
 			// brilho externo (largo, fraco)
-			quadPair(buf, view.mat, a, b, side1, side2, 0.30f + charge * 0.28f, 1.0f, 0.80f, 0.22f, 0.16f);
-			// nucleo (fino, branco-ouro)
-			quadPair(buf, view.mat, a, b, side1, side2, 0.075f + charge * 0.09f, 1.0f, 0.97f, 0.85f, 0.72f);
+			quadPair(buf, view.mat, a, b, side1, side2, 0.30f + charge * 0.28f, gr, gg, gb, 0.16f);
+			// nucleo (fino)
+			quadPair(buf, view.mat, a, b, side1, side2, 0.075f + charge * 0.09f, cr, cg, cb, 0.72f);
 
 			// orbe de impacto
 			orb(buf, view.mat, b, 0.42f, 1.0f, 0.88f, 0.35f, 0.45f);

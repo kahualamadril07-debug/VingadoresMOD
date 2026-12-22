@@ -57,4 +57,5 @@ public final class ModItems {
 	// Capacetes dos 10 herois do menu (PLANO-PROJETO.md). Identidade visual SEM
 	// poderes ainda; icones placeholder ate o usuario enviar os definitivos.
 	public static final RegistryObject<Item> HELMET_SENTINELA = registerHeroHelmet("sentinela");
+	public static final RegistryObject<Item> HELMET_HOMEM_DE_FERRO = registerHeroHelmet("homem_de_ferro");
 }

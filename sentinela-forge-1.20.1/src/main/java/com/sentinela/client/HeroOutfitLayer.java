@@ -26,7 +26,7 @@ import java.util.Set;
 public class HeroOutfitLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
 	/** Heróis que já têm skin no mod (assets/sentinela/textures/skins/<id>.png). */
-	private static final Set<String> WITH_SKIN = Set.of("sentinela");
+	private static final Set<String> WITH_SKIN = Set.of("sentinela", "homem_de_ferro");
 
 	private final PlayerModel<AbstractClientPlayer> outfit;
 
@@ -56,6 +56,9 @@ public class HeroOutfitLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
 		pose.scale(1.025f, 1.025f, 1.025f);
 		this.outfit.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(skin)),
 				light, OverlayTexture.NO_OVERLAY, 1.0f, 1.0f, 1.0f, 1.0f);
+		if ("homem_de_ferro".equals(item.heroId())) {
+			SuitModels.render(pose, buffers, light, player, this.outfit);
+		}
 		pose.popPose();
 	}
 }
