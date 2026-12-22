@@ -43,6 +43,15 @@ public final class HudRenderer {
 	}
 
 	private static void drawEnergy(GuiGraphics ctx, Minecraft mc, int h) {
+		// FLASH branco do pop-up da Terra 2 (nave saindo do hiperespaco)
+		float cFlash = ClientState.display;
+		if (cFlash > 0.13f && cFlash < 0.45f) {
+			float flash = net.minecraft.util.Mth.clamp(1.0f - (cFlash - 0.13f) * 6.0f, 0.0f, 1.0f);
+			if (flash > 0.01f) {
+				int col = ((int) (flash * 160) << 24) | 0xFFFFFF;
+				ctx.fill(0, 0, ctx.guiWidth(), ctx.guiHeight(), col);
+			}
+		}
 		// A barra de energia é do SENTINELA: some quando outro herói está equipado.
 		if (mc.player != null && mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
 				.getItem() instanceof com.sentinela.template.TemplateHelmetItem helmet

@@ -23,6 +23,14 @@ public final class ClientEvents {
 	/** Quanto mais a Terra 2 chega, mais o céu/fumaça do mundo fica LARANJA. */
 	@SubscribeEvent
 	public static void onComputeFogColor(net.minecraftforge.client.event.ViewportEvent.ComputeFogColor event) {
+		// No espaco: nevoa quase preta (ceu estrelado), sem laranja.
+		if (net.minecraft.client.Minecraft.getInstance().level != null
+				&& net.minecraft.client.Minecraft.getInstance().level.dimension().location().toString().equals("sentinela:espaco")) {
+			event.setRed(0.01f);
+			event.setGreen(0.01f);
+			event.setBlue(0.03f);
+			return;
+		}
 		float t = ClientState.display;
 		if (t <= 0.01f) {
 			return;
