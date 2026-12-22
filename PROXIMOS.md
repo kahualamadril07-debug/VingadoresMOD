@@ -19,3 +19,7 @@ Depois do Sentinela, entram na fila:
 Regras que continuam valendo: skins/ícones da internet ok; nomes originais
 sem Marvel no mod (usar "Titã"/"Doom" ou equivalentes originais se preciso);
 fazer primeiro as mecânicas que fazem sentido com cada um (estilo Fisk/Sind).
+
+## 🟢 LOKI — DEUS DAS HISTÓRIAS
+Moveset completo criado em `MOVESET-LOKI.md` (ilusões, tempo, portais, Modo Total "Deus das Histórias").
+Fila de implementação após os heróis atuais. 1000 ideias de conteúdo em `IDEIAS-1000.md`.
