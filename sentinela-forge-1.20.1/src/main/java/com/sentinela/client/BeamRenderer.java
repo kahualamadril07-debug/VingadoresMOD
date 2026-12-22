@@ -38,7 +38,9 @@ public final class BeamRenderer {
 
 	public static void render(RenderLevelStageEvent event) {
 		if (!localCasting || event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-			frames++;
+			if (!localCasting) {
+				frames = 0;
+			}
 			return;
 		}
 		frames++;

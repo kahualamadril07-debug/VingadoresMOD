@@ -522,6 +522,10 @@ public final class PowerManager {
 			}
 			// Super velocidade: drena energia; sem energia desliga.
 			if (s.speed) {
+				var attrSpd = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+				if (!attrSpd.hasModifier(SPEED_MOD)) {
+					attrSpd.addTransientModifier(SPEED_MOD);
+				}
 				s.energy = Math.max(0.0f, s.energy - 0.5f);
 				if (s.energy <= 0.0f) {
 					toggleSpeed(p, s);

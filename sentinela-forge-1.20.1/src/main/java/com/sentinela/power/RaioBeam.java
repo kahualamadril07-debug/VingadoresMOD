@@ -77,6 +77,14 @@ public final class RaioBeam {
 	}
 
 	@SubscribeEvent
+	public static void onLogout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+		UUID id = event.getEntity().getUUID();
+		CASTING.remove(id);
+		DURATION.remove(id);
+		COOLDOWN.remove(id);
+	}
+
+	@SubscribeEvent
 	public static void onServerTick(TickEvent.ServerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) {
 			return;

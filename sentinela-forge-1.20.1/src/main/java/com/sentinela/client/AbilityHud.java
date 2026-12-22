@@ -58,13 +58,12 @@ public final class AbilityHud {
 			CD.merge(k, -1, Integer::sum);
 		}
 		CD.entrySet().removeIf(e -> e.getValue() <= 0);
-		Iterator<String> ai = ALERTS.iterator();
-		Iterator<Integer> ti = ALERT_T.iterator();
-		while (ti.hasNext()) {
-			ti.next();
-			ti.remove();
-			ai.next();
-			ai.remove();
+		for (int i = ALERT_T.size() - 1; i >= 0; i--) {
+			ALERT_T.set(i, ALERT_T.get(i) - 1);
+			if (ALERT_T.get(i) <= 0) {
+				ALERT_T.remove(i);
+				ALERTS.remove(i);
+			}
 		}
 
 		int w = ctx.guiWidth(), h = ctx.guiHeight();

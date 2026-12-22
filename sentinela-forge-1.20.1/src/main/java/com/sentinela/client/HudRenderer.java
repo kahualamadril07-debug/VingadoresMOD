@@ -49,7 +49,7 @@ public final class HudRenderer {
 		if (cFlash > 0.13f && cFlash < 0.45f) {
 			float flash = net.minecraft.util.Mth.clamp(1.0f - (cFlash - 0.13f) * 6.0f, 0.0f, 1.0f);
 			if (flash > 0.01f) {
-				int col = ((int) (flash * 160) << 24) | 0xFFFFFF;
+				int col = ((int) (flash * 85) << 24) | 0xFFFFFF;
 				ctx.fill(0, 0, ctx.guiWidth(), ctx.guiHeight(), col);
 			}
 		}
