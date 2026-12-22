@@ -166,6 +166,7 @@ public final class DeadpoolPowers {
 						8, 2.2, 0.6, 2.2, 0.15);
 				level.playSound(null, p.getX(), p.getY(), p.getZ(),
 						SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8f, 1.1f);
+				p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 0, false, true));
 			}
 			// Quebra projéteis pequenos por perto (NÃO mexe no míssil da Terra 2).
 			for (Projectile proj : level.getEntitiesOfClass(Projectile.class,
@@ -189,6 +190,7 @@ public final class DeadpoolPowers {
 			}
 			if (s.tauntTicks % 20 == 0) {
 				p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 0, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 0, false, true));
 			}
 			if (s.tauntTicks == 0) {
 				p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.provocacao_fim"), true);
@@ -236,6 +238,7 @@ public final class DeadpoolPowers {
 		s.chimichangaCd = 20 * 30;
 		p.heal(6.0f);
 		p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 8, 1, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 10, 0, false, true));
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
 				SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 1.0f, 1.0f);
 		((ServerLevel) p.level()).sendParticles(ParticleTypes.HEART,
@@ -269,6 +272,7 @@ public final class DeadpoolPowers {
 		s.ultTicks = 20 * 20;
 		p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1, false, true));
 		p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 0, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 0, false, true));
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
 				SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.2f);
 		for (int h = 0; h < 6; h++) {
@@ -292,6 +296,7 @@ public final class DeadpoolPowers {
 		s.pistolasCd = 20 * 3;
 		s.burstTicks = 5;
 		s.burstTarget = target.getUUID();
+		((ServerLevel) p.level()).sendParticles(ModParticles.FX_GLOW.get(), p.getX(), p.getY() + 1.25, p.getZ(), 3, 0.25, 0.15, 0.25, 0.1);
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
 				SoundEvents.DISPENSER_LAUNCH, SoundSource.PLAYERS, 1.0f, 0.9f);
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.pistolas"), true);
@@ -339,6 +344,7 @@ public final class DeadpoolPowers {
 		level.sendParticles(ModParticles.FX_GLOW.get(), dest.x, bestY + 1.0, dest.z, 3, 0.2, 0.4, 0.2, 0.05);
 		level.playSound(null, dest.x, bestY, dest.z,
 				SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.1f);
+		p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 15, 0, false, false));
 		p.displayClientMessage(Component.translatable("msg.sentinela.deadpool.blink"), true);
 	}
 

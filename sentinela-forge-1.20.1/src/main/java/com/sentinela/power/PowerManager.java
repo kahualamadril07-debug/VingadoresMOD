@@ -436,6 +436,13 @@ public final class PowerManager {
 					syncAbilities(p);
 				}
 				com.sentinela.heroes.DeadpoolPowers.tick(p);
+			} else {
+				// Sentinela: heroísmo cósmico — muito mais resistente, sem dano de queda.
+				p.fallDistance = 0.0f;
+				if (p.tickCount % 40 == 0) {
+					p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 1, false, true));
+					p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1, false, true));
+				}
 			}
 
 			if (s.returnCooldown > 0) s.returnCooldown--;

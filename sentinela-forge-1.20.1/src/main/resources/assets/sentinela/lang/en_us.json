@@ -84,5 +84,8 @@
   "msg.sentinela.deadpool.ult_1": "Was that in the script?",
   "msg.sentinela.deadpool.ult_2": "Dont tell the writer!",
   "msg.sentinela.deadpool.ult_3": "Wow, so dramatic...",
-  "msg.sentinela.deadpool.cooldown": "Reloading... (%s s)"
+  "msg.sentinela.deadpool.cooldown": "Reloading... (%s s)",
+  "item.sentinela.pistola": "Deadpool Pistol",
+  "msg.sentinela.espaco_ida": "Welcome to Space! Use /espaco to go back.",
+  "msg.sentinela.espaco_volta": "Back to the Overworld!"
 }

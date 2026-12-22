@@ -54,6 +54,10 @@ public final class ModItems {
 	public static final RegistryObject<Item> TEMPLATE_HELMET = ITEMS.register("template_helmet",
 			() -> new com.sentinela.template.TemplateHelmetItem(new Item.Properties()));
 
+	/** Pistolas do Deadpool (modelo 3D nas mãos; entregues com o capacete dele). */
+	public static final RegistryObject<Item> PISTOLA = ITEMS.register("pistola",
+			() -> new Item(new Item.Properties().stacksTo(2)));
+
 	// Capacetes dos 10 herois do menu (PLANO-PROJETO.md). Identidade visual SEM
 	// poderes ainda; icones placeholder ate o usuario enviar os definitivos.
 	public static final RegistryObject<Item> HELMET_SENTINELA = registerHeroHelmet("sentinela");

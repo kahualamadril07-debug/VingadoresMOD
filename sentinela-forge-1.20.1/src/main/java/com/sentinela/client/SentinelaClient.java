@@ -47,6 +47,19 @@ public class SentinelaClient {
 	private static boolean holdSent;
 
 	@SubscribeEvent
+	public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+		// Roupa dos heróis por cima da skin (capacete equipado = traje aparece).
+		net.minecraft.client.renderer.entity.player.PlayerRenderer wide = event.getSkin("default");
+		if (wide != null) {
+			wide.addLayer(new com.sentinela.client.HeroOutfitLayer(wide));
+		}
+		net.minecraft.client.renderer.entity.player.PlayerRenderer slim = event.getSkin("slim");
+		if (slim != null) {
+			slim.addLayer(new com.sentinela.client.HeroOutfitLayer(slim));
+		}
+	}
+
+	@SubscribeEvent
 	public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
 		// Efeitos especiais com texturas PRÓPRIAS do mod (pacote fx_*).
 		event.registerSpriteSet(ModParticles.FX_GLOW.get(),

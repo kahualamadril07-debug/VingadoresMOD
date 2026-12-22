@@ -20,6 +20,19 @@ public final class ClientEvents {
 		}
 	}
 
+	/** Quanto mais a Terra 2 chega, mais o céu/fumaça do mundo fica LARANJA. */
+	@SubscribeEvent
+	public static void onComputeFogColor(net.minecraftforge.client.event.ViewportEvent.ComputeFogColor event) {
+		float t = ClientState.display;
+		if (t <= 0.01f) {
+			return;
+		}
+		float k = Math.min(1.0f, t * t * 0.9f);
+		event.setRed(event.getRed() + (1.00f - event.getRed()) * k);
+		event.setGreen(event.getGreen() + (0.42f - event.getGreen()) * k);
+		event.setBlue(event.getBlue() + (0.10f - event.getBlue()) * k);
+	}
+
 	@SubscribeEvent
 	public static void onRenderGui(RenderGuiEvent.Post event) {
 		HudRenderer.render(event.getGuiGraphics(), event.getPartialTick());

@@ -43,6 +43,12 @@ public final class HudRenderer {
 	}
 
 	private static void drawEnergy(GuiGraphics ctx, Minecraft mc, int h) {
+		// A barra de energia é do SENTINELA: some quando outro herói está equipado.
+		if (mc.player != null && mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
+				.getItem() instanceof com.sentinela.template.TemplateHelmetItem helmet
+				&& helmet.heroId() != null && !"sentinela".equals(helmet.heroId())) {
+			return;
+		}
 		int x = 10;
 		int y = h - 30;
 		int barW = 100;

@@ -18,6 +18,30 @@ public final class IncursionCommand {
 	private IncursionCommand() {}
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+		// /espaco — entra e sai da dimensão CUSTOM Espaço (para explorar/testar).
+		dispatcher.register(Commands.literal("espaco")
+				.requires(source -> source.hasPermission(2))
+				.executes(ctx -> {
+					net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayer();
+					if (p == null) {
+						return 0;
+					}
+					net.minecraft.server.MinecraftServer server = ctx.getSource().getServer();
+					if (p.serverLevel().dimension().location().toString().equals("sentinela:espaco")) {
+						net.minecraft.server.level.ServerLevel over = server.overworld();
+						int y = over.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0) + 1;
+						p.teleportTo(over, 0.5, y, 0.5, p.getYRot(), p.getXRot());
+						p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.sentinela.espaco_volta"), true);
+					} else {
+						net.minecraft.server.level.ServerLevel esp = server.getLevel(
+								new net.minecraft.resources.ResourceLocation("sentinela", "espaco"));
+						if (esp != null) {
+							p.teleportTo(esp, 0.5, 120, 0.5, p.getYRot(), p.getXRot());
+							p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.sentinela.espaco_ida"), true);
+						}
+					}
+					return 1;
+				}));
 		dispatcher.register(Commands.literal("incursao")
 				.requires(source -> source.hasPermission(2))
 				.then(Commands.literal("start").executes(ctx -> {

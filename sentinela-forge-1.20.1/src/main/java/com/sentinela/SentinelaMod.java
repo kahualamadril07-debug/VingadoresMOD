@@ -83,6 +83,7 @@ public class SentinelaMod {
 			event.accept(ModBlocks.CORRUPTED_BLOCK.get());
 			// TODO TEMPLATE: entrada de TESTE do capacete placeholder (sem poderes).
 			event.accept(ModItems.TEMPLATE_HELMET.get());
+			event.accept(ModItems.PISTOLA.get());
 			// Capacetes dos 10 heróis do menu (identidade visual, sem poderes ainda).
 			for (net.minecraft.world.item.Item helmet : ModItems.heroHelmets()) {
 				event.accept(helmet);

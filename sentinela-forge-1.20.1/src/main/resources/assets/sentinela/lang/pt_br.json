@@ -84,5 +84,8 @@
   "msg.sentinela.deadpool.ult_1": "Isso ia no script?",
   "msg.sentinela.deadpool.ult_2": "Não conta pro roteirista!",
   "msg.sentinela.deadpool.ult_3": "Uau, que dramatico...",
-  "msg.sentinela.deadpool.cooldown": "Recarregando... (%s s)"
+  "msg.sentinela.deadpool.cooldown": "Recarregando... (%s s)",
+  "item.sentinela.pistola": "Pistola do Deadpool",
+  "msg.sentinela.espaco_ida": "Bem-vindo ao Espaço! Use /espaco para voltar.",
+  "msg.sentinela.espaco_volta": "De volta ao Overworld!"
 }
