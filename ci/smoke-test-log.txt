@@ -3,83 +3,83 @@ RESULTADO: MUNDO CRIADO COM SUCESSO
 Linhas com ERROR/Exception/FATAL: 0
 
 
-[15:31:07] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 28%
-[15:31:07] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 30%
-[15:31:08] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%
-[15:31:08] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
-[15:31:09] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 34%
-[15:31:09] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 34%
-[15:31:10] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
-[15:31:10] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
-[15:31:11] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 38%
-[15:31:11] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 40%
-[15:31:12] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 41%
-[15:31:12] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:13] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:13] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:14] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:14] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:15] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:15] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:16] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:16] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:17] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:17] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:18] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
-[15:31:18] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 58%
-[15:31:19] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 59%
-[15:31:19] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 60%
-[15:31:20] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 62%
-[15:31:20] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 64%
-[15:31:21] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 65%
-[15:31:21] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
-[15:31:22] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
-[15:31:22] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:23] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:23] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:24] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:24] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:25] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:25] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:26] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:26] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:27] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:27] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:28] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:28] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:29] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:29] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:30] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:30] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:31] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
-[15:31:31] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 70%
-[15:31:31] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 44260 ms
-[15:31:31] [Server thread/INFO] [minecraft/DedicatedServer]: Done (57.642s)! For help, type "help"
-[15:31:31] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
-[15:31:35] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule randomTickSpeed is now set to: 100
-[15:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Earth 2 Soldier
-[15:31:39] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new The Void
-[15:31:41] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/59, l='ServerLevel[world]', x=51.72, y=68.00, z=-156.37] died, message: 'Villager suffocated in a wall'
-[15:31:41] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/65, l='ServerLevel[world]', x=22.37, y=69.00, z=-189.28] died, message: 'Villager suffocated in a wall'
-[15:31:41] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/105, l='ServerLevel[world]', x=43.37, y=71.00, z=-197.28] died, message: 'Villager suffocated in a wall'
-[15:31:41] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Earth 2 Missile
-[15:31:43] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Sentinel
-[15:31:45] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
-[15:31:49] [Server thread/INFO] [minecraft/MinecraftServer]: Proximidade da Terra 2: 0.85
-[15:31:51] [Server thread/INFO] [minecraft/MinecraftServer]: A player is required to run this command here
-[15:31:53] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 5, 100, 5
-[15:31:55] [Server thread/INFO] [minecraft/MinecraftServer]: So funciona para jogadores.
-[15:31:57] [Server thread/INFO] [minecraft/MinecraftServer]: So funciona para jogadores.
-[15:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
-[15:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
-[15:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
-[15:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
-[15:32:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/sentinela:espaco
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (espaco): All chunks are saved
-[15:32:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:01:34] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 26%
+[16:01:35] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 27%
+[16:01:35] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 28%
+[16:01:36] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 29%
+[16:01:36] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 29%
+[16:01:37] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%
+[16:01:37] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%
+[16:01:38] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
+[16:01:38] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 33%
+[16:01:39] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 34%
+[16:01:39] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:40] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:40] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:41] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:41] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:42] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:42] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:43] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:43] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:44] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:44] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:45] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:45] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:46] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:46] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:47] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:47] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:49] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:49] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:50] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:50] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:51] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:51] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:52] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:52] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:53] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:53] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:54] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:54] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:55] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:55] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:56] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:56] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:57] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:57] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:58] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:58] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:59] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:01:59] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:02:00] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[16:02:00] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 44%
+[16:02:02] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 49318 ms
+[16:02:02] [Server thread/INFO] [minecraft/DedicatedServer]: Done (62.681s)! For help, type "help"
+[16:02:02] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[16:02:03] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule randomTickSpeed is now set to: 100
+[16:02:05] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Earth 2 Soldier
+[16:02:07] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new The Void
+[16:02:09] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Earth 2 Missile
+[16:02:11] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Sentinel
+[16:02:13] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[16:02:17] [Server thread/INFO] [minecraft/MinecraftServer]: Proximidade da Terra 2: 0.85
+[16:02:19] [Server thread/INFO] [minecraft/MinecraftServer]: A player is required to run this command here
+[16:02:21] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[16:02:23] [Server thread/INFO] [minecraft/MinecraftServer]: So funciona para jogadores.
+[16:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: So funciona para jogadores.
+[16:03:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[16:03:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:03:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:03:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:03:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/sentinela:espaco
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (espaco): All chunks are saved
+[16:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
