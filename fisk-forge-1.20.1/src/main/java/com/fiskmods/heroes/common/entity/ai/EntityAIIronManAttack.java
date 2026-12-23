@@ -5,7 +5,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.RangedAttackMob;
 import net.minecraft.world.entity.ai.goal.EntityAIArrowAttack;
 
-public class EntityAIIronManAttack extends EntityAIArrowAttack {
+public class EntityAIIronManAttack extends RangedAttackGoal {
    private final Mob entityHost;
 
    public EntityAIIronManAttack(IRangedAttackMob mob, double moveSpeed, int delay, float range) {

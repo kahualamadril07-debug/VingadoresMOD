@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.projectile.behavior.IPiercingProjectileBehavio
 import com.fiskmods.heroes.util.FiskServerUtils;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class ModifierProjectileImmunity extends Modifier {

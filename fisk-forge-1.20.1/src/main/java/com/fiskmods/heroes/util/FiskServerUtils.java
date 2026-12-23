@@ -249,7 +249,7 @@ public class FiskServerUtils {
    public static boolean isWeapon(ItemStack stack) {
       return stack != null
          && stack.getAttributeModifiers()
-            .get(Attributes.attackDamage.getAttributeUnlocalizedName())
+            .get(Attributes.ATTACK_DAMAGE.getAttributeUnlocalizedName())
             .stream()
             .anyMatch(t -> ((AttributeModifier)t).getAmount() > 0.0);
    }

@@ -427,8 +427,8 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
    @Override
    protected void defineSynchedData() {
-      this.entityData.addObject(18, (byte)0);
-      this.entityData.addObject(19, -1.0F);
+      this.entityData.define(18, (byte)0);
+      this.entityData.define(19, -1.0F);
    }
 
    public void setDisconnected(boolean disconnected) {

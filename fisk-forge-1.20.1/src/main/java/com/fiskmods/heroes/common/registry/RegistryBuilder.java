@@ -92,7 +92,7 @@ public class RegistryBuilder {
             GameRegistry.registerBlock(block, this.itemClass, this.name);
          } else if (this.item != null) {
             GameRegistry.registerBlock(block, null, this.name);
-            Item.itemRegistry.addObject(Block.getIdFromBlock(block), this.name, this.item.apply(block).setUnlocalizedName(this.name));
+            Item.itemRegistry.define(Block.getIdFromBlock(block), this.name, this.item.apply(block).setUnlocalizedName(this.name));
          } else {
             GameRegistry.registerBlock(block, this.name);
          }

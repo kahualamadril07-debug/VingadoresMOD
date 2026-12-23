@@ -8,15 +8,15 @@ import net.minecraft.world.entity.animal.Sheep;
 @Accessor
 public class JSSheep extends JSAnimal {
    public static final JSSheep NULL = new JSSheep.Null();
-   private final EntitySheep entity;
+   private final Sheep entity;
 
-   protected JSSheep(EntitySheep entity) {
+   protected JSSheep(Sheep entity) {
       super(entity);
       this.entity = entity;
    }
 
    public static JSSheep wrap(Entity entity) {
-      return entity instanceof EntitySheep ? new JSSheep((EntitySheep)entity) : NULL;
+      return entity instanceof Sheep ? new JSSheep((Sheep)entity) : NULL;
    }
 
    @Override

@@ -48,10 +48,10 @@ public class FloorObject extends LevelObject {
                float right = this.posX + this.width / 2;
                float mid = obj.posX;
                int i = 13;
-               this.level.addObject(new FloorObject(left, this.posY, (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
-               this.level.addObject(new FloorObject(mid + i, this.posY, (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
-               this.level.addObject(new FloorGap(mid - i, this.posY, -1, this.isWood, this.isBossFloor));
-               this.level.addObject(new FloorGap(mid - i, this.posY, 1, this.isWood, this.isBossFloor));
+               this.level.define(new FloorObject(left, this.posY, (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
+               this.level.define(new FloorObject(mid + i, this.posY, (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
+               this.level.define(new FloorGap(mid - i, this.posY, -1, this.isWood, this.isBossFloor));
+               this.level.define(new FloorGap(mid - i, this.posY, 1, this.isWood, this.isBossFloor));
             } else {
                Engine.displayScreen(new ScreenGameOver(player.posY, player.currentCoins));
                player.reset();

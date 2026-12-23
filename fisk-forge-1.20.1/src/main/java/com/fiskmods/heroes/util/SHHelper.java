@@ -56,7 +56,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -390,7 +390,7 @@ public class SHHelper {
 
    public static float calculateItemDamage(LivingEntity attacker, Hero hero, Entity target) {
       return calculateItemDamage(
-         attacker, hero, target, attacker.getMainHandItem(), (float)attacker.getAttribute(Attributes.attackDamage).getAttributeValue(), false
+         attacker, hero, target, attacker.getMainHandItem(), (float)attacker.getAttribute(Attributes.ATTACK_DAMAGE).getAttributeValue(), false
       );
    }
 

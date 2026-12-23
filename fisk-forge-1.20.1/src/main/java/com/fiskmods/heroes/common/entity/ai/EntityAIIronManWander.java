@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.EntityIronMan;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 
-public class EntityAIIronManWander extends EntityAIWander {
+public class EntityAIIronManWander extends WaterAvoidingRandomStrollGoal {
    private EntityIronMan ironMan;
 
    public EntityAIIronManWander(EntityIronMan entity, double speed) {

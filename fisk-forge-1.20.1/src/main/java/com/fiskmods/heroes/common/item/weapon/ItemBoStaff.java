@@ -46,7 +46,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                )
                && entity.canAttackWithItem()
                && !entity.hitByEntity(attacker)) {
-               float attackDamage = (float)attacker.getAttribute(Attributes.attackDamage).getAttributeValue();
+               float attackDamage = (float)attacker.getAttribute(Attributes.ATTACK_DAMAGE).getAttributeValue();
                float livingModifier = EnchantmentHelper.getEnchantmentModifierLiving(attacker, entity);
                int knockback = EnchantmentHelper.getKnockbackModifier(attacker, entity);
                if (attacker.isSprinting()) {
@@ -157,7 +157,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
 
    public Multimap getAttributeModifiers(ItemStack stack) {
       Multimap multimap = super.getAttributeModifiers(stack);
-      multimap.put(Attributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", 5.0, 0));
+      multimap.put(Attributes.ATTACK_DAMAGE.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", 5.0, 0));
       return multimap;
    }
 }

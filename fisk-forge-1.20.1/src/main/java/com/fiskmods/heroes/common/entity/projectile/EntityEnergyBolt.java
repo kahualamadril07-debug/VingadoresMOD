@@ -135,7 +135,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(2, (byte)0);
+      this.entityData.define(2, (byte)0);
    }
 
    public boolean isExplosive() {

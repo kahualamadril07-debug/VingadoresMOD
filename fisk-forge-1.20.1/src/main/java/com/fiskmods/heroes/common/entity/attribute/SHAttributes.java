@@ -29,8 +29,8 @@ public class SHAttributes {
    }
 
    public static void applyModifiers(LivingEntity entity) {
-      AttributeInstance speedAttribute = entity.getAttribute(Attributes.movementSpeed);
-      AttributeInstance healthAttribute = entity.getAttribute(Attributes.maxHealth);
+      AttributeInstance speedAttribute = entity.getAttribute(Attributes.MOVEMENT_SPEED);
+      AttributeInstance healthAttribute = entity.getAttribute(Attributes.MAX_HEALTH);
       AttributeInstance stepAttribute = entity.getAttribute(ArmorAttribute.STEP_HEIGHT);
       float prevStepHeight = entity.stepHeight;
       float stepHeight = 0.5F;

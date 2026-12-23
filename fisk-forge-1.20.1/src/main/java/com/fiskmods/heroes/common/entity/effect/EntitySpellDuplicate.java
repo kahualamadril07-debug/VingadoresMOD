@@ -65,8 +65,8 @@ public class EntitySpellDuplicate
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttributes().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
-      this.getAttribute(Attributes.maxHealth).setBaseValue(20.0);
+      this.getAttributes().registerAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0);
+      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0);
    }
 
    public boolean isAIEnabled() {
@@ -202,8 +202,8 @@ public class EntitySpellDuplicate
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(16, "");
-      this.entityData.addObject(17, 0.0F);
+      this.entityData.define(16, "");
+      this.entityData.define(17, 0.0F);
    }
 
    public String func_152113_b() {

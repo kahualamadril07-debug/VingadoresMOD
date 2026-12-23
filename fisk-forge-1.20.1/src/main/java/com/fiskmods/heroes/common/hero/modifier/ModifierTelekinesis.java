@@ -91,11 +91,11 @@ public class ModifierTelekinesis extends Modifier {
                      if (Math.random() < 0.1) {
                         SHReflection.creeperExplode((Creeper)grabbed);
                      }
-                  } else if (perms.chickens && grabbed instanceof EntityChicken) {
+                  } else if (perms.chickens && grabbed instanceof Chicken) {
                      grabbed.motionX = grabbed.motionX + (Math.random() - 0.5) * 0.2;
                      grabbed.motionY = grabbed.motionY + (Math.random() - 0.5) * 0.2;
                      grabbed.motionZ = grabbed.motionZ + (Math.random() - 0.5) * 0.2;
-                     if ((((EntityChicken)grabbed).timeUntilNextEgg -= 400) <= 0) {
+                     if ((((Chicken)grabbed).timeUntilNextEgg -= 400) <= 0) {
                         grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                      }
                   } else if (perms.melons && grabbed instanceof ItemEntity) {

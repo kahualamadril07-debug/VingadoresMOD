@@ -41,7 +41,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
    }
 
    protected void defineSynchedData() {
-      this.entityData.addObject(2, "");
+      this.entityData.define(2, "");
    }
 
    public String getCasterUUID() {

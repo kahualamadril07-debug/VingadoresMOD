@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.entity.EntityIronMan;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 
-public class EntityAIOwnerHurtByTarget2 extends EntityAITarget {
+public class EntityAIOwnerHurtByTarget2 extends TargetGoal {
    EntityIronMan theIronMan;
    LivingEntity theOwnerAttacker;
    private int revenge;

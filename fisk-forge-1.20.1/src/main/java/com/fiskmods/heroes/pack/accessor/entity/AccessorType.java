@@ -12,7 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.animal.EntityAnimal;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.EntityTameable;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +25,7 @@ public enum AccessorType {
    ANIMAL(Animal.class::isInstance, JSAnimal.class, JSAnimal::wrap),
    OWNABLE(OwnableEntity.class::isInstance, JSOwnable.class, JSOwnable::wrap),
    TAMEABLE(TamableAnimal.class::isInstance, JSTameable.class, JSTameable::wrap),
-   SHEEP(EntitySheep.class::isInstance, JSSheep.class, JSSheep::wrap),
+   SHEEP(Sheep.class::isInstance, JSSheep.class, JSSheep::wrap),
    SKELETON(AbstractSkeleton.class::isInstance, JSSkeleton.class, JSSkeleton::wrap),
    SLIME(EntitySlime.class::isInstance, JSSlime.class, JSSlime::wrap),
    CACTUS(EntityCactus.class::isInstance, JSCactus.class, JSCactus::wrap),

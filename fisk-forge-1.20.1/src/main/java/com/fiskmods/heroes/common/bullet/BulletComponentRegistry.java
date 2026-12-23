@@ -28,7 +28,7 @@ public class BulletComponentRegistry<T extends BulletComponentRegistry.BulletCom
    }
 
    public void register(int id, String key, T value, Item item) {
-      this.addObject(id, key, value);
+      this.define(id, key, value);
       this.itemMap.put(value.item = item, value);
    }
 

@@ -19,7 +19,7 @@ public class ItemSwordSH extends ItemSword {
 
    public Multimap getItemAttributeModifiers() {
       Multimap multimap = HashMultimap.create();
-      multimap.put(Attributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", this.attackDamage, 0));
+      multimap.put(Attributes.ATTACK_DAMAGE.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", this.attackDamage, 0));
       return multimap;
    }
 

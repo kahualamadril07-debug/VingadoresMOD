@@ -47,23 +47,23 @@ public class EntityCreetle extends Monster {
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttribute(Attributes.maxHealth).setBaseValue(16.0);
-      this.getAttribute(Attributes.movementSpeed).setBaseValue(2.0);
-      this.getAttribute(Attributes.attackDamage).setBaseValue(2.0);
+      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(16.0);
+      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(2.0);
+      this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2.0);
    }
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(12, (byte)0);
-      this.entityData.addObject(13, (byte)1);
+      this.entityData.define(12, (byte)0);
+      this.entityData.define(13, (byte)1);
    }
 
    public void refreshDimensions(int size) {
       this.entityData.updateObject(13, (byte)size);
       this.refreshDimensions(0.7F * size, 0.3F * size);
       this.setPos(this.posX, this.posY, this.posZ);
-      this.getAttribute(Attributes.maxHealth).setBaseValue(16 + Math.max((size - 1) * 34, 0));
-      this.getAttribute(Attributes.attackDamage).setBaseValue(2 * size);
+      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(16 + Math.max((size - 1) * 34, 0));
+      this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2 * size);
       this.setHealth(this.getMaxHealth());
       this.experienceValue = 10 * size;
    }

@@ -22,7 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
@@ -139,7 +139,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(17, "");
+      this.entityData.define(17, "");
    }
 
    public EntityTrickArrow setArrowItem(ItemStack stack) {

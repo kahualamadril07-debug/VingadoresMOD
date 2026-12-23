@@ -75,7 +75,7 @@ public class SHEntityData implements IExtendedEntityProperties {
       }
 
       TemperatureHelper.updateTemperature(this.living);
-      AttributeInstance speedAttribute = this.living.getAttribute(Attributes.movementSpeed);
+      AttributeInstance speedAttribute = this.living.getAttribute(Attributes.MOVEMENT_SPEED);
       if (speedAttribute != null) {
          if (this.webSlowness > 0.0F) {
             double d = Math.max(1.0F / (1.0F + this.webSlowness), 0.0F) - 1.0F;

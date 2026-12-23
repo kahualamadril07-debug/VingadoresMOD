@@ -8,7 +8,7 @@ import net.minecraft.world.level.pathfinder.PathNavigate;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
-public class EntityAIFollowOwner2 extends EntityAIBase {
+public class EntityAIFollowOwner2 extends Goal {
    private EntityIronMan theIronMan;
    private LivingEntity theOwner;
    Level theWorld;

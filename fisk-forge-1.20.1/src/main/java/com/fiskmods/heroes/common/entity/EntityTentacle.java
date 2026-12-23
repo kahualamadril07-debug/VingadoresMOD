@@ -532,7 +532,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    protected void defineSynchedData() {
-      this.entityData.addObject(2, (byte)0);
+      this.entityData.define(2, (byte)0);
    }
 
    public void startJab(int type) {

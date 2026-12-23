@@ -84,7 +84,7 @@ public enum ClientRenderHandler {
    public void onFOVUpdate(FOVUpdateEvent event) {
       Player player = event.entity;
       ItemStack heldItem = player.getMainHandItem();
-      AttributeInstance attr = player.getAttribute(Attributes.movementSpeed);
+      AttributeInstance attr = player.getAttribute(Attributes.MOVEMENT_SPEED);
       AttributeModifier modifier = attr.getModifier(SHAttributes.UUID_SPEEDSTER_MOD);
       if (modifier != null) {
          attr.removeModifier(modifier);

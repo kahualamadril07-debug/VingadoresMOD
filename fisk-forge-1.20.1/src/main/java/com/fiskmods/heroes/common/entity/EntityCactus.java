@@ -18,9 +18,9 @@ import net.minecraft.world.entity.ai.goal.EntityAIMoveTowardsTarget;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.monster.EntityGolem;
+import net.minecraft.world.entity.animal.AbstractGolem;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.animal.EntityAnimal;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
@@ -35,27 +35,27 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
    public EntityCactus(Level world) {
       super(world);
       this.getNavigation().setCanSwim(true);
-      this.tasks.addTask(1, new EntityAIAttackOnCollide(this, 1.0, true));
-      this.tasks.addTask(2, new EntityAIMoveTowardsTarget(this, 0.9, 32.0F));
-      this.tasks.addTask(4, new EntityAIMoveTowardsRestriction(this, 1.0));
-      this.tasks.addTask(6, new EntityAIWander(this, 0.6));
-      this.tasks.addTask(7, new EntityAIWatchClosest(this, Player.class, 6.0F));
-      this.tasks.addTask(8, new EntityAILookIdle(this));
-      this.targetTasks.addTask(2, new EntityAIHurtByTarget(this, false));
-      this.targetTasks.addTask(3, new EntityAINearestAttackableTarget(this, LivingEntity.class, 0, false, true, this));
+      this.tasks.addGoal(1, new MeleeAttackGoal(this, 1.0, true));
+      this.tasks.addGoal(2, new MoveTowardsTargetGoal(this, 0.9, 32.0F));
+      this.tasks.addGoal(4, new MoveTowardsRestrictionGoal(this, 1.0));
+      this.tasks.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
+      this.tasks.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
+      this.tasks.addGoal(8, new IdleLookGoal(this));
+      this.targetTasks.addGoal(2, new HurtByTargetGoal(this, false));
+      this.targetTasks.addGoal(3, new NearestAttackableTargetGoal(this, LivingEntity.class, 0, false, true, this));
       this.setCactusSize(1 + this.random.nextInt(3));
    }
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(16, 0);
-      this.entityData.addObject(17, (byte)0);
+      this.entityData.define(16, 0);
+      this.entityData.define(17, (byte)0);
    }
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttribute(Attributes.movementSpeed).setBaseValue(0.35);
-      this.getAttribute(Attributes.knockbackResistance).setBaseValue(1.0);
+      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.35);
+      this.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
    }
 
    public boolean isEntityApplicable(Entity entity) {
@@ -227,7 +227,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       this.entityData.updateObject(16, size);
       this.refreshDimensions(1.0F, size);
       this.setPos(this.posX, this.posY, this.posZ);
-      this.getAttribute(Attributes.maxHealth).setBaseValue(Math.min(size, 3) * 5);
+      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(size, 3) * 5);
       this.setHealth(this.getMaxHealth());
       this.experienceValue = Math.min(size, 3);
    }

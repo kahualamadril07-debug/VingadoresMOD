@@ -250,7 +250,7 @@ public class ItemFTWeapon
          .map(FiskTagWeapon::getMelee)
          .ifPresent(
             t -> multimap.put(
-               Attributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", t.attackDamage, 0)
+               Attributes.ATTACK_DAMAGE.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", t.attackDamage, 0)
             )
          );
       return multimap;

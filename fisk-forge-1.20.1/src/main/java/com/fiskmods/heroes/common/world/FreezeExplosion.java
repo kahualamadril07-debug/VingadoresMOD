@@ -271,8 +271,8 @@ public class FreezeExplosion {
       return this.exploder == null
          ? null
          : (
-            this.exploder instanceof EntityTNTPrimed
-               ? ((EntityTNTPrimed)this.exploder).getTntPlacedBy()
+            this.exploder instanceof PrimedTnt
+               ? ((PrimedTnt)this.exploder).getTntPlacedBy()
                : (this.exploder instanceof LivingEntity ? (LivingEntity)this.exploder : null)
          );
    }

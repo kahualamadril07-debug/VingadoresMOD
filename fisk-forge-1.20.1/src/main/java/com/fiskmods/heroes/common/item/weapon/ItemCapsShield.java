@@ -192,7 +192,7 @@ public class ItemCapsShield
 
    public Multimap getAttributeModifiers(ItemStack stack) {
       Multimap multimap = super.getAttributeModifiers(stack);
-      multimap.put(Attributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", 6.0, 0));
+      multimap.put(Attributes.ATTACK_DAMAGE.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", 6.0, 0));
       return multimap;
    }
 

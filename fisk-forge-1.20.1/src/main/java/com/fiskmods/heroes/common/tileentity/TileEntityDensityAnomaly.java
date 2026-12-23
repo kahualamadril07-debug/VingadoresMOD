@@ -190,7 +190,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
 
                for (int i = 0; i < j && !this.blocks.isEmpty() && this.level.loadedEntityList.size() < 1000; i++) {
                   coords = this.blocks.get(0);
-                  EntityFallingBlock entity = new EntityFallingBlock(
+                  FallingBlockEntity entity = new FallingBlockEntity(
                      this.level,
                      coords.posX + 0.5,
                      coords.posY + 0.5,
@@ -222,7 +222,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             entity.motionZ = entity.motionZ - (entity.posZ - this.z - 0.5) / d;
          }
 
-         if (dist <= Math.min(this.radius / 5, 1) && entity instanceof EntityFallingBlock) {
+         if (dist <= Math.min(this.radius / 5, 1) && entity instanceof FallingBlockEntity) {
             entity.discard();
          }
       }

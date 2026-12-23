@@ -162,7 +162,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    @Override
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(19, (byte)0);
+      this.entityData.define(19, (byte)0);
    }
 
    public boolean getIsCableCut() {

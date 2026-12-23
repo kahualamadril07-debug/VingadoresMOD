@@ -63,22 +63,22 @@ public class EntityIronMan
    public EntityIronMan(Level world) {
       super(world);
       this.getNavigation().setAvoidsWater(true);
-      this.tasks.addTask(1, new EntityAISwimming(this));
-      this.tasks.addTask(2, new EntityAIIronManAttack(this, 1.0, 30, 40, 30.0F));
-      this.tasks.addTask(3, new EntityAIAttackOnCollide(this, 1.0, true));
-      this.tasks.addTask(4, new EntityAIFollowOwner2(this, 1.0, 8.0F, 2.0F));
-      this.targetTasks.addTask(1, new EntityAIOwnerHurtByTarget2(this));
-      this.targetTasks.addTask(2, new EntityAIOwnerHurtTarget2(this));
-      this.targetTasks.addTask(3, new EntityAIHurtByTarget(this, false));
-      this.targetTasks.addTask(4, new EntityAINearestAttackableTarget(this, Enemy.class, 0, true));
+      this.tasks.addGoal(1, new FloatGoal(this));
+      this.tasks.addGoal(2, new EntityAIIronManAttack(this, 1.0, 30, 40, 30.0F));
+      this.tasks.addGoal(3, new MeleeAttackGoal(this, 1.0, true));
+      this.tasks.addGoal(4, new EntityAIFollowOwner2(this, 1.0, 8.0F, 2.0F));
+      this.targetTasks.addGoal(1, new EntityAIOwnerHurtByTarget2(this));
+      this.targetTasks.addGoal(2, new EntityAIOwnerHurtTarget2(this));
+      this.targetTasks.addGoal(3, new HurtByTargetGoal(this, false));
+      this.targetTasks.addGoal(4, new NearestAttackableTargetGoal(this, Enemy.class, 0, true));
    }
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttributes().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
+      this.getAttributes().registerAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0);
       this.getAttributes().registerAttribute(ArmorAttribute.STEP_HEIGHT);
-      this.getAttribute(Attributes.maxHealth).setBaseValue(20.0);
-      this.getAttribute(Attributes.movementSpeed).setBaseValue(0.275);
+      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0);
+      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.275);
    }
 
    public boolean isAIEnabled() {
@@ -291,7 +291,7 @@ public class EntityIronMan
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.addObject(16, "");
+      this.entityData.define(16, "");
    }
 
    public String func_152113_b() {
