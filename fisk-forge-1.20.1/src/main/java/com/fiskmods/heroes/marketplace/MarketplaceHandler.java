@@ -12,7 +12,7 @@ import java.io.InputStream;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import org.apache.commons.io.IOUtils;
 
 public abstract class MarketplaceHandler {

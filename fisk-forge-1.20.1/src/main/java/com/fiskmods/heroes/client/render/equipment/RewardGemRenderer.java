@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.util.RewardHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;

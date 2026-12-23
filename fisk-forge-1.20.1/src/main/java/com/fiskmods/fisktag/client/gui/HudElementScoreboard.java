@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
 

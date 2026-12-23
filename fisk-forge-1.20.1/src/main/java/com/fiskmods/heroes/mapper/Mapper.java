@@ -67,8 +67,8 @@ import java.util.Map.Entry;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.stats.Achievement;
-import net.minecraft.stats.AchievementList;
+import com.fiskmods.heroes.common.compat.Achievement;
+import com.fiskmods.heroes.common.compat.AchievementList;
 import net.minecraft.world.level.biome.Biome;
 import org.apache.commons.io.IOUtils;
 

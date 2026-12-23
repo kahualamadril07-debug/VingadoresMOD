@@ -12,9 +12,9 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

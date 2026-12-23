@@ -28,7 +28,7 @@ import java.util.WeakHashMap;
 import java.util.function.Supplier;
 import mods.battlegear2.client.utils.BattlegearRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

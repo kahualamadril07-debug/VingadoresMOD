@@ -23,9 +23,9 @@ import java.util.Map.Entry;
 import java.util.function.Predicate;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.io.IOUtils;
 

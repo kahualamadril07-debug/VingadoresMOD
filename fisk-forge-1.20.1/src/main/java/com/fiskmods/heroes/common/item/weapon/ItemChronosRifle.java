@@ -19,7 +19,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

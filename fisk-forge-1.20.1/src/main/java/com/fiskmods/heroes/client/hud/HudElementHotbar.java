@@ -14,7 +14,7 @@ import com.fiskmods.heroes.util.TemperatureHelper;
 import java.util.Comparator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.GuiIngameForge;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;

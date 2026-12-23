@@ -5,10 +5,10 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import org.lwjgl.opengl.GL11;
 
 public class TutorialElementKeybind extends TutorialElementText {

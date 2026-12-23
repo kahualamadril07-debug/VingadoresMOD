@@ -19,7 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.stats.Achievement;
+import com.fiskmods.heroes.common.compat.Achievement;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.util.MovingObjectPosition;

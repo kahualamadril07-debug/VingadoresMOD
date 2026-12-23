@@ -3,13 +3,13 @@ package com.fiskmods.heroes.common.command;
 import com.fiskmods.heroes.common.event.TickrateHandler;
 import com.fiskmods.heroes.common.network.MessageForceSlow;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.world.level.Level;
 
 public class CommandForceSlow extends CommandSH {

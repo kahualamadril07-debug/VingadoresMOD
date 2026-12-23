@@ -34,7 +34,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.IExtendedEntityProperties;
+import com.fiskmods.heroes.common.compat.IExtendedEntityProperties;
 
 public class SHPlayerData implements IExtendedEntityProperties {
    public static final String IDENTIFIER = "FiskHeroesPlayer";
@@ -53,7 +53,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
    }
 
    public static SHPlayerData getData(Player player) {
-      return (SHPlayerData)player.getExtendedProperties("FiskHeroesPlayer");
+      return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((SHPlayerData)player, "FiskHeroesPlayer");
    }
 
    public void updateWornSuit() {

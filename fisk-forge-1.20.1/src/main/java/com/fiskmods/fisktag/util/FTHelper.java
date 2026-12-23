@@ -28,7 +28,7 @@ import net.minecraft.network.protocol.game.S02PacketChat;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChunkPos;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldSettings.GameType;

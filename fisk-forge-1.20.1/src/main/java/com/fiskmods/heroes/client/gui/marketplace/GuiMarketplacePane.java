@@ -20,7 +20,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
 public class GuiHeroPackAvailable extends GuiHeroPackList {

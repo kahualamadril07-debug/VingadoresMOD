@@ -9,8 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.script.Bindings;
 import javax.script.ScriptException;
-import net.minecraft.server.packs.resources.IResource;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResource;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class JSClassReader<T extends JSClass<T>> {

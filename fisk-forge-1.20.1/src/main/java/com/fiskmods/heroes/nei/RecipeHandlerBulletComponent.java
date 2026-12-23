@@ -17,9 +17,9 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 
 public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegistry.BulletComponent<T>> extends TemplateRecipeHandler {

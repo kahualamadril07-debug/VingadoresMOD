@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.server.packs.resources.IResource;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResource;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public abstract class HPObjectReader<T extends IHPObject<T>> {

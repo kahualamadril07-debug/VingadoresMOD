@@ -9,8 +9,8 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.awt.Dimension;
 import java.util.List;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.server.packs.resources.I18n;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.I18n;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
    private final GuiScreenMarketplace parent;

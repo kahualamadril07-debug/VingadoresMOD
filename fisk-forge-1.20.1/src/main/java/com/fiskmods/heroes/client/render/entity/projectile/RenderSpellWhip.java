@@ -20,7 +20,7 @@ import java.util.Random;
 import java.util.function.DoubleUnaryOperator;
 import javax.vecmath.Point3f;
 import net.minecraft.client.EntityPlayerSP;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;

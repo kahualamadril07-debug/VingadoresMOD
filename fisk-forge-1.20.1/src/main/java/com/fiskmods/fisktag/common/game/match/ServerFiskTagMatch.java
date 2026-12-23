@@ -44,11 +44,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.world.level.Level;
 
 public class ServerFiskTagMatch extends FiskTagMatch {

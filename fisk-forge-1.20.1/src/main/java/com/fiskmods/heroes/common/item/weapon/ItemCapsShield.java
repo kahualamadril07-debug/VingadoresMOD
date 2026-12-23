@@ -28,7 +28,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.List;
 import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Attributes;

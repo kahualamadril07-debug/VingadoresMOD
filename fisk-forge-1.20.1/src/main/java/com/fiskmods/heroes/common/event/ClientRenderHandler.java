@@ -48,7 +48,7 @@ import net.minecraftforge.event.TickEvent.RenderTickEvent;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.RenderManager;

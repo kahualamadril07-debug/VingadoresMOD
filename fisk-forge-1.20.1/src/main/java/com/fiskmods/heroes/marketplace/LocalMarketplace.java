@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 
 public class LocalMarketplace {
    public static final String DIRECTORY = ".marketplace/";

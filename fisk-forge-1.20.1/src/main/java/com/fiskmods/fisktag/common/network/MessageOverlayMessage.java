@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.network.ByteBufUtils;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Component.Serializer;
+import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.Component.Serializer;
 
 public class MessageOverlayMessage extends AbstractMessage<MessageOverlayMessage> {
    private Component message;

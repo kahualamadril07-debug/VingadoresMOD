@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.FileHelper;
 import com.fiskmods.heroes.util.function.HandledFunction;
 import java.io.BufferedReader;
 import java.io.Reader;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class JSObjectReader<T extends JSObject<T, ?>> extends HPObjectReader<T> {

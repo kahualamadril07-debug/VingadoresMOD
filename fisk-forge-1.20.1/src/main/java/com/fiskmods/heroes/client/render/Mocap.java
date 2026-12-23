@@ -9,7 +9,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHClientUtils;
 import java.util.List;
 import javax.vecmath.Point3f;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.world.entity.Entity;

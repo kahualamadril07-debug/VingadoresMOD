@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 
 public class TutorialElementShoot extends TutorialElementKeybind {
    public TutorialElementShoot() {

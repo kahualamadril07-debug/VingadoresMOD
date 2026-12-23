@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.bullet.modifier;
 
 import com.fiskmods.heroes.common.bullet.Bullet;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class BulletModifierPiercing extends BulletModifier {
    public BulletModifierPiercing(ChatFormatting color) {

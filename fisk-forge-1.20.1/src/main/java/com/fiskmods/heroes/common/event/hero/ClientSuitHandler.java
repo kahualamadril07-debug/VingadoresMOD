@@ -32,7 +32,7 @@ import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraftforge.client.event.RenderLivingEvent.Post;
 import net.minecraftforge.client.event.RenderLivingEvent.Pre;
 import org.lwjgl.opengl.GL11;

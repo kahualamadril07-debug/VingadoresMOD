@@ -12,9 +12,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.world.level.Level;
 

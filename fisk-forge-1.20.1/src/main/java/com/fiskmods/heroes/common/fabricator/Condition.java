@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import javax.script.ScriptException;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.Component;
 
 public class Condition {
    public final String key;

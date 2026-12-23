@@ -12,8 +12,8 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.server.packs.resources.I18n;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.I18n;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

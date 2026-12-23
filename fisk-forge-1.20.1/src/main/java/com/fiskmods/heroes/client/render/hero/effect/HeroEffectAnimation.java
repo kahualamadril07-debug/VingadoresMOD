@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.pack.json.hero.JsonHeroRenderer;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 

@@ -6,7 +6,7 @@ import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;

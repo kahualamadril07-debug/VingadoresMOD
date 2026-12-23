@@ -4,7 +4,7 @@ import com.fiskmods.heroes.marketplace.MarketplaceLicense;
 import net.minecraftforge.fml.client.config.GuiCheckBox;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import org.lwjgl.input.Mouse;
 
 public class GuiScreenMarketplaceLicense extends GuiScreen {

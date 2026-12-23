@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;

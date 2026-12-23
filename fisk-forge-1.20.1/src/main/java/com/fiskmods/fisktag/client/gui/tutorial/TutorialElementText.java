@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 

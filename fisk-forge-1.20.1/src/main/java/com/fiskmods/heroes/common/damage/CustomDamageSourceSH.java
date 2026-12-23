@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.damage;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Component;
 
 public class CustomDamageSourceSH extends DamageSourceSH {
    private final String message;

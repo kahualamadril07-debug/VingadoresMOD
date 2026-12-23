@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.book;
 
 import com.fiskmods.heroes.client.gui.GuiSuperheroesBook;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class ClickablePageLink extends Clickable {
    private GuiSuperheroesBook parent;

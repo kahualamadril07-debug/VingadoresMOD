@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.stats.AchievementList;
+import com.fiskmods.heroes.common.compat.AchievementList;
 import net.minecraft.stats.StatList;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;

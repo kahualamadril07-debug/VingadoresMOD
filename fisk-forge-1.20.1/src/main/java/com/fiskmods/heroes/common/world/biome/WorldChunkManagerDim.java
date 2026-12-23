@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.world.biome;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import net.minecraft.world.level.ChunkPosition;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.WorldChunkManager;
 

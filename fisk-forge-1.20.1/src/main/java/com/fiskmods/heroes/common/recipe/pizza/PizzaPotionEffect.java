@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.recipe.pizza;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 import org.apache.commons.lang3.StringUtils;
 

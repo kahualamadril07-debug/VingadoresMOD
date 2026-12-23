@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.common.game.experience.Experience;
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.util.SHFormatHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

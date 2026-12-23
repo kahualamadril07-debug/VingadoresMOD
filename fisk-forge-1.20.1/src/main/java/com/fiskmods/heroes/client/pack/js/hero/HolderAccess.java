@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import javax.vecmath.Point3f;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.IIcon;

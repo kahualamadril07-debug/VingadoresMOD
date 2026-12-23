@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 
 @Accessor("JS Renderer Resources")
 public class BeamConstlnHolder extends InitializableResource {

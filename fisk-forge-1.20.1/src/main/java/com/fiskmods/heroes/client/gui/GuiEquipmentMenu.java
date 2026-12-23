@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.input.Mouse;

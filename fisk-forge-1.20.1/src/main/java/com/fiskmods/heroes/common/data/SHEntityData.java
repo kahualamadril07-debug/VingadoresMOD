@@ -21,7 +21,7 @@ import net.minecraft.world.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.IExtendedEntityProperties;
+import com.fiskmods.heroes.common.compat.IExtendedEntityProperties;
 
 public class SHEntityData implements IExtendedEntityProperties {
    public static final String IDENTIFIER = "FiskHeroesEntity";
@@ -38,7 +38,7 @@ public class SHEntityData implements IExtendedEntityProperties {
    }
 
    public static SHEntityData getData(LivingEntity entity) {
-      return (SHEntityData)entity.getExtendedProperties("FiskHeroesEntity");
+      return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((SHEntityData)entity, "FiskHeroesEntity");
    }
 
    public void onUpdate() {

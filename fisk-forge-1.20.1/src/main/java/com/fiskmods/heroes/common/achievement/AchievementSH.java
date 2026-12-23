@@ -7,11 +7,11 @@ import com.fiskmods.heroes.util.SHFormatHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.stats.Achievement;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Achievement;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class AchievementSH extends Achievement {
    public static final BackupMap<HeroIteration, AchievementSH> VANITY_UNLOCKS = new BackupMap<>();

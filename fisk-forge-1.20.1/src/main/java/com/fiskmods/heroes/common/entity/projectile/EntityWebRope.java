@@ -31,7 +31,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityWebRope extends AbstractEntityGrapplingHook implements IButtonActivator {
    public Animation animation;

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.command;
 
 import com.fiskmods.heroes.common.data.type.DataManager;
 import java.util.List;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 

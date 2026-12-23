@@ -11,10 +11,10 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.network.chat.TextComponent;
+import com.fiskmods.heroes.common.compat.TextComponent;
 
 public class ServerMarketplaceHandler extends MarketplaceHandler {
    private final AtomicReference<MarketplaceLicense.LicenseCallback> licenseReference = new AtomicReference<>();

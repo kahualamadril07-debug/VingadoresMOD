@@ -7,7 +7,7 @@ import com.google.gson.GsonBuilder;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.LinkedList;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class JsonObjectReader<T extends IJsonObject<T>> extends HPObjectReader<T> {

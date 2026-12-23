@@ -5,16 +5,16 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import net.minecraft.commands.CommandBase;
+import com.fiskmods.heroes.common.command.CommandBase;
 import net.minecraft.commands.CommandException;
 import net.minecraft.commands.ICommand;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 
 public abstract class CommandSH extends CommandBase {
    public static final int PERM_NONE = 0;

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.gui.heropacks;
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import com.fiskmods.heroes.pack.exception.HeroPackMinVersionException;
 import java.io.File;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class HeroPackTooNew extends AbstractHeroPackInfo {
    private final HeroPackMinVersionException exception;

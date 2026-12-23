@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.gui.heropacks;
 
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import java.io.File;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class HeroPackInvalid extends AbstractHeroPackInfo {
    public HeroPackInvalid(File file) {

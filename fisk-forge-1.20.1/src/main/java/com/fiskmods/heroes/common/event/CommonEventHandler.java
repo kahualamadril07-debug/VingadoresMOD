@@ -68,22 +68,22 @@ import net.minecraft.world.item.ItemFood;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.stats.AchievementList;
+import com.fiskmods.heroes.common.compat.AchievementList;
 import net.minecraft.world.level.block.entity.TileEntityChest;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ReportedException;
 import net.minecraft.world.level.ChunkCoordIntPair;
-import net.minecraft.world.level.ChunkPosition;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldType;
 import net.minecraft.world.level.chunk.storage.ExtendedBlockStorage;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
@@ -114,12 +114,12 @@ public enum CommonEventHandler {
    @SubscribeEvent
    public void onEntityConstruct(EntityConstructing event) {
       if (event.entity instanceof LivingEntity) {
-         event.entity.registerExtendedProperties("FiskHeroesEntity", new SHEntityData());
+         com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(event.entity, "FiskHeroesEntity", new SHEntityData());
       }
 
       if (event.entity instanceof Player) {
-         event.entity.registerExtendedProperties("FiskHeroesPlayer", new SHPlayerData());
-         event.entity.registerExtendedProperties("FiskTagPlayer", new FTPlayerData());
+         com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(event.entity, "FiskHeroesPlayer", new SHPlayerData());
+         com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(event.entity, "FiskTagPlayer", new FTPlayerData());
       }
    }
 

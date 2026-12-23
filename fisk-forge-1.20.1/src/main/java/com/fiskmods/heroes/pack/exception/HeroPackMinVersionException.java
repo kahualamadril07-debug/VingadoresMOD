@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.pack.exception;
 
 import java.util.function.Consumer;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 
 public class HeroPackMinVersionException extends HeroPackException {
    public final String packName;

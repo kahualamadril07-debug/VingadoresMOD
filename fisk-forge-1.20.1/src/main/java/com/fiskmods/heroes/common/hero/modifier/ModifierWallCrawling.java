@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ModifierWallCrawling extends Modifier {
    private boolean prevJumping;

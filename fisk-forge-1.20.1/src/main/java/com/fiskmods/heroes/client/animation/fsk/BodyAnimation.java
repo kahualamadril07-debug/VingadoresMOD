@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.animation.fsk;
 
 import com.fiskmods.heroes.client.animation.GLProxy;
 import com.fiskmods.heroes.common.DoubleIterator;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.phys.Vec3;
 
 public class BodyAnimation {

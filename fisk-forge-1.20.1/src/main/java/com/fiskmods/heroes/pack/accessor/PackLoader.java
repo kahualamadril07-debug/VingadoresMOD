@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import javax.script.Bindings;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.network.chat.TextComponent;
+import com.fiskmods.heroes.common.compat.TextComponent;
 
 @Accessor
 public enum PackLoader {

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.hud.HudElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import org.lwjgl.opengl.GL11;
 
 public class GuiHeroPackButton extends GuiButton {

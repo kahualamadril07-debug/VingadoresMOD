@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.gui.book;
 
 import com.fiskmods.heroes.common.book.Page;
 import com.fiskmods.heroes.common.hero.Hero;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class PageCharacter extends Page {
    public final Hero hero;

@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.util.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import org.lwjgl.opengl.GL11;
 
 public class NodeBranch extends Node {

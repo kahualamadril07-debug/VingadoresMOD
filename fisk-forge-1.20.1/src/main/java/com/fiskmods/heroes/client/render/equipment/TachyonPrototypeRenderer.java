@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

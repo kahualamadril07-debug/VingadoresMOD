@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.stats.Achievement;
+import com.fiskmods.heroes.common.compat.Achievement;
 import net.minecraftforge.common.AchievementPage;
 
 public class SHAchievements {

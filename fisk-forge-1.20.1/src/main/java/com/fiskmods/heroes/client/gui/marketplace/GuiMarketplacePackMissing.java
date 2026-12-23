@@ -20,8 +20,8 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.server.packs.resources.I18n;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.I18n;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 @SideOnly(Side.CLIENT)
 public class GuiMarketplacePackMissing extends GuiScreen {

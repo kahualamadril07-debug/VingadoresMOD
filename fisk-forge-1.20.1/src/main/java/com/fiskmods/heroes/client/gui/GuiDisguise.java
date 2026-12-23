@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.gui;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
 public class GuiDisguise extends GuiPickName {

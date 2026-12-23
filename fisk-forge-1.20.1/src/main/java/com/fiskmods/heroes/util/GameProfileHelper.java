@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.server.packs.resources.SkinManager.SkinAvailableCallback;
+import net.minecraft.client.resources.language.SkinManager.SkinAvailableCallback;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;

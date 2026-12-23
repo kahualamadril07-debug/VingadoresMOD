@@ -17,7 +17,7 @@ import java.util.Map.Entry;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class CreativeTabFiskHeroes extends CreativeModeTab {
    public static PackReference filter;

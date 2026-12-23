@@ -1,6 +1,6 @@
 package com.fiskmods.bookapi.component.text;
 
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import org.xml.sax.Attributes;
 
 public class TextLink extends TextString {

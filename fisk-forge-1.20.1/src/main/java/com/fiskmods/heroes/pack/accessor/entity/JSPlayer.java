@@ -5,7 +5,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.JSControlPoint;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.chat.TextComponent;
+import com.fiskmods.heroes.common.compat.TextComponent;
 
 @Accessor
 public class JSPlayer extends JSEntityLiving {

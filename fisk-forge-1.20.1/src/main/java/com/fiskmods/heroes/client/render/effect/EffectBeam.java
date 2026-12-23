@@ -30,7 +30,7 @@ import com.google.common.collect.ImmutableList;
 import java.util.function.Supplier;
 import javax.vecmath.Point3f;
 import net.minecraft.client.EntityPlayerSP;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;

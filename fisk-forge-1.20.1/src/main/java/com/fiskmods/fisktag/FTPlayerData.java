@@ -53,7 +53,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.util.ChunkPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.IExtendedEntityProperties;
+import com.fiskmods.heroes.common.compat.IExtendedEntityProperties;
 
 public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthProvider {
    public static final String IDENTIFIER = "FiskTagPlayer";
@@ -83,7 +83,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    public static FTPlayerData getData(Player player) {
-      return (FTPlayerData)player.getExtendedProperties("FiskTagPlayer");
+      return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((FTPlayerData)player, "FiskTagPlayer");
    }
 
    public void onUpdate() {

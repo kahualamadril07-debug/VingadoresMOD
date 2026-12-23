@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import com.fiskmods.fisktag.util.FTHelper;
 import net.minecraft.client.Options;
-import net.minecraft.util.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 
 public class TutorialElementLoadout extends TutorialElementKeybind {
    private int duration;

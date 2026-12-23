@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public class FabricatorNode implements Comparable<FabricatorNode> {

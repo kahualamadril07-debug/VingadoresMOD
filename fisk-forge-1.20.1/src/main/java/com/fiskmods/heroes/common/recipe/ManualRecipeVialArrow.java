@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.recipe;
 import com.fiskmods.heroes.common.arrowtype.ArrowTypeManager;
 import com.fiskmods.heroes.common.book.widget.IManualRecipe;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 

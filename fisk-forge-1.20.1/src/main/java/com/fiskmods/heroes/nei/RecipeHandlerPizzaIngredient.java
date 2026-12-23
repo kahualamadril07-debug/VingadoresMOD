@@ -14,9 +14,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringJoiner;
 import java.util.Map.Entry;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 import org.apache.commons.lang3.StringUtils;
 

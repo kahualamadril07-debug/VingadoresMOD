@@ -6,7 +6,7 @@ import com.fiskmods.fisktag.common.game.mode.GamemodeKingOfTheHill;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Comparator;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 

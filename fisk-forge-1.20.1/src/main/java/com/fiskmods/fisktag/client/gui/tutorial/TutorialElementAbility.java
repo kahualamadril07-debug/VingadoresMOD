@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import net.minecraft.util.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 
 public class TutorialElementAbility extends TutorialElementKeybind {
    public TutorialElementAbility() {

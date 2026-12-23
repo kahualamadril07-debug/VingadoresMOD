@@ -6,7 +6,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
 public class GuiMarketplaceError extends GuiScreen {

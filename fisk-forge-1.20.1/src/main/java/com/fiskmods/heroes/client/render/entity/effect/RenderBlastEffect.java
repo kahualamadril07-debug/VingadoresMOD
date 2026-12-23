@@ -24,7 +24,7 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.function.Supplier;
 import javax.vecmath.Point3f;
 import net.minecraft.client.EntityPlayerSP;
-import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

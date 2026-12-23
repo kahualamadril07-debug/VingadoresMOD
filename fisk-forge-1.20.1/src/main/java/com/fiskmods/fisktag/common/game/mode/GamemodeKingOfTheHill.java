@@ -12,7 +12,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ChunkPos;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.world.entity.Entity;
 
 @Accessor("JS Renderer Resources")

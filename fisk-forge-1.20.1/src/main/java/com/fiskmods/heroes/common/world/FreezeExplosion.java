@@ -32,9 +32,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.ChunkPosition;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class FreezeExplosion {
    private final Random rand = new Random();

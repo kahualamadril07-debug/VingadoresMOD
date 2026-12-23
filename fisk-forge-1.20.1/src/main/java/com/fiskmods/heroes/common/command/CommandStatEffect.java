@@ -4,11 +4,11 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import java.util.List;
 import net.minecraft.commands.CommandException;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.NumberInvalidException;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 
 public class CommandStatEffect extends CommandSH {
    public CommandStatEffect() {

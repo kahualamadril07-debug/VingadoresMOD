@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.book.json;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public class JsonClickable {
    private String link;

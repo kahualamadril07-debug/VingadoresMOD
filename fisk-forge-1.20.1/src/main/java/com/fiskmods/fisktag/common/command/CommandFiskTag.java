@@ -17,17 +17,17 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.command.CommandSH;
 import java.util.List;
 import java.util.Map.Entry;
-import net.minecraft.commands.CommandBase;
+import com.fiskmods.heroes.common.command.CommandBase;
 import net.minecraft.commands.CommandException;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.network.chat.Style;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.Style;
 import net.minecraft.util.ChunkPos;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.world.level.Level;
 
 public class CommandFiskTag extends CommandBase {

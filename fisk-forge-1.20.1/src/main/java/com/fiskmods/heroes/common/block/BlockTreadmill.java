@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.ITileEntityProvider;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;

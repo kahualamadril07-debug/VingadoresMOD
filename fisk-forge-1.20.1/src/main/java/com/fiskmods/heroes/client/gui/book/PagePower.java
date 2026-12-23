@@ -10,8 +10,8 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.StringJoiner;
-import net.minecraft.server.packs.resources.I18n;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.I18n;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PagePower extends Page {

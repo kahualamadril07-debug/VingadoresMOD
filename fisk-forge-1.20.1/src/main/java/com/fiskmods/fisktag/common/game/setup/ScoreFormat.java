@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.common.game.setup;
 import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
 import java.util.function.IntFunction;
 import net.minecraft.client.Minecraft;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 
 public interface ScoreFormat {
    void draw(FiskTagMatch var1, ScoreTeam var2, int var3, int var4, boolean var5);

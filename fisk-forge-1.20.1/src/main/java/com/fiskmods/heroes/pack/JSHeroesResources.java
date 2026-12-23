@@ -19,14 +19,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.IResourcePack;
-import net.minecraft.server.packs.resources.ResourcePackRepository;
-import net.minecraft.server.packs.resources.SimpleReloadableResourceManager;
-import net.minecraft.server.packs.resources.ResourcePackRepository.Entry;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.resources.language.IResourcePack;
+import net.minecraft.client.resources.language.ResourcePackRepository;
+import net.minecraft.client.resources.language.SimpleReloadableResourceManager;
+import net.minecraft.client.resources.language.ResourcePackRepository.Entry;
+import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 @SideOnly(Side.CLIENT)

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.BiConsumer;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 
 public class JsonAnimation<T> implements IJsonObject<JsonAnimation<T>>, IAnimation<T> {
    public static final GsonBuilder GSON_FACTORY = new GsonBuilder().registerTypeAdapter(JsonAnimation.class, new JsonAnimation.Adapter());

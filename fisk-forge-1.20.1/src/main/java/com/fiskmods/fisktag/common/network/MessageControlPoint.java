@@ -8,7 +8,7 @@ import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.level.Level;
 
 public abstract class MessageControlPoint<T extends MessageControlPoint<T>> extends AbstractMessage<T> {

@@ -132,6 +132,31 @@ CLASS_RENAMES = {
 # ---------- 3. Pacotes (imports e referencias totalmente qualificadas) ----------
 PACKAGE_RENAMES = [
     # ordem importa: mais especifico primeiro
+    (r'net\.minecraft\.command\.ICommandSender', 'com.fiskmods.heroes.common.compat.ICommandSender'),
+    (r'net\.minecraft\.command\.CommandBase', 'com.fiskmods.heroes.common.command.CommandBase'),
+    (r'net\.minecraft\.command\.', 'net.minecraft.commands.'),
+    (r'net\.minecraft\.util\.IChatComponent', 'com.fiskmods.heroes.common.compat.IChatComponent'),
+    (r'net\.minecraft\.util\.ChatComponentText', 'com.fiskmods.heroes.common.compat.ChatComponentText'),
+    (r'net\.minecraft\.util\.ChatComponentTranslation', 'com.fiskmods.heroes.common.compat.ChatComponentTranslation'),
+    (r'net\.minecraft\.util\.ChatStyle', 'com.fiskmods.heroes.common.compat.ChatStyle'),
+    (r'net\.minecraft\.util\.EnumChatFormatting', 'com.fiskmods.heroes.common.compat.EnumChatFormatting'),
+    (r'net\.minecraft\.util\.IChatComponent\.', 'com.fiskmods.heroes.common.compat.IChatComponent.'),
+    (r'net\.minecraft\.stats\.Achievement', 'com.fiskmods.heroes.common.compat.Achievement'),
+    (r'net\.minecraft\.stats\.', 'net.minecraft.stats.'),
+    (r'net\.minecraft\.world\.storage\.WorldSavedData', 'com.fiskmods.heroes.common.compat.WorldSavedData'),
+    (r'net\.minecraftforge\.common\.IExtendedEntityProperties', 'com.fiskmods.heroes.common.compat.IExtendedEntityProperties'),
+    (r'net\.minecraftforge\.common\.ISpecialArmor', 'com.fiskmods.heroes.common.compat.ISpecialArmor'),
+    (r'net\.minecraft\.client\.renderer\.DestroyBlockProgress', 'com.fiskmods.heroes.common.compat.DestroyBlockProgress'),
+    (r'net\.minecraft\.client\.resources\.I18n', 'com.fiskmods.heroes.common.compat.I18n'),
+    (r'net\.minecraft\.client\.resources\.', 'net.minecraft.client.resources.language.'),
+    (r'net\.minecraft\.client\.model\.ModelBiped', 'net.minecraft.client.model.HumanoidModel'),
+    (r'net\.minecraft\.client\.model\.', 'net.minecraft.client.model.'),
+    (r'net\.minecraft\.client\.settings\.KeyBinding', 'net.minecraft.client.KeyMapping'),
+    (r'net\.minecraftforge\.common\.util\.ForgeDirection', 'com.fiskmods.heroes.common.compat.ForgeDirection'),
+    (r'net\.minecraft\.world\.ChunkCoordinates', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
+    (r'net\.minecraft\.util\.ChunkPosition', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
+    (r'net\.minecraft\.world\.ChunkPosition', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
+
     (r'net\.minecraft\.entity\.player\.EntityPlayerMP', 'net.minecraft.server.level.ServerPlayer'),
     (r'net\.minecraft\.entity\.player\.EntityPlayer', 'net.minecraft.world.entity.player.Player'),
     (r'net\.minecraft\.entity\.player\.InventoryPlayer', 'net.minecraft.world.entity.player.Inventory'),
@@ -285,6 +310,8 @@ PACKAGE_RENAMES = [
 
 # ---------- 4. Metodos/campos MCP 1.7.10 -> MojMap 1.20.1 (curada, cresce) ----------
 MEMBER_RENAMES = {
+    # extended properties (Forge 1.7.10) -> ExtendedEntityProps (proprio) — ver translate_file
+
     # Entity
     'posX': None, 'posY': None, 'posZ': None,  # tratados por contexto depois
     'worldObj': 'level',
@@ -667,6 +694,10 @@ def apply_segment(code, srg_tab):
         return CLASS_RENAMES.get(w, w)
     cls_pat = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CLASS_RENAMES if CLASS_RENAMES[k]) + r')\b')
     code = cls_pat.sub(cls_sub, code)
+    # 4. extended properties (metodos do Forge 1.7.10 em Entity) -> ExtendedEntityProps
+    code = re.sub(r'([\w.()]+?)\.getExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.get(\1, ', code)
+    code = re.sub(r'([\w.()]+?)\.registerExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(\1, ', code)
+    code = re.sub(r'([\w.()]+?)\.removeExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.remove(\1, ', code)
     return code
 
 def translate_file(src, srg_tab):

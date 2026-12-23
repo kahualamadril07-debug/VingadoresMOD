@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.common.configuration.FTTeam;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.server.packs.resources.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class MessageShuffleAlert extends AbstractMessage<MessageShuffleAlert> {
    public MessageShuffleAlert() {

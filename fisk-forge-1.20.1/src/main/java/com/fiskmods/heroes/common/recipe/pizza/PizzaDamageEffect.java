@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.recipe.pizza;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PizzaDamageEffect implements PizzaEffect {

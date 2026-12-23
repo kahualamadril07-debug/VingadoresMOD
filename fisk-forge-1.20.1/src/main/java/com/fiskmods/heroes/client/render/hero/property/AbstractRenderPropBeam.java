@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.server.packs.resources.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.world.entity.Entity;
 
 public abstract class AbstractRenderPropBeam extends AbstractRenderPropColor {

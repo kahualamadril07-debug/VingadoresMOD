@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import java.io.IOException;
 import java.io.InputStream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.IResource;
+import net.minecraft.client.resources.language.IResource;
 import net.minecraft.resources.ResourceLocation;
 
 public class MCGameboiiSystem extends GameboiiSystem {

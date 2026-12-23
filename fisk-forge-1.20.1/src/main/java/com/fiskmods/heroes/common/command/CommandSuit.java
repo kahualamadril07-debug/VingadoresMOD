@@ -20,7 +20,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.commands.CommandException;
-import net.minecraft.commands.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.NumberInvalidException;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.world.entity.item.ItemEntity;
