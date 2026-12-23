@@ -177,8 +177,10 @@ def main():
                 'up': ([(x2, y2, z2), (x2 + dd[0], y2, z2), (x2 + dd[0], y2, z2 + dd[2]), (x2, y2, z2 + dd[2])], (0, -1, 0)),
                 'down': ([(x2, y2 + dd[1], z2 + dd[2]), (x2 + dd[0], y2 + dd[1], z2 + dd[2]), (x2 + dd[0], y2 + dd[1], z2), (x2, y2 + dd[1], z2)], (0, 1, 0)),
             }
+            maior = max(dd)
+            cor = (222, 178, 70) if maior <= 1.6 else (178, 38, 32)
             for k, (corners, n) in quad.items():
-                faces.append((corners, fmap[k], n, suit_tex))
+                faces.append((corners, fmap[k], n, cor))
         # centraliza aproximadamente
         v = render_faces(faces, 35, 16, 20)
         ImageDraw.Draw(v).text((12, 10), nome, fill=(255, 255, 255))

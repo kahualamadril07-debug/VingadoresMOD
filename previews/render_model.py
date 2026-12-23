@@ -28,11 +28,12 @@ def suit_boxes():
     for name in ['bulkchest', 'cannons', 'armrocket']:
         dx, dy, dz = TUNE[name]
         d0 = json.load(open(f'{A}/models/suit/{name}.json'))
-        tw, th = d0.get('textureWidth', 64), d0.get('textureHeight', 64)
         for b in d0['boxes']:
             x, y, z = b['pos']; dd = b['dim']
-            out.append(((x + dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th), 'suit'))
-            out.append(((-x - dd[0] - dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th), 'suit'))
+            maior = max(dd)
+            cor = (222, 178, 70, 255) if maior <= 1.6 else (178, 38, 32, 255)  # detalhes = ouro, placas = vermelho
+            out.append(((x + dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), cor))
+            out.append(((-x - dd[0] - dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), cor))
     return out
 
 # ---------------------------------------------------------------- faces
@@ -98,7 +99,21 @@ def render(boxes, skin, yaw_deg, pitch_deg, suit_tex=None):
 
     faces = []
     for item in boxes:
-        pos, dim, uv, (tw, th) = item[:4]
+        if len(item) == 3:  # (pos, dim, cor_solida) = peca do traje
+            pos, dim, cor = item
+            for corners, rect, normal in box_faces(pos, dim, (0, 0)):
+                pc = [proj(c) for c in corners]
+                depth = sum(c[2] for c in pc) / 4
+                nx, ny, nz = normal
+                Zd = -nx * sy + nz * cy
+                NY = ny * cp - Zd * sp
+                NZ = ny * sp + Zd * cp
+                NX = nx * cy + nz * sy
+                bright = 0.58 + 0.42 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
+                faces.append((depth, pc, rect, (64, 64), bright, cor))
+            continue
+        pos, dim, uv = item[:3]
+        (tw, th) = item[3][:2]
         tex = (suit_tex if suit_tex is not None else skin) if (len(item) > 4 and item[4] == 'suit') else skin
         for corners, rect, normal in box_faces(pos, dim, uv):
             pc = [proj(c) for c in corners]
@@ -112,15 +127,19 @@ def render(boxes, skin, yaw_deg, pitch_deg, suit_tex=None):
 
     faces.sort(key=lambda f: -f[0])  # longe primeiro
     for depth, pc, rect, (tw, th), bright, tex in faces:
-        u0, v0, u1, v1 = rect
-        src = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
         dst = [(p[0], p[1]) for p in pc]
-        try:
-            coeffs = solve8(src, dst)
-            warped = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.NEAREST)
-        except ZeroDivisionError:
-            continue
-        warped = ImageEnhance.Brightness(warped).enhance(bright)
+        if isinstance(tex, tuple):  # cor solida (pecas do traje)
+            c = tuple(min(255, int(v * bright)) for v in tex[:3])
+            warped = Image.new('RGB', (W, H), c)
+        else:
+            u0, v0, u1, v1 = rect
+            src = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+            try:
+                coeffs = solve8(src, dst)
+                warped = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.NEAREST)
+            except ZeroDivisionError:
+                continue
+            warped = ImageEnhance.Brightness(warped).enhance(bright)
         mask = Image.new('L', (W, H), 0)
         ImageDraw.Draw(mask).polygon(dst, fill=255)
         img.paste(warped, (0, 0), mask)
