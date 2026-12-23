@@ -1,31 +1,32 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
-> Task :compileJava FAILED
+> Task :compileJava
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:45: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
       IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
                                                  ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:26: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
          new ResourceLocation("fiskheroes", channelName),
          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:33: error: incompatible types: invalid method reference
-         .encoder(FiskPayloadClientbound::encode)
-                  ^
-    reference to encode is ambiguous
-      both method encode(FiskPayloadClientbound,FriendlyByteBuf) in FiskPayloadClientbound and method encode(FriendlyByteBuf) in FiskPayloadBase match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:39: error: incompatible types: invalid method reference
-         .encoder(FiskPayloadServerbound::encode)
-                  ^
-    reference to encode is ambiguous
-      both method encode(FiskPayloadServerbound,FriendlyByteBuf) in FiskPayloadServerbound and method encode(FriendlyByteBuf) in FiskPayloadBase match
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/registry/FiskRegistryEntry.java:23: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+      this.registryName = new ResourceLocation(name);
+                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/registry/FiskRegistryEntry.java:44: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
+      return this.token.getRawType();
+                                  ^
+  where T is a type-variable:
+    T extends Object declared in class FiskRegistryEntry
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object super: T from capture of ? super T
 Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-2 errors
-2 warnings
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798047341754.json
+1 error
+3 warnings
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798048062084.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -34,27 +35,27 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava'.
 > Compilation failed; see the compiler output below.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full outputNote: Recompile with -Xlint:deprecation for details.Note: Recompile with -Xlint:unchecked for details.Note: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:33: error: incompatible types: invalid method reference
-           .encoder(FiskPayloadClientbound::encode)
-                    ^
-      reference to encode is ambiguous
-        both method encode(FiskPayloadClientbound,FriendlyByteBuf) in FiskPayloadClientbound and method encode(FriendlyByteBuf) in FiskPayloadBase match
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:39: error: incompatible types: invalid method reference
-           .encoder(FiskPayloadServerbound::encode)
-                    ^
-      reference to encode is ambiguous
-        both method encode(FiskPayloadServerbound,FriendlyByteBuf) in FiskPayloadServerbound and method encode(FriendlyByteBuf) in FiskPayloadBase match/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:45: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+  Note: Recompile with -Xlint:deprecation for details.Note: Recompile with -Xlint:unchecked for details.Note: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/registry/FiskRegistryEntry.java:44: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
+        return this.token.getRawType();
+                                    ^
+    where T is a type-variable:
+      T extends Object declared in class FiskRegistryEntry
+    where CAP#1 is a fresh type-variable:
+      CAP#1 extends Object super: T from capture of ? super T/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:45: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
                                                    ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java:26: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
            new ResourceLocation("fiskheroes", channelName),
-           ^Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java uses or overrides a deprecated API.
-  2 errors
-  2 warnings
+           ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/registry/FiskRegistryEntry.java:23: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        this.registryName = new ResourceLocation(name);
+                            ^Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/network/CustomNetworkWrapper.java uses or overrides a deprecated API.
+  1 error
+  3 warnings
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 9s
+BUILD FAILED in 14s
 1 actionable task: 1 executed
