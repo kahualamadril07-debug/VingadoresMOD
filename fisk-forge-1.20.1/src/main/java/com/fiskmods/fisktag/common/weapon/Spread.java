@@ -6,7 +6,7 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class Spread {
    public static final Spread DEFAULT = new Spread(1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 0.5F);

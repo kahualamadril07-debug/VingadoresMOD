@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.network.MessageTileTrigger;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.BlockDirectional;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;

@@ -680,26 +680,21 @@ def translate_code(src, srg_tab):
     # apenas nos trechos de codigo — reprocessar por tokens
     return code
 
+def aplica_pacotes(txt):
+    """Uma passada com placeholders: regras nao reaplicam no texto ja reescrito."""
+    placeholders = {}
+    for pat, rep in PACKAGE_RENAMES:
+        def _sub(m, rep=rep):
+            key = f"\x00PH{len(placeholders)}\x00"
+            placeholders[key] = rep
+            return key
+        txt = re.sub(pat, _sub, txt)
+    for key, val in placeholders.items():
+        txt = txt.replace(key, val)
+    return txt
+
 def apply_segment(code, srg_tab):
-    # linhas de import: apenas SRG + pacotes (renome de classe quebraria o import)
     linhas = code.split('\n')
-    novas = []
-    for ln in linhas:
-        if ln.strip().startswith('import '):
-            for pat, rep in PACKAGE_RENAMES:
-                ln = re.sub(pat, rep, ln)
-            novas.append(ln)
-        else:
-            novas.append(None)  # marca para processar depois
-    # processar nao-imports em bloco (preservando estrutura)
-    # 1. SRG -> MCP no codigo todo primeiro
-    code2 = '\n'.join(novas) if False else None
-    def srg_sub(m):
-        whole = m.group(0)
-        if whole in srg_tab:
-            return srg_tab[whole]
-        return whole
-    # dividir: imports ja prontos, resto processado
     out = []
     buf = []
     for ln in linhas:
@@ -715,9 +710,7 @@ def apply_segment(code, srg_tab):
     partes = []
     for tipo, txt in out:
         if tipo == 'import':
-            for pat, rep in PACKAGE_RENAMES:
-                txt = re.sub(pat, rep, txt)
-            partes.append(txt)
+            partes.append(aplica_pacotes(txt))
         else:
             partes.append(apply_code(txt, srg_tab))
     return '\n'.join(partes)
@@ -729,19 +722,8 @@ def apply_code(code, srg_tab):
             return srg_tab[whole]
         return whole
     code = SRG_RE.sub(srg_sub, code)
-    # 2. pacotes (em imports e referencias) — UMA passada: cada padrao casado
-    # vira placeholder unico para as regras nao reaplicarem no texto ja reescrito
-    placeholders = {}
-    for idx, (pat, rep) in enumerate(PACKAGE_RENAMES):
-        def _sub(m, rep=rep):
-            key = f"\x00PH{len(placeholders)}\x00"
-            placeholders[key] = rep.replace('\\', '') if '\\' in rep else rep
-            # preserva possiveis grupos: rep e literal
-            placeholders[key] = rep
-            return key
-        code = re.sub(pat, _sub, code)
-    for key, val in placeholders.items():
-        code = code.replace(key, val)
+    # 2. pacotes (uma passada com placeholders)
+    code = aplica_pacotes(code)
     # 3. classes simples
     def cls_sub(m):
         w = m.group(0)

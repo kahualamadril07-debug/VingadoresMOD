@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
 import java.util.function.BiFunction;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public abstract class TextureGetter {
    public static final Map<String, BiFunction<LivingEntity, Integer, String>> FUNCTIONS = new HashMap<>();

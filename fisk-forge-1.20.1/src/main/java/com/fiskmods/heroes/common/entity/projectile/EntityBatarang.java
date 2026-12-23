@@ -4,17 +4,17 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.monster.EntityEnderman;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.EntityEnderman;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.S2BPacketChangeGameState;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityBatarang extends EntityProjectile {
    public DamageProfile damageProfile = DamageProfiles.BATARANG;

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.entity.attribute;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.level.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 
 public class AttributeWrapper {
    private final List<AttributePair> modifiers = new ArrayList<>();

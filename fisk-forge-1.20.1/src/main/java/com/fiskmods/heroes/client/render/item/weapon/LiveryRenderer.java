@@ -6,7 +6,7 @@ import com.fiskmods.heroes.client.render.hero.property.PropAccess;
 import com.fiskmods.heroes.client.render.hero.property.RenderPropLivery;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 

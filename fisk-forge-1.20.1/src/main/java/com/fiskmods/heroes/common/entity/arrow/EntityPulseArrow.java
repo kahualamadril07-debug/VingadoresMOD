@@ -2,9 +2,9 @@ package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityPulseArrow extends EntityTrickArrow {
    public EntityPulseArrow(Level world) {

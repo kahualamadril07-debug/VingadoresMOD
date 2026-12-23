@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.entity.TileEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.IBlockAccess;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class BlockIceLayer extends Block implements ITileEntityProvider {
    public BlockIceLayer() {

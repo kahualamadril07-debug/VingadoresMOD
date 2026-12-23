@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashSet;
 import java.util.Set;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageUpdateVanity extends AbstractMessage<MessageUpdateVanity> {
    protected Set<HeroIteration> vanityCollection;

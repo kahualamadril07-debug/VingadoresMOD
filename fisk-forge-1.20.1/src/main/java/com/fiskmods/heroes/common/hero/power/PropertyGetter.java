@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.hero.power;
 import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class PropertyGetter<T> {
    protected final T value;

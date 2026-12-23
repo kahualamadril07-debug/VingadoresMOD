@@ -2,8 +2,8 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.JSAnimal;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.animal.EntitySheep;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.EntitySheep;
 
 @Accessor
 public class JSSheep extends JSAnimal {

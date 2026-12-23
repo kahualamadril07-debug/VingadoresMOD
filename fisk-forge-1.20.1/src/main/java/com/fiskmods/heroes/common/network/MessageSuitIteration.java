@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.container.ContainerSuitIterator;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageSuitIteration extends AbstractMessage<MessageSuitIteration> {
    private int id;

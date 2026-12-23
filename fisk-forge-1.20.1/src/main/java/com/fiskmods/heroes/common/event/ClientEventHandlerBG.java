@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.item.IBattlegearSheathed;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import mods.battlegear2.api.RenderPlayerEventChild.PlayerElementType;
 import mods.battlegear2.api.RenderPlayerEventChild.PreRenderSheathed;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 

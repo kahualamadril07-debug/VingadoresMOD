@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.arrowtype;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.entity.arrow.EntityVineArrow;
 import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class ArrowTypeGrapple<T extends EntityTrickArrow> extends ArrowType<T> {

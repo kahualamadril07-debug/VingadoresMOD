@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.entity;
 
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityGrappleRope extends Entity {
    public LivingEntity entity;

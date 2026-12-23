@@ -17,7 +17,7 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;

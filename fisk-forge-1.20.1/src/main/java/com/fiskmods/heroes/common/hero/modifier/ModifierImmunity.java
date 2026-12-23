@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.projectile.behavior.IPiercingProjectileBehavior;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class ModifierImmunity extends Modifier {

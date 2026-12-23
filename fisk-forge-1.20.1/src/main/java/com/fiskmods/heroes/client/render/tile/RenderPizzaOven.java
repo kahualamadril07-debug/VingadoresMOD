@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.entity.TileEntity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
 public class RenderPizzaOven extends TileEntitySpecialRenderer {

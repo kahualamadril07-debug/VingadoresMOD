@@ -3,8 +3,8 @@ package com.fiskmods.heroes.client.pack.json.sound;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Function;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 
 public class EntityContext implements IDispatchContext {
    public final Entity entity;

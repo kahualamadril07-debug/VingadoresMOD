@@ -4,9 +4,9 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import java.util.Random;
 import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ArrowTypeTriple<T extends EntityTrickArrow> extends ArrowType<T> {
    private final ArrowType arrowType;

@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;

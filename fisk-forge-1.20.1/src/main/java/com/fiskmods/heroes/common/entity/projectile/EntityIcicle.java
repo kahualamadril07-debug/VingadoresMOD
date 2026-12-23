@@ -10,13 +10,13 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.particle.EntityDiggingFX;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.EntityThrowable;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityIcicle extends ThrowableProjectile implements IPiercingProjectile {
    private DamageProfile damageProfile = DamageProfiles.ICICLE;

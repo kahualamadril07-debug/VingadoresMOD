@@ -12,9 +12,9 @@ import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import net.minecraft.server.packs.resources.language.IResourceManager;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public abstract class HeroRenderProp extends InitializableResource implements HeroRenderer.Pass {
    private static final HashBiMap<String, Class<? extends HeroRenderProp>> REGISTRY = HashBiMap.create();

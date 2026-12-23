@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.WingPair;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class WingAnimation {

@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.projectile.behavior.IPiercingProjectileBehavior;
 import java.util.Arrays;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.locale.Language;

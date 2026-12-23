@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.item.weapon;
 
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemRuptureScythe extends ItemSwordSH {
    public ItemRuptureScythe() {

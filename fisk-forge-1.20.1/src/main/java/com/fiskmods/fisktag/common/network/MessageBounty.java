@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageBounty extends AbstractMessage<MessageBounty> {
    private int id;

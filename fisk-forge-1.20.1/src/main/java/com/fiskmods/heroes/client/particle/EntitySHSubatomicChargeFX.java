@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySHSubatomicChargeFX extends EntitySHFX {
    private float flameScale;

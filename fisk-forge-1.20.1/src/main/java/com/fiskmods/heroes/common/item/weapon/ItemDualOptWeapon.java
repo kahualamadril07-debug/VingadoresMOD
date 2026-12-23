@@ -13,13 +13,13 @@ import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.SharedMonsterAttributes;
-import net.minecraft.world.level.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 @InterfaceList(
    {

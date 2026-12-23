@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.schematic;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.TileEntity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class SchematicAgent {
    public final Schematic schematic;

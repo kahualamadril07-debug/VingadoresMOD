@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.achievement.SHAchievements;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.Locale;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.TileEntity;
 import net.minecraft.world.level.block.entity.TileEntitySign;
 

@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.common.game;
 
 import java.util.Comparator;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.ListTag;
 
 public interface ScoreTally {

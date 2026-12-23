@@ -1,12 +1,12 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.damage.ModDamageSources;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityCarrotArrow extends EntityTrickArrow {
    public EntityCarrotArrow(Level world) {

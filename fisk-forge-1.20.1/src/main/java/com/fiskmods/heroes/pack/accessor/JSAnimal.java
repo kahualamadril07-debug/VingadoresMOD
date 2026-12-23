@@ -4,8 +4,8 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.entity.AccessorType;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntityGeneric;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.animal.EntityAnimal;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.EntityAnimal;
 
 @Accessor
 public class JSAnimal extends JSEntityGeneric {

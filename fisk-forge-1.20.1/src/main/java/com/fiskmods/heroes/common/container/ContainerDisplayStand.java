@@ -5,8 +5,8 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.item.IEquipmentItem;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 

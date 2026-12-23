@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.data.world;
 
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public interface IChunkCache {
    Level getWorld();

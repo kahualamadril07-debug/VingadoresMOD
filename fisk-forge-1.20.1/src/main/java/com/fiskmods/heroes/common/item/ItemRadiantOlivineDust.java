@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.item;
 import com.fiskmods.heroes.common.block.BlockRadiantOlivineSmear;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemRadiantOlivineDust extends Item {
    public ItemRadiantOlivineDust() {

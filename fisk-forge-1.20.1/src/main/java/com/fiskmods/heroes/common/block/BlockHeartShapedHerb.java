@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.IBlockAccess;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class BlockHeartShapedHerb extends BlockCropsSH {
    public static int renderPass;

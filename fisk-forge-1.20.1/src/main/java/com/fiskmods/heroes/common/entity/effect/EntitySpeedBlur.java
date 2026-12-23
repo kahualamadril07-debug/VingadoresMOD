@@ -9,11 +9,11 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.LinkedList;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 @SideOnly(Side.CLIENT)
 public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBreathing {

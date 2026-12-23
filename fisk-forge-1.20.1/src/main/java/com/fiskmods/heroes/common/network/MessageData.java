@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public abstract class MessageData<T extends MessageData<T>> extends AbstractMessage<T> {
    protected int id;

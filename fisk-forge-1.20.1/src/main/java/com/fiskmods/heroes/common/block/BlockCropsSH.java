@@ -4,7 +4,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockCrops;
 import net.minecraft.world.level.IBlockAccess;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.EnumPlantType;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 

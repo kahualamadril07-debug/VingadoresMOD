@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.effect.MobEffect;
@@ -13,7 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityPufferfishArrow extends EntityTrickArrow {

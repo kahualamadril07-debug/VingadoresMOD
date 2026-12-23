@@ -22,12 +22,12 @@ import java.util.Random;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 

@@ -8,9 +8,9 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryAmmoBag extends InventoryItem<InventoryAmmoBag> {

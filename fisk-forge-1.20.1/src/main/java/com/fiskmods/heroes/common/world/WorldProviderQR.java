@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.world.biome.WorldChunkManagerDim;
 import com.fiskmods.heroes.common.world.chunk.ChunkProviderQR;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.dimension.LevelStem;
-import net.minecraft.world.level.level.chunk.IChunkProvider;
+import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.chunk.IChunkProvider;
 
 public class WorldProviderQR extends WorldProvider {
    public WorldProviderQR() {

@@ -5,8 +5,8 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class SuitMovementHandler {

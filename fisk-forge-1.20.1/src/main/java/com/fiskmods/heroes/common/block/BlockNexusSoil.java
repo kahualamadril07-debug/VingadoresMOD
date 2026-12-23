@@ -5,10 +5,10 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class BlockNexusSoil extends BlockSH {
    public BlockNexusSoil() {

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.network;
 import com.fiskmods.heroes.common.achievement.SHAchievements;
 import com.fiskmods.heroes.common.data.var.Vars;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageBatfish extends AbstractMessage<MessageBatfish> {
    private int action;

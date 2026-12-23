@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.item;
 import com.fiskmods.heroes.common.book.widget.IItemListEntry;
 import java.util.List;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;

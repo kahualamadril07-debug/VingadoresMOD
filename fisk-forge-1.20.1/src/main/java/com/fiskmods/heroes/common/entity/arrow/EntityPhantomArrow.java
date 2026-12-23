@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.entity.arrow;
 import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 public class EntityPhantomArrow extends EntityTrickArrow {
    public EntityPhantomArrow(Level world) {

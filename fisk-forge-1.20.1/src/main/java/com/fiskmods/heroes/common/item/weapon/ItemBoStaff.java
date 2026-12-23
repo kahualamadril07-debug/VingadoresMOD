@@ -6,10 +6,10 @@ import com.google.common.collect.Multimap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.commands.IEntitySelector;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.SharedMonsterAttributes;
-import net.minecraft.world.level.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
@@ -18,7 +18,7 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
    public ItemBoStaff() {

@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 
 public class InteractionWebSwing extends InteractionBase {

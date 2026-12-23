@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.common.game.ShieldBarrier;
 import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public abstract class MessageShieldBarrier<T extends MessageShieldBarrier<T>> extends AbstractMessage<T> {
    private int index;

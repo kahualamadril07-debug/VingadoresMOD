@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskSimpleRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 
 public class ArrowRenderer extends FiskRegistryEntry<ArrowRenderer> {

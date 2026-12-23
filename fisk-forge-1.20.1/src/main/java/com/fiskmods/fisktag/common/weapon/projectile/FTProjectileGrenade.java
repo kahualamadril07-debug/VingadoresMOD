@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.entity.projectile.EntityGrenade;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class FTProjectileGrenade implements FTProjectile {

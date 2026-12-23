@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
 import com.fiskmods.heroes.client.pack.json.hero.ResourceMap;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;

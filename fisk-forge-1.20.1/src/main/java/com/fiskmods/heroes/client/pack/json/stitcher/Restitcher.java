@@ -10,9 +10,9 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.Set;
 import javax.imageio.ImageIO;
-import net.minecraft.server.packs.resources.language.IResource;
-import net.minecraft.server.packs.resources.language.IResourceManager;
-import net.minecraft.server.packs.resources.language.data.IMetadataSection;
+import net.minecraft.client.resources.language.IResource;
+import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.data.IMetadataSection;
 import net.minecraft.resources.ResourceLocation;
 
 public class Restitcher {

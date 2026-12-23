@@ -6,10 +6,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class SimulatedProjectile extends Projectile {
    public final ProjectileBehavior behavior;

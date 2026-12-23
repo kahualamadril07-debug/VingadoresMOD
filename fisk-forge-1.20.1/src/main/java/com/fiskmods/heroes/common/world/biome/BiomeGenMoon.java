@@ -7,9 +7,9 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.biome.BiomeDecorator;
-import net.minecraft.world.level.level.biome.Biome;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.BiomeDecorator;
+import net.minecraft.world.level.biome.Biome;
 
 public class BiomeGenMoon extends Biome {
    public BiomeGenMoon(int id) {

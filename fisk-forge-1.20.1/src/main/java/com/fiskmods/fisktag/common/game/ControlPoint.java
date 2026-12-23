@@ -24,13 +24,13 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ControlPoint implements IDispatchContext {
    private final Map<UUID, ControlPoint.Entry> players = new HashMap<>();

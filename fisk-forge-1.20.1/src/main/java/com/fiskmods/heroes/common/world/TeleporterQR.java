@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.world;
 
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Teleporter;
 import net.minecraft.server.level.ServerLevel;
 

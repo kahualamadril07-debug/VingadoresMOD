@@ -5,7 +5,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.particle.EntityFX;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 @SideOnly(Side.CLIENT)
 public class EntitySHFireworkBackgroundFX extends EntityFX {

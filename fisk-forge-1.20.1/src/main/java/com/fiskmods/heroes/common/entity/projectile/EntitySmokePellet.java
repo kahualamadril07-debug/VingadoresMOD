@@ -2,10 +2,10 @@ package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.heroes.common.world.sfx.SmokeExplosion;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.EntityThrowable;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySmokePellet extends ThrowableProjectile {
    public EntitySmokePellet(Level world) {

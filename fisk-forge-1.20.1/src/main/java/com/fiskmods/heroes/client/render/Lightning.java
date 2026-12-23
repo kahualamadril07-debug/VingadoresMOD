@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.trail.ITrailAspect;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class Lightning {
    public List<Lightning> children = new ArrayList<>();

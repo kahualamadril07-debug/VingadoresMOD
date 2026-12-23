@@ -12,7 +12,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class GamemodeFFA extends Gamemode {
    public GamemodeFFA(String name, WinCondition winCondition) {

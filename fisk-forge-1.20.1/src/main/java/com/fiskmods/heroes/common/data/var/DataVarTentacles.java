@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.util.SHHelper;
 import java.util.List;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class DataVarTentacles extends DataVar<List<Integer>> {
    public DataVarTentacles(List<Integer> defaultValue) {

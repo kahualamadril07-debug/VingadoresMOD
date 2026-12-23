@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.InventoryCrafting;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.IRecipe;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class RecipesDisplayCase implements IRecipe {
    private final int[][] allowedBlocks = new int[][]{{0, -1}, {0, 1}, {-1, -1}, {1, 0}, {-1, 0}};

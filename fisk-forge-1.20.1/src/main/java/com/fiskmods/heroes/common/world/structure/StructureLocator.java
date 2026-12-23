@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.ChunkCoordIntPair;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class StructureLocator extends Thread {
    public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();

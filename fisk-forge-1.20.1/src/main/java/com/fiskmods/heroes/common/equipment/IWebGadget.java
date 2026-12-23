@@ -5,9 +5,9 @@ import com.fiskmods.heroes.client.animation.AnimationState;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.data.type.SplitShort;
 import com.fiskmods.heroes.common.data.var.Vars;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 public interface IWebGadget {
    default void doUseAnimation(Entity entity) {

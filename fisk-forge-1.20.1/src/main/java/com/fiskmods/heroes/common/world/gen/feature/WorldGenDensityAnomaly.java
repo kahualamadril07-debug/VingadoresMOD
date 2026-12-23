@@ -8,8 +8,8 @@ import java.util.Random;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.feature.WorldGenerator;
 
 public class WorldGenDensityAnomaly extends WorldGenerator {
    public final boolean isNegative;

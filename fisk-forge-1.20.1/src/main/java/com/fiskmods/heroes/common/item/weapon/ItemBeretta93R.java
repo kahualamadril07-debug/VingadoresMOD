@@ -17,14 +17,14 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IModeChangingItem<Beretta93RMode> {
    public static final String TAG_BURST = "Burst";

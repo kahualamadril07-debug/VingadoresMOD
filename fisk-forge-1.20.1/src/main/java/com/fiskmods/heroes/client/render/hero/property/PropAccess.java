@@ -8,8 +8,8 @@ import net.minecraftforge.event.TickEvent.Phase;
 import java.util.List;
 import java.util.Map;
 import javax.vecmath.Point3f;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class PropAccess {
    public PropAccess() {

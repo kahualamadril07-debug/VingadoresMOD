@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.equipment;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import net.minecraftforge.fml.common.eventhandler.Cancelable;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 @Cancelable
 public class RenderEquipmentEvent extends Event {

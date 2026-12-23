@@ -12,8 +12,8 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class SpellWhip extends Spell {
    private WhipDamage whipDamage = new WhipDamage();

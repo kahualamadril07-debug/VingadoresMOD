@@ -8,8 +8,8 @@ import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.server.packs.resources.language.IResourceManager;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 
 @Accessor("JS Renderer Resources")

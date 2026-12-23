@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.data.var;
 
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class DataVarTentacleExtend extends DataVarInterp<Float> {
    public DataVarTentacleExtend(Float defaultValue) {

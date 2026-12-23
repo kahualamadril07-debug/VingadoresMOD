@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class GunEffectManager {
    private static final WeakHashMap<Entity, GunEffectManager.GunEffectTimers> EFFECT_MAP = new WeakHashMap<>();

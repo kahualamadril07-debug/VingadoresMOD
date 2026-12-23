@@ -23,7 +23,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
    private final Map<String, BookContainer> books = new HashMap<>();

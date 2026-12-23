@@ -4,7 +4,7 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageSwingOffhand extends AbstractMessage<MessageSwingOffhand> {
    private int id;

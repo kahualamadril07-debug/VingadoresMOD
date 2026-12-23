@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

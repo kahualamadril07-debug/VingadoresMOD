@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.script.Bindings;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 

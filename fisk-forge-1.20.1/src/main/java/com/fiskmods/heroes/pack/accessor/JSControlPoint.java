@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.entity.AccessorType;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 @Accessor
 public class JSControlPoint {

@@ -15,9 +15,9 @@ import java.util.Set;
 import java.util.Map.Entry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundHandler;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 @SideOnly(Side.CLIENT)
 public class SoundDispatcherClient extends SoundDispatcher {

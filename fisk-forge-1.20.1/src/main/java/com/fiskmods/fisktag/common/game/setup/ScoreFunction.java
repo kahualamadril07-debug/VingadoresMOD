@@ -6,8 +6,8 @@ import com.fiskmods.heroes.util.function.TriFunction;
 import java.util.Comparator;
 import java.util.function.ToIntBiFunction;
 import java.util.function.ToIntFunction;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public interface ScoreFunction {
    int get(Player var1, ServerFiskTagMatch var2);

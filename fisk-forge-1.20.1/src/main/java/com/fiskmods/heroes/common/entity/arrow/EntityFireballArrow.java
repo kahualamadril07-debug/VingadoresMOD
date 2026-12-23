@@ -9,12 +9,12 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityFireballArrow extends EntityTrickArrow {
    public EntityFireballArrow(Level world) {

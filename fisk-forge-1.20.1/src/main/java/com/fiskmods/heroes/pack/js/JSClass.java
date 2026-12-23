@@ -6,7 +6,7 @@ import java.io.Reader;
 import java.util.function.Function;
 import javax.script.Bindings;
 import javax.script.ScriptException;
-import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public abstract class JSClass<T extends JSClass<T>> {

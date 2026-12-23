@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.common.compat.IIcon;
 
 public class RewardHelper {

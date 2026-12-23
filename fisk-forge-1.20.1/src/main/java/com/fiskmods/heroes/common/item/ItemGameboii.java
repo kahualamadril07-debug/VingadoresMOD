@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.network.MessageGameboii;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import java.util.List;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.ChatStyle;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemGameboii extends ItemUntextured {
    private static final String TAG_CARTRIDGE = "Cartridge";

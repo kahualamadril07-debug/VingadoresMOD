@@ -15,13 +15,13 @@ import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {

@@ -28,10 +28,10 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
    private final SoundDispatcher dispatcher;

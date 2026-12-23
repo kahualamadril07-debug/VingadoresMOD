@@ -5,7 +5,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 
 @Accessor

@@ -10,9 +10,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ITileEntityProvider;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.item.EntityItem;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.EntityItem;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.TileEntity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class BlockCreetleJar extends Block implements ITileEntityProvider {
    public BlockCreetleJar() {

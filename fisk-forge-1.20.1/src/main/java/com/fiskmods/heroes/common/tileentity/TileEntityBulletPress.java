@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.util.Vectors;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockDirectional;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;

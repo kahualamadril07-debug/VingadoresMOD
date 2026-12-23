@@ -14,7 +14,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class GamemodeKingOfTheHill extends GamemodeController {
    public static final ScoreFormat SCORE_FORMAT = new ScoreFormat() {

@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySHBarrierFX extends EntitySHTexturedFX {
    public EntitySHBarrierFX(Level world, double x, double y, double z) {

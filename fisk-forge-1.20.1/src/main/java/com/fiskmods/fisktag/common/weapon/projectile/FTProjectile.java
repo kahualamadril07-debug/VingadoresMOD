@@ -8,10 +8,10 @@ import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public interface FTProjectile {
    void shoot(LivingEntity var1, FiskTagWeapon var2, ProjectileEntry var3, Vec3 var4, Vec3 var5, float var6);

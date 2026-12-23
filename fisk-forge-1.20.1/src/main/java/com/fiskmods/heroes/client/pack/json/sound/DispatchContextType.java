@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.pack.json.sound;
 import com.fiskmods.fisktag.common.game.ControlPoint;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Function;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public enum DispatchContextType {
    NONE(null),

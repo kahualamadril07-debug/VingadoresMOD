@@ -20,13 +20,13 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderManager;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ICrafting;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)

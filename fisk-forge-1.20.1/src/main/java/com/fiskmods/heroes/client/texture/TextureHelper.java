@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;

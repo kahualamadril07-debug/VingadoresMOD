@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.entity.projectile.IPiercingProjectile;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 public class EntityTutridiumArrow extends EntityTrickArrow implements IPiercingProjectile {
    public EntityTutridiumArrow(Level world) {

@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.item.weapon;
 
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public interface IDualItem {

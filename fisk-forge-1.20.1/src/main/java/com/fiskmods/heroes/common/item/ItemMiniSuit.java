@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemMiniSuit extends ItemFlashRing {
    private static final Predicate<Hero> PREDICATE = t -> !t.isHidden() && t.getKeyBinding("MINIATURIZE_SUIT") > 0;

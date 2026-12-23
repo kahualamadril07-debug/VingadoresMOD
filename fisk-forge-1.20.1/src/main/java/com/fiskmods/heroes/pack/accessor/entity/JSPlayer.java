@@ -3,8 +3,8 @@ package com.fiskmods.heroes.pack.accessor.entity;
 import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.JSControlPoint;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 
 @Accessor

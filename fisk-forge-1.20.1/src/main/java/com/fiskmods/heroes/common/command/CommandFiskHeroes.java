@@ -30,7 +30,7 @@ import net.minecraft.commands.CommandException;
 import net.minecraft.commands.ICommand;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
@@ -38,9 +38,9 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldType;
-import net.minecraft.world.level.level.storage.WorldInfo;
+import net.minecraft.world.level.storage.WorldInfo;
 
 public class CommandFiskHeroes extends CommandSH {
    public CommandFiskHeroes() {

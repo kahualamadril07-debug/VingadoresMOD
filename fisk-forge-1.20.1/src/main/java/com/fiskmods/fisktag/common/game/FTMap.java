@@ -19,7 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.level.biome.Biome;
+import net.minecraft.world.level.biome.Biome;
 
 public class FTMap {
    private final EnumMap<SpawnTeam, List<SpawnLocation>> teamSpawns = new EnumMap<>(SpawnTeam.class);

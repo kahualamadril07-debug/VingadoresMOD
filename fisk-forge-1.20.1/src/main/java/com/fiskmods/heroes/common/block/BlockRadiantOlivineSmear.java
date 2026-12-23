@@ -9,7 +9,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.AABB;
@@ -17,7 +17,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.IBlockAccess;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class BlockRadiantOlivineSmear extends Block {

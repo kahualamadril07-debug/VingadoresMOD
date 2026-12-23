@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.function.Predicate;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
 

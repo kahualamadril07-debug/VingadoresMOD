@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.pack.json.sound;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 
 public interface IDispatchTarget<T extends IDispatchTarget<T>> {
    SoundDispatcher getDispatcher();

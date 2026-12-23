@@ -46,11 +46,11 @@ import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.entity.player.Inventory;
-import net.minecraft.world.level.entity.player.Abilities;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -60,9 +60,9 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.ChunkCache;
-import net.minecraft.world.level.level.LightLayer;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.IBlockAccess;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
 public class ASMHooksClient {

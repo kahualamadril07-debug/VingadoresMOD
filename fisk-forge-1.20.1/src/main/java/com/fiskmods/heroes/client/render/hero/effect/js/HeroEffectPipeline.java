@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.ArrayStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public enum HeroEffectPipeline {
    INSTANCE;

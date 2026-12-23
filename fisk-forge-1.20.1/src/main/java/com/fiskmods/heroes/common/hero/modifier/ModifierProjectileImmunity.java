@@ -9,9 +9,9 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.projectile.behavior.IPiercingProjectileBehavior;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.projectile.EntityArrow;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.EntityArrow;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class ModifierProjectileImmunity extends Modifier {

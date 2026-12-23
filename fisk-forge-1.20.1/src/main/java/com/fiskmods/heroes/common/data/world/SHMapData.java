@@ -14,12 +14,12 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldSavedData;
-import net.minecraft.world.level.level.storage.MapStorage;
+import net.minecraft.world.level.storage.MapStorage;
 
 public class SHMapData extends WorldSavedData {
    public static final String KEY = "fiskheroes_data";

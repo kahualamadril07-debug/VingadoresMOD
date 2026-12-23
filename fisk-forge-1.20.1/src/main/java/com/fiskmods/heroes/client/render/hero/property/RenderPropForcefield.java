@@ -19,8 +19,8 @@ import java.util.Map;
 import java.util.Objects;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.lwjgl.opengl.GL11;
 
 public class RenderPropForcefield extends AbstractRenderPropColor {

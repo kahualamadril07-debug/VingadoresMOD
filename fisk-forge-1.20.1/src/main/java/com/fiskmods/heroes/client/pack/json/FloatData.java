@@ -4,7 +4,7 @@ import com.fiskmods.heroes.pack.JSVarInterpreter;
 import com.google.gson.stream.JsonReader;
 import java.io.IOException;
 import java.util.function.Function;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class FloatData {
    public static final FloatData NULL = new FloatData() {

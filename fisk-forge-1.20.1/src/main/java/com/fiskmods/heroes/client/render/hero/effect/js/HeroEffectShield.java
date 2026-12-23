@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import javax.vecmath.Point2f;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class HeroEffectShield extends AbstractHeroEffectPositioned {
    private static final ModelRetractableShield MODEL = new ModelRetractableShield(2, 6, 2);

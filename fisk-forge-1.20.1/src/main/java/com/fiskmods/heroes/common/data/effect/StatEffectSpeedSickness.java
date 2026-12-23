@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.data.effect;
 
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class StatEffectSpeedSickness extends StatEffect {
    public StatEffectSpeedSickness(boolean negative) {

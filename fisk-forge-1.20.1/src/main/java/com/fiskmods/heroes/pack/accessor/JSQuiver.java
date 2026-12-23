@@ -3,7 +3,7 @@ package com.fiskmods.heroes.pack.accessor;
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 
 @Accessor

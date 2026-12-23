@@ -9,11 +9,11 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ProjectileBehaviorFT implements ProjectileBehavior {
    private final FiskTagWeapon weapon;

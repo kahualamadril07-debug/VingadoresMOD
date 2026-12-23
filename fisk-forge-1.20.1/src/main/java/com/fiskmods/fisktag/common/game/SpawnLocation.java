@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.common.game;
 
 import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.fisktag.schematic.Schematic;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.ChunkPosition;

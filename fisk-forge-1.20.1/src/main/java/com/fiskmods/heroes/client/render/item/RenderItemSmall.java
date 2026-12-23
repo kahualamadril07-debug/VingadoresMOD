@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;

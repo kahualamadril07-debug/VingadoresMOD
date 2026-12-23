@@ -7,11 +7,11 @@ import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class SmokeExplosion {
    public SmokeExplosion() {

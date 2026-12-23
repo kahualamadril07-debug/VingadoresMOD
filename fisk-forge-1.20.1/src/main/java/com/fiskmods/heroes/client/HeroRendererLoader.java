@@ -17,7 +17,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Map.Entry;
 import javax.script.ScriptException;
-import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class HeroRendererLoader {

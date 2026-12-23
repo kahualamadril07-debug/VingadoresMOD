@@ -4,12 +4,12 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityCactusSpike extends ThrowableProjectile implements IPiercingProjectile {
    private DamageProfile damageProfile = DamageProfiles.SPIKE;

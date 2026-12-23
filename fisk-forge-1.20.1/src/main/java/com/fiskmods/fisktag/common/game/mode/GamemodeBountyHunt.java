@@ -9,9 +9,9 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import java.util.List;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public class GamemodeBountyHunt extends Gamemode {
    public GamemodeBountyHunt(String name, WinCondition winCondition) {

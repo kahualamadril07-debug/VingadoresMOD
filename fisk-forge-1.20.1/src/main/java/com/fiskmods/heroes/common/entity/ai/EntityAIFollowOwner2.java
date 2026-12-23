@@ -2,11 +2,11 @@ package com.fiskmods.heroes.common.entity.ai;
 
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.EntityIronMan;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.ai.EntityAIBase;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.EntityAIBase;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityAIFollowOwner2 extends EntityAIBase {
    private EntityIronMan theIronMan;

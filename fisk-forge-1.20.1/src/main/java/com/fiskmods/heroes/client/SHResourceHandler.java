@@ -46,10 +46,10 @@ import java.util.WeakHashMap;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.language.IReloadableResourceManager;
-import net.minecraft.server.packs.resources.language.IResourceManager;
-import net.minecraft.server.packs.resources.language.IResourceManagerReloadListener;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.client.resources.language.IReloadableResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManagerReloadListener;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 

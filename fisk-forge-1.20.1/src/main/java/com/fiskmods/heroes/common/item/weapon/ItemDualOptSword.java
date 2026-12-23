@@ -9,7 +9,7 @@ import java.util.List;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

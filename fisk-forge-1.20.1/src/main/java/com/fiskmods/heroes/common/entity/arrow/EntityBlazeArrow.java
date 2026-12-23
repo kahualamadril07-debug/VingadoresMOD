@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.projectile.IPiercingProjectile;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.modifier.ModifierMetalSkin;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityBlazeArrow extends EntityTrickArrow implements IPiercingProjectile {
    public EntityBlazeArrow(Level world) {

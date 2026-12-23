@@ -2,14 +2,14 @@ package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import java.util.List;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityVialArrow extends EntityTrickArrow {
    public EntityVialArrow(Level world) {

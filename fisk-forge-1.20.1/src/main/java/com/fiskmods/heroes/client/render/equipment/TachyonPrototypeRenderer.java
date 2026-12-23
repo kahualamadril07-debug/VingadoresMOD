@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.model.HumanoidModel;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;

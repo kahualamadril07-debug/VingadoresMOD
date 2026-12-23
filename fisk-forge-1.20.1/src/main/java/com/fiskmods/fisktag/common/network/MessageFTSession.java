@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class MessageFTSession {
    public MessageFTSession() {

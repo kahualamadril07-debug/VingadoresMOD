@@ -1,10 +1,10 @@
 package com.fiskmods.fisktag.common.game.setup;
 
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.scores.IScoreObjectiveCriteria;
 import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.ScoreObjective;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public enum FTScoreObjective {
    KILLS("Kills", IScoreObjectiveCriteria.playerKillCount),

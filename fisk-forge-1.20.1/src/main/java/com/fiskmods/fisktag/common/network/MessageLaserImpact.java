@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.common.network;
 import com.fiskmods.fisktag.client.render.world.LaserImpactRenderer;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public class MessageLaserImpact extends AbstractMessage<MessageLaserImpact> {

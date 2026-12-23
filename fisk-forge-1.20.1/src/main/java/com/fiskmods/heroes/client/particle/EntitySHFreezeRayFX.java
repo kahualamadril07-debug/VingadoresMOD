@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.particle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySHFreezeRayFX extends EntityFX {
    private float flameScale;

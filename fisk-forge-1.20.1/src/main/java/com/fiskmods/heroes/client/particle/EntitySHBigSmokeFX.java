@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.particle;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
    protected static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/particle/big_smoke.png");

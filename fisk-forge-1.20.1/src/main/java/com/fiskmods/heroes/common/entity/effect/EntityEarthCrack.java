@@ -11,12 +11,12 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.monster.EntityCreeper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.EntityCreeper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnData {

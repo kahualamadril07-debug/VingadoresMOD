@@ -21,11 +21,11 @@ import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.item.enchantment.EnchantmentProtection;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.EntityHanging;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.item.EntityTNTPrimed;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.EntityTNTPrimed;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -33,7 +33,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class FreezeExplosion {

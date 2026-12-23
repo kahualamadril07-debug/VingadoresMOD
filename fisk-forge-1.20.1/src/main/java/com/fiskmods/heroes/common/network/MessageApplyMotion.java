@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class MessageApplyMotion extends AbstractMessage<MessageApplyMotion> {
    private double motionX;

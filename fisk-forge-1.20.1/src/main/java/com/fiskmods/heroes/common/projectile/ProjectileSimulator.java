@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ProjectileSimulator {
    private final Map<Short, SimulatedProjectile> projectiles = new HashMap<>();

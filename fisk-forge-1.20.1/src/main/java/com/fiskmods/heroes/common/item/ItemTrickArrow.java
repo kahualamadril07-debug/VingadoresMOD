@@ -7,7 +7,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemFood;
@@ -16,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    public static final String NO_ENTITY = "NoEntity";

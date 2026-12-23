@@ -7,7 +7,7 @@ import com.fiskmods.heroes.pack.js.JSScript;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class DamageBonus {
    public final DamageBonus.Fraction data;

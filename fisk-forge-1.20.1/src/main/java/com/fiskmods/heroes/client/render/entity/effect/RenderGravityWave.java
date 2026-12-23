@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;

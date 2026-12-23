@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
 public enum ProjectileRenderLayers implements ProjectileRenderLayer {

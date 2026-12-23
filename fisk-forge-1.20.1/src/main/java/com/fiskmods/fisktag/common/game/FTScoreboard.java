@@ -13,8 +13,8 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public class FTScoreboard {
    public static final Comparator<FTScoreboard.Entry> COMPARING_SCORE = Comparator.comparing(FTScoreboard.Entry::getScore);

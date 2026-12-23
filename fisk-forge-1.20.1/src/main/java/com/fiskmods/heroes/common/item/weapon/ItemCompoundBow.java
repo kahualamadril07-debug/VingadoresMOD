@@ -21,10 +21,10 @@ import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.SharedMonsterAttributes;
-import net.minecraft.world.level.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemBow;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +32,7 @@ import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 @Interface(modid = "battlegear2", iface = "mods.battlegear2.api.IOffhandWield")
 public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {

@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityDetonatorArrow extends EntityTrickArrow {
    public float grappleTimer;

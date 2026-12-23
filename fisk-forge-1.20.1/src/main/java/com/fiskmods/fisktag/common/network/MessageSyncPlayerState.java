@@ -6,7 +6,7 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageSyncPlayerState extends AbstractMessage<MessageSyncPlayerState> {
    private FTPlayerData.PlayerState state;

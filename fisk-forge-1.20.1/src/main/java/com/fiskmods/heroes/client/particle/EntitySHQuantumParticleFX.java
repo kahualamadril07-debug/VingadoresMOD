@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.particle;
 import com.fiskmods.heroes.util.FiskMath;
 import net.minecraft.client.particle.EntityFX;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySHQuantumParticleFX extends EntityFX {
    public EntitySHQuantumParticleFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {

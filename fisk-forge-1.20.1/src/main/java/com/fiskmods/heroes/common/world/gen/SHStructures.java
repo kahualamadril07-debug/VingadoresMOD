@@ -4,10 +4,10 @@ import com.fiskmods.heroes.common.world.structure.StructureGenerator;
 import net.minecraftforge.fml.common.IWorldGenerator;
 import net.minecraftforge.registries.GameData;
 import java.util.Random;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldType;
-import net.minecraft.world.level.level.chunk.IChunkProvider;
-import net.minecraft.world.level.level.storage.WorldInfo;
+import net.minecraft.world.level.chunk.IChunkProvider;
+import net.minecraft.world.level.storage.WorldInfo;
 
 public enum SHStructures implements IWorldGenerator {
    INSTANCE;

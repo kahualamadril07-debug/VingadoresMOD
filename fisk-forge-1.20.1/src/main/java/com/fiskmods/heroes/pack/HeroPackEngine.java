@@ -29,7 +29,7 @@ import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiMainMenu;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.event.HoverEvent;
 import net.minecraft.event.HoverEvent.Action;
 import net.minecraft.network.NetHandlerPlayServer;

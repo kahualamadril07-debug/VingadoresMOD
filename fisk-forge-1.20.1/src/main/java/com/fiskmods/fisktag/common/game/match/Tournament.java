@@ -14,8 +14,8 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
@@ -23,7 +23,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class Tournament {
    public static final int MIN_PLAYERS = 2;

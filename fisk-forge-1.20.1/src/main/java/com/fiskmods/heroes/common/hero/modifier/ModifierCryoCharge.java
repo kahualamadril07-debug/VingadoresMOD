@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class ModifierCryoCharge extends Modifier {
    public static final String KEY = "CHARGE_ICE";

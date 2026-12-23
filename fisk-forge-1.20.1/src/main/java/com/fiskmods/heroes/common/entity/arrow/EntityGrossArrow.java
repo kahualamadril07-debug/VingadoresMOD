@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityGrossArrow extends EntityTrickArrow {
    public EntityGrossArrow(Level world) {

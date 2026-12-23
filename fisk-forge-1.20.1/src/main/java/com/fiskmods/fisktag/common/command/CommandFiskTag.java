@@ -28,7 +28,7 @@ import com.fiskmods.heroes.common.compat.ChatStyle;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class CommandFiskTag extends CommandBase {
    public CommandFiskTag() {

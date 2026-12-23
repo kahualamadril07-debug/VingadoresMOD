@@ -16,7 +16,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import org.lwjgl.opengl.GL11;

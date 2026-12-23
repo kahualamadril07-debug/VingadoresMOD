@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.common.game.experience.Experience;
 import com.fiskmods.fisktag.common.game.experience.ExperienceImpl;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class MessageSyncExperience extends AbstractMessage<MessageSyncExperience> {
    private int id;

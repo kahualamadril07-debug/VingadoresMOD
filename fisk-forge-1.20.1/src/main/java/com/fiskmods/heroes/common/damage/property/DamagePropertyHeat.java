@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.pack.json.JsonType;
 import com.fiskmods.heroes.client.pack.json.NBTType;
 import com.fiskmods.heroes.common.hero.modifier.ModifierMetalSkin;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class DamagePropertyHeat extends DamageProperty<Integer> {

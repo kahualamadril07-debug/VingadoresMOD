@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.data.var;
 
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.entity.effect.EntityShadowDome;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class DataVarLightsOutId extends DataVar<Integer> {
    public DataVarLightsOutId(Integer defaultValue) {

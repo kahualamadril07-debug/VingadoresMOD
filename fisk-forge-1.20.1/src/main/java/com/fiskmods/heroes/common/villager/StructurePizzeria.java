@@ -9,11 +9,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockStairs;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.levelgen.structure.StructureBoundingBox;
-import net.minecraft.world.level.level.levelgen.structure.StructureComponent;
-import net.minecraft.world.level.level.levelgen.structure.StructureVillagePieces.Start;
-import net.minecraft.world.level.level.levelgen.structure.StructureVillagePieces.Village;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.StructureBoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructureComponent;
+import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Start;
+import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Village;
 import net.minecraftforge.common.ChestGenHooks;
 
 public class StructurePizzeria extends Village {

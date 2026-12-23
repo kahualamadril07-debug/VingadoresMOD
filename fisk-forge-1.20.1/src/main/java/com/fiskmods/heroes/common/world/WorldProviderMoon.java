@@ -6,13 +6,13 @@ import com.fiskmods.heroes.common.world.biome.WorldChunkManagerDim;
 import com.fiskmods.heroes.common.world.chunk.ChunkProviderMoon;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.dimension.LevelStem;
-import net.minecraft.world.level.level.chunk.Chunk;
-import net.minecraft.world.level.level.chunk.IChunkProvider;
+import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.chunk.Chunk;
+import net.minecraft.world.level.chunk.IChunkProvider;
 
 public class WorldProviderMoon extends WorldProvider {
    public WorldProviderMoon() {

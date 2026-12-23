@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.world.structure;
 
 import java.util.function.Function;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.config.Configuration;
 
 public enum StructureType {

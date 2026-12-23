@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.damage.property;
 import com.fiskmods.heroes.client.pack.json.JsonType;
 import com.fiskmods.heroes.client.pack.json.NBTType;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 

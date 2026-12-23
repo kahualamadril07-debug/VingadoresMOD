@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import javax.script.ScriptException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public abstract class JSRendererClass<T extends JSRendererClass<T>> extends JSClass<T> {

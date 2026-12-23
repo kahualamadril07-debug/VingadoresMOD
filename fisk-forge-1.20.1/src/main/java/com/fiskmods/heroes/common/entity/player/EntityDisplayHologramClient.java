@@ -19,7 +19,7 @@ import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.EntityOtherPlayerMP;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @SideOnly(Side.CLIENT)

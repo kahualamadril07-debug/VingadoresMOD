@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.render.effect;
 
 import com.fiskmods.heroes.FiskHeroes;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public interface Effect {
    Minecraft MC = Minecraft.getMinecraft();

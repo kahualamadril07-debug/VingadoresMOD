@@ -8,7 +8,7 @@ import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import java.util.List;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ClientFiskTagMatch extends FiskTagMatch {
    public ClientFiskTagMatch(

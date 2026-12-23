@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.util.SHHelper;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class MessageKnockback extends AbstractMessage<MessageKnockback> {
    private int id;

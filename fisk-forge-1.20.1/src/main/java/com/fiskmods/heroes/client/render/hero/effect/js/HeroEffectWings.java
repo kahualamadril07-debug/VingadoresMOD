@@ -15,8 +15,8 @@ import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.FiskMath;
 import java.io.IOException;
-import net.minecraft.server.packs.resources.language.IResourceManager;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.world.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class HeroEffectWings extends HeroEffectJS {

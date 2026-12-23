@@ -20,7 +20,7 @@ import java.util.Map.Entry;
 import java.util.stream.IntStream;
 import net.minecraft.world.level.block.BlockDirectional;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ISidedInventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;

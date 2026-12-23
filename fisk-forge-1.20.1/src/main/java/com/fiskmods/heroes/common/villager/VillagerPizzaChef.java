@@ -9,7 +9,7 @@ import com.fiskmods.heroes.util.SaveHelper;
 import net.minecraftforge.registries.VillagerRegistry;
 import net.minecraftforge.registries.VillagerRegistry.IVillageTradeHandler;
 import java.util.Random;
-import net.minecraft.world.level.entity.animal.EntityVillager;
+import net.minecraft.world.entity.animal.EntityVillager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;

@@ -2,14 +2,14 @@ package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.arrowtype.ArrowTypeManager;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.protocol.game.S2BPacketChangeGameState;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntityBoxingGloveArrow extends EntityTrickArrow {
    public EntityBoxingGloveArrow(Level world) {

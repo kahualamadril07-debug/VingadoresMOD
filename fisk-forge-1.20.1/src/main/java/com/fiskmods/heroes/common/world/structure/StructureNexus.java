@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class StructureNexus extends Structure {
    private Random random;

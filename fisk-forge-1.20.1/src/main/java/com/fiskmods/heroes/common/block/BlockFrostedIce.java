@@ -7,8 +7,8 @@ import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.level.LightLayer;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class BlockFrostedIce extends BlockIce {

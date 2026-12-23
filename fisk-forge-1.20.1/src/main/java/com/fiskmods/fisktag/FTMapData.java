@@ -24,17 +24,17 @@ import java.util.Random;
 import java.util.Map.Entry;
 import net.minecraft.server.level.ServerChunkCache.ChunkTracker;
 import net.minecraft.server.level.ServerChunkCache.ChunkTrackerEntry;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldSavedData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.level.storage.MapStorage;
+import net.minecraft.world.level.storage.MapStorage;
 
 public class FTMapData extends WorldSavedData {
    public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());

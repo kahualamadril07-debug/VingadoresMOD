@@ -23,7 +23,7 @@ import net.minecraft.commands.CommandException;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.NumberInvalidException;
 import net.minecraft.commands.WrongUsageException;
-import net.minecraft.world.level.entity.item.EntityItem;
+import net.minecraft.world.entity.item.EntityItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.JsonToNBT;

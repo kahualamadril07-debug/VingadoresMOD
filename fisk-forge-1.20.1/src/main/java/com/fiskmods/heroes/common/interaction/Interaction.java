@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public abstract class Interaction {
    public static final List<Interaction> REGISTRY = new ArrayList<>();

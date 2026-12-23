@@ -6,7 +6,7 @@ import net.minecraft.client.particle.EntityFX;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
 public class EntitySHSpellWaveFX extends EntityFX {

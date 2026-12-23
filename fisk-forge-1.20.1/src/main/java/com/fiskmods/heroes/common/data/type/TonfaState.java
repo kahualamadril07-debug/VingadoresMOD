@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.data.type;
 
 import com.fiskmods.heroes.common.data.var.Vars;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public enum TonfaState {
    LEFT,

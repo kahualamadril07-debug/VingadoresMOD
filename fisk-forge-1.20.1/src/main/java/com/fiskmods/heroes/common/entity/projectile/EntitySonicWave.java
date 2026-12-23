@@ -8,16 +8,16 @@ import com.fiskmods.heroes.util.SHHelper;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.item.EntityItem;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.EntityItem;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
    private DamageProfile damageProfile = DamageProfiles.SONIC_WAVES;

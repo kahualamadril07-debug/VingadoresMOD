@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.world.biome;
 
-import net.minecraft.world.level.level.biome.Biome;
-import net.minecraft.world.level.level.biome.Biome.Height;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biome.Height;
 
 public class ModBiomes {
    public static final int QUANTUM_REALM_ID = 254;

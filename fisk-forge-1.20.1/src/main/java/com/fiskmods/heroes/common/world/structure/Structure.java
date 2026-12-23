@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.TileEntityChest;
 import net.minecraft.util.WeightedRandomChestContent;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public abstract class Structure {
    protected final Level worldObj;

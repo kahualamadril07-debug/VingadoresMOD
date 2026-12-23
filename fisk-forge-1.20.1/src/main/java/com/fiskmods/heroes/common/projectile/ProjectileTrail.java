@@ -8,7 +8,7 @@ import javax.vecmath.Point3f;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ProjectileTrail {
    public final Vec3 origin;

@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.entity.projectile.EntityThrownShield;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.world.FreezeExplosion;
 import java.util.function.Function;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public enum ModDamageSources implements Function<Entity, EntityDamageSourceSH> {

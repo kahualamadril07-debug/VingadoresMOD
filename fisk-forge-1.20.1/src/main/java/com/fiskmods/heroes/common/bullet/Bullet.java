@@ -10,10 +10,10 @@ import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehaviorBullet;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class Bullet {
    public int hash;

@@ -9,12 +9,12 @@ import io.netty.buffer.ByteBuf;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Map.Entry;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class EliminationMap {
    private final Multimap<String, EliminationMap.Elimination> map = HashMultimap.create();

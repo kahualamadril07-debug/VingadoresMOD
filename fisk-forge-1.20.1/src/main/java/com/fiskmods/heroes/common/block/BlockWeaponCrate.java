@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class BlockWeaponCrate extends Block {
    private static final Map<ItemStack, Float> DROPS = new HashMap<>();

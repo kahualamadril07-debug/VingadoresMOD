@@ -7,8 +7,8 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Comparator;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.player.Player;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public enum WinCondition {
    KILLS("kills", ScoreFunction.create(ScoreTeam.KILLS, FTScoreboard.COMPARING_KILLS)),

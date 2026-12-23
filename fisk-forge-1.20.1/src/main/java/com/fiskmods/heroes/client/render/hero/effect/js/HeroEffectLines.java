@@ -19,7 +19,7 @@ import com.fiskmods.heroes.util.function.QuadConsumer;
 import java.util.List;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 

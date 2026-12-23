@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.world.gen.feature;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.feature.WorldGenerator;
 
 public class WorldGenBigMoonshroom extends WorldGenerator {
    public WorldGenBigMoonshroom() {

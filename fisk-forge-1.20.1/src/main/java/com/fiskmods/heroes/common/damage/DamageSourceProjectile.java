@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.damage;
 
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class DamageSourceProjectile extends EntityDamageSourceSH {
    public final SimulatedProjectile projectile;

@@ -7,15 +7,15 @@ import com.fiskmods.heroes.common.entity.player.DisplayEntity;
 import com.fiskmods.heroes.pack.accessor.JSAnimal;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.IEntityOwnable;
-import net.minecraft.world.level.entity.monster.EntitySkeleton;
-import net.minecraft.world.level.entity.monster.EntitySlime;
-import net.minecraft.world.level.entity.animal.EntityAnimal;
-import net.minecraft.world.level.entity.animal.EntitySheep;
-import net.minecraft.world.level.entity.animal.EntityTameable;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.IEntityOwnable;
+import net.minecraft.world.entity.monster.EntitySkeleton;
+import net.minecraft.world.entity.monster.EntitySlime;
+import net.minecraft.world.entity.animal.EntityAnimal;
+import net.minecraft.world.entity.animal.EntitySheep;
+import net.minecraft.world.entity.animal.EntityTameable;
+import net.minecraft.world.entity.player.Player;
 
 public enum AccessorType {
    ENTITY(t -> true, JSEntity.class, JSEntity::wrap),

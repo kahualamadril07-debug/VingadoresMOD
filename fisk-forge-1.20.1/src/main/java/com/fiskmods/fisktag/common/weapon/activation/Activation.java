@@ -9,9 +9,9 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.function.Predicate;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public interface Activation {

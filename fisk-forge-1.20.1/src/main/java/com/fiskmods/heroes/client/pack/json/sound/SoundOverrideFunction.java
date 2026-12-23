@@ -6,7 +6,7 @@ import com.fiskmods.heroes.pack.accessor.JSSound;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import javax.script.ScriptException;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class SoundOverrideFunction extends JSObject<SoundOverrideFunction, ISoundOverrideFunction> {
    public static final JSObjectReader<SoundOverrideFunction> READER = new JSObjectReader<>(

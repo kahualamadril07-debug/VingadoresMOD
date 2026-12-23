@@ -7,7 +7,7 @@ import com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class MessageDeathMessage extends AbstractMessage<MessageDeathMessage> {
    private int attackerId;

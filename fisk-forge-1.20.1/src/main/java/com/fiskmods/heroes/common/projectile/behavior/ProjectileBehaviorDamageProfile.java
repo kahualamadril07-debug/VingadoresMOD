@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import java.util.function.Function;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
 

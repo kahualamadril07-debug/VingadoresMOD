@@ -6,10 +6,10 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import java.util.function.BiFunction;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class ProjectileBehaviorBullet implements ProjectileBehavior, IPiercingProjectileBehavior {
    private final BiFunction<Entity, Hero, Float> damage;

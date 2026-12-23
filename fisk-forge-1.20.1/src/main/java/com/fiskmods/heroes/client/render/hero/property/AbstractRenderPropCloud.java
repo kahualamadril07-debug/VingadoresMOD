@@ -9,7 +9,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.client.resources.language.IResourceManager;
 
 public abstract class AbstractRenderPropCloud extends HeroRenderProp {
    protected CloudHolder cloudHolder;

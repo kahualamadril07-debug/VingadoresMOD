@@ -26,11 +26,11 @@ import java.awt.Frame;
 import java.io.File;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiIngameMenu;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.TileEntity;
-import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.Level;
 
 public class SHGuiHandler implements IGuiHandler {
    public SHGuiHandler() {

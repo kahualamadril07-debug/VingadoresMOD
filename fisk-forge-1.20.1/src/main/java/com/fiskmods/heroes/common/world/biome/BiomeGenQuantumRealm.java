@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.world.biome;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.level.level.biome.BiomeDecorator;
-import net.minecraft.world.level.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeDecorator;
+import net.minecraft.world.level.biome.Biome;
 
 public class BiomeGenQuantumRealm extends Biome {
    public BiomeGenQuantumRealm(int id) {

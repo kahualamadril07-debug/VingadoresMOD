@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;

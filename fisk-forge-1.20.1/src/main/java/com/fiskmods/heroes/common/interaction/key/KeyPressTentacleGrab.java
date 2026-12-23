@@ -11,7 +11,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 
 public class KeyPressTentacleGrab extends KeyPressBase {
    public static final String KEY = "TENTACLE_GRAB";

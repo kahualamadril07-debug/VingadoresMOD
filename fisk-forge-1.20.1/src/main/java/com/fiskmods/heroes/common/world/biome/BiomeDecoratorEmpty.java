@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.world.biome;
 
-import net.minecraft.world.level.level.biome.BiomeDecorator;
-import net.minecraft.world.level.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeDecorator;
+import net.minecraft.world.level.biome.Biome;
 
 public class BiomeDecoratorEmpty extends BiomeDecorator {
    public BiomeDecoratorEmpty() {

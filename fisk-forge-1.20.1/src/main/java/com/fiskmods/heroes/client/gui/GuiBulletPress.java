@@ -12,7 +12,7 @@ import java.awt.Rectangle;
 import java.util.Collections;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.level.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;

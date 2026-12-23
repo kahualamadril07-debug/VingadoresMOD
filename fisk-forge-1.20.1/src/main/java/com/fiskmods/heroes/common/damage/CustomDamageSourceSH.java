@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.damage;
 
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 

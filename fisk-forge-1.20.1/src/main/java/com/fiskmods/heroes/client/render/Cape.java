@@ -10,8 +10,8 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import javax.vecmath.AxisAngle4d;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 

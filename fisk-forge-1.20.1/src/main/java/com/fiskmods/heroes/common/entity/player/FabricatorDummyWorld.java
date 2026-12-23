@@ -2,20 +2,20 @@ package com.fiskmods.heroes.common.entity.player;
 
 import java.io.File;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.MinecraftException;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.dimension.LevelStem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.WorldSettings;
 import net.minecraft.world.level.WorldType;
 import net.minecraft.world.level.WorldSettings.GameType;
-import net.minecraft.world.level.level.chunk.IChunkProvider;
-import net.minecraft.world.level.level.chunk.storage.IChunkLoader;
-import net.minecraft.world.level.level.storage.IPlayerFileData;
-import net.minecraft.world.level.level.storage.ISaveHandler;
-import net.minecraft.world.level.level.storage.WorldInfo;
+import net.minecraft.world.level.chunk.IChunkProvider;
+import net.minecraft.world.level.chunk.storage.IChunkLoader;
+import net.minecraft.world.level.storage.IPlayerFileData;
+import net.minecraft.world.level.storage.ISaveHandler;
+import net.minecraft.world.level.storage.WorldInfo;
 
 public class FabricatorDummyWorld extends Level {
    public static final FabricatorDummyWorld INSTANCE = new FabricatorDummyWorld();

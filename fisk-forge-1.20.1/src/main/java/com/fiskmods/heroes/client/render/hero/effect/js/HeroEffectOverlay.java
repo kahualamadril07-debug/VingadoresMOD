@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
 import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class HeroEffectOverlay extends HeroEffectJS {
    public final MultiTexture texture = MultiTexture.undefined();

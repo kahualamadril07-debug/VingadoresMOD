@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.tileentity;
 
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.common.entity.EntityCreetle;
-import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 

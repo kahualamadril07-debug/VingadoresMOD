@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.entity.player.EntityDisplayStandBaseClient;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHEnumHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;

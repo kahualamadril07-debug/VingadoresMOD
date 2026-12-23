@@ -7,7 +7,7 @@ import com.google.gson.stream.JsonReader;
 import java.io.IOException;
 import javax.vecmath.Point2f;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 

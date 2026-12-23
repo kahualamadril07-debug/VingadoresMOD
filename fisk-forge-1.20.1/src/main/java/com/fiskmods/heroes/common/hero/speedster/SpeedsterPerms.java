@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.hero.speedster;
 
 import com.fiskmods.heroes.common.data.var.Vars;
 import java.util.function.Predicate;
-import net.minecraft.world.level.entity.Entity;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public enum SpeedsterPerms implements Predicate<LivingEntity> {
    WATER_RUN(4, t -> !t.isInWater() && t.isSprinting()),

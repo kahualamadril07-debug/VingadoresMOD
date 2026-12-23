@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.level.Level;
-import net.minecraft.world.level.level.chunk.Chunk;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.Chunk;
 
 public class MessageSyncBiomes extends AbstractMessage<MessageSyncBiomes> {
    private int minX;

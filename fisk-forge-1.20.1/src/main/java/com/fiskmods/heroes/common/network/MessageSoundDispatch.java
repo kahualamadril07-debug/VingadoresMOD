@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.sound.IDispatchTarget;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatchData;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.entity.Entity;
 
 public abstract class MessageSoundDispatch<T extends MessageSoundDispatch<T>> extends AbstractMessage<T> {
    protected SoundDispatchData data;

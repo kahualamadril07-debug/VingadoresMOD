@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.data.type.DataManager;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 
 public class MessageAddArrowToEntity extends AbstractMessage<MessageAddArrowToEntity> {
    private int id;
