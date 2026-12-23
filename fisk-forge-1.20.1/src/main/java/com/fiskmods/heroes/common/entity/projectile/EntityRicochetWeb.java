@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.entity.projectile;
 import com.fiskmods.heroes.client.particle.SHParticlesClient;
 import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.damage.DamageProfile;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.particle.TerrainParticle;
@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityRicochetWeb extends AbstractEntityWeb {
    public EntityRicochetWeb(Level world) {

@@ -1,8 +1,8 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 

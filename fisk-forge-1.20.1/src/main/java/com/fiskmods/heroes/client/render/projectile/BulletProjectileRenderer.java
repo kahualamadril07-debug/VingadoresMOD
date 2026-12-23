@@ -84,7 +84,7 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
       TrackingProjectile projectile,
       LivingEntity entity,
       Matrix m,
-      HumanoidModel biped,
+      ModelBiped biped,
       Vec3 pos,
       double yOffset,
       float yaw,

@@ -8,8 +8,8 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
 import com.mojang.authlib.GameProfile;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.item.ItemStack;
 
 @SideOnly(Side.CLIENT)

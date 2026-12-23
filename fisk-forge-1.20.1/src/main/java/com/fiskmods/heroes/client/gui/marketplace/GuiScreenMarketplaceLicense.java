@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.gui.marketplace;
 
 import com.fiskmods.heroes.marketplace.MarketplaceLicense;
-import cpw.mods.fml.client.config.GuiCheckBox;
+import com.fiskmods.heroes.client.compat.config.GuiCheckBox;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;

@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.DestroyBlockProgress;
+import com.fiskmods.heroes.common.compat.DestroyBlockProgress;
 import com.fiskmods.heroes.client.compat.WorldRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

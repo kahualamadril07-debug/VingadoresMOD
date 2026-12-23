@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.render.effect.EffectTrail;
 import com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.Vectors;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;

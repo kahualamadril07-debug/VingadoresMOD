@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.heroes.asm.ASMHooks;
-import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.world.level.block.Block;

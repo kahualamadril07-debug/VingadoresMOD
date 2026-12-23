@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.item;
 
 import com.fiskmods.gameboii.Cartridge;
 import com.fiskmods.gameboii.games.batfish.BatfishCartridge;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

@@ -24,7 +24,7 @@ import com.fiskmods.heroes.client.render.hero.property.PropAccess;
 import com.fiskmods.heroes.common.PrioritizedExecutor;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
@@ -109,7 +109,7 @@ public class HeroRendererJS extends HeroRenderer {
    }
 
    @Override
-   public void setupRenderLayers(HumanoidModel model, int slot) {
+   public void setupRenderLayers(ModelBiped model, int slot) {
       for (BodyPart part : BodyPart.values()) {
          part.getPart(model).showModel = this.showModel(part, slot);
       }
@@ -321,7 +321,7 @@ public class HeroRendererJS extends HeroRenderer {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      HumanoidModel model,
+      ModelBiped model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,

@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.gui;
 
-import cpw.mods.fml.client.IModGuiFactory;
-import cpw.mods.fml.client.IModGuiFactory.RuntimeOptionCategoryElement;
-import cpw.mods.fml.client.IModGuiFactory.RuntimeOptionGuiHandler;
+import com.fiskmods.heroes.client.compat.IModGuiFactory;
+import com.fiskmods.heroes.client.compat.IModGuiFactory.RuntimeOptionCategoryElement;
+import com.fiskmods.heroes.client.compat.IModGuiFactory.RuntimeOptionGuiHandler;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiScreen;

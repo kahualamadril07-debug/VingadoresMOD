@@ -66,7 +66,7 @@ public class RenderSpellWhip extends Render {
 
          float yawOffset = 0.0F;
          Tessellator tessellator = Tessellator.instance;
-         HumanoidModel biped = null;
+         ModelBiped biped = null;
          Matrix m = null;
          Vec3 v;
          if (isFirstPerson) {

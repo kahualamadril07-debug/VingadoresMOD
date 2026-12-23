@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.client.GuiScrollingList;
+import com.fiskmods.heroes.client.compat.GuiScrollingList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Gui;

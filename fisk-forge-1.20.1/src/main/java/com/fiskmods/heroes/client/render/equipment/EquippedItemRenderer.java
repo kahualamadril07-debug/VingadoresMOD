@@ -27,12 +27,12 @@ public enum EquippedItemRenderer implements EquipmentRenderer {
    }
 
    @Override
-   public float[] getOffset(Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
+   public float[] getOffset(Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
       return new float[3];
    }
 
    @Override
-   public void render(Player player, HeroIteration iter, HumanoidModel model, RenderEquipmentEvent event, float partialTicks) {
+   public void render(Player player, HeroIteration iter, ModelBiped model, RenderEquipmentEvent event, float partialTicks) {
       ItemStack[] weapons = SHHelper.getEquippedWeapons(player, iter.hero);
       if (weapons != null) {
          HeroRenderer renderer = HeroRenderer.get(iter, player);

@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.client.hud;
 
 import com.fiskmods.heroes.client.gui.GuiGameboii;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.fml.eventhandler.EventPriority;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.InputEvent.KeyInputEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;

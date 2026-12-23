@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.render.entity.effect;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;

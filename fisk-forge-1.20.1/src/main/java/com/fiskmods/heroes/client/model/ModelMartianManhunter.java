@@ -13,7 +13,7 @@ import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class ModelMartianManhunter extends ModelBipedMultiLayer {
-   protected static final HumanoidModel MODEL_PLAYER = new HumanoidModel();
+   protected static final ModelBiped MODEL_PLAYER = new ModelBiped();
 
    public ModelMartianManhunter() {
    }

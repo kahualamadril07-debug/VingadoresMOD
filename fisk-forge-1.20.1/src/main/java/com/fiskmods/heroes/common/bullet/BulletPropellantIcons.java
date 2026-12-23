@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.bullet;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.client.compat.TextureMap;

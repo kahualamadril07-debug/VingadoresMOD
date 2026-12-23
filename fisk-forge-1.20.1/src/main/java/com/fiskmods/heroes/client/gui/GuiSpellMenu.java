@@ -7,8 +7,8 @@ import com.fiskmods.heroes.client.render.hero.property.RenderPropSpellcasting;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.spell.Spell;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
@@ -26,7 +26,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
    }
 
    @Override
-   public KeyBinding getKeyBinding() {
+   public KeyMapping getKeyBinding() {
       Hero hero = HeroTracker.get(this.mc.thePlayer);
       return hero != null ? hero.getKey(this.mc.thePlayer, "SPELL_MENU") : null;
    }

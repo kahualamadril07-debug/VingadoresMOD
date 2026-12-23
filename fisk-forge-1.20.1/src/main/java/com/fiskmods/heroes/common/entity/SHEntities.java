@@ -31,14 +31,14 @@ import com.fiskmods.heroes.common.entity.projectile.EntityStickyWeb;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrowingStar;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrownShield;
 import com.fiskmods.heroes.common.entity.projectile.EntityWebRope;
-import cpw.mods.fml.common.registry.EntityRegistry;
+import net.minecraftforge.fml.registry.EntityRegistry;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeGenBase;
 
 public class SHEntities {
    private static int nextID;

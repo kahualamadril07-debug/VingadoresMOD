@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.interaction;
 
-import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.Side;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;

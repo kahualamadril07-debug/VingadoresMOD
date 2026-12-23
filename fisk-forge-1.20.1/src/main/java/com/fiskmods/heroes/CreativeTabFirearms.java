@@ -2,8 +2,8 @@ package com.fiskmods.heroes;
 
 import com.fiskmods.heroes.common.item.ItemBullet;
 import com.fiskmods.heroes.common.item.ModItems;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

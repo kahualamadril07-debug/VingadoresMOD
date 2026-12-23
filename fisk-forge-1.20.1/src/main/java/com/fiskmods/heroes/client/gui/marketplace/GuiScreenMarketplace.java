@@ -17,7 +17,7 @@ import java.util.Locale;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import net.minecraft.client.gui.components.GuiConfirmOpenLink;
+import com.fiskmods.heroes.client.compat.GuiConfirmOpenLink;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.GuiYesNoCallback;

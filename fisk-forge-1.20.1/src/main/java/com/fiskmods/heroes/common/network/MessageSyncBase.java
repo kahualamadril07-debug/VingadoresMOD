@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.data.var.DataContainer;
 import com.fiskmods.heroes.common.data.var.DataSyncer;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.util.TemperatureHelper;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.HashMap;

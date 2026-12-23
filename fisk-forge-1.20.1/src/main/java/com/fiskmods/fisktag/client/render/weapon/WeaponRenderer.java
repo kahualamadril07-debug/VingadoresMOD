@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.Triple;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -171,7 +171,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
       LivingEntity entity,
       Vec3 motion,
       Vec3 look,
-      HumanoidModel model,
+      ModelBiped model,
       float limbSwing,
       float limbSwingAmount,
       float ticks,

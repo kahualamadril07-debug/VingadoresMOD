@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.item;
 
 import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.tileentity.TileEntityIceLayer;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;

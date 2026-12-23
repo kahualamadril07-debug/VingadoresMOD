@@ -3,15 +3,15 @@ package com.fiskmods.fisktag;
 import com.fiskmods.fisktag.common.command.CommandFiskTag;
 import com.fiskmods.fisktag.common.config.FTConfig;
 import com.fiskmods.fisktag.common.proxy.CommonProxyFT;
-import cpw.mods.fml.common.Mod;
-import cpw.mods.fml.common.SidedProxy;
-import cpw.mods.fml.common.Mod.EventHandler;
-import cpw.mods.fml.common.Mod.Instance;
-import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
-import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartingEvent;
-import cpw.mods.fml.common.event.FMLMissingMappingsEvent.MissingMapping;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.SidedProxy;
+import net.minecraftforge.fml.common.Mod.EventHandler;
+import net.minecraftforge.fml.common.Mod.Instance;
+import net.minecraftforge.fml.event.lifecycle.FMLInitializationEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLServerStartingEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent.MissingMapping;
 
 @Mod(modid = "fisktag", name = "FiskTag", version = "3.0", dependencies = "required-after:fiskheroes;required-after:Forge@[10.13.4.1558,)")
 public class FiskTag {

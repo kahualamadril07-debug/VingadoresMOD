@@ -7,9 +7,9 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 
 public class AttributeWrapper {
    private final List<AttributePair> modifiers = new ArrayList<>();
-   public final IAttribute attribute;
+   public final Attribute attribute;
 
-   public AttributeWrapper(IAttribute attribute) {
+   public AttributeWrapper(Attribute attribute) {
       this.attribute = attribute;
    }
 

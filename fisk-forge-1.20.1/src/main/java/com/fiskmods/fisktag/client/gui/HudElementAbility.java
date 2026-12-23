@@ -360,7 +360,7 @@ public class HudElementAbility extends HudElement {
    }
 
    private interface AbilityInput {
-      KeyBinding getKey();
+      KeyMapping getKey();
 
       String getName(Hero var1);
 
@@ -368,7 +368,7 @@ public class HudElementAbility extends HudElement {
 
       static HudElementAbility.AbilityInput parse(JsonElement e, Hero hero, Minecraft mc) {
          if (!e.isJsonObject()) {
-            KeyBinding key;
+            KeyMapping key;
             return (key = hero.getKey(e.getAsString())) == null ? null : new HudElementAbility.SuitAbilityInput(e.getAsString(), key);
          }
 
@@ -377,9 +377,9 @@ public class HudElementAbility extends HudElement {
          if (keyTag != null && keyTag.isJsonPrimitive()) {
             String s = keyTag.getAsString();
 
-            for (KeyBinding k : mc.gameSettings.keyBindings) {
+            for (KeyMapping k : mc.gameSettings.keyBindings) {
                if (k.getKeyDescription().equals(s)) {
-                  KeyBinding key = k;
+                  KeyMapping key = k;
                   JsonElement nameTag = obj.get("name");
                   String name;
                   if (nameTag != null && nameTag.isJsonPrimitive()) {
@@ -407,17 +407,17 @@ public class HudElementAbility extends HudElement {
 
    private static class KeyAbilityInput implements HudElementAbility.AbilityInput {
       private final String name;
-      private final KeyBinding key;
+      private final KeyMapping key;
       private final BoolData predicate;
 
-      public KeyAbilityInput(String name, KeyBinding key, BoolData predicate) {
+      public KeyAbilityInput(String name, KeyMapping key, BoolData predicate) {
          this.name = name;
          this.key = key;
          this.predicate = predicate;
       }
 
       @Override
-      public KeyBinding getKey() {
+      public KeyMapping getKey() {
          return this.key;
       }
 
@@ -434,15 +434,15 @@ public class HudElementAbility extends HudElement {
 
    private static class SuitAbilityInput implements HudElementAbility.AbilityInput {
       private final String keyId;
-      private final KeyBinding key;
+      private final KeyMapping key;
 
-      public SuitAbilityInput(String keyId, KeyBinding key) {
+      public SuitAbilityInput(String keyId, KeyMapping key) {
          this.keyId = keyId;
          this.key = key;
       }
 
       @Override
-      public KeyBinding getKey() {
+      public KeyMapping getKey() {
          return this.key;
       }
 

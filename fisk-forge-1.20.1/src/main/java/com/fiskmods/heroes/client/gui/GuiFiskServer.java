@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.SHReflection;
-import cpw.mods.fml.client.FMLClientHandler;
+import com.fiskmods.heroes.client.compat.FMLClientHandler;
 import java.awt.Rectangle;
 import java.util.Arrays;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import net.minecraft.client.gui.components.ServerListEntryNormal;
+import com.fiskmods.heroes.client.compat.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;

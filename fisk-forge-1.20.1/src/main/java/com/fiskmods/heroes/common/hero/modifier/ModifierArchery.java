@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.ItemCompoundBow;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

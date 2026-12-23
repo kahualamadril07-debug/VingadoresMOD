@@ -18,8 +18,8 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -35,7 +35,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -104,7 +104,7 @@ public class RenderWebRope extends Render {
                   targetPosY += p.y + player.eyeHeight - player.getDefaultEyeHeight();
                   targetPosZ += p.z;
                } else {
-                  HumanoidModel biped = isFirstPerson ? null : ModelHelper.getModel(target);
+                  ModelBiped biped = isFirstPerson ? null : ModelHelper.getModel(target);
                   Matrix m = new Matrix();
                   BodyPart part = BodyPart.RIGHT_ARM;
                   Point3f p = new Point3f(-0.5F, -8.0F, 2.0F);

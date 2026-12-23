@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.client.render.block.RenderBlockUnstableQM;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;

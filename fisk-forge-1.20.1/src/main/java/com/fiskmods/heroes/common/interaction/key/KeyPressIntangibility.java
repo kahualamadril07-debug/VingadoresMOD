@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.util.SHClientUtils;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.world.entity.player.Player;
 
 public class KeyPressIntangibility extends KeyPressToggleOptional {

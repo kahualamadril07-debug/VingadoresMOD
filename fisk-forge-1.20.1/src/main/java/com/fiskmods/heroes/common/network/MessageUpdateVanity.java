@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashSet;
 import java.util.Set;

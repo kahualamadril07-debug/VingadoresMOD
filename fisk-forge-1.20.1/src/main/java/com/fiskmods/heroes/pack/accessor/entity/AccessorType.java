@@ -12,9 +12,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.EntityAnimal;
 import net.minecraft.world.entity.animal.Sheep;
-import net.minecraft.world.entity.animal.TamableAnimal;
+import net.minecraft.world.entity.animal.EntityTameable;
 import net.minecraft.world.entity.player.Player;
 
 public enum AccessorType {

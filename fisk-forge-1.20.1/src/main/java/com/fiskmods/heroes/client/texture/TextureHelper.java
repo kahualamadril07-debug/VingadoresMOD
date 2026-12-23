@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.texture;
 
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;

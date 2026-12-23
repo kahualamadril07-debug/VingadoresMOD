@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.ModContainer;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModContainer;
 import java.util.List;
 import java.util.Random;
 import javax.vecmath.Point3f;
@@ -14,7 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;

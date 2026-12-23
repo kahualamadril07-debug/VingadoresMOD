@@ -6,7 +6,7 @@ import com.fiskmods.fisktag.common.game.FTMap;
 import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 
 public class MessageRoundStart extends AbstractMessage<MessageRoundStart> {

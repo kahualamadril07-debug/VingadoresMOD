@@ -7,7 +7,7 @@ import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import com.fiskmods.fisktag.common.game.setup.FTScoreObjective;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.util.SHFormatHelper;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.Collection;
 import java.util.Comparator;

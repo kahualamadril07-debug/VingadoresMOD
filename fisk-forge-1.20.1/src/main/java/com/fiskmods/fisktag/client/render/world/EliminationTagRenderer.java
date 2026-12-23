@@ -11,7 +11,7 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.compat.AngelicaCompat;
 import com.fiskmods.heroes.util.FiskMath;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

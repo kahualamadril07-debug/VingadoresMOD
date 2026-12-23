@@ -5,9 +5,9 @@ import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum LaserImpactRenderer {

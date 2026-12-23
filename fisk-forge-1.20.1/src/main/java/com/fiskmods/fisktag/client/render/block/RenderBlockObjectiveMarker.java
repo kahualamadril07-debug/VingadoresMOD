@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.client.render.block;
 
 import com.fiskmods.fisktag.common.game.ObjectiveLocation;
 import com.fiskmods.heroes.client.SHRenderHooks;
-import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
-import cpw.mods.fml.client.registry.RenderingRegistry;
+import com.fiskmods.heroes.client.compat.ISimpleBlockRenderingHandler;
+import com.fiskmods.heroes.client.compat.RenderingRegistry;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;

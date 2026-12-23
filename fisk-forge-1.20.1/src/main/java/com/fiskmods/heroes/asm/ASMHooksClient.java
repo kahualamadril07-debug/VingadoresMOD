@@ -59,7 +59,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.ChunkCache;
+import net.minecraft.world.ServerChunkCache;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -307,7 +307,7 @@ public class ASMHooksClient {
       return (int)(ASMHooks.getDrawbackTime(player) * 20.0F / time);
    }
 
-   public static int getSkyBlockTypeBrightness(int result, ChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
+   public static int getSkyBlockTypeBrightness(int result, ServerChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
       return preserveLightValues ? result : getSkyBlockTypeBrightness(result, ((IChunkCache)cache).getWorld(), skyBlock, x, y, z);
    }
 
@@ -365,11 +365,11 @@ public class ASMHooksClient {
       return rightClickDelay > -1 ? rightClickDelay : defaultValue;
    }
 
-   public static KeyBinding getLeftClickKey(KeyBinding key) {
+   public static KeyMapping getLeftClickKey(KeyMapping key) {
       return invertMouseKeys ? MC.gameSettings.keyBindUseItem : key;
    }
 
-   public static KeyBinding getRightClickKey(KeyBinding key) {
+   public static KeyMapping getRightClickKey(KeyMapping key) {
       return invertMouseKeys ? MC.gameSettings.keyBindAttack : key;
    }
 

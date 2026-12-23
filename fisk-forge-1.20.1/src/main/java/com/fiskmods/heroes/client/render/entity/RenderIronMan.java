@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.render.entity;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.world.entity.Entity;
@@ -12,7 +12,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 @SideOnly(Side.CLIENT)
 public class RenderIronMan extends RenderBiped {
    public RenderIronMan() {
-      super(new HumanoidModel(), 0.5F);
+      super(new ModelBiped(), 0.5F);
    }
 
    protected void preRenderCallback(LivingEntity entity, float partialTicks) {

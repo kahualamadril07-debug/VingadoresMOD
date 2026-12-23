@@ -25,9 +25,9 @@ import com.fiskmods.heroes.common.hero.power.prop.Grabbables;
 import com.fiskmods.heroes.common.hero.power.prop.Telekinesis;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.Vectors;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import java.util.Random;
 import java.util.function.IntConsumer;
@@ -241,7 +241,7 @@ public class ModifierTelekinesis extends Modifier {
             float length = (float)pos.distanceTo(dest);
             boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
             boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
-            HumanoidModel biped = null;
+            ModelBiped biped = null;
             Matrix m = null;
             if (!isClientPlayer) {
                pos.yCoord -= 1.62F;

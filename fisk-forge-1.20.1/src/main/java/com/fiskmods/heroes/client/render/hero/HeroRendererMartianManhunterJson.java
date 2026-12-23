@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroRendererMartianManhunterJson extends HeroRendererJson {
-   private final HumanoidModel playerModel = new HumanoidModel();
+   private final ModelBiped playerModel = new ModelBiped();
 
    public HeroRendererMartianManhunterJson(String domain, JsonHeroRenderer json) {
       super(domain, json, new ModelMartianManhunter());

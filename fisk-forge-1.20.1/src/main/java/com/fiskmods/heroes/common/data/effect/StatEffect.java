@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.data.effect;
 
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.util.StringUtil;

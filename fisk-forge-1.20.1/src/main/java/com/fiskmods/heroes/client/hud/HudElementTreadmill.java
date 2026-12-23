@@ -14,7 +14,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementTreadmill extends HudElement {
-   private KeyBinding nextKey;
+   private KeyMapping nextKey;
    private boolean keyLeftPressed = false;
    private boolean keyRightPressed = false;
    public float timer;
@@ -169,7 +169,7 @@ public class HudElementTreadmill extends HudElement {
       }
    }
 
-   private void keyPress(KeyBinding key) {
+   private void keyPress(KeyMapping key) {
       if (key == this.nextKey && this.timer >= 0.66F && !this.success) {
          this.successCount++;
          this.nextKey = key == this.mc.gameSettings.keyBindLeft ? this.mc.gameSettings.keyBindRight : this.mc.gameSettings.keyBindLeft;

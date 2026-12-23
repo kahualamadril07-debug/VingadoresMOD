@@ -179,7 +179,7 @@ public class SHRenderHooks {
       }
    }
 
-   public static void renderItemIn3rdPerson(Player player, HumanoidModel model, float partialTicks) {
+   public static void renderItemIn3rdPerson(Player player, ModelBiped model, float partialTicks) {
       ItemStack stack = player.getHeldItem();
       if (IDualItem.test(stack)) {
          if (DisplayEntity.isInanimate(player)) {

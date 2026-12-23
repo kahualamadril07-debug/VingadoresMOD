@@ -7,7 +7,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 
 public class EntityEnderPearlArrow extends EntityTrickArrow {

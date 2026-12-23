@@ -23,8 +23,8 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.TemperatureHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -39,7 +39,7 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IModeChangingItem<ColdGunMode> {
    public ItemColdGun() {

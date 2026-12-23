@@ -148,7 +148,7 @@ public class JsonHeroRenderer implements IJsonObject<JsonHeroRenderer> {
                List<BodyAnimation> list = new ArrayList<>();
 
                for (String key : e.getValue()) {
-                  IAnimation<HumanoidModel> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
+                  IAnimation<ModelBiped> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
                   if (animation != null) {
                      list.add(new BodyAnimation(animation));
                   }

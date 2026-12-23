@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.keybinds;
 
-import cpw.mods.fml.client.registry.ClientRegistry;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.ClientRegistry;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class SHKeyBinds {

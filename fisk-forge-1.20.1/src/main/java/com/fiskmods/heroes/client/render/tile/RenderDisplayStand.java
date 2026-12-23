@@ -22,9 +22,9 @@ import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDisplayStand extends TileEntitySpecialRenderer {
-   private final HumanoidModel model1 = new ModelMannequin(0.5F, false);
-   private final HumanoidModel model2 = new ModelMannequin(0.5F, true);
-   private final HumanoidModel model3 = new ModelMannequin(0.025F, true);
+   private final ModelBiped model1 = new ModelMannequin(0.5F, false);
+   private final ModelBiped model2 = new ModelMannequin(0.5F, true);
+   private final ModelBiped model3 = new ModelMannequin(0.025F, true);
    private final String[] texturePrefixes = new String[]{"", "clay_"};
    private final ResourceLocation[][] textures = new ResourceLocation[this.texturePrefixes.length][ItemDye.dyeIcons.length + 1];
    private final ResourceLocation[] woodTextures = new ResourceLocation[RotatedPillarBlock.field_150096_a.length];
@@ -69,7 +69,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
          }
 
          try {
-            HumanoidModel model = tile.hasUsername() ? (tile.fixHatLayer ? this.model3 : this.model2) : this.model1;
+            ModelBiped model = tile.hasUsername() ? (tile.fixHatLayer ? this.model3 : this.model2) : this.model1;
             float scale = 0.9375F;
             if (tile.hasUsername()) {
                ResourceLocation location = AbstractClientPlayer.locationStevePng;

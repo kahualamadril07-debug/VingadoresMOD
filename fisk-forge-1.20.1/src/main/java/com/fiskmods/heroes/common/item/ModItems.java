@@ -37,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ArmorItem.ArmorMaterial;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.EnumHelper;
+import com.fiskmods.heroes.common.compat.EnumHelper;
 
 public class ModItems {
    public static final ArmorMaterial MATERIAL_SUPERHERO = EnumHelper.addArmorMaterial("FISKHEROES", 125, new int[4], 0);

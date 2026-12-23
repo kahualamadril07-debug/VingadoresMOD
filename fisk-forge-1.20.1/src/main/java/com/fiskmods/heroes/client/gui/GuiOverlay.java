@@ -19,10 +19,10 @@ import com.fiskmods.heroes.client.hud.HudElementStatusEffects;
 import com.fiskmods.heroes.client.hud.HudElementTreadmill;
 import com.fiskmods.heroes.client.hud.HudElementUtilityBelt;
 import com.fiskmods.heroes.client.hud.HudLayout;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.fml.eventhandler.EventPriority;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.Post;
 

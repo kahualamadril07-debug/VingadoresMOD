@@ -14,7 +14,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ImpactReflect extends ImpactNormal {
    private int maxBounces = 5;

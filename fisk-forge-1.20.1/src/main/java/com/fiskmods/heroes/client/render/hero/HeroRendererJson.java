@@ -17,7 +17,7 @@ import com.fiskmods.heroes.client.render.hero.property.PropAccess;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.item.weapon.ItemChronosRifle;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -88,7 +88,7 @@ public class HeroRendererJson extends HeroRenderer {
    }
 
    @Override
-   public void setupRenderLayers(HumanoidModel model, int slot) {
+   public void setupRenderLayers(ModelBiped model, int slot) {
       if (this.json.showModel != null) {
          for (BodyPart part : BodyPart.values()) {
             part.getPart(model).showModel = this.json.showModel[part.ordinal()][slot];
@@ -198,7 +198,7 @@ public class HeroRendererJson extends HeroRenderer {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      HumanoidModel model,
+      ModelBiped model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,

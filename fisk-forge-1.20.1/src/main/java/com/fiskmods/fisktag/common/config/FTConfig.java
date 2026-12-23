@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.common.config;
 
 import com.fiskmods.fisktag.client.gui.HudElementTutorial;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import java.io.File;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;

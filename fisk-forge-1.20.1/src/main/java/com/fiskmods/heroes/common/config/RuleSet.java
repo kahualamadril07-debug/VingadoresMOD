@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.config;
 import com.fiskmods.heroes.common.network.MessageSyncRules;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SaveHelper;
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.FMLCommonHandler;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;

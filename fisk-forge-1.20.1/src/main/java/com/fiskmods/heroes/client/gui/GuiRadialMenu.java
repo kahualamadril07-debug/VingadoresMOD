@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.common.util.concurrent.Runnables;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -32,10 +32,10 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
       }
    }
 
-   public abstract KeyBinding getKeyBinding();
+   public abstract KeyMapping getKeyBinding();
 
    public void updateScreen() {
-      KeyBinding key = this.getKeyBinding();
+      KeyMapping key = this.getKeyBinding();
       if (key == null) {
          this.mc.thePlayer.closeScreen();
       } else {

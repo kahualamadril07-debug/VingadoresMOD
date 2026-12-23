@@ -6,9 +6,9 @@ import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
-import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
@@ -17,7 +17,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnData {
    public LivingEntity caster;

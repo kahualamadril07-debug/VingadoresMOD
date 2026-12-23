@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.render.entity;
 
 import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.common.entity.EntityCactus;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.RenderLiving;
 import com.fiskmods.heroes.client.compat.TextureMap;

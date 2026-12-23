@@ -9,8 +9,8 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.function.Function;
 import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -18,7 +18,7 @@ import com.fiskmods.heroes.client.compat.Render;
 import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)

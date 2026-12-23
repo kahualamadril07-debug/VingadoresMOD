@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.client.gui.marketplace.GuiMarketplacePackMissing;
 import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;

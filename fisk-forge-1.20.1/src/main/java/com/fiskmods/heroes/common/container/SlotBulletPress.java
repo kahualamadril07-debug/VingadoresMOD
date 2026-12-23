@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.FMLCommonHandler;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;

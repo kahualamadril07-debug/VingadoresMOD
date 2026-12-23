@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.config;
 import com.fiskmods.heroes.client.keybinds.KeyBindingHero;
 import com.fiskmods.heroes.client.keybinds.SHKeyBinding;
 import com.fiskmods.heroes.client.keybinds.SHKeyBinds;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.common.config.Configuration;
@@ -98,7 +98,7 @@ public class SHClientConfig {
       }
 
       keySetup = setup;
-      KeyBinding.resetKeyBindingArrayAndHash();
+      KeyMapping.resetKeyBindingArrayAndHash();
    }
 
    public enum KeySetup {

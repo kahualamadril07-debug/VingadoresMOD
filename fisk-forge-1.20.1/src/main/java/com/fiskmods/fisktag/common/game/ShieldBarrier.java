@@ -12,8 +12,8 @@ import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.heroes.common.projectile.CollisionObject;
 import com.fiskmods.heroes.common.projectile.Projectile;
 import com.fiskmods.heroes.util.Raytrace;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +22,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
    public static final float THICKNESS = 0.2F;

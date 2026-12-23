@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.util;
 
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraft.world.item.enchantment.EnumEnchantmentType;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
-import net.minecraftforge.common.util.EnumHelper;
+import com.fiskmods.heroes.common.compat.EnumHelper;
 
 public class SHEnumHelper extends EnumHelper {
    private static Class[][] commonTypes = new Class[][]{{ItemRenderType.class}, {EnchantmentCategory.class}};

@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 
 public class HeroEffectAnimation extends HeroEffectJson {
-   private IAnimation<HumanoidModel> animation;
+   private IAnimation<ModelBiped> animation;
    protected FloatDataArray dataArray = FloatDataArray.EMPTY;
 
    public HeroEffectAnimation() {
@@ -25,7 +25,7 @@ public class HeroEffectAnimation extends HeroEffectJson {
       return false;
    }
 
-   public void animate(HumanoidModel model, Entity entity) {
+   public void animate(ModelBiped model, Entity entity) {
       if (this.animation != null) {
          float[] afloat = this.dataArray.get(entity, 0.0F);
 

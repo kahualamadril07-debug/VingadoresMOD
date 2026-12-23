@@ -53,7 +53,7 @@ public class RenderEnergyBlast extends Render {
          float pitch = 0.0F;
          float yaw = 0.0F;
          float yawOffset;
-         HumanoidModel biped;
+         ModelBiped biped;
          Matrix m;
          if (isFirstPerson) {
             LocalPlayer player = (LocalPlayer)caster;

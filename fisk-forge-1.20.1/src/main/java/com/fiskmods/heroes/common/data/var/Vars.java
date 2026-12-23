@@ -14,7 +14,7 @@ import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.util.SHHelper;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import java.util.List;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;

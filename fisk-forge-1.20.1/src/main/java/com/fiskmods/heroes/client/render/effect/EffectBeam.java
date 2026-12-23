@@ -73,7 +73,7 @@ public enum EffectBeam implements Effect {
          double yOffset = Vectors.getOffset(anchor);
          float pitch = SHRenderHelper.interpolate(anchor.rotationPitch, anchor.prevRotationPitch);
          float scale = Vars.SCALE.interpolate(anchor);
-         HumanoidModel biped = null;
+         ModelBiped biped = null;
          Matrix m = null;
          if (isFirstPerson) {
             LocalPlayer player = (LocalPlayer)anchor;
@@ -132,7 +132,7 @@ public enum EffectBeam implements Effect {
       JsonBeam type,
       BeamRenderData data,
       Matrix m,
-      HumanoidModel biped,
+      ModelBiped biped,
       BodyPart anchorPart,
       float headYaw,
       float yaw,

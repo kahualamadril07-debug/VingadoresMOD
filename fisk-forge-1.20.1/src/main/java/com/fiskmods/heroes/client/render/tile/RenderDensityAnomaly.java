@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDensityAnomaly extends TileEntitySpecialRenderer {

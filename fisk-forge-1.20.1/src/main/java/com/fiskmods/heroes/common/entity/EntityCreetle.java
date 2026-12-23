@@ -12,14 +12,14 @@ import com.fiskmods.heroes.common.projectile.ProjectileSimulator;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehaviorBullet;
 import com.fiskmods.heroes.common.world.sfx.SFXGunShoot;
-import cpw.mods.fml.common.eventhandler.Event.Result;
+import net.minecraftforge.fml.eventhandler.Event.Result;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.EntityMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
@@ -426,8 +426,8 @@ public class EntityCreetle extends Monster {
       return Mth.floor_double(this.boundingBox.minY) >= 63 && super.getCanSpawnHere();
    }
 
-   public EnumCreatureAttribute getCreatureAttribute() {
-      return EnumCreatureAttribute.ARTHROPOD;
+   public MobType getCreatureAttribute() {
+      return MobType.ARTHROPOD;
    }
 
    protected void fall(float distance) {

@@ -12,7 +12,7 @@ import com.fiskmods.fisktag.client.render.world.FTShieldRenderer;
 import com.fiskmods.fisktag.client.render.world.LaserImpactRenderer;
 import com.fiskmods.fisktag.common.event.ClientEventHandlerFT;
 import com.fiskmods.fisktag.common.item.FTItems;
-import cpw.mods.fml.client.registry.RenderingRegistry;
+import com.fiskmods.heroes.client.compat.RenderingRegistry;
 import net.minecraftforge.client.MinecraftForgeClient;
 
 public class ClientProxyFT extends CommonProxyFT {

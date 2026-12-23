@@ -2,7 +2,7 @@ package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.common.data.ClassType;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.HashMap;

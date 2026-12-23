@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.pack.json.cloud.ParticleColor;
 import com.fiskmods.heroes.client.pack.json.cloud.ParticleColors;
 import com.fiskmods.heroes.common.Vec3Container;
 import com.fiskmods.heroes.util.FiskMath;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.EntityFX;
 import net.minecraft.world.level.Level;
 

@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.asm.transformers;
 
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Predicate;

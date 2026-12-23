@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.heroes.common.network.FiskNetworkWrapper;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 
 public class FTNetworkManager extends FiskNetworkWrapper {
    public static FTNetworkManager wrapper;

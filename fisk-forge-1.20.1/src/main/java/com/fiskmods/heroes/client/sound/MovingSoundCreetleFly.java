@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.sound;
 
 import com.fiskmods.heroes.common.entity.EntityCreetle;
 import com.fiskmods.heroes.common.event.TickrateHandler;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.MovingSound;
 import net.minecraft.resources.ResourceLocation;
 

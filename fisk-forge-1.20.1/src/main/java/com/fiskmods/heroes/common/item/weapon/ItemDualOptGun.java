@@ -10,10 +10,10 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.FiskMath;
-import cpw.mods.fml.common.Optional.Interface;
-import cpw.mods.fml.common.Optional.InterfaceList;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.Optional.Interface;
+import net.minecraftforge.fml.Optional.InterfaceList;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
@@ -49,7 +49,7 @@ public abstract class ItemDualOptGun extends ItemGun implements IDualOptionalIte
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      HumanoidModel model,
+      ModelBiped model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

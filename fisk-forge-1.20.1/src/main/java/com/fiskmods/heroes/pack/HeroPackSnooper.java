@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack;
 
 import com.fiskmods.heroes.pack.exception.HeroPackException;
 import com.fiskmods.heroes.util.function.HandledSupplier;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.io.File;
 import java.io.FileInputStream;

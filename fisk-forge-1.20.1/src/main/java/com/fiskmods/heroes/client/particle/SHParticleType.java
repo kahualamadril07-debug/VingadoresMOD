@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.client.particle;
 
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.FMLCommonHandler;
 
 public enum SHParticleType {
    FLAME((w, x, y, z, mx, my, mz) -> new EntitySHFlameFX(w, x, y, z, mx, my, mz)),

@@ -19,10 +19,10 @@ import com.fiskmods.heroes.common.shield.ShieldInfoProvider;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.Multimap;
-import cpw.mods.fml.common.Optional.Interface;
-import cpw.mods.fml.common.Optional.InterfaceList;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.Optional.Interface;
+import net.minecraftforge.fml.Optional.InterfaceList;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
@@ -72,7 +72,7 @@ public class ItemFTWeapon
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      HumanoidModel model,
+      ModelBiped model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

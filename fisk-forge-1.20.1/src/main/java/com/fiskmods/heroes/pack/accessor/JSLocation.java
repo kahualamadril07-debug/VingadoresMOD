@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.world.structure.StructureType;
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeGenBase;
 
 @Accessor
 public class JSLocation {

@@ -2,12 +2,12 @@ package com.fiskmods.fisktag.client.gui;
 
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.eventhandler.EventPriority;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Gui;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;

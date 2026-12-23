@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.item;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

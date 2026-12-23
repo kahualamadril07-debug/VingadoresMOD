@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 
@@ -21,7 +21,7 @@ public class KeyPressToggle extends KeyPressBase {
 
    @SideOnly(Side.CLIENT)
    @Override
-   public KeyBinding getKey(Player player, Hero hero) {
+   public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, this.key);
    }
 

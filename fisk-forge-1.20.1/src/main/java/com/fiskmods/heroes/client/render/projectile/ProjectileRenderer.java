@@ -13,7 +13,7 @@ public interface ProjectileRenderer {
       TrackingProjectile var1,
       LivingEntity var2,
       Matrix var3,
-      HumanoidModel var4,
+      ModelBiped var4,
       Vec3 var5,
       double var6,
       float var8,

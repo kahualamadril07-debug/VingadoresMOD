@@ -18,14 +18,14 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.event.GrenadeExplodeEvent;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
-import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
+import net.minecraftforge.fml.eventhandler.EventPriority;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.PlayerEvent.PlayerChangedDimensionEvent;
+import net.minecraftforge.event.PlayerEvent.PlayerLoggedInEvent;
+import net.minecraftforge.event.PlayerEvent.PlayerLoggedOutEvent;
+import net.minecraftforge.event.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent.WorldTickEvent;
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -259,8 +259,8 @@ public enum CommonEventHandlerFT {
    public void onItemTossed(ItemTossEvent event) {
       if (FTHelper.isGameInProgress(event.entity.worldObj)) {
          ItemStack stack = event.entityItem.getEntityItem();
-         if (stack.getItem() instanceof ItemArmor) {
-            event.player.setCurrentItemOrArmor(4 - ((ItemArmor)stack.getItem()).armorType, stack);
+         if (stack.getItem() instanceof ArmorItem) {
+            event.player.setCurrentItemOrArmor(4 - ((ArmorItem)stack.getItem()).armorType, stack);
          } else if (event.player instanceof Player) {
             event.player.inventory.setInventorySlotContents(0, stack);
          } else {

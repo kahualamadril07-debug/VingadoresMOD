@@ -10,7 +10,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.UnmodifiableIterator;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;

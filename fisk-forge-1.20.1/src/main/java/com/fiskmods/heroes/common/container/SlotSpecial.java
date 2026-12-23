@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.container;
 
 import com.google.common.base.Predicate;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 

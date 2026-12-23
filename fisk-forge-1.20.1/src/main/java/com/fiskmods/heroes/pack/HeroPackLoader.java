@@ -24,7 +24,7 @@ import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
 import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
 import com.fiskmods.heroes.util.function.Conditional;
 import com.fiskmods.heroes.util.function.HandledPredicate;
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.FMLCommonHandler;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;

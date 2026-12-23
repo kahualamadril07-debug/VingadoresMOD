@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.WorldGenerator;
 
 public class WorldGenBigMoonshroom extends Feature {
    public WorldGenBigMoonshroom() {

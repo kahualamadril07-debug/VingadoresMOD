@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.client.gui.heropacks;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiListExtended;
+import com.fiskmods.heroes.client.compat.GuiListExtended;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 

@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroRendererMartianManhunter extends HeroRendererJS {
-   private final HumanoidModel playerModel = new HumanoidModel();
+   private final ModelBiped playerModel = new ModelBiped();
 
    public HeroRendererMartianManhunter(String domain, JSHeroRenderer js) {
       super(domain, js, new ModelMartianManhunter());

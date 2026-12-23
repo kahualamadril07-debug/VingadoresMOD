@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.google.common.collect.ImmutableList;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import java.util.function.BiPredicate;
 import net.minecraft.world.entity.player.Player;
 

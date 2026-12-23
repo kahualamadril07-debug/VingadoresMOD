@@ -5,8 +5,8 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.network.MessageKeyFuncPress;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
 import net.minecraft.client.KeyMapping;
@@ -20,7 +20,7 @@ public class KeyPressFunc extends KeyPressBase {
    @Override
    public boolean clientRequirements(Player player, Hero hero, InteractionInfo info) {
       for (Entry<String, Predicate<Player>> e : hero.getKeyBindFuncs().entrySet()) {
-         KeyBinding key;
+         KeyMapping key;
          if ((key = hero.getKey(player, e.getKey())) != null && key.getIsKeyPressed()) {
             return true;
          }
@@ -31,7 +31,7 @@ public class KeyPressFunc extends KeyPressBase {
 
    @SideOnly(Side.CLIENT)
    @Override
-   public KeyBinding getKey(Player player, Hero hero) {
+   public KeyMapping getKey(Player player, Hero hero) {
       return null;
    }
 
@@ -41,7 +41,7 @@ public class KeyPressFunc extends KeyPressBase {
          Hero hero = HeroTracker.get(sender);
 
          for (Entry<String, Predicate<Player>> e : hero.getKeyBindFuncs().entrySet()) {
-            KeyBinding key;
+            KeyMapping key;
             if ((key = hero.getKey(sender, e.getKey())) != null && key.getIsKeyPressed() && e.getValue().test(sender)) {
                SHNetworkManager.wrapper.sendToServer(new MessageKeyFuncPress(sender, e.getKey()));
             }

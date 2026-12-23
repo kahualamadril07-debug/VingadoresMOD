@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.config.SHConfig;
-import cpw.mods.fml.client.config.GuiConfig;
-import cpw.mods.fml.client.config.IConfigElement;
-import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
+import com.fiskmods.heroes.client.compat.config.GuiConfig;
+import com.fiskmods.heroes.client.compat.config.IConfigElement;
+import com.fiskmods.heroes.client.compat.config.DummyConfigElement.DummyCategoryElement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

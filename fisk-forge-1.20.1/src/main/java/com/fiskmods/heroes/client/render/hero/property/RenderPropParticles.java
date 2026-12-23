@@ -21,7 +21,7 @@ import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.Vectors;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.List;
 import javax.vecmath.Point3f;
@@ -57,7 +57,7 @@ public class RenderPropParticles extends HeroRenderProp {
          if (!isClientPlayer || !isFirstPerson || scale >= 1.0F) {
             Vec3 pos = Vectors.getPosition(entity, 1.0F);
             JSEntity e = JSEntityLiving.wrap(entity);
-            HumanoidModel biped = null;
+            ModelBiped biped = null;
             Matrix m = null;
             if (!isFirstPerson) {
                biped = ModelHelper.getModel(entity);
@@ -84,7 +84,7 @@ public class RenderPropParticles extends HeroRenderProp {
             if (!list.isEmpty()) {
                Vec3 pos = Vectors.getPosition(entity, 1.0F);
                JSEntity e = JSEntityLiving.wrap(entity);
-               HumanoidModel biped = null;
+               ModelBiped biped = null;
                Matrix m = null;
                if (!isFirstPerson) {
                   biped = ModelHelper.getModel(entity);
@@ -124,7 +124,7 @@ public class RenderPropParticles extends HeroRenderProp {
    }
 
    private void doParticles(
-      LivingEntity entity, JSEntity e, Vec3 pos, HumanoidModel biped, Matrix m, float scale, boolean isClientPlayer, boolean isFirstPerson
+      LivingEntity entity, JSEntity e, Vec3 pos, ModelBiped biped, Matrix m, float scale, boolean isClientPlayer, boolean isFirstPerson
    ) throws Exception {
       if (this.particleHolder != null) {
          for (ParticleEmitter emitter : HolderAccess.get(this.particleHolder).emitters) {
@@ -189,7 +189,7 @@ public class RenderPropParticles extends HeroRenderProp {
       return v;
    }
 
-   public static Vec3 orient(LivingEntity entity, HumanoidModel biped, BodyPart anchor, Vec3 v, Matrix m, float yaw, float scale, boolean isClientPlayer) {
+   public static Vec3 orient(LivingEntity entity, ModelBiped biped, BodyPart anchor, Vec3 v, Matrix m, float yaw, float scale, boolean isClientPlayer) {
       Point3f p = new Point3f((float)v.xCoord, (float)v.yCoord, (float)v.zCoord);
       m.push();
       if (biped != null && anchor != null) {
@@ -209,7 +209,7 @@ public class RenderPropParticles extends HeroRenderProp {
    }
 
    public static Vec3 orient(
-      LivingEntity entity, HumanoidModel biped, AnchorHolder anchor, Vec3 v, Matrix m, boolean mirrored, float yaw, float scale, boolean isClientPlayer
+      LivingEntity entity, ModelBiped biped, AnchorHolder anchor, Vec3 v, Matrix m, boolean mirrored, float yaw, float scale, boolean isClientPlayer
    ) {
       Point3f p = new Point3f((float)v.xCoord, (float)v.yCoord, (float)v.zCoord);
       m.push();

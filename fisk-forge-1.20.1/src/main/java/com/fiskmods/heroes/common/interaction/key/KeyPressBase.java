@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.interaction.InteractionBase;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.interaction.InteractionType;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 
@@ -30,10 +30,10 @@ public abstract class KeyPressBase extends InteractionBase {
 
    @Override
    public boolean clientRequirements(Player player, Hero hero, InteractionInfo info) {
-      KeyBinding key;
+      KeyMapping key;
       return (key = this.getKey(player, hero)) != null && key.getIsKeyPressed();
    }
 
    @SideOnly(Side.CLIENT)
-   public abstract KeyBinding getKey(Player var1, Hero var2);
+   public abstract KeyMapping getKey(Player var1, Hero var2);
 }

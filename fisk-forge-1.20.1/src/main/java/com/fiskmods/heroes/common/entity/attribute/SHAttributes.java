@@ -29,9 +29,9 @@ public class SHAttributes {
    }
 
    public static void applyModifiers(LivingEntity entity) {
-      IAttributeInstance speedAttribute = entity.getEntityAttribute(Attributes.movementSpeed);
-      IAttributeInstance healthAttribute = entity.getEntityAttribute(Attributes.maxHealth);
-      IAttributeInstance stepAttribute = entity.getEntityAttribute(ArmorAttribute.STEP_HEIGHT);
+      AttributeInstance speedAttribute = entity.getEntityAttribute(Attributes.movementSpeed);
+      AttributeInstance healthAttribute = entity.getEntityAttribute(Attributes.maxHealth);
+      AttributeInstance stepAttribute = entity.getEntityAttribute(ArmorAttribute.STEP_HEIGHT);
       float prevStepHeight = entity.stepHeight;
       float stepHeight = 0.5F;
       float scale;
@@ -66,7 +66,7 @@ public class SHAttributes {
          removeModifier(speedAttribute, UUID_SCALE_MOD);
       }
 
-      IAttributeInstance[] instances = new IAttributeInstance[]{speedAttribute, speedAttribute, stepAttribute, healthAttribute};
+      AttributeInstance[] instances = new AttributeInstance[]{speedAttribute, speedAttribute, stepAttribute, healthAttribute};
       ArmorAttribute[] attributes = new ArmorAttribute[]{
          ArmorAttribute.BASE_SPEED, ArmorAttribute.SPRINT_SPEED, ArmorAttribute.STEP_HEIGHT, ArmorAttribute.MAX_HEALTH
       };
@@ -97,7 +97,7 @@ public class SHAttributes {
       }
    }
 
-   public static boolean applyModifier(IAttributeInstance instance, UUID uuid, double amount, int operation) {
+   public static boolean applyModifier(AttributeInstance instance, UUID uuid, double amount, int operation) {
       AttributeModifier modifier = instance.getModifier(uuid);
       if (modifier == null) {
          instance.applyModifier(new AttributeModifier(uuid, uuid.toString(), amount, operation).setSaved(false));
@@ -109,7 +109,7 @@ public class SHAttributes {
       }
    }
 
-   public static boolean removeModifier(IAttributeInstance instance, UUID uuid) {
+   public static boolean removeModifier(AttributeInstance instance, UUID uuid) {
       AttributeModifier modifier = instance.getModifier(uuid);
       if (modifier != null) {
          instance.removeModifier(modifier);

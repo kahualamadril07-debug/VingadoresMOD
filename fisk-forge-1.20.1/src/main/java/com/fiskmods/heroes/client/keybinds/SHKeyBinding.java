@@ -1,12 +1,12 @@
 package com.fiskmods.heroes.client.keybinds;
 
 import com.fiskmods.heroes.common.event.ClientInputHandler;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.KeyMapping;
 
 @SideOnly(Side.CLIENT)
-public class SHKeyBinding extends KeyBinding {
+public class SHKeyBinding extends KeyMapping {
    public final int keyIndex;
    public String suitKeyDescription;
    public String keyValue = "";

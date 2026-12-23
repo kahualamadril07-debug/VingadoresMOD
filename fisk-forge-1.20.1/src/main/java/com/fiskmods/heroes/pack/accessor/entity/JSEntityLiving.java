@@ -21,9 +21,9 @@ import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -194,12 +194,12 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public boolean isArthropod() {
-      return this.entity.getCreatureAttribute() == EnumCreatureAttribute.ARTHROPOD;
+      return this.entity.getCreatureAttribute() == MobType.ARTHROPOD;
    }
 
    @Override
    public boolean isUndead() {
-      return this.entity.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD;
+      return this.entity.getCreatureAttribute() == MobType.UNDEAD;
    }
 
    @Override

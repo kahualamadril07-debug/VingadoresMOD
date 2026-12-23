@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.util.SHHelper;
-import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 

@@ -1,15 +1,15 @@
 package com.fiskmods.heroes.common.world.biome;
 
 import com.fiskmods.heroes.common.block.ModBlocks;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeGenBase;
 
 public class BiomeGenMoon extends Biome {
    public BiomeGenMoon(int id) {

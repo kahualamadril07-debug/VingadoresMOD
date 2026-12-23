@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileTracker;
 import com.fiskmods.heroes.common.projectile.ProjectileTrail;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.Vectors;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -122,7 +122,7 @@ public enum ProjectileRenderHandler {
          double yOffset = Vectors.getOffset((LivingEntity)entity);
          double var17;
          pos.yCoord = pos.yCoord + (var17 = yOffset - 0.21F * entity.height / 1.8F);
-         HumanoidModel biped;
+         ModelBiped biped;
          Matrix m;
          float yawOffset;
          if (isFirstPerson) {

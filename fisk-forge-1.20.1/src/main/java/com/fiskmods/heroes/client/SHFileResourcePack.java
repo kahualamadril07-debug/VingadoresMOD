@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client;
 
 import com.fiskmods.heroes.pack.IHeroResourcePack;
 import com.fiskmods.heroes.pack.JSHeroesResources;
-import cpw.mods.fml.client.FMLFileResourcePack;
-import cpw.mods.fml.common.ModContainer;
+import com.fiskmods.heroes.client.compat.FMLFileResourcePack;
+import net.minecraftforge.fml.ModContainer;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Set;

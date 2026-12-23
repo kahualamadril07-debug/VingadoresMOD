@@ -24,8 +24,8 @@ import com.fiskmods.heroes.pack.PackReference;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.Lists;
 import com.google.common.collect.UnmodifiableIterator;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -60,7 +60,7 @@ import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ISpecialArmor;
 import com.fiskmods.heroes.common.compat.ISpecialArmor.ArmorProperties;
 
-public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonCharged, IItemListEntry {
+public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonCharged, IItemListEntry {
    public static final Map<String, Integer> CREATIVE_TAB_ALT = new HashMap<>();
    public static final String TAG_HERO = "HeroType";
    public static final String TAG_ID_TEMP = "Temp";
@@ -376,7 +376,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
    }
 
    @SideOnly(Side.CLIENT)
-   public HumanoidModel getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
+   public ModelBiped getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
       HeroRenderer renderer = HeroRenderer.get(get(stack), entity);
       ModelBipedMultiLayer model = renderer.model;
       model.armorSlot = slot;

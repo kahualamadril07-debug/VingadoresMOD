@@ -35,7 +35,7 @@ public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {
       super.renderBody(model, entity, pass, f, f1, f2, f3, f4, f5);
       Render render = RenderManager.instance.getEntityRenderObject(entity);
       if (render instanceof RenderPlayer) {
-         HumanoidModel biped = ((RenderPlayer)render).modelBipedMain;
+         ModelBiped biped = ((RenderPlayer)render).modelBipedMain;
          this.renderer.setupRenderLayers(biped, model.armorSlot);
          biped.render(entity, f, f1, f2, f3, f4, f5);
          biped.bipedHead.showModel = true;

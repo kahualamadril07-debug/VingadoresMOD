@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.EnumPlantType;
-import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public abstract class BlockCropsSH extends BlockCrops {
    protected float growthDelay = 25.0F;

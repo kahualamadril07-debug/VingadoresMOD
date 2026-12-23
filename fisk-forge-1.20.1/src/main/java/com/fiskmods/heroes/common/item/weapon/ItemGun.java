@@ -18,8 +18,8 @@ import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.sfx.SFXGunShoot;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.ModelBiped;
@@ -60,7 +60,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      HumanoidModel model,
+      ModelBiped model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

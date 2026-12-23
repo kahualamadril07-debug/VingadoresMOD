@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.texture;
 
 import com.fiskmods.heroes.pack.HeroPackEngine;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;

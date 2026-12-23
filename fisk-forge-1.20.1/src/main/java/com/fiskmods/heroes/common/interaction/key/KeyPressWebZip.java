@@ -10,8 +10,8 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
-import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 
@@ -33,7 +33,7 @@ public class KeyPressWebZip extends KeyPressBase {
    }
 
    @Override
-   public KeyBinding getKey(Player player, Hero hero) {
+   public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "WEB_ZIP");
    }
 

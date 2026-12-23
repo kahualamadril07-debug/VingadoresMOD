@@ -27,10 +27,10 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.ImmutableList.Builder;
 import com.google.gson.JsonElement;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
-import cpw.mods.fml.common.network.ByteBufUtils;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -216,19 +216,19 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    public abstract String getKeyName(String var1);
 
    @SideOnly(Side.CLIENT)
-   public final KeyBinding getKey(String key) {
+   public final KeyMapping getKey(String key) {
       int i = this.getKeyBinding(key);
       return i == -1 ? Minecraft.getMinecraft().gameSettings.keyBindAttack : SHKeyBinds.get(i);
    }
 
    @SideOnly(Side.CLIENT)
-   public final KeyBinding getKey(LivingEntity entity, String key) {
+   public final KeyMapping getKey(LivingEntity entity, String key) {
       return this.isKeyBindEnabled(entity, key) ? this.getKey(key) : null;
    }
 
    @SideOnly(Side.CLIENT)
    public final boolean isKeyPressed(LivingEntity entity, String key) {
-      KeyBinding keybind = this.getKey(entity, key);
+      KeyMapping keybind = this.getKey(entity, key);
       return keybind != null && keybind.getIsKeyPressed();
    }
 

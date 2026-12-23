@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.model;
 
 import com.fiskmods.heroes.client.animation.DefaultAnimation;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +14,7 @@ public interface IAnimatedItem {
 
    @SideOnly(Side.CLIENT)
    void applyItemAnimations(
-      HumanoidModel var1,
+      ModelBiped var1,
       LivingEntity var2,
       ItemStack var3,
       Vec3 var4,

@@ -45,7 +45,7 @@ public enum EffectTentacles implements Effect {
          if (prop != null && (prop.getSegment() != null || prop.getHead() != null)) {
             float yaw = SHRenderHelper.interpolate(anchor.renderYawOffset, anchor.prevRenderYawOffset);
             float scale = (isFirstPerson ? 1.0F : Vars.SCALE.interpolate(anchor)) / 16.0F;
-            HumanoidModel biped = isFirstPerson ? null : ModelHelper.getModel(anchor);
+            ModelBiped biped = isFirstPerson ? null : ModelHelper.getModel(anchor);
             Matrix m = new Matrix();
             m.scale(-1.0, 1.0, 1.0);
             if (isFirstPerson) {

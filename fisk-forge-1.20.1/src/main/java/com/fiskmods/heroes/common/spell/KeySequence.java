@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.spell;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -47,8 +47,8 @@ public class KeySequence {
       }
 
       @SideOnly(Side.CLIENT)
-      public KeyBinding get() {
-         return (KeyBinding)this.key.get();
+      public KeyMapping get() {
+         return (KeyMapping)this.key.get();
       }
 
       private static KeySequence.Key parse(int c) {
@@ -83,7 +83,7 @@ public class KeySequence {
          int i = this.index;
          if (this.index >= 0) {
             for (KeySequence.Key key : KeySequence.Key.values()) {
-               KeyBinding keyBind = key.get();
+               KeyMapping keyBind = key.get();
                if (keyBind.getIsKeyPressed()) {
                   if (!this.keyPressed[key.ordinal()]) {
                      this.keyPressed[key.ordinal()] = true;
@@ -98,7 +98,7 @@ public class KeySequence {
          return this.index > i;
       }
 
-      private void keyPress(KeySequence.Key key, KeyBinding keyBind) {
+      private void keyPress(KeySequence.Key key, KeyMapping keyBind) {
          if (key == KeySequence.this.keys[this.index]) {
             if (++this.index >= KeySequence.this.keys.length) {
                this.success.run();

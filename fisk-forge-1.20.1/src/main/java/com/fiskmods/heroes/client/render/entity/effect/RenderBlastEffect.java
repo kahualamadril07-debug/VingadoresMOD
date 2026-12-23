@@ -69,7 +69,7 @@ public class RenderBlastEffect extends Render {
          double dstY = SHRenderHelper.interpolate(entity.posY, entity.lastTickPosY);
          double dstZ = SHRenderHelper.interpolate(entity.posZ, entity.lastTickPosZ);
          float yawOffset;
-         HumanoidModel biped;
+         ModelBiped biped;
          Matrix m;
          if (anchor == caster) {
             srcY += Vectors.getOffset(caster);

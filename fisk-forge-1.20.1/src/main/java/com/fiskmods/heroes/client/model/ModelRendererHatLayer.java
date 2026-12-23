@@ -1,17 +1,17 @@
 package com.fiskmods.heroes.client.model;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelRendererHatLayer extends ModelRenderer {
-   private static final HumanoidModel MODEL_DUMMY = new HumanoidModel();
-   private final HumanoidModel modelBiped;
+   private static final ModelBiped MODEL_DUMMY = new ModelBiped();
+   private final ModelBiped modelBiped;
    private final ModelRenderer parent;
    private final ModelRenderer hatLayer;
 
-   public ModelRendererHatLayer(HumanoidModel model, ModelRenderer headwear) {
+   public ModelRendererHatLayer(ModelBiped model, ModelRenderer headwear) {
       super(MODEL_DUMMY, model.bipedHeadwear.boxName);
       MODEL_DUMMY.boxList.clear();
       this.parent = model.bipedHeadwear;

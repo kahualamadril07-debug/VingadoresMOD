@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack.json.sound;
 
 import com.fiskmods.heroes.FiskHeroes;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Function;
 import net.minecraft.world.entity.Entity;

@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.common.game;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import net.minecraft.nbt.CompoundTag;

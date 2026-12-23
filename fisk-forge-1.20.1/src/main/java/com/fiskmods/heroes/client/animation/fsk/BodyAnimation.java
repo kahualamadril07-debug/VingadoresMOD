@@ -9,7 +9,7 @@ public class BodyAnimation {
    private static final String[] VAR_NAMES = new String[]{
       "motX", "motY", "motZ", "lookX", "lookY", "lookZ", "limbSwing", "limbSwingAmount", "ticks", "bodyYaw", "yaw", "pitch"
    };
-   private final IAnimation<HumanoidModel> animation;
+   private final IAnimation<ModelBiped> animation;
    private double[] pivotPoint = new double[3];
    private boolean isPivotSet;
    private float pivotScale;
@@ -17,7 +17,7 @@ public class BodyAnimation {
    private boolean firstPerson;
    private GLProxy gl;
 
-   public BodyAnimation(IAnimation<HumanoidModel> anim) {
+   public BodyAnimation(IAnimation<ModelBiped> anim) {
       this.animation = anim;
       anim.addListener(this::listen);
       anim.init(VAR_NAMES);
@@ -76,7 +76,7 @@ public class BodyAnimation {
    }
 
    public void apply(
-      HumanoidModel model,
+      ModelBiped model,
       float limbSwing,
       float limbSwingAmount,
       float ticks,

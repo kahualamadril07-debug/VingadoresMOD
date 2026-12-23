@@ -8,8 +8,8 @@ import com.fiskmods.heroes.common.network.MessageEquipment;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Collections;
 import java.util.Iterator;
 import net.minecraft.client.Minecraft;
@@ -67,7 +67,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
    }
 
    @Override
-   public KeyBinding getKeyBinding() {
+   public KeyMapping getKeyBinding() {
       return SHKeyBinds.WEAPON;
    }
 

@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Map.Entry;
-import net.minecraft.world.entity.EntityTracker;
-import net.minecraft.world.entity.EntityTrackerEntry;
+import net.minecraft.server.level.ChunkMap;
+import net.minecraft.server.level.ChunkMap.TrackedEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
@@ -205,10 +205,10 @@ public class FTMapData extends WorldSavedData {
       this.markDirty();
       if (!FiskTag.DEVENV) {
          if (!this.world.isRemote && updateTracking && !FiskTag.DEVENV) {
-            EntityTracker tracker = ((ServerLevel)this.world).getEntityTracker();
+            ChunkMap tracker = ((ServerLevel)this.world).getEntityTracker();
 
             for (Player tracked : this.world.playerEntities) {
-               EntityTrackerEntry e = (EntityTrackerEntry)tracker.trackedEntityHashTable.lookup(tracked.getEntityId());
+               ChunkMap.TrackedEntity e = (ChunkMap.TrackedEntity)tracker.trackedEntityHashTable.lookup(tracked.getEntityId());
                if (e != null) {
                   e.trackingDistanceThreshold = ASMHooks.getEntityTrackingRange(e.trackingDistanceThreshold, tracked, e.trackingDistanceThreshold);
 

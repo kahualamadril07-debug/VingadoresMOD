@@ -4,7 +4,7 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.js.JSExecutor;
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.FMLCommonHandler;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.script.Bindings;

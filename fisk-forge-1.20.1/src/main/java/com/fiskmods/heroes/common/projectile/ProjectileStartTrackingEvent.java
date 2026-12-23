@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.projectile;
 
-import cpw.mods.fml.common.eventhandler.Event;
+import net.minecraftforge.fml.eventhandler.Event;
 
 public class ProjectileStartTrackingEvent extends Event {
    public final TrackingProjectile projectile;

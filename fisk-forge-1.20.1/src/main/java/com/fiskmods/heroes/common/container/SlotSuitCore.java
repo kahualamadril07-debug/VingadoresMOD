@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.world.AbstractContainerMenu;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -24,6 +24,6 @@ public class SlotSuitCore extends Slot {
 
    @SideOnly(Side.CLIENT)
    public IIcon getBackgroundIconIndex() {
-      return ItemArmor.getBackgroundIcon(1);
+      return ArmorItem.getBackgroundIcon(1);
    }
 }

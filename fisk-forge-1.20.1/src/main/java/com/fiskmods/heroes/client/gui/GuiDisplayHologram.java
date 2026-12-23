@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.container.ContainerDisplayHologram;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayHologram;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;

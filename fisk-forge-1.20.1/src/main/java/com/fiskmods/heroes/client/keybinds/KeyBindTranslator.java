@@ -3,8 +3,8 @@ package com.fiskmods.heroes.client.keybinds;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.pack.HeroPackLoader;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -29,7 +29,7 @@ public class KeyBindTranslator {
             hero.translateKeys(mappings);
 
             for (Entry<String, String> e : mappings.entrySet()) {
-               KeyBinding keybind = hero.getKey(player, e.getKey());
+               KeyMapping keybind = hero.getKey(player, e.getKey());
                if (keybind instanceof SHKeyBinding) {
                   SHKeyBinding keyx = (SHKeyBinding)keybind;
                   keyx.suitKeyDescription = e.getValue();

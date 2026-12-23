@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.render.entity.effect;
 
 import com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.Render;
 import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.Entity;

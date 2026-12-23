@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.render.block;
 
 import com.fiskmods.heroes.common.block.ModBlocks;
-import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
-import cpw.mods.fml.client.registry.RenderingRegistry;
+import com.fiskmods.heroes.client.compat.ISimpleBlockRenderingHandler;
+import com.fiskmods.heroes.client.compat.RenderingRegistry;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.client.compat.RenderBlocks;

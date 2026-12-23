@@ -6,7 +6,7 @@ import com.fiskmods.heroes.client.pack.json.cloud.JsonCloud;
 import com.fiskmods.heroes.client.particle.EntitySHCloudSmokeFX;
 import com.fiskmods.heroes.client.particle.SHParticlesClient;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 

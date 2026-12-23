@@ -290,7 +290,7 @@ public class HudElementAmmo extends HudElement {
          if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null && weapon.usesAmmo()) {
             if (Vars.RELOAD_TIMER.get(this.mc.thePlayer) <= 0.0F && IReloadableWeapon.getAmmo(stack) <= 0) {
                HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
-               KeyBinding key;
+               KeyMapping key;
                if (iter != null && (key = iter.hero.getKey(this.mc.thePlayer, "GUN_RELOAD")) != null) {
                   this.reloadKey = HudElementKeybinds.getButtonName(key.getKeyCode());
                   this.reloadPrompt = Math.min(this.reloadPrompt + 0.1F, 1.0F);

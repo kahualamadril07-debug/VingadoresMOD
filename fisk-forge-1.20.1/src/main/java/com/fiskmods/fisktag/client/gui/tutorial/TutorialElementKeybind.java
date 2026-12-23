@@ -21,7 +21,7 @@ public class TutorialElementKeybind extends TutorialElementText {
       this.isScroll = isScroll;
    }
 
-   public TutorialElementKeybind(KeyBinding key, String translationKey) {
+   public TutorialElementKeybind(KeyMapping key, String translationKey) {
       this(key::getKeyCode, false, () -> new ChatComponentTranslation(translationKey, new Object[]{createKeyTranslation(key.getKeyCode())}));
    }
 

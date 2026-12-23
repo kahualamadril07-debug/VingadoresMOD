@@ -21,7 +21,7 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.shield.Coverage;
 import com.fiskmods.heroes.common.shield.Shield;
 import com.fiskmods.heroes.common.spell.SpellSet;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;

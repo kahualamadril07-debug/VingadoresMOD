@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.item;
 import com.fiskmods.heroes.client.animation.DefaultAnimation;
 import com.fiskmods.heroes.client.model.IAnimatedItem;
 import com.fiskmods.heroes.common.recipe.pizza.Pizza;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.client.compat.ModelBiped;
@@ -37,7 +37,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      HumanoidModel model,
+      ModelBiped model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

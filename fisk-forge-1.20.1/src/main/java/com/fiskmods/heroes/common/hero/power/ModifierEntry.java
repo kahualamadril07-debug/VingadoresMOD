@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.sound.DispatchTargetFormat;
 import com.fiskmods.heroes.client.pack.json.sound.IDispatchTarget;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.Map;

@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.entity.player.DisplayEntity;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -99,7 +99,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       return new String[4];
    }
 
-   public void setupRenderLayers(HumanoidModel model, int slot) {
+   public void setupRenderLayers(ModelBiped model, int slot) {
    }
 
    public boolean showModel(BodyPart part, int slot) {
@@ -228,7 +228,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      HumanoidModel model,
+      ModelBiped model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,
@@ -277,7 +277,7 @@ public class HeroRenderer implements ResourceMap.Provider {
    public void applyAnimation(
       Entity entity,
       AnimationEntry entry,
-      HumanoidModel model,
+      ModelBiped model,
       float data,
       Vec3 motion,
       Vec3 look,
@@ -329,7 +329,7 @@ public class HeroRenderer implements ResourceMap.Provider {
    public void applyAnimation(
       Entity entity,
       String key,
-      HumanoidModel model,
+      ModelBiped model,
       float data,
       Vec3 motion,
       Vec3 look,

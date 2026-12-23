@@ -29,7 +29,7 @@ public enum ConquestBadgeRenderer implements EquipmentRenderer {
    }
 
    @Override
-   public float[] getOffset(Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
+   public float[] getOffset(Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
       Hero hero = HeroTracker.getHeroFromArmor(player, 2);
       float f = 0.0F;
       if (hero != null) {
@@ -44,7 +44,7 @@ public enum ConquestBadgeRenderer implements EquipmentRenderer {
    }
 
    @Override
-   public void render(Player player, HeroIteration iter, HumanoidModel model, RenderEquipmentEvent event, float partialTicks) {
+   public void render(Player player, HeroIteration iter, ModelBiped model, RenderEquipmentEvent event, float partialTicks) {
       MC.getTextureManager().bindTexture(TextureMap.locationItemsTexture);
       TextureUtil.func_152777_a(false, false, 1.0F);
       GL11.glEnable(32826);

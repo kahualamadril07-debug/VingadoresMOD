@@ -13,7 +13,7 @@ import com.fiskmods.heroes.client.pack.json.sound.IDispatchContext;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatchData;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.pack.accessor.JSControlPoint;
-import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import com.fiskmods.heroes.common.network.IMessage;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.HashMap;

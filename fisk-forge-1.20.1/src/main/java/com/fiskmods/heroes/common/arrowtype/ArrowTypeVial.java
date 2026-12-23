@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.arrowtype;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.IIconRegister;

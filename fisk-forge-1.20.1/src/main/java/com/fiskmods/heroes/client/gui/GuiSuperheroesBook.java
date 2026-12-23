@@ -20,9 +20,9 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.network.MessageItemTrigger;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.common.collect.Lists;
-import cpw.mods.fml.common.network.ByteBufUtils;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -871,7 +871,7 @@ public class GuiSuperheroesBook extends GuiScreen {
       text = text.replace("\\n", "\n");
       text = text.replaceAll("&([a-f0-9rklmnor])", "\u00a7$1");
       if (text.contains("<") && text.contains(">")) {
-         for (KeyBinding keyBind : this.mc.gameSettings.keyBindings) {
+         for (KeyMapping keyBind : this.mc.gameSettings.keyBindings) {
             String s = String.format("<%s>", keyBind.getKeyDescription());
             if (text.contains(s)) {
                text = text.replace(s, GameSettings.getKeyDisplayString(keyBind.getKeyCode()));

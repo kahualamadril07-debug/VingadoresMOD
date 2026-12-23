@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.registry;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.registry.GameRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;

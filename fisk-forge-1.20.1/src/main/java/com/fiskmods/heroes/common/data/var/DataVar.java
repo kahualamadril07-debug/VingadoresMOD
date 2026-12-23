@@ -16,7 +16,7 @@ import com.fiskmods.heroes.pack.accessor.JSItem;
 import com.fiskmods.heroes.pack.accessor.JSQuiver;
 import com.fiskmods.heroes.util.function.TriConsumer;
 import com.google.common.base.Objects;
-import cpw.mods.fml.relauncher.Side;
+import com.fiskmods.heroes.common.network.Side;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Locale;

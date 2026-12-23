@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.common.block;
 
 import com.fiskmods.fisktag.client.render.block.RenderBlockTeamSpawnMarker;
 import com.fiskmods.fisktag.common.game.SpawnTeam;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import javax.annotation.Nonnull;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.material.Material;

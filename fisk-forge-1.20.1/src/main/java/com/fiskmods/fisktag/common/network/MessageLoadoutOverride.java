@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.client.gui.GuiSelectWeapon;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import cpw.mods.fml.common.network.ByteBufUtils;
+import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 
 public class MessageLoadoutOverride extends AbstractMessage<MessageLoadoutOverride> {

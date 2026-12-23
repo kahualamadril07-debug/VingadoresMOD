@@ -4,8 +4,8 @@ import com.fiskmods.heroes.client.pack.json.trail.JsonTrailBlur;
 import com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.common.network.Side;
+import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.Render;
@@ -16,7 +16,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderSpeedBlur extends Render {
-   private HumanoidModel modelBiped = new HumanoidModel(0.0F);
+   private ModelBiped modelBiped = new ModelBiped(0.0F);
 
    public RenderSpeedBlur() {
    }

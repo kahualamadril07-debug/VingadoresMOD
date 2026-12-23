@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.gameboii.GameboiiColor;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.ItemCompoundBow;
 import com.fiskmods.heroes.common.recipe.pizza.PizzaRecipes;
-import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.registry.GameRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.level.block.Block;

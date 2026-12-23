@@ -21,12 +21,12 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.network.MessageSwingOffhand;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHHelper;
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.Phase;
-import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
+import net.minecraftforge.fml.FMLCommonHandler;
+import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.InputEvent.KeyInputEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import java.util.Optional;
 import java.util.function.IntConsumer;
 import net.minecraft.world.level.block.Block;
@@ -111,9 +111,9 @@ public enum ClientInputHandler {
          }
 
          int i = Mouse.getEventButton();
-         KeyBinding.setKeyBindState(i - 100, Mouse.getEventButtonState());
+         KeyMapping.setKeyBindState(i - 100, Mouse.getEventButtonState());
          if (Mouse.getEventButtonState()) {
-            KeyBinding.onTick(i - 100);
+            KeyMapping.onTick(i - 100);
          }
 
          long l = Minecraft.getSystemTime() - this.systemTime;

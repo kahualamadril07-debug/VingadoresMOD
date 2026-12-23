@@ -84,7 +84,7 @@ public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {
             if (hand) {
                ((RenderPlayer)render).modelBipedMain.bipedRightArm.render(scale);
             } else {
-               HumanoidModel biped = ((RenderPlayer)render).modelBipedMain;
+               ModelBiped biped = ((RenderPlayer)render).modelBipedMain;
                renderer.setupRenderLayers(biped, model.armorSlot);
                biped.render(entity, f, f1, f2, f3, f4, scale);
                biped.bipedHead.showModel = true;
