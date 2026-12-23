@@ -37,7 +37,7 @@ public abstract class FiskPayloadBase {
       this.message.toBytes(buf);
    }
 
-   protected void decode(FriendlyByteBuf buf) {
+   protected void decodeMessage(FriendlyByteBuf buf) {
       this.id = buf.readByte();
       Supplier<IMessage> factory = REGISTRY.get(this.id);
       if (factory != null) {
