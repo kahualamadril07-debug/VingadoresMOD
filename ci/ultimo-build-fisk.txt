@@ -22,11 +22,6 @@ import mods.battlegear2.api.core.IBattlePlayer;
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:36: error: package mods.battlegear2.api.core does not exist
 import mods.battlegear2.api.core.InventoryPlayerBattle;
                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:37: error: cannot find symbol
-import net.minecraft.client.gui.GuiScreen;
-                               ^
-  symbol:   class GuiScreen
-  location: package net.minecraft.client.gui
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:47: error: cannot find symbol
 import net.minecraft.world.item.EnumAction;
                                ^
@@ -51,16 +46,18 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                 ^
   symbol:   class KeyBinding
   location: class Hero
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:9: error: cannot find symbol
-import com.fiskmods.heroes.common.command.CommandBase;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:10: error: cannot find symbol
+import com.fiskmods.heroes.common.command.ICommandSender;
                                          ^
-  symbol:   class CommandBase
+  symbol:   class ICommandSender
   location: package com.fiskmods.heroes.common.command
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreTeam.java:23: error: cannot find symbol
-import net.minecraft.world.scores.ScorePlayerTeam;
-                                 ^
-  symbol:   class ScorePlayerTeam
-  location: package net.minecraft.world.scores
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:87: error: cannot find symbol
+   public T parse(ICommandSender sender, String s) {
+                  ^
+  symbol:   class ICommandSender
+  location: class Rule<T>
+  where T is a type-variable:
+    T extends Object declared in class Rule
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:17: error: cannot find symbol
 import net.minecraft.world.level.block.BlockDirectional;
                                       ^
@@ -90,91 +87,16 @@ import net.minecraft.world.level.storage.MapStorage;
 public class FTMapData extends WorldSavedData {
                                ^
   symbol: class WorldSavedData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
-   public ChunkCoordinates mapCoords = new ChunkCoordinates();
-          ^
-  symbol:   class ChunkCoordinates
-  location: class FTMapData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/Gamemode.java:81: error: cannot find symbol
-   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
-                                                      ^
-  symbol:   class ChunkCoordinates
-  location: class Gamemode
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:48: error: cannot find symbol
-import net.minecraft.world.scores.IScoreObjectiveCriteria;
-                                 ^
-  symbol:   class IScoreObjectiveCriteria
-  location: package net.minecraft.world.scores
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:50: error: cannot find symbol
-import net.minecraft.world.scores.ScoreObjective;
-                                 ^
-  symbol:   class ScoreObjective
-  location: package net.minecraft.world.scores
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:51: error: cannot find symbol
-import net.minecraft.stats.StatList;
-                          ^
-  symbol:   class StatList
-  location: package net.minecraft.stats
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:14: error: cannot find symbol
-   public final ChunkCoordinates spawnpoint;
-                ^
-  symbol:   class ChunkCoordinates
-  location: class SpawnLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:17: error: cannot find symbol
-   public SpawnLocation(FTMap map, SpawnTeam team, ChunkCoordinates spawnpoint, int direction) {
-                                                   ^
-  symbol:   class ChunkCoordinates
-  location: class SpawnLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:5: error: cannot find symbol
-import net.minecraft.world.level.block.entity.TileEntity;
-                                             ^
-  symbol:   class TileEntity
-  location: package net.minecraft.world.level.block.entity
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:11: error: cannot find symbol
 import net.minecraft.nbt.CompressedStreamTools;
                         ^
   symbol:   class CompressedStreamTools
   location: package net.minecraft.nbt
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:43: error: cannot find symbol
-   public void addTileEntity(BlockEntity tile) {
-                             ^
-  symbol:   class BlockEntity
-  location: class SchematicAgent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:98: error: cannot find symbol
-   public SchematicAgent agent(Level world, ChunkCoordinates coords) {
-                                            ^
-  symbol:   class ChunkCoordinates
-  location: class Schematic
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:38: error: cannot find symbol
-   public final ChunkCoordinates coords;
-                ^
-  symbol:   class ChunkCoordinates
-  location: class ControlPoint
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:50: error: cannot find symbol
-   public ControlPoint(ChunkCoordinates coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
-                       ^
-  symbol:   class ChunkCoordinates
-  location: class ControlPoint
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:41: error: cannot find symbol
-   public ControlPoint makeControlPoint(ChunkCoordinates coords, Schematic s, int index) {
-                                        ^
-  symbol:   class ChunkCoordinates
-  location: class ObjectiveLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreTeam.java:51: error: cannot find symbol
-   public PlayerTeam get(Level world) {
-          ^
-  symbol:   class PlayerTeam
-  location: class ScoreTeam
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/behavior/ProjectileBehavior.java:7: error: cannot find symbol
 import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
                                                   ^
   symbol:   class EnderDragonPart
   location: package net.minecraft.world.entity.boss.enderdragon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/projectile/ProjectileRenderer.java:16: error: cannot find symbol
-      ModelBiped var4,
-      ^
-  symbol:   class ModelBiped
-  location: interface ProjectileRenderer
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:16: error: cannot find symbol
 public enum ArmorAttribute implements IAttribute {
                                       ^
@@ -199,16 +121,6 @@ import net.minecraft.world.entity.IProjectile;
                                  ^
   symbol:   class IProjectile
   location: package net.minecraft.world.entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:12: error: cannot find symbol
-import net.minecraft.world.entity.item.EntityItem;
-                                      ^
-  symbol:   class EntityItem
-  location: package net.minecraft.world.entity.item
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:13: error: cannot find symbol
-import net.minecraft.world.entity.projectile.EntityArrow;
-                                            ^
-  symbol:   class EntityArrow
-  location: package net.minecraft.world.entity.projectile
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/spell/KeySequence.java:70: error: cannot find symbol
    @SideOnly(Side.CLIENT)
     ^
@@ -224,11 +136,6 @@ import net.minecraft.world.entity.projectile.EntityArrow;
              ^
   symbol:   class KeyBinding
   location: class Key
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:379: error: cannot find symbol
-   public ModelBiped getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
-          ^
-  symbol:   class ModelBiped
-  location: class ItemHeroArmor
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:273: error: cannot find symbol
    public void construct(FMLConstructionEvent event) {
                          ^
@@ -253,45 +160,35 @@ import net.minecraftforge.fml.common.ModContainer;
   symbol:   class ModContainer
   location: package net.minecraftforge.fml.common
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:12: error: cannot find symbol
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
                                  ^
-  symbol:   class SharedMonsterAttributes
+  symbol:   class Attributes
   location: package net.minecraft.world.entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:14: error: cannot find symbol
-import net.minecraft.world.entity.item.EntityItem;
-                                      ^
-  symbol:   class EntityItem
-  location: package net.minecraft.world.entity.item
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:23: error: cannot find symbol
-import net.minecraft.world.level.block.entity.TileEntity;
-                                             ^
-  symbol:   class TileEntity
-  location: package net.minecraft.world.level.block.entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:17: error: cannot find symbol
+import net.minecraft.world.AbstractContainerMenu;
+                          ^
+  symbol:   class AbstractContainerMenu
+  location: package net.minecraft.world
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:96: error: cannot find symbol
+   public static float getInventoryFullness(Container inventory) {
+                                            ^
+  symbol:   class Container
+  location: class FiskServerUtils
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:13: error: cannot find symbol
-import net.minecraft.world.entity.monster.EntityGolem;
+import net.minecraft.world.entity.monster.AbstractGolem;
                                          ^
-  symbol:   class EntityGolem
+  symbol:   class AbstractGolem
   location: package net.minecraft.world.entity.monster
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:10: error: cannot find symbol
-import net.minecraft.client.gui.FontRenderer;
-                               ^
-  symbol:   class FontRenderer
-  location: package net.minecraft.client.gui
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:11: error: cannot find symbol
-import net.minecraft.client.gui.ScaledResolution;
-                               ^
-  symbol:   class ScaledResolution
-  location: package net.minecraft.client.gui
+import net.minecraft.client.gui.components.Window;
+                                          ^
+  symbol:   class Window
+  location: package net.minecraft.client.gui.components
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:12: error: cannot find symbol
 import net.minecraft.client.renderer.OpenGlHelper;
                                     ^
   symbol:   class OpenGlHelper
   location: package net.minecraft.client.renderer
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:352: error: cannot find symbol
-   public static String shortenStringToLength(FontRenderer fontRenderer, String s, int maxWidth) {
-                                              ^
-  symbol:   class FontRenderer
-  location: class SHRenderHelper
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:50: error: cannot find symbol
 import net.minecraft.commands.IEntitySelector;
                              ^
@@ -303,20 +200,15 @@ import net.minecraft.world.entity.IProjectile;
   symbol:   class IProjectile
   location: package net.minecraft.world.entity
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:55: error: cannot find symbol
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
                                  ^
-  symbol:   class SharedMonsterAttributes
+  symbol:   class Attributes
   location: package net.minecraft.world.entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:56: error: cannot find symbol
-import net.minecraft.world.entity.item.EntityItem;
-                                      ^
-  symbol:   class EntityItem
-  location: package net.minecraft.world.entity.item
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:59: error: cannot find symbol
-import net.minecraft.world.entity.projectile.EntityArrow;
-                                            ^
-  symbol:   class EntityArrow
-  location: package net.minecraft.world.entity.projectile
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:60: error: cannot find symbol
+import net.minecraft.world.AbstractContainerMenu;
+                          ^
+  symbol:   class AbstractContainerMenu
+  location: package net.minecraft.world
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:63: error: cannot find symbol
 import net.minecraft.world.item.crafting.FurnaceRecipes;
                                         ^
@@ -332,11 +224,11 @@ import net.minecraft.util.EntityDamageSourceIndirect;
                          ^
   symbol:   class EntityDamageSourceIndirect
   location: package net.minecraft.util
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:4: error: cannot find symbol
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-                                                                        ^
-  symbol:   class ItemRenderType
-  location: interface IClientItemExtensions
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:85: error: cannot find symbol
+   public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
+                                          ^
+  symbol:   class Container
+  location: class SHHelper
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:5: error: cannot find symbol
 import net.minecraftforge.common.util.EnumHelper;
                                      ^
@@ -346,41 +238,6 @@ import net.minecraftforge.common.util.EnumHelper;
 public class SHEnumHelper extends EnumHelper {
                                   ^
   symbol: class EnumHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:9: error: cannot find symbol
-   public static final ItemRenderType EQUIPPED_OFFHAND = addItemRenderType("EQUIPPED_OFFHAND");
-                       ^
-  symbol:   class ItemRenderType
-  location: class SHEnumHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:10: error: cannot find symbol
-   public static final ItemRenderType EQUIPPED_FIRST_PERSON_OFFHAND = addItemRenderType("EQUIPPED_FIRST_PERSON_OFFHAND");
-                       ^
-  symbol:   class ItemRenderType
-  location: class SHEnumHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:11: error: cannot find symbol
-   public static final ItemRenderType EQUIPPED_SUIT = addItemRenderType("EQUIPPED_IN_SUIT");
-                       ^
-  symbol:   class ItemRenderType
-  location: class SHEnumHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:18: error: cannot find symbol
-   public static ItemRenderType addItemRenderType(String name) {
-                 ^
-  symbol:   class ItemRenderType
-  location: class SHEnumHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:4: error: cannot find symbol
-import net.minecraft.world.level.block.entity.TileEntity;
-                                             ^
-  symbol:   class TileEntity
-  location: package net.minecraft.world.level.block.entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:10: error: cannot find symbol
-   public static int[] getTileBaseOffsets(BlockEntity tile, int metadata) {
-                                          ^
-  symbol:   class BlockEntity
-  location: class SHTileHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:14: error: cannot find symbol
-   public static <T extends BlockEntity> T getTileBase(T tile) {
-                            ^
-  symbol:   class BlockEntity
-  location: class SHTileHelper
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:37: error: cannot find symbol
 import net.minecraft.world.level.block.BlockLeavesBase;
                                       ^
@@ -407,58 +264,28 @@ import net.minecraft.client.AbstractClientPlayer;
   symbol:   class AbstractClientPlayer
   location: package net.minecraft.client
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:43: error: cannot find symbol
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
                            ^
-  symbol:   class EntityPlayerSP
+  symbol:   class LocalPlayer
   location: package net.minecraft.client
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:44: error: cannot find symbol
-import net.minecraft.client.gui.GuiButton;
-                               ^
+import net.minecraft.client.gui.components.GuiButton;
+                                          ^
   symbol:   class GuiButton
-  location: package net.minecraft.client.gui
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:45: error: package net.minecraft.client.gui.inventory does not exist
-import net.minecraft.client.gui.inventory.GuiContainerCreative;
-                                         ^
+  location: package net.minecraft.client.gui.components
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:45: error: package net.minecraft.client.gui.components.inventory does not exist
+import net.minecraft.client.gui.components.inventory.GuiContainerCreative;
+                                                    ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:46: error: cannot find symbol
 import net.minecraft.client.renderer.EntityRenderer;
                                     ^
   symbol:   class EntityRenderer
   location: package net.minecraft.client.renderer
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:47: error: cannot find symbol
-import net.minecraft.client.renderer.entity.RenderPlayer;
-                                           ^
-  symbol:   class RenderPlayer
-  location: package net.minecraft.client.renderer.entity
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:62: error: cannot find symbol
 import net.minecraft.world.level.ChunkCache;
                                 ^
   symbol:   class ChunkCache
   location: package net.minecraft.world.level
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:64: error: cannot find symbol
-import net.minecraft.world.level.IBlockAccess;
-                                ^
-  symbol:   class IBlockAccess
-  location: package net.minecraft.world.level
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/HeroRenderProp.java:15: error: cannot find symbol
-import net.minecraft.client.resources.language.IResourceManager;
-                                              ^
-  symbol:   class IResourceManager
-  location: package net.minecraft.client.resources.language
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/LoadableResource.java:4: error: cannot find symbol
-import net.minecraft.client.resources.language.IResourceManager;
-                                              ^
-  symbol:   class IResourceManager
-  location: package net.minecraft.client.resources.language
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/HeroRenderer.java:36: error: cannot find symbol
-import net.minecraft.client.resources.language.IResourceManager;
-                                              ^
-  symbol:   class IResourceManager
-  location: package net.minecraft.client.resources.language
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/ResourceMap.java:14: error: cannot find symbol
-import net.minecraft.client.resources.language.IResourceManager;
-                                              ^
-  symbol:   class IResourceManager
-  location: package net.minecraft.client.resources.language
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:156: error: cannot find symbol
    public static void applyPlayerRenderTranslation(RenderPlayer render, AbstractClientPlayer player, double x, double y, double z) {
                                                    ^
@@ -470,25 +297,222 @@ import net.minecraft.client.resources.language.IResourceManager;
   symbol:   class AbstractClientPlayer
   location: class ASMHooksClient
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:180: error: cannot find symbol
-   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, EntityPlayerSP player) {
+   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
                                                 ^
   symbol:   class PlayerCapabilities
   location: class ASMHooksClient
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:180: error: cannot find symbol
-   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, EntityPlayerSP player) {
+   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
                                                                                  ^
-  symbol:   class EntityPlayerSP
+  symbol:   class LocalPlayer
   location: class ASMHooksClient
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:184: error: cannot find symbol
-   public static void updatePlayerMovementInput(EntityPlayerSP player) {
+   public static void updatePlayerMovementInput(LocalPlayer player) {
                                                 ^
-  symbol:   class EntityPlayerSP
+  symbol:   class LocalPlayer
   location: class ASMHooksClient
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:208: error: cannot find symbol
-   public static boolean disableSprinting(EntityPlayerSP player, boolean newState) {
+   public static boolean disableSprinting(LocalPlayer player, boolean newState) {
                                           ^
-  symbol:   class EntityPlayerSP
+  symbol:   class LocalPlayer
   location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:240: error: cannot find symbol
+   public static int handleCreativeTabScroll(int scroll, GuiContainerCreative gui) {
+                                                         ^
+  symbol:   class GuiContainerCreative
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:291: error: cannot find symbol
+   public static void orientCameraPre(EntityRenderer entityRenderer, float partialTicks) {
+                                      ^
+  symbol:   class EntityRenderer
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:295: error: cannot find symbol
+   public static void orientCameraPost(EntityRenderer entityRenderer, float partialTicks) {
+                                       ^
+  symbol:   class EntityRenderer
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:298: error: cannot find symbol
+   public static boolean renderFirstPersonArm(RenderPlayer render, Player player) {
+                                              ^
+  symbol:   class RenderPlayer
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:302: error: cannot find symbol
+   public static void renderFirstPersonArmPost(RenderPlayer render, Player player) {
+                                               ^
+  symbol:   class RenderPlayer
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:310: error: cannot find symbol
+   public static int getSkyBlockTypeBrightness(int result, ChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                           ^
+  symbol:   class ChunkCache
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:310: error: cannot find symbol
+   public static int getSkyBlockTypeBrightness(int result, ChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                                             ^
+  symbol:   class EnumSkyBlock
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:314: error: cannot find symbol
+   public static int getSkyBlockTypeBrightness(int result, Level world, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                                        ^
+  symbol:   class EnumSkyBlock
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:321: error: cannot find symbol
+   public static float getSoundRange(float result, ISound sound) {
+                                                   ^
+  symbol:   class ISound
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:368: error: cannot find symbol
+   public static KeyBinding getLeftClickKey(KeyBinding key) {
+                                            ^
+  symbol:   class KeyBinding
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:368: error: cannot find symbol
+   public static KeyBinding getLeftClickKey(KeyBinding key) {
+                 ^
+  symbol:   class KeyBinding
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:372: error: cannot find symbol
+   public static KeyBinding getRightClickKey(KeyBinding key) {
+                                             ^
+  symbol:   class KeyBinding
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:372: error: cannot find symbol
+   public static KeyBinding getRightClickKey(KeyBinding key) {
+                 ^
+  symbol:   class KeyBinding
+  location: class ASMHooksClient
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/HeroRenderProp.java:66: error: cannot find symbol
+   protected void load(IResourceManager manager) throws IOException {
+                       ^
+  symbol:   class IResourceManager
+  location: class HeroRenderProp
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/pack/accessor/entity/JSEntityLiving.java:30: error: cannot find symbol
+import net.minecraft.world.entity.EnumCreatureAttribute;
+                                 ^
+  symbol:   class EnumCreatureAttribute
+  location: package net.minecraft.world.entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/LoadableResource.java:10: error: cannot find symbol
+   protected abstract void load(IResourceManager var1) throws IOException;
+                                ^
+  symbol:   class IResourceManager
+  location: class LoadableResource
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:17: error: cannot find symbol
+import net.minecraft.client.model.ModelRenderer;
+                                 ^
+  symbol:   class ModelRenderer
+  location: package net.minecraft.client.model
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/HeroRenderer.java:82: error: cannot find symbol
+   public void loadTextures(IResourceManager manager) throws IOException {
+                            ^
+  symbol:   class IResourceManager
+  location: class HeroRenderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/BodyPart.java:5: error: cannot find symbol
+import net.minecraft.client.model.ModelRenderer;
+                                 ^
+  symbol:   class ModelRenderer
+  location: package net.minecraft.client.model
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationHolder.java:58: error: cannot find symbol
+   protected void load(IResourceManager manager) throws IOException {
+                       ^
+  symbol:   class IResourceManager
+  location: class AnimationHolder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/animation/fsk/IAnimation.java:4: error: cannot find symbol
+import net.minecraft.client.model.ModelBase;
+                                 ^
+  symbol:   class ModelBase
+  location: package net.minecraft.client.model
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/animation/fsk/IAnimation.java:23: error: cannot find symbol
+   static <T extends ModelBase> IAnimation<T> empty() {
+                     ^
+  symbol:   class ModelBase
+  location: interface IAnimation<T>
+  where T is a type-variable:
+    T extends Object declared in interface IAnimation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/effect/HeroEffectJson.java:83: error: cannot find symbol
+   public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+                                           ^
+  symbol:   class IResourceManager
+  location: class HeroEffectJson
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:119: error: cannot find symbol
+   public void init(IResourceManager manager) {
+                    ^
+  symbol:   class IResourceManager
+  location: class JsonHeroRenderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:140: error: cannot find symbol
+   public void load(IResourceManager manager, TextureManager textureManager) throws IOException {
+                    ^
+  symbol:   class IResourceManager
+  location: class JsonHeroRenderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/AbstractHeroEffectProp.java:39: error: cannot find symbol
+   public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+                                           ^
+  symbol:   class IResourceManager
+  location: class AbstractHeroEffectProp<T>
+  where T is a type-variable:
+    T extends HeroRenderProp declared in class AbstractHeroEffectProp
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:29: error: cannot find symbol
+   protected T constructObj(IResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
+                            ^
+  symbol:   class IResourceManager
+  location: class JsonObjectReader<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in class JsonObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:35: error: cannot find symbol
+   protected void onInit(IResourceManager manager, T obj) throws IOException {
+                         ^
+  symbol:   class IResourceManager
+  location: class JsonObjectReader<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in class JsonObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:48: error: cannot find symbol
+   public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+                 ^
+  symbol:   class IResourceManager
+  location: class JsonObjectReader<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in class JsonObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:53: error: cannot find symbol
+   public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                 ^
+  symbol:   class IResourceManager
+  location: class JsonObjectReader<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in class JsonObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:40: error: cannot find symbol
+   public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+                 ^
+  symbol:   class IResourceManager
+  location: class HPObjectReader<T>
+  where T is a type-variable:
+    T extends IHPObject<T> declared in class HPObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:46: error: cannot find symbol
+   public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                 ^
+  symbol:   class IResourceManager
+  location: class HPObjectReader<T>
+  where T is a type-variable:
+    T extends IHPObject<T> declared in class HPObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:56: error: cannot find symbol
+   protected T readInternal(IResourceManager manager, ResourceLocation location) throws IOException {
+                            ^
+  symbol:   class IResourceManager
+  location: class HPObjectReader<T>
+  where T is a type-variable:
+    T extends IHPObject<T> declared in class HPObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:68: error: cannot find symbol
+   protected T readInternal(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                            ^
+  symbol:   class IResourceManager
+  location: class HPObjectReader<T>
+  where T is a type-variable:
+    T extends IHPObject<T> declared in class HPObjectReader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:87: error: cannot find symbol
+   protected abstract T constructObj(IResourceManager var1, Reader var2, ResourceLocation var3) throws Exception;
+                                     ^
+  symbol:   class IResourceManager
+  location: class HPObjectReader<T>
+  where T is a type-variable:
+    T extends IHPObject<T> declared in class HPObjectReader
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
       this.registryName = this.isDefault() ? hero.getRegistryName() : new ResourceLocation(s + "_" + key);
                                                                       ^
@@ -538,8 +562,8 @@ import net.minecraft.client.resources.language.IResourceManager;
       this.value = new BodyAnimation(FskAnimation.read(manager, new ResourceLocation(this.key), AnimationType.BIPED));
                                                                 ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:151: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
-                  IAnimation<ModelBiped> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
-                                                                                ^
+                  IAnimation<HumanoidModel> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
+                                                                                   ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
          new ResourceLocation(location.getResourceDomain(), this.fileDir + location.getResourcePath() + "." + this.getFileType())
          ^
@@ -803,7 +827,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798055065079.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798055328112.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -840,9 +864,9 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/GameProfileHelper.java:14: error: package net.minecraft.client.resources.language.SkinManager does not exist
   import net.minecraft.client.resources.language.SkinManager.SkinAvailableCallback;
                                                             ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:45: error: package net.minecraft.client.gui.inventory does not exist
-  import net.minecraft.client.gui.inventory.GuiContainerCreative;
-                                           ^Note: Recompile with -Xlint:unchecked for details./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:13: error: cannot find symbol
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:45: error: package net.minecraft.client.gui.components.inventory does not exist
+  import net.minecraft.client.gui.components.inventory.GuiContainerCreative;
+                                                      ^Note: Recompile with -Xlint:unchecked for details./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:13: error: cannot find symbol
   import net.minecraft.nbt.JsonToNBT;
                           ^
     symbol:   class JsonToNBT
@@ -852,11 +876,6 @@ Execution failed for task ':compileJava'.
                                       ^
     symbol:   class ModContainer
     location: package net.minecraftforge.fml.common
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:37: error: cannot find symbol
-  import net.minecraft.client.gui.GuiScreen;
-                                 ^
-    symbol:   class GuiScreen
-    location: package net.minecraft.client.gui
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:47: error: cannot find symbol
   import net.minecraft.world.item.EnumAction;
                                  ^
@@ -877,16 +896,18 @@ Execution failed for task ':compileJava'.
                   ^
     symbol:   class KeyBinding
     location: class Hero
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:9: error: cannot find symbol
-  import com.fiskmods.heroes.common.command.CommandBase;
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:10: error: cannot find symbol
+  import com.fiskmods.heroes.common.command.ICommandSender;
                                            ^
-    symbol:   class CommandBase
+    symbol:   class ICommandSender
     location: package com.fiskmods.heroes.common.command
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreTeam.java:23: error: cannot find symbol
-  import net.minecraft.world.scores.ScorePlayerTeam;
-                                   ^
-    symbol:   class ScorePlayerTeam
-    location: package net.minecraft.world.scores
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:87: error: cannot find symbol
+     public T parse(ICommandSender sender, String s) {
+                    ^
+    symbol:   class ICommandSender
+    location: class Rule<T>
+    where T is a type-variable:
+      T extends Object declared in class Rule
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:17: error: cannot find symbol
   import net.minecraft.world.level.block.BlockDirectional;
                                         ^
@@ -912,91 +933,16 @@ Execution failed for task ':compileJava'.
                                           ^
     symbol:   class MapStorage
     location: package net.minecraft.world.level.storage
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
-     public ChunkCoordinates mapCoords = new ChunkCoordinates();
-            ^
-    symbol:   class ChunkCoordinates
-    location: class FTMapData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/Gamemode.java:81: error: cannot find symbol
-     public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
-                                                        ^
-    symbol:   class ChunkCoordinates
-    location: class Gamemode
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:48: error: cannot find symbol
-  import net.minecraft.world.scores.IScoreObjectiveCriteria;
-                                   ^
-    symbol:   class IScoreObjectiveCriteria
-    location: package net.minecraft.world.scores
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:50: error: cannot find symbol
-  import net.minecraft.world.scores.ScoreObjective;
-                                   ^
-    symbol:   class ScoreObjective
-    location: package net.minecraft.world.scores
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:51: error: cannot find symbol
-  import net.minecraft.stats.StatList;
-                            ^
-    symbol:   class StatList
-    location: package net.minecraft.stats
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:14: error: cannot find symbol
-     public final ChunkCoordinates spawnpoint;
-                  ^
-    symbol:   class ChunkCoordinates
-    location: class SpawnLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:17: error: cannot find symbol
-     public SpawnLocation(FTMap map, SpawnTeam team, ChunkCoordinates spawnpoint, int direction) {
-                                                     ^
-    symbol:   class ChunkCoordinates
-    location: class SpawnLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:5: error: cannot find symbol
-  import net.minecraft.world.level.block.entity.TileEntity;
-                                               ^
-    symbol:   class TileEntity
-    location: package net.minecraft.world.level.block.entity
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:11: error: cannot find symbol
   import net.minecraft.nbt.CompressedStreamTools;
                           ^
     symbol:   class CompressedStreamTools
     location: package net.minecraft.nbt
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:43: error: cannot find symbol
-     public void addTileEntity(BlockEntity tile) {
-                               ^
-    symbol:   class BlockEntity
-    location: class SchematicAgent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:98: error: cannot find symbol
-     public SchematicAgent agent(Level world, ChunkCoordinates coords) {
-                                              ^
-    symbol:   class ChunkCoordinates
-    location: class Schematic
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:38: error: cannot find symbol
-     public final ChunkCoordinates coords;
-                  ^
-    symbol:   class ChunkCoordinates
-    location: class ControlPoint
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:50: error: cannot find symbol
-     public ControlPoint(ChunkCoordinates coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
-                         ^
-    symbol:   class ChunkCoordinates
-    location: class ControlPoint
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:41: error: cannot find symbol
-     public ControlPoint makeControlPoint(ChunkCoordinates coords, Schematic s, int index) {
-                                          ^
-    symbol:   class ChunkCoordinates
-    location: class ObjectiveLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreTeam.java:51: error: cannot find symbol
-     public PlayerTeam get(Level world) {
-            ^
-    symbol:   class PlayerTeam
-    location: class ScoreTeam
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/behavior/ProjectileBehavior.java:7: error: cannot find symbol
   import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
                                                     ^
     symbol:   class EnderDragonPart
     location: package net.minecraft.world.entity.boss.enderdragon
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/projectile/ProjectileRenderer.java:16: error: cannot find symbol
-        ModelBiped var4,
-        ^
-    symbol:   class ModelBiped
-    location: interface ProjectileRenderer
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:77: error: cannot find symbol
      public void clean(LivingEntity entity, IAttributeInstance instance, List<UUID> validated) {
                                             ^
@@ -1017,16 +963,6 @@ Execution failed for task ':compileJava'.
                                    ^
     symbol:   class IProjectile
     location: package net.minecraft.world.entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:12: error: cannot find symbol
-  import net.minecraft.world.entity.item.EntityItem;
-                                        ^
-    symbol:   class EntityItem
-    location: package net.minecraft.world.entity.item
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:13: error: cannot find symbol
-  import net.minecraft.world.entity.projectile.EntityArrow;
-                                              ^
-    symbol:   class EntityArrow
-    location: package net.minecraft.world.entity.projectile
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/spell/KeySequence.java:70: error: cannot find symbol
      @SideOnly(Side.CLIENT)
       ^
@@ -1042,11 +978,6 @@ Execution failed for task ':compileJava'.
                ^
     symbol:   class KeyBinding
     location: class Key
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/ItemHeroArmor.java:379: error: cannot find symbol
-     public ModelBiped getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
-            ^
-    symbol:   class ModelBiped
-    location: class ItemHeroArmor
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:273: error: cannot find symbol
      public void construct(FMLConstructionEvent event) {
                            ^
@@ -1068,45 +999,35 @@ Execution failed for task ':compileJava'.
     symbol:   class ModContainer
     location: package net.minecraftforge.fml.common
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:12: error: cannot find symbol
-  import net.minecraft.world.entity.SharedMonsterAttributes;
+  import net.minecraft.world.entity.Attributes;
                                    ^
-    symbol:   class SharedMonsterAttributes
+    symbol:   class Attributes
     location: package net.minecraft.world.entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:14: error: cannot find symbol
-  import net.minecraft.world.entity.item.EntityItem;
-                                        ^
-    symbol:   class EntityItem
-    location: package net.minecraft.world.entity.item
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:23: error: cannot find symbol
-  import net.minecraft.world.level.block.entity.TileEntity;
-                                               ^
-    symbol:   class TileEntity
-    location: package net.minecraft.world.level.block.entity
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:17: error: cannot find symbol
+  import net.minecraft.world.AbstractContainerMenu;
+                            ^
+    symbol:   class AbstractContainerMenu
+    location: package net.minecraft.world
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:96: error: cannot find symbol
+     public static float getInventoryFullness(Container inventory) {
+                                              ^
+    symbol:   class Container
+    location: class FiskServerUtils
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:13: error: cannot find symbol
-  import net.minecraft.world.entity.monster.EntityGolem;
+  import net.minecraft.world.entity.monster.AbstractGolem;
                                            ^
-    symbol:   class EntityGolem
+    symbol:   class AbstractGolem
     location: package net.minecraft.world.entity.monster
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:10: error: cannot find symbol
-  import net.minecraft.client.gui.FontRenderer;
-                                 ^
-    symbol:   class FontRenderer
-    location: package net.minecraft.client.gui
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:11: error: cannot find symbol
-  import net.minecraft.client.gui.ScaledResolution;
-                                 ^
-    symbol:   class ScaledResolution
-    location: package net.minecraft.client.gui
+  import net.minecraft.client.gui.components.Window;
+                                            ^
+    symbol:   class Window
+    location: package net.minecraft.client.gui.components
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:12: error: cannot find symbol
   import net.minecraft.client.renderer.OpenGlHelper;
                                       ^
     symbol:   class OpenGlHelper
     location: package net.minecraft.client.renderer
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHRenderHelper.java:352: error: cannot find symbol
-     public static String shortenStringToLength(FontRenderer fontRenderer, String s, int maxWidth) {
-                                                ^
-    symbol:   class FontRenderer
-    location: class SHRenderHelper
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:50: error: cannot find symbol
   import net.minecraft.commands.IEntitySelector;
                                ^
@@ -1118,20 +1039,15 @@ Execution failed for task ':compileJava'.
     symbol:   class IProjectile
     location: package net.minecraft.world.entity
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:55: error: cannot find symbol
-  import net.minecraft.world.entity.SharedMonsterAttributes;
+  import net.minecraft.world.entity.Attributes;
                                    ^
-    symbol:   class SharedMonsterAttributes
+    symbol:   class Attributes
     location: package net.minecraft.world.entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:56: error: cannot find symbol
-  import net.minecraft.world.entity.item.EntityItem;
-                                        ^
-    symbol:   class EntityItem
-    location: package net.minecraft.world.entity.item
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:59: error: cannot find symbol
-  import net.minecraft.world.entity.projectile.EntityArrow;
-                                              ^
-    symbol:   class EntityArrow
-    location: package net.minecraft.world.entity.projectile
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:60: error: cannot find symbol
+  import net.minecraft.world.AbstractContainerMenu;
+                            ^
+    symbol:   class AbstractContainerMenu
+    location: package net.minecraft.world
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:63: error: cannot find symbol
   import net.minecraft.world.item.crafting.FurnaceRecipes;
                                           ^
@@ -1147,51 +1063,16 @@ Execution failed for task ':compileJava'.
                            ^
     symbol:   class EntityDamageSourceIndirect
     location: package net.minecraft.util
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:4: error: cannot find symbol
-  import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-                                                                          ^
-    symbol:   class ItemRenderType
-    location: interface IClientItemExtensions
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:85: error: cannot find symbol
+     public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
+                                            ^
+    symbol:   class Container
+    location: class SHHelper
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:5: error: cannot find symbol
   import net.minecraftforge.common.util.EnumHelper;
                                        ^
     symbol:   class EnumHelper
     location: package net.minecraftforge.common.util
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:9: error: cannot find symbol
-     public static final ItemRenderType EQUIPPED_OFFHAND = addItemRenderType("EQUIPPED_OFFHAND");
-                         ^
-    symbol:   class ItemRenderType
-    location: class SHEnumHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:10: error: cannot find symbol
-     public static final ItemRenderType EQUIPPED_FIRST_PERSON_OFFHAND = addItemRenderType("EQUIPPED_FIRST_PERSON_OFFHAND");
-                         ^
-    symbol:   class ItemRenderType
-    location: class SHEnumHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:11: error: cannot find symbol
-     public static final ItemRenderType EQUIPPED_SUIT = addItemRenderType("EQUIPPED_IN_SUIT");
-                         ^
-    symbol:   class ItemRenderType
-    location: class SHEnumHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:18: error: cannot find symbol
-     public static ItemRenderType addItemRenderType(String name) {
-                   ^
-    symbol:   class ItemRenderType
-    location: class SHEnumHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:4: error: cannot find symbol
-  import net.minecraft.world.level.block.entity.TileEntity;
-                                               ^
-    symbol:   class TileEntity
-    location: package net.minecraft.world.level.block.entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:10: error: cannot find symbol
-     public static int[] getTileBaseOffsets(BlockEntity tile, int metadata) {
-                                            ^
-    symbol:   class BlockEntity
-    location: class SHTileHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHTileHelper.java:14: error: cannot find symbol
-     public static <T extends BlockEntity> T getTileBase(T tile) {
-                              ^
-    symbol:   class BlockEntity
-    location: class SHTileHelper
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:37: error: cannot find symbol
   import net.minecraft.world.level.block.BlockLeavesBase;
                                         ^
@@ -1218,55 +1099,25 @@ Execution failed for task ':compileJava'.
     symbol:   class AbstractClientPlayer
     location: package net.minecraft.client
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:43: error: cannot find symbol
-  import net.minecraft.client.EntityPlayerSP;
+  import net.minecraft.client.LocalPlayer;
                              ^
-    symbol:   class EntityPlayerSP
+    symbol:   class LocalPlayer
     location: package net.minecraft.client
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:44: error: cannot find symbol
-  import net.minecraft.client.gui.GuiButton;
-                                 ^
+  import net.minecraft.client.gui.components.GuiButton;
+                                            ^
     symbol:   class GuiButton
-    location: package net.minecraft.client.gui
+    location: package net.minecraft.client.gui.components
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:46: error: cannot find symbol
   import net.minecraft.client.renderer.EntityRenderer;
                                       ^
     symbol:   class EntityRenderer
     location: package net.minecraft.client.renderer
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:47: error: cannot find symbol
-  import net.minecraft.client.renderer.entity.RenderPlayer;
-                                             ^
-    symbol:   class RenderPlayer
-    location: package net.minecraft.client.renderer.entity
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:62: error: cannot find symbol
   import net.minecraft.world.level.ChunkCache;
                                   ^
     symbol:   class ChunkCache
     location: package net.minecraft.world.level
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:64: error: cannot find symbol
-  import net.minecraft.world.level.IBlockAccess;
-                                  ^
-    symbol:   class IBlockAccess
-    location: package net.minecraft.world.level
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/HeroRenderProp.java:15: error: cannot find symbol
-  import net.minecraft.client.resources.language.IResourceManager;
-                                                ^
-    symbol:   class IResourceManager
-    location: package net.minecraft.client.resources.language
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/LoadableResource.java:4: error: cannot find symbol
-  import net.minecraft.client.resources.language.IResourceManager;
-                                                ^
-    symbol:   class IResourceManager
-    location: package net.minecraft.client.resources.language
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/HeroRenderer.java:36: error: cannot find symbol
-  import net.minecraft.client.resources.language.IResourceManager;
-                                                ^
-    symbol:   class IResourceManager
-    location: package net.minecraft.client.resources.language
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/ResourceMap.java:14: error: cannot find symbol
-  import net.minecraft.client.resources.language.IResourceManager;
-                                                ^
-    symbol:   class IResourceManager
-    location: package net.minecraft.client.resources.language
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:156: error: cannot find symbol
      public static void applyPlayerRenderTranslation(RenderPlayer render, AbstractClientPlayer player, double x, double y, double z) {
                                                      ^
@@ -1278,25 +1129,222 @@ Execution failed for task ':compileJava'.
     symbol:   class AbstractClientPlayer
     location: class ASMHooksClient
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:180: error: cannot find symbol
-     public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, EntityPlayerSP player) {
+     public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
                                                   ^
     symbol:   class PlayerCapabilities
     location: class ASMHooksClient
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:180: error: cannot find symbol
-     public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, EntityPlayerSP player) {
+     public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
                                                                                    ^
-    symbol:   class EntityPlayerSP
+    symbol:   class LocalPlayer
     location: class ASMHooksClient
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:184: error: cannot find symbol
-     public static void updatePlayerMovementInput(EntityPlayerSP player) {
+     public static void updatePlayerMovementInput(LocalPlayer player) {
                                                   ^
-    symbol:   class EntityPlayerSP
+    symbol:   class LocalPlayer
     location: class ASMHooksClient
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:208: error: cannot find symbol
-     public static boolean disableSprinting(EntityPlayerSP player, boolean newState) {
+     public static boolean disableSprinting(LocalPlayer player, boolean newState) {
                                             ^
-    symbol:   class EntityPlayerSP
-    location: class ASMHooksClientNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    symbol:   class LocalPlayer
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:240: error: cannot find symbol
+     public static int handleCreativeTabScroll(int scroll, GuiContainerCreative gui) {
+                                                           ^
+    symbol:   class GuiContainerCreative
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:291: error: cannot find symbol
+     public static void orientCameraPre(EntityRenderer entityRenderer, float partialTicks) {
+                                        ^
+    symbol:   class EntityRenderer
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:295: error: cannot find symbol
+     public static void orientCameraPost(EntityRenderer entityRenderer, float partialTicks) {
+                                         ^
+    symbol:   class EntityRenderer
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:298: error: cannot find symbol
+     public static boolean renderFirstPersonArm(RenderPlayer render, Player player) {
+                                                ^
+    symbol:   class RenderPlayer
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:302: error: cannot find symbol
+     public static void renderFirstPersonArmPost(RenderPlayer render, Player player) {
+                                                 ^
+    symbol:   class RenderPlayer
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:310: error: cannot find symbol
+     public static int getSkyBlockTypeBrightness(int result, ChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                             ^
+    symbol:   class ChunkCache
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:310: error: cannot find symbol
+     public static int getSkyBlockTypeBrightness(int result, ChunkCache cache, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                                               ^
+    symbol:   class EnumSkyBlock
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:314: error: cannot find symbol
+     public static int getSkyBlockTypeBrightness(int result, Level world, EnumSkyBlock skyBlock, int x, int y, int z) {
+                                                                          ^
+    symbol:   class EnumSkyBlock
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:321: error: cannot find symbol
+     public static float getSoundRange(float result, ISound sound) {
+                                                     ^
+    symbol:   class ISound
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:368: error: cannot find symbol
+     public static KeyBinding getLeftClickKey(KeyBinding key) {
+                                              ^
+    symbol:   class KeyBinding
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:368: error: cannot find symbol
+     public static KeyBinding getLeftClickKey(KeyBinding key) {
+                   ^
+    symbol:   class KeyBinding
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:372: error: cannot find symbol
+     public static KeyBinding getRightClickKey(KeyBinding key) {
+                                               ^
+    symbol:   class KeyBinding
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooksClient.java:372: error: cannot find symbol
+     public static KeyBinding getRightClickKey(KeyBinding key) {
+                   ^
+    symbol:   class KeyBinding
+    location: class ASMHooksClient
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/HeroRenderProp.java:66: error: cannot find symbol
+     protected void load(IResourceManager manager) throws IOException {
+                         ^
+    symbol:   class IResourceManager
+    location: class HeroRenderProp
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/pack/accessor/entity/JSEntityLiving.java:30: error: cannot find symbol
+  import net.minecraft.world.entity.EnumCreatureAttribute;
+                                   ^
+    symbol:   class EnumCreatureAttribute
+    location: package net.minecraft.world.entity
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/LoadableResource.java:10: error: cannot find symbol
+     protected abstract void load(IResourceManager var1) throws IOException;
+                                  ^
+    symbol:   class IResourceManager
+    location: class LoadableResource
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:17: error: cannot find symbol
+  import net.minecraft.client.model.ModelRenderer;
+                                   ^
+    symbol:   class ModelRenderer
+    location: package net.minecraft.client.model
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/HeroRenderer.java:82: error: cannot find symbol
+     public void loadTextures(IResourceManager manager) throws IOException {
+                              ^
+    symbol:   class IResourceManager
+    location: class HeroRenderer
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/BodyPart.java:5: error: cannot find symbol
+  import net.minecraft.client.model.ModelRenderer;
+                                   ^
+    symbol:   class ModelRenderer
+    location: package net.minecraft.client.model
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationHolder.java:58: error: cannot find symbol
+     protected void load(IResourceManager manager) throws IOException {
+                         ^
+    symbol:   class IResourceManager
+    location: class AnimationHolder
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/animation/fsk/IAnimation.java:4: error: cannot find symbol
+  import net.minecraft.client.model.ModelBase;
+                                   ^
+    symbol:   class ModelBase
+    location: package net.minecraft.client.model
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/animation/fsk/IAnimation.java:23: error: cannot find symbol
+     static <T extends ModelBase> IAnimation<T> empty() {
+                       ^
+    symbol:   class ModelBase
+    location: interface IAnimation<T>
+    where T is a type-variable:
+      T extends Object declared in interface IAnimation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/effect/HeroEffectJson.java:83: error: cannot find symbol
+     public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+                                             ^
+    symbol:   class IResourceManager
+    location: class HeroEffectJson
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:119: error: cannot find symbol
+     public void init(IResourceManager manager) {
+                      ^
+    symbol:   class IResourceManager
+    location: class JsonHeroRenderer
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:140: error: cannot find symbol
+     public void load(IResourceManager manager, TextureManager textureManager) throws IOException {
+                      ^
+    symbol:   class IResourceManager
+    location: class JsonHeroRenderer
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/AbstractHeroEffectProp.java:39: error: cannot find symbol
+     public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+                                             ^
+    symbol:   class IResourceManager
+    location: class AbstractHeroEffectProp<T>
+    where T is a type-variable:
+      T extends HeroRenderProp declared in class AbstractHeroEffectProp
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:29: error: cannot find symbol
+     protected T constructObj(IResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
+                              ^
+    symbol:   class IResourceManager
+    location: class JsonObjectReader<T>
+    where T is a type-variable:
+      T extends IJsonObject<T> declared in class JsonObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:35: error: cannot find symbol
+     protected void onInit(IResourceManager manager, T obj) throws IOException {
+                           ^
+    symbol:   class IResourceManager
+    location: class JsonObjectReader<T>
+    where T is a type-variable:
+      T extends IJsonObject<T> declared in class JsonObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:48: error: cannot find symbol
+     public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+                   ^
+    symbol:   class IResourceManager
+    location: class JsonObjectReader<T>
+    where T is a type-variable:
+      T extends IJsonObject<T> declared in class JsonObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonObjectReader.java:53: error: cannot find symbol
+     public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                   ^
+    symbol:   class IResourceManager
+    location: class JsonObjectReader<T>
+    where T is a type-variable:
+      T extends IJsonObject<T> declared in class JsonObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:40: error: cannot find symbol
+     public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+                   ^
+    symbol:   class IResourceManager
+    location: class HPObjectReader<T>
+    where T is a type-variable:
+      T extends IHPObject<T> declared in class HPObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:46: error: cannot find symbol
+     public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                   ^
+    symbol:   class IResourceManager
+    location: class HPObjectReader<T>
+    where T is a type-variable:
+      T extends IHPObject<T> declared in class HPObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:56: error: cannot find symbol
+     protected T readInternal(IResourceManager manager, ResourceLocation location) throws IOException {
+                              ^
+    symbol:   class IResourceManager
+    location: class HPObjectReader<T>
+    where T is a type-variable:
+      T extends IHPObject<T> declared in class HPObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:68: error: cannot find symbol
+     protected T readInternal(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+                              ^
+    symbol:   class IResourceManager
+    location: class HPObjectReader<T>
+    where T is a type-variable:
+      T extends IHPObject<T> declared in class HPObjectReader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:87: error: cannot find symbol
+     protected abstract T constructObj(IResourceManager var1, Reader var2, ResourceLocation var3) throws Exception;
+                                       ^
+    symbol:   class IResourceManager
+    location: class HPObjectReader<T>
+    where T is a type-variable:
+      T extends IHPObject<T> declared in class HPObjectReaderNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
         this.registryName = this.isDefault() ? hero.getRegistryName() : new ResourceLocation(s + "_" + key);
                                                                         ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:165: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
@@ -1345,8 +1393,8 @@ Execution failed for task ':compileJava'.
         this.value = new BodyAnimation(FskAnimation.read(manager, new ResourceLocation(this.key), AnimationType.BIPED));
                                                                   ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/JsonHeroRenderer.java:151: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
-                    IAnimation<ModelBiped> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
-                                                                                  ^
+                    IAnimation<HumanoidModel> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
+                                                                                     ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/HPObjectReader.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
            new ResourceLocation(location.getResourceDomain(), this.fileDir + location.getResourcePath() + "." + this.getFileType())
            ^
@@ -1606,5 +1654,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 21s
+BUILD FAILED in 24s
 1 actionable task: 1 executed
