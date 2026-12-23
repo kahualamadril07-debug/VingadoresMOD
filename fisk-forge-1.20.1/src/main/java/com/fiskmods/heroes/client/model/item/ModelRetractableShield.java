@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model.item;
 
 import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
-import net.minecraft.client.model.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBase;
 import net.minecraft.util.Mth;
 
 public class ModelRetractableShield extends ModelBase {

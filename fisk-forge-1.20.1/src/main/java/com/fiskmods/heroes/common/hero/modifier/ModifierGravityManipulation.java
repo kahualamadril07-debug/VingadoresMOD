@@ -11,13 +11,13 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.util.function.IntConsumer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class ModifierGravityManipulation extends Modifier {
    public static final String KEY = "GRAVITY_MANIPULATION";

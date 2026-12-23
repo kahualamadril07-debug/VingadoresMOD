@@ -3,8 +3,8 @@ package com.fiskmods.bookapi.client.gui;
 import com.fiskmods.bookapi.Page;
 import com.fiskmods.bookapi.PageAggregator;
 import com.fiskmods.bookapi.component.IPageComponent;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Rectangle;
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,13 +12,13 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiSHBook extends Screen {
+public class GuiSHBook extends GuiScreen {
    public static final ResourceLocation BOOK_TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/metahuman_log.png");
    public static final float CHAPTER_TEXT_SCALE = 1.5F;
    public static final int BOOK_WIDTH = 278;

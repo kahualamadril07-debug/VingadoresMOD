@@ -4,7 +4,7 @@ import com.fiskmods.bookapi.TextAlignment;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class AlignedPosition {
    public final TextAlignment alignment;

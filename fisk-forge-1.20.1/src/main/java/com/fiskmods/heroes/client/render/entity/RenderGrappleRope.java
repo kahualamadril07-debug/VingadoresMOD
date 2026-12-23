@@ -4,15 +4,15 @@ import com.fiskmods.heroes.common.entity.EntityGrappleRope;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderManager;
+import com.fiskmods.heroes.client.compat.Render;
+import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderGrappleRope extends Render {
    public RenderGrappleRope() {

@@ -2,12 +2,12 @@ package com.fiskmods.heroes.client.model.entity;
 
 import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import com.fiskmods.heroes.common.villager.SHVillagers;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.model.ModelVillager;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.EntityVillager;
+import net.minecraft.world.entity.npc.Villager;
 
 @SideOnly(Side.CLIENT)
 public class ModelVillagerSH extends ModelVillager {
@@ -26,7 +26,7 @@ public class ModelVillagerSH extends ModelVillager {
 
    public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
       super.render(entity, f, f1, f2, f3, f4, f5);
-      if (entity instanceof EntityVillager && ((EntityVillager)entity).getProfession() == SHVillagers.PIZZA_CHEF_ID) {
+      if (entity instanceof Villager && ((Villager)entity).getProfession() == SHVillagers.PIZZA_CHEF_ID) {
          ModelBipedMultiLayer.sync(this.villagerHead, this.villagerHat);
          this.villagerHat.render(f5);
       }

@@ -5,25 +5,25 @@ import com.fiskmods.heroes.common.world.gen.MapGenMoonCrater;
 import com.fiskmods.heroes.common.world.gen.MapGenMoonRavine;
 import com.fiskmods.heroes.common.world.gen.SHWorldGen;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenMoonshrooms;
-import net.minecraftforge.fml.common.eventhandler.Event.Result;
+import cpw.mods.fml.common.eventhandler.Event.Result;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockFalling;
-import net.minecraft.world.entity.EnumCreatureType;
-import net.minecraft.util.IProgressUpdate;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.entity.MobCategory;
+import com.fiskmods.heroes.common.compat.IProgressUpdate;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.chunk.Chunk;
-import net.minecraft.world.level.chunk.IChunkProvider;
-import net.minecraft.world.level.levelgen.MapGenBase;
-import net.minecraft.world.level.levelgen.NoiseGenerator;
-import net.minecraft.world.level.levelgen.NoiseGeneratorOctaves;
-import net.minecraft.world.level.levelgen.NoiseGeneratorPerlin;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import com.fiskmods.heroes.client.compat.NoiseGenerator;
+import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
+import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.TerrainGen;
 import net.minecraftforge.event.level.ChunkProviderEvent.ReplaceBiomeBlocks;
@@ -31,7 +31,7 @@ import net.minecraftforge.event.level.InitMapGenEvent.EventType;
 import net.minecraftforge.event.level.PopulateChunkEvent.Post;
 import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
 
-public class ChunkProviderMoon implements IChunkProvider {
+public class ChunkProviderMoon implements ChunkSource {
    private Level worldObj;
    private Random rand;
    private NoiseGeneratorOctaves field_147431_j;
@@ -49,7 +49,7 @@ public class ChunkProviderMoon implements IChunkProvider {
    double[] field_147428_e;
    double[] field_147425_f;
    double[] field_147426_g;
-   private WorldGenerator moonshroomGen = new WorldGenMoonshrooms(ModBlocks.moonshroom);
+   private Feature moonshroomGen = new WorldGenMoonshrooms(ModBlocks.moonshroom);
 
    public ChunkProviderMoon(Level world, long seed) {
       this.worldObj = world;
@@ -280,12 +280,12 @@ public class ChunkProviderMoon implements IChunkProvider {
       return true;
    }
 
-   public void populate(IChunkProvider provider, int chunkX, int chunkZ) {
+   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
       this.rand.setSeed(this.worldObj.getSeed());
       long i1 = this.rand.nextLong() / 2L * 2L + 1L;
       long j1 = this.rand.nextLong() / 2L * 2L + 1L;
       this.rand.setSeed(chunkX * i1 + chunkZ * j1 ^ this.worldObj.getSeed());
-      BlockFalling.fallInstantly = true;
+      FallingBlock.fallInstantly = true;
       MinecraftForge.EVENT_BUS.post(new Pre(provider, this.worldObj, this.rand, chunkX, chunkZ, false));
       int x = chunkX * 16;
       int z = chunkZ * 16;
@@ -304,7 +304,7 @@ public class ChunkProviderMoon implements IChunkProvider {
       }
 
       MinecraftForge.EVENT_BUS.post(new Post(provider, this.worldObj, this.rand, chunkX, chunkZ, false));
-      BlockFalling.fallInstantly = false;
+      FallingBlock.fallInstantly = false;
    }
 
    public boolean saveChunks(boolean b, IProgressUpdate progressUpdate) {
@@ -326,7 +326,7 @@ public class ChunkProviderMoon implements IChunkProvider {
       return "RandomLevelSource";
    }
 
-   public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
+   public List getPossibleCreatures(MobCategory type, int x, int y, int z) {
       return Collections.EMPTY_LIST;
    }
 

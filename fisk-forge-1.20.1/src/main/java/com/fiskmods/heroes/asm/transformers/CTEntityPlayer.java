@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.asm.transformers;
 
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.IntInsnNode;

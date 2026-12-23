@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.world.item.enchantment.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
@@ -49,7 +49,7 @@ public class DwarfStarExplosion {
                d5 /= d9;
                d6 /= d9;
                d7 /= d9;
-               if (!(entity instanceof EntityHanging)) {
+               if (!(entity instanceof HangingEntity)) {
                   DamageProfiles.DWARF_STAR_EXPLOSION.apply(entity, exploder, ModDamageSources.EXPLOSION.apply(exploder), (float)d11, false);
                }
 

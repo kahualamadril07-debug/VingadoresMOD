@@ -12,7 +12,7 @@ import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class BeamRendererLightning implements IBeamRenderer {
    private RandFunc rand = new RandFunc();

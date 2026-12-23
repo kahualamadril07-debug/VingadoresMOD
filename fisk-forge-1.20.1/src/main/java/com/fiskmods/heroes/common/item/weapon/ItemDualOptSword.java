@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.item.weapon;
 
 import com.fiskmods.heroes.common.item.IBattlegearSheathed;
-import net.minecraftforge.fml.common.Optional.Interface;
-import net.minecraftforge.fml.common.Optional.InterfaceList;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.Optional.Interface;
+import cpw.mods.fml.common.Optional.InterfaceList;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;

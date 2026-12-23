@@ -2,8 +2,8 @@ package com.fiskmods.heroes.client.texture;
 
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
@@ -17,13 +17,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.IImageBuffer;
 import net.minecraft.client.renderer.ThreadDownloadImageData;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.client.renderer.texture.ITextureObject;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.server.packs.resources.ResourceManager;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class TextureHelper {
    public static final ResourceLocation NULL_TEXTURE = new ResourceLocation("fiskheroes", "textures/null.png");

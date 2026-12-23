@@ -21,7 +21,7 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.shield.Coverage;
 import com.fiskmods.heroes.common.shield.Shield;
 import com.fiskmods.heroes.common.spell.SpellSet;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<Modifier>, DataPredicate {
    public static final Comparator<Modifier> COMPARATOR = Comparator.comparing(Modifier::getLocalizedName).thenComparing(Modifier::getName);

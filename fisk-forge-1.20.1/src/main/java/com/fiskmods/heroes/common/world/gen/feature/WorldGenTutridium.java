@@ -5,8 +5,8 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenMinable;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class WorldGenTutridium extends WorldGenMinable {
    private Block ore;

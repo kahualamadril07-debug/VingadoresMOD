@@ -2,11 +2,11 @@ package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitFabricator;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ICrafting;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -41,7 +41,7 @@ public class ContainerSuitFabricator extends ContainerBasic<TileEntitySuitFabric
       this.addPlayerInventory(inventory, 16);
    }
 
-   public void onCraftGuiOpened(ICrafting icrafting) {
+   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.tileentity.printTime);
    }
@@ -50,7 +50,7 @@ public class ContainerSuitFabricator extends ContainerBasic<TileEntitySuitFabric
       super.detectAndSendChanges();
 
       for (Object crafter : this.crafters) {
-         ICrafting icrafting = (ICrafting)crafter;
+         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
          if (this.lastPrintTime != this.tileentity.printTime) {
             icrafting.sendProgressBarUpdate(this, 0, this.tileentity.printTime);
          }

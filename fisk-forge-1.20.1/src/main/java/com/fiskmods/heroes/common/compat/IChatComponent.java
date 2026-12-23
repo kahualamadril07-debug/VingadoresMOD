@@ -21,4 +21,27 @@ public interface IChatComponent extends Iterable<IChatComponent> {
    List<IChatComponent> getSiblings();
 
    IChatComponent createCopy();
+
+   /** Stub fiel do net.minecraft.util.IChatComponent.Serializer (1.7.10). */
+   public static class Serializer {
+      public static String componentToJson(IChatComponent component) {
+         return "{}";
+      }
+
+      public static IChatComponent jsonToComponent(String json) {
+         return new ChatComponentText("");
+      }
+
+      public static IChatComponent jsonToComponentLenient(String json) {
+         return new ChatComponentText("");
+      }
+
+      public static String componentToJsonLenient(IChatComponent component) {
+         return "{}";
+      }
+
+      public static IChatComponent getComponentOrJsonLenient(String json) {
+         return new ChatComponentText("");
+      }
+   }
 }

@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.heroes.client.pack.json.cloud.ParticleColor;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.Level;
 
 @SideOnly(Side.CLIENT)

@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementShieldIndicator extends HudElement {
    private float fade;

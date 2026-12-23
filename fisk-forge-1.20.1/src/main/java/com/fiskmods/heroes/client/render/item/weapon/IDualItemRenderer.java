@@ -6,7 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public interface IDualItemRenderer extends IItemRenderer {
    default boolean handleRenderType(ItemStack item, ItemRenderType type) {

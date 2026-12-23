@@ -31,13 +31,13 @@ import com.fiskmods.heroes.common.entity.projectile.EntityStickyWeb;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrowingStar;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrownShield;
 import com.fiskmods.heroes.common.entity.projectile.EntityWebRope;
-import net.minecraftforge.registries.EntityRegistry;
+import cpw.mods.fml.common.registry.EntityRegistry;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EnumCreatureType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 
 public class SHEntities {
@@ -123,7 +123,7 @@ public class SHEntities {
          SHWorldConfig.creetleSpawnRate,
          SHWorldConfig.creetleMinGroupSize,
          SHWorldConfig.creetleMaxGroupSize,
-         EnumCreatureType.monster,
+         MobCategory.monster,
          rare.toArray(new Biome[0])
       );
       EntityRegistry.addSpawn(
@@ -131,7 +131,7 @@ public class SHEntities {
          SHWorldConfig.creetleSpawnRateCommon,
          SHWorldConfig.creetleMinGroupSizeCommon,
          SHWorldConfig.creetleMaxGroupSizeCommon,
-         EnumCreatureType.monster,
+         MobCategory.monster,
          common.toArray(new Biome[0])
       );
    }

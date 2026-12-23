@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum EffectForcefield implements Effect {
    INSTANCE;

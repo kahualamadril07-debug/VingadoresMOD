@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.client.texture;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureUtil;
+import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.world.entity.player.Player;
 
 @SideOnly(Side.CLIENT)

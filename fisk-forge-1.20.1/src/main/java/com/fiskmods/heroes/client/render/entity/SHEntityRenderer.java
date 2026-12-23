@@ -5,14 +5,14 @@ import com.fiskmods.heroes.common.data.type.WallCrawling;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.EntityRenderer;
+import com.fiskmods.heroes.client.compat.EntityRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.EntityItemFrame;
+import net.minecraft.world.entity.item.ItemEntityFrame;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.Display;
+import com.fiskmods.heroes.client.compat.Display;
 
 public class SHEntityRenderer extends EntityRenderer {
    private final Minecraft mc;

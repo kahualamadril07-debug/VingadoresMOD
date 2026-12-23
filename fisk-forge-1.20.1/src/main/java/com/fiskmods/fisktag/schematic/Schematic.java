@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import com.fiskmods.heroes.common.compat.ChunkPosition;

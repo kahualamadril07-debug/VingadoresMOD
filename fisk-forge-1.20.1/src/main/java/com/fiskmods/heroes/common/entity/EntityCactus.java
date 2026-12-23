@@ -6,20 +6,20 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.commands.IEntitySelector;
+import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.ai.EntityAIAttackOnCollide;
-import net.minecraft.world.entity.ai.EntityAIHurtByTarget;
-import net.minecraft.world.entity.ai.EntityAILookIdle;
-import net.minecraft.world.entity.ai.EntityAIMoveTowardsRestriction;
-import net.minecraft.world.entity.ai.EntityAIMoveTowardsTarget;
-import net.minecraft.world.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.world.entity.ai.EntityAIWander;
-import net.minecraft.world.entity.ai.EntityAIWatchClosest;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
+import net.minecraft.world.entity.ai.goal.EntityAIMoveTowardsTarget;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.monster.AbstractGolem;
-import net.minecraft.world.entity.monster.IMob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
@@ -68,7 +68,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       } else {
          return Modifier.CACTUS_RECRUITMENT.test((LivingEntity)entity)
             ? false
-            : entity instanceof IMob || !(entity instanceof Animal) && !(entity instanceof AbstractGolem);
+            : entity instanceof Enemy || !(entity instanceof Animal) && !(entity instanceof AbstractGolem);
       }
    }
 

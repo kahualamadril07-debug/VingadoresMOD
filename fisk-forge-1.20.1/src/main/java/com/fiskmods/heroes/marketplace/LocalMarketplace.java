@@ -10,8 +10,8 @@ import com.fiskmods.heroes.util.FileHelper;
 import com.fiskmods.heroes.util.function.HandledConsumer;
 import com.fiskmods.heroes.util.function.HandledSupplier;
 import com.google.gson.JsonParseException;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
-import com.fiskmods.heroes.common.command.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 
 public class LocalMarketplace {
    public static final String DIRECTORY = ".marketplace/";

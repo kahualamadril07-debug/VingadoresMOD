@@ -6,11 +6,11 @@ import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.components.inventory.GuiContainerCreative;
-import net.minecraft.client.renderer.OpenGlHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiSuitFilterButton extends GuiButton {
    private final GuiContainerCreative parent;
@@ -44,7 +44,7 @@ public class GuiSuitFilterButton extends GuiButton {
 
    public boolean mousePressed(Minecraft mc, int mouseX, int mouseY) {
       if (this.isVisible() && super.mousePressed(mc, mouseX, mouseY)) {
-         int amount = Screen.isShiftKeyDown() ? -1 : 1;
+         int amount = GuiScreen.isShiftKeyDown() ? -1 : 1;
          CreativeTabFiskHeroes.filter = HeroPackLoader.INSTANCE.getPackFilter().cycle(amount);
          mc.displayGuiScreen(this.parent);
          return true;

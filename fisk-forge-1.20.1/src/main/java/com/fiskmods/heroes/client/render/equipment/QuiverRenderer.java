@@ -17,11 +17,11 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.common.quiver.QuiverHelper;
 import java.util.Random;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum QuiverRenderer implements EquipmentRenderer {
    INSTANCE;

@@ -3,16 +3,16 @@ package com.fiskmods.heroes.common.recipe;
 import com.fiskmods.heroes.common.item.ItemGameboii;
 import com.fiskmods.heroes.common.item.ItemGameboiiCartridge;
 import com.fiskmods.heroes.common.item.ModItems;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesGameboiiCartridge implements IRecipe {
+public class RecipesGameboiiCartridge implements Recipe {
    public RecipesGameboiiCartridge() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       ItemStack gameboii = null;
       int console = 0;
       int game = 0;
@@ -36,7 +36,7 @@ public class RecipesGameboiiCartridge implements IRecipe {
       return console == 1 && (game == 1 || ItemGameboii.get(gameboii) != null);
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       ItemStack console = null;
       ItemStack game = null;
 

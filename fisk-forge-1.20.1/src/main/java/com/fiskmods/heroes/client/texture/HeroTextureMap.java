@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.client.texture;
 
 import com.fiskmods.heroes.pack.HeroPackEngine;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.resources.ResourceLocation;
 
 @SideOnly(Side.CLIENT)

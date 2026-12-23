@@ -3,13 +3,13 @@ package com.fiskmods.heroes.common.block;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitFabricator;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHTileHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
-import net.minecraft.world.level.block.BlockDirectional;
-import net.minecraft.world.level.block.ITileEntityProvider;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +24,7 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockSuitFabricator extends BlockContainer implements ITileEntityProvider {
+public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock {
    public static final int[][] DIRECTIONS = new int[][]{{0, 1}, {-1, 0}, {0, -1}, {1, 0}};
 
    public BlockSuitFabricator() {
@@ -38,7 +38,7 @@ public class BlockSuitFabricator extends BlockContainer implements ITileEntityPr
             if (isVertical(metadata)) {
                y--;
             } else {
-               int dir = BlockDirectional.getDirection(metadata);
+               int dir = HorizontalDirectionalBlock.getDirection(metadata);
                x -= DIRECTIONS[dir][0];
                z -= DIRECTIONS[dir][1];
             }
@@ -96,7 +96,7 @@ public class BlockSuitFabricator extends BlockContainer implements ITileEntityPr
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
       int metadata = world.getBlockMetadata(x, y, z);
-      int dir = BlockDirectional.getDirection(metadata);
+      int dir = HorizontalDirectionalBlock.getDirection(metadata);
       float f = 0.0625F;
       float f1 = f * 14.0F;
       if (isVertical(metadata)) {
@@ -116,7 +116,7 @@ public class BlockSuitFabricator extends BlockContainer implements ITileEntityPr
 
    public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
       int metadata = world.getBlockMetadata(x, y, z);
-      int dir = BlockDirectional.getDirection(metadata);
+      int dir = HorizontalDirectionalBlock.getDirection(metadata);
       boolean flag = isVertical(metadata);
       if (isFront(metadata)) {
          if ((flag ? world.getBlock(x, y - 1, z) : world.getBlock(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1])) != this) {
@@ -165,7 +165,7 @@ public class BlockSuitFabricator extends BlockContainer implements ITileEntityPr
    public int getComparatorInputOverride(Level world, int x, int y, int z, int direction) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (isFront(metadata)) {
-         int dir = BlockDirectional.getDirection(metadata);
+         int dir = HorizontalDirectionalBlock.getDirection(metadata);
          BlockEntity tile = isVertical(metadata) ? world.getTileEntity(x, y - 1, z) : world.getTileEntity(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1]);
          return tile instanceof TileEntitySuitFabricator ? TileEntitySuitFabricator.calcRedstoneFromProgress(((TileEntitySuitFabricator)tile).printTime) : 0;
       } else {
@@ -192,7 +192,7 @@ public class BlockSuitFabricator extends BlockContainer implements ITileEntityPr
          if (isVertical(metadata)) {
             y--;
          } else {
-            int dir = BlockDirectional.getDirection(metadata);
+            int dir = HorizontalDirectionalBlock.getDirection(metadata);
             x -= DIRECTIONS[dir][0];
             z -= DIRECTIONS[dir][1];
          }

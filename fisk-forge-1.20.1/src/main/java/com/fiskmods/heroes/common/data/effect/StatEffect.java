@@ -2,11 +2,11 @@ package com.fiskmods.heroes.common.data.effect;
 
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.locale.Language;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.StringUtil;
 
 public class StatEffect extends FiskRegistryEntry<StatEffect> {
    public static final FiskRegistryNumerical<StatEffect> REGISTRY = new FiskRegistryNumerical<>("fiskheroes", null);

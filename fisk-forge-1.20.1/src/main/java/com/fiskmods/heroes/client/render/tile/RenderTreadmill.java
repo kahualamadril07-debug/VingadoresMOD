@@ -2,10 +2,10 @@ package com.fiskmods.heroes.client.render.tile;
 
 import com.fiskmods.heroes.client.model.tile.ModelTreadmill;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderTreadmill extends TileEntitySpecialRenderer {
    private final ResourceLocation texture = new ResourceLocation("fiskheroes", "textures/models/tiles/treadmill.png");

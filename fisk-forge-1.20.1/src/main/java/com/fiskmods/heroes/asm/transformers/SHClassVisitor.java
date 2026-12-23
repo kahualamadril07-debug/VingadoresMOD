@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.asm.transformers;
 
-import net.minecraftforge.fml.loading.FMLLaunchHandler;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.relauncher.Side;
 import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;

@@ -6,12 +6,12 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Gui;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementGunCrosshair extends HudElement {
    private float offset;

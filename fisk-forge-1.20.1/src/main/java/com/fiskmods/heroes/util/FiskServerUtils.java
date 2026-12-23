@@ -1,15 +1,15 @@
 package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.ModContainer;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
 import java.util.List;
 import java.util.Random;
 import javax.vecmath.Point3f;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Attributes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,7 +23,7 @@ import com.fiskmods.heroes.common.compat.Achievement;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 

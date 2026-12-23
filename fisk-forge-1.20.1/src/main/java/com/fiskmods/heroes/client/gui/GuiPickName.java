@@ -2,24 +2,24 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.util.GameProfileHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.util.ChatAllowedCharacters;
+import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Keyboard;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
-public abstract class GuiPickName extends Screen {
+public abstract class GuiPickName extends GuiScreen {
    public static List<String> recentlyUsed = new ArrayList<>();
    private final String title;
    private String name = "";

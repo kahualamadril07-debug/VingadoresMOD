@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.model.tile;
 
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelPizzaBox extends ModelBase {
    public ModelRenderer shape1;

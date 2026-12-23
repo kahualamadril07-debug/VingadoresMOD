@@ -9,12 +9,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.renderer.OpenGlHelper;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL20;
-import org.lwjgl.util.vector.Matrix4f;
-import org.lwjgl.util.vector.Vector3f;
-import org.lwjgl.util.vector.Vector4f;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.BufferUtils;
+import com.fiskmods.heroes.client.compat.GL20;
+import com.fiskmods.heroes.client.compat.util.vector.Matrix4f;
+import com.fiskmods.heroes.client.compat.util.vector.Vector3f;
+import com.fiskmods.heroes.client.compat.util.vector.Vector4f;
 
 public abstract class ShaderProgram {
    private static final FloatBuffer MATRIX_BUFFER = BufferUtils.createFloatBuffer(16);

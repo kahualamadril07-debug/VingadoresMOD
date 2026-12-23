@@ -25,11 +25,11 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum LaserProjectileRenderer implements ProjectileRenderer {
    REPULSOR(SHResourceHandler::getRepulsorBeam, RenderPropRepulsorBlast.class, BeamRenderData.REPULSOR);

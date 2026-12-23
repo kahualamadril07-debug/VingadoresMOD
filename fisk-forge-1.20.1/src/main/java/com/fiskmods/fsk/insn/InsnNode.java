@@ -13,7 +13,6 @@ public class InsnNode {
          || dir < 0 && this.instruction == Instruction.DEG;
    }
 
-   @Override
    public String toString() {
       return this.instruction.toString();
    }

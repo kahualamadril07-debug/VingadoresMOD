@@ -27,10 +27,10 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.ImmutableList.Builder;
 import com.google.gson.JsonElement;
-import net.minecraftforge.event.TickEvent.Phase;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -55,7 +55,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveHelper.ISerializableObject<Hero>, IDispatchTarget<Hero> {
    private static final Comparator<Hero> COMPARATOR = Comparator.comparing(Hero::getLocalizedName)

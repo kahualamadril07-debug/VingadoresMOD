@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.villager;
 
-import net.minecraftforge.registries.VillagerRegistry;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.registry.VillagerRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.MapGenStructureIO;
 

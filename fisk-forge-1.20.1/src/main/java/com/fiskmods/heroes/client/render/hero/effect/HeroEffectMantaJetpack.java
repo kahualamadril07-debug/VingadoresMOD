@@ -10,12 +10,12 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectMantaJetpack extends AbstractHeroEffectBooster {
    protected static final ModelMantaJetpack MODEL = new ModelMantaJetpack();

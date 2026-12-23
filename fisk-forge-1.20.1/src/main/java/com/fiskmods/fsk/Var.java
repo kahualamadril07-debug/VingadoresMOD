@@ -16,17 +16,14 @@ public class Var implements DoubleSupplier, DoubleConsumer, BooleanSupplier, Con
       this.value = value;
    }
 
-   @Override
    public double getAsDouble() {
       return this.value;
    }
 
-   @Override
    public void accept(double value) {
       this.value = value;
    }
 
-   @Override
    public boolean getAsBoolean() {
       return this.getAsDouble() == 1.0;
    }
@@ -43,7 +40,6 @@ public class Var implements DoubleSupplier, DoubleConsumer, BooleanSupplier, Con
       return new Var.NegVar();
    }
 
-   @Override
    public String toString() {
       return String.format("Var[%s|\"%s\"=%s]", this.index, this.name, this.value);
    }
@@ -53,22 +49,18 @@ public class Var implements DoubleSupplier, DoubleConsumer, BooleanSupplier, Con
          super(Var.this.name, Var.this.index, 0.0);
       }
 
-      @Override
       public double getAsDouble() {
          return -Var.this.getAsDouble();
       }
 
-      @Override
       public void accept(double value) {
          Var.this.accept(value);
       }
 
-      @Override
       public Var invert() {
          return Var.this;
       }
 
-      @Override
       public String toString() {
          return Var.this.toString();
       }

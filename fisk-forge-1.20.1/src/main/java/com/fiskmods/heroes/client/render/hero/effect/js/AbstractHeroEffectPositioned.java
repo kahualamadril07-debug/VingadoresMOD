@@ -11,7 +11,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.function.Consumer;
 import javax.vecmath.Point3f;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class AbstractHeroEffectPositioned extends HeroEffectJS {
    public final AnchorHolder anchor;

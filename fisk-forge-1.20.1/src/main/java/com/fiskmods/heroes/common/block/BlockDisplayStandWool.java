@@ -1,13 +1,13 @@
 package com.fiskmods.heroes.common.block;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDye;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 
 public class BlockDisplayStandWool extends BlockDisplayStand {

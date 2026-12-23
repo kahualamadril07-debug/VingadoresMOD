@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.model.item;
 
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelBox;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBox;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelScimitar extends ModelBase {
    private final ModelRenderer D2;

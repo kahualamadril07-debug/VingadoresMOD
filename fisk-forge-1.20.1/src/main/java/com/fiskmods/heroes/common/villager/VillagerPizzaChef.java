@@ -6,16 +6,16 @@ import com.fiskmods.heroes.common.item.ItemPizza;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.recipe.pizza.Pizza;
 import com.fiskmods.heroes.util.SaveHelper;
-import net.minecraftforge.registries.VillagerRegistry;
-import net.minecraftforge.registries.VillagerRegistry.IVillageTradeHandler;
+import cpw.mods.fml.common.registry.VillagerRegistry;
+import cpw.mods.fml.common.registry.VillagerRegistry.IVillageTradeHandler;
 import java.util.Random;
-import net.minecraft.world.entity.animal.EntityVillager;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.village.MerchantRecipe;
-import net.minecraft.village.MerchantRecipeList;
+import net.minecraft.world.entity.npc.MerchantRecipe;
+import net.minecraft.world.entity.npc.MerchantRecipeList;
 
 public enum VillagerPizzaChef implements IVillageTradeHandler {
    INSTANCE;
@@ -23,7 +23,7 @@ public enum VillagerPizzaChef implements IVillageTradeHandler {
    VillagerPizzaChef() {
    }
 
-   public void manipulateTradesForVillager(EntityVillager villager, MerchantRecipeList recipeList, Random rand) {
+   public void manipulateTradesForVillager(Villager villager, MerchantRecipeList recipeList, Random rand) {
       VillagerRegistry.addEmeraldBuyRecipe(
          villager, recipeList, rand, Item.getItemFromBlock(Blocks.brick_block), SHReflection.adjustProbability(villager, 0.5F), 2, 5
       );
@@ -48,7 +48,7 @@ public enum VillagerPizzaChef implements IVillageTradeHandler {
       }
    }
 
-   public void addPizzaTrade(EntityVillager villager, MerchantRecipeList recipeList, Random rand, int toppings) {
+   public void addPizzaTrade(Villager villager, MerchantRecipeList recipeList, Random rand, int toppings) {
       ItemStack out = ItemPizza.set(new ItemStack(ModBlocks.pizza), Pizza.generate(rand, toppings));
       if (rand.nextInt(3) == 0) {
          String[] astring = new String[]{

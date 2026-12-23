@@ -3,9 +3,9 @@ package com.fiskmods.heroes.client.gui.heropacks;
 import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.common.config.SHClientConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.renderer.OpenGlHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiMarketplaceButton extends GuiButton {
    public GuiMarketplaceButton(int id, int x, int y) {

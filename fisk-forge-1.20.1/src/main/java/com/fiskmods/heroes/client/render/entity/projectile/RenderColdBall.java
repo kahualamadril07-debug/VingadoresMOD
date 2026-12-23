@@ -3,15 +3,15 @@ package com.fiskmods.heroes.client.render.entity.projectile;
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.common.entity.projectile.EntityColdBall;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.Render;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderColdBall extends Render {

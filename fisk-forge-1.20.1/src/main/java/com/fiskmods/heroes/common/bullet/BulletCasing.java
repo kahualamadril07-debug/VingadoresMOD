@@ -2,15 +2,15 @@ package com.fiskmods.heroes.common.bullet;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class BulletCasing extends BulletComponentRegistry.BulletComponent<BulletCasing> implements ProjectileBehavior {
    public static final BulletComponentRegistry<BulletCasing> REGISTRY = new BulletComponentRegistry<>("iron");

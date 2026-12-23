@@ -1,6 +1,6 @@
 package com.fiskmods.fisktag.client.gui.tutorial;
 
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 
 public class TutorialElementTimed extends TutorialElement {
    private final TutorialElement element;

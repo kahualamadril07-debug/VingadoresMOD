@@ -5,13 +5,13 @@ import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.util.SHFormatHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
-import net.minecraft.client.sounds.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiSuitNodeList extends GuiAbstractList<Hero> {
    private final GuiSuitDownload parent;

@@ -2,12 +2,12 @@ package com.fiskmods.heroes.common.interaction;
 
 import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.achievement.SHAchievements;
-import com.fiskmods.heroes.common.network.TargetPoint;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
+import cpw.mods.fml.relauncher.Side;
 import java.util.Locale;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.TileEntitySign;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 
 public class InteractionBatfish extends Interaction {
    public InteractionBatfish() {

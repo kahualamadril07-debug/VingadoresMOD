@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.tileentity;
 
 import com.fiskmods.heroes.common.network.MessageTileTrigger;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;

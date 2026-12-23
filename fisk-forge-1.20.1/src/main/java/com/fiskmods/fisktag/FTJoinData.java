@@ -3,7 +3,7 @@ package com.fiskmods.fisktag;
 import com.fiskmods.fisktag.common.configuration.FTClassData;
 import com.fiskmods.fisktag.common.game.experience.Experience;
 import com.fiskmods.fisktag.common.game.experience.ExperienceImpl;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 

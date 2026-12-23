@@ -7,15 +7,15 @@ import com.fiskmods.heroes.client.render.hero.property.RenderPropSpellcasting;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.spell.Spell;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.sounds.PositionedSoundRecord;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.util.StringUtil;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiSpellMenu extends GuiRadialMenu<Spell> {

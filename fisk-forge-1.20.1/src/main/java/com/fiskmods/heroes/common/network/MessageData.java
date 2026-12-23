@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.data.var.DataContainer;
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SaveHelper;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

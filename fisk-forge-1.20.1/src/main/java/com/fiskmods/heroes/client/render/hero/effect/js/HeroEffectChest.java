@@ -7,10 +7,10 @@ import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectChest extends HeroEffectJS {
    private BodyPart anchor = BodyPart.BODY;

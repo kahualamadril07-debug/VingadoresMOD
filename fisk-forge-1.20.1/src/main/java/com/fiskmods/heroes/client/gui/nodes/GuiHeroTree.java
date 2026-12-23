@@ -9,23 +9,23 @@ import com.fiskmods.heroes.common.network.MessageFabricator;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.components.IProgressMeter;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.IProgressMeter;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Keyboard;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiHeroTree extends Screen implements IProgressMeter, FabricatorColors {
+public class GuiHeroTree extends GuiScreen implements IProgressMeter, FabricatorColors {
    private static String lastOpenedNode;
    private static String lastSearch;
    private static NodeTree.OverviewType lastOverview;

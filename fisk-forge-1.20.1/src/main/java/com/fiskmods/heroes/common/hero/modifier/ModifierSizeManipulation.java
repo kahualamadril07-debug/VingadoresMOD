@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.WorldHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.util.Arrays;
 import java.util.function.IntConsumer;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ModifierSizeManipulation extends Modifier {
    public static final String KEY = "SIZE_MANIPULATION";

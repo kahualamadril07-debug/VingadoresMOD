@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 

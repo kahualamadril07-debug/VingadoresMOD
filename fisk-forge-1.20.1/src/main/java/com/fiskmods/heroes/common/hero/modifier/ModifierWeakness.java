@@ -8,7 +8,7 @@ import java.util.Arrays;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ModifierWeakness extends Modifier {
    public ModifierWeakness() {

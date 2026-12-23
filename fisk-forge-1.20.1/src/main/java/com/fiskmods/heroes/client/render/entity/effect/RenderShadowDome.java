@@ -8,16 +8,16 @@ import com.fiskmods.heroes.client.render.hero.property.RenderPropShadowDome;
 import com.fiskmods.heroes.common.entity.effect.EntityShadowDome;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import net.minecraft.client.renderer.entity.Render;
+import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderShadowDome extends Render {

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.recipe.pizza.PizzaRecipes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.WeightedRandomChestContent;
+import com.fiskmods.heroes.common.compat.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 
 public class ModChestGen {

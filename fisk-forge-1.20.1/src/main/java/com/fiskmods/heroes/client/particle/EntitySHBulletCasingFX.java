@@ -2,15 +2,15 @@ package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.heroes.client.model.ModelBulletCasing;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.EntityFX;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.EntityFX;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class EntitySHBulletCasingFX extends EntityFX {

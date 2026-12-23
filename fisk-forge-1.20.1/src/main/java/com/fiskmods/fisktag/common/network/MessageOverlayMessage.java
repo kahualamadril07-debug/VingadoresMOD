@@ -2,9 +2,9 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.common.proxy.ClientProxyFT;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import com.fiskmods.heroes.common.compat.IChatComponent.Serializer;

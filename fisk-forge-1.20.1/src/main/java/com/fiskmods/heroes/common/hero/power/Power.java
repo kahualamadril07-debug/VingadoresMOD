@@ -10,7 +10,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.UnmodifiableIterator;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -23,7 +23,7 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
    public static final Comparator<Power> COMPARATOR = Comparator.comparing(Power::getLocalizedName).thenComparing(Power::getUnlocalizedName);

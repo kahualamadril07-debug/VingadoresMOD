@@ -3,10 +3,10 @@ package com.fiskmods.heroes.client.render.tile;
 import com.fiskmods.heroes.client.model.tile.ModelPizzaBox;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizzaBox;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderPizzaBox extends TileEntitySpecialRenderer {
    public static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/tiles/pizza_box.png");

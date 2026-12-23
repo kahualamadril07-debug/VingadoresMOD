@@ -10,8 +10,8 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
-import com.fiskmods.heroes.common.network.TargetPoint;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
+import cpw.mods.fml.relauncher.Side;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 

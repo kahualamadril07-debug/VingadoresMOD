@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.arrow;
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import java.util.Random;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererTriple extends ArrowRenderer {
    public final ArrowType tripleType;

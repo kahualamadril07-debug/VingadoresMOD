@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.network.MessageProjectile;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collection;

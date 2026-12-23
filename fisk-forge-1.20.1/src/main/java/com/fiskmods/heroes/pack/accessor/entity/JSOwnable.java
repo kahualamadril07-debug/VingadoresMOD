@@ -2,20 +2,20 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.IEntityOwnable;
+import net.minecraft.world.entity.OwnableEntity;
 
 @Accessor
 public class JSOwnable extends JSEntityGeneric {
    public static final JSOwnable NULL = new JSOwnable.Null();
-   private final IEntityOwnable ownable;
+   private final OwnableEntity ownable;
 
-   protected JSOwnable(IEntityOwnable ownable) {
+   protected JSOwnable(OwnableEntity ownable) {
       super((Entity)ownable);
       this.ownable = ownable;
    }
 
    public static JSOwnable wrap(Entity entity) {
-      return entity instanceof IEntityOwnable ? new JSOwnable((IEntityOwnable)entity) : NULL;
+      return entity instanceof OwnableEntity ? new JSOwnable((OwnableEntity)entity) : NULL;
    }
 
    @Override

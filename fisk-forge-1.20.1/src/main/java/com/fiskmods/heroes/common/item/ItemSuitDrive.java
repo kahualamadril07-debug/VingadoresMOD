@@ -4,9 +4,9 @@ import com.fiskmods.heroes.common.achievement.SHAchievements;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.network.MessageItemTrigger;
 import com.fiskmods.heroes.util.SHFormatHelper;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,13 +14,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDye;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -79,7 +79,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    public void addInformation(ItemStack stack, Player player, List list, boolean advanced) {
       List<String> data = get(stack);
       if (data.isEmpty()) {
-         if (Screen.isShiftKeyDown()) {
+         if (GuiScreen.isShiftKeyDown()) {
             list.add(I18n.format("tooltip.suitDrive.empty", new Object[0]));
             list.addAll(
                Minecraft.getMinecraft()
@@ -91,7 +91,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          } else {
             list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
          }
-      } else if (!Screen.isShiftKeyDown()) {
+      } else if (!GuiScreen.isShiftKeyDown()) {
          list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
       } else {
          int sel = getIndex(stack);

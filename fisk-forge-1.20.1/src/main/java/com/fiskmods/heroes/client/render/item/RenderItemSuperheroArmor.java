@@ -6,12 +6,12 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderItemSuperheroArmor implements IItemRenderer {
    INSTANCE;

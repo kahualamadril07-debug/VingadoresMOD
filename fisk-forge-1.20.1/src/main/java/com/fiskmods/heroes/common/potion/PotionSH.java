@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.potion;
 
 import com.fiskmods.heroes.client.hud.HudElement;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.effect.MobEffect;

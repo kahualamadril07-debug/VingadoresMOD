@@ -19,10 +19,10 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -41,7 +41,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData, MessageHookEntity.IHookingEntity, IPiercingProjectile {
    public static final int STATE = 3;

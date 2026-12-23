@@ -24,7 +24,6 @@ public class MessageOnGround extends AbstractMessage<MessageOnGround> {
       buf.writeInt(this.id & 2147483647 | (this.onGround ? Integer.MIN_VALUE : 0));
    }
 
-   @Override
    public void receive() {
       Entity entity = this.getEntity(Entity.class, this.id);
       if (entity != null) {

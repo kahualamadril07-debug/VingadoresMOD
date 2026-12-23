@@ -4,8 +4,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.locale.Language;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.StringUtil;
 
 public class PizzaPotionEffect implements PizzaEffect {
    public final MobEffect potion;

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.texture.IconTextureMap;
 import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.common.compat.IIcon;

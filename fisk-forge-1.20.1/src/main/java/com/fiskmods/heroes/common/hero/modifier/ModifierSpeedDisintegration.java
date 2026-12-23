@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.util.WeakHashMap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

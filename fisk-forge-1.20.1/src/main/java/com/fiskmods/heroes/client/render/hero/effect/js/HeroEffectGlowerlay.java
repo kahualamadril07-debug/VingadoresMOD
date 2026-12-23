@@ -6,12 +6,12 @@ import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.Render;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.RenderPlayer;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {
    public CachedColor color = new CachedColor();

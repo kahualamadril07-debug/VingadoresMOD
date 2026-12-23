@@ -2,9 +2,9 @@ package com.fiskmods.heroes.common.tileentity;
 
 import com.fiskmods.heroes.util.SHTileHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.Packet;
-import net.minecraft.network.protocol.game.S35PacketUpdateTileEntity;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public abstract class TileEntitySH extends BlockEntity {

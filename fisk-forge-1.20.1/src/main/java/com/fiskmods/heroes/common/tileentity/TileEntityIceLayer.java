@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.TemperatureHelper;
 import java.util.Random;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.LightLayer;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class TileEntityIceLayer extends TileEntitySH {
    public int ticks;

@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.client.pack.json.model;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.model.ModelBox;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.model.PositionTextureVertex;
-import net.minecraft.client.model.TexturedQuad;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.ModelBox;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
+import com.fiskmods.heroes.client.compat.PositionTextureVertex;
+import com.fiskmods.heroes.client.compat.ModelBox;
 import com.fiskmods.heroes.client.compat.Tessellator;
 
 public class Tbl5ModelBox extends ModelBox {

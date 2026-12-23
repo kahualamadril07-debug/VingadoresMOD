@@ -4,13 +4,13 @@ import com.fiskmods.heroes.client.render.arrow.ArrowRenderer;
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.entity.Render;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderTrickArrow extends Render {

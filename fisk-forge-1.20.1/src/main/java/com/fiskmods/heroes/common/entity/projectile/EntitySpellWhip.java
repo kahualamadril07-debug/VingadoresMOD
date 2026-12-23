@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate;
 import com.fiskmods.heroes.common.hero.power.prop.WhipDamage;
 import com.fiskmods.heroes.common.network.MessageHookEntity;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.entity.Entity;

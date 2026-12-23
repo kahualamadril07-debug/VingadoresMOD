@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.Triple;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import javax.script.ScriptException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -37,7 +37,7 @@ import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class WeaponRenderer implements ResourceMap.Provider {
    public static final Map<String, WeaponRenderer> REGISTRY = new HashMap<>();

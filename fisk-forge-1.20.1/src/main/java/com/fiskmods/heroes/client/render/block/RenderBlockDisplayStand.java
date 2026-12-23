@@ -3,19 +3,19 @@ package com.fiskmods.heroes.client.render.block;
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.common.BlockStack;
 import com.fiskmods.heroes.common.block.BlockDisplayStand;
-import net.minecraftforge.fml.client.registry.ISimpleBlockRenderingHandler;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.RenderBlocks;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.BlockGetter;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderBlockDisplayStand implements ISimpleBlockRenderingHandler {
    INSTANCE;

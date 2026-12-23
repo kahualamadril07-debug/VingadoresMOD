@@ -18,25 +18,25 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.LocalPlayer;
-import net.minecraft.client.model.HumanoidModel;
-import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.client.player.LocalPlayer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.texture.TextureUtil;
+import com.fiskmods.heroes.client.compat.Render;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
-import org.lwjgl.opengl.GL11;
+import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderWebRope extends Render {

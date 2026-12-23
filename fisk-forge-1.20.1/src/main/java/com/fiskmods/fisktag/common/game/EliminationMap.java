@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.common.network.FTNetworkManager;
 import com.fiskmods.fisktag.common.network.MessageSyncEliminations;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.Collection;
 import java.util.Objects;

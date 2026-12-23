@@ -4,9 +4,9 @@ import com.fiskmods.heroes.client.gui.GuiOverlay;
 import com.fiskmods.heroes.common.fabricator.Condition;
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.common.fabricator.FabricatorRegistry;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 
 public class MessageCompleteObjective extends AbstractMessage<MessageCompleteObjective> {

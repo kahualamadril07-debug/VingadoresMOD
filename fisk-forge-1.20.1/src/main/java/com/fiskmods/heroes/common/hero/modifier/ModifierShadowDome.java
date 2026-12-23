@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 

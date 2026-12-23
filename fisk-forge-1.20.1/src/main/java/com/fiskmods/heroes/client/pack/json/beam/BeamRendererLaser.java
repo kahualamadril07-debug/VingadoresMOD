@@ -11,7 +11,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class BeamRendererLaser implements IBeamRenderer {
    private static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/entity/beam.png");

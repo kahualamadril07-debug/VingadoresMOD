@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.entity.player.DisplayEntity;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -32,7 +32,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,7 +40,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroRenderer implements ResourceMap.Provider {
    public static final Map<String, HeroRenderer> REGISTRY = new HashMap<>();

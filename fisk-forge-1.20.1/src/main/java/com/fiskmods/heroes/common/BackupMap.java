@@ -52,7 +52,6 @@ public class BackupMap<K, V> extends HashMap<K, V> {
       }
    }
 
-   @Override
    public final void clear() {
       this.clearInternal();
       if (this.backupMap != null) {
@@ -65,7 +64,6 @@ public class BackupMap<K, V> extends HashMap<K, V> {
       super.clear();
    }
 
-   @Override
    public Object clone() {
       return new BackupMap<>(this);
    }

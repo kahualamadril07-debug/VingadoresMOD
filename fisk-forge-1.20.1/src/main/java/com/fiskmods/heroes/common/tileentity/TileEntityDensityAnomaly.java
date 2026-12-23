@@ -11,21 +11,21 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockLiquid;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.EntityFallingBlock;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.inventory.ISidedInventory;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
-public class TileEntityDensityAnomaly extends TileEntityContainer implements ISidedInventory {
+public class TileEntityDensityAnomaly extends TileEntityContainer implements WorldlyContainer {
    private List<DimensionalCoords> blocks;
    public int radius;
    public float gravity;
@@ -163,7 +163,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements ISi
                            if (block != Blocks.air
                               && (
                                  block.getBlockHardness(this.worldObj, this.xCoord + i, this.yCoord + j, this.zCoord + k) >= 0.0F
-                                    || block instanceof BlockLiquid
+                                    || block instanceof LiquidBlock
                               )) {
                               this.blocks.add(new DimensionalCoords(this.xCoord + i, this.yCoord + j, this.zCoord + k, 0));
                            }

@@ -2,17 +2,17 @@ package com.fiskmods.heroes.common.arrowtype;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemPotion;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffectInstance;
 import com.fiskmods.heroes.common.compat.IIcon;
@@ -69,8 +69,8 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
    }
 
    @Override
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.drink;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.drink;
    }
 
    @Override

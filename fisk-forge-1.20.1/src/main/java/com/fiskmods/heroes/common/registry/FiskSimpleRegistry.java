@@ -45,7 +45,6 @@ public class FiskSimpleRegistry<T extends FiskRegistryEntry<T>> extends SimpleRe
       this.registerAll(this.defaultDomain, c, type);
    }
 
-   @Override
    public void putObject(String key, T value) {
       key = this.namespace(key);
       if (this.defaultKey != null && key.equals(this.defaultKey)) {
@@ -56,7 +55,6 @@ public class FiskSimpleRegistry<T extends FiskRegistryEntry<T>> extends SimpleRe
       super.putObject(key, value);
    }
 
-   @Override
    public T getObject(String key) {
       return this.castDefault(super.getObject(this.namespace(key)));
    }
@@ -65,12 +63,10 @@ public class FiskSimpleRegistry<T extends FiskRegistryEntry<T>> extends SimpleRe
       return this.nameLookup.get(value);
    }
 
-   @Override
    public boolean containsKey(String key) {
       return super.containsKey(this.namespace(key));
    }
 
-   @Override
    public Iterator<T> iterator() {
       return this.registryObjects.values().iterator();
    }

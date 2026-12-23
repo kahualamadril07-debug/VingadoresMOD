@@ -37,7 +37,6 @@ public class SimpleRegistryBase<K, V> implements Iterable<V> {
       return this.registryObjects.size();
    }
 
-   @Override
    public Iterator<V> iterator() {
       return this.registryObjects.values().iterator();
    }

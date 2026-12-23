@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.item;
 
-import net.minecraft.world.item.ItemPickaxe;
-import net.minecraft.world.item.ItemSpade;
-import net.minecraft.world.item.Item.ToolMaterial;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.Tier;
 
 public abstract class ItemToolSH {
    public ItemToolSH() {

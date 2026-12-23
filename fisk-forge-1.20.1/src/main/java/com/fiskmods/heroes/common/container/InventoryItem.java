@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.util.FiskServerUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
-import net.minecraft.crash.CrashReport;
-import net.minecraft.crash.CrashReportCategory;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import net.minecraft.CrashReport;
+import net.minecraft.CrashReportCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.util.ReportedException;
+import net.minecraft.ReportedException;
 
 public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
    public final Player thePlayer;

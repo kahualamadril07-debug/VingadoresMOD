@@ -8,15 +8,15 @@ import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.AbstractContainerMenu;
-import net.minecraft.world.inventory.InventoryCraftResult;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> {
    public static final int OUTPUT = 0;
-   public InventoryCrafting craftMatrix = new InventoryCrafting(this, 1, 3);
+   public CraftingContainer craftMatrix = new CraftingContainer(this, 1, 3);
    public Container craftResult = new InventoryCraftResult();
 
    public ContainerBulletPress(InventoryPlayer inventoryPlayer, TileEntityBulletPress tile) {

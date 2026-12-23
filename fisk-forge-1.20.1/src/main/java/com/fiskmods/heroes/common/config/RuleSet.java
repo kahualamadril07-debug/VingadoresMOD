@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.config;
 import com.fiskmods.heroes.common.network.MessageSyncRules;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SaveHelper;
-import com.fiskmods.heroes.common.compat.FMLCommonHandler;
+import cpw.mods.fml.common.FMLCommonHandler;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Map.Entry;
-import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
 

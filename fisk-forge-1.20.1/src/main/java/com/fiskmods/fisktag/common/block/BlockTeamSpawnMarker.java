@@ -2,10 +2,10 @@ package com.fiskmods.fisktag.common.block;
 
 import com.fiskmods.fisktag.client.render.block.RenderBlockTeamSpawnMarker;
 import com.fiskmods.fisktag.common.game.SpawnTeam;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import javax.annotation.Nonnull;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
-public class BlockTeamSpawnMarker extends BlockDirectional implements IMarkerBlock {
+public class BlockTeamSpawnMarker extends HorizontalDirectionalBlock implements IMarkerBlock {
    private static final int[] ROTATION_MATRIX = new int[]{2, 5, 3, 4};
    @SideOnly(Side.CLIENT)
    private IIcon iconSide;

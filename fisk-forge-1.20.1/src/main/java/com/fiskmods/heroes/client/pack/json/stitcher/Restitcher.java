@@ -12,7 +12,7 @@ import java.util.Set;
 import javax.imageio.ImageIO;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.client.resources.language.data.IMetadataSection;
+import net.minecraft.server.packs.resources.data.IMetadataSection;
 import net.minecraft.resources.ResourceLocation;
 
 public class Restitcher {

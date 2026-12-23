@@ -16,7 +16,7 @@ import java.io.IOException;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class ImpactExplosion implements Impact {
    private float radius = 5.0F;

@@ -3,11 +3,11 @@ package com.fiskmods.heroes.client.model;
 import com.fiskmods.heroes.client.WingPair;
 import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraft.client.model.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBase;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ModelFalconWings extends ModelBase {
    public static final int SEGS = 8;

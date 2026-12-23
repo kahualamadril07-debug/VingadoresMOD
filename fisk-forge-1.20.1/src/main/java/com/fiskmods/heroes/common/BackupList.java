@@ -46,7 +46,6 @@ public class BackupList<T> extends ArrayList<T> {
       }
    }
 
-   @Override
    public void clear() {
       super.clear();
       if (this.backupList != null) {
@@ -54,7 +53,6 @@ public class BackupList<T> extends ArrayList<T> {
       }
    }
 
-   @Override
    public Object clone() {
       return new BackupList<>(this);
    }

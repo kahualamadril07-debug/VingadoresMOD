@@ -6,7 +6,7 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.world.GrenadeExplosion;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class EntityGrenade extends ThrowableProjectile implements IEntityAdditionalSpawnData {
    private DamageProfile damageProfile = DamageProfiles.GRENADE;

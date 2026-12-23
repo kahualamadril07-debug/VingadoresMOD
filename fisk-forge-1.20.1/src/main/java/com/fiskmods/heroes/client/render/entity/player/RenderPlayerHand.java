@@ -15,12 +15,12 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
+import com.fiskmods.heroes.client.compat.RenderPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderPlayerHand {
    public static final List<Runnable>[] RENDER_QUEUE = new ArrayList[2];

@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.util.FiskMath;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;

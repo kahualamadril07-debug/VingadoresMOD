@@ -13,7 +13,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
-import com.fiskmods.heroes.common.registry.IntIdentityMap;
+import net.minecraft.core.IdMapper;
 
 public class DataRegistry extends FiskRegistryNumerical<DataVar<?>> implements IRestorableRegistry {
    private final DataBackupMap dataMap = new DataBackupMap();

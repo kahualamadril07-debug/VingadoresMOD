@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.arrowtype;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -32,7 +32,7 @@ public class ArrowTypeCarrot<T extends EntityTrickArrow> extends ArrowType<T> {
    }
 
    @Override
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.eat;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.eat;
    }
 }

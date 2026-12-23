@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.gui.heropacks;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.I18n;
 

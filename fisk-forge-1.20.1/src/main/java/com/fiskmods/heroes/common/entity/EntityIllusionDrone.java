@@ -7,22 +7,22 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.world.sfx.SFXBulletImpact;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IEntityOwnable;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.monster.IMob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.Level;
 
-public class EntityIllusionDrone extends FlyingMob implements IMob, IEntityOwnable, IEntityAdditionalSpawnData, INonBreathing {
+public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEntity, IEntityAdditionalSpawnData, INonBreathing {
    private final EntityContainer<LivingEntity> targetContainer = new EntityContainer(LivingEntity.class, this);
    private DamageProfile damageProfile = DamageProfiles.ILLUSION_DRONE;
    private LivingEntity ownerEntity;

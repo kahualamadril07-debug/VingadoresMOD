@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import org.apache.commons.io.IOUtils;
 
 public class HeroPackInfo extends AbstractHeroPackInfo {

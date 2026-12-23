@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementSpellSequence extends HudElement {
    private static KeySequence.Sequencer sequencer;

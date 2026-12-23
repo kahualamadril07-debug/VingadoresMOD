@@ -4,10 +4,10 @@ import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraft.commands.IEntitySelector;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,7 +28,7 @@ public class ModifierFireWeakness extends Modifier {
             flag = entity.worldObj.func_147470_e(aabb);
             if (!flag) {
                for (Entity target : entity.worldObj.selectEntitiesWithinAABB(Entity.class, aabb, IEntitySelector.selectAnything)) {
-                  if (target.isBurning() && !(target instanceof EntityHanging)) {
+                  if (target.isBurning() && !(target instanceof HangingEntity)) {
                      flag = true;
                      break;
                   }

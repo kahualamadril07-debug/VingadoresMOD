@@ -10,14 +10,14 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraftforge.fml.common.Optional.Interface;
-import net.minecraftforge.fml.common.Optional.InterfaceList;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.Optional.Interface;
+import cpw.mods.fml.common.Optional.InterfaceList;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import mods.battlegear2.api.IAllowItem;
 import mods.battlegear2.api.IOffhandWield;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @InterfaceList(
    {

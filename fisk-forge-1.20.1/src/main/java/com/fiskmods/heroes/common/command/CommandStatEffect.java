@@ -3,10 +3,10 @@ package com.fiskmods.heroes.common.command;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import java.util.List;
-import net.minecraft.commands.CommandException;
+import com.fiskmods.heroes.common.command.CommandException;
 import com.fiskmods.heroes.common.compat.ICommandSender;
-import net.minecraft.commands.NumberInvalidException;
-import net.minecraft.commands.WrongUsageException;
+import com.fiskmods.heroes.common.command.NumberInvalidException;
+import com.fiskmods.heroes.common.command.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 

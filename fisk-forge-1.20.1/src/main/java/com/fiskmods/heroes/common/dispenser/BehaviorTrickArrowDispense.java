@@ -1,13 +1,13 @@
 package com.fiskmods.heroes.common.dispenser;
 
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
-import net.minecraft.world.level.block.BlockDispenser;
-import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
-import net.minecraft.dispenser.IBehaviorDispenseItem;
-import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.dispenser.IPosition;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.IBehaviorDispenseItem;
+import net.minecraft.core.BlockSource;
+import net.minecraft.core.Position;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.Direction;
+import net.minecraft.util.Direction;
 
 public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    public BehaviorTrickArrowDispense() {
@@ -16,7 +16,7 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    public final ItemStack dispense(IBlockSource source, ItemStack stack) {
       ItemStack stack1 = this.dispenseStack(source, stack);
       this.playDispenseSound(source, stack);
-      this.spawnDispenseParticles(source, BlockDispenser.getFacingDirection(source.getBlockMetadata()));
+      this.spawnDispenseParticles(source, DispenserBlock.getFacingDirection(source.getBlockMetadata()));
       return stack1;
    }
 
@@ -30,12 +30,12 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
 
    public ItemStack dispenseStack(IBlockSource source, ItemStack stack) {
       ArrowType type = ArrowType.getArrowById(stack.getMetadata());
-      IPosition pos = BlockDispenser.getIPositionFromBlockSource(source);
+      IPosition pos = DispenserBlock.getIPositionFromBlockSource(source);
       if (type.canDispense(source, stack)) {
          type.shoot(source.getWorld(), null, source, null, stack.splitStack(1), 0.0F);
          return stack;
       } else {
-         Direction facing = BlockDispenser.getFacingDirection(source.getBlockMetadata());
+         Direction facing = DispenserBlock.getFacingDirection(source.getBlockMetadata());
          BehaviorDefaultDispenseItem.doDispense(source.getWorld(), stack.splitStack(1), 6, facing, pos);
          return stack;
       }

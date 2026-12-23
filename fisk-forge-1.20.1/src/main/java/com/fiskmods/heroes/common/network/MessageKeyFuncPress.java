@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.player.Player;

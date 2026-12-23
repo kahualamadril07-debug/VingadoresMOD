@@ -1,13 +1,13 @@
 package com.fiskmods.heroes.client.render.entity;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.RenderBiped;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderIronMan extends RenderBiped {

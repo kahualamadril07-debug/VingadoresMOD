@@ -1,17 +1,17 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.config.SHConfig;
-import net.minecraftforge.fml.client.config.GuiConfig;
-import net.minecraftforge.fml.client.config.IConfigElement;
-import net.minecraftforge.fml.client.config.DummyConfigElement.DummyCategoryElement;
+import cpw.mods.fml.client.config.GuiConfig;
+import cpw.mods.fml.client.config.IConfigElement;
+import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import net.minecraftforge.common.config.ConfigElement;
 
 public class GuiSHModConfig extends GuiConfig {
-   public GuiSHModConfig(Screen parent) {
+   public GuiSHModConfig(GuiScreen parent) {
       super(parent, getConfigElements(), "fiskheroes", false, false, "Fisk's Superheroes Configuration");
    }
 

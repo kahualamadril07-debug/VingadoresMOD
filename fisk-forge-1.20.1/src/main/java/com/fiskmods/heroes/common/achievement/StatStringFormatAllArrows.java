@@ -2,12 +2,12 @@ package com.fiskmods.heroes.common.achievement;
 
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.data.type.DataManager;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.stats.IStatStringFormat;
+import net.minecraft.stats.StatFormatter;
 import net.minecraft.util.Mth;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 @SideOnly(Side.CLIENT)
 public enum StatStringFormatAllArrows implements IStatStringFormat {

@@ -3,11 +3,11 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 import com.fiskmods.heroes.util.FiskMath;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class TutorialElementText extends TutorialElement {
    private final Supplier<IChatComponent> text;

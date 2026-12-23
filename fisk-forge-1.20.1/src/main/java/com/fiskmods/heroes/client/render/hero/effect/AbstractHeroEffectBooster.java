@@ -13,7 +13,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiConsumer;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;

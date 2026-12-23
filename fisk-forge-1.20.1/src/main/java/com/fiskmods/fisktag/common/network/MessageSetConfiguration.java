@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 
 public class MessageSetConfiguration extends AbstractMessage<MessageSetConfiguration> {

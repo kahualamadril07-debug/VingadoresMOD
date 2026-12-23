@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.common.event.TickrateHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.ITickableSound;
-import net.minecraft.client.sounds.ISound.AttenuationType;
+import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
 import net.minecraft.resources.ResourceLocation;
 
 public class PositionedSoundSarcastic extends SoundSH implements ITickableSound {

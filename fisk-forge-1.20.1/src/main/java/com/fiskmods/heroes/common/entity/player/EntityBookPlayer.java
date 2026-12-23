@@ -7,10 +7,10 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.SHHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.RemotePlayer;
+import net.minecraft.client.player.RemotePlayer;
 
 @SideOnly(Side.CLIENT)
 public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity, DisplayEntity {

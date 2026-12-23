@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.render.arrow;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererItemBall extends ArrowRenderer {
    public final ItemStack itemType;

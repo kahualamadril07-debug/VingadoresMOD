@@ -3,13 +3,13 @@ package com.fiskmods.heroes.client.render.block;
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.common.block.BlockDensityAnomaly;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.client.registry.ISimpleBlockRenderingHandler;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.RenderBlocks;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.BlockGetter;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderBlockDensityAnomaly implements ISimpleBlockRenderingHandler {
    INSTANCE;

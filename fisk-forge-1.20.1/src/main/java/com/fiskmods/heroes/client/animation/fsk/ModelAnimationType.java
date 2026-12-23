@@ -9,9 +9,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public abstract class ModelAnimationType<T extends ModelBase> implements AnimationType<T> {
    private static final Pattern PATTERN = Pattern.compile("(.+)_(rot|pos)([X-Z])");

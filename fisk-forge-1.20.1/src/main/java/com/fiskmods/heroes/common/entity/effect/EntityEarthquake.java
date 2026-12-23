@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.commands.IEntitySelector;
+import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;

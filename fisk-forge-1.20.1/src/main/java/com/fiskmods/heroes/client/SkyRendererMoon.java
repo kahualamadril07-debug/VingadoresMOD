@@ -4,12 +4,12 @@ import com.fiskmods.heroes.common.world.WorldProviderMoon;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.GLAllocation;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.GLAllocation;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.IRenderHandler;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class SkyRendererMoon extends IRenderHandler {
    private static final ResourceLocation locationMoonPhasesPng = new ResourceLocation("textures/environment/moon_phases.png");

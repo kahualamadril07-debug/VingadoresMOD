@@ -8,19 +8,19 @@ import com.fiskmods.heroes.common.network.MessageEquipment;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Collections;
 import java.util.Iterator;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {

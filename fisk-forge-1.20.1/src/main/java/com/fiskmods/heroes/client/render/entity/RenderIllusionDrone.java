@@ -5,14 +5,14 @@ import com.fiskmods.heroes.client.model.entity.ModelIllusionDrone;
 import com.fiskmods.heroes.common.entity.EntityIllusionDrone;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.entity.MobRenderer;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderLiving;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderIllusionDrone extends RenderLiving {

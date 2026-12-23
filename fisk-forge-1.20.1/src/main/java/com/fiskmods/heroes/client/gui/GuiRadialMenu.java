@@ -2,20 +2,20 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.common.util.concurrent.Runnables;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.util.vector.Vector2f;
+import com.fiskmods.heroes.client.compat.GL11;
+import com.fiskmods.heroes.client.compat.util.vector.Vector2f;
 
 @SideOnly(Side.CLIENT)
-public abstract class GuiRadialMenu<T> extends Screen {
+public abstract class GuiRadialMenu<T> extends GuiScreen {
    public final List<GuiRadialMenu<T>.RadialEntry> slots = new ArrayList<>();
    protected GuiRadialMenu<T>.RadialEntry slotSelected;
    protected float innerRadius;

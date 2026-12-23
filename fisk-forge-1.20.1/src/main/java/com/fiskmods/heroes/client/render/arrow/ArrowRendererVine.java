@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.client.render.arrow;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
-import net.minecraft.client.model.ModelLeashKnot;
+import com.fiskmods.heroes.client.compat.ModelBase;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererVine extends ArrowRendererGrapplingHook {
    private ResourceLocation textureKnot = new ResourceLocation("fiskheroes", "textures/models/vine_knot.png");

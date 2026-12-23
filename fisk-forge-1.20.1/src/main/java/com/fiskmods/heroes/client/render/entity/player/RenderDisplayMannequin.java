@@ -4,27 +4,27 @@ import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
 import com.fiskmods.heroes.client.texture.TextureHelper;
 import com.fiskmods.heroes.common.entity.player.EntityDisplayStandBaseClient;
 import com.mojang.authlib.GameProfile;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
+import net.minecraft.client.player.AbstractClientPlayer;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
+import com.fiskmods.heroes.client.compat.RenderPlayer;
+import net.minecraft.client.renderer.blockentity.TileEntitySkullRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NBTUtil;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
@@ -34,7 +34,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent.Pre;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderDisplayMannequin extends RenderPlayer {
@@ -194,7 +194,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             GL11.glPushMatrix();
             this.modelBipedMain.bipedRightArm.postRender(0.0625F);
             GL11.glTranslatef(-0.0625F, 0.4375F, 0.0625F);
-            EnumAction action = null;
+            UseAnim action = null;
             if (entity.getItemInUseCount() > 0) {
                action = heldItem.getItemUseAction();
             }
@@ -219,7 +219,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
                      GL11.glTranslatef(0.0F, -0.125F, 0.0F);
                   }
 
-                  if (entity.getItemInUseCount() > 0 && action == EnumAction.block) {
+                  if (entity.getItemInUseCount() > 0 && action == UseAnim.block) {
                      GL11.glTranslatef(0.05F, 0.0F, -0.1F);
                      GL11.glRotatef(-50.0F, 0.0F, 1.0F, 0.0F);
                      GL11.glRotatef(-10.0F, 1.0F, 0.0F, 0.0F);

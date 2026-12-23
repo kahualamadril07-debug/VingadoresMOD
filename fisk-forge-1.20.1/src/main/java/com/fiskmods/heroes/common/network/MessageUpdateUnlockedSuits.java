@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.fabricator.FabricatorData;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashSet;
 import java.util.Set;

@@ -7,9 +7,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
-public class WorldGenCrater extends WorldGenerator {
+public class WorldGenCrater extends Feature {
    private Block blockToGenerate;
 
    public WorldGenCrater(Block block) {

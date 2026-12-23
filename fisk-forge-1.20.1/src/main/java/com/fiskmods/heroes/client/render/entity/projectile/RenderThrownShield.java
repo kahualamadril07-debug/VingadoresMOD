@@ -5,12 +5,12 @@ import com.fiskmods.heroes.client.render.item.weapon.LiveryRenderer;
 import com.fiskmods.heroes.client.render.item.weapon.RenderItemCapsShield;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrownShield;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.entity.Render;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderThrownShield extends Render {

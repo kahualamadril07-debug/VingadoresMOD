@@ -18,22 +18,22 @@ import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.sfx.SFXGunShoot;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon, IProjectileWeapon, IGun, IAnimatedItem {
    protected final Rule<Integer> ammo;
@@ -178,7 +178,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       if (ammo > 0 && type != null) {
          ItemStack stack1 = type.create();
          String s1 = stack1.getDisplayName() + EnumChatFormatting.GRAY;
-         boolean flag1 = Screen.isShiftKeyDown();
+         boolean flag1 = GuiScreen.isShiftKeyDown();
          list.add(I18n.format("tooltip.gun.ammo.full", new Object[]{s, this.getMaxAmmo(stack), EnumChatFormatting.RESET + s1}));
          if (flag1) {
             stack1.getItem().addInformation(stack1, player, list, flag);

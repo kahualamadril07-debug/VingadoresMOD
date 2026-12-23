@@ -12,7 +12,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +21,7 @@ import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderPropForcefield extends AbstractRenderPropColor {
    private static final Map<Integer, ModelSphere> MODELS = new HashMap<>();

@@ -1,7 +1,7 @@
 package com.fiskmods.heroes;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -10,31 +10,31 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiMainMenu;
-import net.minecraft.client.gui.components.GuiMultiplayer;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.ScreenAddServer;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
-import net.minecraft.client.gui.components.inventory.GuiContainerCreative;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.renderer.EntityRenderer;
-import net.minecraft.client.renderer.RenderGlobal;
+import com.fiskmods.heroes.client.compat.EntityRenderer;
+import net.minecraft.client.renderer.LevelRenderer;
 import com.fiskmods.heroes.client.compat.WorldRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.client.renderer.entity.RendererLivingEntity;
+import com.fiskmods.heroes.client.compat.RenderPlayer;
+import com.fiskmods.heroes.client.compat.RenderLiving;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.resources.language.SimpleReloadableResourceManager;
+import com.fiskmods.heroes.client.compat.TextureMap;
+import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.animal.EntityVillager;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.effect.PotionHelper;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 
 public class SHReflection {
@@ -72,7 +72,7 @@ public class SHReflection {
    private static SHReflection.GenericMethod<Entity, Boolean> canTriggerWalkingMethod;
    private static SHReflection.GenericMethod<Creeper, Void> creeperExplodeMethod;
    private static SHReflection.GenericMethod<ThrowableProjectile, Void> throwableImpactMethod;
-   private static SHReflection.GenericMethod<EntityVillager, Float> villagerProbabilityMethod;
+   private static SHReflection.GenericMethod<Villager, Float> villagerProbabilityMethod;
    public static SHReflection.GenericField<Entity, Integer> nextStepDistanceField;
    public static SHReflection.GenericField<ListTag, List> tagListField;
    public static SHReflection.GenericField<AbstractArrow, Boolean> inGroundField;
@@ -91,7 +91,7 @@ public class SHReflection {
          .with(LivingEntity.class, double.class, double.class, double.class, String.class, float.class, double.class)
          .find("func_96449_a");
       clearResourcesMethod = SHReflection.MethodBuilder.in(SimpleReloadableResourceManager.class, void.class).with().find("func_110543_a", "clearResources");
-      drawHoveringTextMethod = SHReflection.MethodBuilder.in(Screen.class, void.class).with(List.class, int.class, int.class).find("func_146283_a");
+      drawHoveringTextMethod = SHReflection.MethodBuilder.in(GuiScreen.class, void.class).with(List.class, int.class, int.class).find("func_146283_a");
       rotateCorpseMethod = SHReflection.MethodBuilder.in(RendererLivingEntity.class, void.class)
          .with(LivingEntity.class, float.class, float.class, float.class)
          .find("func_77043_a", "rotateCorpse");
@@ -99,7 +99,7 @@ public class SHReflection {
          .with(CreativeModeTab.class)
          .find("func_147050_b", "setCurrentCreativeTab");
       splashTextField = new SHReflection.GenericField<>(GuiMainMenu.class, String.class, "field_73975_c", "splashText");
-      buttonListField = new SHReflection.GenericField<>(Screen.class, List.class, "field_146292_n", "buttonList");
+      buttonListField = new SHReflection.GenericField<>(GuiScreen.class, List.class, "field_146292_n", "buttonList");
       xSizeField = new SHReflection.GenericField<>(GuiContainer.class, int.class, "field_146999_f", "xSize");
       guiLeftField = new SHReflection.GenericField<>(GuiContainer.class, int.class, "field_147003_i", "guiLeft");
       guiTopField = new SHReflection.GenericField<>(GuiContainer.class, int.class, "field_147009_r", "guiTop");
@@ -137,7 +137,7 @@ public class SHReflection {
       throwableImpactMethod = SHReflection.MethodBuilder.in(ThrowableProjectile.class, void.class)
          .with(MovingObjectPosition.class)
          .find("func_70184_a", "onImpact");
-      villagerProbabilityMethod = SHReflection.MethodBuilder.in(EntityVillager.class, float.class).with(float.class).find("func_82188_j", "adjustProbability");
+      villagerProbabilityMethod = SHReflection.MethodBuilder.in(Villager.class, float.class).with(float.class).find("func_82188_j", "adjustProbability");
       nextStepDistanceField = new SHReflection.GenericField<>(Entity.class, int.class, "field_70150_b", "nextStepDistance");
       tagListField = new SHReflection.GenericField<>(ListTag.class, List.class, "field_74747_a", "tagList");
       inGroundField = new SHReflection.GenericField<>(AbstractArrow.class, boolean.class, "field_70254_i", "inGround");
@@ -165,7 +165,7 @@ public class SHReflection {
    }
 
    @SideOnly(Side.CLIENT)
-   public static void drawHoveringText(Screen instance, List list, int mouseX, int mouseY) {
+   public static void drawHoveringText(GuiScreen instance, List list, int mouseX, int mouseY) {
       drawHoveringTextMethod.invoke(instance, list, mouseX, mouseY);
    }
 
@@ -194,7 +194,7 @@ public class SHReflection {
       throwableImpactMethod.invoke(instance, mop);
    }
 
-   public static float adjustProbability(EntityVillager instance, float f) {
+   public static float adjustProbability(Villager instance, float f) {
       return villagerProbabilityMethod.invoke(instance, f);
    }
 

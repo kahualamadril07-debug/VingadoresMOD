@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model.tile;
 
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelMannequin extends HumanoidModel {
    public ModelMannequin(float f, boolean mirror) {

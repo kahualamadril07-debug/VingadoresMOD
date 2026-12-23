@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.animation.fsk;
 
 import java.util.function.BiConsumer;
-import net.minecraft.client.model.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBase;
 
 public interface IAnimation<T> {
    void init(String[] var1);

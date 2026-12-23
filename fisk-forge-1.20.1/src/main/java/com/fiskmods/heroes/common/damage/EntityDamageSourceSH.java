@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.EntityDamageSource;
+import net.minecraft.world.damagesource.EntityDamageSource;
 
 public class EntityDamageSourceSH extends EntityDamageSource implements IExtendedDamage<EntityDamageSourceSH> {
    private ExtendedDamage extendedDamage = new ExtendedDamage();

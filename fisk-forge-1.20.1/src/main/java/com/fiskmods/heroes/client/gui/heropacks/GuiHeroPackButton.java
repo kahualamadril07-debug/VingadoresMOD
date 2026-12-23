@@ -2,10 +2,10 @@ package com.fiskmods.heroes.client.gui.heropacks;
 
 import com.fiskmods.heroes.client.hud.HudElement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.common.compat.I18n;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiHeroPackButton extends GuiButton {
    public GuiHeroPackButton(int x, int y) {

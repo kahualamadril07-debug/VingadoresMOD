@@ -2,10 +2,10 @@ package com.fiskmods.heroes.client.model.entity;
 
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.client.model.EffectModelRenderer;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ModelIllusionDrone extends ModelBase {
    public ModelRenderer lHalf1;

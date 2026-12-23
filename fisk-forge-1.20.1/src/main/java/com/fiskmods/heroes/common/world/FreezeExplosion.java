@@ -22,9 +22,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.item.enchantment.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.EntityTNTPrimed;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
@@ -34,7 +34,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class FreezeExplosion {
    private final Random rand = new Random();
@@ -131,7 +131,7 @@ public class FreezeExplosion {
                double density = this.worldObj.getBlockDensity(vec3, entity.boundingBox);
                double d11 = (1.0 - dist) * density;
                if (this.damageProfile != null) {
-                  if (!(entity instanceof EntityHanging)) {
+                  if (!(entity instanceof HangingEntity)) {
                      this.damageProfile
                         .apply(
                            entity,
@@ -218,7 +218,7 @@ public class FreezeExplosion {
                Block block1 = this.worldObj.getBlock(x1, y1, z1);
                AABB aabb = AABB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1);
                List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(null, aabb);
-               if (list.isEmpty() || list.stream().noneMatch(EntityHanging.class::isInstance)) {
+               if (list.isEmpty() || list.stream().noneMatch(HangingEntity.class::isInstance)) {
                   if (block != Blocks.water && block != Blocks.flowing_water) {
                      if (block == ModBlocks.iceLayer
                         || block1 != ModBlocks.iceLayer

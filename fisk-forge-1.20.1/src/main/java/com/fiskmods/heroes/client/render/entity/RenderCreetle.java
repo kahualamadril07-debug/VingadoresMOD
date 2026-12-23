@@ -4,12 +4,12 @@ import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.client.model.entity.ModelCreetle;
 import com.fiskmods.heroes.common.entity.EntityCreetle;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.entity.MobRenderer;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
+import com.fiskmods.heroes.client.compat.RenderLiving;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
@@ -21,7 +21,7 @@ import com.fiskmods.heroes.common.compat.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderCreetle extends RenderLiving {

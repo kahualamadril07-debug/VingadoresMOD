@@ -3,17 +3,17 @@ package com.fiskmods.heroes.common.recipe;
 import com.fiskmods.heroes.common.arrowtype.ArrowTypeManager;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.InventoryCrafting;
-import net.minecraft.world.item.ItemPotion;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesVialArrow implements IRecipe {
+public class RecipesVialArrow implements Recipe {
    public RecipesVialArrow() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       int arrow = 0;
       int potion = 0;
 
@@ -35,7 +35,7 @@ public class RecipesVialArrow implements IRecipe {
       return arrow == 1 && potion == 1;
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       ItemStack arrow = null;
       ItemStack potion = null;
 

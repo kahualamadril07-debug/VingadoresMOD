@@ -10,12 +10,12 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.nio.Buffer;
 import java.nio.DoubleBuffer;
 import java.util.Random;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.util.Mth;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.BufferUtils;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDisplayHologram extends TileEntitySpecialRenderer {
    private final Random rand = new Random();

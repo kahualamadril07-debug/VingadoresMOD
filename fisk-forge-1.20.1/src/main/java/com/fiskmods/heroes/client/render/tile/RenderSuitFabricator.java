@@ -12,17 +12,17 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.nio.Buffer;
 import java.nio.DoubleBuffer;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.BufferUtils;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderSuitFabricator extends TileEntitySpecialRenderer {
    private static final ResourceLocation[] TEXTURE = new ResourceLocation[2];
@@ -42,7 +42,7 @@ public class RenderSuitFabricator extends TileEntitySpecialRenderer {
          GL11.glPushMatrix();
          GL11.glTranslatef((float)x + 0.5F, (float)y + 0.5F, (float)z + 0.5F);
          GL11.glScalef(1.0F, -1.0F, -1.0F);
-         GL11.glRotatef(BlockDirectional.getDirection(metadata) * 90 + 180, 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef(HorizontalDirectionalBlock.getDirection(metadata) * 90 + 180, 0.0F, 1.0F, 0.0F);
          if (BlockSuitFabricator.isVertical(metadata)) {
             GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
          }

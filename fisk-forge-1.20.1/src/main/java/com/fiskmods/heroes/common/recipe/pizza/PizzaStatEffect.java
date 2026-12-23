@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import net.minecraft.world.entity.LivingEntity;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.locale.Language;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.StringUtil;
 
 public class PizzaStatEffect implements PizzaEffect {
    public final StatEffect effect;

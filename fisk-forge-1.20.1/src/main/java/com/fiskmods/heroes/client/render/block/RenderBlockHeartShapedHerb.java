@@ -2,11 +2,11 @@ package com.fiskmods.heroes.client.render.block;
 
 import com.fiskmods.heroes.common.block.BlockHeartShapedHerb;
 import com.fiskmods.heroes.common.block.ModBlocks;
-import net.minecraftforge.fml.client.registry.ISimpleBlockRenderingHandler;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.EntityRenderer;
-import net.minecraft.client.renderer.RenderBlocks;
+import com.fiskmods.heroes.client.compat.EntityRenderer;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.BlockGetter;

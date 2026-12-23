@@ -4,11 +4,11 @@ import com.fiskmods.heroes.client.model.tile.ModelBulletPress;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderBulletPress extends TileEntitySpecialRenderer {
    public static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/tiles/bullet_press.png");

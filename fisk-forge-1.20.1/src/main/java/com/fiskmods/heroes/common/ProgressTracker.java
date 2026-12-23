@@ -39,7 +39,6 @@ public final class ProgressTracker implements AutoCloseable {
       this.steps.set(this.totalSteps);
    }
 
-   @Override
    public void close() {
       if (!this.closed) {
          this.closed = true;

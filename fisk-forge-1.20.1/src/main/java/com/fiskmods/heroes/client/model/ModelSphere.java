@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model;
 
 import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
-import net.minecraft.client.model.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBase;
 import net.minecraft.world.phys.Vec3;
 
 public class ModelSphere extends ModelBase {

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.world.structure;
 
 import java.util.function.Function;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.config.Configuration;
+import net.minecraftforge.common.config.Configuration;
 
 public enum StructureType {
    NEXUS("eternity_nexus", StructureNexus::new, 48, 64, 8);

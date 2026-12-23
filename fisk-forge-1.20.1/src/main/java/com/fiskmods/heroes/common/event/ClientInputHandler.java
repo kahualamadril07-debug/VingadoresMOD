@@ -21,21 +21,21 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.network.MessageSwingOffhand;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHHelper;
-import com.fiskmods.heroes.common.compat.FMLCommonHandler;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.InputEvent.KeyInputEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
 import java.util.Optional;
 import java.util.function.IntConsumer;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockButton;
-import net.minecraft.world.level.block.BlockLever;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -45,8 +45,8 @@ import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent.Action;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
+import com.fiskmods.heroes.client.compat.input.Keyboard;
+import com.fiskmods.heroes.client.compat.input.Mouse;
 
 public enum ClientInputHandler {
    INSTANCE;
@@ -135,7 +135,7 @@ public enum ClientInputHandler {
       if (!Vars.SHIELD.get(player) && !Vars.SHADOWFORM.get(player)) {
          if (event.action == Action.RIGHT_CLICK_BLOCK && (!player.isSneaking() || player.getHeldItem() == null) && Vars.SCALE.get(player) <= 0.125F) {
             Block block = player.worldObj.getBlock(event.x, event.y, event.z);
-            if (block instanceof BlockButton || block instanceof BlockLever) {
+            if (block instanceof ButtonBlock || block instanceof LeverBlock) {
                event.setCanceled(true);
                return;
             }
@@ -261,7 +261,7 @@ public enum ClientInputHandler {
             if (!this.mc.gameSettings.keyBindUseItem.getIsKeyPressed()) {
                this.rightClickPressed = false;
             } else if (!this.rightClickPressed) {
-               if (this.mc.objectMouseOver == null || !(this.mc.objectMouseOver.entityHit instanceof EntityHanging)) {
+               if (this.mc.objectMouseOver == null || !(this.mc.objectMouseOver.entityHit instanceof HangingEntity)) {
                   SHHelper.swingOffhandItem(this.mc.thePlayer);
                   SHNetworkManager.wrapper.sendToServer(new MessageSwingOffhand(this.mc.thePlayer));
                   if (this.mc.objectMouseOver != null && this.mc.objectMouseOver.typeOfHit == MovingObjectType.ENTITY) {

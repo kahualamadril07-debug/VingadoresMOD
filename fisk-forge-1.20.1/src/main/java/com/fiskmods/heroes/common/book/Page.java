@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.book.json.JsonClickable;
 import com.fiskmods.heroes.common.book.widget.Widget;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.locale.Language;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.StringUtil;
 
 public class Page implements Comparable<Page> {
    protected final String[] header = new String[2];

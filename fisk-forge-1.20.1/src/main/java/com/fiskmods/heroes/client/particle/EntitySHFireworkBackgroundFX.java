@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.particle;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.particle.EntityFX;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.EntityFX;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;

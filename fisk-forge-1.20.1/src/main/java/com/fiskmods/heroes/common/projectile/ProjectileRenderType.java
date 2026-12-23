@@ -4,8 +4,8 @@ import com.fiskmods.fisktag.client.render.projectile.FTLaserProjectileRenderer;
 import com.fiskmods.heroes.client.render.projectile.BulletProjectileRenderer;
 import com.fiskmods.heroes.client.render.projectile.LaserProjectileRenderer;
 import com.fiskmods.heroes.client.render.projectile.ProjectileRenderer;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Supplier;
 

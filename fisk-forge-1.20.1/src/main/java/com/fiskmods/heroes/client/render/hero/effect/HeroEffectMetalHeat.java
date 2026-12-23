@@ -7,7 +7,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectMetalHeat extends AbstractHeroEffectOverlay {
    protected String texture = "missingno";

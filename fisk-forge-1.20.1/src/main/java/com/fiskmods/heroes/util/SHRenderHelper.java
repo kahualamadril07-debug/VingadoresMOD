@@ -8,15 +8,15 @@ import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.components.Window;
-import net.minecraft.client.renderer.OpenGlHelper;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.ScaledResolution;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.BufferUtils;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class SHRenderHelper {
    protected static Minecraft mc = Minecraft.getMinecraft();

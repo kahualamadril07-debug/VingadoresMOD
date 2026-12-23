@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class CachedImage {
    protected static Minecraft mc = Minecraft.getMinecraft();

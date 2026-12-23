@@ -16,13 +16,13 @@ import java.util.function.Consumer;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.components.Gui;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class Node implements Comparable<Node>, FabricatorColors {
    public static final Comparator<Node> COMPARING_SUIT = Comparator.comparing(t -> t.entry.getSuit(), Comparator.nullsFirst(Hero::compareTo));

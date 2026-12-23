@@ -13,7 +13,7 @@ import com.fiskmods.heroes.pack.PackSounds;
 import com.fiskmods.heroes.pack.SoundRange;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import com.fiskmods.heroes.common.network.TargetPoint;
+import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import java.io.IOException;
 import java.util.EnumMap;
 import java.util.EnumSet;

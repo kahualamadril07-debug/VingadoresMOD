@@ -9,17 +9,17 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.function.Function;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.texture.TextureUtil;
+import com.fiskmods.heroes.client.compat.Render;
+import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
-import org.lwjgl.opengl.GL11;
+import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderWebProjectile extends Render {

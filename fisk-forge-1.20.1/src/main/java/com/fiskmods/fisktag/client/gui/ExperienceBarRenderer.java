@@ -6,7 +6,7 @@ import com.fiskmods.heroes.util.SHFormatHelper;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ExperienceBarRenderer {
    public static final ResourceLocation ICONS = new ResourceLocation("fisktag", "textures/gui/tutorial.png");

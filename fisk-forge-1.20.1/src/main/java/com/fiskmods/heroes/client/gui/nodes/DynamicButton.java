@@ -2,9 +2,9 @@ package com.fiskmods.heroes.client.gui.nodes;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.awt.geom.Rectangle2D.Float;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class DynamicButton {
    public final Float bounds = new Float();

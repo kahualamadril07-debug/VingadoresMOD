@@ -3,15 +3,15 @@ package com.fiskmods.heroes.common.achievement;
 import com.fiskmods.heroes.common.fabricator.FabricatorData;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.util.SHFormatHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.stats.IStatStringFormat;
+import net.minecraft.stats.StatFormatter;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 
@@ -34,7 +34,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
             + (heroes.size() < max ? "" : EnumChatFormatting.GREEN)
             + I18n.format(SHAchievements.ALL_SUITS.statId + ".progress", new Object[]{progress});
          if (heroes.size() < max) {
-            if (Screen.isShiftKeyDown()) {
+            if (GuiScreen.isShiftKeyDown()) {
                StringJoiner j = new StringJoiner("\n");
                Hero[] missing = Hero.REGISTRY
                   .getValues()

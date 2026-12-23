@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.network;
 import com.fiskmods.heroes.pack.ByteBufSlicer;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.pack.HeroPackSerializer;
-import com.fiskmods.heroes.common.network.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.io.IOException;

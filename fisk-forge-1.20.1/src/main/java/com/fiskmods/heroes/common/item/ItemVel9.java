@@ -3,14 +3,14 @@ package com.fiskmods.heroes.common.item;
 import com.fiskmods.heroes.common.achievement.SHAchievements;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemPotion;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.Level;
@@ -55,8 +55,8 @@ public class ItemVel9 extends Item {
       return 32;
    }
 
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.drink;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.drink;
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {

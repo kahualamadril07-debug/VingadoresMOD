@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.config;
 import com.fiskmods.heroes.client.keybinds.KeyBindingHero;
 import com.fiskmods.heroes.client.keybinds.SHKeyBinding;
 import com.fiskmods.heroes.client.keybinds.SHKeyBinds;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
-import com.fiskmods.heroes.common.config.Configuration;
-import com.fiskmods.heroes.common.config.Property;
+import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 
 public class SHClientConfig {
    public static int heroRendererTimeout;

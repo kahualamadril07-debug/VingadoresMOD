@@ -14,7 +14,7 @@ import javax.vecmath.Point2f;
 import net.minecraft.world.entity.Entity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectBooster extends AbstractHeroEffectPositioned {
    private IconHolder iconHolder;

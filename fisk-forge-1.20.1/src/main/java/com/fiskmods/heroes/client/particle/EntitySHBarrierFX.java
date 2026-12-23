@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.fisktag.common.block.FTBlocks;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;

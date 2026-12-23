@@ -1,15 +1,15 @@
 package com.fiskmods.heroes.client.model.shape;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.PositionTextureVertex;
-import net.minecraft.client.renderer.GLAllocation;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.PositionTextureVertex;
+import com.fiskmods.heroes.client.compat.GLAllocation;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ShapeRenderer {
    public float textureWidth;

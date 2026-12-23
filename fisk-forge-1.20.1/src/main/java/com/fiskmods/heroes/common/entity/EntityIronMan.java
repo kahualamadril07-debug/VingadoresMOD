@@ -21,27 +21,27 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.interaction.InteractionRepulsor;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IEntityLivingData;
-import net.minecraft.world.entity.IEntityOwnable;
-import net.minecraft.world.entity.IRangedAttackMob;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.ai.EntityAIAttackOnCollide;
-import net.minecraft.world.entity.ai.EntityAIHurtByTarget;
-import net.minecraft.world.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.world.entity.ai.EntityAISwimming;
-import net.minecraft.world.entity.monster.IMob;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.RangedAttackMob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.scores.Team;
-import net.minecraft.server.players.PreYggdrasilConverter;
+import com.fiskmods.heroes.common.compat.PreYggdrasilConverter;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
@@ -49,7 +49,7 @@ import net.minecraft.world.level.Level;
 
 public class EntityIronMan
    extends PathfinderMob
-   implements IEntityOwnable,
+   implements OwnableEntity,
    IDataHolder,
    IHeroTrackedEntity,
    IRangedAttackMob,
@@ -70,7 +70,7 @@ public class EntityIronMan
       this.targetTasks.addTask(1, new EntityAIOwnerHurtByTarget2(this));
       this.targetTasks.addTask(2, new EntityAIOwnerHurtTarget2(this));
       this.targetTasks.addTask(3, new EntityAIHurtByTarget(this, false));
-      this.targetTasks.addTask(4, new EntityAINearestAttackableTarget(this, IMob.class, 0, true));
+      this.targetTasks.addTask(4, new EntityAINearestAttackableTarget(this, Enemy.class, 0, true));
    }
 
    protected void applyEntityAttributes() {

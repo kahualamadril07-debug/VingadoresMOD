@@ -1,10 +1,10 @@
 package com.fiskmods.fisktag.common.config;
 
 import com.fiskmods.fisktag.client.gui.HudElementTutorial;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import java.io.File;
-import com.fiskmods.heroes.common.config.Configuration;
-import com.fiskmods.heroes.common.config.Property;
+import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 
 public class FTConfig {
    public static final String CATEGORY_INTERNAL = "Internal";

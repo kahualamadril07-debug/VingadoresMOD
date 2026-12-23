@@ -16,13 +16,13 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectBeam extends HeroEffectJson {
    protected List<HeroEffectBeam.ComponentBeam> componentBeams;

@@ -2,14 +2,14 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.container.ContainerDisplayStand;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
-import net.minecraft.client.gui.components.inventory.GuiInventory;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiDisplayStand extends GuiContainer {

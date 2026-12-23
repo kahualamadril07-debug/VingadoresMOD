@@ -1,13 +1,13 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.container.InventoryItem;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiInventoryItem<T extends InventoryItem<T>> extends GuiContainer {

@@ -4,11 +4,11 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.world.level.block.Blocks;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererTorch extends ArrowRenderer {
    private final Block blockType;

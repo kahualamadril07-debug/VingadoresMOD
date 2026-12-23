@@ -15,8 +15,8 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.exception.HeroPackException;
 import com.fiskmods.heroes.util.FileHelper;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
@@ -28,8 +28,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
@@ -38,15 +38,15 @@ import net.minecraft.util.Util;
 import net.minecraft.util.Util.EnumOS;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.Sys;
+import com.fiskmods.heroes.client.compat.Sys;
 
 @SideOnly(Side.CLIENT)
-public class GuiScreenHeroPacks extends Screen {
+public class GuiScreenHeroPacks extends GuiScreen {
    static final Logger LOGGER = LogManager.getLogger();
    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(
       new ThreadFactoryBuilder().setNameFormat("fiskheroes-heropacks").setDaemon(true).build()
    );
-   private final Screen parent;
+   private final GuiScreen parent;
    public final PackDiscoveryThread discovery = new PackDiscoveryThread(this);
    public final File deselectedDir;
    private GuiHeroPackAvailable availablePacks;
@@ -65,7 +65,7 @@ public class GuiScreenHeroPacks extends Screen {
    private GuiScreenHeroPacks.ExitState exitState = GuiScreenHeroPacks.ExitState.EXIT;
    public boolean marketplaceInfo;
 
-   public GuiScreenHeroPacks(Screen screen) {
+   public GuiScreenHeroPacks(GuiScreen screen) {
       this.parent = screen;
       File packDir = HeroPackEngine.INSTANCE.getPackDir();
       this.deselectedDir = new File(packDir, ".deselected/");
@@ -187,7 +187,7 @@ public class GuiScreenHeroPacks extends Screen {
       }
    }
 
-   public static void triggerReload(Screen parent, Minecraft mc) {
+   public static void triggerReload(GuiScreen parent, Minecraft mc) {
       try {
          GuiScreenReloading gui = new GuiScreenReloading();
          gui.nextGui = parent;

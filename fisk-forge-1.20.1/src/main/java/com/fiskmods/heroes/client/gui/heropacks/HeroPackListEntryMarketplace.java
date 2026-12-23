@@ -4,17 +4,17 @@ import com.fiskmods.heroes.client.texture.HashedBufferedImage;
 import com.fiskmods.heroes.client.texture.TextureHelper;
 import com.fiskmods.heroes.marketplace.LocalMarketplace;
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Rectangle;
 import java.util.function.BiFunction;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.util.StringUtil;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class HeroPackListEntryMarketplace extends HeroPackListEntry {

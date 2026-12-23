@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.recipe;
 
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.google.common.base.Objects;
-import net.minecraftforge.fml.common.FMLLog;
+import cpw.mods.fml.common.FMLLog;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;

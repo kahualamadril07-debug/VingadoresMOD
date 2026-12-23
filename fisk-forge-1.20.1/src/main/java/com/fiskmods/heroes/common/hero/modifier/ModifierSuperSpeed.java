@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockLiquid;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -107,7 +107,7 @@ public class ModifierSuperSpeed extends Modifier {
                      block = Blocks.stone;
                   }
 
-                  if (block instanceof BlockLiquid) {
+                  if (block instanceof LiquidBlock) {
                      break;
                   }
 

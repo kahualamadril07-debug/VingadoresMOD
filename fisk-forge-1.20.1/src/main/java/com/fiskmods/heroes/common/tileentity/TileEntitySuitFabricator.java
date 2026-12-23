@@ -10,24 +10,24 @@ import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.common.item.ItemSuitDrive;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.network.MessageTileTrigger;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.IntStream;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ISidedInventory;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 
-public class TileEntitySuitFabricator extends TileEntityContainer implements IMultiTile, ISidedInventory, MessageTileTrigger.ITileDataCallback {
+public class TileEntitySuitFabricator extends TileEntityContainer implements IMultiTile, WorldlyContainer, MessageTileTrigger.ITileDataCallback {
    public static final int SLOT_DRIVE = 10;
    public static final int SLOT_CORE = 11;
    public static final int SLOTS_OUTPUT = 12;
@@ -128,7 +128,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
             if (BlockSuitFabricator.isVertical(this.getBlockMetadata())) {
                y++;
             } else {
-               int dir = BlockDirectional.getDirection(this.getBlockMetadata());
+               int dir = HorizontalDirectionalBlock.getDirection(this.getBlockMetadata());
                x += BlockSuitFabricator.DIRECTIONS[dir][0];
                z += BlockSuitFabricator.DIRECTIONS[dir][1];
             }
@@ -288,7 +288,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
             return new int[]{0, -1, 0};
          }
 
-         int[] offsets = BlockSuitFabricator.DIRECTIONS[BlockDirectional.getDirection(metadata)];
+         int[] offsets = BlockSuitFabricator.DIRECTIONS[HorizontalDirectionalBlock.getDirection(metadata)];
          return new int[]{-offsets[0], 0, -offsets[1]};
       } else {
          return new int[3];

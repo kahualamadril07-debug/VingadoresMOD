@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.client.pack.json.model;
 
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class TblModelRenderer extends AbstractTblModelRenderer {
    public final float[] renderScale;

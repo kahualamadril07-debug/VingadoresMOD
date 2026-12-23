@@ -7,12 +7,12 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.quiver.QuiverHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.OpenGlHelper;
-import com.mojang.blaze3d.platform.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderHelper;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementQuiver extends HudElement {
    private final RenderItem renderItem = RenderItem.getInstance();

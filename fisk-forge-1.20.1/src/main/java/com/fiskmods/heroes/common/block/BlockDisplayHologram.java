@@ -2,10 +2,10 @@ package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayHologram;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +21,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockDisplayHologram extends BlockContainer {
+public class BlockDisplayHologram extends BaseEntityBlock {
    @SideOnly(Side.CLIENT)
    private IIcon iconBottom;
    @SideOnly(Side.CLIENT)

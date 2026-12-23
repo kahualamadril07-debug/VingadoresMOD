@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ItemDisplayCase extends ItemUntextured {
    public ItemDisplayCase() {

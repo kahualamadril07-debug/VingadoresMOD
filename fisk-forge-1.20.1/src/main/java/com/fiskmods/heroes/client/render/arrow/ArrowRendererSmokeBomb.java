@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.arrow;
 import com.fiskmods.heroes.client.model.item.ModelSmokePellet;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererSmokeBomb extends ArrowRenderer {
    private ResourceLocation texturePellet = new ResourceLocation("fiskheroes", "textures/models/smoke_pellet.png");

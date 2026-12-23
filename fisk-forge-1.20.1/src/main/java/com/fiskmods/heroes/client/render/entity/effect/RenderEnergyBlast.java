@@ -20,14 +20,14 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import javax.vecmath.Point3f;
-import net.minecraft.client.LocalPlayer;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.client.player.LocalPlayer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderEnergyBlast extends Render {
    private static final BeamRenderData DEFAULT_DATA;

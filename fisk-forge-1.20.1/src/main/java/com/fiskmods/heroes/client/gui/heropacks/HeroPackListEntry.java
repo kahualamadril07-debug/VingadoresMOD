@@ -6,8 +6,8 @@ import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.pack.HeroPackInfo;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.List;
@@ -15,13 +15,13 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import net.minecraft.client.gui.components.GuiListExtended.IGuiListEntry;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.TextureUtil;
+import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class HeroPackListEntry implements IGuiListEntry, Comparable<HeroPackListEntry> {

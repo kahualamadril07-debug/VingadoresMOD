@@ -3,8 +3,8 @@ package com.fiskmods.heroes.client.render.arrow;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.effect.PotionHelper;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererVial extends ArrowRenderer {
    public ArrowRendererVial() {

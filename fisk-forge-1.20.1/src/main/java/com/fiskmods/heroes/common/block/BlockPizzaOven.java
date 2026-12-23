@@ -10,14 +10,14 @@ import com.fiskmods.heroes.common.recipe.pizza.Pizza;
 import com.fiskmods.heroes.common.recipe.pizza.PizzaRecipes;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizzaOven;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import java.util.Random;
 import javax.vecmath.Point3i;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
-import net.minecraft.world.level.block.BlockWall;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
@@ -36,7 +36,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockPizzaOven extends BlockContainer {
+public class BlockPizzaOven extends BaseEntityBlock {
    private static final int[] ROTATION_MATRIX = new int[]{2, 5, 3, 4};
    private static boolean updatingState;
    public static int renderingPart;
@@ -244,7 +244,7 @@ public class BlockPizzaOven extends BlockContainer {
          world.spawnParticle("flame", f + f3, f1, f2 + f4, 0.0, 0.0, 0.0);
 
          Block block;
-         while ((block = world.getBlock(x, y + 1, z)) == Blocks.brick_block || block instanceof BlockWall) {
+         while ((block = world.getBlock(x, y + 1, z)) == Blocks.brick_block || block instanceof WallBlock) {
             y++;
          }
 
@@ -257,7 +257,7 @@ public class BlockPizzaOven extends BlockContainer {
    }
 
    private Point3i getSmokeOutput(Level world, int x, int y, int z) {
-      if (world.getBlock(x, y + 1, z) instanceof BlockWall) {
+      if (world.getBlock(x, y + 1, z) instanceof WallBlock) {
       }
 
       if (!world.getBlock(x, y + 1, z).isOpaqueCube()) {

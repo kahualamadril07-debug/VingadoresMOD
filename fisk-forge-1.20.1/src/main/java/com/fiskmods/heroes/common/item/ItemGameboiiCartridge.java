@@ -2,20 +2,20 @@ package com.fiskmods.heroes.common.item;
 
 import com.fiskmods.gameboii.Cartridge;
 import com.fiskmods.gameboii.games.batfish.BatfishCartridge;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnumRarity;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ItemGameboiiCartridge extends Item {
    private static final String TAG_GAME = "Game";

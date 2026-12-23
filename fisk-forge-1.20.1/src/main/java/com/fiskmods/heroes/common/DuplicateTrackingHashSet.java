@@ -15,7 +15,6 @@ public class DuplicateTrackingHashSet<T> extends HashSet<T> {
       return this.duplicates;
    }
 
-   @Override
    public boolean add(T e) {
       if (super.add(e)) {
          return true;
@@ -25,13 +24,11 @@ public class DuplicateTrackingHashSet<T> extends HashSet<T> {
       return false;
    }
 
-   @Override
    public boolean addAll(Collection<? extends T> c) {
       c.stream().filter(this::contains).forEach(this.duplicates::add);
       return super.addAll(c);
    }
 
-   @Override
    public boolean remove(Object o) {
       if (super.remove(o)) {
          this.duplicates.remove(o);
@@ -41,19 +38,16 @@ public class DuplicateTrackingHashSet<T> extends HashSet<T> {
       }
    }
 
-   @Override
    public boolean removeAll(Collection<?> arg0) {
       this.duplicates.removeAll(arg0);
       return super.removeAll(arg0);
    }
 
-   @Override
    public boolean removeIf(Predicate<? super T> filter) {
       this.duplicates.removeIf(filter);
       return super.removeIf(filter);
    }
 
-   @Override
    public void clear() {
       this.duplicates.clear();
       super.clear();

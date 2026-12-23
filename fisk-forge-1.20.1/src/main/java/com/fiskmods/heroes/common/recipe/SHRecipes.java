@@ -7,16 +7,16 @@ import com.fiskmods.heroes.common.gameboii.GameboiiColor;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.ItemCompoundBow;
 import com.fiskmods.heroes.common.recipe.pizza.PizzaRecipes;
-import net.minecraftforge.registries.GameData;
+import cpw.mods.fml.common.registry.GameRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockWood;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.registries.RecipeSorter;
 import net.minecraftforge.registries.ShapedOreRecipe;
 import net.minecraftforge.registries.ShapelessOreRecipe;
@@ -176,7 +176,7 @@ public class SHRecipes {
          new ItemStack(ModBlocks.unstableQuantumMatter, 1, 0)
       );
 
-      for (int i = 0; i < BlockWood.field_150096_a.length; i++) {
+      for (int i = 0; i < RotatedPillarBlock.field_150096_a.length; i++) {
          GameRegistry.addRecipe(
             new ItemStack(ModBlocks.woodDisplayStand, 1, i),
             new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.planks, 1, i), '-', new ItemStack(Blocks.stone_slab, 1, 0)}
@@ -567,7 +567,7 @@ public class SHRecipes {
       GameRegistry.addRecipe(new ItemStack(ModBlocks.boxedPizza, 1), new Object[]{"ppp", "pPp", "ppp", 'p', Items.paper, 'P', ModBlocks.pizza});
    }
 
-   private static void addRecipes(String name, IRecipe recipe, Category category, String dependencies) {
+   private static void addRecipes(String name, Recipe recipe, Category category, String dependencies) {
       GameRegistry.addRecipe(recipe);
       RecipeSorter.register("fiskheroes:" + name, recipe.getClass(), category, dependencies);
    }

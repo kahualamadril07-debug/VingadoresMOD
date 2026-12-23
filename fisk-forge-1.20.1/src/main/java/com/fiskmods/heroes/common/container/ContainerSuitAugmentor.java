@@ -7,12 +7,12 @@ import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.common.hero.augment.AugmentContainer;
 import com.fiskmods.heroes.common.item.ItemSuitUpgrade;
 import com.fiskmods.heroes.common.item.ModItems;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ICrafting;
-import net.minecraft.world.inventory.IInvBasic;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
+import net.minecraft.world.ContainerListener;
 import net.minecraft.world.AbstractContainerMenu;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
@@ -58,7 +58,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
          this.suitHash = hero != null ? hero.getName().hashCode() : 0;
 
          for (Object crafter : this.crafters) {
-            ICrafting icrafting = (ICrafting)crafter;
+            CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
             icrafting.sendProgressBarUpdate(this, 0, this.upgradesHash & 65535);
             icrafting.sendProgressBarUpdate(this, 1, this.upgradesHash >> 16 & 65535);
             icrafting.sendProgressBarUpdate(this, 2, this.suitHash & 65535);
@@ -67,7 +67,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
       }
    }
 
-   public void onCraftGuiOpened(ICrafting icrafting) {
+   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.upgradesHash & 65535);
       icrafting.sendProgressBarUpdate(this, 1, this.upgradesHash >> 16 & 65535);

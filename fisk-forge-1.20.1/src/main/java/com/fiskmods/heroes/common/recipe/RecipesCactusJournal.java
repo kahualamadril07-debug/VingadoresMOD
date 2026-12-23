@@ -2,16 +2,16 @@ package com.fiskmods.heroes.common.recipe;
 
 import com.fiskmods.heroes.common.item.ItemCactusJournal;
 import com.fiskmods.heroes.common.item.ModItems;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesCactusJournal implements IRecipe {
+public class RecipesCactusJournal implements Recipe {
    public RecipesCactusJournal() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       ItemStack journal = null;
       ItemStack entry = null;
       int slots = 0;
@@ -32,7 +32,7 @@ public class RecipesCactusJournal implements IRecipe {
       return slots == 2 && journal != null && entry != null && !ItemCactusJournal.hasEntry(journal, entry.getMetadata());
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       ItemStack journal = null;
       ItemStack entry = null;
 

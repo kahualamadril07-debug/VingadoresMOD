@@ -20,30 +20,30 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.OpenGlHelper;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.client.Options;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiSelectWeapon extends Screen {
+public class GuiSelectWeapon extends GuiScreen {
    public static final GuiSelectWeapon INSTANCE = new GuiSelectWeapon();
    private static final int SLOT_WIDTH = 40;
    private static final int SLOT_HEIGHT = 30;

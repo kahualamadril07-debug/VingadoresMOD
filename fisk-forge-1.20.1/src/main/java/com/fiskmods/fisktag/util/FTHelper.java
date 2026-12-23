@@ -24,14 +24,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.protocol.game.S02PacketChat;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.WorldSettings.GameType;
+import net.minecraft.world.level.GameType;
 
 public class FTHelper {
    public FTHelper() {

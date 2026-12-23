@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.Skeleton;
 
 @Accessor
 public class JSSkeleton extends JSEntityLiving {

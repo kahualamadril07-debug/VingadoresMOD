@@ -5,7 +5,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class TexturePath {
    private static final Pattern PATTERN = Pattern.compile("<(\\w+)>?");

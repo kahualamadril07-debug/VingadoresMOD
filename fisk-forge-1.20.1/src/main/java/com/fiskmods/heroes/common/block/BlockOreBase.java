@@ -3,12 +3,12 @@ package com.fiskmods.heroes.common.block;
 import java.util.Random;
 import java.util.function.Function;
 import java.util.function.IntFunction;
-import net.minecraft.world.level.block.BlockOre;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
 
-public class BlockOreBase extends BlockOre {
+public class BlockOreBase extends DropExperienceBlock {
    private final boolean canSilkHarvest;
    private final boolean canFortuneHarvest;
    private Random rand = new Random();

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.book;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class Chapter extends Page {
    public Chapter(String text) {

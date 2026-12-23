@@ -6,11 +6,11 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EntityEnderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.S2BPacketChangeGameState;
+import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
@@ -110,7 +110,7 @@ public class EntityBatarang extends EntityProjectile {
                }
 
                this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
-               if (!(mop.entityHit instanceof EntityEnderman)) {
+               if (!(mop.entityHit instanceof EnderMan)) {
                   this.setDead();
                }
             } else {

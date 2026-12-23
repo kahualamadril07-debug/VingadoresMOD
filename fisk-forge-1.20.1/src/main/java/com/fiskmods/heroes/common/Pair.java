@@ -23,19 +23,16 @@ public class Pair<K, V> {
       return new Pair<>(key, value);
    }
 
-   @Override
    public String toString() {
       return String.format("Pair[k=%s,v=%s]", this.key, this.value);
    }
 
-   @Override
    public int hashCode() {
       int result = 1;
       result = 31 * result + (this.key == null ? 0 : this.key.hashCode());
       return 31 * result + (this.value == null ? 0 : this.value.hashCode());
    }
 
-   @Override
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;

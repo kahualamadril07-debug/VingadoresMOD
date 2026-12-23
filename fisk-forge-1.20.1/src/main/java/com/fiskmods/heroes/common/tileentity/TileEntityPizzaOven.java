@@ -11,15 +11,15 @@ import java.util.stream.IntStream;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.ISidedInventory;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.entity.TileEntityFurnace;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 
-public class TileEntityPizzaOven extends TileEntityContainer implements TileEntityContainer.ITileContainerListener, ISidedInventory {
+public class TileEntityPizzaOven extends TileEntityContainer implements TileEntityContainer.ITileContainerListener, WorldlyContainer {
    public static final int INPUT = 0;
    public static final int FUEL = 1;
    public static final int INGRED1 = 2;

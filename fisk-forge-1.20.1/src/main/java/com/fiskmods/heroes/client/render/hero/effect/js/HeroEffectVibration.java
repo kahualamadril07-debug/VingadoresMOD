@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectVibration extends AbstractHeroEffectOverlay {
    public HeroEffectVibration() {

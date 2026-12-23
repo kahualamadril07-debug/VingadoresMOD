@@ -2,8 +2,8 @@ package com.fiskmods.heroes.compat;
 
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.SHReflection;
-import net.minecraftforge.fml.ModList;
-import net.minecraft.client.renderer.RenderGlobal;
+import cpw.mods.fml.common.Loader;
+import net.minecraft.client.renderer.LevelRenderer;
 
 public class AngelicaCompat {
    private static boolean isLoaded;

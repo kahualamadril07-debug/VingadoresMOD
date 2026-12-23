@@ -9,17 +9,17 @@ import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture.Type;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockWood;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.world.item.ItemDye;
+import net.minecraft.client.player.AbstractClientPlayer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDisplayStand extends TileEntitySpecialRenderer {
    private final HumanoidModel model1 = new ModelMannequin(0.5F, false);
@@ -27,7 +27,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
    private final HumanoidModel model3 = new ModelMannequin(0.025F, true);
    private final String[] texturePrefixes = new String[]{"", "clay_"};
    private final ResourceLocation[][] textures = new ResourceLocation[this.texturePrefixes.length][ItemDye.dyeIcons.length + 1];
-   private final ResourceLocation[] woodTextures = new ResourceLocation[BlockWood.field_150096_a.length];
+   private final ResourceLocation[] woodTextures = new ResourceLocation[RotatedPillarBlock.field_150096_a.length];
    private final ResourceLocation glassTexture = new ResourceLocation("fiskheroes", "textures/models/tiles/display_stand/glass_display_mannequin.png");
 
    public RenderDisplayStand() {
@@ -46,7 +46,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
 
       for (int i = 0; i < this.woodTextures.length; i++) {
          this.woodTextures[i] = new ResourceLocation(
-            "fiskheroes", String.format("textures/models/tiles/display_stand/display_mannequin_%s.png", BlockWood.field_150096_a[i])
+            "fiskheroes", String.format("textures/models/tiles/display_stand/display_mannequin_%s.png", RotatedPillarBlock.field_150096_a[i])
          );
       }
    }

@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.client.gui;
 
-import net.minecraftforge.fml.client.IModGuiFactory;
-import net.minecraftforge.fml.client.IModGuiFactory.RuntimeOptionCategoryElement;
-import net.minecraftforge.fml.client.IModGuiFactory.RuntimeOptionGuiHandler;
+import cpw.mods.fml.client.IModGuiFactory;
+import cpw.mods.fml.client.IModGuiFactory.RuntimeOptionCategoryElement;
+import cpw.mods.fml.client.IModGuiFactory.RuntimeOptionGuiHandler;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 
 public class SHGuiFactory implements IModGuiFactory {
    public SHGuiFactory() {
@@ -14,7 +14,7 @@ public class SHGuiFactory implements IModGuiFactory {
    public void initialize(Minecraft minecraftInstance) {
    }
 
-   public Class<? extends Screen> mainConfigGuiClass() {
+   public Class<? extends GuiScreen> mainConfigGuiClass() {
       return GuiSHModConfig.class;
    }
 

@@ -3,17 +3,17 @@ package com.fiskmods.heroes.common.recipe;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.item.ItemTachyonDevice;
 import com.fiskmods.heroes.common.item.ModItems;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesTachyonRecharge implements IRecipe {
+public class RecipesTachyonRecharge implements Recipe {
    public RecipesTachyonRecharge() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       int battery = 0;
       int tachyon = 0;
 
@@ -35,7 +35,7 @@ public class RecipesTachyonRecharge implements IRecipe {
       return battery == 1 && tachyon > 0;
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       ItemStack battery = null;
       int tachyon = 0;
 

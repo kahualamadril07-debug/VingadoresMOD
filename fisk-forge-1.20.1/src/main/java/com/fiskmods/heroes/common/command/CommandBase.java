@@ -9,21 +9,16 @@ import com.fiskmods.heroes.common.compat.IChatComponent;
  * logica de parsing de argumentos e mensagens de erro dos comandos do mod.
  */
 public abstract class CommandBase implements ICommand {
-   @Override
    public java.util.List<String> getCommandAliases() {
       return java.util.Collections.emptyList();
    }
 
-   @Override
    public abstract String getCommandName();
 
-   @Override
    public abstract String getCommandUsage(ICommandSender sender);
 
-   @Override
    public abstract void processCommand(ICommandSender sender, String[] args);
 
-   @Override
    public boolean canCommandSenderUseCommand(ICommandSender sender) {
       return sender.canCommandSenderUseCommand(this.getRequiredPermissionLevel(), this.getCommandName());
    }
@@ -32,17 +27,14 @@ public abstract class CommandBase implements ICommand {
       return 4;
    }
 
-   @Override
    public java.util.List<String> addTabCompletionOptions(ICommandSender sender, String[] args) {
       return java.util.Collections.emptyList();
    }
 
-   @Override
    public boolean isUsernameIndex(String[] args, int index) {
       return false;
    }
 
-   @Override
    public int compareTo(ICommand other) {
       return this.getCommandName().compareTo(other.getCommandName());
    }

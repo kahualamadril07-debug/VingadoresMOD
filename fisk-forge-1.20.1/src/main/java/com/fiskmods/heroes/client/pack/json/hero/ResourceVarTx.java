@@ -27,7 +27,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class ResourceVarTx implements IResourceVar, IJsonObject<ResourceVarTx> {
    private static final Map<String, JsonObjectReader<ResourceVarTx>> READERS = new HashMap<>();

@@ -21,24 +21,24 @@ import com.fiskmods.heroes.common.shield.ShieldInfo;
 import com.fiskmods.heroes.common.shield.ShieldInfoProvider;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.common.Optional.Interface;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.Optional.Interface;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Attributes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
@@ -123,8 +123,8 @@ public class ItemCapsShield
       return 72000;
    }
 
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.block;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.block;
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {

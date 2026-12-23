@@ -1,20 +1,20 @@
 package com.fiskmods.heroes.client.gui.marketplace;
 
 import com.fiskmods.heroes.marketplace.MarketplaceException;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
-public class GuiMarketplaceError extends Screen {
-   private final Screen parent;
+public class GuiMarketplaceError extends GuiScreen {
+   private final GuiScreen parent;
    private final MarketplaceException exception;
    private List<String> text;
 
-   public GuiMarketplaceError(Screen parent, MarketplaceException exception) {
+   public GuiMarketplaceError(GuiScreen parent, MarketplaceException exception) {
       this.parent = parent;
       this.exception = exception;
    }

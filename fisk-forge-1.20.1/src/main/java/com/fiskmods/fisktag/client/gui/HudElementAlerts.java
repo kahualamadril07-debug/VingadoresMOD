@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementAlerts extends HudElement {
    private static final int ALERT_TIME = 60;

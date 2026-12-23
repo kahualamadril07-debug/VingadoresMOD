@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.network.MessageUpdateUnlockedSuits;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.accessor.entity.JSPlayer;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.HashSet;

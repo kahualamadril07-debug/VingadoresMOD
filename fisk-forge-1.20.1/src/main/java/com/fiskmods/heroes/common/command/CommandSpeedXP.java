@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.command;
 import com.fiskmods.heroes.common.data.type.DataManager;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.ICommandSender;
-import net.minecraft.commands.WrongUsageException;
+import com.fiskmods.heroes.common.command.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 
 public class CommandSpeedXP extends CommandSH {

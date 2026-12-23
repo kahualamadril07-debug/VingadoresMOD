@@ -22,17 +22,17 @@ import com.fiskmods.heroes.util.SHTileHelper;
 import com.google.common.collect.Iterables;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Objects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NBTUtil;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.phys.AABB;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class TileEntityDisplayStand extends TileEntityDisplayStandBase implements IMultiTile {
    public static final int SLOT_BACK = 4;

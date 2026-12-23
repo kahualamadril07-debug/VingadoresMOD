@@ -8,15 +8,15 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.util.RewardHelper;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.ItemRenderer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ItemRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.texture.TextureUtil;
+import com.fiskmods.heroes.client.compat.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureUtil;
 import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ConquestBadgeRenderer implements EquipmentRenderer {
    INSTANCE;

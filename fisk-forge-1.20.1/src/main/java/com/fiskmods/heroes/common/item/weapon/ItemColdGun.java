@@ -23,11 +23,11 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.TemperatureHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockLiquid;
+import net.minecraft.world.level.block.LiquidBlock;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,7 +39,7 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IModeChangingItem<ColdGunMode> {
    public ItemColdGun() {
@@ -102,7 +102,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
             if (mop != null
                && (
                   mop.typeOfHit != MovingObjectType.BLOCK
-                     || !(player.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) instanceof BlockLiquid)
+                     || !(player.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) instanceof LiquidBlock)
                )) {
                mop = Raytrace.rayTrace(player, range, 0, 1.0F);
             }
@@ -125,7 +125,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
                   int side = mop.sideHit;
                   ForgeDirection dir = ForgeDirection.getOrientation(side);
                   Block block = player.worldObj.getBlock(x, y, z);
-                  if (!(block instanceof BlockLiquid)
+                  if (!(block instanceof LiquidBlock)
                      && (
                         block == Blocks.vine
                            || block == Blocks.tallgrass

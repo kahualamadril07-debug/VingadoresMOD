@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.data.ClassType;
 import com.fiskmods.heroes.common.predicate.DataPredicate;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.function.TriConsumer;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

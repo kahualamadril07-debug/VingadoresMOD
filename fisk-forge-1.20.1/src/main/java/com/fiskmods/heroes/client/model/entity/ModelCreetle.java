@@ -3,8 +3,8 @@ package com.fiskmods.heroes.client.model.entity;
 import com.fiskmods.heroes.common.entity.EntityCreetle;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 

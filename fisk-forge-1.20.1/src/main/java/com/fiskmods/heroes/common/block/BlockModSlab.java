@@ -1,23 +1,23 @@
 package com.fiskmods.heroes.common.block;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockSlab;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.Facing;
+import net.minecraft.core.Direction;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public abstract class BlockModSlab extends BlockSlab {
+public abstract class BlockModSlab extends SlabBlock {
    private final Block blockType;
    private final Supplier<Block> singleSlab;
 

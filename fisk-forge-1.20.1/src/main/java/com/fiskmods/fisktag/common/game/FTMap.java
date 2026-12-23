@@ -14,7 +14,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.phys.AABB;
@@ -119,7 +119,7 @@ public class FTMap {
                   int metadata = schematic.metadataAt(i);
                   SpawnTeam team = BlockTeamSpawnMarker.getTeam(metadata);
                   if (team != null) {
-                     int dir = BlockDirectional.getDirection(metadata);
+                     int dir = HorizontalDirectionalBlock.getDirection(metadata);
                      this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkPosition(x, y, z), dir));
                   }
                } else if (block == FTBlocks.objectiveMarker) {

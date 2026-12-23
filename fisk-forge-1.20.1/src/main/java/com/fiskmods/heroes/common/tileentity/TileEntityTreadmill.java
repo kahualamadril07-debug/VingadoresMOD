@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.block.BlockTreadmill;
 import com.fiskmods.heroes.common.network.MessageTileTrigger;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
@@ -19,7 +19,7 @@ public class TileEntityTreadmill extends TileEntitySH implements IMultiTile, Mes
    public void updateEntity() {
       Player player = this.getPlayer();
       int metadata = this.getBlockMetadata();
-      int direction = BlockDirectional.getDirection(metadata);
+      int direction = HorizontalDirectionalBlock.getDirection(metadata);
       if (player != null) {
          float yaw = direction * 90 % 360;
          double yOffset = player.yOffset + 0.32F;
@@ -77,7 +77,7 @@ public class TileEntityTreadmill extends TileEntitySH implements IMultiTile, Mes
    @Override
    public int[] getBaseOffsets(int metadata) {
       if (BlockTreadmill.isBlockFrontOfTreadmill(metadata)) {
-         int[] offsets = BlockTreadmill.directions[BlockDirectional.getDirection(metadata)];
+         int[] offsets = BlockTreadmill.directions[HorizontalDirectionalBlock.getDirection(metadata)];
          return new int[]{-offsets[0], 0, -offsets[1]};
       } else {
          return new int[3];

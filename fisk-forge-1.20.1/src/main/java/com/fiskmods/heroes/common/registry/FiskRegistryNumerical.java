@@ -13,7 +13,6 @@ public class FiskRegistryNumerical<T extends FiskRegistryEntry<T>> extends FiskS
       super(domain, key);
    }
 
-   @Override
    public void putObject(String key, T value) {
       if (this.containsKey(key)) {
          this.addObject(this.getIDForObject(value), key, value);
@@ -39,7 +38,6 @@ public class FiskRegistryNumerical<T extends FiskRegistryEntry<T>> extends FiskS
       return this.underlyingIntegerMap.containsId(id);
    }
 
-   @Override
    public Iterator<T> iterator() {
       return this.underlyingIntegerMap.iterator();
    }

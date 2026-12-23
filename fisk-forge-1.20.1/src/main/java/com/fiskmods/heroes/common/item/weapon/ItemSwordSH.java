@@ -3,10 +3,10 @@ package com.fiskmods.heroes.common.item.weapon;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.world.entity.Attributes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.ItemSword;
-import net.minecraft.world.item.Item.ToolMaterial;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tier;
 
 public class ItemSwordSH extends ItemSword {
    public final float attackDamage;

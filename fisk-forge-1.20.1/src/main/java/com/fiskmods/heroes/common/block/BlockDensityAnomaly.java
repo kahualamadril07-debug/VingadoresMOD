@@ -8,10 +8,10 @@ import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
@@ -25,7 +25,7 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockDensityAnomaly extends BlockContainer {
+public class BlockDensityAnomaly extends BaseEntityBlock {
    public static int renderPass;
    @SideOnly(Side.CLIENT)
    private IIcon[] icons;

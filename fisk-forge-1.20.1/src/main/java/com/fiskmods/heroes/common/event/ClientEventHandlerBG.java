@@ -2,12 +2,12 @@ package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.item.IBattlegearSheathed;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import mods.battlegear2.api.RenderPlayerEventChild.PlayerElementType;
 import mods.battlegear2.api.RenderPlayerEventChild.PreRenderSheathed;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ClientEventHandlerBG {
    INSTANCE;

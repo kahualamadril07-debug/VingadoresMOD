@@ -8,12 +8,10 @@ public class ConstInsnNode extends InsnNode {
       this.value = d;
    }
 
-   @Override
    public boolean isValue(int dir) {
       return true;
    }
 
-   @Override
    public String toString() {
       return String.format("%s[%s]", this.instruction, this.value);
    }

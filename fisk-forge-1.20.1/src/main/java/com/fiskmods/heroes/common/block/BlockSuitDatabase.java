@@ -2,10 +2,10 @@ package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ITileEntityProvider;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.Level;
 
-public class BlockSuitDatabase extends Block implements ITileEntityProvider {
+public class BlockSuitDatabase extends Block implements EntityBlock {
    @SideOnly(Side.CLIENT)
    private IIcon iconTop;
    @SideOnly(Side.CLIENT)

@@ -13,10 +13,10 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingManager;
-import net.minecraft.world.item.crafting.IRecipe;
-import net.minecraft.world.item.crafting.ShapedRecipes;
-import net.minecraft.world.item.crafting.ShapelessRecipes;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraftforge.registries.ShapedOreRecipe;
 import net.minecraftforge.registries.ShapelessOreRecipe;
 
@@ -61,10 +61,10 @@ public enum WidgetType {
             if (RECIPE_CACHE.containsKey(stack)) {
                widget.stacks = RECIPE_CACHE.get(stack);
             } else {
-               List<IRecipe> recipes = CraftingManager.getInstance().getRecipeList();
+               List<Recipe> recipes = CraftingManager.getInstance().getRecipeList();
                List<ItemStack[]> list = new ArrayList<>();
 
-               for (IRecipe recipe : recipes) {
+               for (Recipe recipe : recipes) {
                   ItemStack output = recipe.getRecipeOutput();
                   if (output != null
                      && output.getItem() == stack.getItem()

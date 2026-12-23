@@ -6,13 +6,13 @@ import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockStairs;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.StructureBoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureComponent;
-import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Start;
+import net.minecraft.world.level.levelgen.structure.structures.VillageStructure;
 import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Village;
 import net.minecraftforge.common.ChestGenHooks;
 
@@ -178,7 +178,7 @@ public class StructurePizzeria extends Village {
    }
 
    protected int getMetadataWithOffset(Block block, int metadata) {
-      if (BlockStairs.isBlockStairs(block)) {
+      if (StairBlock.isBlockStairs(block)) {
          int[][] m = new int[][]{{0, 1, 3, 2}, {2, 3, 0, 1}, {0, 1, 2, 3}, {2, 3, 1, 0}};
          return m[this.coordBaseMode & 3][metadata & 3] | metadata & 4;
       } else {

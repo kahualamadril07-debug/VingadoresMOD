@@ -24,12 +24,12 @@ import com.fiskmods.heroes.common.tileentity.TileEntityPizzaOven;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitFabricator;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
-import net.minecraftforge.registries.GameData;
+import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockSlab;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.item.ItemMultiTexture;
-import net.minecraft.world.item.ItemSlab;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BlockItem;
 
 public class ModBlocks {
    public static Block tutridiumOre;
@@ -53,15 +53,15 @@ public class ModBlocks {
    public static Block superchargedEternium;
    public static Block nexusBricks;
    public static Block nexusBrickStairs;
-   public static BlockSlab nexusBrickDoubleSlab;
-   public static BlockSlab nexusBrickSlab;
+   public static SlabBlock nexusBrickDoubleSlab;
+   public static SlabBlock nexusBrickSlab;
    public static Block nexusSoil;
    public static Block quantumMatter;
    public static Block unstableQuantumMatter;
    public static Block quantumMatterBricks;
    public static Block quantumMatterBrickStairs;
-   public static BlockSlab quantumMatterBrickDoubleSlab;
-   public static BlockSlab quantumMatterBrickSlab;
+   public static SlabBlock quantumMatterBrickDoubleSlab;
+   public static SlabBlock quantumMatterBrickSlab;
    public static Block unstableQuantumMatterBricks;
    public static Block densityAnomaly;
    public static Block tutriteOre;
@@ -70,12 +70,12 @@ public class ModBlocks {
    public static Block lunarRock;
    public static Block cobbledLunarRock;
    public static Block cobbledLunarRockStairs;
-   public static BlockSlab cobbledLunarRockDoubleSlab;
-   public static BlockSlab cobbledLunarRockSlab;
+   public static SlabBlock cobbledLunarRockDoubleSlab;
+   public static SlabBlock cobbledLunarRockSlab;
    public static Block lunarRockBricks;
    public static Block lunarRockBrickStairs;
-   public static BlockSlab lunarRockBrickDoubleSlab;
-   public static BlockSlab lunarRockBrickSlab;
+   public static SlabBlock lunarRockBrickDoubleSlab;
+   public static SlabBlock lunarRockBrickSlab;
    public static Block lunarIronOre;
    public static Block lunarTitaniumOre;
    public static Block lunarRedstoneOre;
@@ -87,8 +87,8 @@ public class ModBlocks {
    public static Block moonshroomStem;
    public static Block moonshroomBricks;
    public static Block moonshroomBrickStairs;
-   public static BlockSlab moonshroomBrickDoubleSlab;
-   public static BlockSlab moonshroomBrickSlab;
+   public static SlabBlock moonshroomBrickDoubleSlab;
+   public static SlabBlock moonshroomBrickSlab;
    public static Block treadmill;
    public static Block iceLayer;
    public static Block frostedIce;
@@ -151,10 +151,10 @@ public class ModBlocks {
       superchargedEternium = RegistryBuilder.block("supercharged_eternium").register(new BlockSCEternium());
       nexusBricks = RegistryBuilder.block("nexus_bricks").register(new BlockNexusBricks().setHardness(3.0F).setResistance(100.0F));
       nexusBrickStairs = RegistryBuilder.block("nexus_brick_stairs").register(new BlockModStairs(nexusBricks, 0));
-      nexusBrickDoubleSlab = (BlockSlab)new BlockModSlab.NexusBricks(true).setHardness(3.0F).setResistance(100.0F);
-      nexusBrickSlab = (BlockSlab)new BlockModSlab.NexusBricks(false).setHardness(3.0F).setResistance(100.0F);
-      RegistryBuilder.block("nexus_brick_double_slab").item(t -> new ItemSlab(t, nexusBrickSlab, (BlockSlab)t, true)).register(nexusBrickDoubleSlab);
-      RegistryBuilder.block("nexus_brick_slab").item(t -> new ItemSlab(t, (BlockSlab)t, nexusBrickDoubleSlab, false)).register(nexusBrickSlab);
+      nexusBrickDoubleSlab = (SlabBlock)new BlockModSlab.NexusBricks(true).setHardness(3.0F).setResistance(100.0F);
+      nexusBrickSlab = (SlabBlock)new BlockModSlab.NexusBricks(false).setHardness(3.0F).setResistance(100.0F);
+      RegistryBuilder.block("nexus_brick_double_slab").item(t -> new ItemSlab(t, nexusBrickSlab, (SlabBlock)t, true)).register(nexusBrickDoubleSlab);
+      RegistryBuilder.block("nexus_brick_slab").item(t -> new ItemSlab(t, (SlabBlock)t, nexusBrickDoubleSlab, false)).register(nexusBrickSlab);
       nexusSoil = RegistryBuilder.block("nexus_soil").register(new BlockNexusSoil().setHardness(0.9F));
       quantumMatter = RegistryBuilder.block("quantum_matter")
          .register(new BlockSH(Material.rock).setHardness(3.0F).setResistance(5.0F).setStepSound(Block.soundTypeSnow));
@@ -164,13 +164,13 @@ public class ModBlocks {
       quantumMatterBricks = RegistryBuilder.block("quantum_matter_bricks")
          .register(new BlockSH(Material.rock).setHardness(3.0F).setResistance(10.0F).setStepSound(Block.soundTypeSnow));
       quantumMatterBrickStairs = RegistryBuilder.block("quantum_matter_brick_stairs").register(new BlockModStairs(quantumMatterBricks, 0));
-      quantumMatterBrickDoubleSlab = (BlockSlab)new BlockModSlab.QMBricks(true).setHardness(3.0F).setResistance(10.0F).setStepSound(Block.soundTypeSnow);
-      quantumMatterBrickSlab = (BlockSlab)new BlockModSlab.QMBricks(false).setHardness(3.0F).setResistance(10.0F).setStepSound(Block.soundTypeSnow);
+      quantumMatterBrickDoubleSlab = (SlabBlock)new BlockModSlab.QMBricks(true).setHardness(3.0F).setResistance(10.0F).setStepSound(Block.soundTypeSnow);
+      quantumMatterBrickSlab = (SlabBlock)new BlockModSlab.QMBricks(false).setHardness(3.0F).setResistance(10.0F).setStepSound(Block.soundTypeSnow);
       RegistryBuilder.block("quantum_matter_brick_double_slab")
-         .item(t -> new ItemSlab(t, quantumMatterBrickSlab, (BlockSlab)t, true))
+         .item(t -> new ItemSlab(t, quantumMatterBrickSlab, (SlabBlock)t, true))
          .register(quantumMatterBrickDoubleSlab);
       RegistryBuilder.block("quantum_matter_brick_slab")
-         .item(t -> new ItemSlab(t, (BlockSlab)t, quantumMatterBrickDoubleSlab, false))
+         .item(t -> new ItemSlab(t, (SlabBlock)t, quantumMatterBrickDoubleSlab, false))
          .register(quantumMatterBrickSlab);
       unstableQuantumMatterBricks = RegistryBuilder.block("unstable_quantum_matter_bricks")
          .item(ItemUnstableQM.class)
@@ -186,24 +186,24 @@ public class ModBlocks {
          .ore("cobblestone")
          .register(new BlockSH(Material.rock).setHardness(2.0F).setResistance(10.0F));
       cobbledLunarRockStairs = RegistryBuilder.block("cobbled_lunar_rock_stairs").register(new BlockModStairs(cobbledLunarRock, 0));
-      cobbledLunarRockDoubleSlab = (BlockSlab)new BlockModSlab.MoonCobble(true).setHardness(2.0F).setResistance(10.0F);
-      cobbledLunarRockSlab = (BlockSlab)new BlockModSlab.MoonCobble(false).setHardness(2.0F).setResistance(10.0F);
+      cobbledLunarRockDoubleSlab = (SlabBlock)new BlockModSlab.MoonCobble(true).setHardness(2.0F).setResistance(10.0F);
+      cobbledLunarRockSlab = (SlabBlock)new BlockModSlab.MoonCobble(false).setHardness(2.0F).setResistance(10.0F);
       RegistryBuilder.block("cobbled_lunar_rock_double_slab")
-         .item(t -> new ItemSlab(t, cobbledLunarRockSlab, (BlockSlab)t, true))
+         .item(t -> new ItemSlab(t, cobbledLunarRockSlab, (SlabBlock)t, true))
          .register(cobbledLunarRockDoubleSlab);
       RegistryBuilder.block("cobbled_lunar_rock_slab")
-         .item(t -> new ItemSlab(t, (BlockSlab)t, cobbledLunarRockDoubleSlab, false))
+         .item(t -> new ItemSlab(t, (SlabBlock)t, cobbledLunarRockDoubleSlab, false))
          .register(cobbledLunarRockSlab);
       lunarRockBricks = RegistryBuilder.block("lunar_rock_bricks")
          .item(t -> new ItemMultiTexture(t, t, BlockLunarBricks.NAMES))
          .register(new BlockLunarBricks().setHardness(1.5F).setResistance(10.0F));
       lunarRockBrickStairs = RegistryBuilder.block("lunar_rock_brick_stairs").register(new BlockModStairs(lunarRockBricks, 0));
-      lunarRockBrickDoubleSlab = (BlockSlab)new BlockModSlab.MoonBricks(true).setHardness(1.5F).setResistance(10.0F);
-      lunarRockBrickSlab = (BlockSlab)new BlockModSlab.MoonBricks(false).setHardness(1.5F).setResistance(10.0F);
+      lunarRockBrickDoubleSlab = (SlabBlock)new BlockModSlab.MoonBricks(true).setHardness(1.5F).setResistance(10.0F);
+      lunarRockBrickSlab = (SlabBlock)new BlockModSlab.MoonBricks(false).setHardness(1.5F).setResistance(10.0F);
       RegistryBuilder.block("lunar_rock_brick_double_slab")
-         .item(t -> new ItemSlab(t, lunarRockBrickSlab, (BlockSlab)t, true))
+         .item(t -> new ItemSlab(t, lunarRockBrickSlab, (SlabBlock)t, true))
          .register(lunarRockBrickDoubleSlab);
-      RegistryBuilder.block("lunar_rock_brick_slab").item(t -> new ItemSlab(t, (BlockSlab)t, lunarRockBrickDoubleSlab, false)).register(lunarRockBrickSlab);
+      RegistryBuilder.block("lunar_rock_brick_slab").item(t -> new ItemSlab(t, (SlabBlock)t, lunarRockBrickDoubleSlab, false)).register(lunarRockBrickSlab);
       lunarIronOre = RegistryBuilder.block("lunar_iron_ore").ore("oreIron").register(new BlockOreSH.Iron());
       lunarTitaniumOre = RegistryBuilder.block("lunar_titanium_ore").ore("oreTitanium").register(new BlockOreSH.Titanium());
       lunarRedstoneOre = RegistryBuilder.block("lunar_redstone_ore")
@@ -230,17 +230,17 @@ public class ModBlocks {
       moonshroomBrickStairs = RegistryBuilder.block("moonshroom_brick_stairs")
          .ore("stairWood")
          .register(new BlockModStairs(moonshroomBricks, 0).setHardness(0.4F).setResistance(2.0F).setStepSound(Block.soundTypeWood));
-      moonshroomBrickDoubleSlab = (BlockSlab)new BlockModSlab.MoonshroomBricks(true)
+      moonshroomBrickDoubleSlab = (SlabBlock)new BlockModSlab.MoonshroomBricks(true)
          .setHardness(0.4F)
          .setResistance(2.0F)
          .setStepSound(Block.soundTypeWood);
-      moonshroomBrickSlab = (BlockSlab)new BlockModSlab.MoonshroomBricks(false).setHardness(0.4F).setResistance(2.0F).setStepSound(Block.soundTypeWood);
+      moonshroomBrickSlab = (SlabBlock)new BlockModSlab.MoonshroomBricks(false).setHardness(0.4F).setResistance(2.0F).setStepSound(Block.soundTypeWood);
       RegistryBuilder.block("moonshroom_brick_double_slab")
-         .item(t -> new ItemSlab(t, moonshroomBrickSlab, (BlockSlab)t, true))
+         .item(t -> new ItemSlab(t, moonshroomBrickSlab, (SlabBlock)t, true))
          .register(moonshroomBrickDoubleSlab);
       RegistryBuilder.block("moonshroom_brick_slab")
          .ore("slabWood")
-         .item(t -> new ItemSlab(t, (BlockSlab)t, moonshroomBrickDoubleSlab, false))
+         .item(t -> new ItemSlab(t, (SlabBlock)t, moonshroomBrickDoubleSlab, false))
          .register(moonshroomBrickSlab);
       GameRegistry.registerTileEntity(TileEntitySuitFabricator.class, "suit_fabricator");
       treadmill = RegistryBuilder.block("treadmill")

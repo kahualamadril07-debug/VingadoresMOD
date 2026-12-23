@@ -16,11 +16,11 @@ import com.fiskmods.heroes.common.item.ItemBullet;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegistry.BulletComponent<T>> extends TemplateRecipeHandler {
    public RecipeHandlerBulletComponent() {

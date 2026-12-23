@@ -4,20 +4,20 @@ import com.fiskmods.heroes.common.block.BlockDensityAnomaly;
 import com.fiskmods.heroes.common.tileentity.TileEntityDensityAnomaly;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemRenderer;
-import net.minecraft.client.renderer.RenderBlocks;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.ItemRenderer;
+import com.fiskmods.heroes.client.compat.RenderBlocks;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureUtil;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
-import org.lwjgl.opengl.GL11;
+import net.minecraftforge.common.util.ForgeDirection;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDensityAnomaly extends TileEntitySpecialRenderer {
    private RenderBlocks renderBlocks;

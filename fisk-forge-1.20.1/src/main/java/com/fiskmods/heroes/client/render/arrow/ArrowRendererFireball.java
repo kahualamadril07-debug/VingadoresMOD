@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.render.entity.projectile.RenderFireBlast;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererFireball extends ArrowRendererItemBall {
    public ArrowRendererFireball() {

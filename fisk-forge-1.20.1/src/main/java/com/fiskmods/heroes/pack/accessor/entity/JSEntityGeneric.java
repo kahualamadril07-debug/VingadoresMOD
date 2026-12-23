@@ -11,9 +11,9 @@ import com.fiskmods.heroes.pack.JSHero;
 import com.fiskmods.heroes.pack.accessor.JSVector2;
 import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
-import com.fiskmods.heroes.common.compat.FMLCommonHandler;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 

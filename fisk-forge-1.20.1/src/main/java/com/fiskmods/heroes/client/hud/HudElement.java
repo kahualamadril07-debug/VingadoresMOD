@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.client.hud;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Gui;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class HudElement extends Gui {
    public static final ResourceLocation ICONS = new ResourceLocation("fiskheroes", "textures/gui/icons.png");

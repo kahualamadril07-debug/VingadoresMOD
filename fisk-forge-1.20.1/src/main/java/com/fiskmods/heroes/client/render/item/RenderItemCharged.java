@@ -5,12 +5,12 @@ import com.fiskmods.heroes.common.item.ItemSubatomicBattery;
 import com.fiskmods.heroes.common.item.ItemTachyonDevice;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderItemCharged implements IItemRenderer {
    private static final Minecraft mc = Minecraft.getMinecraft();

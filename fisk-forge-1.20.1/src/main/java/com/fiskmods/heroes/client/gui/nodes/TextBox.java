@@ -3,17 +3,17 @@ package com.fiskmods.heroes.client.gui.nodes;
 import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.components.Gui;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.util.ChatAllowedCharacters;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import net.minecraft.util.StringUtil;
 import net.minecraft.util.Mth;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class TextBox extends Gui implements FabricatorColors {
@@ -118,23 +118,23 @@ public class TextBox extends Gui implements FabricatorColors {
             case '\u0001':
                return true;
             case '\u0003':
-               Screen.setClipboardString(this.text);
+               GuiScreen.setClipboardString(this.text);
                return true;
             case '\u0016':
                if (this.isEnabled) {
-                  this.addText(Screen.getClipboardString());
+                  this.addText(GuiScreen.getClipboardString());
                }
 
                return true;
             case '\u0018':
-               Screen.setClipboardString(this.text);
+               GuiScreen.setClipboardString(this.text);
                this.setText("");
                return true;
             default:
                switch (key) {
                   case 14:
                      if (this.isEnabled) {
-                        if (Screen.isCtrlKeyDown()) {
+                        if (GuiScreen.isCtrlKeyDown()) {
                            this.deleteWords(1);
                         } else {
                            this.deleteFromCursor(1);

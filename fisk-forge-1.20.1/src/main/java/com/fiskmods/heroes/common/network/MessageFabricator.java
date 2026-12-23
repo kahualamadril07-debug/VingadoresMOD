@@ -2,12 +2,12 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.fabricator.FabricatorData;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.IProgressMeter;
+import com.fiskmods.heroes.client.compat.IProgressMeter;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 

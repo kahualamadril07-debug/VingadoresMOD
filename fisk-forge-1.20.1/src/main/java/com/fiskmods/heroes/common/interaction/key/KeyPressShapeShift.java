@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.interaction.key;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 

@@ -9,12 +9,12 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.Map.Entry;
 import javax.vecmath.Point3f;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.RenderManager;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum EquippedItemRenderer implements EquipmentRenderer {
    INSTANCE;

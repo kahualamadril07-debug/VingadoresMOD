@@ -5,16 +5,16 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture.Type;
 import com.mojang.authlib.properties.Property;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.resources.language.SkinManager.SkinAvailableCallback;
+import net.minecraft.client.player.AbstractClientPlayer;
+import com.fiskmods.heroes.client.compat.SkinManager.SkinAvailableCallback;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class GameProfileHelper {
    private static final Map<String, GameProfileHelper.Entry> ENTRIES = new HashMap<>();

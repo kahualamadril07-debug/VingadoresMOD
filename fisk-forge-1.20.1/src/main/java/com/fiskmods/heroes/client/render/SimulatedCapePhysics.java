@@ -14,12 +14,12 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class SimulatedCapePhysics {
    public static SimulatedCapePhysics.CapeGrid grid = new SimulatedCapePhysics.CapeGrid();
@@ -28,7 +28,7 @@ public class SimulatedCapePhysics {
    }
 
    public static void tick(Entity entity) {
-      if (Screen.isCtrlKeyDown()) {
+      if (GuiScreen.isCtrlKeyDown()) {
          grid.init(10, 10, 1.0F);
       }
 

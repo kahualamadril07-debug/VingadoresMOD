@@ -29,11 +29,11 @@ import com.fiskmods.heroes.util.Vectors;
 import com.google.common.collect.ImmutableList;
 import java.util.function.Supplier;
 import javax.vecmath.Point3f;
-import net.minecraft.client.LocalPlayer;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.LocalPlayer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum EffectBeam implements Effect {
    HEAT_VISION(Modifier.HEAT_VISION, Vars.HEAT_VISION_TIMER, SHResourceHandler::getHeatVisionBeam, RenderPropHeatVision.class),

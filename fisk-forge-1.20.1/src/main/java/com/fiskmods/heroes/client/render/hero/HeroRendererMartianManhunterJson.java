@@ -6,10 +6,10 @@ import com.fiskmods.heroes.client.pack.json.hero.JsonHeroRenderer;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.util.GameProfileHelper;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroRendererMartianManhunterJson extends HeroRendererJson {
    private final HumanoidModel playerModel = new HumanoidModel();

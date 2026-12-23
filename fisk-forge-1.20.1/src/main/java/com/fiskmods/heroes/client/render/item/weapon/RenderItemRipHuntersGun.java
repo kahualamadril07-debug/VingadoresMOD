@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderItemRipHuntersGun implements IItemRenderer {
    INSTANCE;

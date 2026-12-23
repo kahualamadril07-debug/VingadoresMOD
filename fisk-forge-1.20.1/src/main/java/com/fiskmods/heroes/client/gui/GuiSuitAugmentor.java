@@ -11,16 +11,16 @@ import com.fiskmods.heroes.common.hero.augment.AugmentEntry;
 import com.fiskmods.heroes.common.network.MessageSuitUpgrade;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -28,8 +28,8 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiSuitAugmentor extends GuiContainer {

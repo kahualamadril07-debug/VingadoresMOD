@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.Achievement;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class HeroIteration implements Comparable<HeroIteration> {
    private static final Comparator<HeroIteration> COMPARATOR = Comparator.<HeroIteration, Hero>comparing(t -> t.hero)

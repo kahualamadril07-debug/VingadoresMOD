@@ -45,16 +45,16 @@ import com.fiskmods.heroes.asm.transformers.CTSoundHandler;
 import com.fiskmods.heroes.asm.transformers.CTSoundManager;
 import com.fiskmods.heroes.asm.transformers.CTWorld;
 import com.fiskmods.heroes.asm.transformers.SHClassTransformer;
-import net.minecraftforge.fml.loading.FMLLaunchHandler;
-import net.minecraftforge.fml.loading.IFMLLoadingPlugin;
-import net.minecraftforge.fml.loading.IFMLLoadingPlugin.MCVersion;
-import net.minecraftforge.fml.loading.IFMLLoadingPlugin.SortingIndex;
-import net.minecraftforge.fml.loading.IFMLLoadingPlugin.TransformerExclusions;
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin.MCVersion;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin.SortingIndex;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin.TransformerExclusions;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.minecraftforge.fml.loading.Launch;
+import net.minecraft.launchwrapper.Launch;
 
 @MCVersion("1.7.10")
 @TransformerExclusions("com.fiskmods.heroes.asm")

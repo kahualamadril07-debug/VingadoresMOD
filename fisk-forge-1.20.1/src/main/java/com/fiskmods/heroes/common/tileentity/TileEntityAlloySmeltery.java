@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.tileentity;
 import com.fiskmods.heroes.common.block.BlockAlloySmeltery;
 import com.fiskmods.heroes.common.recipe.AlloyRecipes;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.ISidedInventory;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 
-public class TileEntityAlloySmeltery extends TileEntityContainer implements TileEntityContainer.ITileContainerListener, ISidedInventory {
+public class TileEntityAlloySmeltery extends TileEntityContainer implements TileEntityContainer.ITileContainerListener, WorldlyContainer {
    private static final int[] SLOTS_TOP = new int[]{3};
    private static final int[] SLOTS_BOTTOM = new int[]{2, 3};
    private static final int[] SLOTS_SIDES = new int[]{0, 1};

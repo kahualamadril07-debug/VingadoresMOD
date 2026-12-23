@@ -1,12 +1,12 @@
 package com.fiskmods.heroes.client.render.item;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderItemTreadmill implements IItemRenderer {
    INSTANCE;

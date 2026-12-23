@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.item;
 
-import net.minecraft.world.item.EnumAction;
-import net.minecraft.world.item.ItemSoup;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemSauce extends ItemSoup {
@@ -9,7 +9,7 @@ public class ItemSauce extends ItemSoup {
       super(foodLevel);
    }
 
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.drink;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.drink;
    }
 }

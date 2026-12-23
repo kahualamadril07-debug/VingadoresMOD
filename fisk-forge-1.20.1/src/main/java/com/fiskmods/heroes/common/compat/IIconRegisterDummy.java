@@ -4,7 +4,6 @@ package com.fiskmods.heroes.common.compat;
 public class IIconRegisterDummy implements IIconRegister {
    public static final IIconRegisterDummy INSTANCE = new IIconRegisterDummy();
 
-   @Override
    public IIcon registerIcon(String name) {
       return new SimpleIcon(name);
    }

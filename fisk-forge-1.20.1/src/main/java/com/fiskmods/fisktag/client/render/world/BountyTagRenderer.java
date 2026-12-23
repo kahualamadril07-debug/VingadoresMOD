@@ -11,19 +11,19 @@ import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum BountyTagRenderer {
    INSTANCE;

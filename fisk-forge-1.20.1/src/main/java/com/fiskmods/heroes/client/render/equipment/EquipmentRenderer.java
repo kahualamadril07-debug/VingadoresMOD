@@ -5,10 +5,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiPredicate;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
    Map<String, EquipmentRenderer> REGISTRY = new HashMap<>();

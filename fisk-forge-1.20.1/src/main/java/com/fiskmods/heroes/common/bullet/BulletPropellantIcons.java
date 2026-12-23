@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.bullet;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.IIconRegister;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import com.fiskmods.heroes.common.compat.IIcon;
 
 public class BulletPropellantIcons extends BulletPropellant {

@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.client.model;
 
 import java.util.function.Consumer;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class EffectModelRenderer extends ModelRenderer {
    public static boolean renderEffects;

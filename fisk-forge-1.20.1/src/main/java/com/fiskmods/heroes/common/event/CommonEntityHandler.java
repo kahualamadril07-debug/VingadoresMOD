@@ -48,17 +48,17 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
 import com.google.common.collect.Lists;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cpw.mods.fml.common.eventhandler.EventPriority;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EntityPigZombie;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,7 +67,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraftforge.common.DimensionManager;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -109,7 +109,7 @@ public enum CommonEntityHandler {
       if (!Vars.SHIELD.get(player)
          && !Vars.SHADOWFORM.get(player)
          && (!Vars.INTANGIBLE.get(player) || !SHPredicates.ABSOLUTE_INTANGIBILITY.test(player) || !Modifier.INTANGIBILITY.isActive(player))) {
-         if (IDualItem.test(stack) && !(event.target instanceof EntityHanging)) {
+         if (IDualItem.test(stack) && !(event.target instanceof HangingEntity)) {
             event.setCanceled(true);
          }
 

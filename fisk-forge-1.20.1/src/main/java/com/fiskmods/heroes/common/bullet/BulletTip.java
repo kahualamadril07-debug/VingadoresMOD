@@ -12,11 +12,11 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.world.sfx.SFXBulletImpact;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.function.BiFunction;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockPane;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
@@ -129,7 +129,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
          && GriefRules.BULLET.get()) {
          float hardness = block.getBlockHardness(world, target.blockPos.x, target.blockPos.y, target.blockPos.z);
          if (hardness >= 0.0F) {
-            if (block instanceof BlockPane) {
+            if (block instanceof IronBarsBlock) {
                hardness /= 4.0F;
             }
 

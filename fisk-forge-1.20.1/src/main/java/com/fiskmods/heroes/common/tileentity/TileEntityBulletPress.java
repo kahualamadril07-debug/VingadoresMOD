@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.block.BlockBulletPress;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.util.Vectors;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockDirectional;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
@@ -54,7 +54,7 @@ public class TileEntityBulletPress extends TileEntitySH {
             }
          } else {
             int[] rot = new int[]{0, 3, 2, 1};
-            int dir = BlockDirectional.getDirection(this.getBlockMetadata());
+            int dir = HorizontalDirectionalBlock.getDirection(this.getBlockMetadata());
             Vec3 v = Vec3.createVectorHelper(0.0, 1.26F, -0.125);
             v = Vectors.rotateAroundY(v, (Math.PI / 2) * rot[dir]);
             String s = "blockcrack_" + Block.getIdFromBlock(Blocks.anvil) + "_0";

@@ -7,28 +7,28 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockFalling;
-import net.minecraft.world.entity.EnumCreatureType;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.util.IProgressUpdate;
+import com.fiskmods.heroes.common.compat.IProgressUpdate;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.chunk.Chunk;
-import net.minecraft.world.level.chunk.IChunkProvider;
-import net.minecraft.world.level.levelgen.NoiseGenerator;
-import net.minecraft.world.level.levelgen.NoiseGeneratorOctaves;
-import net.minecraft.world.level.levelgen.NoiseGeneratorPerlin;
-import net.minecraft.world.level.levelgen.feature.WorldGenMinable;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.ChunkSource;
+import com.fiskmods.heroes.client.compat.NoiseGenerator;
+import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
+import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.TerrainGen;
 import net.minecraftforge.event.level.DecorateBiomeEvent.Post;
 import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
 import net.minecraftforge.event.level.PopulateChunkEvent.Populate.EventType;
 
-public class ChunkProviderQR implements IChunkProvider {
+public class ChunkProviderQR implements ChunkSource {
    private Level worldObj;
    private Random random;
    private NoiseGeneratorOctaves noiseGen1;
@@ -45,11 +45,11 @@ public class ChunkProviderQR implements IChunkProvider {
    double[] noiseData2;
    double[] noiseData3;
    double[] noiseData4;
-   private WorldGenerator unstablePillarGen = new WorldGenQuantumMatter(ModBlocks.unstableQuantumMatter, 0, 16);
-   private WorldGenerator unstableBlobGen = new WorldGenQuantumMatter(ModBlocks.unstableQuantumMatter, 1, 8);
-   private WorldGenerator densitySpikeGen = new WorldGenDensityAnomaly(false);
-   private WorldGenerator densityValleyGen = new WorldGenDensityAnomaly(true);
-   private WorldGenerator tutriteGen = new WorldGenMinable(ModBlocks.tutriteOre, 3, ModBlocks.quantumMatter);
+   private Feature unstablePillarGen = new WorldGenQuantumMatter(ModBlocks.unstableQuantumMatter, 0, 16);
+   private Feature unstableBlobGen = new WorldGenQuantumMatter(ModBlocks.unstableQuantumMatter, 1, 8);
+   private Feature densitySpikeGen = new WorldGenDensityAnomaly(false);
+   private Feature densityValleyGen = new WorldGenDensityAnomaly(true);
+   private Feature tutriteGen = new WorldGenMinable(ModBlocks.tutriteOre, 3, ModBlocks.quantumMatter);
 
    public ChunkProviderQR(Level world, long seed) {
       this.worldObj = world;
@@ -270,8 +270,8 @@ public class ChunkProviderQR implements IChunkProvider {
       return true;
    }
 
-   public void populate(IChunkProvider provider, int chunkX, int chunkZ) {
-      BlockFalling.fallInstantly = true;
+   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
+      FallingBlock.fallInstantly = true;
       MinecraftForge.EVENT_BUS.post(new Pre(provider, this.worldObj, this.worldObj.rand, chunkX, chunkZ, false));
       int x = chunkX * 16;
       int z = chunkZ * 16;
@@ -318,7 +318,7 @@ public class ChunkProviderQR implements IChunkProvider {
       MinecraftForge.EVENT_BUS.post(new Post(this.worldObj, this.random, x, z));
       MinecraftForge.EVENT_BUS
          .post(new net.minecraftforge.event.level.PopulateChunkEvent.Post(provider, this.worldObj, this.worldObj.rand, chunkX, chunkZ, false));
-      BlockFalling.fallInstantly = false;
+      FallingBlock.fallInstantly = false;
    }
 
    public boolean saveChunks(boolean b, IProgressUpdate progressUpdate) {
@@ -340,7 +340,7 @@ public class ChunkProviderQR implements IChunkProvider {
       return "RandomLevelSource";
    }
 
-   public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
+   public List getPossibleCreatures(MobCategory type, int x, int y, int z) {
       return Collections.EMPTY_LIST;
    }
 

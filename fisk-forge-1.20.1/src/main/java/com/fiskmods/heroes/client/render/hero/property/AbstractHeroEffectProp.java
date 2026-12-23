@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import com.fiskmods.heroes.client.pack.json.hero.JsonHeroRenderer;
 import com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import net.minecraftforge.event.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import java.io.IOException;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.server.packs.resources.ResourceManager;

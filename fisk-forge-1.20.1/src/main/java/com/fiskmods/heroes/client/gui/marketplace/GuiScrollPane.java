@@ -2,11 +2,11 @@ package com.fiskmods.heroes.client.gui.marketplace;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiScrollPane<T extends GuiPane> extends Gui {
    protected final Minecraft mc = Minecraft.getMinecraft();

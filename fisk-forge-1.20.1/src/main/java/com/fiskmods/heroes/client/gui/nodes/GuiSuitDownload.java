@@ -11,23 +11,23 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.PackReference;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.components.GuiTextField;
-import net.minecraft.client.gui.components.IProgressMeter;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.IProgressMeter;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import org.apache.commons.lang3.StringUtils;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
+import net.minecraft.util.StringUtil;
+import com.fiskmods.heroes.client.compat.input.Keyboard;
+import com.fiskmods.heroes.client.compat.input.Mouse;
 
 @SideOnly(Side.CLIENT)
-public class GuiSuitDownload extends Screen implements IProgressMeter {
+public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
    private static final int LISTW = 180;
    private static final int LISTH = 164;
    private static final int LISTSP = 6;

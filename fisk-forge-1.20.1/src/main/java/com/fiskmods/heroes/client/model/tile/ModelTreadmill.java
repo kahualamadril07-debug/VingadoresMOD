@@ -3,8 +3,8 @@ package com.fiskmods.heroes.client.model.tile;
 import com.fiskmods.heroes.client.model.ModelHelper;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 

@@ -21,7 +21,7 @@ import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectLines extends AbstractHeroEffectPositioned {
    ShapeHolder shapeHolder;

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.book.Book;
 import com.fiskmods.heroes.common.book.BookHandler;
 import com.fiskmods.heroes.common.book.json.BookContainer;
 import com.fiskmods.heroes.common.network.MessageItemTrigger;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.Map;

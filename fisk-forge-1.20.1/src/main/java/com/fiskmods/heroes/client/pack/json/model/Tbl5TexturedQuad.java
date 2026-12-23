@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack.json.model;
 
-import net.minecraft.client.model.PositionTextureVertex;
-import net.minecraft.client.model.TexturedQuad;
+import com.fiskmods.heroes.client.compat.PositionTextureVertex;
+import com.fiskmods.heroes.client.compat.ModelBox;
 
 public class Tbl5TexturedQuad extends TexturedQuad {
    public Tbl5TexturedQuad(PositionTextureVertex[] vertices, float minU, float minV, float maxU, float maxV, float width, float height) {

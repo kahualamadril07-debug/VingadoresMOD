@@ -7,8 +7,8 @@ import com.fiskmods.fisktag.common.game.CaptureState;
 import com.fiskmods.fisktag.common.game.ControlPoint;
 import com.fiskmods.fisktag.common.game.match.ServerFiskTagMatch;
 import com.google.common.collect.Lists;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -22,7 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.PlayerTeam;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.level.Level;
 
 public enum ScoreTeam {

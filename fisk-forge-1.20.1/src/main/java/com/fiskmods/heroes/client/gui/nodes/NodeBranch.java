@@ -11,10 +11,10 @@ import java.util.List;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class NodeBranch extends Node {
    private final List<Node> clipped;

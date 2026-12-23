@@ -1,17 +1,17 @@
 package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.heroes.asm.ASMHooks;
-import net.minecraftforge.registries.IEntityAdditionalSpawnData;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
-import net.minecraft.world.entity.monster.EntityEnderman;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
 
-public class EntityProjectileNew extends Entity implements IProjectile, IEntityAdditionalSpawnData {
+public class EntityProjectileNew extends Entity implements Projectile, IEntityAdditionalSpawnData {
    public Entity shootingEntity;
    protected String shooterName = null;
    private Block inTile;
@@ -139,7 +139,7 @@ public class EntityProjectileNew extends Entity implements IProjectile, IEntityA
    }
 
    protected boolean canTargetEntity(Entity entity) {
-      return !(entity instanceof EntityEnderman);
+      return !(entity instanceof EnderMan);
    }
 
    protected void onImpact(MovingObjectPosition mop) {

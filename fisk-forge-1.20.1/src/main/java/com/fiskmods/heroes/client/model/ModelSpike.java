@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model;
 
 import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
-import net.minecraft.client.model.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelBase;
 
 public class ModelSpike extends ModelBase {
    private ShapeRenderer shape;

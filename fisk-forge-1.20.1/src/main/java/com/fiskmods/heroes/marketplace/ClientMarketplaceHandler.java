@@ -4,7 +4,7 @@ import com.fiskmods.heroes.util.FileHelper;
 import com.fiskmods.heroes.util.function.HandledConsumer;
 import java.io.File;
 import java.util.concurrent.Future;
-import com.fiskmods.heroes.common.command.ICommandSender;
+import com.fiskmods.heroes.common.compat.ICommandSender;
 
 public class ClientMarketplaceHandler extends MarketplaceHandler {
    public ClientMarketplaceHandler() {

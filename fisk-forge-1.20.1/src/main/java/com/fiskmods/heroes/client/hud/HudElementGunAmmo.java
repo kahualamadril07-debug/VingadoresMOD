@@ -5,13 +5,13 @@ import com.fiskmods.heroes.common.item.weapon.IGun;
 import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.texture.TextureMap;
+import com.fiskmods.heroes.client.compat.RenderItem;
+import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementGunAmmo extends HudElement {
    private Bullet prevBullet;

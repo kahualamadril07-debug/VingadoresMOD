@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model.tile;
 
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelCreetleJar extends ModelBase {
    public ModelRenderer shape1;

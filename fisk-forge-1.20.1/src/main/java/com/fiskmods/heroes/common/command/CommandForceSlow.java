@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.event.TickrateHandler;
 import com.fiskmods.heroes.common.network.MessageForceSlow;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.compat.ICommandSender;
-import net.minecraft.commands.WrongUsageException;
+import com.fiskmods.heroes.common.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.ChatStyle;

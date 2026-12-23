@@ -5,19 +5,19 @@ import com.fiskmods.heroes.common.item.ItemDisplayCase;
 import com.fiskmods.heroes.common.item.ModItems;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesDisplayCase implements IRecipe {
+public class RecipesDisplayCase implements Recipe {
    private final int[][] allowedBlocks = new int[][]{{0, -1}, {0, 1}, {-1, -1}, {1, 0}, {-1, 0}};
 
    public RecipesDisplayCase() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       int width = (int)Math.sqrt(inventory.getSizeInventory());
       ItemStack bottom = null;
       Integer[] casingPos = null;
@@ -67,7 +67,7 @@ public class RecipesDisplayCase implements IRecipe {
       return bottom != null;
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       int width = (int)Math.sqrt(inventory.getSizeInventory());
 
       try {

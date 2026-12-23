@@ -5,24 +5,24 @@ import com.fiskmods.heroes.common.config.SHWorldConfig;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenHeartShapedHerb;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenOlivine;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenTutridium;
-import net.minecraftforge.fml.common.IWorldGenerator;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.GameData;
+import cpw.mods.fml.common.IWorldGenerator;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.registry.GameRegistry;
 import java.util.Random;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockLiquid;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.WorldType;
+import com.fiskmods.heroes.client.compat.WorldType;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.chunk.IChunkProvider;
-import net.minecraft.world.level.levelgen.feature.WorldGenMinable;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.MinecraftForge;
-import com.fiskmods.heroes.common.config.Configuration;
+import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.event.level.TerrainGen;
 import net.minecraftforge.event.level.DecorateBiomeEvent.Decorate.EventType;
 import net.minecraftforge.event.level.OreGenEvent.Post;
@@ -52,7 +52,7 @@ public enum SHWorldGen implements IWorldGenerator {
    );
    public final SHWorldGen.OreGen moonRedstoneGen = new SHWorldGen.OreGen("Lunar Redstone Ore", () -> ModBlocks.lunarRedstoneOre, () -> ModBlocks.lunarRock);
    public final SHWorldGen.OreGen moonOlivineGen = new SHWorldGen.OreGen("Lunar Olivine Ore", () -> ModBlocks.lunarOlivineOre, () -> ModBlocks.lunarRock);
-   private WorldGenerator herbGen = new WorldGenHeartShapedHerb();
+   private Feature herbGen = new WorldGenHeartShapedHerb();
 
    SHWorldGen() {
    }
@@ -80,17 +80,17 @@ public enum SHWorldGen implements IWorldGenerator {
       this.moonOlivineGen.init(config, 27, 6, 32, 96);
    }
 
-   public void generate(Random rand, int chunkX, int chunkZ, Level world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
+   public void generate(Random rand, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
       LevelData info = world.getWorldInfo();
       if (world.provider.isSurfaceWorld()
-         && info.getTerrainType() != WorldType.FLAT
+         && info.getTerrainType() != WorldOptions.FLAT
          && info.isMapFeaturesEnabled()
          && SHWorldConfig.weaponCrateRarity > 0
          && rand.nextInt(SHWorldConfig.weaponCrateRarity) == 0) {
          int x = chunkX * 16 + rand.nextInt(16);
          int z = chunkZ * 16 + rand.nextInt(16);
          int y = world.getTopSolidOrLiquidBlock(x, z);
-         if (!(world.getBlock(x, y, z) instanceof BlockLiquid)) {
+         if (!(world.getBlock(x, y, z) instanceof LiquidBlock)) {
             world.setBlock(x, y, z, ModBlocks.weaponCrate);
          }
       }
@@ -146,20 +146,20 @@ public enum SHWorldGen implements IWorldGenerator {
    public static class OreGen {
       private final String name;
       private final Supplier<Block> block;
-      private final BiFunction<Block, Integer, WorldGenerator> constructor;
-      private WorldGenerator generator;
+      private final BiFunction<Block, Integer, Feature> constructor;
+      private Feature generator;
       private int veinSize;
       private int frequency;
       private int minHeight;
       private int maxHeight;
 
-      public OreGen(String name, Supplier<Block> block, BiFunction<Block, Integer, WorldGenerator> constructor) {
+      public OreGen(String name, Supplier<Block> block, BiFunction<Block, Integer, Feature> constructor) {
          this.name = name;
          this.block = block;
          this.constructor = constructor;
       }
 
-      public OreGen(String name, Supplier<Block> block, Function<Block, WorldGenerator> constructor) {
+      public OreGen(String name, Supplier<Block> block, Function<Block, Feature> constructor) {
          this(name, block, (t, u) -> constructor.apply(t));
       }
 

@@ -2,14 +2,14 @@ package com.fiskmods.heroes.common.block;
 
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockIce;
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockFrostedIce extends BlockIce {
    private IIcon[] icons = new IIcon[4];

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.EntitySlime;
+import net.minecraft.world.entity.monster.Slime;
 
 @Accessor
 public class JSSlime extends JSEntityLiving {

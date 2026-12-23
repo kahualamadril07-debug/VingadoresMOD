@@ -21,17 +21,17 @@ import java.util.Map.Entry;
 import java.util.function.Predicate;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.util.StringUtil;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class NodeTree extends Gui implements FabricatorColors {
    private final Set<Node> nodes = new TreeSet<>();

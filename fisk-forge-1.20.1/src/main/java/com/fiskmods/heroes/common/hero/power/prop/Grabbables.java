@@ -6,11 +6,11 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 
 public class Grabbables {
    public static final Grabbables ALL = new Grabbables(true, true, true, true);
@@ -27,7 +27,7 @@ public class Grabbables {
    }
 
    public boolean canGrab(Entity entity) {
-      if (!(entity instanceof EntityHanging)
+      if (!(entity instanceof HangingEntity)
          && !(entity instanceof EntityTentacle)
          && (!(entity instanceof AbstractArrow) || !SHReflection.inGroundField.get((AbstractArrow)entity))) {
          if (entity instanceof LivingEntity) {
@@ -35,7 +35,7 @@ public class Grabbables {
          } else if (entity instanceof ItemEntity) {
             return this.items;
          } else {
-            return entity instanceof IProjectile ? this.projectiles : this.inanimates;
+            return entity instanceof Projectile ? this.projectiles : this.inanimates;
          }
       } else {
          return false;

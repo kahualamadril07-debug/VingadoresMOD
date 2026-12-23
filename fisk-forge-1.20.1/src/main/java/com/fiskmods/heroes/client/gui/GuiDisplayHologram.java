@@ -2,21 +2,21 @@ package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.container.ContainerDisplayHologram;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayHologram;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
-import net.minecraft.client.gui.components.inventory.GuiInventory;
-import net.minecraft.client.renderer.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import com.fiskmods.heroes.client.compat.GuiContainer;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class GuiDisplayHologram extends GuiContainer {

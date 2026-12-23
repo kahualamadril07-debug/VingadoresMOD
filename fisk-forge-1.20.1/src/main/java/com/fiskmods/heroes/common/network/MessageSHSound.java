@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.FiskHeroes;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 

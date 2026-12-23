@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.EntityRenderer;
+import com.fiskmods.heroes.client.compat.EntityRenderer;
 import net.minecraft.world.entity.player.Player;
 
 public class PlayerPerspective {

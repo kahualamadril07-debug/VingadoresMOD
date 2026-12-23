@@ -4,17 +4,17 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.player.EntityDisplayHologramClient;
 import com.fiskmods.heroes.common.entity.player.EntityDisplayHologramServer;
 import com.fiskmods.heroes.common.item.IEquipmentItem;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.Packet;
-import net.minecraft.network.protocol.game.S35PacketUpdateTileEntity;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.phys.AABB;
 
 public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {

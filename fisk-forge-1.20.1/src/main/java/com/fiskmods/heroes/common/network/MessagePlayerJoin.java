@@ -15,7 +15,7 @@ import com.fiskmods.heroes.common.fabricator.FabricatorData;
 import com.fiskmods.heroes.util.SaveHelper;
 import com.fiskmods.heroes.util.TemperatureHelper;
 import com.google.gson.Gson;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.Collections;
 import java.util.HashMap;

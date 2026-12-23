@@ -11,7 +11,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectEars extends HeroEffectJS {
    private static ShapeRenderer[] rightEar;

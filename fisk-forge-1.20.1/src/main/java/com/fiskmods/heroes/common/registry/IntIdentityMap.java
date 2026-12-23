@@ -38,7 +38,6 @@ public class IntIdentityMap<T> implements Iterable<T> {
       return this.byId(value) != null;
    }
 
-   @Override
    public Iterator<T> iterator() {
       return this.objectList.iterator();
    }

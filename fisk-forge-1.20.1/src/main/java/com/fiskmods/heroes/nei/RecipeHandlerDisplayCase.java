@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class RecipeHandlerDisplayCase extends ShapedRecipeHandler {
    public RecipeHandlerDisplayCase() {

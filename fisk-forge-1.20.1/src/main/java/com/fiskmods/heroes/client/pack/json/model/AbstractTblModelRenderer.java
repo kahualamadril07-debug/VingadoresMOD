@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.client.pack.json.model;
 
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public abstract class AbstractTblModelRenderer extends ModelRenderer {
    public AbstractTblModelRenderer parent;

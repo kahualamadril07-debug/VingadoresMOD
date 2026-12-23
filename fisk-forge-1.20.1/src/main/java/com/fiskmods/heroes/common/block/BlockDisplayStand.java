@@ -10,15 +10,15 @@ import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHTileHelper;
 import com.mojang.authlib.GameProfile;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +30,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NBTUtil;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
@@ -42,7 +42,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public abstract class BlockDisplayStand extends BlockContainer {
+public abstract class BlockDisplayStand extends BaseEntityBlock {
    private final boolean topHalf;
    public static BlockStack renderingBlock;
    private static boolean migrating;

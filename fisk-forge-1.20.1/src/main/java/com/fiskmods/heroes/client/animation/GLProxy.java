@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.client.animation;
 
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public interface GLProxy {
    GLProxy RENDER = new GLProxy() {

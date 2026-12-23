@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.model.item;
 
 import com.fiskmods.heroes.common.gameboii.GameboiiButtons;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelGameboii extends ModelBase {
    public ModelRenderer arrowPad1;

@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.client.gui.marketplace.GuiMarketplacePackMissing;
 import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;

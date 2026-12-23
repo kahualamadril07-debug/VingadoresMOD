@@ -3,12 +3,12 @@ package com.fiskmods.heroes.common.block;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
 import com.fiskmods.heroes.util.SHTileHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockDirectional;
-import net.minecraft.world.level.block.ITileEntityProvider;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.IIconRegister;
@@ -21,7 +21,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockTreadmill extends BlockDirectional implements ITileEntityProvider {
+public class BlockTreadmill extends HorizontalDirectionalBlock implements EntityBlock {
    public static final int[][] directions = new int[][]{{0, 1}, {-1, 0}, {0, -1}, {1, 0}};
 
    public BlockTreadmill() {

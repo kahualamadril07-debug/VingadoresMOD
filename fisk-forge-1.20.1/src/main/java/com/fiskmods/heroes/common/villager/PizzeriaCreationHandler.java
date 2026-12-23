@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.common.villager;
 
-import net.minecraftforge.registries.VillagerRegistry.IVillageCreationHandler;
+import cpw.mods.fml.common.registry.VillagerRegistry.IVillageCreationHandler;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.PieceWeight;
-import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Start;
+import net.minecraft.world.level.levelgen.structure.structures.VillageStructure;
 
 public enum PizzeriaCreationHandler implements IVillageCreationHandler {
    INSTANCE;

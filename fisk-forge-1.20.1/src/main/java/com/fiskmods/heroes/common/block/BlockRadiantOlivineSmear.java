@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.block;
 import com.fiskmods.heroes.client.render.block.RenderBlockRadiantOlivineSmear;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockRadiantOlivineSmear extends Block {
    private int dropAmount = 1;

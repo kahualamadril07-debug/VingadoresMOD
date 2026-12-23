@@ -2,14 +2,14 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
-import net.minecraft.client.gui.components.Gui;
+import com.fiskmods.heroes.client.compat.Gui;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class TutorialElementKeybind extends TutorialElementText {
    private final IntSupplier keyCode;

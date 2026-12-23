@@ -47,16 +47,16 @@ import com.fiskmods.heroes.common.world.TeleporterQR;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.commands.IEntitySelector;
+import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
-import net.minecraft.world.entity.Attributes;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -65,11 +65,11 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.EntityDamageSource;
-import net.minecraft.util.EntityDamageSourceIndirect;
+import net.minecraft.world.damagesource.EntityDamageSource;
+import net.minecraft.world.damagesource.IndirectEntityDamageSource;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
@@ -497,7 +497,7 @@ public class SHHelper {
          } else if (!physically) {
             return true;
          } else {
-            return !(entity instanceof LivingEntity) && !(entity instanceof ItemEntity) && !(entity instanceof IProjectile)
+            return !(entity instanceof LivingEntity) && !(entity instanceof ItemEntity) && !(entity instanceof Projectile)
                ? entity.canBeCollidedWith()
                : !(entity instanceof INonSolid);
          }

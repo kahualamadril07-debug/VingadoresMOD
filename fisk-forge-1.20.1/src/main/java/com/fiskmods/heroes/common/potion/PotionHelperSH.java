@@ -8,10 +8,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemPotion;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.PotionHelper;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.util.Mth;
 
 public class PotionHelperSH {

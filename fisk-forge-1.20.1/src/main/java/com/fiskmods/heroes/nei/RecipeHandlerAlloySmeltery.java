@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.client.gui.components.inventory.GuiContainer;
+import com.fiskmods.heroes.client.compat.GuiContainer;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class RecipeHandlerAlloySmeltery extends TemplateRecipeHandler {
    public RecipeHandlerAlloySmeltery() {

@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.block;
 import com.fiskmods.heroes.client.render.block.RenderBlockAlloySmeltery;
 import com.fiskmods.heroes.common.tileentity.TileEntityAlloySmeltery;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockContainer;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +21,7 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
-public class BlockAlloySmeltery extends BlockContainer {
+public class BlockAlloySmeltery extends BaseEntityBlock {
    private final boolean isBurning;
    private static boolean updatingState;
    @SideOnly(Side.CLIENT)

@@ -10,12 +10,12 @@ import com.fiskmods.heroes.common.tileentity.TileEntityContainer;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ICrafting;
-import net.minecraft.world.inventory.IInvBasic;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
+import net.minecraft.world.ContainerListener;
 import net.minecraft.world.AbstractContainerMenu;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
@@ -74,12 +74,12 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
       this.iterationId = iter != null ? iter.getId() : -1;
 
       for (Object crafter : this.crafters) {
-         ICrafting icrafting = (ICrafting)crafter;
+         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
          icrafting.sendProgressBarUpdate(this, 0, this.iterationId);
       }
    }
 
-   public void onCraftGuiOpened(ICrafting icrafting) {
+   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.iterationId);
    }

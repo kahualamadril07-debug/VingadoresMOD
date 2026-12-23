@@ -9,8 +9,8 @@ import com.fiskmods.heroes.marketplace.MarketplaceInstallation;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
 import com.fiskmods.heroes.util.FileHelper;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -18,14 +18,14 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 @SideOnly(Side.CLIENT)
-public class GuiMarketplacePackMissing extends Screen {
-   private final Screen parent;
+public class GuiMarketplacePackMissing extends GuiScreen {
+   private final GuiScreen parent;
    private final List<HeroPackMarketplaceException.MissingInfo> exceptions;
    private boolean requiresReload;
    private List<String> text1;
@@ -33,13 +33,13 @@ public class GuiMarketplacePackMissing extends Screen {
    private String line2;
    private Future<?> loading;
 
-   private GuiMarketplacePackMissing(Screen parent, List<HeroPackMarketplaceException.MissingInfo> exceptions, boolean requiresReload) {
+   private GuiMarketplacePackMissing(GuiScreen parent, List<HeroPackMarketplaceException.MissingInfo> exceptions, boolean requiresReload) {
       this.parent = parent;
       this.exceptions = exceptions;
       this.requiresReload = requiresReload;
    }
 
-   public GuiMarketplacePackMissing(Screen parent, List<HeroPackMarketplaceException.MissingInfo> exceptions) {
+   public GuiMarketplacePackMissing(GuiScreen parent, List<HeroPackMarketplaceException.MissingInfo> exceptions) {
       this(parent, exceptions, false);
    }
 

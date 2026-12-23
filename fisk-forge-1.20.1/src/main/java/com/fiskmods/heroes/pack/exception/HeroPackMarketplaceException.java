@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.pack.exception;
 
 import com.fiskmods.heroes.marketplace.MarketplaceInstallation;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 
 public class HeroPackMarketplaceException extends HeroPackException {

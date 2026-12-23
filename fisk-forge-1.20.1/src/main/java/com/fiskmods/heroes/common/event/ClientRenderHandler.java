@@ -39,25 +39,25 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.GameProfileHelper;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.fml.client.FMLClientHandler;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.RenderTickEvent;
+import cpw.mods.fml.client.FMLClientHandler;
+import cpw.mods.fml.common.eventhandler.EventPriority;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.Phase;
+import cpw.mods.fml.common.gameevent.TickEvent.RenderTickEvent;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelBox;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.world.entity.Attributes;
+import net.minecraft.client.player.AbstractClientPlayer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ModelBox;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
+import com.fiskmods.heroes.client.compat.RenderManager;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
@@ -67,7 +67,7 @@ import net.minecraftforge.client.event.EntityViewRenderEvent.FogColors;
 import net.minecraftforge.client.event.RenderBlockOverlayEvent.OverlayType;
 import net.minecraftforge.client.event.RenderPlayerEvent.Post;
 import net.minecraftforge.client.event.RenderPlayerEvent.Pre;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ClientRenderHandler {
    INSTANCE;
@@ -265,10 +265,10 @@ public enum ClientRenderHandler {
             if (IDualItem.test(stack)) {
                model.heldItemLeft = 1;
                if (player.getItemInUseCount() > 0 && player.getItemInUse() == stack) {
-                  EnumAction enumaction = stack.getItemUseAction();
-                  if (enumaction == EnumAction.block) {
+                  UseAnim enumaction = stack.getItemUseAction();
+                  if (enumaction == UseAnim.block) {
                      model.heldItemLeft = 3;
-                  } else if (enumaction == EnumAction.bow) {
+                  } else if (enumaction == UseAnim.bow) {
                      model.aimedBow = true;
                   }
                }

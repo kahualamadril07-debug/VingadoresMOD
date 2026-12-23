@@ -6,8 +6,8 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.AbstractContainerMenu;
-import net.minecraft.world.level.block.entity.TileEntityChest;
-import net.minecraft.util.WeightedRandomChestContent;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import com.fiskmods.heroes.common.compat.WeightedRandomChestContent;
 import net.minecraft.world.level.Level;
 
 public abstract class Structure {

@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityIceLayer;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ITileEntityProvider;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.material.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-public class BlockIceLayer extends Block implements ITileEntityProvider {
+public class BlockIceLayer extends Block implements EntityBlock {
    public BlockIceLayer() {
       super(Material.packedIce);
       this.slipperiness = 0.98F;

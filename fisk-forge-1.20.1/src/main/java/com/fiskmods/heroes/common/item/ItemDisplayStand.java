@@ -4,16 +4,16 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.book.widget.IItemListEntry;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockWood;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemDye;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.nbt.NBTUtil;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.util.Mth;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ItemDisplayStand extends BlockItem implements IItemListEntry {
    public static final int UNDYED = 16;
@@ -27,7 +27,7 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
       String s = super.getUnlocalizedName();
       int meta = stack.getMetadata();
       if (this.blockInstance == ModBlocks.woodDisplayStand) {
-         return s + "." + BlockWood.field_150096_a[Mth.clamp_int(meta, 0, BlockWood.field_150096_a.length - 1)];
+         return s + "." + RotatedPillarBlock.field_150096_a[Mth.clamp_int(meta, 0, RotatedPillarBlock.field_150096_a.length - 1)];
       } else if (meta != 16 && this.blockInstance != ModBlocks.glassDisplayStand) {
          int i = ItemDye.dyeColorNames.length - 1;
          return s + "." + ItemDye.dyeColorNames[Mth.clamp_int(i - meta, 0, i)];

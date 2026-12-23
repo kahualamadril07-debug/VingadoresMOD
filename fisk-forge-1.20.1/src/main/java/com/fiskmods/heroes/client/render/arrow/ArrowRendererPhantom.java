@@ -7,7 +7,7 @@ import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererPhantom extends ArrowRenderer {
    public ArrowRendererPhantom() {

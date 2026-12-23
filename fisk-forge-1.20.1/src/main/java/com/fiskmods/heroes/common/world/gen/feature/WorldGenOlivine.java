@@ -5,9 +5,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
-public class WorldGenOlivine extends WorldGenerator {
+public class WorldGenOlivine extends Feature {
    private Block terrainBlock;
    private Block genBlock;
    private int genMeta;

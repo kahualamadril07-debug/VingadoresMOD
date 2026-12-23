@@ -35,31 +35,31 @@ import java.util.List;
 import java.util.OptionalDouble;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockBasePressurePlate;
-import net.minecraft.world.level.block.BlockBed;
-import net.minecraft.world.level.block.BlockFence;
-import net.minecraft.world.level.block.BlockLeavesBase;
-import net.minecraft.world.level.block.BlockLiquid;
-import net.minecraft.world.level.block.BlockPane;
-import net.minecraft.world.level.block.BlockPressurePlate.Sensitivity;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.PressurePlateBlock.Sensitivity;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.commands.IEntitySelector;
+import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.NetHandlerPlayServer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.PlayerManager;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -210,16 +210,16 @@ public class ASMHooks {
       }
    }
 
-   public static void addLiquidCollisionBoxesToList(BlockLiquid block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
+   public static void addLiquidCollisionBoxesToList(LiquidBlock block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
       AABB aabb1 = block.getCollisionBoundingBoxFromPool(world, x, y, z);
       if (aabb1 == null
          && block == Blocks.water
-         && !(world.getBlock(x, y + 1, z) instanceof BlockLiquid)
+         && !(world.getBlock(x, y + 1, z) instanceof LiquidBlock)
          && HeroTracker.isTracking(entity)
          && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
          if (SpeedsterPerms.WATER_RUN.test(living)) {
-            double maxY = 1.0F - BlockLiquid.getLiquidHeightPercent(world.getBlockMetadata(x, y, z));
+            double maxY = 1.0F - LiquidBlock.getLiquidHeightPercent(world.getBlockMetadata(x, y, z));
             aabb1 = AABB.getBoundingBox(
                x + block.getBlockBoundsMinX(), y + maxY, z + block.getBlockBoundsMinZ(), x + block.getBlockBoundsMaxX(), y + maxY, z + block.getBlockBoundsMaxZ()
             );
@@ -240,17 +240,17 @@ public class ASMHooks {
       }
    }
 
-   public static AABB getBedCollisionBoundingBoxFromPool(BlockBed block, Level world, int x, int y, int z) {
+   public static AABB getBedCollisionBoundingBoxFromPool(BedBlock block, Level world, int x, int y, int z) {
       return AABB.getBoundingBox(
          x + block.getBlockBoundsMinX(), y + 0.1875F, z + block.getBlockBoundsMinZ(), x + block.getBlockBoundsMaxX(), y + block.getBlockBoundsMaxY(), z + block.getBlockBoundsMaxZ()
       );
    }
 
-   public static boolean ignorePaneCollisionBox(BlockPane block, Entity entity) {
+   public static boolean ignorePaneCollisionBox(IronBarsBlock block, Entity entity) {
       return block == Blocks.iron_bars && DataVar.isTracking(entity) && (Vars.SHADOWFORM.get(entity) || Vars.SCALE.get(entity) <= 0.25F);
    }
 
-   public static boolean addFenceCollisionBoxesToList(BlockFence block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
+   public static boolean addFenceCollisionBoxesToList(FenceBlock block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
       if (!(Vars.SCALE.get(entity) <= 0.25F)) {
          return Vars.SHADOWFORM.get(entity);
       }
@@ -703,6 +703,6 @@ public class ASMHooks {
    }
 
    private static boolean isFiskTagEntity(Entity entity) {
-      return (entity instanceof Player || entity instanceof IProjectile) && FTHelper.isFiskTagActive(entity.worldObj);
+      return (entity instanceof Player || entity instanceof Projectile) && FTHelper.isFiskTagActive(entity.worldObj);
    }
 }

@@ -2,13 +2,13 @@ package com.fiskmods.heroes.client.render.entity.projectile;
 
 import com.fiskmods.heroes.client.model.item.ModelThrowingStar;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrowingStar;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.entity.Render;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import com.fiskmods.heroes.client.compat.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderThrowingStar extends Render {

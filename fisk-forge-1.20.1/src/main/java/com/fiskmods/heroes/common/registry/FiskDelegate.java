@@ -15,17 +15,14 @@ public class FiskDelegate<T> implements FiskRegistryDelegate<T> {
       this.type = type;
    }
 
-   @Override
    public T get() {
       return this.referant;
    }
 
-   @Override
    public String name() {
       return this.name;
    }
 
-   @Override
    public Class<T> type() {
       return this.type;
    }
@@ -38,7 +35,6 @@ public class FiskDelegate<T> implements FiskRegistryDelegate<T> {
       this.name = name;
    }
 
-   @Override
    public boolean equals(Object obj) {
       if (obj instanceof FiskRegistryDelegate.Delegate) {
          FiskRegistryDelegate.Delegate<?> other = (FiskRegistryDelegate.Delegate<?>)obj;
@@ -48,7 +44,6 @@ public class FiskDelegate<T> implements FiskRegistryDelegate<T> {
       }
    }
 
-   @Override
    public int hashCode() {
       return Objects.hashCode(new Object[]{this.name});
    }

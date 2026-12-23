@@ -6,11 +6,11 @@ import com.fiskmods.heroes.common.bullet.BulletCasing;
 import com.fiskmods.heroes.common.bullet.BulletPropellant;
 import com.fiskmods.heroes.common.bullet.BulletTip;
 import com.fiskmods.heroes.common.bullet.modifier.BulletModifier;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.locale.Language;
+import net.minecraft.client.resources.language.I18n;
 
 public class ItemBullet extends Item implements IItemListEntry {
    public static final EnumChatFormatting[] BAR_COLORS = new EnumChatFormatting[]{
@@ -39,7 +39,7 @@ public class ItemBullet extends Item implements IItemListEntry {
       BulletCasing casing = bullet.getCasing();
       BulletPropellant propellant = bullet.getPropellant();
       BulletModifier[] modifiers = bullet.getTip().getModifiers();
-      boolean flag1 = Screen.isCtrlKeyDown();
+      boolean flag1 = GuiScreen.isCtrlKeyDown();
       list.add(getStrengthString(casing.tolerance) + " " + casing.getLocalizedName());
       list.add(getStrengthString(propellant.power) + " " + propellant.getLocalizedName());
       list.add("");

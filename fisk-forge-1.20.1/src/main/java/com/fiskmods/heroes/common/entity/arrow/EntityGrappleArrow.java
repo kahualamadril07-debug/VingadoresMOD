@@ -8,12 +8,12 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EntityEnderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.S2BPacketChangeGameState;
+import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
@@ -86,7 +86,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
             SHHelper.ignite(mop.entityHit, 5);
          }
 
-         if (mop.entityHit instanceof LivingEntity && !(mop.entityHit instanceof EntityEnderman)) {
+         if (mop.entityHit instanceof LivingEntity && !(mop.entityHit instanceof EnderMan)) {
             this.handlePostDamageEffects((LivingEntity)mop.entityHit);
             if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
                ((ServerPlayer)this.shootingEntity).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));

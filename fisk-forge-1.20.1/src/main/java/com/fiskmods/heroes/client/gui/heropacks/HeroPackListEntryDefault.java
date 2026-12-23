@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.gui.heropacks;
 
 import com.fiskmods.heroes.pack.HeroPackEngine;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class HeroPackListEntryDefault extends HeroPackListEntry {

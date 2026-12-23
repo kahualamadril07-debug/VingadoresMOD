@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.render.arrow;
 
 import com.fiskmods.heroes.client.model.item.ModelBoxingGlove;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererBoxingGlove extends ArrowRenderer {
    protected ModelBoxingGlove model = new ModelBoxingGlove();

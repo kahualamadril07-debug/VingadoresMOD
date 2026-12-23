@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.block;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
-import net.minecraft.world.level.block.BlockTorch;
+import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.Level;
 
-public class BlockTorchUnlit extends BlockTorch {
+public class BlockTorchUnlit extends TorchBlock {
    public BlockTorchUnlit() {
    }
 

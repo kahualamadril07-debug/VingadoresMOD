@@ -8,13 +8,13 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.function.BiPredicate;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
+import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderItemHighlighted implements IItemRenderer {
    QUIVER(3407667, (p, t) -> p.getHeldItem() != null && p.getHeldItem().getItem() == ModItems.compoundBow && t == QuiverHelper.getEquippedQuiver(p)),

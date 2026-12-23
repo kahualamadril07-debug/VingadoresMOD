@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.arrowtype;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import java.util.Random;
-import net.minecraft.dispenser.IBlockSource;
+import net.minecraft.core.BlockSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

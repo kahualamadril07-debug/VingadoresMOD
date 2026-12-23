@@ -12,11 +12,11 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.LinkedList;
 import java.util.List;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.renderer.entity.RenderManager;
+import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public enum EffectTrail implements Effect {
    INSTANCE;

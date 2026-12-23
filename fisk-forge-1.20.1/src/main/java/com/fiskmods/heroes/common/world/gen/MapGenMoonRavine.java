@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.MapGenBase;
+import net.minecraft.world.level.levelgen.WorldGenerationContext;
 
 public class MapGenMoonRavine extends MapGenBase {
    private float[] floatArray = new float[1024];

@@ -20,9 +20,9 @@ import java.util.Map.Entry;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.TileEntityFurnace;
-import net.minecraft.locale.Language;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RecipeHandlerPizzaOven extends TemplateRecipeHandler {
    public static ArrayList<RecipeHandlerPizzaOven.FuelPair> fuels;

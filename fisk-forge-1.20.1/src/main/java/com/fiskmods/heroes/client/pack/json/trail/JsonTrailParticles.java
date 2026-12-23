@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.client.texture.TextureHelper;
 import java.io.IOException;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 
 public class JsonTrailParticles extends JsonConstantContainer {
    private final JsonConstant<String> texture = this.init("texture", String.class, "");

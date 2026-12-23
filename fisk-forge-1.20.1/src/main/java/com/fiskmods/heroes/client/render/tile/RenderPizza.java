@@ -2,10 +2,10 @@ package com.fiskmods.heroes.client.render.tile;
 
 import com.fiskmods.heroes.client.model.tile.ModelPizza;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderPizza extends TileEntitySpecialRenderer {
    public static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/tiles/pizza.png");

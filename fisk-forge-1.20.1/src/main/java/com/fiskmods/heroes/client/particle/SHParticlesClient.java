@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.client.particle;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.EntityFX;
+import com.fiskmods.heroes.client.compat.EntityFX;
 import net.minecraft.resources.ResourceLocation;
 
 public class SHParticlesClient {

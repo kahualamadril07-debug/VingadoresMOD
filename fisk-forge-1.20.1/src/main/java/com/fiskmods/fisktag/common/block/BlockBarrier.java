@@ -1,18 +1,18 @@
 package com.fiskmods.fisktag.common.block;
 
 import com.fiskmods.heroes.client.particle.SHParticleType;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.EnumCreatureType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import com.fiskmods.heroes.common.compat.ForgeDirection;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockBarrier extends Block {
    public BlockBarrier() {
@@ -27,7 +27,7 @@ public class BlockBarrier extends Block {
       return true;
    }
 
-   public boolean canCreatureSpawn(EnumCreatureType type, BlockGetter world, int x, int y, int z) {
+   public boolean canCreatureSpawn(MobCategory type, BlockGetter world, int x, int y, int z) {
       return false;
    }
 

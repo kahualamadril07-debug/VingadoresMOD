@@ -2,17 +2,17 @@ package com.fiskmods.heroes.common.recipe;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.IDualOptionalItem;
-import net.minecraft.world.inventory.InventoryCrafting;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 
-public class RecipesDualItem implements IRecipe {
+public class RecipesDualItem implements Recipe {
    public RecipesDualItem() {
    }
 
-   public boolean matches(InventoryCrafting inventory, Level world) {
+   public boolean matches(CraftingContainer inventory, Level world) {
       Item type = null;
       int count = 0;
 
@@ -33,7 +33,7 @@ public class RecipesDualItem implements IRecipe {
       return count == 2;
    }
 
-   public ItemStack getCraftingResult(InventoryCrafting inventory) {
+   public ItemStack getCraftingResult(CraftingContainer inventory) {
       for (int i = 0; i < inventory.getSizeInventory(); i++) {
          ItemStack stack = inventory.getStackInSlot(i);
          if (stack != null) {

@@ -15,9 +15,9 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.util.StringUtil;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementKeybinds extends HudElement {
    public HudElementKeybinds(Minecraft mc) {

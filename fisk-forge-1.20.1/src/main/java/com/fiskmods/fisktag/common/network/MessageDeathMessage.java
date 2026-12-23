@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.client.gui.HudElementDeathMessages;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry;
 import com.fiskmods.heroes.common.network.AbstractMessage;
-import com.fiskmods.heroes.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 

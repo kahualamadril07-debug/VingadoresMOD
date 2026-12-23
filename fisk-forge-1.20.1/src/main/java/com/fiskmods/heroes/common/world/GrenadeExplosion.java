@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.world.item.enchantment.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
@@ -69,7 +69,7 @@ public class GrenadeExplosion {
                   d5 /= d9;
                   d6 /= d9;
                   d7 /= d9;
-                  if (!(entity instanceof EntityHanging) && profile != null) {
+                  if (!(entity instanceof HangingEntity) && profile != null) {
                      profile.apply(
                         entity, exploder, (DamageSource & IExtendedDamage)ModDamageSources.causeGrenadeExplosionDamage(info.grenade), (float)d11, false
                      );

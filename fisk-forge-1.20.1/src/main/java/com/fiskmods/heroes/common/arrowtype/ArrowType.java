@@ -13,23 +13,23 @@ import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import java.util.function.BiFunction;
-import net.minecraft.world.level.block.BlockDispenser;
+import net.minecraft.world.level.block.DispenserBlock;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.dispenser.IPosition;
+import net.minecraft.core.BlockSource;
+import net.minecraft.core.Position;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.Direction;
+import net.minecraft.util.Direction;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.Level;
 
@@ -141,7 +141,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
          if (shooter != null) {
             entity = this.newInstance(world, shooter, f * Rule.VELMULT_ARROW.getHero(shooter), Vars.HORIZONTAL_BOW.get(shooter));
          } else if (source != null) {
-            IPosition pos = BlockDispenser.getIPositionFromBlockSource(source);
+            IPosition pos = DispenserBlock.getIPositionFromBlockSource(source);
             entity = this.newInstance(world, pos.getX(), pos.getY(), pos.getZ());
          }
 
@@ -150,7 +150,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
             arrow.stackSize = 1;
             this.onShoot(shooter, source, entity, bow, arrow, f);
             if (source != null) {
-               Direction facing = BlockDispenser.getFacingDirection(source.getBlockMetadata());
+               Direction facing = DispenserBlock.getFacingDirection(source.getBlockMetadata());
                entity.setThrowableHeading(facing.getFrontOffsetX(), facing.getFrontOffsetY(), facing.getFrontOffsetZ(), 4.0F * entity.getVelocityFactor(), 2.0F);
             }
 
@@ -255,8 +255,8 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
       return 0.0F;
    }
 
-   public EnumAction getItemUseAction(ItemStack stack) {
-      return EnumAction.none;
+   public UseAnim getItemUseAction(ItemStack stack) {
+      return UseAnim.none;
    }
 
    public int getMaxItemUseDuration(ItemStack stack) {

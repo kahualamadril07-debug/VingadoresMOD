@@ -284,12 +284,10 @@ public class Script {
          this.value = value;
       }
 
-      @Override
       public double getAsDouble() {
          return this.value;
       }
 
-      @Override
       public String toString() {
          return String.format("Const[%s]", this.value);
       }
@@ -312,7 +310,6 @@ public class Script {
          return this.constant;
       }
 
-      @Override
       public String toString() {
          return String.format("DoubleArray[%s]", this.value);
       }

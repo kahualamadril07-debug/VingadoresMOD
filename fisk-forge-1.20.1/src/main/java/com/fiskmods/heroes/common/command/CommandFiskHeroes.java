@@ -26,10 +26,10 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import com.fiskmods.heroes.common.command.CommandBase;
-import net.minecraft.commands.CommandException;
-import net.minecraft.commands.ICommand;
+import com.fiskmods.heroes.common.command.CommandException;
+import com.fiskmods.heroes.common.command.ICommand;
 import com.fiskmods.heroes.common.compat.ICommandSender;
-import net.minecraft.commands.WrongUsageException;
+import com.fiskmods.heroes.common.command.WrongUsageException;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
@@ -39,8 +39,8 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.WorldType;
-import net.minecraft.world.level.storage.WorldInfo;
+import com.fiskmods.heroes.client.compat.WorldType;
+import net.minecraft.world.level.storage.LevelData;
 
 public class CommandFiskHeroes extends CommandSH {
    public CommandFiskHeroes() {
@@ -177,7 +177,7 @@ public class CommandFiskHeroes extends CommandSH {
                   Level world = sender.getEntityWorld();
                   if (arg.equals("locate")) {
                      LevelData info = world.getWorldInfo();
-                     if (info.getTerrainType() != WorldType.FLAT && info.isMapFeaturesEnabled() && world.provider.isSurfaceWorld()) {
+                     if (info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled() && world.provider.isSurfaceWorld()) {
                         int range = Integer.MAX_VALUE;
                         if (args.length == 4) {
                            range = parseIntWithMin(sender, args[3], 0);

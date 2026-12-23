@@ -2,11 +2,11 @@ package com.fiskmods.heroes.client.model.item;
 
 import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ModelCapsShield extends ModelBase {
    public ShapeRenderer shape;

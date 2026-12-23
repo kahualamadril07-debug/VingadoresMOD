@@ -1,14 +1,14 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.client.GuiScrollingList;
+import cpw.mods.fml.client.GuiScrollingList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Gui;
-import net.minecraft.client.gui.components.GuiButton;
+import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.input.Mouse;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class GuiAbstractList<T> extends GuiScrollingList {
    protected final Minecraft mc;

@@ -1,12 +1,12 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityAlloySmeltery;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.ICrafting;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +28,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
       this.addPlayerInventory(inventoryPlayer, -5);
    }
 
-   public void onCraftGuiOpened(ICrafting icrafting) {
+   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.tileentity.fuelAmount);
       icrafting.sendProgressBarUpdate(this, 1, this.tileentity.burnTime);
@@ -38,7 +38,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
       super.detectAndSendChanges();
 
       for (Object crafter : this.crafters) {
-         ICrafting icrafting = (ICrafting)crafter;
+         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
          if (this.lastFuelAmount != this.tileentity.fuelAmount) {
             icrafting.sendProgressBarUpdate(this, 0, this.tileentity.fuelAmount);
          }

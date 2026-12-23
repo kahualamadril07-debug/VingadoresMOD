@@ -5,12 +5,12 @@ import com.fiskmods.heroes.common.config.SHClientConfig;
 import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.GuiButton;
-import net.minecraft.client.gui.components.GuiMultiplayer;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.texture.TextureMap;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GuiButton;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.OpenGlHelper;
+import com.fiskmods.heroes.client.compat.RenderItem;
+import com.fiskmods.heroes.client.compat.TextureMap;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiFiskServerButton extends GuiButton {
    private final GuiMultiplayer parent;

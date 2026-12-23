@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.block;
 
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockWood;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -35,7 +35,7 @@ public class BlockDisplayStandWood extends BlockDisplayStand {
 
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List list) {
-      for (int i = 0; i < BlockWood.field_150096_a.length; i++) {
+      for (int i = 0; i < RotatedPillarBlock.field_150096_a.length; i++) {
          list.add(new ItemStack(item, 1, i));
       }
    }

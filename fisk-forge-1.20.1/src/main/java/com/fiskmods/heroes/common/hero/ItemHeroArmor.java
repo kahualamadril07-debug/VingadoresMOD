@@ -24,8 +24,8 @@ import com.fiskmods.heroes.pack.PackReference;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.Lists;
 import com.google.common.collect.UnmodifiableIterator;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -34,8 +34,8 @@ import java.util.Set;
 import java.util.Map.Entry;
 import mods.battlegear2.api.core.IBattlePlayer;
 import mods.battlegear2.api.core.InventoryPlayerBattle;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.model.HumanoidModel;
+import com.fiskmods.heroes.client.compat.GuiScreen;
+import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.CreativeModeTab;
@@ -44,9 +44,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnumAction;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemArmor;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -54,8 +54,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.locale.Language;
-import org.apache.commons.lang3.StringUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ISpecialArmor;
 import com.fiskmods.heroes.common.compat.ISpecialArmor.ArmorProperties;
@@ -237,7 +237,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                }
             }
 
-            if (Screen.isShiftKeyDown()) {
+            if (GuiScreen.isShiftKeyDown()) {
                if (weapons != null) {
                   list.add("");
                }
@@ -275,7 +275,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                         list.add("");
                         flag1 = false;
                         if (isCore) {
-                           if (isCore = Screen.isCtrlKeyDown()) {
+                           if (isCore = GuiScreen.isCtrlKeyDown()) {
                               list.add(
                                  EnumChatFormatting.GOLD
                                     + EnumChatFormatting.ITALIC.toString()
@@ -392,18 +392,18 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
          if (entity instanceof Player) {
             Player player = (Player)entity;
             boolean usingItem = heldItem != null && player.getItemInUseDuration() > 0;
-            model.aimedBow = usingItem && heldItem.getItemUseAction() == EnumAction.bow;
-            model.heldItemRight = usingItem && heldItem.getItemUseAction() == EnumAction.block ? 3 : model.heldItemRight;
-            model.heldItemLeft = usingItem && IDualItem.test(heldItem) && heldItem.getItemUseAction() == EnumAction.block ? 3 : model.heldItemLeft;
+            model.aimedBow = usingItem && heldItem.getItemUseAction() == UseAnim.bow;
+            model.heldItemRight = usingItem && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemRight;
+            model.heldItemLeft = usingItem && IDualItem.test(heldItem) && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemLeft;
             if (FiskHeroes.isBattlegearLoaded) {
                ItemStack offhand = ((InventoryPlayerBattle)player.inventory).getCurrentOffhandWeapon();
                if (offhand != null) {
                   model.heldItemLeft = 1;
                   if (player.getItemInUseCount() > 0 && player.getItemInUse() == offhand) {
-                     EnumAction action = offhand.getItemUseAction();
-                     if (action == EnumAction.block) {
+                     UseAnim action = offhand.getItemUseAction();
+                     if (action == UseAnim.block) {
                         model.heldItemLeft = 3;
-                     } else if (action == EnumAction.bow) {
+                     } else if (action == UseAnim.bow) {
                         model.aimedBow = true;
                      }
 

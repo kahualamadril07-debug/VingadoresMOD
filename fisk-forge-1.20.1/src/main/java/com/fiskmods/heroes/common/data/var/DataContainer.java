@@ -8,7 +8,7 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SaveHelper;
 import com.google.common.base.Objects;
 import com.google.common.collect.ImmutableMap;
-import com.fiskmods.heroes.common.network.Side;
+import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.Iterator;

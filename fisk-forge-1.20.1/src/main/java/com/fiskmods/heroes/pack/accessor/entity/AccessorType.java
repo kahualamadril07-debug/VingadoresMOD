@@ -9,11 +9,11 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IEntityOwnable;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
-import net.minecraft.world.entity.monster.EntitySlime;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.EntitySheep;
+import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 
@@ -23,7 +23,7 @@ public enum AccessorType {
    PLAYER(Player.class::isInstance, JSPlayer.class, JSPlayer::wrapPlayer),
    TENTACLE(EntityTentacle.class::isInstance, JSTentacle.class, JSTentacle::wrap),
    ANIMAL(Animal.class::isInstance, JSAnimal.class, JSAnimal::wrap),
-   OWNABLE(IEntityOwnable.class::isInstance, JSOwnable.class, JSOwnable::wrap),
+   OWNABLE(OwnableEntity.class::isInstance, JSOwnable.class, JSOwnable::wrap),
    TAMEABLE(TamableAnimal.class::isInstance, JSTameable.class, JSTameable::wrap),
    SHEEP(EntitySheep.class::isInstance, JSSheep.class, JSSheep::wrap),
    SKELETON(AbstractSkeleton.class::isInstance, JSSkeleton.class, JSSkeleton::wrap),

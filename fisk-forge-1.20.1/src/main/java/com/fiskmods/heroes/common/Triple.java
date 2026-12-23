@@ -29,12 +29,10 @@ public class Triple<L, M, R> {
       return new Triple<>(left, middle, right);
    }
 
-   @Override
    public String toString() {
       return String.format("Triple[l=%s,m=%s,r=%s]", this.left, this.middle, this.right);
    }
 
-   @Override
    public int hashCode() {
       int result = 1;
       result = 31 * result + (this.left == null ? 0 : this.left.hashCode());
@@ -42,7 +40,6 @@ public class Triple<L, M, R> {
       return 31 * result + (this.right == null ? 0 : this.right.hashCode());
    }
 
-   @Override
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;

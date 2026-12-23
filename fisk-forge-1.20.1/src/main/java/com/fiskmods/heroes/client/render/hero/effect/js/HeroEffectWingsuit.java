@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.Matrix;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.Vectors;
 import javax.vecmath.Point3f;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;
 

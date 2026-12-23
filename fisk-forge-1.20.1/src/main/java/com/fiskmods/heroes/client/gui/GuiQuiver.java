@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.gui;
 
 import com.fiskmods.heroes.common.container.InventoryQuiver;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;
 

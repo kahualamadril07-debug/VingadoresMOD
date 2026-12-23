@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementStatusEffects extends HudElement {
    public HudElementStatusEffects(Minecraft mc) {

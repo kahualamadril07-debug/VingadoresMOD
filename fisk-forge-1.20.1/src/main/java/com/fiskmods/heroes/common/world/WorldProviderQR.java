@@ -3,13 +3,13 @@ package com.fiskmods.heroes.common.world;
 import com.fiskmods.heroes.common.world.biome.ModBiomes;
 import com.fiskmods.heroes.common.world.biome.WorldChunkManagerDim;
 import com.fiskmods.heroes.common.world.chunk.ChunkProviderQR;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.chunk.IChunkProvider;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.chunk.ChunkSource;
 
 public class WorldProviderQR extends WorldProvider {
    public WorldProviderQR() {
@@ -21,7 +21,7 @@ public class WorldProviderQR extends WorldProvider {
       this.hasNoSky = true;
    }
 
-   public IChunkProvider createChunkGenerator() {
+   public ChunkSource createChunkGenerator() {
       return new ChunkProviderQR(this.worldObj, this.worldObj.getSeed());
    }
 

@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.PositionedSoundRecord;
+import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;

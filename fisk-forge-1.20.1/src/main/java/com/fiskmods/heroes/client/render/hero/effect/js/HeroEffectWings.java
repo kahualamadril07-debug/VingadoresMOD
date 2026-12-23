@@ -17,7 +17,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import java.io.IOException;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HeroEffectWings extends HeroEffectJS {
    private ModelFalconWings modelWings;

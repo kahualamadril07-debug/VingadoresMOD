@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.world.item.enchantment.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
@@ -86,7 +86,7 @@ public class FiskTagExplosion {
                }
 
                if (result != 0) {
-                  if (!(entity instanceof EntityHanging)) {
+                  if (!(entity instanceof HangingEntity)) {
                      if (damage > 0) {
                         FTHelper.damageEntity(entity, exploder, damageType, weapon, damage, ModDamageSources.EXPLOSION);
                      } else if (profile != null) {

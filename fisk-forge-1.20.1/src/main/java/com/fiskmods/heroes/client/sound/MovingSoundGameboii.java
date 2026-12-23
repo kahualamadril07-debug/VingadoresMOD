@@ -5,10 +5,10 @@ import com.fiskmods.gameboii.sound.Sound;
 import com.fiskmods.heroes.client.gui.GuiGameboii;
 import com.fiskmods.heroes.common.event.TickrateHandler;
 import com.fiskmods.heroes.common.item.ModItems;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.MovingSound;
+import com.fiskmods.heroes.client.compat.MovingSound;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
 

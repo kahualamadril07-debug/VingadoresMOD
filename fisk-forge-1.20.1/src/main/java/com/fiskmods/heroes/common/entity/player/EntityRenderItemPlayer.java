@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHHelper;
 import com.mojang.authlib.GameProfile;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.RemotePlayer;
+import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.world.entity.player.Player;
 
 @SideOnly(Side.CLIENT)

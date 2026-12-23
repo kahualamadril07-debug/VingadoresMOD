@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.client.GuiIngameForge;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import net.minecraftforge.common.ForgeHooks;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementHotbar extends HudElement {
    private static final int MAX_MASS_WARNING_TIMER = 15;

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.render.entity.projectile.RenderGrapplingHook;
 import com.fiskmods.heroes.common.entity.arrow.EntityDetonatorArrow;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import org.lwjgl.opengl.GL11;
+import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererDetonator extends ArrowRendererExplosive {
    public ArrowRendererDetonator() {

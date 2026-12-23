@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model;
 
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public class ModelBulletCasing extends ModelBase {
    public ModelRenderer shape1;

@@ -7,8 +7,8 @@ import com.fiskmods.heroes.common.world.structure.StructureLocation;
 import com.fiskmods.heroes.common.world.structure.StructureType;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import com.fiskmods.heroes.common.network.Side;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -18,8 +18,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.WorldSavedData;
-import net.minecraft.world.level.storage.MapStorage;
+import com.fiskmods.heroes.common.compat.WorldSavedData;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 
 public class SHMapData extends WorldSavedData {
    public static final String KEY = "fiskheroes_data";

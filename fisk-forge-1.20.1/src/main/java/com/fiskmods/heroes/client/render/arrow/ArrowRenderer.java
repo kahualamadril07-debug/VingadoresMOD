@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskSimpleRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemRenderer;
+import com.fiskmods.heroes.client.compat.ItemRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 

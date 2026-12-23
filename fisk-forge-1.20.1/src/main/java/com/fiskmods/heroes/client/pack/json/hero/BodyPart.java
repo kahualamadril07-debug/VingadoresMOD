@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.pack.json.hero;
 
 import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelRenderer;
+import com.fiskmods.heroes.client.compat.ModelBiped;
+import com.fiskmods.heroes.client.compat.ModelRenderer;
 
 public enum BodyPart {
    HEAD("head"),

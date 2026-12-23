@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.common.world.FiskTagExplosion;
 import com.fiskmods.heroes.common.network.MessageSFX;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.world.GrenadeExplosion;
-import com.fiskmods.heroes.common.network.TargetPoint;
+import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.util.function.BiConsumer;

@@ -1,15 +1,15 @@
 package com.fiskmods.heroes.common.world.structure;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockButton;
-import net.minecraft.world.level.block.BlockStairs;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.StairBlock;
 
 public class StructureHelper {
    public StructureHelper() {
    }
 
    public static int mirrorX(Block block, int metadata) {
-      if (block instanceof BlockStairs) {
+      if (block instanceof StairBlock) {
          switch (metadata & 7) {
             case 0:
                return 1;
@@ -24,7 +24,7 @@ public class StructureHelper {
             case 5:
                return 4;
          }
-      } else if (block instanceof BlockButton) {
+      } else if (block instanceof ButtonBlock) {
          switch (metadata) {
             case 1:
                return 2;
@@ -37,7 +37,7 @@ public class StructureHelper {
    }
 
    public static int mirrorZ(Block block, int metadata) {
-      if (block instanceof BlockStairs) {
+      if (block instanceof StairBlock) {
          switch (metadata & 7) {
             case 2:
                return 3;
@@ -52,7 +52,7 @@ public class StructureHelper {
             case 7:
                return 6;
          }
-      } else if (block instanceof BlockButton) {
+      } else if (block instanceof ButtonBlock) {
          switch (metadata) {
             case 1:
                return 2;
@@ -65,7 +65,7 @@ public class StructureHelper {
    }
 
    public static int mirrorXZ(Block block, int metadata) {
-      if (block instanceof BlockStairs) {
+      if (block instanceof StairBlock) {
          switch (metadata & 7) {
             case 0:
                return 1;
@@ -84,7 +84,7 @@ public class StructureHelper {
             case 7:
                return 6;
          }
-      } else if (block instanceof BlockButton) {
+      } else if (block instanceof ButtonBlock) {
          switch (metadata) {
             case 1:
                return 2;
@@ -97,7 +97,7 @@ public class StructureHelper {
    }
 
    public static int rotate(Block block, int metadata) {
-      if (block instanceof BlockStairs) {
+      if (block instanceof StairBlock) {
          switch (metadata & 7) {
             case 0:
                return 3;
@@ -116,7 +116,7 @@ public class StructureHelper {
             case 7:
                return 4;
          }
-      } else if (block instanceof BlockButton) {
+      } else if (block instanceof ButtonBlock) {
          return metadata + 1 & 3;
       }
 

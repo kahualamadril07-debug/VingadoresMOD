@@ -24,18 +24,18 @@ import com.fiskmods.heroes.common.item.weapon.ItemRuptureScythe;
 import com.fiskmods.heroes.common.item.weapon.ItemSwordSH;
 import com.fiskmods.heroes.common.item.weapon.ItemTacticalTonfa;
 import com.fiskmods.heroes.common.registry.RegistryBuilder;
-import net.minecraft.world.level.block.BlockDispenser;
-import net.minecraft.dispenser.BehaviorProjectileDispense;
-import net.minecraft.dispenser.IPosition;
-import net.minecraft.world.entity.IProjectile;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.core.BehaviorProjectileDispense;
+import net.minecraft.core.Position;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemFood;
-import net.minecraft.world.item.ItemSeeds;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item.ToolMaterial;
-import net.minecraft.world.item.ItemArmor.ArmorMaterial;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ArmorItem.ArmorMaterial;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.EnumHelper;
 
@@ -226,9 +226,9 @@ public class ModItems {
    }
 
    private static void registerDispenserBehaviors() {
-      BlockDispenser.dispenseBehaviorRegistry.putObject(trickArrow, new BehaviorTrickArrowDispense());
-      BlockDispenser.dispenseBehaviorRegistry.putObject(rottenTomato, new BehaviorProjectileDispense() {
-         protected IProjectile getProjectileEntity(Level world, IPosition pos) {
+      DispenserBlock.dispenseBehaviorRegistry.putObject(trickArrow, new BehaviorTrickArrowDispense());
+      DispenserBlock.dispenseBehaviorRegistry.putObject(rottenTomato, new BehaviorProjectileDispense() {
+         protected Projectile getProjectileEntity(Level world, IPosition pos) {
             return new EntityRottenTomato(world, pos.getX(), pos.getY(), pos.getZ());
          }
       });
