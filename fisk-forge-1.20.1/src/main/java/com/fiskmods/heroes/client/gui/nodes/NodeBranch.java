@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
@@ -39,7 +39,7 @@ public class NodeBranch extends Node {
       float ticks,
       float partialTicks,
       Minecraft mc,
-      FontRenderer fontRenderer
+      Font fontRenderer
    ) {
       boolean unlocked = true;
       boolean unlockable = false;

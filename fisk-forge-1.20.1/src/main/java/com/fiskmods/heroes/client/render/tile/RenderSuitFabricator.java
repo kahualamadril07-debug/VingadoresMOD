@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.BufferUtils;

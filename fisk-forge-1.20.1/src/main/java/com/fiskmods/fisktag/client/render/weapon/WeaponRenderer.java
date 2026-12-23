@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 import javax.script.ScriptException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +36,7 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
 import org.lwjgl.opengl.GL11;
 
 public class WeaponRenderer implements ResourceMap.Provider {
@@ -171,7 +171,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
       LivingEntity entity,
       Vec3 motion,
       Vec3 look,
-      ModelBiped model,
+      HumanoidModel model,
       float limbSwing,
       float limbSwingAmount,
       float ticks,

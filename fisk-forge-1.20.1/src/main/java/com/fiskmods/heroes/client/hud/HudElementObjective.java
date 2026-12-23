@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.fabricator.Condition;
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.gui.components.Window;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;

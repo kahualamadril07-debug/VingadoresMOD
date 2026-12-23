@@ -8,7 +8,7 @@ import io.netty.buffer.Unpooled;
 import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
    private DimensionalCoords coords;

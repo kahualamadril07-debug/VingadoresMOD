@@ -17,7 +17,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.data.effect;
 
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityCreature;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
 

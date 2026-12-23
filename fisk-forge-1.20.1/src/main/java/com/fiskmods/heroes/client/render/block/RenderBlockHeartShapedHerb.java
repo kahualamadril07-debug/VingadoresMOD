@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 
 public enum RenderBlockHeartShapedHerb implements ISimpleBlockRenderingHandler {
    INSTANCE;

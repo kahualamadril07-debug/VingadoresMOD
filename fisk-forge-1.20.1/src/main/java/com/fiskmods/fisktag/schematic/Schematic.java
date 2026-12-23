@@ -95,7 +95,7 @@ public class Schematic {
       return new SchematicAgent(this, world, x, y, z);
    }
 
-   public SchematicAgent agent(Level world, ChunkCoordinates coords) {
+   public SchematicAgent agent(Level world, ChunkPosition coords) {
       return this.agent(world, coords.posX, coords.posY, coords.posZ);
    }
 }

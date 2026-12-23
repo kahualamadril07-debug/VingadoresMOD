@@ -7,11 +7,11 @@ import net.minecraftforge.fml.client.config.DummyConfigElement.DummyCategoryElem
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.common.config.ConfigElement;
 
 public class GuiSHModConfig extends GuiConfig {
-   public GuiSHModConfig(GuiScreen parent) {
+   public GuiSHModConfig(Screen parent) {
       super(parent, getConfigElements(), "fiskheroes", false, false, "Fisk's Superheroes Configuration");
    }
 

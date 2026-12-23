@@ -3,10 +3,10 @@ package com.fiskmods.bookapi.component;
 import com.fiskmods.bookapi.client.gui.GuiSHBook;
 import java.awt.Rectangle;
 import java.util.List;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 
 public interface IPageComponent {
-   default Rectangle draw(GuiSHBook gui, FontRenderer fontRenderer, Rectangle bounds, List<Runnable> renderList) {
+   default Rectangle draw(GuiSHBook gui, Font fontRenderer, Rectangle bounds, List<Runnable> renderList) {
       return null;
    }
 

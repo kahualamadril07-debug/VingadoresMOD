@@ -15,9 +15,9 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.IProgressMeter;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.IProgressMeter;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.input.Keyboard;
@@ -25,7 +25,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiHeroTree extends GuiScreen implements IProgressMeter, FabricatorColors {
+public class GuiHeroTree extends Screen implements IProgressMeter, FabricatorColors {
    private static String lastOpenedNode;
    private static String lastSearch;
    private static NodeTree.OverviewType lastOverview;

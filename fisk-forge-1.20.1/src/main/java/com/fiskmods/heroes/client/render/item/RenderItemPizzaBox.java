@@ -4,9 +4,9 @@ import com.fiskmods.heroes.client.render.tile.RenderPizzaBox;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRendererHelper;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import org.lwjgl.opengl.GL11;
 
 public enum RenderItemPizzaBox implements IItemRenderer {

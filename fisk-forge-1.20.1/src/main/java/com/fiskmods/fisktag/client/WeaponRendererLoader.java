@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Map.Entry;
 import javax.script.ScriptException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class WeaponRendererLoader {

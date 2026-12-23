@@ -30,7 +30,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -72,7 +72,7 @@ public class ItemFTWeapon
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      ModelBiped model,
+      HumanoidModel model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

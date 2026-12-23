@@ -20,7 +20,7 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.scores.ScorePlayerTeam;
+import net.minecraft.world.scores.PlayerTeam;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.world.level.Level;

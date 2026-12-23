@@ -59,7 +59,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityHanging;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EntityPigZombie;
-import net.minecraft.world.entity.monster.EntityZombie;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;

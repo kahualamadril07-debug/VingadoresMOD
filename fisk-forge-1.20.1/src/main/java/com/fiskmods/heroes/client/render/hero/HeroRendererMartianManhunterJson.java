@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
 public class HeroRendererMartianManhunterJson extends HeroRendererJson {
-   private final ModelBiped playerModel = new ModelBiped();
+   private final HumanoidModel playerModel = new HumanoidModel();
 
    public HeroRendererMartianManhunterJson(String domain, JsonHeroRenderer json) {
       super(domain, json, new ModelMartianManhunter());

@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.Map.Entry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
@@ -148,7 +148,7 @@ public class JsonHeroRenderer implements IJsonObject<JsonHeroRenderer> {
                List<BodyAnimation> list = new ArrayList<>();
 
                for (String key : e.getValue()) {
-                  IAnimation<ModelBiped> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
+                  IAnimation<HumanoidModel> animation = FskAnimation.read(manager, new ResourceLocation(key), AnimationType.BIPED);
                   if (animation != null) {
                      list.add(new BodyAnimation(animation));
                   }

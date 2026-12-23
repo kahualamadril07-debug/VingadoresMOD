@@ -37,7 +37,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      ModelBiped model,
+      HumanoidModel model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

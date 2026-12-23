@@ -103,6 +103,23 @@ CLASS_RENAMES = {
     'ResourceLocation': 'ResourceLocation',
     'DamageSource': 'DamageSource',
     'StatCollector': 'Language',
+    'ChunkCoordinates': 'ChunkPosition',
+    'EntityPlayerSP': 'LocalPlayer',
+    'EntityOtherPlayerMP': 'RemotePlayer',
+    'AbstractClientPlayer': 'AbstractClientPlayer',
+    'FontRenderer': 'Font',
+    'GuiScreen': 'Screen',
+    'ModelBiped': 'HumanoidModel',
+    'StatList': 'Stats',
+    'ScoreObjective': 'Objective',
+    'IScoreObjectiveCriteria': 'ObjectiveCriteria',
+    'SharedMonsterAttributes': 'Attributes',
+    'EntityItem': 'ItemEntity',
+    'TileEntity': 'BlockEntity',
+    'EntityPlayerMP': 'ServerPlayer',
+    'EntityLivingBase': 'LivingEntity',
+    'EntityLiving': 'Mob',
+    'EntityPlayer': 'Player',
     'TileEntity': 'BlockEntity',
     'Container': 'AbstractContainerMenu',
     'InventoryBasic': 'SimpleContainer',
@@ -128,6 +145,26 @@ CLASS_RENAMES = {
 # ---------- 3. Pacotes (imports e referencias totalmente qualificadas) ----------
 PACKAGE_RENAMES = [
     # ordem importa: mais especifico primeiro
+    (r'net\.minecraft\.client\.resources\.IResourceManager', 'net.minecraft.server.packs.resources.ResourceManager'),
+    (r'net\.minecraft\.client\.resources\.IResource\b', 'net.minecraft.server.packs.resources.Resource'),
+    (r'net\.minecraft\.client\.gui\.FontRenderer', 'net.minecraft.client.gui.Font'),
+    (r'net\.minecraft\.client\.gui\.GuiScreen', 'net.minecraft.client.gui.screens.Screen'),
+    (r'net\.minecraft\.client\.gui\.', 'net.minecraft.client.gui.components.'),
+    (r'net\.minecraft\.client\.resources\.I18n', 'com.fiskmods.heroes.common.compat.I18n'),
+    (r'net\.minecraft\.stats\.StatList', 'net.minecraft.stats.Stats'),
+    (r'net\.minecraft\.scoreboard\.ScoreObjective', 'net.minecraft.world.scores.Objective'),
+    (r'net\.minecraft\.scoreboard\.IScoreObjectiveCriteria', 'net.minecraft.world.scores.criteria.ObjectiveCriteria'),
+    (r'net\.minecraft\.scoreboard\.', 'net.minecraft.world.scores.'),
+    (r'net\.minecraft\.command\.CommandBase', 'com.fiskmods.heroes.common.command.CommandBase'),
+    (r'net\.minecraft\.command\.ICommand', 'com.fiskmods.heroes.common.command.ICommand'),
+    (r'net\.minecraft\.command\.', 'net.minecraft.commands.'),
+    (r'net\.minecraft\.entity\.ai\.attributes\.SharedMonsterAttributes', 'net.minecraft.world.entity.ai.attributes.Attributes'),
+    (r'net\.minecraft\.client\.renderer\.entity\.RenderPlayer', 'net.minecraft.client.renderer.entity.player.PlayerRenderer'),
+    (r'net\.minecraft\.client\.renderer\.entity\.RenderLiving', 'net.minecraft.client.renderer.entity.MobRenderer'),
+    (r'net\.minecraft\.client\.renderer\.entity\.', 'net.minecraft.client.renderer.entity.'),
+    (r'net\.minecraft\.client\.renderer\.texture\.IIconRegister', 'com.fiskmods.heroes.common.compat.IIconRegister'),
+    (r'net\.minecraftforge\.client\.IItemRenderer\.ItemRenderType', 'com.fiskmods.heroes.common.compat.ItemRenderType'),
+    (r'net\.minecraftforge\.client\.IItemRenderer', 'com.fiskmods.heroes.common.compat.IItemRenderer'),
     (r'net\.minecraft\.util\.ChunkCoordinates', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
     (r'net\.minecraft\.util\.IIcon\b', 'com.fiskmods.heroes.common.compat.IIcon'),
     (r'net\.minecraft\.util\.IIconRegister', 'com.fiskmods.heroes.common.compat.IIconRegister'),
@@ -710,7 +747,15 @@ def apply_segment(code, srg_tab):
     partes = []
     for tipo, txt in out:
         if tipo == 'import':
-            partes.append(aplica_pacotes(txt))
+            txt = aplica_pacotes(txt)
+            # imports de Minecraft/Forge: renome de classe simples tambem vale
+            if 'com.fiskmods' not in txt:
+                def cls_sub(m):
+                    w = m.group(0)
+                    return CLASS_RENAMES.get(w, w)
+                cls_pat = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CLASS_RENAMES if CLASS_RENAMES[k]) + r')\b')
+                txt = cls_pat.sub(cls_sub, txt)
+            partes.append(txt)
         else:
             partes.append(apply_code(txt, srg_tab))
     return '\n'.join(partes)

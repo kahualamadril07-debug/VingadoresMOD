@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.Rectangle;
 import java.util.function.BiFunction;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;

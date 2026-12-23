@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.entity.player.Player;
@@ -39,7 +39,7 @@ public class ItemBullet extends Item implements IItemListEntry {
       BulletCasing casing = bullet.getCasing();
       BulletPropellant propellant = bullet.getPropellant();
       BulletModifier[] modifiers = bullet.getTip().getModifiers();
-      boolean flag1 = GuiScreen.isCtrlKeyDown();
+      boolean flag1 = Screen.isCtrlKeyDown();
       list.add(getStrengthString(casing.tolerance) + " " + casing.getLocalizedName());
       list.add(getStrengthString(propellant.power) + " " + propellant.getLocalizedName());
       list.add("");

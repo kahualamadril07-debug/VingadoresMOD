@@ -22,8 +22,8 @@ import java.util.Locale;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -219,7 +219,7 @@ public class Sidebar extends Gui implements FabricatorColors {
       return (this.unlockButton.isHovering || this.unlockHovered) && this.openTimer > 0.0F;
    }
 
-   public void drawSidebar(int mouseX, int mouseY, float partialTicks, Minecraft mc, FontRenderer fontRenderer) {
+   public void drawSidebar(int mouseX, int mouseY, float partialTicks, Minecraft mc, Font fontRenderer) {
       this.unlockHovered = false;
       if (this.selected != null) {
          int g1 = Integer.MIN_VALUE;
@@ -297,7 +297,7 @@ public class Sidebar extends Gui implements FabricatorColors {
       }
    }
 
-   private void renderDescription(int x, int y, int w, float xOffset, int mouseX, int mouseY, float partialTicks, Minecraft mc, FontRenderer fontRenderer) {
+   private void renderDescription(int x, int y, int w, float xOffset, int mouseX, int mouseY, float partialTicks, Minecraft mc, Font fontRenderer) {
       Hero hero = this.selected.entry.getSuit();
       String s = this.selected.entry.getLocalizedName();
       boolean hasName = false;

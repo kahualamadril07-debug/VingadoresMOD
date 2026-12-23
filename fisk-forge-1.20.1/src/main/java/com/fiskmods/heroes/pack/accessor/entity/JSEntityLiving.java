@@ -25,7 +25,7 @@ import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityList;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EnumCreatureAttribute;
 import net.minecraft.world.entity.player.Player;

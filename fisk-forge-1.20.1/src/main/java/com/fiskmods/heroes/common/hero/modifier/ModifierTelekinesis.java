@@ -32,15 +32,15 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.IntConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.EntityItem;
-import net.minecraft.world.entity.monster.EntityCreeper;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.animal.EntityChicken;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
@@ -241,7 +241,7 @@ public class ModifierTelekinesis extends Modifier {
             float length = (float)pos.distanceTo(dest);
             boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
             boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
-            ModelBiped biped = null;
+            HumanoidModel biped = null;
             Matrix m = null;
             if (!isClientPlayer) {
                pos.yCoord -= 1.62F;
@@ -260,7 +260,7 @@ public class ModifierTelekinesis extends Modifier {
                   Vec3 offsets = Vectors.multiply(Vec3.createVectorHelper(-offset[0], offset[1], offset[2]), scale / 16.0F);
                   Vec3 v = null;
                   if (isFirstPerson) {
-                     EntityPlayerSP player = (EntityPlayerSP)entity;
+                     LocalPlayer player = (LocalPlayer)entity;
                      float pitch = entity.rotationPitch;
                      float yaw = entity.rotationYaw;
                      pitch -= (pitch - player.renderArmPitch) * 0.1F;

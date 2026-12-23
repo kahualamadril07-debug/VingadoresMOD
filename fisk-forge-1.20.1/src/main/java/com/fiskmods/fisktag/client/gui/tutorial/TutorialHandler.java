@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 
 public class TutorialHandler {
    private final List<TutorialElement> remaining = new ArrayList<>();

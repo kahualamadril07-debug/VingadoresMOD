@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;

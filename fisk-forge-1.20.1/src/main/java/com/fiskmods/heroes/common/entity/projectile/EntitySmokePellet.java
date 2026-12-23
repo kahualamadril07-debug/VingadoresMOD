@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.entity.projectile;
 import com.fiskmods.heroes.common.world.sfx.SmokeExplosion;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.EntityThrowable;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.level.Level;
 

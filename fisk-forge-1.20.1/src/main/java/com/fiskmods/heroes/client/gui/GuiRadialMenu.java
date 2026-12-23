@@ -7,7 +7,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.util.Mth;
@@ -15,7 +15,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector2f;
 
 @SideOnly(Side.CLIENT)
-public abstract class GuiRadialMenu<T> extends GuiScreen {
+public abstract class GuiRadialMenu<T> extends Screen {
    public final List<GuiRadialMenu<T>.RadialEntry> slots = new ArrayList<>();
    protected GuiRadialMenu<T>.RadialEntry slotSelected;
    protected float innerRadius;

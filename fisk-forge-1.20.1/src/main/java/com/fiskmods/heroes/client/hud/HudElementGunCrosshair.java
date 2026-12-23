@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.util.MovingObjectPosition;

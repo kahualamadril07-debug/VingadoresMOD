@@ -9,7 +9,7 @@ import java.util.List;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.entity.RenderPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
@@ -84,7 +84,7 @@ public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {
             if (hand) {
                ((RenderPlayer)render).modelBipedMain.bipedRightArm.render(scale);
             } else {
-               ModelBiped biped = ((RenderPlayer)render).modelBipedMain;
+               HumanoidModel biped = ((RenderPlayer)render).modelBipedMain;
                renderer.setupRenderLayers(biped, model.armorSlot);
                biped.render(entity, f, f1, f2, f3, f4, scale);
                biped.bipedHead.showModel = true;

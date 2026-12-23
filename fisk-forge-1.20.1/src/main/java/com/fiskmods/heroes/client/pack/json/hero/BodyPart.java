@@ -19,7 +19,7 @@ public enum BodyPart {
       this.name = s;
    }
 
-   public ModelRenderer getPart(ModelBiped model) {
+   public ModelRenderer getPart(HumanoidModel model) {
       switch (this) {
          case HEAD:
             return model.bipedHead;

@@ -12,7 +12,7 @@ import org.lwjgl.opengl.GL11;
 @SideOnly(Side.CLIENT)
 public class RenderIronMan extends RenderBiped {
    public RenderIronMan() {
-      super(new ModelBiped(), 0.5F);
+      super(new HumanoidModel(), 0.5F);
    }
 
    protected void preRenderCallback(LivingEntity entity, float partialTicks) {

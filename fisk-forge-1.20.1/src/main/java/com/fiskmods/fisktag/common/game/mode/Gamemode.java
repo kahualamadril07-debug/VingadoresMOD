@@ -78,7 +78,7 @@ public class Gamemode {
       return true;
    }
 
-   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
+   public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
    }
 
    public FiskTagMatch.Result onUpdateMatch(ServerFiskTagMatch match, Level world, int redScore, int blueScore) {

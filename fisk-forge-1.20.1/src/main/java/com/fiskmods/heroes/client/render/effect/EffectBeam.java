@@ -29,7 +29,7 @@ import com.fiskmods.heroes.util.Vectors;
 import com.google.common.collect.ImmutableList;
 import java.util.function.Supplier;
 import javax.vecmath.Point3f;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -73,10 +73,10 @@ public enum EffectBeam implements Effect {
          double yOffset = Vectors.getOffset(anchor);
          float pitch = SHRenderHelper.interpolate(anchor.rotationPitch, anchor.prevRotationPitch);
          float scale = Vars.SCALE.interpolate(anchor);
-         ModelBiped biped = null;
+         HumanoidModel biped = null;
          Matrix m = null;
          if (isFirstPerson) {
-            EntityPlayerSP player = (EntityPlayerSP)anchor;
+            LocalPlayer player = (LocalPlayer)anchor;
             pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
          } else {
             double srcX = SHRenderHelper.interpolate(anchor.posX, anchor.lastTickPosX);
@@ -97,7 +97,7 @@ public enum EffectBeam implements Effect {
                BodyPart anchorPart = data.hasAnchor() ? data.getAnchor() : defData.getAnchor();
                float var30;
                if (isFirstPerson) {
-                  EntityPlayerSP player = (EntityPlayerSP)anchor;
+                  LocalPlayer player = (LocalPlayer)anchor;
                   var30 = SHRenderHelper.interpolate(anchor.rotationYaw, anchor.prevRotationYaw);
                   var30 -= (var30 - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
                } else if (!data.hasAnchor() && !data.isBodyAnchored()) {
@@ -132,7 +132,7 @@ public enum EffectBeam implements Effect {
       JsonBeam type,
       BeamRenderData data,
       Matrix m,
-      ModelBiped biped,
+      HumanoidModel biped,
       BodyPart anchorPart,
       float headYaw,
       float yaw,

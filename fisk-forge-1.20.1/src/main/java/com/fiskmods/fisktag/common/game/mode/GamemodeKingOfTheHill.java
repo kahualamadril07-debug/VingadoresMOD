@@ -74,7 +74,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
    }
 
    @Override
-   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
+   public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
       AtomicInteger index = new AtomicInteger();
       map.getObjectives()
          .stream()

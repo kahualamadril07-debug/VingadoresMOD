@@ -9,11 +9,11 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.EntityOtherPlayerMP;
+import net.minecraft.client.RemotePlayer;
 import net.minecraft.world.entity.player.Player;
 
 @SideOnly(Side.CLIENT)
-public class EntityRenderItemPlayer extends EntityOtherPlayerMP implements IHeroTrackedEntity, DisplayEntity {
+public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTrackedEntity, DisplayEntity {
    private HeroIteration wornSuit;
    private DisplayEntity.Type displayType;
 

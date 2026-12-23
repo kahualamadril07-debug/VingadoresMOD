@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.model.tile.ModelPizzaBox;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizzaBox;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

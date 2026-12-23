@@ -13,7 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.opengl.GL11;
 
 public class ModelMartianManhunter extends ModelBipedMultiLayer {
-   protected static final ModelBiped MODEL_PLAYER = new ModelBiped();
+   protected static final HumanoidModel MODEL_PLAYER = new HumanoidModel();
 
    public ModelMartianManhunter() {
    }

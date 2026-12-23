@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
-import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.client.gui.components.GuiMainMenu;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.event.HoverEvent;
 import net.minecraft.event.HoverEvent.Action;

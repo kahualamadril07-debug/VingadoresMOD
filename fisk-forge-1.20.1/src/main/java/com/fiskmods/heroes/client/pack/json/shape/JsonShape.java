@@ -10,7 +10,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 public class JsonShape implements IJsonObject<JsonShape> {
    public static final String MODEL_DIR = "models/shapes/";

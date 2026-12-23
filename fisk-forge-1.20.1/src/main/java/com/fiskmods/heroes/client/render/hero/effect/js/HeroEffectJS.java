@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.google.common.collect.HashBiMap;
 import java.io.IOException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 public abstract class HeroEffectJS extends InitializableResource {
    private static final HashBiMap<String, Class<? extends HeroEffectJS>> REGISTRY = HashBiMap.create();

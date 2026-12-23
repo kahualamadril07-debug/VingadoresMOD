@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.quiver.QuiverHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderItem;
@@ -62,7 +62,7 @@ public class HudElementQuiver extends HudElement {
             }
 
             if (opacity > 0) {
-               FontRenderer font = this.hightlightStack.getItem().getFontRenderer(this.hightlightStack);
+               Font font = this.hightlightStack.getItem().getFontRenderer(this.hightlightStack);
                font = font == null ? this.mc.fontRendererObj : font;
                if (font != null) {
                   int x1 = x;

@@ -19,7 +19,7 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.Random;
 import java.util.function.DoubleUnaryOperator;
 import javax.vecmath.Point3f;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
@@ -66,11 +66,11 @@ public class RenderSpellWhip extends Render {
 
          float yawOffset = 0.0F;
          Tessellator tessellator = Tessellator.instance;
-         ModelBiped biped = null;
+         HumanoidModel biped = null;
          Matrix m = null;
          Vec3 v;
          if (isFirstPerson) {
-            EntityPlayerSP player = (EntityPlayerSP)caster;
+            LocalPlayer player = (LocalPlayer)caster;
             float swingProgress = caster.getSwingProgress(partialTicks);
             float f = Mth.sin(Mth.sqrt_float(swingProgress) * (float) Math.PI);
             float pitch = SHRenderHelper.interpolate(caster.rotationPitch, caster.prevRotationPitch);

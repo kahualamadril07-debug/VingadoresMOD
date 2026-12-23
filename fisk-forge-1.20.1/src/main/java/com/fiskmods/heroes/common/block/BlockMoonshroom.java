@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.BlockBush;
 import net.minecraft.world.level.block.IGrowable;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
 public class BlockMoonshroom extends BlockBush implements IGrowable {

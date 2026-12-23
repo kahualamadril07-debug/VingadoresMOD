@@ -6,12 +6,12 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelRenderer;
 
 public class ModelRendererHatLayer extends ModelRenderer {
-   private static final ModelBiped MODEL_DUMMY = new ModelBiped();
-   private final ModelBiped modelBiped;
+   private static final HumanoidModel MODEL_DUMMY = new HumanoidModel();
+   private final HumanoidModel modelBiped;
    private final ModelRenderer parent;
    private final ModelRenderer hatLayer;
 
-   public ModelRendererHatLayer(ModelBiped model, ModelRenderer headwear) {
+   public ModelRendererHatLayer(HumanoidModel model, ModelRenderer headwear) {
       super(MODEL_DUMMY, model.bipedHeadwear.boxName);
       MODEL_DUMMY.boxList.clear();
       this.parent = model.bipedHeadwear;

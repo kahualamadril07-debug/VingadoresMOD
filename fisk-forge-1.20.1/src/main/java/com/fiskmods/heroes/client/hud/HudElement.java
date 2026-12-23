@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.hud;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;

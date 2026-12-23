@@ -38,7 +38,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class ModelHelper {
-   private static final WeakHashMap<UUID, Supplier<ModelBiped>> MODEL = new WeakHashMap<>();
+   private static final WeakHashMap<UUID, Supplier<HumanoidModel>> MODEL = new WeakHashMap<>();
    public static boolean disableFirstPerson;
    private static boolean skipRender;
    private static boolean prevAiming;
@@ -49,12 +49,12 @@ public class ModelHelper {
    public ModelHelper() {
    }
 
-   public static ModelBiped getModel(Entity entity) {
+   public static HumanoidModel getModel(Entity entity) {
       return MODEL.getOrDefault(entity.getUniqueID(), () -> null).get();
    }
 
    public static void renderBipedPre(
-      ModelBiped model, Entity entity, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale
+      HumanoidModel model, Entity entity, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale
    ) {
       if (FiskHeroes.isBattlegearLoaded) {
          BattlegearRenderHelper.moveOffHandArm(entity, model, scale);
@@ -85,7 +85,7 @@ public class ModelHelper {
    }
 
    public static void setRotationAnglesPre(
-      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity1
+      HumanoidModel model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity1
    ) {
       if (!(skipRender = disableFirstPerson && FiskHeroes.proxy.isClientPlayer(entity1) && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0)) {
          if (entity1 instanceof Player && ((Player)entity1).isUsingItem()) {
@@ -121,7 +121,7 @@ public class ModelHelper {
    }
 
    public static void setRotationAngles(
-      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity
+      HumanoidModel model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity
    ) {
       if (HeroTracker.isTracking(entity)) {
          model.bipedHead.rotationPointX = 0.0F;
@@ -295,7 +295,7 @@ public class ModelHelper {
       }
    }
 
-   private static void applyOffHandSwingAnimation(ModelBiped model, LivingEntity entity) {
+   private static void applyOffHandSwingAnimation(HumanoidModel model, LivingEntity entity) {
       float t = SHRenderHooks.getSwingProgress(entity, ClientRenderHandler.renderTick);
       if (t > 0.0F) {
          if (model.bipedBody.rotateAngleY != 0.0F) {
@@ -321,7 +321,7 @@ public class ModelHelper {
       }
    }
 
-   public static void applySwingAnimations(ModelBiped model, LivingEntity entity) {
+   public static void applySwingAnimations(HumanoidModel model, LivingEntity entity) {
       if (model.swingProgress > -9990.0F) {
          model.bipedBody.rotateAngleY = model.bipedBody.rotateAngleY
             + Mth.sin(Mth.sqrt_float(model.swingProgress) * (float) Math.PI * 2.0F) * 0.2F;
@@ -343,7 +343,7 @@ public class ModelHelper {
       applyOffHandSwingAnimation(model, entity);
    }
 
-   public static void applyAimedBowAnimation(ModelBiped model, float ticks) {
+   public static void applyAimedBowAnimation(HumanoidModel model, float ticks) {
       if (model.aimedBow) {
          model.bipedRightArm.rotateAngleZ = 0.0F;
          model.bipedLeftArm.rotateAngleZ = 0.0F;

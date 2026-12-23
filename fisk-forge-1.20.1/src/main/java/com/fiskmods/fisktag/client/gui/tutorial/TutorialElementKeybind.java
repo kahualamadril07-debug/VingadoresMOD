@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
 import com.fiskmods.heroes.common.compat.ChatComponentText;

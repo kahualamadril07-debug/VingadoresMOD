@@ -17,9 +17,9 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiTextField;
-import net.minecraft.client.gui.IProgressMeter;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.GuiTextField;
+import net.minecraft.client.gui.components.IProgressMeter;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.StringUtils;
@@ -27,7 +27,7 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
 @SideOnly(Side.CLIENT)
-public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
+public class GuiSuitDownload extends Screen implements IProgressMeter {
    private static final int LISTW = 180;
    private static final int LISTH = 164;
    private static final int LISTSP = 6;

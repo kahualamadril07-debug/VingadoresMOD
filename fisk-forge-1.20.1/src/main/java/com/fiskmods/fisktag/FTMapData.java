@@ -42,7 +42,7 @@ public class FTMapData extends WorldSavedData {
    private final Map<String, Boolean> prevGameRules = new HashMap<>();
    private FiskTagSession session;
    private FTMap projectedMap;
-   public ChunkCoordinates mapCoords = new ChunkCoordinates();
+   public ChunkPosition mapCoords = new ChunkPosition();
    private boolean enabled;
    private Level world;
 
@@ -94,7 +94,7 @@ public class FTMapData extends WorldSavedData {
 
       if (nbt.hasKey("MapCoords", 10)) {
          CompoundTag tag = nbt.getCompoundTag("MapCoords");
-         this.mapCoords = new ChunkCoordinates(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
+         this.mapCoords = new ChunkPosition(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
       }
 
       if (nbt.hasKey("PrevGameRules", 10)) {

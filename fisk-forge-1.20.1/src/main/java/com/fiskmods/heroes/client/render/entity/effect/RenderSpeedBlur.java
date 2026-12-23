@@ -16,7 +16,7 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderSpeedBlur extends Render {
-   private ModelBiped modelBiped = new ModelBiped(0.0F);
+   private HumanoidModel modelBiped = new HumanoidModel(0.0F);
 
    public RenderSpeedBlur() {
    }

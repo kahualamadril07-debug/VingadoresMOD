@@ -3,7 +3,7 @@ package com.fiskmods.bookapi.client.gui;
 import com.fiskmods.bookapi.TextAlignment;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import org.lwjgl.opengl.GL11;
 
 public class AlignedPosition {
@@ -20,7 +20,7 @@ public class AlignedPosition {
       this.startY = y;
    }
 
-   public void addText(FontRenderer fontRenderer, String s, int color) {
+   public void addText(Font fontRenderer, String s, int color) {
       int x = this.posX();
       int y = this.posY();
       this.renderQueue.add(() -> fontRenderer.drawString(s, x, y, color));

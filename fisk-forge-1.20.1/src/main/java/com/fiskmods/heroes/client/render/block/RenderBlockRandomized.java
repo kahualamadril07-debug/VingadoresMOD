@@ -7,7 +7,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 import org.lwjgl.opengl.GL11;
 
 public enum RenderBlockRandomized implements ISimpleBlockRenderingHandler {

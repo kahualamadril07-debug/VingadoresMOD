@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.CreativeModeTab;
@@ -79,7 +79,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    public void addInformation(ItemStack stack, Player player, List list, boolean advanced) {
       List<String> data = get(stack);
       if (data.isEmpty()) {
-         if (GuiScreen.isShiftKeyDown()) {
+         if (Screen.isShiftKeyDown()) {
             list.add(I18n.format("tooltip.suitDrive.empty", new Object[0]));
             list.addAll(
                Minecraft.getMinecraft()
@@ -91,7 +91,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          } else {
             list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
          }
-      } else if (!GuiScreen.isShiftKeyDown()) {
+      } else if (!Screen.isShiftKeyDown()) {
          list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
       } else {
          int sel = getIndex(stack);

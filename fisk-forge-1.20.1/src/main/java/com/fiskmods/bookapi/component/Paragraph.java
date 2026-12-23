@@ -13,7 +13,7 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import org.xml.sax.Attributes;
 
 public class Paragraph extends AlignedPageComponent implements IXMLReadable {
@@ -36,7 +36,7 @@ public class Paragraph extends AlignedPageComponent implements IXMLReadable {
    }
 
    @Override
-   public Rectangle draw(GuiSHBook gui, FontRenderer fontRenderer, Rectangle bounds, List<Runnable> renderList) {
+   public Rectangle draw(GuiSHBook gui, Font fontRenderer, Rectangle bounds, List<Runnable> renderList) {
       AlignedPosition pos = new AlignedPosition(this.align, bounds.x, bounds.y);
       int w = this.getMaxWidth(bounds.width);
       this.components.forEach(t -> t.draw(gui, fontRenderer, bounds.width, w, pos, renderList));

@@ -45,10 +45,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.scores.IScoreObjectiveCriteria;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.world.scores.Score;
-import net.minecraft.world.scores.ScoreObjective;
-import net.minecraft.stats.StatList;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
@@ -161,12 +161,12 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
             this.health = this.maxHealth = 0;
             this.player.setHealth(0.0F);
 
-            for (ScoreObjective obj : this.player.worldObj.getScoreboard().func_96520_a(IScoreObjectiveCriteria.deathCount)) {
+            for (Objective obj : this.player.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.deathCount)) {
                Score score = this.player.getWorldScoreboard().getValueFromObjective(this.player.getCommandSenderName(), obj);
                score.func_96648_a();
             }
 
-            this.player.addStat(StatList.deathsStat, 1);
+            this.player.addStat(Stats.deathsStat, 1);
          }
 
          this.prevHealth = this.health;
@@ -182,7 +182,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
       if (match == null) {
          this.setState(FTPlayerData.PlayerState.INACTIVE);
       } else if (this.state == FTPlayerData.PlayerState.SPECTATING) {
-         ChunkCoordinates coords = data.mapCoords;
+         ChunkPosition coords = data.mapCoords;
          AABB aabb = match.getMap().getBounds().offset(coords.posX, coords.posY, coords.posZ);
          aabb.maxY = 256.0;
          if (!aabb.intersectsWith(this.player.boundingBox)) {
@@ -350,13 +350,13 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
                   }
                }
             } else {
-               Collection c = living.worldObj.getScoreboard().func_96520_a(IScoreObjectiveCriteria.totalKillCount);
-               c.addAll(living.worldObj.getScoreboard().func_96520_a(IScoreObjectiveCriteria.playerKillCount));
+               Collection c = living.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.totalKillCount);
+               c.addAll(living.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.playerKillCount));
                if (living instanceof Player) {
-                  ((Player)living).addStat(StatList.playerKillsStat, -1);
+                  ((Player)living).addStat(Stats.playerKillsStat, -1);
                }
 
-               for (ScoreObjective objective : c) {
+               for (Objective objective : c) {
                   Score score = living.worldObj.getScoreboard().getValueFromObjective(living.getCommandSenderName(), objective);
                   score.decreaseScore(1);
                }

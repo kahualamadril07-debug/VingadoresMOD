@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import com.fiskmods.heroes.common.command.CommandBase;
-import com.fiskmods.heroes.common.compat.ICommandSender;
+import com.fiskmods.heroes.common.command.ICommandSender;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.world.phys.Vec3;

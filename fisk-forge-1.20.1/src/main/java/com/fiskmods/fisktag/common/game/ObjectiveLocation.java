@@ -38,8 +38,8 @@ public class ObjectiveLocation {
       return nbt;
    }
 
-   public ControlPoint makeControlPoint(ChunkCoordinates coords, Schematic s, int index) {
-      coords = new ChunkCoordinates(coords);
+   public ControlPoint makeControlPoint(ChunkPosition coords, Schematic s, int index) {
+      coords = new ChunkPosition(coords);
       coords.posX = coords.posX + (this.x - s.width / 2);
       coords.posY = coords.posY + this.y;
       coords.posZ = coords.posZ + (this.z - s.length / 2);

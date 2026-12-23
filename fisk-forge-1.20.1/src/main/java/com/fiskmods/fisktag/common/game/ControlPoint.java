@@ -35,7 +35,7 @@ import net.minecraft.world.level.Level;
 public class ControlPoint implements IDispatchContext {
    private final Map<UUID, ControlPoint.Entry> players = new HashMap<>();
    private final List<Integer> playerIds = new ArrayList<>();
-   public final ChunkCoordinates coords;
+   public final ChunkPosition coords;
    public final ObjectiveLocation.ObjectiveType type;
    public final ControlPointInfo info;
    public final int index;
@@ -47,7 +47,7 @@ public class ControlPoint implements IDispatchContext {
    private boolean needsInit;
    private boolean isValid = true;
 
-   public ControlPoint(ChunkCoordinates coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
+   public ControlPoint(ChunkPosition coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
       this.coords = coords;
       this.type = type;
       this.info = info;
@@ -56,7 +56,7 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public ControlPoint(CompoundTag nbt, int index) {
-      this.coords = new ChunkCoordinates(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
+      this.coords = new ChunkPosition(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
       this.type = ObjectiveLocation.ObjectiveType.fromOrdinal(nbt.getByte("Type"));
       this.info = new ControlPointInfo(nbt.getCompoundTag("Info"));
       this.index = index;
@@ -69,7 +69,7 @@ public class ControlPoint implements IDispatchContext {
 
    public ControlPoint(ByteBuf buf) {
       this(
-         new ChunkCoordinates(buf.readInt(), buf.readInt(), buf.readInt()),
+         new ChunkPosition(buf.readInt(), buf.readInt(), buf.readInt()),
          ObjectiveLocation.ObjectiveType.fromOrdinal(buf.readByte()),
          new ControlPointInfo(buf),
          buf.readByte() & 255

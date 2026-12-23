@@ -8,7 +8,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import java.io.IOException;
 import java.util.function.BiConsumer;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 

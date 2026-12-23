@@ -11,7 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 
 public class BlockUnstableQM extends BlockSH {
    public static int renderPass;

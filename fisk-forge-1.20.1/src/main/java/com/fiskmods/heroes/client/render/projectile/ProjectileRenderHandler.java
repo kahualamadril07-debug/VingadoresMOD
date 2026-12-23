@@ -18,7 +18,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -122,11 +122,11 @@ public enum ProjectileRenderHandler {
          double yOffset = Vectors.getOffset((LivingEntity)entity);
          double var17;
          pos.yCoord = pos.yCoord + (var17 = yOffset - 0.21F * entity.height / 1.8F);
-         ModelBiped biped;
+         HumanoidModel biped;
          Matrix m;
          float yawOffset;
          if (isFirstPerson) {
-            EntityPlayerSP player = (EntityPlayerSP)entity;
+            LocalPlayer player = (LocalPlayer)entity;
             pitch = entity.rotationPitch;
             yaw = entity.rotationYaw;
             pitch -= (pitch - player.renderArmPitch) * 0.1F;

@@ -6,10 +6,10 @@ import com.fiskmods.heroes.common.book.json.JsonPage;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 
 public interface IBookParser {
-   void parse(JsonBook var1, List<JsonChapter> var2, Book var3, FontRenderer var4);
+   void parse(JsonBook var1, List<JsonChapter> var2, Book var3, Font var4);
 
    int getPageWidth();
 
@@ -20,7 +20,7 @@ public interface IBookParser {
       }
 
       @Override
-      public void parse(JsonBook jsonBook, List<JsonChapter> jsonChapters, Book book, FontRenderer font) {
+      public void parse(JsonBook jsonBook, List<JsonChapter> jsonChapters, Book book, Font font) {
          JsonPage jsonTOC = null;
          List<Page> queuedPages = new ArrayList<>();
          List<Chapter> queuedSummaries = new ArrayList<>();

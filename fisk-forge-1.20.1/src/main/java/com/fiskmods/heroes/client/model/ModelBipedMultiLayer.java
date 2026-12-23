@@ -23,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 
-public class ModelBipedMultiLayer extends ModelBiped {
+public class ModelBipedMultiLayer extends HumanoidModel {
    public static Vec3 colorOverride;
    private final ModelRenderer[][] layer2;
    public ModelRenderer[] bipedHeadwear = new ModelRenderer[2];
@@ -219,7 +219,7 @@ public class ModelBipedMultiLayer extends ModelBiped {
       this.sync();
    }
 
-   public static void reset(ModelBiped model) {
+   public static void reset(HumanoidModel model) {
       model.aimedBow = false;
       model.isChild = false;
       model.isRiding = false;

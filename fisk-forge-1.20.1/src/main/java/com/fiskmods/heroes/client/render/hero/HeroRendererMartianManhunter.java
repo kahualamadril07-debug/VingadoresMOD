@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
 public class HeroRendererMartianManhunter extends HeroRendererJS {
-   private final ModelBiped playerModel = new ModelBiped();
+   private final HumanoidModel playerModel = new HumanoidModel();
 
    public HeroRendererMartianManhunter(String domain, JSHeroRenderer js) {
       super(domain, js, new ModelMartianManhunter());

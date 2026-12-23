@@ -24,11 +24,11 @@ public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
       REGISTRY.put("AMMO_BAG", AmmoBagRenderer.INSTANCE);
    }
 
-   static void render(Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
+   static void render(Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
       REGISTRY.values().forEach(t -> render(t, player, iter, model, partialTicks));
    }
 
-   static void render(EquipmentRenderer renderer, Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
+   static void render(EquipmentRenderer renderer, Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
       if (renderer.test(player, iter)) {
          float[] offset = renderer.getOffset(player, iter, model, partialTicks);
          RenderEquipmentEvent event = new RenderEquipmentEvent(player, iter, renderer, offset);
@@ -40,7 +40,7 @@ public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
       }
    }
 
-   float[] getOffset(Player var1, HeroIteration var2, ModelBiped var3, float var4);
+   float[] getOffset(Player var1, HeroIteration var2, HumanoidModel var3, float var4);
 
-   void render(Player var1, HeroIteration var2, ModelBiped var3, RenderEquipmentEvent var4, float var5);
+   void render(Player var1, HeroIteration var2, HumanoidModel var3, RenderEquipmentEvent var4, float var5);
 }

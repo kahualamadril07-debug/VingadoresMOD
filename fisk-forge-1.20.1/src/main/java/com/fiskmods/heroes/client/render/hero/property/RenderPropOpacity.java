@@ -10,7 +10,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiFunction;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 
 public class RenderPropOpacity extends HeroRenderProp {

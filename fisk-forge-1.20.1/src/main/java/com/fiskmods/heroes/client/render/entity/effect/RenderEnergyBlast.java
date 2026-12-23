@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import javax.vecmath.Point3f;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.world.entity.Entity;
@@ -53,10 +53,10 @@ public class RenderEnergyBlast extends Render {
          float pitch = 0.0F;
          float yaw = 0.0F;
          float yawOffset;
-         ModelBiped biped;
+         HumanoidModel biped;
          Matrix m;
          if (isFirstPerson) {
-            EntityPlayerSP player = (EntityPlayerSP)caster;
+            LocalPlayer player = (LocalPlayer)caster;
             pitch = SHRenderHelper.interpolate(caster.rotationPitch, caster.prevRotationPitch);
             yaw = SHRenderHelper.interpolate(caster.rotationYaw, caster.prevRotationYaw);
             pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;

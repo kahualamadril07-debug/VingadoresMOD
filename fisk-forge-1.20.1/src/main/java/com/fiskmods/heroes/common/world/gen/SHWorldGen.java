@@ -20,7 +20,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.IChunkProvider;
 import net.minecraft.world.level.levelgen.feature.WorldGenMinable;
 import net.minecraft.world.level.levelgen.feature.WorldGenerator;
-import net.minecraft.world.level.storage.WorldInfo;
+import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.MinecraftForge;
 import com.fiskmods.heroes.common.config.Configuration;
 import net.minecraftforge.event.level.TerrainGen;

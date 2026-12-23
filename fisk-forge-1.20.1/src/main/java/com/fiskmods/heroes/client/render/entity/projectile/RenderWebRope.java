@@ -22,7 +22,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -87,7 +87,7 @@ public class RenderWebRope extends Render {
 
             if (target == shooter) {
                if (isFirstPerson) {
-                  EntityPlayerSP player = (EntityPlayerSP)shooter;
+                  LocalPlayer player = (LocalPlayer)shooter;
                   float f9 = shooter.getSwingProgress(partialTicks);
                   float f10 = Mth.sin(Mth.sqrt_float(f9) * (float) Math.PI);
                   float pitch = SHRenderHelper.interpolate(target.rotationPitch, target.prevRotationPitch);
@@ -104,7 +104,7 @@ public class RenderWebRope extends Render {
                   targetPosY += p.y + player.eyeHeight - player.getDefaultEyeHeight();
                   targetPosZ += p.z;
                } else {
-                  ModelBiped biped = isFirstPerson ? null : ModelHelper.getModel(target);
+                  HumanoidModel biped = isFirstPerson ? null : ModelHelper.getModel(target);
                   Matrix m = new Matrix();
                   BodyPart part = BodyPart.RIGHT_ARM;
                   Point3f p = new Point3f(-0.5F, -8.0F, 2.0F);

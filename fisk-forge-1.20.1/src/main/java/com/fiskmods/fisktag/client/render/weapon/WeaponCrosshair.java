@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.vecmath.Point2f;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 @Accessor("JS Renderer Resources")
 public class WeaponCrosshair extends InitializableResource {

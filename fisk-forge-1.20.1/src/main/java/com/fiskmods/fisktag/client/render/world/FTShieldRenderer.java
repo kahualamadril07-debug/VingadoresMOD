@@ -19,7 +19,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.culling.Frustrum;
@@ -164,7 +164,7 @@ public enum FTShieldRenderer {
 
    private void renderHealth(ShieldBarrier shield, int color, float partialTicks) {
       Tessellator tessellator = Tessellator.instance;
-      FontRenderer fontRenderer = RenderManager.instance.getFontRenderer();
+      Font fontRenderer = RenderManager.instance.getFontRenderer();
       float scale = 0.0125F;
       float opacity = 0.3F;
       int h = 30;

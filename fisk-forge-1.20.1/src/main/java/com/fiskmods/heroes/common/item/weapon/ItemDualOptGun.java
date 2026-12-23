@@ -49,7 +49,7 @@ public abstract class ItemDualOptGun extends ItemGun implements IDualOptionalIte
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      ModelBiped model,
+      HumanoidModel model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

@@ -5,11 +5,11 @@ import net.minecraftforge.fml.client.FMLClientHandler;
 import java.awt.Rectangle;
 import java.util.Arrays;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiMultiplayer;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.ServerListEntryNormal;
+import net.minecraft.client.gui.components.Gui;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.components.GuiMultiplayer;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
-public class GuiFiskServer extends GuiScreen {
+public class GuiFiskServer extends Screen {
    public static final int PROMPT = 2;
    private final GuiMultiplayer parent;
    private final int promptLevel;

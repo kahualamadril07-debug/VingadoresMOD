@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client;
 import com.fiskmods.heroes.common.world.WorldProviderMoon;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GLAllocation;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;

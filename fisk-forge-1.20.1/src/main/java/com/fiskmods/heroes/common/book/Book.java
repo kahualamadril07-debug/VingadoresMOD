@@ -14,15 +14,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.client.gui.Font;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;
 
 public class Book {
-   private final FontRenderer fontRendererObj;
+   private final Font fontRendererObj;
    public final IBookParser bookParser;
    public final List<Page> pages = new ArrayList<>();
    public final List<Chapter> chapters = new ArrayList<>();

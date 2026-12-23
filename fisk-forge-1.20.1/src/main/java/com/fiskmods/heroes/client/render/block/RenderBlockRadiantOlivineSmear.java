@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 
 public enum RenderBlockRadiantOlivineSmear implements ISimpleBlockRenderingHandler {
    INSTANCE;

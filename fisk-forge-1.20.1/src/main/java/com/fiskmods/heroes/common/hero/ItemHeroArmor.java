@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.Map.Entry;
 import mods.battlegear2.api.core.IBattlePlayer;
 import mods.battlegear2.api.core.InventoryPlayerBattle;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.model.HumanoidModel;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
@@ -237,7 +237,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                }
             }
 
-            if (GuiScreen.isShiftKeyDown()) {
+            if (Screen.isShiftKeyDown()) {
                if (weapons != null) {
                   list.add("");
                }
@@ -275,7 +275,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                         list.add("");
                         flag1 = false;
                         if (isCore) {
-                           if (isCore = GuiScreen.isCtrlKeyDown()) {
+                           if (isCore = Screen.isCtrlKeyDown()) {
                               list.add(
                                  EnumChatFormatting.GOLD
                                     + EnumChatFormatting.ITALIC.toString()
@@ -376,7 +376,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
    }
 
    @SideOnly(Side.CLIENT)
-   public ModelBiped getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
+   public HumanoidModel getArmorModel(LivingEntity entity, ItemStack stack, int slot) {
       HeroRenderer renderer = HeroRenderer.get(get(stack), entity);
       ModelBipedMultiLayer model = renderer.model;
       model.armorSlot = slot;

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.Rectangle;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.components.GuiButton;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import org.lwjgl.opengl.GL11;
 

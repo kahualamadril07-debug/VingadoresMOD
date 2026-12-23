@@ -21,7 +21,7 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelRenderer;
 import com.fiskmods.heroes.common.compat.I18n;
@@ -60,7 +60,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      ModelBiped model,
+      HumanoidModel model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,
@@ -178,7 +178,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       if (ammo > 0 && type != null) {
          ItemStack stack1 = type.create();
          String s1 = stack1.getDisplayName() + EnumChatFormatting.GRAY;
-         boolean flag1 = GuiScreen.isShiftKeyDown();
+         boolean flag1 = Screen.isShiftKeyDown();
          list.add(I18n.format("tooltip.gun.ammo.full", new Object[]{s, this.getMaxAmmo(stack), EnumChatFormatting.RESET + s1}));
          if (flag1) {
             stack1.getItem().addInformation(stack1, player, list, flag);

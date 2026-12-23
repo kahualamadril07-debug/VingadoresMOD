@@ -3,13 +3,13 @@ package com.fiskmods.heroes.client.gui;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
-public class GuiScreenReloading extends GuiScreen {
-   private final GuiScreen prevGui;
-   public GuiScreen nextGui;
+public class GuiScreenReloading extends Screen {
+   private final Screen prevGui;
+   public Screen nextGui;
    private boolean locked = true;
 
    public GuiScreenReloading() {

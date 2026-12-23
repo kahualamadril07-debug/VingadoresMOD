@@ -9,8 +9,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityHanging;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.IProjectile;
-import net.minecraft.world.entity.item.EntityItem;
-import net.minecraft.world.entity.projectile.EntityArrow;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 
 public class Grabbables {
    public static final Grabbables ALL = new Grabbables(true, true, true, true);

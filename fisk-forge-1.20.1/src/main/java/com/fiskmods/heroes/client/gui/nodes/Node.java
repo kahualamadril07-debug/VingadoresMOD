@@ -15,8 +15,8 @@ import java.util.Map;
 import java.util.function.Consumer;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
@@ -145,7 +145,7 @@ public class Node implements Comparable<Node>, FabricatorColors {
       float ticks,
       float partialTicks,
       Minecraft mc,
-      FontRenderer fontRenderer
+      Font fontRenderer
    ) {
       FabricatorData.NodeEntry e = this.entry.get(mc.thePlayer);
       boolean unlockable = e.canUnlock(mc.thePlayer);
@@ -227,7 +227,7 @@ public class Node implements Comparable<Node>, FabricatorColors {
    }
 
    public static void drawForeground(
-      Gui parent, RenderItem itemRender, FabricatorNode entry, boolean shown, float zLevel, Minecraft mc, FontRenderer fontRenderer
+      Gui parent, RenderItem itemRender, FabricatorNode entry, boolean shown, float zLevel, Minecraft mc, Font fontRenderer
    ) {
       if (entry.getIcon() != null) {
          ItemStack stack = entry.getIcon().stack;

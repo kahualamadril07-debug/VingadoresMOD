@@ -18,12 +18,12 @@ import com.mojang.authlib.GameProfile;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.EntityOtherPlayerMP;
+import net.minecraft.client.RemotePlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @SideOnly(Side.CLIENT)
-public class EntityDisplayHologramClient extends EntityOtherPlayerMP implements IDataHolder, IHeroTrackedEntity, DisplayEntity {
+public class EntityDisplayHologramClient extends RemotePlayer implements IDataHolder, IHeroTrackedEntity, DisplayEntity {
    private final DataContainer data = new EntityDisplayHologramClient.CustomDataHolderProxy(DataSyncer.NONE);
    public final TileEntityDisplayHologram displayStand;
    private HeroIteration wornSuit;

@@ -16,18 +16,18 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiConfirmOpenLink;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiTextField;
-import net.minecraft.client.gui.GuiYesNoCallback;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.components.GuiConfirmOpenLink;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.GuiTextField;
+import net.minecraft.client.gui.components.GuiYesNoCallback;
 import com.fiskmods.heroes.common.compat.I18n;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
-public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback {
+public class GuiScreenMarketplace extends Screen implements GuiYesNoCallback {
    private static final int LEFT = 10;
    private static final int TOP = 24;
    private static final int LISTW = 150;

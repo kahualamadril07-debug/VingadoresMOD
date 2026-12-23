@@ -3,7 +3,7 @@ package com.fiskmods.bookapi.component.text;
 import com.fiskmods.bookapi.client.gui.AlignedPosition;
 import com.fiskmods.bookapi.client.gui.GuiSHBook;
 import java.util.List;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 
 public interface IText {
    int HEIGHT = 8;
@@ -14,11 +14,11 @@ public interface IText {
       return -1;
    }
 
-   default void draw(GuiSHBook gui, FontRenderer fontRenderer, int pageWidth, int maxWidth, AlignedPosition pos, List<Runnable> renderList) {
+   default void draw(GuiSHBook gui, Font fontRenderer, int pageWidth, int maxWidth, AlignedPosition pos, List<Runnable> renderList) {
       this.drawFormattedStringToWidth(fontRenderer, this.getContent(), pageWidth, maxWidth, pos, renderList);
    }
 
-   default void drawFormattedStringToWidth(FontRenderer fontRenderer, String s, int pageWidth, int maxWidth, AlignedPosition pos, List<Runnable> renderList) {
+   default void drawFormattedStringToWidth(Font fontRenderer, String s, int pageWidth, int maxWidth, AlignedPosition pos, List<Runnable> renderList) {
       int w = sizeStringToWidth(fontRenderer, s, maxWidth - pos.offsetX());
       if (s.length() <= w) {
          pos.addText(fontRenderer, s, this.getColor());
@@ -33,7 +33,7 @@ public interface IText {
       }
    }
 
-   static int sizeStringToWidth(FontRenderer fontRenderer, String s, int maxWidth) {
+   static int sizeStringToWidth(Font fontRenderer, String s, int maxWidth) {
       int i = s.length();
       int j = 0;
       int k = 0;

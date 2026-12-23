@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -99,7 +99,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       return new String[4];
    }
 
-   public void setupRenderLayers(ModelBiped model, int slot) {
+   public void setupRenderLayers(HumanoidModel model, int slot) {
    }
 
    public boolean showModel(BodyPart part, int slot) {
@@ -228,7 +228,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      ModelBiped model,
+      HumanoidModel model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,
@@ -277,7 +277,7 @@ public class HeroRenderer implements ResourceMap.Provider {
    public void applyAnimation(
       Entity entity,
       AnimationEntry entry,
-      ModelBiped model,
+      HumanoidModel model,
       float data,
       Vec3 motion,
       Vec3 look,
@@ -329,7 +329,7 @@ public class HeroRenderer implements ResourceMap.Provider {
    public void applyAnimation(
       Entity entity,
       String key,
-      ModelBiped model,
+      HumanoidModel model,
       float data,
       Vec3 motion,
       Vec3 look,

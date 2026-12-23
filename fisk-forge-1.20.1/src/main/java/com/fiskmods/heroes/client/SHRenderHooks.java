@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.EntityClientPlayerMP;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -41,10 +41,10 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRendererHelper;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import org.lwjgl.opengl.GL11;
 
 public class SHRenderHooks {
@@ -179,7 +179,7 @@ public class SHRenderHooks {
       }
    }
 
-   public static void renderItemIn3rdPerson(Player player, ModelBiped model, float partialTicks) {
+   public static void renderItemIn3rdPerson(Player player, HumanoidModel model, float partialTicks) {
       ItemStack stack = player.getHeldItem();
       if (IDualItem.test(stack)) {
          if (DisplayEntity.isInanimate(player)) {
@@ -287,7 +287,7 @@ public class SHRenderHooks {
 
    public static void renderItemIntoGUI(int x, int y, ItemStack stack) {
       if (stack != null) {
-         FontRenderer font = stack.getItem().getFontRenderer(stack);
+         Font font = stack.getItem().getFontRenderer(stack);
          if (font == null) {
             font = mc.fontRendererObj;
          }

@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.model.ModelRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +28,7 @@ public class SimulatedCapePhysics {
    }
 
    public static void tick(Entity entity) {
-      if (GuiScreen.isCtrlKeyDown()) {
+      if (Screen.isCtrlKeyDown()) {
          grid.init(10, 10, 1.0F);
       }
 

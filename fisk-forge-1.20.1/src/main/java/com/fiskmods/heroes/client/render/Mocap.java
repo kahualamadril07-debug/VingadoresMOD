@@ -65,7 +65,7 @@ public class Mocap {
    }
 
    public static Vec3 orient(
-      LivingEntity entity, ModelBiped biped, BodyPart anchor, Point3f p, Matrix m, float yawOffset, float scale, boolean isClientPlayer
+      LivingEntity entity, HumanoidModel biped, BodyPart anchor, Point3f p, Matrix m, float yawOffset, float scale, boolean isClientPlayer
    ) {
       p = new Point3f(p.x * scale, p.y * scale, p.z * scale);
       m.push();

@@ -39,8 +39,8 @@ import java.util.Map.Entry;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -64,7 +64,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiSuperheroesBook extends GuiScreen {
+public class GuiSuperheroesBook extends Screen {
    public static final ResourceLocation BOOK_TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/metahuman_log.png");
    public static final float CHAPTER_TEXT_SCALE = 1.5F;
    public static final int BOOK_WIDTH = 278;

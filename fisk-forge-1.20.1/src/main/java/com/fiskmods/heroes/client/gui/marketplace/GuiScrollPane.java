@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.gui.marketplace;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import org.lwjgl.input.Mouse;

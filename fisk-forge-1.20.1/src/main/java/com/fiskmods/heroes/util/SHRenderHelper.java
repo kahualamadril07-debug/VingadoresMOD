@@ -7,8 +7,8 @@ import java.util.Stack;
 import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Window;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.world.item.ItemStack;
@@ -349,7 +349,7 @@ public class SHRenderHelper {
       }
    }
 
-   public static String shortenStringToLength(FontRenderer fontRenderer, String s, int maxWidth) {
+   public static String shortenStringToLength(Font fontRenderer, String s, int maxWidth) {
       int width = mc.fontRendererObj.getStringWidth(s);
       return width > maxWidth ? mc.fontRendererObj.trimStringToWidth(s, maxWidth - mc.fontRendererObj.getStringWidth("...")) + "..." : s;
    }

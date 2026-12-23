@@ -7,7 +7,7 @@ import java.util.Random;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldType;
 import net.minecraft.world.level.chunk.IChunkProvider;
-import net.minecraft.world.level.storage.WorldInfo;
+import net.minecraft.world.level.storage.LevelData;
 
 public enum SHStructures implements IWorldGenerator {
    INSTANCE;

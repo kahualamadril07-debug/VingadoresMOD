@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.client.gui.marketplace;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.components.Gui;
+import net.minecraft.client.gui.screens.Screen;
 
-public abstract class GuiPane<T extends GuiScreen> extends Gui {
+public abstract class GuiPane<T extends Screen> extends Gui {
    protected final Minecraft mc = Minecraft.getMinecraft();
    protected final T parent;
    public final int width;

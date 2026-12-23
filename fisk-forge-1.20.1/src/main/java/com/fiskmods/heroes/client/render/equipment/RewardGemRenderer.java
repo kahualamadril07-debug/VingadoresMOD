@@ -30,12 +30,12 @@ public enum RewardGemRenderer implements EquipmentRenderer {
    }
 
    @Override
-   public float[] getOffset(Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
+   public float[] getOffset(Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
       return new float[]{-0.5F, -0.25F, 0.0421875F};
    }
 
    @Override
-   public void render(Player player, HeroIteration iter, ModelBiped model, RenderEquipmentEvent event, float partialTicks) {
+   public void render(Player player, HeroIteration iter, HumanoidModel model, RenderEquipmentEvent event, float partialTicks) {
       float f = Mth.sin((player.ticksExisted + partialTicks) / 10.0F) * 0.1F + 0.1F;
       float f1 = (player.ticksExisted + partialTicks) / 20.0F * (180.0F / (float)Math.PI);
       float yaw = partialTicks == 1.0F ? player.renderYawOffset : SHRenderHelper.interpolate(player.renderYawOffset, player.prevRenderYawOffset);

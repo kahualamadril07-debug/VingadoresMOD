@@ -51,11 +51,11 @@ public abstract class ModelAnimationType<T extends ModelBase> implements Animati
       SETTERS[5] = (r, d) -> r.rotationPointZ = d.floatValue();
    }
 
-   static class BipedAnimationType extends ModelAnimationType<ModelBiped> {
+   static class BipedAnimationType extends ModelAnimationType<HumanoidModel> {
       BipedAnimationType() {
       }
 
-      public Function<ModelBiped, ModelRenderer> setup(ModelBiped setup, String s) {
+      public Function<HumanoidModel, ModelRenderer> setup(HumanoidModel setup, String s) {
          BodyPart part = BodyPart.get(s);
          return part != null ? part::getPart : null;
       }

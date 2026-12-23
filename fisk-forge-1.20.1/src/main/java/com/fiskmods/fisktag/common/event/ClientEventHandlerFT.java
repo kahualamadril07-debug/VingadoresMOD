@@ -38,8 +38,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGameOver;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.GuiGameOver;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.InventoryEffectRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -233,7 +233,7 @@ public enum ClientEventHandlerFT {
             }
 
             event.setCanceled(true);
-            FontRenderer fontRenderer = RenderManager.instance.getFontRenderer();
+            Font fontRenderer = RenderManager.instance.getFontRenderer();
             Tessellator tessellator = Tessellator.instance;
             String text = event.entity.getFormattedCommandSenderName().getFormattedText();
             int textWidth = fontRenderer.getStringWidth(text) / 2;

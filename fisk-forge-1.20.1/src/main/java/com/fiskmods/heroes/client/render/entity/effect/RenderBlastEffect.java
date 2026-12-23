@@ -23,7 +23,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.function.Supplier;
 import javax.vecmath.Point3f;
-import net.minecraft.client.EntityPlayerSP;
+import net.minecraft.client.LocalPlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.world.entity.Entity;
@@ -69,12 +69,12 @@ public class RenderBlastEffect extends Render {
          double dstY = SHRenderHelper.interpolate(entity.posY, entity.lastTickPosY);
          double dstZ = SHRenderHelper.interpolate(entity.posZ, entity.lastTickPosZ);
          float yawOffset;
-         ModelBiped biped;
+         HumanoidModel biped;
          Matrix m;
          if (anchor == caster) {
             srcY += Vectors.getOffset(caster);
             if (isFirstPerson) {
-               EntityPlayerSP player = (EntityPlayerSP)anchor;
+               LocalPlayer player = (LocalPlayer)anchor;
                float pitch = SHRenderHelper.interpolate(anchor.rotationPitch, anchor.prevRotationPitch);
                float yaw = SHRenderHelper.interpolate(anchor.rotationYaw, anchor.prevRotationYaw);
                pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;

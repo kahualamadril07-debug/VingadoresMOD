@@ -9,7 +9,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.entity.RenderLiving;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
@@ -17,10 +17,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRendererHelper;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)

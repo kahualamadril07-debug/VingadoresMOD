@@ -13,9 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRendererHelper;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import org.lwjgl.opengl.GL11;
 
 public enum RenderItemRipHuntersGun implements IItemRenderer {

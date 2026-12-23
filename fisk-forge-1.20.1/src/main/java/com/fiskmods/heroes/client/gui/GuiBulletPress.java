@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.Rectangle;
 import java.util.Collections;
-import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.components.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;

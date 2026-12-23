@@ -28,8 +28,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
@@ -41,12 +41,12 @@ import org.apache.logging.log4j.Logger;
 import org.lwjgl.Sys;
 
 @SideOnly(Side.CLIENT)
-public class GuiScreenHeroPacks extends GuiScreen {
+public class GuiScreenHeroPacks extends Screen {
    static final Logger LOGGER = LogManager.getLogger();
    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(
       new ThreadFactoryBuilder().setNameFormat("fiskheroes-heropacks").setDaemon(true).build()
    );
-   private final GuiScreen parent;
+   private final Screen parent;
    public final PackDiscoveryThread discovery = new PackDiscoveryThread(this);
    public final File deselectedDir;
    private GuiHeroPackAvailable availablePacks;
@@ -65,7 +65,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
    private GuiScreenHeroPacks.ExitState exitState = GuiScreenHeroPacks.ExitState.EXIT;
    public boolean marketplaceInfo;
 
-   public GuiScreenHeroPacks(GuiScreen screen) {
+   public GuiScreenHeroPacks(Screen screen) {
       this.parent = screen;
       File packDir = HeroPackEngine.INSTANCE.getPackDir();
       this.deselectedDir = new File(packDir, ".deselected/");
@@ -187,7 +187,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
       }
    }
 
-   public static void triggerReload(GuiScreen parent, Minecraft mc) {
+   public static void triggerReload(Screen parent, Minecraft mc) {
       try {
          GuiScreenReloading gui = new GuiScreenReloading();
          gui.nextGui = parent;

@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.pack.json.NBTType;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.effect.EntityLightningBolt;
+import net.minecraft.world.entity.effect.LightningBolt;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.damagesource.DamageSource;

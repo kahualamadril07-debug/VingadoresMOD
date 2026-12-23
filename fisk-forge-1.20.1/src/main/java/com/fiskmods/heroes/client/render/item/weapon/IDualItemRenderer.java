@@ -4,8 +4,8 @@ import com.fiskmods.heroes.util.SHEnumHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
 import org.lwjgl.opengl.GL11;
 
 public interface IDualItemRenderer extends IItemRenderer {

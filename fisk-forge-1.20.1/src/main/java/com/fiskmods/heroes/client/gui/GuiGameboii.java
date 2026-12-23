@@ -8,12 +8,12 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.event.KeyEvent;
 import java.util.stream.IntStream;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiGameboii extends GuiScreen {
+public class GuiGameboii extends Screen {
    public final Cartridge cartridge;
    public final IGame game;
    public boolean fullscreen;

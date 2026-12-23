@@ -2,7 +2,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import net.minecraft.resources.ResourceLocation;
 
 public abstract class TutorialElement {

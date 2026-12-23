@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.vecmath.Point3f;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 public class RenderPropEquippedItem extends HeroRenderProp {
    List<RenderPropEquippedItem.EquippedItem> items = new ArrayList<>();

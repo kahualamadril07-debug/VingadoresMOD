@@ -10,10 +10,10 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.EntityOtherPlayerMP;
+import net.minecraft.client.RemotePlayer;
 
 @SideOnly(Side.CLIENT)
-public class EntityBookPlayer extends EntityOtherPlayerMP implements IHeroTrackedEntity, DisplayEntity {
+public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity, DisplayEntity {
    public HeroIteration wornSuit;
 
    public EntityBookPlayer(Minecraft mc) {

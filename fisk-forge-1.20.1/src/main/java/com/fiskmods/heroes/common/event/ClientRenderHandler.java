@@ -52,7 +52,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
@@ -235,7 +235,7 @@ public enum ClientRenderHandler {
          if (iter != null) {
             HeroRenderer renderer = HeroRenderer.get(iter, player);
             if (!renderer.shouldRenderDefaultModel(player, iter, true)) {
-               for (ModelBiped model : new ModelBiped[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
+               for (HumanoidModel model : new HumanoidModel[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
                   model.bipedHead.offsetY = 256.0F;
                   model.bipedHeadwear.offsetY = 256.0F;
                   model.bipedBody.offsetY = 256.0F;
@@ -260,7 +260,7 @@ public enum ClientRenderHandler {
             }
          }
 
-         for (ModelBiped model : new ModelBiped[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
+         for (HumanoidModel model : new HumanoidModel[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
             ItemStack stack = player.getHeldItem();
             if (IDualItem.test(stack)) {
                model.heldItemLeft = 1;
@@ -281,7 +281,7 @@ public enum ClientRenderHandler {
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
    public void onRenderPlayerPost(Post event) {
-      for (ModelBiped model : new ModelBiped[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
+      for (HumanoidModel model : new HumanoidModel[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
          model.bipedHead.offsetY = 0.0F;
          model.bipedHeadwear.offsetY = 0.0F;
          model.bipedBody.offsetY = 0.0F;
@@ -300,7 +300,7 @@ public enum ClientRenderHandler {
    @SubscribeEvent(priority = EventPriority.LOWEST)
    public void onRenderPlayerSpecialsPre(net.minecraftforge.client.event.RenderPlayerEvent.Specials.Pre event) {
       AbstractClientPlayer player = (AbstractClientPlayer)event.entityPlayer;
-      ModelBiped model = event.renderer.modelBipedMain;
+      HumanoidModel model = event.renderer.modelBipedMain;
       HeroIteration iter = HeroTracker.iter(player);
       if ((Vars.INVISIBLE.get(player) || Vars.SHADOWFORM_TIMER.get(player) >= 1.0F) && !SHHelper.canPlayerSeeMartianInvis(this.mc.thePlayer)) {
          event.setCanceled(true);
@@ -311,7 +311,7 @@ public enum ClientRenderHandler {
          }
 
          if (player instanceof EntityDisplayStandBaseClient || player instanceof EntityRenderItemPlayer) {
-            for (ModelBiped model1 : new ModelBiped[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
+            for (HumanoidModel model1 : new HumanoidModel[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
                for (ModelRenderer modelRenderer : model1.boxList) {
                   modelRenderer.rotateAngleX = 0.0F;
                   modelRenderer.rotateAngleY = 0.0F;

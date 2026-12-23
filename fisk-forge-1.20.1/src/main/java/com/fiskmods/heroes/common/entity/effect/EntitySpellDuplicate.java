@@ -21,7 +21,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.IEntityOwnable;
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;

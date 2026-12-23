@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.container.ContainerAlloySmeltery;
 import com.fiskmods.heroes.common.tileentity.TileEntityAlloySmeltery;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.components.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;

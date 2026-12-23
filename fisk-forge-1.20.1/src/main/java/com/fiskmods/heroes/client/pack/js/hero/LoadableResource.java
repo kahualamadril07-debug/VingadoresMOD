@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack.js.hero;
 
 import java.io.IOException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 public abstract class LoadableResource {
    public LoadableResource() {

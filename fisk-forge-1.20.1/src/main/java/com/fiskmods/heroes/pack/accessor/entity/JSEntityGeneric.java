@@ -15,7 +15,7 @@ import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityList;
+import net.minecraft.world.entity.EntityType;
 
 public class JSEntityGeneric extends JSEntity {
    protected final Entity entity;

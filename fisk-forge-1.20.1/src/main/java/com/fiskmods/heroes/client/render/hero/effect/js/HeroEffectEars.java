@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import org.lwjgl.opengl.GL11;
 

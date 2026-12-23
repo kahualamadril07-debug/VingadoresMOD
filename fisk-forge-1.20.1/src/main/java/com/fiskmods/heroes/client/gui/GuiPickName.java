@@ -8,8 +8,8 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.ChatAllowedCharacters;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
@@ -19,7 +19,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public abstract class GuiPickName extends GuiScreen {
+public abstract class GuiPickName extends Screen {
    public static List<String> recentlyUsed = new ArrayList<>();
    private final String title;
    private String name = "";

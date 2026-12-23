@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import com.fiskmods.heroes.common.command.CommandBase;
 import net.minecraft.commands.CommandException;
-import com.fiskmods.heroes.common.compat.ICommandSender;
+import com.fiskmods.heroes.common.command.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
@@ -98,14 +98,14 @@ public class CommandFiskTag extends CommandBase {
                      throw new WrongUsageException("commands.fisktag.setup.location.usage", new Object[0]);
                   }
 
-                  ChunkCoordinates coords;
+                  ChunkPosition coords;
                   if (args.length == 2) {
                      coords = sender.getCommandSenderPosition();
                   } else {
                      int x = parseInt(sender, args[2]);
                      int y = parseInt(sender, args[3]);
                      int z = parseInt(sender, args[4]);
-                     coords = new ChunkCoordinates(x, y, z);
+                     coords = new ChunkPosition(x, y, z);
                   }
 
                   data.mapCoords = coords;

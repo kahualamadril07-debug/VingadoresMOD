@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.item.ItemBullet;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.components.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;

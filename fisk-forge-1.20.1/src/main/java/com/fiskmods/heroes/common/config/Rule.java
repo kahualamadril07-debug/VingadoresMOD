@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
 import java.util.function.BiFunction;
 import com.fiskmods.heroes.common.command.CommandBase;
-import com.fiskmods.heroes.common.compat.ICommandSender;
+import com.fiskmods.heroes.common.command.ICommandSender;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.Mth;

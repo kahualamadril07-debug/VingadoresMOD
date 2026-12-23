@@ -13,6 +13,8 @@ com/fiskmods/fsk/insn/Instruction.java
 com/fiskmods/fsk/insn/StringInsnNode.java
 com/fiskmods/fsk/insn/VarInsnNode.java
 com/fiskmods/heroes/FiskHeroes.java
+com/fiskmods/heroes/client/compat/Tessellator.java
+com/fiskmods/heroes/client/compat/WorldRenderer.java
 com/fiskmods/heroes/common/ArrayStack.java
 com/fiskmods/heroes/common/BackupList.java
 com/fiskmods/heroes/common/BackupMap.java
@@ -28,6 +30,8 @@ com/fiskmods/heroes/common/StackUnderflowError.java
 com/fiskmods/heroes/common/TrackedInputStream.java
 com/fiskmods/heroes/common/Triple.java
 com/fiskmods/heroes/common/Vec3Container.java
+com/fiskmods/heroes/common/command/
+com/fiskmods/heroes/common/compat/
 com/fiskmods/heroes/common/config/Configuration.java
 com/fiskmods/heroes/common/config/Property.java
 com/fiskmods/heroes/common/config/SHConfig.java
@@ -64,6 +68,3 @@ com/fiskmods/heroes/util/NBTTagPredicate.java
 com/fiskmods/heroes/util/Raytrace.java
 com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
-com/fiskmods/heroes/common/compat/
-com/fiskmods/heroes/client/compat/Tessellator.java
-com/fiskmods/heroes/client/compat/WorldRenderer.java

@@ -116,7 +116,7 @@ public enum LaserProjectileRenderer implements ProjectileRenderer {
       TrackingProjectile projectile,
       LivingEntity entity,
       Matrix m,
-      ModelBiped biped,
+      HumanoidModel biped,
       Vec3 pos,
       double yOffset,
       float yaw,

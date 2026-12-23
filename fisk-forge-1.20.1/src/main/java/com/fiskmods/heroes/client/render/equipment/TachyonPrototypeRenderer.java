@@ -40,12 +40,12 @@ public enum TachyonPrototypeRenderer implements EquipmentRenderer {
    }
 
    @Override
-   public float[] getOffset(Player player, HeroIteration iter, ModelBiped model, float partialTicks) {
+   public float[] getOffset(Player player, HeroIteration iter, HumanoidModel model, float partialTicks) {
       return new float[]{0.0F, 0.225F, -0.175F - (HeroTracker.getHeroFromArmor(player, 2) != null ? 0.025F : (player.getCurrentArmor(2) != null ? 0.05F : 0.0F))};
    }
 
    @Override
-   public void render(Player player, HeroIteration iter, ModelBiped model, RenderEquipmentEvent event, float partialTicks) {
+   public void render(Player player, HeroIteration iter, HumanoidModel model, RenderEquipmentEvent event, float partialTicks) {
       model.bipedBody.postRender(0.0625F);
       GL11.glTranslatef(event.xOffset, event.yOffset, event.zOffset);
       RenderItemTachyonPrototype.render();

@@ -2,20 +2,20 @@ package com.fiskmods.heroes.client.gui.marketplace;
 
 import com.fiskmods.heroes.marketplace.MarketplaceLicense;
 import net.minecraftforge.fml.client.config.GuiCheckBox;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.I18n;
 import org.lwjgl.input.Mouse;
 
-public class GuiScreenMarketplaceLicense extends GuiScreen {
-   private final GuiScreen parent;
+public class GuiScreenMarketplaceLicense extends Screen {
+   private final Screen parent;
    public final MarketplaceLicense.LicenseCallback callback;
    private GuiScrollPane<GuiMarketplaceLicensePane> licensePane;
    private GuiCheckBox agreeCheckBox;
    private GuiButton agreeButton;
    private boolean response;
 
-   public GuiScreenMarketplaceLicense(GuiScreen parent, MarketplaceLicense.LicenseCallback callback) {
+   public GuiScreenMarketplaceLicense(Screen parent, MarketplaceLicense.LicenseCallback callback) {
       this.parent = parent;
       this.callback = callback;
    }

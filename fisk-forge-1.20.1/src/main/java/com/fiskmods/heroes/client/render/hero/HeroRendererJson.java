@@ -28,7 +28,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -88,7 +88,7 @@ public class HeroRendererJson extends HeroRenderer {
    }
 
    @Override
-   public void setupRenderLayers(ModelBiped model, int slot) {
+   public void setupRenderLayers(HumanoidModel model, int slot) {
       if (this.json.showModel != null) {
          for (BodyPart part : BodyPart.values()) {
             part.getPart(model).showModel = this.json.showModel[part.ordinal()][slot];
@@ -198,7 +198,7 @@ public class HeroRendererJson extends HeroRenderer {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      ModelBiped model,
+      HumanoidModel model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,

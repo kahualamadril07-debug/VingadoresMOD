@@ -120,7 +120,7 @@ public class FTMap {
                   SpawnTeam team = BlockTeamSpawnMarker.getTeam(metadata);
                   if (team != null) {
                      int dir = BlockDirectional.getDirection(metadata);
-                     this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkCoordinates(x, y, z), dir));
+                     this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkPosition(x, y, z), dir));
                   }
                } else if (block == FTBlocks.objectiveMarker) {
                   int metadata = schematic.metadataAt(i);

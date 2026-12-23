@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.stats.IStatStringFormat;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
@@ -34,7 +34,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
             + (heroes.size() < max ? "" : EnumChatFormatting.GREEN)
             + I18n.format(SHAchievements.ALL_SUITS.statId + ".progress", new Object[]{progress});
          if (heroes.size() < max) {
-            if (GuiScreen.isShiftKeyDown()) {
+            if (Screen.isShiftKeyDown()) {
                StringJoiner j = new StringJoiner("\n");
                Hero[] missing = Hero.REGISTRY
                   .getValues()

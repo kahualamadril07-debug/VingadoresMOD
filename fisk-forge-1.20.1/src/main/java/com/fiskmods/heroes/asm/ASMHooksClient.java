@@ -40,11 +40,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.ISound;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.AbstractClientPlayer;
-import net.minecraft.client.EntityPlayerSP;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.inventory.GuiContainerCreative;
+import net.minecraft.client.LocalPlayer;
+import net.minecraft.client.gui.components.GuiButton;
+import net.minecraft.client.gui.components.inventory.GuiContainerCreative;
 import net.minecraft.client.renderer.EntityRenderer;
-import net.minecraft.client.renderer.entity.RenderPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,7 +61,7 @@ import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.ChunkCache;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 
@@ -177,11 +177,11 @@ public class ASMHooksClient {
       return dist / ASMHooks.getModifiedEntityScale(entity);
    }
 
-   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, EntityPlayerSP player) {
+   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
       return capabilities.getWalkSpeed() * ASMHooks.getStrengthScale(player);
    }
 
-   public static void updatePlayerMovementInput(EntityPlayerSP player) {
+   public static void updatePlayerMovementInput(LocalPlayer player) {
       if (SpectatorHandler.isSpectating(player)) {
          player.movementInput.moveStrafe = 0.0F;
          player.movementInput.moveForward = 0.0F;
@@ -205,7 +205,7 @@ public class ASMHooksClient {
       }
    }
 
-   public static boolean disableSprinting(EntityPlayerSP player, boolean newState) {
+   public static boolean disableSprinting(LocalPlayer player, boolean newState) {
       return newState && FTHelper.hasNewWeaponControls(player) && FTHelper.shouldDisableSprinting(player);
    }
 

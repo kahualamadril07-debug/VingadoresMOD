@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.components.inventory.GuiContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;

@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.client.gui.tutorial;
 import com.fiskmods.heroes.util.FiskMath;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;

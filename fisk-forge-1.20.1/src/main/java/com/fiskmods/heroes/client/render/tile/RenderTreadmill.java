@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.tile;
 import com.fiskmods.heroes.client.model.tile.ModelTreadmill;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 

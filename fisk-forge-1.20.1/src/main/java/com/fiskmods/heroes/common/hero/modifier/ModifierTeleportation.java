@@ -48,7 +48,7 @@ public class ModifierTeleportation extends Modifier {
                      ServerPlayer playerMP = (ServerPlayer)entity;
                      if (entity.dimension == ModDimensions.MOON_ID) {
                         ServerLevel world = playerMP.mcServer.worldServerForDimension(0);
-                        ChunkCoordinates spawn = playerMP.getBedLocation(0);
+                        ChunkPosition spawn = playerMP.getBedLocation(0);
                         if (spawn != null) {
                            spawn = Player.verifyRespawnCoordinates(world, spawn, true);
                         }

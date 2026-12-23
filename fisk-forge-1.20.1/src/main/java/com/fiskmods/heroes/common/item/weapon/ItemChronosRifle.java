@@ -46,7 +46,7 @@ public class ItemChronosRifle extends ItemUntextured implements ICooldownWeapon,
    @SideOnly(Side.CLIENT)
    @Override
    public void applyItemAnimations(
-      ModelBiped model,
+      HumanoidModel model,
       LivingEntity entity,
       ItemStack stack,
       Vec3 motion,

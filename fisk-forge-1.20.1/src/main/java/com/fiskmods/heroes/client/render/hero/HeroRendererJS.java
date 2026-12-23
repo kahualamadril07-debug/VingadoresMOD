@@ -35,7 +35,7 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 import javax.script.ScriptException;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -109,7 +109,7 @@ public class HeroRendererJS extends HeroRenderer {
    }
 
    @Override
-   public void setupRenderLayers(ModelBiped model, int slot) {
+   public void setupRenderLayers(HumanoidModel model, int slot) {
       for (BodyPart part : BodyPart.values()) {
          part.getPart(model).showModel = this.showModel(part, slot);
       }
@@ -321,7 +321,7 @@ public class HeroRendererJS extends HeroRenderer {
       Vec3 motion,
       Vec3 look,
       boolean pre,
-      ModelBiped model,
+      HumanoidModel model,
       AnimationState state,
       ItemStack heldItem,
       float aiming,

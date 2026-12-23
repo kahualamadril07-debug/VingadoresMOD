@@ -22,8 +22,8 @@ import java.util.function.Predicate;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.world.entity.player.Player;
@@ -406,7 +406,7 @@ public class NodeTree extends Gui implements FabricatorColors {
       }
    }
 
-   public void drawTree(int mouseX, int mouseY, float z, float partialTicks, RenderItem itemRender, Minecraft mc, FontRenderer fontRenderer) {
+   public void drawTree(int mouseX, int mouseY, float z, float partialTicks, RenderItem itemRender, Minecraft mc, Font fontRenderer) {
       float f = GL11.glGetFloat(2849);
       float ticks = mc.thePlayer.ticksExisted + partialTicks;
       float nav = 1.0F - FiskMath.curve(SHRenderHelper.interpolate(this.navTimer, this.prevNavTimer));
@@ -454,7 +454,7 @@ public class NodeTree extends Gui implements FabricatorColors {
       this.prevClicked = flag;
    }
 
-   public void drawLabel(float x, float y, float nav, float scale, FontRenderer fontRenderer) {
+   public void drawLabel(float x, float y, float nav, float scale, Font fontRenderer) {
       if (this.hovered != null && nav == 1.0F) {
          int i = this.hovered.hoverIndex();
          if (i > -1 && i < this.hovered.positions.size()) {

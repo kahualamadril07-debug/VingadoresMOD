@@ -14,7 +14,7 @@ public interface IAnimatedItem {
 
    @SideOnly(Side.CLIENT)
    void applyItemAnimations(
-      ModelBiped var1,
+      HumanoidModel var1,
       LivingEntity var2,
       ItemStack var3,
       Vec3 var4,

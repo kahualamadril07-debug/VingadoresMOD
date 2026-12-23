@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.pack.accessor;
 
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.scores.ScorePlayerTeam;
+import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Team;
 
 @Accessor

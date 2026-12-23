@@ -109,7 +109,7 @@ public class FTHelper {
       FiskTagSession.get(world).ifPresent(t -> t.stopTournament(world));
    }
 
-   public static void setPlayerPos(Player player, ChunkCoordinates coords) {
+   public static void setPlayerPos(Player player, ChunkPosition coords) {
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;
          playermp.playerNetServerHandler
@@ -122,7 +122,7 @@ public class FTHelper {
    }
 
    public static void setPlayerOnMap(Player player, FTMap map) {
-      ChunkCoordinates coords = new ChunkCoordinates(FTMapData.get(player.worldObj).mapCoords);
+      ChunkPosition coords = new ChunkPosition(FTMapData.get(player.worldObj).mapCoords);
       coords.posY = coords.posY + map.getRoofHeight();
       setPlayerPos(player, coords);
    }

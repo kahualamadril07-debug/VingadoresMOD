@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.util;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.scores.ScorePlayerTeam;
+import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.level.Level;
 
 public class ScoreboardHelper {

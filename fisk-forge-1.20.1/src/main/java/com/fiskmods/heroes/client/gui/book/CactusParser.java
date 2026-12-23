@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.book.json.JsonPage;
 import com.fiskmods.heroes.common.item.ItemCactusJournal;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Font;
 import net.minecraft.world.item.ItemStack;
 
 public class CactusParser extends IBookParser.Impl {
@@ -21,7 +21,7 @@ public class CactusParser extends IBookParser.Impl {
    }
 
    @Override
-   public void parse(JsonBook jsonBook, List<JsonChapter> jsonChapters, Book book, FontRenderer font) {
+   public void parse(JsonBook jsonBook, List<JsonChapter> jsonChapters, Book book, Font font) {
       JsonPage jsonTOC = null;
       List<Page> queuedPages = new ArrayList<>();
       List<Chapter> queuedSummaries = new ArrayList<>();

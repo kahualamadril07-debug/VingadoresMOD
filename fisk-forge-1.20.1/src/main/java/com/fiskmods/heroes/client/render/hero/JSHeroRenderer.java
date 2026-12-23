@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.function.BiFunction;
 import javax.script.ScriptException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 @Accessor
 public class JSHeroRenderer extends JSRendererClass<JSHeroRenderer> {

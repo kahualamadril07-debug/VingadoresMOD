@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.util;
 
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
 import net.minecraftforge.common.util.EnumHelper;
 
 public class SHEnumHelper extends EnumHelper {

@@ -7,14 +7,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.commands.IEntitySelector;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SharedMonsterAttributes;
+import net.minecraft.world.entity.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
 import com.fiskmods.heroes.common.compat.AchievementList;
-import net.minecraft.stats.StatList;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
@@ -116,7 +116,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                         player.setLastAttacker(entity);
                         EnchantmentHelper.func_151384_a(entity, player);
                         EnchantmentHelper.func_151385_b(player, entity);
-                        player.addStat(StatList.damageDealtStat, Math.round(attackDamage * 10.0F));
+                        player.addStat(Stats.damageDealtStat, Math.round(attackDamage * 10.0F));
                         if (fire > 0) {
                            entity.setFire(fire * 4);
                         }

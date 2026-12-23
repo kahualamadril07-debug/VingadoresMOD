@@ -16,15 +16,15 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.world.item.ItemDye;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 public class RenderDisplayStand extends TileEntitySpecialRenderer {
-   private final ModelBiped model1 = new ModelMannequin(0.5F, false);
-   private final ModelBiped model2 = new ModelMannequin(0.5F, true);
-   private final ModelBiped model3 = new ModelMannequin(0.025F, true);
+   private final HumanoidModel model1 = new ModelMannequin(0.5F, false);
+   private final HumanoidModel model2 = new ModelMannequin(0.5F, true);
+   private final HumanoidModel model3 = new ModelMannequin(0.025F, true);
    private final String[] texturePrefixes = new String[]{"", "clay_"};
    private final ResourceLocation[][] textures = new ResourceLocation[this.texturePrefixes.length][ItemDye.dyeIcons.length + 1];
    private final ResourceLocation[] woodTextures = new ResourceLocation[BlockWood.field_150096_a.length];
@@ -69,7 +69,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
          }
 
          try {
-            ModelBiped model = tile.hasUsername() ? (tile.fixHatLayer ? this.model3 : this.model2) : this.model1;
+            HumanoidModel model = tile.hasUsername() ? (tile.fixHatLayer ? this.model3 : this.model2) : this.model1;
             float scale = 0.9375F;
             if (tile.hasUsername()) {
                ResourceLocation location = AbstractClientPlayer.locationStevePng;

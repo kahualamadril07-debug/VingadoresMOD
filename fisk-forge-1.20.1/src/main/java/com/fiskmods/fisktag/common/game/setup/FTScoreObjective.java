@@ -1,37 +1,37 @@
 package com.fiskmods.fisktag.common.game.setup;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.scores.IScoreObjectiveCriteria;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.world.scores.Score;
-import net.minecraft.world.scores.ScoreObjective;
+import net.minecraft.world.scores.Objective;
 import net.minecraft.world.level.Level;
 
 public enum FTScoreObjective {
-   KILLS("Kills", IScoreObjectiveCriteria.playerKillCount),
-   DEATHS("Deaths", IScoreObjectiveCriteria.deathCount),
-   XP("XP", IScoreObjectiveCriteria.DUMMY),
-   LEVELS("Levels", IScoreObjectiveCriteria.DUMMY);
+   KILLS("Kills", ObjectiveCriteria.playerKillCount),
+   DEATHS("Deaths", ObjectiveCriteria.deathCount),
+   XP("XP", ObjectiveCriteria.DUMMY),
+   LEVELS("Levels", ObjectiveCriteria.DUMMY);
 
    public final String key = "fisktag_" + this.name();
    private final String displayName;
-   private final IScoreObjectiveCriteria criteria;
+   private final ObjectiveCriteria criteria;
 
-   FTScoreObjective(String displayName, IScoreObjectiveCriteria criteria) {
+   FTScoreObjective(String displayName, ObjectiveCriteria criteria) {
       this.displayName = displayName;
       this.criteria = criteria;
    }
 
    FTScoreObjective(String displayName) {
-      this(displayName, IScoreObjectiveCriteria.DUMMY);
+      this(displayName, ObjectiveCriteria.DUMMY);
    }
 
-   public ScoreObjective get(Level world) {
+   public Objective get(Level world) {
       return world.getScoreboard().getObjective(this.key);
    }
 
    public void create(Level world) {
       if (this.get(world) == null) {
-         ScoreObjective objective = world.getScoreboard().addScoreObjective(this.key, this.criteria);
+         Objective objective = world.getScoreboard().addScoreObjective(this.key, this.criteria);
          objective.setDisplayName(this.displayName);
       }
    }

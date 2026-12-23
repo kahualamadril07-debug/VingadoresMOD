@@ -11,7 +11,7 @@ import java.io.IOException;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.entity.RenderPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +35,7 @@ public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {
       super.renderBody(model, entity, pass, f, f1, f2, f3, f4, f5);
       Render render = RenderManager.instance.getEntityRenderObject(entity);
       if (render instanceof RenderPlayer) {
-         ModelBiped biped = ((RenderPlayer)render).modelBipedMain;
+         HumanoidModel biped = ((RenderPlayer)render).modelBipedMain;
          this.renderer.setupRenderLayers(biped, model.armorSlot);
          biped.render(entity, f, f1, f2, f3, f4, f5);
          biped.bipedHead.showModel = true;

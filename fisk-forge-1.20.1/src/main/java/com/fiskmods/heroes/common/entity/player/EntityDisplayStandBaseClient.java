@@ -14,13 +14,13 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.mojang.authlib.GameProfile;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.EntityOtherPlayerMP;
+import net.minecraft.client.RemotePlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 
 @SideOnly(Side.CLIENT)
 public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplayStandBase>
-   extends EntityOtherPlayerMP
+   extends RemotePlayer
    implements IDataHolder,
    DataHolderProxy.Interface,
    IHeroTrackedEntity,

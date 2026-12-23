@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -43,7 +43,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiSelectWeapon extends GuiScreen {
+public class GuiSelectWeapon extends Screen {
    public static final GuiSelectWeapon INSTANCE = new GuiSelectWeapon();
    private static final int SLOT_WIDTH = 40;
    private static final int SLOT_HEIGHT = 30;

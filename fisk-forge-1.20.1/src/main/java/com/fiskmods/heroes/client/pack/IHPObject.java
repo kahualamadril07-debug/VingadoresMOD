@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack;
 
 import java.io.IOException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 public interface IHPObject<T extends IHPObject<T>> {
    default void init(IResourceManager manager) throws IOException {

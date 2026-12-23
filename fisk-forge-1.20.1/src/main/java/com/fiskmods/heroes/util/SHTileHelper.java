@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.common.tileentity.IMultiTile;
-import net.minecraft.world.level.block.entity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class SHTileHelper {
    public SHTileHelper() {

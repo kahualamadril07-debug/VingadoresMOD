@@ -7,9 +7,9 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Gui;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.Mth;
@@ -17,7 +17,7 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public class TextBox extends Gui implements FabricatorColors {
-   private final FontRenderer fontRenderer;
+   private final Font fontRenderer;
    public int xPosition;
    public int yPosition;
    public int width;
@@ -39,7 +39,7 @@ public class TextBox extends Gui implements FabricatorColors {
    private int disabledColor = 7368816;
    private Consumer<String> changeListener;
 
-   public TextBox(FontRenderer fontRendererObj, int x, int y, int w, int h) {
+   public TextBox(Font fontRendererObj, int x, int y, int w, int h) {
       this.fontRenderer = fontRendererObj;
       this.xPosition = x;
       this.yPosition = y;
@@ -118,23 +118,23 @@ public class TextBox extends Gui implements FabricatorColors {
             case '\u0001':
                return true;
             case '\u0003':
-               GuiScreen.setClipboardString(this.text);
+               Screen.setClipboardString(this.text);
                return true;
             case '\u0016':
                if (this.isEnabled) {
-                  this.addText(GuiScreen.getClipboardString());
+                  this.addText(Screen.getClipboardString());
                }
 
                return true;
             case '\u0018':
-               GuiScreen.setClipboardString(this.text);
+               Screen.setClipboardString(this.text);
                this.setText("");
                return true;
             default:
                switch (key) {
                   case 14:
                      if (this.isEnabled) {
-                        if (GuiScreen.isCtrlKeyDown()) {
+                        if (Screen.isCtrlKeyDown()) {
                            this.deleteWords(1);
                         } else {
                            this.deleteFromCursor(1);

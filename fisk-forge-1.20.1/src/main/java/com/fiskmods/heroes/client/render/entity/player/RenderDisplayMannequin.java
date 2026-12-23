@@ -9,7 +9,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.entity.RenderPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,14 +21,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NBTUtil;
 import net.minecraft.world.scores.Score;
-import net.minecraft.world.scores.ScoreObjective;
+import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.apache.commons.lang3.StringUtils;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import com.fiskmods.heroes.common.compat.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRendererHelper;
+import com.fiskmods.heroes.common.compat.ItemRenderType;
+import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import net.minecraftforge.client.event.RenderPlayerEvent.Post;
 import net.minecraftforge.client.event.RenderPlayerEvent.Pre;
 import net.minecraftforge.common.MinecraftForge;
@@ -275,7 +275,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
    protected void renderNametag(EntityDisplayStandBaseClient entity, double x, double y, double z, String text, float yOffset, double dist) {
       if (dist < 100.0) {
          Scoreboard scoreboard = entity.getWorldScoreboard();
-         ScoreObjective scoreobjective = scoreboard.getObjectiveInDisplaySlot(2);
+         Objective scoreobjective = scoreboard.getObjectiveInDisplaySlot(2);
          if (scoreobjective != null) {
             Score score = scoreboard.getValueFromObjective(entity.getCommandSenderName(), scoreobjective);
             if (entity.isPlayerSleeping()) {

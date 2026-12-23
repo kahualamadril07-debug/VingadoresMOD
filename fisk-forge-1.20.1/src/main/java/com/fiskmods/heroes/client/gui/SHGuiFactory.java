@@ -5,7 +5,7 @@ import net.minecraftforge.fml.client.IModGuiFactory.RuntimeOptionCategoryElement
 import net.minecraftforge.fml.client.IModGuiFactory.RuntimeOptionGuiHandler;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.screens.Screen;
 
 public class SHGuiFactory implements IModGuiFactory {
    public SHGuiFactory() {
@@ -14,7 +14,7 @@ public class SHGuiFactory implements IModGuiFactory {
    public void initialize(Minecraft minecraftInstance) {
    }
 
-   public Class<? extends GuiScreen> mainConfigGuiClass() {
+   public Class<? extends Screen> mainConfigGuiClass() {
       return GuiSHModConfig.class;
    }
 
