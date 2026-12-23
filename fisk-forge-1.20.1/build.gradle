@@ -33,7 +33,7 @@ dependencies {
     // MC 1.7.10 embutia javax.vecmath; no 1.20.1 entra como dependencia
     // embutida no jar (mesmas classes que o mod original usava)
     implementation 'javax.vecmath:vecmath:1.5.2'
-    jarJar 'javax.vecmath:vecmath:1.5.2'
+    jarJar 'javax.vecmath:vecmath:[1.5.2,2.0)'
 }
 
 tasks.named('processResources', ProcessResources).configure {
