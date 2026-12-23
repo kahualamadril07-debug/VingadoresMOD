@@ -34,7 +34,7 @@ def render_faces(faces, yaw_deg, pitch_deg, scale, fundo=(14, 16, 24)):
         NY = ny * cp - Zd * sp
         NZ = ny * sp + Zd * cp
         NX = nx * cy + nz * sy
-        bright = 0.64 + 0.36 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
+        bright = 0.72 + 0.28 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
         draw.append((depth, pc, rect, tex, bright))
     draw.sort(key=lambda f: -f[0])
 
@@ -48,7 +48,7 @@ def render_faces(faces, yaw_deg, pitch_deg, scale, fundo=(14, 16, 24)):
             src = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
             try:
                 coeffs = solve8(src, dst)
-                layer = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.BILINEAR)
+                layer = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.NEAREST)
             except ZeroDivisionError:
                 continue
             layer = ImageEnhance.Brightness(layer).enhance(bright)
@@ -98,7 +98,7 @@ def geo_faces(path, tex, yoff=0.0, scale_model=1.0):
     return faces
 
 # ------------------------------------------------------------------ esferas
-def sphere_faces(r, tex=None, cor=None, style='solid', seg=22, rings=14):
+def sphere_faces(r, tex=None, cor=None, style='solid', seg=36, rings=24):
     if tex is not None:
         tex = ImageEnhance.Brightness(tex).enhance(1.35)
     faces = []
@@ -125,7 +125,7 @@ def sphere_faces(r, tex=None, cor=None, style='solid', seg=22, rings=14):
                 faces.append((c, None, n, tuple(int(v * 255) for v in cor)))
     return faces
 
-def anel_faces(r_in, r_out, cor, seg=40):
+def anel_faces(r_in, r_out, cor, seg=72):
     faces = []
     for ix in range(seg):
         p0, p1 = 2 * math.pi * ix / seg, 2 * math.pi * (ix + 1) / seg

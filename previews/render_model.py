@@ -117,7 +117,7 @@ def render(boxes, skin, yaw_deg, pitch_deg, suit_tex=None):
         dst = [(p[0], p[1]) for p in pc]
         try:
             coeffs = solve8(src, dst)
-            warped = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.BILINEAR)
+            warped = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.NEAREST)
         except ZeroDivisionError:
             continue
         warped = ImageEnhance.Brightness(warped).enhance(bright)
