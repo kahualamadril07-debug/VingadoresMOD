@@ -15,7 +15,7 @@ public class FiskPayloadServerbound extends FiskPayloadBase {
    }
 
    public static void encode(FiskPayloadServerbound payload, FriendlyByteBuf buf) {
-      payload.encode(buf);
+      payload.encodeMessage(buf);
    }
 
    public static FiskPayloadServerbound decode(FriendlyByteBuf buf) {

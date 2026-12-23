@@ -32,7 +32,7 @@ public abstract class FiskPayloadBase {
       return this.message;
    }
 
-   protected void encode(FriendlyByteBuf buf) {
+   protected void encodeMessage(FriendlyByteBuf buf) {
       buf.writeByte(this.id);
       this.message.toBytes(buf);
    }
