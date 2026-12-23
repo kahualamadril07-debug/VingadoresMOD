@@ -11,9 +11,9 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.level.Level;
 
 public class EquipmentProjectile extends Equipment {
    private final TriFunction<Level, LivingEntity, DamageProfile, Entity> constructor;

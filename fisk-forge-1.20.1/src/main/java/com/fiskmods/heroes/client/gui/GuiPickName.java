@@ -12,7 +12,7 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.ChatAllowedCharacters;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -120,7 +120,7 @@ public abstract class GuiPickName extends GuiScreen {
             SHRenderHelper.setGlColor(65280);
             this.drawTexturedModalRect(displayX - 2, displayY - 2, 0, 0, 20, 20);
             GL11.glEnable(3553);
-            this.drawCenteredString(this.fontRendererObj, ChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
+            this.drawCenteredString(this.fontRendererObj, EnumChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             if (Mouse.isButtonDown(0)) {
                this.onDone(this.name = s);

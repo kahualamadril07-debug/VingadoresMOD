@@ -5,10 +5,10 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockBush;
 import net.minecraft.world.level.block.IGrowable;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public class BlockMoonshroom extends BlockBush implements IGrowable {
    private Random rand = new Random();

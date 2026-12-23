@@ -5,8 +5,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiListExtended;
-import net.minecraft.client.renderer.Tessellator;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 @SideOnly(Side.CLIENT)
 public abstract class GuiHeroPackList extends GuiListExtended {
@@ -27,7 +27,7 @@ public abstract class GuiHeroPackList extends GuiListExtended {
    }
 
    protected void drawListHeader(int x, int y, Tessellator tessellator) {
-      String s = ChatFormatting.UNDERLINE.toString() + ChatFormatting.BOLD + this.getHeader();
+      String s = EnumChatFormatting.UNDERLINE.toString() + EnumChatFormatting.BOLD + this.getHeader();
       this.mc
          .fontRendererObj
          .drawString(s, x + this.width / 2 - this.mc.fontRendererObj.getStringWidth(s) / 2, Math.min(this.top + 3, y), 16777215);

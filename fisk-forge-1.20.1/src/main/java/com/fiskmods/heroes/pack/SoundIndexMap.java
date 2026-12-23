@@ -24,8 +24,8 @@ import java.util.function.Predicate;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.io.IOUtils;
 
@@ -103,14 +103,14 @@ public class SoundIndexMap {
                   toRemove = toRemove.or(t -> t.startsWith(e.getKey() + ":") && !newData.containsKey(t));
                   data.putAll(newData);
                } catch (SoundIndexMap.HttpException | NoCertificateException e1) {
-                  Component c = new ChatComponentTranslation(
+                  IChatComponent c = new ChatComponentTranslation(
                      "commands.fiskheroes.reload.error.sounds.pack.http", new Object[]{e.getKey(), e1.getMessage()}
                   );
-                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(ChatFormatting.RED)));
+                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(EnumChatFormatting.RED)));
                   HeroPackEngine.LOGGER.error("Unable to download sounds for " + e.getKey(), e1);
                } catch (IOException e1) {
-                  Component c = new ChatComponentTranslation("commands.fiskheroes.reload.error.sounds.pack", new Object[]{e.getKey()});
-                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(ChatFormatting.RED)));
+                  IChatComponent c = new ChatComponentTranslation("commands.fiskheroes.reload.error.sounds.pack", new Object[]{e.getKey()});
+                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(EnumChatFormatting.RED)));
                   HeroPackEngine.LOGGER.error("Unable to download sounds for " + e.getKey(), e1);
                }
             }

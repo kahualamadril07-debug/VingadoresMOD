@@ -1,11 +1,11 @@
 package com.fiskmods.bookapi.component.text;
 
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.xml.sax.Attributes;
 
 public class TextFormatted extends TextString {
-   private ChatFormatting style;
-   private ChatFormatting color;
+   private EnumChatFormatting style;
+   private EnumChatFormatting color;
    private int hex;
 
    public TextFormatted(Attributes attributes) {
@@ -14,8 +14,8 @@ public class TextFormatted extends TextString {
       this.hex = this.parseHex(attributes.getValue("hex"));
    }
 
-   private ChatFormatting parseFormatting(String s, boolean style) {
-      ChatFormatting formatting = ChatFormatting.getValueByName(s);
+   private EnumChatFormatting parseFormatting(String s, boolean style) {
+      EnumChatFormatting formatting = EnumChatFormatting.getValueByName(s);
       return formatting != null && formatting.isFancyStyling() == style ? formatting : null;
    }
 

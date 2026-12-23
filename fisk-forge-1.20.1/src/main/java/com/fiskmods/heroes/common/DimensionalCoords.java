@@ -4,10 +4,10 @@ import com.fiskmods.heroes.util.SaveHelper;
 import io.netty.buffer.ByteBuf;
 import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.util.ChunkPos;
+import net.minecraft.world.level.block.entity.TileEntity;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 
-public class DimensionalCoords extends ChunkPos implements SaveHelper.ISerializableObject<DimensionalCoords> {
+public class DimensionalCoords extends ChunkCoordinates implements SaveHelper.ISerializableObject<DimensionalCoords> {
    public int dimension;
 
    public DimensionalCoords() {
@@ -18,7 +18,7 @@ public class DimensionalCoords extends ChunkPos implements SaveHelper.ISerializa
       this.dimension = dim;
    }
 
-   public DimensionalCoords(ChunkPos coords, int dim) {
+   public DimensionalCoords(ChunkCoordinates coords, int dim) {
       super(coords);
       this.dimension = dim;
    }

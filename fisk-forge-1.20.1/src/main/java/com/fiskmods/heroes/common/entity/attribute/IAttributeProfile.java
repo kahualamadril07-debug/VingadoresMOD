@@ -6,7 +6,7 @@ import com.google.common.collect.Iterators;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public interface IAttributeProfile extends Iterable<IAttributeEntry> {

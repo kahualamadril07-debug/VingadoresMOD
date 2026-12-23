@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.stats.IStatStringFormat;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 
 @SideOnly(Side.CLIENT)
@@ -31,7 +31,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
          int progress = Math.min(Mth.floor_float(heroes.size() / (float)max * 100.0F), 100);
          String var9 = s
             + "\n\n"
-            + (heroes.size() < max ? "" : ChatFormatting.GREEN)
+            + (heroes.size() < max ? "" : EnumChatFormatting.GREEN)
             + I18n.format(SHAchievements.ALL_SUITS.statId + ".progress", new Object[]{progress});
          if (heroes.size() < max) {
             if (GuiScreen.isShiftKeyDown()) {
@@ -42,7 +42,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
                   .filter(t -> !t.isHidden() && t.getDomain().equals("fiskheroes") && !heroes.contains(t))
                   .sorted(Hero.COMPARING_TIER)
                   .toArray(Hero[]::new);
-               j.add(I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.shown", new Object[0]) + ChatFormatting.RED);
+               j.add(I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.shown", new Object[0]) + EnumChatFormatting.RED);
 
                for (int i = 0; i < Math.min(missing.length, 5); i++) {
                   j.add("- " + SHFormatHelper.formatHero(missing[i].getDefault()));
@@ -50,24 +50,24 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
 
                if (missing.length > 5) {
                   j.add(
-                     ChatFormatting.DARK_GRAY
-                        + ChatFormatting.ITALIC.toString()
+                     EnumChatFormatting.DARK_GRAY
+                        + EnumChatFormatting.ITALIC.toString()
                         + I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.more", new Object[]{missing.length - 5})
-                        + ChatFormatting.RESET
+                        + EnumChatFormatting.RESET
                   );
                }
 
-               s = var9 + "\n\n" + j.toString() + ChatFormatting.GRAY;
+               s = var9 + "\n\n" + j.toString() + EnumChatFormatting.GRAY;
             } else {
                s = var9
                   + "\n"
-                  + ChatFormatting.DARK_GRAY
-                  + ChatFormatting.ITALIC
+                  + EnumChatFormatting.DARK_GRAY
+                  + EnumChatFormatting.ITALIC
                   + I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.hidden", new Object[0])
-                  + ChatFormatting.GRAY;
+                  + EnumChatFormatting.GRAY;
             }
          } else {
-            s = var9 + ChatFormatting.GRAY;
+            s = var9 + EnumChatFormatting.GRAY;
          }
       }
 

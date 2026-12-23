@@ -8,7 +8,7 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.common.data.var.Vars;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
 

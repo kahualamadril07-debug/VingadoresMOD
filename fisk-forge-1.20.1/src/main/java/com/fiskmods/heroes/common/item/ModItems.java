@@ -27,7 +27,7 @@ import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import net.minecraft.world.level.block.BlockDispenser;
 import net.minecraft.dispenser.BehaviorProjectileDispense;
 import net.minecraft.dispenser.IPosition;
-import net.minecraft.world.entity.IProjectile;
+import net.minecraft.world.level.entity.IProjectile;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
@@ -36,7 +36,7 @@ import net.minecraft.world.item.ItemSeeds;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item.ToolMaterial;
 import net.minecraft.world.item.ItemArmor.ArmorMaterial;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraftforge.common.util.EnumHelper;
 
 public class ModItems {

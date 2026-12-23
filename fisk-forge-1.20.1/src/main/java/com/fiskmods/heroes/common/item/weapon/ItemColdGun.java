@@ -29,16 +29,16 @@ import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockLiquid;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IModeChangingItem<ColdGunMode> {
@@ -59,7 +59,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       list.add(
          I18n.format(
-            "tooltip.mode", new Object[]{ChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getUnlocalizedName(), new Object[0])}
+            "tooltip.mode", new Object[]{EnumChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getUnlocalizedName(), new Object[0])}
          )
       );
    }

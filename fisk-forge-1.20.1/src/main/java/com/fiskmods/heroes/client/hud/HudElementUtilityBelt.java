@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.item.weapon.IGun;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
@@ -160,7 +160,7 @@ public class HudElementUtilityBelt extends HudElement {
 
                         GL11.glEnable(3553);
                         if (opacity > 3) {
-                           String s = (entry.usesRemaining <= 0 ? ChatFormatting.RED.toString() : "") + entry.usesRemaining;
+                           String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
                            this.drawString(this.mc.fontRendererObj, s, 18 - this.mc.fontRendererObj.getStringWidth(s), -2, 16777215 | opacity << 24);
                         }
 
@@ -184,7 +184,7 @@ public class HudElementUtilityBelt extends HudElement {
                   this.mc.getTextureManager().bindTexture(ICONS);
                   this.drawTexturedModalRect(-9, -9, 0 + Equipment.get(this.mc.thePlayer, iter.hero).equipmentType.ordinal * 18, 65, 18, 18);
                   if (opacity > 3) {
-                     String s = (entry.usesRemaining <= 0 ? ChatFormatting.RED.toString() : "") + entry.usesRemaining;
+                     String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
                      this.drawString(this.mc.fontRendererObj, s, 10 - this.mc.fontRendererObj.getStringWidth(s), 1, 16777215 | opacity << 24);
                   }
 

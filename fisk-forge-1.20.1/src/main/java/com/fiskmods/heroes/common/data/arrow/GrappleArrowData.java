@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class GrappleArrowData extends DefaultArrowData {
    private boolean isCableCut;

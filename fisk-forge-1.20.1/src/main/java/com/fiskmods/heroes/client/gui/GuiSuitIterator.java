@@ -17,16 +17,16 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderManager;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ICrafting;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -155,8 +155,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          if (iter != null && this.isUnlocked(iter)) {
             this.drawHoveringText(
                Arrays.asList(
-                  ChatFormatting.RED + I18n.format("gui.suit_iterator.locked.line1", new Object[0]),
-                  ChatFormatting.RED
+                  EnumChatFormatting.RED + I18n.format("gui.suit_iterator.locked.line1", new Object[0]),
+                  EnumChatFormatting.RED
                      + I18n.format("gui.suit_iterator.locked.line2", new Object[]{iter.getVanityUnlock().getStatName().getUnformattedText()})
                ),
                mouseX,

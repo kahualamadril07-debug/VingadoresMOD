@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.tileentity.TileEntityAlloySmeltery;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.ICrafting;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 

@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public class InteractionEarthquake extends InteractionBase {

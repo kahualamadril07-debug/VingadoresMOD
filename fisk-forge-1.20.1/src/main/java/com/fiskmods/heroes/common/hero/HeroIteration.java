@@ -10,7 +10,7 @@ import com.google.common.base.Objects;
 import com.google.common.collect.ImmutableSet;
 import java.util.Comparator;
 import java.util.Map;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.Achievement;
 import net.minecraft.resources.ResourceLocation;

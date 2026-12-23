@@ -9,16 +9,16 @@ import com.fiskmods.heroes.common.item.ItemSuitUpgrade;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.inventory.ICrafting;
 import net.minecraft.world.inventory.IInvBasic;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.level.Level;
 
 public class ContainerSuitAugmentor extends ContainerBasic {
    public static final int SUIT = 0;

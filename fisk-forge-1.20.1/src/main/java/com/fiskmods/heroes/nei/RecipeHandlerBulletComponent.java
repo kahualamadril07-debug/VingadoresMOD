@@ -19,7 +19,7 @@ import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegistry.BulletComponent<T>> extends TemplateRecipeHandler {
@@ -214,11 +214,11 @@ public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegi
             stats.add("");
 
             for (BulletModifier modifier : tip.getModifiers()) {
-               stats.add(modifier.color.toString() + ChatFormatting.ITALIC + modifier.getLocalizedName());
+               stats.add(modifier.color.toString() + EnumChatFormatting.ITALIC + modifier.getLocalizedName());
                List<String> list = GuiDraw.fontRenderer.listFormattedStringToWidth(modifier.getLocalizedDesc(), 140);
 
                for (int i = 0; i < list.size(); i++) {
-                  stats.add(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list.get(i));
+                  stats.add(EnumChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list.get(i));
                }
             }
          }

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.item;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import java.util.List;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;

@@ -9,9 +9,9 @@ import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public interface Impact {
    boolean handleEntityCollision(

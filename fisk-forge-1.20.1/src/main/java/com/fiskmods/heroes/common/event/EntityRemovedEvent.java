@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.event;
 
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.level.Level;
 import net.minecraftforge.event.entity.EntityEvent;
 
 public class EntityRemovedEvent extends EntityEvent {

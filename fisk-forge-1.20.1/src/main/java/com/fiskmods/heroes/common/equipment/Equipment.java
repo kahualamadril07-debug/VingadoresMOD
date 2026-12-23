@@ -18,9 +18,9 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 
 public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Spell> {
    public final EquipmentType equipmentType;

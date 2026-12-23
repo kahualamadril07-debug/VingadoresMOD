@@ -18,9 +18,9 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import javax.vecmath.AxisAngle4d;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 

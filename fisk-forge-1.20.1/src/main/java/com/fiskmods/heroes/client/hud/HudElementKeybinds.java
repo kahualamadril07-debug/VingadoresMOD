@@ -14,7 +14,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -52,9 +52,9 @@ public class HudElementKeybinds extends HudElement {
             boolean disabled = flag || k.keyValue.equals("SUPER_SPEED") && !Modifier.SUPER_SPEED.isActive(this.mc.thePlayer);
             if (!disabled && k.getIsKeyPressed() && k.needsMoreInput()) {
                keyName = keyName
-                  + ChatFormatting.GRAY
+                  + EnumChatFormatting.GRAY
                   + " + "
-                  + ChatFormatting.YELLOW
+                  + EnumChatFormatting.YELLOW
                   + (
                      k.hasScroll()
                         ? I18n.format("key.desc.scroll", new Object[0])
@@ -62,14 +62,14 @@ public class HudElementKeybinds extends HudElement {
                   );
             }
 
-            String s = ChatFormatting.YELLOW
+            String s = EnumChatFormatting.YELLOW
                + keyName
-               + ChatFormatting.GRAY
+               + EnumChatFormatting.GRAY
                + " - "
-               + ChatFormatting.RESET
+               + EnumChatFormatting.RESET
                + I18n.format(k.suitKeyDescription, new Object[0]);
             if (disabled) {
-               s = ChatFormatting.STRIKETHROUGH + StringUtils.stripControlCodes(s);
+               s = EnumChatFormatting.STRIKETHROUGH + StringUtils.stripControlCodes(s);
             }
 
             GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.3F);

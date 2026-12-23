@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 

@@ -5,7 +5,7 @@ import java.util.Random;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.IBlockAccess;
 
 public class BlockTutridiumStone extends BlockSH {
    private Random rand = new Random();

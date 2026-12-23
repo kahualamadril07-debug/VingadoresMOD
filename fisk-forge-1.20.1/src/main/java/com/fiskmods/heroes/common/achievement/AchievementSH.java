@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.Achievement;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class AchievementSH extends Achievement {
    public static final BackupMap<HeroIteration, AchievementSH> VANITY_UNLOCKS = new BackupMap<>();
@@ -50,7 +50,7 @@ public class AchievementSH extends Achievement {
          VANITY_UNLOCKS.entrySet()
             .stream()
             .filter(e -> e.getValue() == this)
-            .forEach(e -> s.append("\n" + ChatFormatting.YELLOW + SHFormatHelper.formatHero(e.getKey())));
+            .forEach(e -> s.append("\n" + EnumChatFormatting.YELLOW + SHFormatHelper.formatHero(e.getKey())));
       }
 
       return s.toString();

@@ -3,10 +3,10 @@ package com.fiskmods.heroes.common.item;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.google.common.collect.Iterables;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemFood;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ItemCreetleChip extends ItemFood {
    public ItemCreetleChip() {

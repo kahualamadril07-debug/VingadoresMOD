@@ -4,11 +4,11 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.locale.Language;
 

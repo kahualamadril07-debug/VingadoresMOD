@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 

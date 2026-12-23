@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 @Accessor("JS Renderer Resources")

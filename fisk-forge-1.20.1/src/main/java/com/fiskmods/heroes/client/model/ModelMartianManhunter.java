@@ -7,8 +7,8 @@ import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.opengl.GL11;
 

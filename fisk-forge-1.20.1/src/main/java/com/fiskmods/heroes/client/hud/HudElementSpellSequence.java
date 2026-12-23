@@ -11,8 +11,8 @@ import com.fiskmods.heroes.common.spell.Spell;
 import java.util.StringJoiner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.player.Player;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -37,7 +37,7 @@ public class HudElementSpellSequence extends HudElement {
          for (int j = 0; j < keys.length; j++) {
             KeySequence.Key key = keys[j];
             sj.add(
-               (j == i ? ChatFormatting.RESET : (j < i ? ChatFormatting.DARK_GRAY : ChatFormatting.WHITE))
+               (j == i ? EnumChatFormatting.RESET : (j < i ? EnumChatFormatting.DARK_GRAY : EnumChatFormatting.WHITE))
                   + GameSettings.getKeyDisplayString(key.get().getKeyCode())
             );
          }

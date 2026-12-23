@@ -17,24 +17,24 @@ import net.minecraft.world.level.material.Material;
 import net.minecraft.crash.CrashReport;
 import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EntityEnderman;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.monster.EntityEnderman;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.level.entity.projectile.EntityArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.S2BPacketChangeGameState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.util.ReportedException;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityTrickArrow extends AbstractArrow implements IEntityAdditionalSpawnData, IButtonActivator {
    protected String shooterName = null;
@@ -695,7 +695,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    public String getCommandSenderName() {
       if (this.getArrowItem() != null) {
          return this.getArrowItem().hasDisplayName()
-            ? String.format("%s[%s]%s", ChatFormatting.AQUA, this.getArrowItem().getDisplayName(), ChatFormatting.RESET)
+            ? String.format("%s[%s]%s", EnumChatFormatting.AQUA, this.getArrowItem().getDisplayName(), EnumChatFormatting.RESET)
             : this.getArrowItem().getItem().getItemStackDisplayName(this.getArrowItem());
       } else {
          return super.getCommandSenderName();

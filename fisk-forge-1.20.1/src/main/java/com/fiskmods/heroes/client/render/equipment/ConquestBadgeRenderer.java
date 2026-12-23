@@ -10,11 +10,11 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.util.RewardHelper;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.ItemRenderer;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.IIcon;
+import net.minecraft.world.level.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 

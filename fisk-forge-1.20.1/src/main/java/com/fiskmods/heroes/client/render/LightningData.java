@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.client.render;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class LightningData {

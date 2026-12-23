@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.modifier.ModifierTentacles;
 import java.util.List;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class DataVarGrabId extends DataVarId {
    public DataVarGrabId(Integer defaultValue, SoundTrigger[] triggers, Modifier... modifiers) {

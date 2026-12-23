@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import com.fiskmods.heroes.common.compat.IIcon;
 import org.lwjgl.opengl.GL11;
 
 public class FTRenderHelper {

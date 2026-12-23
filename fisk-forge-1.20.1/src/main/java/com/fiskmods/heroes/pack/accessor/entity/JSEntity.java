@@ -8,8 +8,8 @@ import com.fiskmods.heroes.pack.accessor.JSTeam;
 import com.fiskmods.heroes.pack.accessor.JSVector2;
 import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 @Accessor
 public class JSEntity {

@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.entity.player.EntityDisplayStandBaseClient;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;

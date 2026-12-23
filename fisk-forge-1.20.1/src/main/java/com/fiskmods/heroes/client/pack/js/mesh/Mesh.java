@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.js.JSObject;
 import com.fiskmods.heroes.client.pack.js.JSObjectReader;
 import java.io.IOException;
 import javax.script.ScriptException;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class Mesh extends JSObject<Mesh, IMesh> {

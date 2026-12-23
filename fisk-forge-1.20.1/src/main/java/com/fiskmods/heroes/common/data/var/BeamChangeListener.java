@@ -7,8 +7,8 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.util.function.TriConsumer;
 import java.util.Arrays;
 import java.util.List;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class BeamChangeListener {
    public BeamChangeListener() {

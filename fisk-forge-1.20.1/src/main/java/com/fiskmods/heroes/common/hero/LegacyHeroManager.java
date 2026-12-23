@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.hero;
 
 import com.fiskmods.heroes.common.Pair;
 import com.fiskmods.heroes.pack.HeroPackEngine;
-import net.minecraftforge.fml.event.FMLMissingMappingsEvent;
-import net.minecraftforge.fml.event.FMLMissingMappingsEvent.MissingMapping;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent.MissingMapping;
 import net.minecraftforge.registries.GameData.Type;
 import java.util.HashMap;
 import java.util.Map;

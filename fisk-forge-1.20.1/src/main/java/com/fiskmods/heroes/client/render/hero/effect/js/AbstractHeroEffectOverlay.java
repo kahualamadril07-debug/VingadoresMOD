@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public abstract class AbstractHeroEffectOverlay extends HeroEffectJS {
    protected final List<HeroEffectJS> included = new ArrayList<>();

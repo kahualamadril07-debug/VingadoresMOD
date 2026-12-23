@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.util.ChunkPos;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.world.level.level.Level;
 
 public class Schematic {
    public final int width;
@@ -95,7 +95,7 @@ public class Schematic {
       return new SchematicAgent(this, world, x, y, z);
    }
 
-   public SchematicAgent agent(Level world, ChunkPos coords) {
+   public SchematicAgent agent(Level world, ChunkCoordinates coords) {
       return this.agent(world, coords.posX, coords.posY, coords.posZ);
    }
 }

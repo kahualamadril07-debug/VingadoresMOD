@@ -49,15 +49,15 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.commands.IEntitySelector;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.IProjectile;
+import net.minecraft.world.level.entity.SharedMonsterAttributes;
+import net.minecraft.world.level.entity.item.EntityItem;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.level.entity.projectile.EntityArrow;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.FurnaceRecipes;
@@ -72,7 +72,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class SHHelper {
    public SHHelper() {

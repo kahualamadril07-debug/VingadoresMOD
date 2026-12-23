@@ -11,9 +11,9 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.client.hud.HudElement;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -42,10 +42,10 @@ public class HudElementMatchInfo extends HudElement {
       int x = width / 2;
       int y = 8;
       boolean flag = this.warningTime % 20 >= 10;
-      String b = ChatFormatting.BOLD.toString();
-      String r = ChatFormatting.RESET.toString();
-      String s = ChatFormatting.YELLOW
-         + I18n.format("gui.ingame.time", new Object[]{(flag ? ChatFormatting.DARK_RED : r) + b + StringUtils.ticksToElapsedTime(timer)});
+      String b = EnumChatFormatting.BOLD.toString();
+      String r = EnumChatFormatting.RESET.toString();
+      String s = EnumChatFormatting.YELLOW
+         + I18n.format("gui.ingame.time", new Object[]{(flag ? EnumChatFormatting.DARK_RED : r) + b + StringUtils.ticksToElapsedTime(timer)});
       String s1 = gamemode.winCondition.getLocalizedName();
       String s2 = b + gamemode.getLocalizedName() + r + ": " + s1;
       ScoreFormat format = gamemode.winCondition.scoreFormat();

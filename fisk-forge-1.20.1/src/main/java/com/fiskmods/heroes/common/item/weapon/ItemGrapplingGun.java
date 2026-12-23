@@ -5,10 +5,10 @@ import com.fiskmods.heroes.common.entity.projectile.EntityGrapplingHook;
 import com.fiskmods.heroes.common.entity.projectile.EntityGrapplingPair;
 import com.fiskmods.heroes.common.item.ItemUntextured;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ItemGrapplingGun extends ItemUntextured implements IPunchWeapon {
    public ItemGrapplingGun() {

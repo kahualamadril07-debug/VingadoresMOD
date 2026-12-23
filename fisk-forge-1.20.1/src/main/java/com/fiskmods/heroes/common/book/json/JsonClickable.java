@@ -3,13 +3,13 @@ package com.fiskmods.heroes.common.book.json;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class JsonClickable {
    private String link;
    private String align;
    private List<Rectangle> bounds;
-   private ChatFormatting color;
+   private EnumChatFormatting color;
 
    public JsonClickable() {
    }
@@ -38,9 +38,9 @@ public class JsonClickable {
       return this.bounds;
    }
 
-   public ChatFormatting getColor() {
+   public EnumChatFormatting getColor() {
       if (this.color == null) {
-         this.color = ChatFormatting.BLACK;
+         this.color = EnumChatFormatting.BLACK;
       }
 
       return this.color;

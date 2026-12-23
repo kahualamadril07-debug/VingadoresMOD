@@ -7,11 +7,11 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.Mod.Instance;
-import net.minecraftforge.fml.event.FMLInitializationEvent;
-import net.minecraftforge.fml.event.FMLMissingMappingsEvent;
-import net.minecraftforge.fml.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.event.FMLServerStartingEvent;
-import net.minecraftforge.fml.event.FMLMissingMappingsEvent.MissingMapping;
+import net.minecraftforge.fml.event.lifecycle.FMLInitializationEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLPreInitializationEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLServerStartingEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLMissingMappingsEvent.MissingMapping;
 
 @Mod(modid = "fisktag", name = "FiskTag", version = "3.0", dependencies = "required-after:fiskheroes;required-after:Forge@[10.13.4.1558,)")
 public class FiskTag {

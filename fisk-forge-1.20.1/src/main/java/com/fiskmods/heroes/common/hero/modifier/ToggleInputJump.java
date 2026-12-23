@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.hero.modifier;
 
 import com.fiskmods.heroes.FiskHeroes;
 import java.util.function.Consumer;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class ToggleInputJump {
    private boolean prevJumping;

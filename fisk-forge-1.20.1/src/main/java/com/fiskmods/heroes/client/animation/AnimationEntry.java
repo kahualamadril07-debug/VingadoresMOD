@@ -6,7 +6,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 
 public class AnimationEntry {

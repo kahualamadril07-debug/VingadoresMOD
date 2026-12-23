@@ -21,7 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 @SideOnly(Side.CLIENT)
 public class GuiMarketplacePackMissing extends GuiScreen {
@@ -180,7 +180,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       this.drawCenteredString(
          this.fontRendererObj,
          String.format(
-            "%s (%s)", ChatFormatting.GOLD + info.domain + ChatFormatting.GRAY, ChatFormatting.YELLOW + info.version + ChatFormatting.GRAY
+            "%s (%s)", EnumChatFormatting.GOLD + info.domain + EnumChatFormatting.GRAY, EnumChatFormatting.YELLOW + info.version + EnumChatFormatting.GRAY
          ),
          this.width / 2,
          y + 10,
@@ -192,7 +192,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
          y += this.fontRendererObj.FONT_HEIGHT * 2;
 
          for (String s : this.text2) {
-            this.drawCenteredString(this.fontRendererObj, ChatFormatting.RED + s, this.width / 2, y, -1);
+            this.drawCenteredString(this.fontRendererObj, EnumChatFormatting.RED + s, this.width / 2, y, -1);
             y += this.fontRendererObj.FONT_HEIGHT;
          }
       }

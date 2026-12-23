@@ -15,7 +15,7 @@ import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 
 public class InteractionEnergyBlast extends InteractionBase {

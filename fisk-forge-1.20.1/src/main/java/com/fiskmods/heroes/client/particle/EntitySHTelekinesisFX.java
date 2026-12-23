@@ -7,10 +7,10 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.world.entity.Entity;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 @SideOnly(Side.CLIENT)
 public class EntitySHTelekinesisFX extends EntityFX {

@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.BlockDirectional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.util.ChunkPos;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.world.level.level.biome.Biome;
 
 public class FTMap {
    private final EnumMap<SpawnTeam, List<SpawnLocation>> teamSpawns = new EnumMap<>(SpawnTeam.class);
@@ -120,7 +120,7 @@ public class FTMap {
                   SpawnTeam team = BlockTeamSpawnMarker.getTeam(metadata);
                   if (team != null) {
                      int dir = BlockDirectional.getDirection(metadata);
-                     this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkPos(x, y, z), dir));
+                     this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkCoordinates(x, y, z), dir));
                   }
                } else if (block == FTBlocks.objectiveMarker) {
                   int metadata = schematic.metadataAt(i);

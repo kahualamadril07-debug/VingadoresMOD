@@ -18,24 +18,24 @@ import java.util.function.Function;
 import java.util.function.ToIntBiFunction;
 import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.scores.PlayerTeam;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.scores.ScorePlayerTeam;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public enum ScoreTeam {
-   RED(ChatFormatting.RED),
-   BLUE(ChatFormatting.BLUE);
+   RED(EnumChatFormatting.RED),
+   BLUE(EnumChatFormatting.BLUE);
 
    public static final ToIntFunction<Player> KILLS = FTScoreObjective.KILLS::points;
    public static final ToIntFunction<Player> DEATHS = FTScoreObjective.DEATHS::points;
    public static final ToIntBiFunction<Player, ServerFiskTagMatch> POINTS = (t, u) -> u.getScore().get(t);
-   public final ChatFormatting formatting;
+   public final EnumChatFormatting formatting;
    public final String key = "fisktag_" + this.name();
 
-   ScoreTeam(ChatFormatting formatting) {
+   ScoreTeam(EnumChatFormatting formatting) {
       this.formatting = formatting;
    }
 
@@ -66,7 +66,7 @@ public enum ScoreTeam {
          team.setTeamName(this.name().toLowerCase(Locale.ROOT));
          team.setAllowFriendlyFire(false);
          team.setNamePrefix(this.formatting.toString());
-         team.setNameSuffix(ChatFormatting.RESET.toString());
+         team.setNameSuffix(EnumChatFormatting.RESET.toString());
       }
    }
 

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.gui.nodes;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.awt.geom.Rectangle2D.Float;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import org.lwjgl.opengl.GL11;
 
 public class DynamicButton {

@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class FTClass {
    public static final FTClass UNKNOWN = new FTClass(null, "unknown", null, null, false);

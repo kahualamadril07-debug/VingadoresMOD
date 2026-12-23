@@ -7,7 +7,7 @@ import com.fiskmods.heroes.client.pack.json.hero.BodyPart;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class HeroEffectModel extends AbstractHeroEffectPositioned {
    private ModelHolder modelHolder;

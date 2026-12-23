@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class HeroEffectArchery extends HeroEffectJson {
    public final MultiTexture textureArrow = MultiTexture.empty();

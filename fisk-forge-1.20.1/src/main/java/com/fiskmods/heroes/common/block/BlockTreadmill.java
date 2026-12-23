@@ -11,15 +11,15 @@ import net.minecraft.world.level.block.BlockDirectional;
 import net.minecraft.world.level.block.ITileEntityProvider;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.TileEntity;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public class BlockTreadmill extends BlockDirectional implements ITileEntityProvider {
    public static final int[][] directions = new int[][]{{0, 1}, {-1, 0}, {0, -1}, {1, 0}};

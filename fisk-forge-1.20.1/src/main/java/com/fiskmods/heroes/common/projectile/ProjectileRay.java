@@ -6,13 +6,13 @@ import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ProjectileRay {
    private final Vec3 origin;

@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.item.weapon.ICooldownWeapon;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class ActivationNormal implements Activation {

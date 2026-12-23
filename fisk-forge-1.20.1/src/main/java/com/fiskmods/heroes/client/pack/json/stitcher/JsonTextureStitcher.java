@@ -13,7 +13,7 @@ import java.awt.image.DataBufferInt;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 
 public class JsonTextureStitcher implements IJsonObject<JsonTextureStitcher> {
    public static final String MODEL_DIR = "textures/stitchers/";

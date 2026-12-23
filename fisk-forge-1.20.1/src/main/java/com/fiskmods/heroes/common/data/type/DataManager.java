@@ -9,8 +9,8 @@ import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.network.MessageAddArrowToEntity;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import java.util.Set;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.util.Mth;
 
 public class DataManager {

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.data.var;
 
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class DataVarIntangible extends DataVarSoundBool {
    public DataVarIntangible(Boolean defaultValue) {

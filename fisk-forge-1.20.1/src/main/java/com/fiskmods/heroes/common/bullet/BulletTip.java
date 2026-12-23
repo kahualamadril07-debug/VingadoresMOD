@@ -18,16 +18,16 @@ import java.util.function.BiFunction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockPane;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip> {
    public static final BulletComponentRegistry<BulletTip> REGISTRY = new BulletComponentRegistry<>("iron");

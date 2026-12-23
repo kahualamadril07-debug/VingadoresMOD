@@ -11,9 +11,9 @@ import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
@@ -84,7 +84,7 @@ public class GuiFiskServer extends GuiScreen {
          this.drawHoveringText(
             Arrays.asList(
                I18n.format(this.addServerButtonHovered ? "selectServer.add" : "selectServer.select", new Object[0]),
-               ChatFormatting.YELLOW + this.hoveredServer.getServerData().serverIP
+               EnumChatFormatting.YELLOW + this.hoveredServer.getServerData().serverIP
             ),
             mouseX,
             mouseY,
@@ -124,7 +124,7 @@ public class GuiFiskServer extends GuiScreen {
          GL11.glScalef(scale, scale, 1.0F);
          this.drawCenteredString(
             this.fontRendererObj,
-            (this.addServerButtonHovered ? ChatFormatting.YELLOW : ChatFormatting.GRAY) + "+",
+            (this.addServerButtonHovered ? EnumChatFormatting.YELLOW : EnumChatFormatting.GRAY) + "+",
             0,
             -this.fontRendererObj.FONT_HEIGHT / 2,
             -1

@@ -5,7 +5,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 @SideOnly(Side.CLIENT)
 public class TextureNexusBricks extends TextureAtlasSprite {

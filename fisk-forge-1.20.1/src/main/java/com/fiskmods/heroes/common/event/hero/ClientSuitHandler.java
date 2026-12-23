@@ -29,10 +29,10 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraftforge.client.event.RenderLivingEvent.Post;
 import net.minecraftforge.client.event.RenderLivingEvent.Pre;
 import org.lwjgl.opengl.GL11;
@@ -134,7 +134,7 @@ public enum ClientSuitHandler {
                      }
 
                      if (flag) {
-                        disguise = ChatFormatting.GRAY + disguise;
+                        disguise = EnumChatFormatting.GRAY + disguise;
                      }
 
                      SHReflection.renderNametag((RenderPlayer)rend, player, event.x, event.y + yOffset, event.z, disguise, f, dist);

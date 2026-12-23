@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.world.inventory.InventoryCrafting;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.IRecipe;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class RecipesGameboiiCartridge implements IRecipe {
    public RecipesGameboiiCartridge() {

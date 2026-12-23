@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.sounds.MovingSound;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.resources.ResourceLocation;
 
 @SideOnly(Side.CLIENT)

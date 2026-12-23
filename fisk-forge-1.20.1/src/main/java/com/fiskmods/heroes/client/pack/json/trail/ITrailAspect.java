@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public interface ITrailAspect {

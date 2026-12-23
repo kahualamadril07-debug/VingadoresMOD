@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.util.Mth;
 
 public class ModelCreetle extends ModelBase {

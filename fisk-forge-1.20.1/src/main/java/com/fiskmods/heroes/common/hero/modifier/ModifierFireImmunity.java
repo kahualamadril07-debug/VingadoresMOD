@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.hero.modifier;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class ModifierFireImmunity extends Modifier {

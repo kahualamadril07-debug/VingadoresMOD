@@ -7,14 +7,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public class BlockHeartShapedHerb extends BlockCropsSH {
    public static int renderPass;

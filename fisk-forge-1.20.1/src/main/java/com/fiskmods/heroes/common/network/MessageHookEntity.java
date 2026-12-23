@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class MessageHookEntity extends AbstractMessage<MessageHookEntity> {
    private int id;

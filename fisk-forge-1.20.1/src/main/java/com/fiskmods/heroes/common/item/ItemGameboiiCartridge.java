@@ -7,14 +7,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.EnumRarity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
 
 public class ItemGameboiiCartridge extends Item {

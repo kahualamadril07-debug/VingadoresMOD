@@ -24,8 +24,8 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.storage.SaveHandler;
-import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.world.level.level.storage.SaveHandler;
+import net.minecraft.world.level.level.storage.WorldInfo;
 
 public class FiskHeroesCore extends DummyModContainer implements WorldAccessContainer {
    public static final String MODID = "fiskheroescore";

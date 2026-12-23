@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.type.SplitShort;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class Recoil {
    public static final Recoil NONE = new Recoil(0.0F, 0.0F);

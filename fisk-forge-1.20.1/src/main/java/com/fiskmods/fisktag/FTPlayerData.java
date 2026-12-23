@@ -39,9 +39,9 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
@@ -50,9 +50,9 @@ import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.ScoreObjective;
 import net.minecraft.stats.StatList;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.IExtendedEntityProperties;
 
 public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthProvider {
@@ -182,7 +182,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
       if (match == null) {
          this.setState(FTPlayerData.PlayerState.INACTIVE);
       } else if (this.state == FTPlayerData.PlayerState.SPECTATING) {
-         ChunkPos coords = data.mapCoords;
+         ChunkCoordinates coords = data.mapCoords;
          AABB aabb = match.getMap().getBounds().offset(coords.posX, coords.posY, coords.posZ);
          aabb.maxY = 256.0;
          if (!aabb.intersectsWith(this.player.boundingBox)) {

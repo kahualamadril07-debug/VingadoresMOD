@@ -7,9 +7,9 @@ import com.fiskmods.heroes.common.Animator;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -172,7 +172,7 @@ public class HudElementRoundAnnouncement extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(titleW / 2 * scale1 * (t * 2.0F - 1.0F), this.mc.fontRendererObj.FONT_HEIGHT * scale1, 0.0F);
          GL11.glScalef(scale2, scale2, scale2);
-         this.drawString(this.mc.fontRendererObj, ChatFormatting.GOLD + author, -authorW, 0, -1);
+         this.drawString(this.mc.fontRendererObj, EnumChatFormatting.GOLD + author, -authorW, 0, -1);
          GL11.glPopMatrix();
          if (t < 1.0F) {
             SHRenderHelper.endGlScissor();

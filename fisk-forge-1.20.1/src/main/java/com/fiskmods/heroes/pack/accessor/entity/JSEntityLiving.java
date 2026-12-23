@@ -21,14 +21,14 @@ import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.common.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EnumCreatureAttribute;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.EntityList;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.EnumCreatureAttribute;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.util.Mth;
 
 public class JSEntityLiving extends JSEntity {

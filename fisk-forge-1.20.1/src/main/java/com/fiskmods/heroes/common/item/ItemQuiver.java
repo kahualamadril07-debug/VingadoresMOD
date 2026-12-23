@@ -6,15 +6,15 @@ import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.level.Level;
 
 public class ItemQuiver extends Item implements IEquipmentItem {
    @SideOnly(Side.CLIENT)

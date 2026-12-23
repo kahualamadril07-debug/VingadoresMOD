@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.gameboii;
 import com.fiskmods.gameboii.graphics.IDisplayScreen;
 import java.awt.image.BufferedImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;

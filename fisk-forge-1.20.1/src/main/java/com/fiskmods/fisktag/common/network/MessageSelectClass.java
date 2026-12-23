@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.fisktag.common.configuration.FTClassData;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class MessageSelectClass extends AbstractMessage<MessageSelectClass> {
    private FTClassData classData;

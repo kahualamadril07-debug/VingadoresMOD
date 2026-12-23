@@ -6,18 +6,18 @@ import com.fiskmods.heroes.common.network.ByteBufUtils;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
-import com.fiskmods.heroes.common.compat.Component;
-import com.fiskmods.heroes.common.compat.Component.Serializer;
+import com.fiskmods.heroes.common.compat.IChatComponent;
+import com.fiskmods.heroes.common.compat.IChatComponent.Serializer;
 
 public class MessageOverlayMessage extends AbstractMessage<MessageOverlayMessage> {
-   private Component message;
+   private IChatComponent message;
    private int slot;
    private int ticks;
 
    public MessageOverlayMessage() {
    }
 
-   public MessageOverlayMessage(int slot, Component message, int ticks) {
+   public MessageOverlayMessage(int slot, IChatComponent message, int ticks) {
       this.slot = slot;
       this.message = message;
       this.ticks = ticks;

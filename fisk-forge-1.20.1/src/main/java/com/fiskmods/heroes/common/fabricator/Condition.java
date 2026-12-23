@@ -9,18 +9,18 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import javax.script.ScriptException;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public class Condition {
    public final String key;
    public final FabricatorCriteria criteria;
-   private final Component description;
+   private final IChatComponent description;
    public final boolean ignoreRequirements;
    public final int minSuccessCount;
    private final JSScript script;
    private Function<String, String> transform;
 
-   public Condition(String k, FabricatorCriteria crit, String s, Component desc, boolean ignoreReqs, int minCount) throws ScriptException {
+   public Condition(String k, FabricatorCriteria crit, String s, IChatComponent desc, boolean ignoreReqs, int minCount) throws ScriptException {
       this.key = k;
       this.criteria = crit;
       this.script = JSScript.compile(s);
@@ -69,7 +69,7 @@ public class Condition {
       Map<String, String> map = new HashMap<>();
       String script = null;
       FabricatorCriteria crit = null;
-      Component desc = null;
+      IChatComponent desc = null;
       boolean ignoreReqs = false;
       int minCount = 1;
       in.beginObject();

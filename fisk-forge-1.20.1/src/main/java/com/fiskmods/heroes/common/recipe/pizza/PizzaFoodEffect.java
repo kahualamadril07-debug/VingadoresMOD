@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PizzaFoodEffect implements PizzaEffect {
@@ -28,7 +28,7 @@ public class PizzaFoodEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      ChatFormatting c = ChatFormatting.GRAY;
+      EnumChatFormatting c = EnumChatFormatting.GRAY;
       String s = "tooltip.pizza.effects.";
       float f = this.saturation;
       if (this.hunger != 0) {
@@ -40,7 +40,7 @@ public class PizzaFoodEffect implements PizzaEffect {
       }
 
       if (f < 0.0F) {
-         c = ChatFormatting.RED;
+         c = EnumChatFormatting.RED;
          s = s + ".minus";
          f *= -1.0F;
       }

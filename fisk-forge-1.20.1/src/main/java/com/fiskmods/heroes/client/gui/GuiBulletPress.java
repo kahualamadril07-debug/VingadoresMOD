@@ -12,8 +12,8 @@ import java.awt.Rectangle;
 import java.util.Collections;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Inventory;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.player.Inventory;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
@@ -69,7 +69,7 @@ public class GuiBulletPress extends GuiContainer {
       BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(1));
       BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(2));
       if (casing != null) {
-         ChatFormatting c = ItemBullet.BAR_COLORS[casing.tolerance - 1];
+         EnumChatFormatting c = ItemBullet.BAR_COLORS[casing.tolerance - 1];
          SHRenderHelper.setChatColor(c, false);
          this.drawTexturedModalRect(this.guiLeft + 71, this.guiTop + 44, 176, 21, casing.tolerance * 5, 6);
          SHRenderHelper.setChatColor(c, true);
@@ -77,7 +77,7 @@ public class GuiBulletPress extends GuiContainer {
       }
 
       if (propellant != null) {
-         ChatFormatting c = ItemBullet.BAR_COLORS[propellant.power - 1];
+         EnumChatFormatting c = ItemBullet.BAR_COLORS[propellant.power - 1];
          SHRenderHelper.setChatColor(c, false);
          this.drawTexturedModalRect(this.guiLeft + 71, this.guiTop + 55, 176, 21, propellant.power * 5, 6);
          SHRenderHelper.setChatColor(c, true);

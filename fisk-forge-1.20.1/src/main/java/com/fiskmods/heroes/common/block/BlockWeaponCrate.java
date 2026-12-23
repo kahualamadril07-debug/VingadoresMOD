@@ -9,10 +9,10 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.level.Level;
 
 public class BlockWeaponCrate extends Block {
    private static final Map<ItemStack, Float> DROPS = new HashMap<>();

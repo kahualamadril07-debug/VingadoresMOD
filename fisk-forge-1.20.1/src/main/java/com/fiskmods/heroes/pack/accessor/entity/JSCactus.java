@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.common.entity.EntityCactus;
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 @Accessor
 public class JSCactus extends JSEntityLiving {

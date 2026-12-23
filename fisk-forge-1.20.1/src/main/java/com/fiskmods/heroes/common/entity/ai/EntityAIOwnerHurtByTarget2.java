@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.entity.ai;
 
 import com.fiskmods.heroes.common.entity.EntityIronMan;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.EntityAITarget;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.ai.EntityAITarget;
 
 public class EntityAIOwnerHurtByTarget2 extends EntityAITarget {
    EntityIronMan theIronMan;

@@ -30,17 +30,17 @@ import net.minecraft.commands.CommandException;
 import net.minecraft.commands.ICommand;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraft.world.level.WorldType;
-import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.world.level.level.storage.WorldInfo;
 
 public class CommandFiskHeroes extends CommandSH {
    public CommandFiskHeroes() {
@@ -88,7 +88,7 @@ public class CommandFiskHeroes extends CommandSH {
 
                   if (!HeroPackEngine.getMissingMarketplacePacks().isEmpty()) {
                      if (MinecraftServer.getServer().isDedicatedServer()) {
-                        BiConsumer<Component, ChatFormatting> warn = (c, color) -> sender.addChatMessage(
+                        BiConsumer<IChatComponent, EnumChatFormatting> warn = (c, color) -> sender.addChatMessage(
                            c.setChatStyle(c.getChatStyle().setColor(color))
                         );
 
@@ -96,19 +96,19 @@ public class CommandFiskHeroes extends CommandSH {
                            if (info.reason != null) {
                               warn.accept(
                                  new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace.reason", new Object[]{info.domain}),
-                                 ChatFormatting.RED
+                                 EnumChatFormatting.RED
                               );
-                              warn.accept(new TextComponent(info.reason), ChatFormatting.DARK_RED);
+                              warn.accept(new ChatComponentText(info.reason), EnumChatFormatting.DARK_RED);
                            } else {
                               warn.accept(
                                  new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace", new Object[]{info.domain}),
-                                 ChatFormatting.RED
+                                 EnumChatFormatting.RED
                               );
                            }
 
                            warn.accept(
                               new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace.prompt", new Object[]{info.domain}),
-                              ChatFormatting.RED
+                              EnumChatFormatting.RED
                            );
                         }
                      } else if (sender instanceof ServerPlayer) {
@@ -252,9 +252,9 @@ public class CommandFiskHeroes extends CommandSH {
                      this.remove(player, data, node, map);
                   }
 
-                  Component component;
+                  IChatComponent component;
                   if (node.getSuit() != null) {
-                     component = new TextComponent(node.getLocalizedName());
+                     component = new ChatComponentText(node.getLocalizedName());
                   } else {
                      component = node.getDisplayName();
                   }
@@ -435,27 +435,27 @@ public class CommandFiskHeroes extends CommandSH {
       }, CommandFiskHeroes.ArgType.RULESET),
       PRINT(CommandFiskHeroes.ValueType.ALL, (CommandFiskHeroes.IRuleOrAllExecutor)(command, sender, args, r) -> {
          if (r != null) {
-            Component key = new TextComponent(Rule.getNameFor(r));
-            Component value = new TextComponent(String.valueOf(RuleHandler.getGlobal().get(r)));
-            Component message = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
-            key.getChatStyle().setColor(ChatFormatting.GREEN);
-            value.getChatStyle().setColor(ChatFormatting.YELLOW);
-            message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
+            IChatComponent key = new ChatComponentText(Rule.getNameFor(r));
+            IChatComponent value = new ChatComponentText(String.valueOf(RuleHandler.getGlobal().get(r)));
+            IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
+            key.getChatStyle().setColor(EnumChatFormatting.GREEN);
+            value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+            message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
             sender.addChatMessage(message);
          } else {
-            Component message = new ChatComponentTranslation("commands.fiskheroes.rules.print.header", new Object[0]);
-            message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
+            IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.rules.print.header", new Object[0]);
+            message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
             sender.addChatMessage(message);
             List<Rule> rules = Lists.newArrayList(Rule.REGISTRY);
             rules.sort((o1, o2) -> o1.delegate.name().compareTo(o2.delegate.name()));
 
             for (Rule rule : rules) {
-               Component key = new TextComponent(Rule.getNameFor(rule));
-               Component value = new TextComponent(String.valueOf(RuleHandler.getGlobal().get(rule)));
-               Component var10 = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
-               key.getChatStyle().setColor(ChatFormatting.GREEN);
-               value.getChatStyle().setColor(ChatFormatting.YELLOW);
-               var10.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
+               IChatComponent key = new ChatComponentText(Rule.getNameFor(rule));
+               IChatComponent value = new ChatComponentText(String.valueOf(RuleHandler.getGlobal().get(rule)));
+               IChatComponent var10 = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
+               key.getChatStyle().setColor(EnumChatFormatting.GREEN);
+               value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+               var10.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
                sender.addChatMessage(var10);
             }
          }

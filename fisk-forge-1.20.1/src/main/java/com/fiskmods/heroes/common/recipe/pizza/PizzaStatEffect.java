@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.recipe.pizza;
 
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
-import net.minecraft.world.entity.LivingEntity;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.LivingEntity;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 import org.apache.commons.lang3.StringUtils;
 
@@ -50,6 +50,6 @@ public class PizzaStatEffect implements PizzaEffect {
          s = s + " (" + StringUtils.ticksToElapsedTime(i) + ")";
       }
 
-      return (this.effect.isNegative() ? ChatFormatting.RED : ChatFormatting.GRAY) + s;
+      return (this.effect.isNegative() ? EnumChatFormatting.RED : EnumChatFormatting.GRAY) + s;
    }
 }

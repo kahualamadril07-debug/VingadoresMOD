@@ -12,29 +12,29 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.TextComponent;
-import com.fiskmods.heroes.common.compat.Component;
+import net.minecraft.world.level.entity.player.Player;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 
 public class FabricatorNode implements Comparable<FabricatorNode> {
    private final String suitName;
-   public final Component description;
+   public final IChatComponent description;
    public final boolean hideUntilAvailable;
    public final boolean autoUnlock;
    public final boolean isLevelable;
    private final LinkedListMultimap<FabricatorCriteria, Condition> conditions;
    public final Set<String> requirements;
    private final int[] priceArray;
-   private Component displayName;
+   private IChatComponent displayName;
    private NodeIcon icon;
    private String name;
    private Hero suit;
 
    public FabricatorNode(
       String suit,
-      Component name,
-      Component desc,
+      IChatComponent name,
+      IChatComponent desc,
       NodeIcon nodeIcon,
       boolean hide,
       boolean unlock,
@@ -86,7 +86,7 @@ public class FabricatorNode implements Comparable<FabricatorNode> {
          }
 
          if (this.displayName == null) {
-            this.displayName = new TextComponent("Unnamed");
+            this.displayName = new ChatComponentText("Unnamed");
          }
       }
    }
@@ -99,7 +99,7 @@ public class FabricatorNode implements Comparable<FabricatorNode> {
       return this.suit;
    }
 
-   public Component getDisplayName() {
+   public IChatComponent getDisplayName() {
       return this.displayName;
    }
 
@@ -144,8 +144,8 @@ public class FabricatorNode implements Comparable<FabricatorNode> {
          LinkedListMultimap<FabricatorCriteria, Condition> criteria = LinkedListMultimap.create();
          Set<String> requirements = new TreeSet<>();
          String suit = null;
-         Component displayName = null;
-         Component desc = null;
+         IChatComponent displayName = null;
+         IChatComponent desc = null;
          NodeIcon icon = null;
          boolean hide = false;
          boolean unlock = false;

@@ -11,7 +11,7 @@ import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
 import javax.vecmath.Point3f;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class HeroEffectCape extends HeroEffectJS {

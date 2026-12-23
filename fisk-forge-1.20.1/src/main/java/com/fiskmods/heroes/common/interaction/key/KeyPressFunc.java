@@ -10,7 +10,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class KeyPressFunc extends KeyPressBase {
    public KeyPressFunc() {

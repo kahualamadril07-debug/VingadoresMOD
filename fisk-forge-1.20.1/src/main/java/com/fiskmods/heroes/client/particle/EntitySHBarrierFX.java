@@ -2,10 +2,10 @@ package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.fisktag.common.block.FTBlocks;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntitySHBarrierFX extends EntitySHTexturedFX {
    public EntitySHBarrierFX(Level world, double x, double y, double z) {

@@ -9,7 +9,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.util.Mth;

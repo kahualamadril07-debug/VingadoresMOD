@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.data.var;
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import java.util.Optional;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class DataVarScopeTimer extends DataVarInterp<Float> {
    public DataVarScopeTimer(Float defaultValue) {

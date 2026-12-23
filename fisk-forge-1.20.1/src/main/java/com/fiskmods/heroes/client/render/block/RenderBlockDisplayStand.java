@@ -11,10 +11,10 @@ import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.IBlockAccess;
 import org.lwjgl.opengl.GL11;
 
 public enum RenderBlockDisplayStand implements ISimpleBlockRenderingHandler {

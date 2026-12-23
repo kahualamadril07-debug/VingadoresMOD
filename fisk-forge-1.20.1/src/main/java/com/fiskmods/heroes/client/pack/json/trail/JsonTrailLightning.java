@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack.json.trail;
 
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class JsonTrailLightning extends JsonConstantContainer implements ITrailAspect {

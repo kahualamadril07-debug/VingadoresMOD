@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.particle;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 @SideOnly(Side.CLIENT)
 public abstract class EntitySHSmokeFX extends EntityFX {

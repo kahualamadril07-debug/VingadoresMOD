@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.List;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import org.lwjgl.opengl.GL11;
 
 public enum EffectForcefield implements Effect {

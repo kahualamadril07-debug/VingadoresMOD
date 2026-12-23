@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.gameboii;
 
 import com.fiskmods.gameboii.Cartridge;
 import java.io.File;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraftforge.common.DimensionManager;
 
 public class MCGameboiiSave extends GameboiiSave {

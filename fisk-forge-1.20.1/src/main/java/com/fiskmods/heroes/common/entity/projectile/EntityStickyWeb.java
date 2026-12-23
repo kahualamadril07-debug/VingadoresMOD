@@ -4,12 +4,12 @@ import com.fiskmods.heroes.common.data.SHEntityData;
 import com.fiskmods.heroes.common.network.MessageHookEntity;
 import com.fiskmods.heroes.util.Vectors;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEntity.IHookingEntity {
    public LivingEntity hitEntity;

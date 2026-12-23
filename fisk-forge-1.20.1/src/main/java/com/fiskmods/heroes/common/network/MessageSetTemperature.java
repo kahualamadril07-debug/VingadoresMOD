@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.util.TemperatureHelper;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class MessageSetTemperature extends AbstractMessage<MessageSetTemperature> {
    private int id;

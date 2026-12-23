@@ -14,14 +14,14 @@ import com.fiskmods.heroes.util.Griefing;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ItemHeatGun extends ItemUntextured {

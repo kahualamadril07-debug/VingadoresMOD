@@ -11,16 +11,16 @@ import net.minecraftforge.registries.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.FlyingMob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IEntityOwnable;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.monster.IMob;
+import net.minecraft.world.level.entity.EntityFlying;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.IEntityOwnable;
+import net.minecraft.world.level.entity.SharedMonsterAttributes;
+import net.minecraft.world.level.entity.monster.IMob;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityIllusionDrone extends FlyingMob implements IMob, IEntityOwnable, IEntityAdditionalSpawnData, INonBreathing {
    private final EntityContainer<LivingEntity> targetContainer = new EntityContainer(LivingEntity.class, this);

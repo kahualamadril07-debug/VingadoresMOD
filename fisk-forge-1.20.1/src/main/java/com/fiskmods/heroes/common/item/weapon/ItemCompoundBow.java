@@ -19,20 +19,20 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.SharedMonsterAttributes;
+import net.minecraft.world.level.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemBow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 @Interface(modid = "battlegear2", iface = "mods.battlegear2.api.IOffhandWield")
 public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
@@ -88,7 +88,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
 
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       if (isBroken(stack)) {
-         list.add(ChatFormatting.ITALIC + Language.translateToLocal("tooltip.bow.broken"));
+         list.add(EnumChatFormatting.ITALIC + Language.translateToLocal("tooltip.bow.broken"));
       }
    }
 

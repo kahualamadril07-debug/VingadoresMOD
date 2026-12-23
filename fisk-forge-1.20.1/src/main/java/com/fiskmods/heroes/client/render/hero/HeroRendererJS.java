@@ -35,14 +35,14 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 import javax.script.ScriptException;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.resources.language.IResourceManager;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.TextComponent;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
@@ -129,10 +129,10 @@ public class HeroRendererJS extends HeroRenderer {
    public void preRender(Entity entity, boolean hand) {
       if (this.caughtException != null) {
          if (this.warnTimer == 20) {
-            Component text1 = new TextComponent("Exception caught while executing Hero Renderer:");
-            Component text2 = new TextComponent(this.caughtException.getLocalizedMessage());
-            text1.getChatStyle().setColor(ChatFormatting.RED);
-            text2.getChatStyle().setColor(ChatFormatting.RED);
+            IChatComponent text1 = new ChatComponentText("Exception caught while executing Hero Renderer:");
+            IChatComponent text2 = new ChatComponentText(this.caughtException.getLocalizedMessage());
+            text1.getChatStyle().setColor(EnumChatFormatting.RED);
+            text2.getChatStyle().setColor(EnumChatFormatting.RED);
             this.mc.thePlayer.addChatComponentMessage(text1);
             this.mc.thePlayer.addChatComponentMessage(text2);
             this.caughtException.printStackTrace();

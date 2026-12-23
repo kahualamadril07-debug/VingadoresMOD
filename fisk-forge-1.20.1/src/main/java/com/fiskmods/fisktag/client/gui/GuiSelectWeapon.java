@@ -31,12 +31,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.client.Options;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.input.Mouse;
@@ -410,7 +410,7 @@ public class GuiSelectWeapon extends GuiScreen {
       public String getName() {
          HeroIteration iter;
          return this.stack != null && (iter = ItemHeroArmor.get(this.stack)) != null && !iter.isDefault()
-            ? this.name + ChatFormatting.DARK_GRAY + " (" + ChatFormatting.GRAY + iter.getLocalizedIterName() + ChatFormatting.DARK_GRAY + ")"
+            ? this.name + EnumChatFormatting.DARK_GRAY + " (" + EnumChatFormatting.GRAY + iter.getLocalizedIterName() + EnumChatFormatting.DARK_GRAY + ")"
             : this.name;
       }
 

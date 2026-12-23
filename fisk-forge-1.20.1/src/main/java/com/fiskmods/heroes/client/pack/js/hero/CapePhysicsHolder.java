@@ -8,7 +8,7 @@ import com.fiskmods.heroes.pack.accessor.entity.AccessorType;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.util.function.Function;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 @Accessor("JS Renderer Resources")
 public class CapePhysicsHolder extends TickableResource {

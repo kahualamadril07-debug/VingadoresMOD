@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.common.game.experience;
 
 import com.fiskmods.fisktag.common.game.setup.FTScoreObjective;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.scores.Score;
 
 public class ScoreboardExperience implements Experience {

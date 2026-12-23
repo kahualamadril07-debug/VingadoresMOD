@@ -4,10 +4,10 @@ import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.entity.IHeroTrackedEntity;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
 public class HeroTracker {

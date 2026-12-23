@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class KeyPressSentryMode extends KeyPressBase {
    public static final String KEY = "SENTRY_MODE";

@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public interface PizzaEffect {
    void execute(LivingEntity var1, Nutrition var2, int var3);

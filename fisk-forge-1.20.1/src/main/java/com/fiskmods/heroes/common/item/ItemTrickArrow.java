@@ -5,18 +5,18 @@ import com.fiskmods.heroes.common.book.widget.IItemListEntry;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemFood;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    public static final String NO_ENTITY = "NoEntity";
@@ -116,7 +116,7 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       getType(stack).addInformation(stack, player, list, flag);
       if (flag && stack.hasTagCompound() && stack.getTagCompound().getBoolean("NoEntity")) {
-         list.add(ChatFormatting.DARK_GRAY.toString() + ChatFormatting.ITALIC + Language.translateToLocal("tooltip.trickArrow.noEntity"));
+         list.add(EnumChatFormatting.DARK_GRAY.toString() + EnumChatFormatting.ITALIC + Language.translateToLocal("tooltip.trickArrow.noEntity"));
       }
    }
 

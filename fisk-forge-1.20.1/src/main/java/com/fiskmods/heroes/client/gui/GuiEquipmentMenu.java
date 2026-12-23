@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.input.Mouse;
@@ -137,7 +137,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
             x1 -= f * this.fontRendererObj.getStringWidth(s) - Mth.cos(angle) * 5.0F;
             y1 -= this.mc.fontRendererObj.FONT_HEIGHT / 2 - Mth.sin(angle) * 5.0F;
             if (index >= this.available.length || !this.available[index]) {
-               s = ChatFormatting.GRAY + ChatFormatting.ITALIC.toString() + s;
+               s = EnumChatFormatting.GRAY + EnumChatFormatting.ITALIC.toString() + s;
             }
 
             GL11.glPushMatrix();

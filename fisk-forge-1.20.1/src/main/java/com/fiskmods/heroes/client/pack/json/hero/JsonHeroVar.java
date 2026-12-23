@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.pack.json.hero;
 
 import com.fiskmods.heroes.pack.JSVarInterpreter;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 public class JsonHeroVar {

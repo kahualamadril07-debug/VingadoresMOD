@@ -5,7 +5,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class Conditionals {
    private Set<JsonHeroVar> conditionals;

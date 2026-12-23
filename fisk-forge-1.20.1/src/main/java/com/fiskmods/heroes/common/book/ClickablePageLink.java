@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.book;
 
 import com.fiskmods.heroes.client.gui.GuiSuperheroesBook;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class ClickablePageLink extends Clickable {
    private GuiSuperheroesBook parent;
@@ -10,7 +10,7 @@ public class ClickablePageLink extends Clickable {
    public ClickablePageLink(GuiSuperheroesBook book, String id) {
       this.parent = book;
       this.transferId = id;
-      this.setColor(book.book.getPageFromId(id) == null ? ChatFormatting.DARK_RED : ChatFormatting.BLUE);
+      this.setColor(book.book.getPageFromId(id) == null ? EnumChatFormatting.DARK_RED : EnumChatFormatting.BLUE);
    }
 
    @Override

@@ -17,8 +17,8 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.minecraft.client.resources.language.IResource;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResource;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class FskAnimation<T> implements IAnimation<T> {

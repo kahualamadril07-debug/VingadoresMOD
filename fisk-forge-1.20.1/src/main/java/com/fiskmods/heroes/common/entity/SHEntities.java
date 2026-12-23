@@ -36,9 +36,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EnumCreatureType;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.EnumCreatureType;
+import net.minecraft.world.level.level.biome.Biome;
 
 public class SHEntities {
    private static int nextID;

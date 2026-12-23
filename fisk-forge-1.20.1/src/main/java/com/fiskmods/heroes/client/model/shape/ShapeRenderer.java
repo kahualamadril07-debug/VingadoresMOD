@@ -7,7 +7,7 @@ import java.util.List;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.PositionTextureVertex;
 import net.minecraft.client.renderer.GLAllocation;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 

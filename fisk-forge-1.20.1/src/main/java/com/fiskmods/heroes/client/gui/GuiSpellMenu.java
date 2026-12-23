@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;
@@ -85,7 +85,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
       if (selected) {
          String s = value.spellType.getLocalizedName();
          if (flag) {
-            s = ChatFormatting.GRAY.toString() + ChatFormatting.STRIKETHROUGH + s;
+            s = EnumChatFormatting.GRAY.toString() + EnumChatFormatting.STRIKETHROUGH + s;
          }
 
          if (x1 < x) {
@@ -102,7 +102,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
       x1 = (int)((xPos - x) * 0.6F + x);
       y1 = (int)((yPos - y) * 0.6F + y);
       if (flag) {
-         String s = ChatFormatting.GRAY + StringUtils.ticksToElapsedTime(value.cooldown);
+         String s = EnumChatFormatting.GRAY + StringUtils.ticksToElapsedTime(value.cooldown);
          this.drawCenteredString(this.fontRendererObj, s, x1, y1 - this.fontRendererObj.FONT_HEIGHT / 2, -1);
       } else {
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

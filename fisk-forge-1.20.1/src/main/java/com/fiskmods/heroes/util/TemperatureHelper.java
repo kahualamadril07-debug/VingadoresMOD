@@ -12,11 +12,11 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.level.biome.Biome;
 
 public class TemperatureHelper {
    public static final float DEFAULT_BODY_TEMPERATURE = 36.0F;

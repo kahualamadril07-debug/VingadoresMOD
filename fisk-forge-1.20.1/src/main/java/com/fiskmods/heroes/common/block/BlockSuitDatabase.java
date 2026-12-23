@@ -7,12 +7,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ITileEntityProvider;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.TileEntity;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.level.Level;
 
 public class BlockSuitDatabase extends Block implements ITileEntityProvider {
    @SideOnly(Side.CLIENT)

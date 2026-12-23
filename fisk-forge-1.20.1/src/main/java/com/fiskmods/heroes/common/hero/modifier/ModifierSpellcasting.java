@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.spell.Spell;
 import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Mth;
 

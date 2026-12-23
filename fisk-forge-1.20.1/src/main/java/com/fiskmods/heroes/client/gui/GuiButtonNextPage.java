@@ -5,7 +5,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.Rectangle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)

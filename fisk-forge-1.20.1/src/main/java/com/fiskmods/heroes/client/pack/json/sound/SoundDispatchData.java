@@ -4,9 +4,9 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.network.Side;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class SoundDispatchData {
    public final SoundTrigger trigger;

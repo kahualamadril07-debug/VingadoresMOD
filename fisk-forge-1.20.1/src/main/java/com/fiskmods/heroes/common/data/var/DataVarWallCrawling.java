@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.data.var;
 
 import com.fiskmods.heroes.common.data.type.WallCrawling;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class DataVarWallCrawling extends DataVar<WallCrawling> {
    public DataVarWallCrawling() {

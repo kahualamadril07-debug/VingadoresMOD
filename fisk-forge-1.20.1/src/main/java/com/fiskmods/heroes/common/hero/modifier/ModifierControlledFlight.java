@@ -16,8 +16,8 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 

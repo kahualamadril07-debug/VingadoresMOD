@@ -42,21 +42,21 @@ import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderManager;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;
@@ -222,7 +222,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             int left = (page.pageNumber == currPage1 ? x + 16 : x + 146) + (isChapter ? 15 : 0);
             int top = isChapter ? y + 45 : y + 25;
             if (!StringUtils.isNullOrEmpty(header[0])) {
-               String s = ChatFormatting.BOLD + this.formatText(header[0]);
+               String s = EnumChatFormatting.BOLD + this.formatText(header[0]);
                this.fontRendererObj.drawString(s, left + 58 - this.fontRendererObj.getStringWidth(s) / 2, top, 0);
                top += 15;
                if (!StringUtils.isNullOrEmpty(header[1])) {
@@ -235,7 +235,7 @@ public class GuiSuperheroesBook extends GuiScreen {
 
             int pageWidth = isChapter ? (int)(this.book.getPageWidth() / 1.5F) - 20 : this.book.getPageWidth();
             int pageHeight = 180 + Math.min(top - y, -29) - top + y;
-            List<ChatFormatting> lineColors = new ArrayList<>();
+            List<EnumChatFormatting> lineColors = new ArrayList<>();
             List<Rectangle> widgetBounds = new ArrayList<>();
             if (!isChapter) {
                if (page instanceof PageCharacter) {
@@ -247,7 +247,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                         List<ItemStack> equipment = hero.getEquipmentStacks();
                         int i = 0;
                         if (hero.getVersion() != null) {
-                           String s = ChatFormatting.ITALIC + I18n.format(hero.getVersion(), new Object[0]);
+                           String s = EnumChatFormatting.ITALIC + I18n.format(hero.getVersion(), new Object[0]);
                            this.fontRendererObj.drawString(s, left + 58 - this.fontRendererObj.getStringWidth(s) / 2, y + 15, 0);
                         }
 
@@ -354,7 +354,7 @@ public class GuiSuperheroesBook extends GuiScreen {
 
                                  if (d > 0.0) {
                                     list.add(
-                                       ChatFormatting.BLUE
+                                       EnumChatFormatting.BLUE
                                           + I18n.format(
                                              "attribute.modifier.plus." + op,
                                              new Object[]{
@@ -366,7 +366,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                                  } else if (d < 0.0) {
                                     d *= -1.0;
                                     list.add(
-                                       ChatFormatting.RED
+                                       EnumChatFormatting.RED
                                           + I18n.format(
                                              "attribute.modifier.take." + op,
                                              new Object[]{
@@ -382,7 +382,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                         for (String s : list) {
                            boolean flag = false;
 
-                           for (ChatFormatting format : ChatFormatting.values()) {
+                           for (EnumChatFormatting format : EnumChatFormatting.values()) {
                               if (s.startsWith(format.toString())) {
                                  s = s.substring(2);
                                  lineColors.add(format);
@@ -392,7 +392,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                            }
 
                            if (!flag) {
-                              lineColors.add(ChatFormatting.RESET);
+                              lineColors.add(EnumChatFormatting.RESET);
                            }
 
                            page.text = page.text + s + "\n";
@@ -524,12 +524,12 @@ public class GuiSuperheroesBook extends GuiScreen {
                this.updateWidgetBounds(left, top, pageWidth, page.widgets, widgetBounds);
                this.drawParsedText(text, left, top, pageWidth, widgetBounds, page.clickables, lineColors);
             } else {
-               String s2 = ChatFormatting.BOLD + I18n.format("book.metahumanLog.chapter", new Object[]{this.book.chapters.indexOf(page) + 1});
+               String s2 = EnumChatFormatting.BOLD + I18n.format("book.metahumanLog.chapter", new Object[]{this.book.chapters.indexOf(page) + 1});
                this.fontRendererObj.drawString(s2, left, top, 0);
                GL11.glPushMatrix();
                GL11.glTranslatef(left, top + 20, 0.0F);
                GL11.glScalef(1.5F, 1.5F, 1.5F);
-               this.fontRendererObj.drawSplitString(ChatFormatting.BOLD + text, 0, 0, pageWidth, 0);
+               this.fontRendererObj.drawSplitString(EnumChatFormatting.BOLD + text, 0, 0, pageWidth, 0);
                GL11.glPopMatrix();
                this.updateWidgetBounds(left, top, pageWidth, page.widgets, widgetBounds);
             }
@@ -636,7 +636,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                            SHRenderHooks.renderItemIntoGUI(rect.x - pos.x + 1, rect.y - (top + widget.y) + 1, stack);
                            String transferId = this.getPageForItem(stack);
                            if (this.book.getPageFromId(transferId) != null) {
-                              page.clickables.add(new ClickablePageLink(this, transferId).setBounds(rect).setColor(ChatFormatting.BLUE));
+                              page.clickables.add(new ClickablePageLink(this, transferId).setBounds(rect).setColor(EnumChatFormatting.BLUE));
                            }
 
                            if (rect.contains(mouseX, mouseY)) {
@@ -815,9 +815,9 @@ public class GuiSuperheroesBook extends GuiScreen {
                String s = page.getSummaryTitle();
                if (!StringUtils.isNullOrEmpty(s)) {
                   hoverText.add(
-                     ChatFormatting.GRAY
+                     EnumChatFormatting.GRAY
                         + I18n.format(
-                           "gui.metahuman_log.bookmark.page.long", new Object[]{ChatFormatting.WHITE + s + ChatFormatting.GRAY, page.pageNumber}
+                           "gui.metahuman_log.bookmark.page.long", new Object[]{EnumChatFormatting.WHITE + s + EnumChatFormatting.GRAY, page.pageNumber}
                         )
                   );
                }
@@ -883,13 +883,13 @@ public class GuiSuperheroesBook extends GuiScreen {
    }
 
    public void drawParsedText(
-      String text, int left, int top, int pageWidth, List<Rectangle> widgetBounds, List<Clickable> clickables, List<ChatFormatting> lineColors
+      String text, int left, int top, int pageWidth, List<Rectangle> widgetBounds, List<Clickable> clickables, List<EnumChatFormatting> lineColors
    ) {
       String newText = text;
       String linkStart = "<link=";
       String linkEnd = "</link>";
       Map<Integer[], String> links = new HashMap<>();
-      Map<Integer[], ChatFormatting> colors = new HashMap<>();
+      Map<Integer[], EnumChatFormatting> colors = new HashMap<>();
 
       while (newText.contains(linkStart) && newText.contains(linkEnd)) {
          int index = newText.indexOf(linkStart);
@@ -897,7 +897,7 @@ public class GuiSuperheroesBook extends GuiScreen {
          int endIndex = index;
          int totalIndex = index;
          int indexColorStart = -1;
-         ChatFormatting color = null;
+         EnumChatFormatting color = null;
          String transferId = "";
 
          for (int i = index + linkStart.length(); i < newText.length(); i++) {
@@ -908,7 +908,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                if (indexColorStart >= 0) {
                   String colorName = newText.substring(indexColorStart + 3, i);
 
-                  for (ChatFormatting format : ChatFormatting.values()) {
+                  for (EnumChatFormatting format : EnumChatFormatting.values()) {
                      if (format.name().equals(colorName)) {
                         color = format;
                         break;
@@ -1005,7 +1005,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             if (endIndex - startIndex > 0) {
                Clickable clickable = map.get(e.getKey());
                if (clickable == null) {
-                  ChatFormatting color = colors.get(e.getKey());
+                  EnumChatFormatting color = colors.get(e.getKey());
                   clickable = new ClickablePageLink(this, e.getValue());
                   if (color != null) {
                      clickable.setColor(color);
@@ -1027,7 +1027,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                line1 = line.substring(0, startIndex)
                   + clickable.color
                   + line.substring(startIndex, endIndex)
-                  + ChatFormatting.RESET
+                  + EnumChatFormatting.RESET
                   + line.substring(endIndex);
             }
          }

@@ -11,7 +11,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
 import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class ModifierShadowDome extends Modifier {

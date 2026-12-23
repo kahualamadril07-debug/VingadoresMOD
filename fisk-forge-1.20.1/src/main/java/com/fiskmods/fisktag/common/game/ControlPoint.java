@@ -24,18 +24,18 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.util.ChunkPos;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.world.level.level.Level;
 
 public class ControlPoint implements IDispatchContext {
    private final Map<UUID, ControlPoint.Entry> players = new HashMap<>();
    private final List<Integer> playerIds = new ArrayList<>();
-   public final ChunkPos coords;
+   public final ChunkCoordinates coords;
    public final ObjectiveLocation.ObjectiveType type;
    public final ControlPointInfo info;
    public final int index;
@@ -47,7 +47,7 @@ public class ControlPoint implements IDispatchContext {
    private boolean needsInit;
    private boolean isValid = true;
 
-   public ControlPoint(ChunkPos coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
+   public ControlPoint(ChunkCoordinates coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
       this.coords = coords;
       this.type = type;
       this.info = info;
@@ -56,7 +56,7 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public ControlPoint(CompoundTag nbt, int index) {
-      this.coords = new ChunkPos(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
+      this.coords = new ChunkCoordinates(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
       this.type = ObjectiveLocation.ObjectiveType.fromOrdinal(nbt.getByte("Type"));
       this.info = new ControlPointInfo(nbt.getCompoundTag("Info"));
       this.index = index;
@@ -69,7 +69,7 @@ public class ControlPoint implements IDispatchContext {
 
    public ControlPoint(ByteBuf buf) {
       this(
-         new ChunkPos(buf.readInt(), buf.readInt(), buf.readInt()),
+         new ChunkCoordinates(buf.readInt(), buf.readInt(), buf.readInt()),
          ObjectiveLocation.ObjectiveType.fromOrdinal(buf.readByte()),
          new ControlPointInfo(buf),
          buf.readByte() & 255

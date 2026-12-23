@@ -2,9 +2,9 @@ package com.fiskmods.heroes.common.equipment;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.level.Level;
 
 public class EquipmentThrowable extends Equipment {
    private final BiFunction<Level, LivingEntity, Entity> constructor;

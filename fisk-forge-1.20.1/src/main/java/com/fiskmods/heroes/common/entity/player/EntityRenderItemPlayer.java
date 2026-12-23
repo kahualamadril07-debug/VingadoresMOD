@@ -10,7 +10,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.EntityOtherPlayerMP;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 @SideOnly(Side.CLIENT)
 public class EntityRenderItemPlayer extends EntityOtherPlayerMP implements IHeroTrackedEntity, DisplayEntity {

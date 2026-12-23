@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.heroes.common.damage.DamageProfile;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.level.Level;
 
 public class EntityImpactWeb extends AbstractEntityWeb {
    public EntityImpactWeb(Level world) {

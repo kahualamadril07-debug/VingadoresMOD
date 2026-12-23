@@ -8,25 +8,25 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskSimpleRegistry;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public abstract class BulletModifier extends FiskRegistryEntry<BulletModifier> {
    public static final FiskSimpleRegistry<BulletModifier> REGISTRY = new FiskSimpleRegistry<>("fiskheroes", null);
-   public static final BulletModifier TUTRIDIUM = new BulletModifierEffect(ChatFormatting.DARK_AQUA, StatEffect.TUTRIDIUM_POISON, 80, 0);
-   public static final BulletModifier ETERNIUM = new BulletModifierEffect(ChatFormatting.LIGHT_PURPLE, StatEffect.ETERNIUM_WEAKNESS, 80, 0);
-   public static final BulletModifier EXPLODE = new BulletModifierExplode(ChatFormatting.DARK_BLUE);
-   public static final BulletModifier DENSE = new BulletModifierDense(ChatFormatting.GOLD);
-   public static final BulletModifier CRUDE = new BulletModifierCrude(ChatFormatting.WHITE);
-   public static final BulletModifier STABILIZING = new BulletModifierStabilizing(ChatFormatting.GREEN);
-   public static final BulletModifier PIERCING = new BulletModifierPiercing(ChatFormatting.AQUA);
-   public static final BulletModifier PENETRATING = new BulletModifierPenetrating(ChatFormatting.DARK_PURPLE);
-   public static final BulletModifier COUNTER_INTUITIVE = new BulletModifierCounterIntuitive(ChatFormatting.AQUA);
-   public final ChatFormatting color;
+   public static final BulletModifier TUTRIDIUM = new BulletModifierEffect(EnumChatFormatting.DARK_AQUA, StatEffect.TUTRIDIUM_POISON, 80, 0);
+   public static final BulletModifier ETERNIUM = new BulletModifierEffect(EnumChatFormatting.LIGHT_PURPLE, StatEffect.ETERNIUM_WEAKNESS, 80, 0);
+   public static final BulletModifier EXPLODE = new BulletModifierExplode(EnumChatFormatting.DARK_BLUE);
+   public static final BulletModifier DENSE = new BulletModifierDense(EnumChatFormatting.GOLD);
+   public static final BulletModifier CRUDE = new BulletModifierCrude(EnumChatFormatting.WHITE);
+   public static final BulletModifier STABILIZING = new BulletModifierStabilizing(EnumChatFormatting.GREEN);
+   public static final BulletModifier PIERCING = new BulletModifierPiercing(EnumChatFormatting.AQUA);
+   public static final BulletModifier PENETRATING = new BulletModifierPenetrating(EnumChatFormatting.DARK_PURPLE);
+   public static final BulletModifier COUNTER_INTUITIVE = new BulletModifierCounterIntuitive(EnumChatFormatting.AQUA);
+   public final EnumChatFormatting color;
 
    public static void register(String key, BulletModifier value) {
       REGISTRY.putObject(key, value);
@@ -40,7 +40,7 @@ public abstract class BulletModifier extends FiskRegistryEntry<BulletModifier> {
       return REGISTRY.getNameForObject(value);
    }
 
-   public BulletModifier(ChatFormatting color) {
+   public BulletModifier(EnumChatFormatting color) {
       this.color = color;
    }
 

@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.hero.modifier;
 
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class ModifierIcon {
    public final Predicate<Entity> predicate;

@@ -7,19 +7,19 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockContainer;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.TileEntity;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public class BlockDisplayHologram extends BlockContainer {
    @SideOnly(Side.CLIENT)
@@ -76,7 +76,7 @@ public class BlockDisplayHologram extends BlockContainer {
             if (!tile.isOwner(player)) {
                player.addChatMessage(
                   new ChatComponentTranslation("message.displayStand.notOwner", new Object[0])
-                     .setChatStyle(new Style().setColor(ChatFormatting.RED))
+                     .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
                );
                return;
             }

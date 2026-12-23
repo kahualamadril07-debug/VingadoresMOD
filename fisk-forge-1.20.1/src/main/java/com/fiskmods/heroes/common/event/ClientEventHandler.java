@@ -46,15 +46,15 @@ import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.TileEntity;
 import net.minecraft.world.level.block.entity.TileEntitySign;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.GuiScreenEvent.InitGuiEvent.Post;
 import net.minecraftforge.client.event.TextureStitchEvent.Pre;
@@ -69,7 +69,7 @@ public enum ClientEventHandler {
 
    private Minecraft mc = Minecraft.getMinecraft();
    private WeakHashMap<Level, Set<ShadowDome>> shadows = new WeakHashMap<>();
-   private List<Component> messageQueue = new ArrayList<>();
+   private List<IChatComponent> messageQueue = new ArrayList<>();
    private float prevMouseSensitivity = -1.0F;
 
    ClientEventHandler() {
@@ -106,7 +106,7 @@ public enum ClientEventHandler {
       this.messageQueue.clear();
    }
 
-   public void addMessage(Component component) {
+   public void addMessage(IChatComponent component) {
       this.messageQueue.add(component);
    }
 
@@ -192,7 +192,7 @@ public enum ClientEventHandler {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (!b.enabled && b.isMouseOver() && b instanceof GuiHeroPackButton) {
                SHReflection.drawHoveringText(
-                  event.gui, Arrays.asList(ChatFormatting.RED + I18n.format("gui.heropacks.disabled", new Object[0])), event.mouseX, event.mouseY
+                  event.gui, Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.heropacks.disabled", new Object[0])), event.mouseX, event.mouseY
                );
             }
          }
@@ -203,7 +203,7 @@ public enum ClientEventHandler {
                   event.gui,
                   Arrays.asList(
                      I18n.format("gui.fisk_server.button.line1", new Object[0]),
-                     ChatFormatting.YELLOW + I18n.format("gui.fisk_server.button.line2", new Object[0])
+                     EnumChatFormatting.YELLOW + I18n.format("gui.fisk_server.button.line2", new Object[0])
                   ),
                   event.mouseX,
                   event.mouseY
@@ -307,10 +307,10 @@ public enum ClientEventHandler {
                if (stack != null && (iter = ItemHeroArmor.get(stack)) != null && (n = iter.hero.getIterations().size()) > 1) {
                   event.toolTip
                      .add(
-                        ChatFormatting.DARK_AQUA
-                           + ChatFormatting.ITALIC.toString()
+                        EnumChatFormatting.DARK_AQUA
+                           + EnumChatFormatting.ITALIC.toString()
                            + I18n.format("tooltip.suit.cycleAlt", new Object[0])
-                           + ChatFormatting.AQUA
+                           + EnumChatFormatting.AQUA
                            + String.format(" (%s/%s)", iter.getId() + 2, n)
                      );
                }
@@ -320,7 +320,7 @@ public enum ClientEventHandler {
          }
 
          if (!ItemHeroArmor.isSurvival(event.itemStack)) {
-            event.toolTip.add(ChatFormatting.RED + I18n.format("tooltip.suit.creative", new Object[0]));
+            event.toolTip.add(EnumChatFormatting.RED + I18n.format("tooltip.suit.creative", new Object[0]));
          }
       }
    }

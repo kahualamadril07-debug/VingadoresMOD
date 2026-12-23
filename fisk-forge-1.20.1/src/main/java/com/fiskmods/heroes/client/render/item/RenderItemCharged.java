@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.item.ITachyonCharged;
 import com.fiskmods.heroes.common.item.ItemSubatomicBattery;
 import com.fiskmods.heroes.common.item.ItemTachyonDevice;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;

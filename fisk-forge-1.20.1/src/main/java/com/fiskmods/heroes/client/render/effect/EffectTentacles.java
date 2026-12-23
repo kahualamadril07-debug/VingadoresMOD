@@ -22,11 +22,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import javax.vecmath.Point3f;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 

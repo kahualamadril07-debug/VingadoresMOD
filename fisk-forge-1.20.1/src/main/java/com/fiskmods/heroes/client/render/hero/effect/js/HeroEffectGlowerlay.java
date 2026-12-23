@@ -10,7 +10,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class HeroEffectGlowerlay extends AbstractHeroEffectOverlay {

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class AnimationBehavior {
    public static final AnimationBehavior BEHAVIOR_DEFAULT = builder().create();

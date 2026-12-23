@@ -11,7 +11,7 @@ import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 @Accessor("JS Renderer Resources")

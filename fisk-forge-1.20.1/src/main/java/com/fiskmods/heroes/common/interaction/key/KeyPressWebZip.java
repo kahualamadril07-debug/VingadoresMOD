@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class KeyPressWebZip extends KeyPressBase {
    public static final String KEY = "WEB_ZIP";

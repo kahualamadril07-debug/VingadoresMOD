@@ -4,7 +4,7 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.entity.EntityTentacle;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 @Accessor
 public class JSTentacle extends JSEntityGeneric {

@@ -32,8 +32,8 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Util;
 import net.minecraft.util.Util.EnumOS;
 import org.apache.logging.log4j.LogManager;
@@ -202,9 +202,9 @@ public class GuiScreenHeroPacks extends GuiScreen {
                HeroPackEngine.logWarnings(mc.thePlayer::addChatMessage, false, false);
             }
          } else if (!HeroPackEngine.getWarnings().isEmpty()) {
-            Component line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error.startup", new Object[]{HeroPackEngine.getWarnings().size()});
-            Component line2 = new ChatComponentTranslation("commands.fiskheroes.reload.error.debug", new Object[0]);
-            line2.getChatStyle().setColor(ChatFormatting.YELLOW);
+            IChatComponent line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error.startup", new Object[]{HeroPackEngine.getWarnings().size()});
+            IChatComponent line2 = new ChatComponentTranslation("commands.fiskheroes.reload.error.debug", new Object[0]);
+            line2.getChatStyle().setColor(EnumChatFormatting.YELLOW);
             ClientEventHandler.INSTANCE.addMessage(line1);
             ClientEventHandler.INSTANCE.addMessage(line2);
          }
@@ -285,8 +285,8 @@ public class GuiScreenHeroPacks extends GuiScreen {
       } else if (this.marketplaceButton.isMouseOver()) {
          if (this.marketplace == null || this.marketplaceException != null) {
             List<String> list = new ArrayList<>();
-            list.add(ChatFormatting.RED + I18n.format("gui.heropacks.marketplace.error.button.line1", new Object[0]));
-            list.add(ChatFormatting.GRAY + I18n.format("gui.heropacks.marketplace.error.button.line2", new Object[0]));
+            list.add(EnumChatFormatting.RED + I18n.format("gui.heropacks.marketplace.error.button.line1", new Object[0]));
+            list.add(EnumChatFormatting.GRAY + I18n.format("gui.heropacks.marketplace.error.button.line2", new Object[0]));
             list.add("");
             if (this.marketplaceException != null) {
                list.addAll(this.fontRendererObj.listFormattedStringToWidth(this.marketplaceException.getMessage(), 300));
@@ -298,7 +298,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
          } else if (this.marketplaceButton.enabled) {
             this.drawHoveringText(
                Arrays.asList(
-                  ChatFormatting.YELLOW + I18n.format("gui.heropacks.marketplace.title", new Object[0]),
+                  EnumChatFormatting.YELLOW + I18n.format("gui.heropacks.marketplace.title", new Object[0]),
                   I18n.format("gui.heropacks.marketplace.button.line1", new Object[0]),
                   I18n.format("gui.heropacks.marketplace.button.line2", new Object[0])
                ),
@@ -309,7 +309,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
          }
       } else if (this.doneButton.isMouseOver() && !this.doneButton.enabled) {
          this.drawHoveringText(
-            Collections.singletonList(ChatFormatting.RED + I18n.format("gui.heropacks.duplicates", new Object[0])),
+            Collections.singletonList(EnumChatFormatting.RED + I18n.format("gui.heropacks.duplicates", new Object[0])),
             mouseX,
             mouseY,
             this.fontRendererObj
@@ -318,14 +318,14 @@ public class GuiScreenHeroPacks extends GuiScreen {
 
       if (this.hoveredDomain != null) {
          this.drawHoveringText(
-            Arrays.asList(ChatFormatting.RED + I18n.format("gui.heropacks.duplicates.hover", new Object[0]), this.hoveredDomain),
+            Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.heropacks.duplicates.hover", new Object[0]), this.hoveredDomain),
             mouseX,
             mouseY,
             this.fontRendererObj
          );
       } else if (this.marketplaceInfo) {
          this.drawHoveringText(
-            Collections.singletonList(ChatFormatting.YELLOW + I18n.format("gui.heropacks.marketplace.info", new Object[0])),
+            Collections.singletonList(EnumChatFormatting.YELLOW + I18n.format("gui.heropacks.marketplace.info", new Object[0])),
             mouseX,
             mouseY,
             this.fontRendererObj

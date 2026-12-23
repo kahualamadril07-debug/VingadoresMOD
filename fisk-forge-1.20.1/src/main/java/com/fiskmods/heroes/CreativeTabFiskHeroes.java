@@ -17,7 +17,7 @@ import java.util.Map.Entry;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class CreativeTabFiskHeroes extends CreativeModeTab {
    public static PackReference filter;
@@ -33,7 +33,7 @@ public class CreativeTabFiskHeroes extends CreativeModeTab {
    @SideOnly(Side.CLIENT)
    public String getTranslatedTabLabel() {
       return filter != null
-         ? String.format("%s %s(%s/%s)", filter.name, ChatFormatting.DARK_BLUE, filter.getPageNumber(), HeroPackLoader.INSTANCE.getVisiblePacks())
+         ? String.format("%s %s(%s/%s)", filter.name, EnumChatFormatting.DARK_BLUE, filter.getPageNumber(), HeroPackLoader.INSTANCE.getVisiblePacks())
          : super.getTranslatedTabLabel() + (HeroPackLoader.INSTANCE.getVisiblePacks() > 1 ? ".all" : "");
    }
 

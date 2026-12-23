@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.shield;
 
 import com.fiskmods.heroes.client.sound.SHSounds;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class DefaultShieldInfo implements ShieldInfo {

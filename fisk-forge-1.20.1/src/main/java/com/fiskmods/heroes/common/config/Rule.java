@@ -8,8 +8,8 @@ import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
 import java.util.function.BiFunction;
 import com.fiskmods.heroes.common.command.CommandBase;
 import com.fiskmods.heroes.common.compat.ICommandSender;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.util.Mth;
 
 public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<Entity, Hero, T> {

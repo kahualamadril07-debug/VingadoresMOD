@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.locale.Language;
 import net.minecraftforge.common.MinecraftForge;
@@ -42,7 +42,7 @@ public class PizzaTeleportEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return ChatFormatting.LIGHT_PURPLE
+      return EnumChatFormatting.LIGHT_PURPLE
          + Language.translateToLocalFormatted("tooltip.pizza.effects.teleport", new Object[]{ItemStack.field_111284_a.format(this.range * (1 + amplified))});
    }
 

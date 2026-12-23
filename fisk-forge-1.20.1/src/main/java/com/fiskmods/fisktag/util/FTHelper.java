@@ -19,18 +19,18 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.protocol.game.S02PacketChat;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.damagesource.DamageSource;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraft.world.level.WorldSettings.GameType;
 
 public class FTHelper {
@@ -109,7 +109,7 @@ public class FTHelper {
       FiskTagSession.get(world).ifPresent(t -> t.stopTournament(world));
    }
 
-   public static void setPlayerPos(Player player, ChunkPos coords) {
+   public static void setPlayerPos(Player player, ChunkCoordinates coords) {
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;
          playermp.playerNetServerHandler
@@ -122,7 +122,7 @@ public class FTHelper {
    }
 
    public static void setPlayerOnMap(Player player, FTMap map) {
-      ChunkPos coords = new ChunkPos(FTMapData.get(player.worldObj).mapCoords);
+      ChunkCoordinates coords = new ChunkCoordinates(FTMapData.get(player.worldObj).mapCoords);
       coords.posY = coords.posY + map.getRoofHeight();
       setPlayerPos(player, coords);
    }
@@ -176,7 +176,7 @@ public class FTHelper {
       return Vars.RELOAD_TIMER.get(entity) > 0.0F || Vars.SCOPING.get(entity) || entity instanceof Player && ((Player)entity).isUsingItem();
    }
 
-   public static void broadcastChatMessage(Level world, Component message) {
+   public static void broadcastChatMessage(Level world, IChatComponent message) {
       MinecraftServer.getServer().addChatMessage(message);
       MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayersInDimension(new S02PacketChat(message, true), world.provider.dimensionId);
    }

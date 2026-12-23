@@ -4,8 +4,8 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.MapGenBase;
+import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.level.levelgen.MapGenBase;
 
 public class MapGenMoonCrater extends MapGenBase {
    public MapGenMoonCrater() {

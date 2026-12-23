@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -75,7 +75,7 @@ public class HudElementMessages extends HudElement {
                }
 
                if (this.messages.size() > 0) {
-                  as[0] = as[0] + String.format("%s%s (1/%d)", ChatFormatting.GRAY, ChatFormatting.ITALIC, this.messages.size() + 1);
+                  as[0] = as[0] + String.format("%s%s (1/%d)", EnumChatFormatting.GRAY, EnumChatFormatting.ITALIC, this.messages.size() + 1);
                }
 
                HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.fontRendererObj, as[0], x, y, -1);

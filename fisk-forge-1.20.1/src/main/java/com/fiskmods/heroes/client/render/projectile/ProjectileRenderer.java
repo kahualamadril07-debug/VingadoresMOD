@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.projectile;
 import com.fiskmods.heroes.common.Matrix;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public interface ProjectileRenderer {

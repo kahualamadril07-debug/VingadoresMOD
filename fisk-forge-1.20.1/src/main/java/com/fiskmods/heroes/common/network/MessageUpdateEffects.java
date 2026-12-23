@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class MessageUpdateEffects extends AbstractMessage<MessageUpdateEffects> {
    private int id;

@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PizzaHealEffect implements PizzaEffect {
@@ -24,7 +24,7 @@ public class PizzaHealEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return ChatFormatting.GREEN
+      return EnumChatFormatting.GREEN
          + Language.translateToLocalFormatted("tooltip.pizza.effects.heal", new Object[]{ItemStack.field_111284_a.format(this.amount * (1 + amplified))});
    }
 }

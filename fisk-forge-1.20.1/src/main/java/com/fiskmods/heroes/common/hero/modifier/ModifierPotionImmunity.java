@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.locale.Language;
 

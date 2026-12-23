@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.arrow;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;

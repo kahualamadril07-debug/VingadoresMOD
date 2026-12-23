@@ -16,8 +16,8 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.world.entity.Entity;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 

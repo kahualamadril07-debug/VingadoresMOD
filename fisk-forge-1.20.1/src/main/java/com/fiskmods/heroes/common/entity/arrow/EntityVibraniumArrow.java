@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.entity.projectile.IPiercingProjectile;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.level.Level;
 
 public class EntityVibraniumArrow extends EntityTrickArrow implements IPiercingProjectile {
    public EntityVibraniumArrow(Level world) {

@@ -7,10 +7,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public class BlockSCEternium extends Block {
    public BlockSCEternium() {

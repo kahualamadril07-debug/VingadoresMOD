@@ -21,12 +21,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class Gamemode {
    public static final Map<String, Gamemode> REGISTRY = new HashMap<>();
@@ -78,7 +78,7 @@ public class Gamemode {
       return true;
    }
 
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPos coords, FTMap map) {
+   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
    }
 
    public FiskTagMatch.Result onUpdateMatch(ServerFiskTagMatch match, Level world, int redScore, int blueScore) {

@@ -1,6 +1,6 @@
 package com.fiskmods.bookapi.component.text;
 
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.xml.sax.Attributes;
 
 public class TextLink extends TextString {
@@ -12,7 +12,7 @@ public class TextLink extends TextString {
 
    @Override
    public String getContent() {
-      return ChatFormatting.BLUE + super.getContent();
+      return EnumChatFormatting.BLUE + super.getContent();
    }
 
    @Override

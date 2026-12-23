@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.spell.Spell;
 import com.fiskmods.heroes.common.spell.SpellSet;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class MessageTriggerSpell extends AbstractMessage<MessageTriggerSpell> {
    private int id;

@@ -36,14 +36,14 @@ import mods.battlegear2.api.core.IBattlePlayer;
 import mods.battlegear2.api.core.InventoryPlayerBattle;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemArmor;
@@ -51,12 +51,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.damagesource.DamageSource;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.locale.Language;
 import org.apache.commons.lang3.StringUtils;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ISpecialArmor;
 import com.fiskmods.heroes.common.compat.ISpecialArmor.ArmorProperties;
 
@@ -199,11 +199,11 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
          int i = s.indexOf("/");
          if (i != -1) {
             String name = s.substring(i + 1);
-            list.add(ChatFormatting.WHITE + name);
+            list.add(EnumChatFormatting.WHITE + name);
          }
 
          if (iter.hasName()) {
-            list.add((iter.isVanity() ? ChatFormatting.YELLOW : ChatFormatting.DARK_AQUA) + iter.getLocalizedIterName());
+            list.add((iter.isVanity() ? EnumChatFormatting.YELLOW : EnumChatFormatting.DARK_AQUA) + iter.getLocalizedIterName());
          }
 
          if (pack != null && pack.watermark != null) {
@@ -217,9 +217,9 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
          }
 
          if (isSurvival(stack) && !FabricatorData.get(player).isUnlocked(iter.hero)) {
-            list.add(ChatFormatting.RED + I18n.format("tooltip.suit.locked", new Object[0]));
+            list.add(EnumChatFormatting.RED + I18n.format("tooltip.suit.locked", new Object[0]));
             if (advanced) {
-               list.add(ChatFormatting.DARK_GRAY + iter.getName());
+               list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
             }
 
             if (stack.isItemEnchanted()) {
@@ -232,7 +232,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
 
                for (ItemStack weapon : weapons) {
                   if (weapon != null) {
-                     list.add(ChatFormatting.DARK_GREEN + StringUtils.stripControlCodes(weapon.getDisplayName()));
+                     list.add(EnumChatFormatting.DARK_GREEN + StringUtils.stripControlCodes(weapon.getDisplayName()));
                   }
                }
             }
@@ -244,7 +244,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
 
                list.add(I18n.format("tooltip.suit.fullSet", new Object[0]));
                if (advanced) {
-                  list.add(ChatFormatting.DARK_GRAY + iter.getName());
+                  list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
                }
 
                Set<Power> powers = iter.hero.getPowers();
@@ -252,7 +252,7 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                   list.add("");
                }
 
-               powers.stream().sorted().forEach(t -> list.add(ChatFormatting.GREEN + t.getLocalizedName()));
+               powers.stream().sorted().forEach(t -> list.add(EnumChatFormatting.GREEN + t.getLocalizedName()));
                boolean flag1 = true;
                AugmentContainer upgrades = getUpgrades(stack);
                AugmentSet set = iter.hero.getAugmentSet();
@@ -262,13 +262,13 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                   double d = a.value();
                   double d0 = d;
                   if (d != 0.0) {
-                     ChatFormatting c = ChatFormatting.BLUE;
+                     EnumChatFormatting c = EnumChatFormatting.BLUE;
                      int op = a.operator();
                      i = op != 1 && op != 2 ? 1 : 100;
                      d *= i;
                      if (d < 0.0) {
                         d *= -1.0;
-                        c = ChatFormatting.RED;
+                        c = EnumChatFormatting.RED;
                      }
 
                      if (flag1) {
@@ -277,14 +277,14 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                         if (isCore) {
                            if (isCore = GuiScreen.isCtrlKeyDown()) {
                               list.add(
-                                 ChatFormatting.GOLD
-                                    + ChatFormatting.ITALIC.toString()
+                                 EnumChatFormatting.GOLD
+                                    + EnumChatFormatting.ITALIC.toString()
                                     + I18n.format("tooltip.suit.augmented" + (set != null && set.isMaxed(upgrades) ? ".max" : ""), new Object[0])
                               );
                            } else {
                               list.add(
-                                 ChatFormatting.DARK_GRAY
-                                    + ChatFormatting.ITALIC.toString()
+                                 EnumChatFormatting.DARK_GRAY
+                                    + EnumChatFormatting.ITALIC.toString()
                                     + I18n.format("tooltip.suit.augmentInfo", new Object[0])
                               );
                            }
@@ -296,15 +296,15 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                         double d1 = a.diff() * i;
                         d -= d1 * Math.signum(d0);
                         if (d < 0.0) {
-                           c = ChatFormatting.RED;
+                           c = EnumChatFormatting.RED;
                         }
 
-                        var25 = ChatFormatting.DARK_GRAY
+                        var25 = EnumChatFormatting.DARK_GRAY
                            + String.format(
                               "(%s) %s",
-                              ChatFormatting.GOLD
+                              EnumChatFormatting.GOLD
                                  + I18n.format("attribute.modifier.plus." + op, new Object[]{ItemStack.field_111284_a.format(d1), ""}).trim()
-                                 + ChatFormatting.DARK_GRAY,
+                                 + EnumChatFormatting.DARK_GRAY,
                               c + var25
                            );
                      }
@@ -327,16 +327,16 @@ public class ItemHeroArmor extends ItemArmor implements ISpecialArmor, ITachyonC
                }
             } else {
                if (advanced) {
-                  list.add(ChatFormatting.DARK_GRAY + iter.getName());
+                  list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
                }
 
-               list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suit.statInfo", new Object[0]));
+               list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suit.statInfo", new Object[0]));
             }
          } else if (advanced) {
-            list.add(ChatFormatting.DARK_GRAY + iter.getName());
+            list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
          }
       } else if (advanced) {
-         list.add(ChatFormatting.DARK_GRAY + (stack.hasTagCompound() ? stack.getTagCompound().getString("HeroType") : null));
+         list.add(EnumChatFormatting.DARK_GRAY + (stack.hasTagCompound() ? stack.getTagCompound().getString("HeroType") : null));
       }
    }
 

@@ -6,11 +6,11 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.commands.IEntitySelector;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityEarthquake extends AbstractEntityCastEffect {
    private DamageProfile damageProfile = DamageProfiles.EARTHQUAKE;

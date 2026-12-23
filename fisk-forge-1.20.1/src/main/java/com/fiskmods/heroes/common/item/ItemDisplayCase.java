@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.AABB;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public class ItemDisplayCase extends ItemUntextured {
@@ -31,10 +31,10 @@ public class ItemDisplayCase extends ItemUntextured {
    private String format(List list, BlockStack stack, String s) {
       if (stack != null && stack.block.getMaterial() != Material.air) {
          list.add(
-            ChatFormatting.DARK_GRAY
+            EnumChatFormatting.DARK_GRAY
                + Language.translateToLocalFormatted(
                   "tooltip.displayCase." + s,
-                  new Object[]{ChatFormatting.GRAY + new ItemStack(stack.block, 1, stack.metadata).getDisplayName() + ChatFormatting.DARK_GRAY}
+                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1, stack.metadata).getDisplayName() + EnumChatFormatting.DARK_GRAY}
                )
          );
       }

@@ -1,11 +1,11 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraftforge.common.MinecraftForge;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;

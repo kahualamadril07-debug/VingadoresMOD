@@ -7,7 +7,7 @@ import com.fiskmods.heroes.pack.js.JSScript;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class Cooldown {
    public final Cooldown.Toggle toggle;

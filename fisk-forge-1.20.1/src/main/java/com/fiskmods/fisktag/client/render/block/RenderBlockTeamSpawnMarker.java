@@ -8,9 +8,9 @@ import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockDirectional;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.IBlockAccess;
 import org.lwjgl.opengl.GL11;
 
 public enum RenderBlockTeamSpawnMarker implements ISimpleBlockRenderingHandler {

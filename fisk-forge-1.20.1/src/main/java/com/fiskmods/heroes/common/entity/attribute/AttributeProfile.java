@@ -13,7 +13,7 @@ import com.google.common.collect.Ordering;
 import com.google.common.collect.TreeMultimap;
 import java.util.Collection;
 import java.util.Iterator;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class AttributeProfile implements IAttributeProfile {

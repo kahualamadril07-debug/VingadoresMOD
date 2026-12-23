@@ -10,7 +10,7 @@ import io.netty.buffer.Unpooled;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public enum SFXType {
    DWARF_STAR_EXPLODE(DwarfStarExplosion::executeClient),

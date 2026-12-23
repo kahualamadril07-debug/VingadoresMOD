@@ -3,8 +3,8 @@ package com.fiskmods.heroes.common.data.var;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class DataVarMaskOpen extends DataVar<Boolean> {
    public DataVarMaskOpen(Boolean defaultVal) {

@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.world.sfx.SmokeExplosion;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntitySmokeBombArrow extends EntityTrickArrow {
    public EntitySmokeBombArrow(Level world) {

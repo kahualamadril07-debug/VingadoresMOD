@@ -2,7 +2,7 @@ package com.fiskmods.fisktag;
 
 import com.fiskmods.heroes.util.FiskServerUtils;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class FTBroadcastData {
    private final FTPlayerData.PlayerState state;

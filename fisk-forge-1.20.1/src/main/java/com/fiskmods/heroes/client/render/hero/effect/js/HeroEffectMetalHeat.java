@@ -6,7 +6,7 @@ import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class HeroEffectMetalHeat extends AbstractHeroEffectOverlay {

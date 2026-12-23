@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.common.weapon.projectile;
 import com.fiskmods.fisktag.common.projectile.behavior.ProjectileBehaviorFT;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.weapon.ProjectileEntry;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public interface FTProjectileBeamType {

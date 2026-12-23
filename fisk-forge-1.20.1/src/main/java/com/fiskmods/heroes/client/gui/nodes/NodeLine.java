@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.fabricator.FabricatorData;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import javax.vecmath.Point2f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 

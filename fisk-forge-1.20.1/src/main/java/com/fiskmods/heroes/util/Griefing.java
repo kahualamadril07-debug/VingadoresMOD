@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.config.GriefRules;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public interface Griefing {
    int ICEL = 1;

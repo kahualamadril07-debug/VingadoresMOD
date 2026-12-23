@@ -4,8 +4,8 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public interface DataPredicate extends BiPredicate<LivingEntity, HeroIteration> {
    default DataPredicate and(Predicate<? super LivingEntity> p) {

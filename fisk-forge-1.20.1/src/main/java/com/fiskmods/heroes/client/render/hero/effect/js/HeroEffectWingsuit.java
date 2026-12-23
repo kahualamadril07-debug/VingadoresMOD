@@ -11,8 +11,8 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.Vectors;
 import javax.vecmath.Point3f;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.world.entity.Entity;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import net.minecraft.world.level.entity.Entity;
 
 public class HeroEffectWingsuit extends HeroEffectJS {
    public final MultiTexture texture = MultiTexture.undefined();

@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.IAttribute;
-import net.minecraft.world.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.ai.attributes.Attribute;
+import net.minecraft.world.level.entity.ai.attributes.AttributeInstance;
 
 public enum ArmorAttribute implements IAttribute {
    DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),

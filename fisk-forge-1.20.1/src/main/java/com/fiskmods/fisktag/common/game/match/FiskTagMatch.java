@@ -15,11 +15,11 @@ import com.fiskmods.fisktag.schematic.SchematicAgent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public abstract class FiskTagMatch {
    protected final ScoreTally score = new TrackedScoreTally();

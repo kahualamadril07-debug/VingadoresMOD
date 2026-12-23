@@ -20,8 +20,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import java.util.function.Function;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 

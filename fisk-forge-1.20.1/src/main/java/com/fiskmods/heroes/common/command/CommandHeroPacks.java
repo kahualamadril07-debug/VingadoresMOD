@@ -29,10 +29,10 @@ import net.minecraft.commands.CommandException;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public class CommandHeroPacks extends CommandSH {
    public CommandHeroPacks() {
@@ -48,7 +48,7 @@ public class CommandHeroPacks extends CommandSH {
    private void processCommandUnsafe(ICommandSender sender, String[] args) {
       if (sender == MinecraftServer.getServer() && args.length == 2 && "license".equals(args[0])) {
          if (!"agree".equals(args[1]) && !"deny".equals(args[1])) {
-            sender.addChatMessage(new TextComponent("/heropacks license <agree|deny>"));
+            sender.addChatMessage(new ChatComponentText("/heropacks license <agree|deny>"));
          } else {
             ((ServerMarketplaceHandler)FiskHeroes.proxy.getMarketplaceHandler()).respond("agree".equals(args[1]));
          }
@@ -70,16 +70,16 @@ public class CommandHeroPacks extends CommandSH {
                   feedback(sender, "commands.heropacks.list.header", list.size());
 
                   for (PackReference ref : list) {
-                     Component domain = style(ref.domain, ref.marketplace ? ChatFormatting.GOLD : ChatFormatting.YELLOW);
-                     Component name = style(ref.name, ChatFormatting.WHITE);
-                     Component c = style(
+                     IChatComponent domain = style(ref.domain, ref.marketplace ? EnumChatFormatting.GOLD : EnumChatFormatting.YELLOW);
+                     IChatComponent name = style(ref.name, EnumChatFormatting.WHITE);
+                     IChatComponent c = style(
                         new ChatComponentTranslation("commands.heropacks.list.entry", new Object[]{domain, name}),
-                        t -> t.setColor(ChatFormatting.GRAY)
+                        t -> t.setColor(EnumChatFormatting.GRAY)
                      );
                      if (ref.marketplace) {
                         c = style(
                            new ChatComponentTranslation("commands.heropacks.list.entry.marketplace", new Object[]{c}),
-                           t -> t.setColor(ChatFormatting.GOLD)
+                           t -> t.setColor(EnumChatFormatting.GOLD)
                         );
                      }
 
@@ -93,8 +93,8 @@ public class CommandHeroPacks extends CommandSH {
                      for (String domain : added) {
                         sender.addChatMessage(
                            style(
-                              new ChatComponentTranslation("commands.heropacks.list.reload.entry", new Object[]{style(domain, ChatFormatting.GOLD)}),
-                              t -> t.setColor(ChatFormatting.GRAY)
+                              new ChatComponentTranslation("commands.heropacks.list.reload.entry", new Object[]{style(domain, EnumChatFormatting.GOLD)}),
+                              t -> t.setColor(EnumChatFormatting.GRAY)
                            )
                         );
                      }
@@ -117,12 +117,12 @@ public class CommandHeroPacks extends CommandSH {
 
                            for (MarketplacePack pack : packs) {
                               CFMod mod = pack.getMod();
-                              Component domainx = style(pack.domain, ChatFormatting.GOLD);
-                              Component namex = style(mod.name, ChatFormatting.WHITE);
+                              IChatComponent domainx = style(pack.domain, EnumChatFormatting.GOLD);
+                              IChatComponent namex = style(mod.name, EnumChatFormatting.WHITE);
                               sender.addChatMessage(
                                  style(
                                     new ChatComponentTranslation("commands.heropacks.list.entry", new Object[]{domainx, namex}),
-                                    t -> t.setColor(ChatFormatting.GRAY)
+                                    t -> t.setColor(EnumChatFormatting.GRAY)
                                  )
                               );
                            }
@@ -141,21 +141,21 @@ public class CommandHeroPacks extends CommandSH {
                         pack -> {
                            CFMod mod = pack.getMod();
                            CFFile file = mod.latestFile().getOrQueryNow();
-                           Component separator = style("------------------------------------", ChatFormatting.GRAY);
+                           IChatComponent separator = style("------------------------------------", EnumChatFormatting.GRAY);
                            sender.addChatMessage(separator);
                            sender.addChatMessage(
                               style(
                                  new ChatComponentTranslation(
                                     "commands.heropacks.marketplace.query.domain.success.title",
                                     new Object[]{
-                                       style(mod.name, t -> t.setColor(ChatFormatting.GOLD).setBold(true)),
-                                       style(pack.domain, ChatFormatting.WHITE)
+                                       style(mod.name, t -> t.setColor(EnumChatFormatting.GOLD).setBold(true)),
+                                       style(pack.domain, EnumChatFormatting.WHITE)
                                     }
                                  ),
-                                 t -> t.setColor(ChatFormatting.GRAY)
+                                 t -> t.setColor(EnumChatFormatting.GRAY)
                               )
                            );
-                           sender.addChatMessage(style(new TextComponent(mod.summary), t -> t.setItalic(true)));
+                           sender.addChatMessage(style(new ChatComponentText(mod.summary), t -> t.setItalic(true)));
                            List<Pair<String, String>> list = new ArrayList<>();
                            list.add(Pair.of("author", mod.authors[0].name));
                            list.add(Pair.of("downloads", SHFormatHelper.formatNumber(mod.downloadCount)));
@@ -168,9 +168,9 @@ public class CommandHeroPacks extends CommandSH {
                                  style(
                                     new ChatComponentTranslation(
                                        "commands.heropacks.marketplace.query.domain.success." + p.getKey(),
-                                       new Object[]{ChatFormatting.RESET + p.getValue()}
+                                       new Object[]{EnumChatFormatting.RESET + p.getValue()}
                                     ),
-                                    t -> t.setColor(ChatFormatting.GRAY)
+                                    t -> t.setColor(EnumChatFormatting.GRAY)
                                  )
                               );
                            }
@@ -268,7 +268,7 @@ public class CommandHeroPacks extends CommandSH {
                                           sender.addChatMessage(
                                              style(
                                                 new ChatComponentTranslation("commands.heropacks.marketplace.update.check.noUpdates.all", new Object[0]),
-                                                t -> t.setColor(ChatFormatting.YELLOW)
+                                                t -> t.setColor(EnumChatFormatting.YELLOW)
                                              )
                                           );
                                        } else {
@@ -282,12 +282,12 @@ public class CommandHeroPacks extends CommandSH {
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.success.all.entry",
                                                       new Object[]{
-                                                         style(pack.domain, ChatFormatting.GOLD),
-                                                         style(installationx.displayName, ChatFormatting.WHITE),
-                                                         style(file.displayName, ChatFormatting.WHITE)
+                                                         style(pack.domain, EnumChatFormatting.GOLD),
+                                                         style(installationx.displayName, EnumChatFormatting.WHITE),
+                                                         style(file.displayName, EnumChatFormatting.WHITE)
                                                       }
                                                    ),
-                                                   t -> t.setColor(ChatFormatting.GRAY)
+                                                   t -> t.setColor(EnumChatFormatting.GRAY)
                                                 )
                                              );
                                           }
@@ -311,7 +311,7 @@ public class CommandHeroPacks extends CommandSH {
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.noUpdates", new Object[]{pack.domain}
                                                    ),
-                                                   t -> t.setColor(ChatFormatting.YELLOW)
+                                                   t -> t.setColor(EnumChatFormatting.YELLOW)
                                                 )
                                              );
                                           } else {
@@ -321,11 +321,11 @@ public class CommandHeroPacks extends CommandSH {
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.success.entry",
                                                       new Object[]{
-                                                         style(installation.displayName, ChatFormatting.GOLD),
-                                                         style(file.displayName, ChatFormatting.GOLD)
+                                                         style(installation.displayName, EnumChatFormatting.GOLD),
+                                                         style(file.displayName, EnumChatFormatting.GOLD)
                                                       }
                                                    ),
-                                                   t -> t.setColor(ChatFormatting.GRAY)
+                                                   t -> t.setColor(EnumChatFormatting.GRAY)
                                                 )
                                              );
                                           }
@@ -369,7 +369,7 @@ public class CommandHeroPacks extends CommandSH {
                                           sender.addChatMessage(
                                              style(
                                                 new ChatComponentTranslation("commands.heropacks.marketplace.update.download.noUpdates.all", new Object[0]),
-                                                t -> t.setColor(ChatFormatting.YELLOW)
+                                                t -> t.setColor(EnumChatFormatting.YELLOW)
                                              )
                                           );
                                        } else {
@@ -388,9 +388,9 @@ public class CommandHeroPacks extends CommandSH {
                                                    Pair.of(
                                                       "commands.heropacks.marketplace.update.download.success.all.entry",
                                                       new Object[]{
-                                                         style(pack.domain, ChatFormatting.GOLD),
-                                                         style(installationx.displayName, ChatFormatting.WHITE),
-                                                         style(file.displayName, ChatFormatting.WHITE)
+                                                         style(pack.domain, EnumChatFormatting.GOLD),
+                                                         style(installationx.displayName, EnumChatFormatting.WHITE),
+                                                         style(file.displayName, EnumChatFormatting.WHITE)
                                                       }
                                                    )
                                                 );
@@ -406,7 +406,7 @@ public class CommandHeroPacks extends CommandSH {
                                              marketplace.save();
                                              this.feedbackAll(sender, "commands.heropacks.marketplace.update.download.success.all", list.size());
                                              list.forEach(
-                                                p -> this.feedbackAll(sender, t -> t.setColor(ChatFormatting.GRAY), p.getKey(), p.getValue())
+                                                p -> this.feedbackAll(sender, t -> t.setColor(EnumChatFormatting.GRAY), p.getKey(), p.getValue())
                                              );
                                           }
                                        }
@@ -429,7 +429,7 @@ public class CommandHeroPacks extends CommandSH {
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.download.noUpdates", new Object[]{pack.domain}
                                                    ),
-                                                   t -> t.setColor(ChatFormatting.YELLOW)
+                                                   t -> t.setColor(EnumChatFormatting.YELLOW)
                                                 )
                                              );
                                           } else {

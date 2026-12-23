@@ -5,12 +5,12 @@ import com.fiskmods.heroes.common.entity.EntityTentacle;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityHanging;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.IProjectile;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.EntityHanging;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.IProjectile;
+import net.minecraft.world.level.entity.item.EntityItem;
+import net.minecraft.world.level.entity.projectile.EntityArrow;
 
 public class Grabbables {
    public static final Grabbables ALL = new Grabbables(true, true, true, true);

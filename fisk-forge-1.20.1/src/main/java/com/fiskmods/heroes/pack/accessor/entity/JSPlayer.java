@@ -3,9 +3,9 @@ package com.fiskmods.heroes.pack.accessor.entity;
 import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.JSControlPoint;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 
 @Accessor
 public class JSPlayer extends JSEntityLiving {
@@ -106,7 +106,7 @@ public class JSPlayer extends JSEntityLiving {
    @Accessor.ParamNames("obj")
    @Accessor.Desc("Prints any string of text to this player's chat.")
    public void addChatMessage(Object obj) {
-      this.player.addChatMessage(new TextComponent(String.valueOf(obj)));
+      this.player.addChatMessage(new ChatComponentText(String.valueOf(obj)));
    }
 
    private static class Null extends JSPlayer {

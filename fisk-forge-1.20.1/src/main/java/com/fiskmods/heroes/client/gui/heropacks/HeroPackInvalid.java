@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.gui.heropacks;
 
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import java.io.File;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class HeroPackInvalid extends AbstractHeroPackInfo {
    public HeroPackInvalid(File file) {
@@ -21,7 +21,7 @@ public class HeroPackInvalid extends AbstractHeroPackInfo {
 
    @Override
    public String getDescription() {
-      return ChatFormatting.RED + "Unable to read HeroPack";
+      return EnumChatFormatting.RED + "Unable to read HeroPack";
    }
 
    @Override

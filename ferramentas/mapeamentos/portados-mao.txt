@@ -65,3 +65,5 @@ com/fiskmods/heroes/util/Raytrace.java
 com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
 com/fiskmods/heroes/common/compat/
+com/fiskmods/heroes/client/compat/Tessellator.java
+com/fiskmods/heroes/client/compat/WorldRenderer.java

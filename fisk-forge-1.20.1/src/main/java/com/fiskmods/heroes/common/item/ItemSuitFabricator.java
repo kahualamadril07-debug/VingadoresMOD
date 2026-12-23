@@ -2,12 +2,12 @@ package com.fiskmods.heroes.common.item;
 
 import com.fiskmods.heroes.common.block.BlockSuitFabricator;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class ItemSuitFabricator extends BlockItem {

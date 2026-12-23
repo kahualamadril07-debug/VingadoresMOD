@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class KeyPressShapeShiftReset extends KeyPressBase {
    public static final String KEY = "SHAPE_SHIFT_RESET";

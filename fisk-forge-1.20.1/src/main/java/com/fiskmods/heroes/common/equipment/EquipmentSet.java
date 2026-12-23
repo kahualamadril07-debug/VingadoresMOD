@@ -16,7 +16,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.function.Function;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
 
 public class EquipmentSet extends ArrayList<Equipment> implements IPowerProperty<EquipmentSet> {

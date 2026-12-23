@@ -3,8 +3,8 @@ package com.fiskmods.heroes.pack.accessor;
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.world.structure.StructureType;
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.level.biome.Biome;
 
 @Accessor
 public class JSLocation {

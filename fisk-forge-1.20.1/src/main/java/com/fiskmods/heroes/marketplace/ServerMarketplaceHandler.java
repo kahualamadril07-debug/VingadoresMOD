@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 
 public class ServerMarketplaceHandler extends MarketplaceHandler {
    private final AtomicReference<MarketplaceLicense.LicenseCallback> licenseReference = new AtomicReference<>();
@@ -108,16 +108,16 @@ public class ServerMarketplaceHandler extends MarketplaceHandler {
 
                MinecraftServer server = MinecraftServer.getServer();
                if (server != null) {
-                  server.addChatMessage(new TextComponent("To install " + t.fileName + ", you must first agree to its license as follows:"));
-                  server.addChatMessage(new TextComponent(""));
+                  server.addChatMessage(new ChatComponentText("To install " + t.fileName + ", you must first agree to its license as follows:"));
+                  server.addChatMessage(new ChatComponentText(""));
 
                   for (String line : t.text.split("\n")) {
-                     server.addChatMessage(new TextComponent("    " + line));
+                     server.addChatMessage(new ChatComponentText("    " + line));
                   }
 
-                  server.addChatMessage(new TextComponent(""));
-                  server.addChatMessage(new TextComponent("To agree to or deny these terms, please use:"));
-                  server.addChatMessage(new TextComponent("/heropacks license <agree|deny>"));
+                  server.addChatMessage(new ChatComponentText(""));
+                  server.addChatMessage(new ChatComponentText("To agree to or deny these terms, please use:"));
+                  server.addChatMessage(new ChatComponentText("/heropacks license <agree|deny>"));
                }
             });
          } finally {

@@ -7,8 +7,8 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.function.TriConsumer;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.resources.ResourceLocation;
 
 public class DataVarInterp<T> extends DataVar<T> {

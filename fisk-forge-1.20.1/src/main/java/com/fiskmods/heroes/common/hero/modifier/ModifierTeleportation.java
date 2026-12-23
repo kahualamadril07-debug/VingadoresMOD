@@ -10,12 +10,12 @@ import com.fiskmods.heroes.common.world.TeleporterMoon;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.server.level.ServerLevel;
 
 public class ModifierTeleportation extends Modifier {
@@ -48,7 +48,7 @@ public class ModifierTeleportation extends Modifier {
                      ServerPlayer playerMP = (ServerPlayer)entity;
                      if (entity.dimension == ModDimensions.MOON_ID) {
                         ServerLevel world = playerMP.mcServer.worldServerForDimension(0);
-                        ChunkPos spawn = playerMP.getBedLocation(0);
+                        ChunkCoordinates spawn = playerMP.getBedLocation(0);
                         if (spawn != null) {
                            spawn = Player.verifyRespawnCoordinates(world, spawn, true);
                         }

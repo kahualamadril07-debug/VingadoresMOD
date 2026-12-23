@@ -13,8 +13,8 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.OpenGlHelper;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Inventory;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.player.Inventory;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
@@ -80,11 +80,11 @@ public class GuiDisplayHologram extends GuiContainer {
       List<String> list = new ArrayList<>();
       list.add(I18n.format("gui.display_hologram." + title, new Object[0]));
       if (state) {
-         list.add("  " + ChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
-         list.add("> " + ChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
+         list.add("  " + EnumChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
+         list.add("> " + EnumChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
       } else {
-         list.add("> " + ChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
-         list.add("  " + ChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
+         list.add("> " + EnumChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
+         list.add("  " + EnumChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
       }
 
       return list;

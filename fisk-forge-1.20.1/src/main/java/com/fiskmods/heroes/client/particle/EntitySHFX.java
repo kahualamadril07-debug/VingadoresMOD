@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.particle;
 
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntitySHFX extends EntityFX {
    protected EntitySHFX(Level world, double x, double y, double z) {

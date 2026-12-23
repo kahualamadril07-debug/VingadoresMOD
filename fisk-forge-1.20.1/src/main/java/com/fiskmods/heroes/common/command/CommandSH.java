@@ -10,11 +10,11 @@ import net.minecraft.commands.CommandException;
 import net.minecraft.commands.ICommand;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public abstract class CommandSH extends CommandBase {
    public static final int PERM_NONE = 0;
@@ -52,7 +52,7 @@ public abstract class CommandSH extends CommandBase {
       feedbackAll(sender, this, translationKey, arguments);
    }
 
-   public void feedbackAll(ICommandSender sender, Consumer<Style> style, String translationKey, Object... arguments) {
+   public void feedbackAll(ICommandSender sender, Consumer<ChatStyle> style, String translationKey, Object... arguments) {
       feedbackAll(sender, this, style, translationKey, arguments);
    }
 
@@ -70,21 +70,21 @@ public abstract class CommandSH extends CommandBase {
       }
    }
 
-   public static Component style(Component c, Consumer<Style> style) {
+   public static IChatComponent style(IChatComponent c, Consumer<ChatStyle> style) {
       style.accept(c.getChatStyle());
       return c;
    }
 
-   public static Component style(String text, Consumer<Style> style) {
-      return style(new TextComponent(text), style);
+   public static IChatComponent style(String text, Consumer<ChatStyle> style) {
+      return style(new ChatComponentText(text), style);
    }
 
-   public static Component style(String text, ChatFormatting color) {
-      return style(new TextComponent(text), t -> t.setColor(color));
+   public static IChatComponent style(String text, EnumChatFormatting color) {
+      return style(new ChatComponentText(text), t -> t.setColor(color));
    }
 
-   public static void error(ICommandSender sender, Component c) {
-      sender.addChatMessage(style(c, t -> t.setColor(ChatFormatting.RED)));
+   public static void error(ICommandSender sender, IChatComponent c) {
+      sender.addChatMessage(style(c, t -> t.setColor(EnumChatFormatting.RED)));
    }
 
    public static void error(ICommandSender sender, String translationKey, Object... arguments) {
@@ -99,12 +99,12 @@ public abstract class CommandSH extends CommandBase {
       notifyOperators(sender, command, 0, translationKey, arguments);
    }
 
-   public static void feedbackAll(ICommandSender sender, ICommand command, Consumer<Style> style, String translationKey, Object... arguments) {
+   public static void feedbackAll(ICommandSender sender, ICommand command, Consumer<ChatStyle> style, String translationKey, Object... arguments) {
       notifyOperators(sender, command, 1, translationKey, arguments);
       sender.addChatMessage(style(new ChatComponentTranslation(translationKey, arguments), style));
    }
 
    public static void handleException(ICommandSender sender, Exception e) {
-      sender.addChatMessage(style(e.getMessage(), ChatFormatting.RED));
+      sender.addChatMessage(style(e.getMessage(), EnumChatFormatting.RED));
    }
 }

@@ -16,9 +16,9 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 
 public class EquipmentRapidWebs extends Equipment implements IWebGadget {
    private final IWebGadget.WebFunc constructor;

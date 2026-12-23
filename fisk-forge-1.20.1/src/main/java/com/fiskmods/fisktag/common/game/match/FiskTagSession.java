@@ -14,12 +14,12 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.fisktag.util.ScoreboardHelper;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import java.util.Optional;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class FiskTagSession {
    private Tournament tournament;

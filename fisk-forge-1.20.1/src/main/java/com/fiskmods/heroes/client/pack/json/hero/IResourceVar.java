@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.pack.json.hero;
 
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 

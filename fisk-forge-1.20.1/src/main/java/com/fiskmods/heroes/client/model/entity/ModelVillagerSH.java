@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.ModelVillager;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.EntityVillager;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.animal.EntityVillager;
 
 @SideOnly(Side.CLIENT)
 public class ModelVillagerSH extends ModelVillager {

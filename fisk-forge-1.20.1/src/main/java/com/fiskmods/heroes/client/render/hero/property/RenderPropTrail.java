@@ -16,9 +16,9 @@ import com.google.gson.stream.JsonToken;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.resources.language.IResourceManager;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public class RenderPropTrail extends HeroRenderProp {

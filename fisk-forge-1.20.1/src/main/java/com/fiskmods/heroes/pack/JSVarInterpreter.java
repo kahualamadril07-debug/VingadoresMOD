@@ -7,7 +7,7 @@ import com.fiskmods.heroes.pack.js.JSScript;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class JSVarInterpreter {
    private static final List<JSVarInterpreter> INTERPRETERS = new ArrayList<>();

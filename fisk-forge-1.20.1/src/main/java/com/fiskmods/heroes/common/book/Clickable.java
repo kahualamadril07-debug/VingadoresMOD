@@ -4,11 +4,11 @@ import com.google.common.collect.Lists;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public abstract class Clickable {
    public List<Rectangle> bounds = new ArrayList<>();
-   public ChatFormatting color = ChatFormatting.BLACK;
+   public EnumChatFormatting color = EnumChatFormatting.BLACK;
 
    public Clickable() {
    }
@@ -18,7 +18,7 @@ public abstract class Clickable {
       return this;
    }
 
-   public Clickable setColor(ChatFormatting format) {
+   public Clickable setColor(EnumChatFormatting format) {
       this.color = format;
       return this;
    }

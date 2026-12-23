@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.block;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.IBlockAccess;
 
 public abstract class BlockCompressedSH extends Block {
    public BlockCompressedSH() {

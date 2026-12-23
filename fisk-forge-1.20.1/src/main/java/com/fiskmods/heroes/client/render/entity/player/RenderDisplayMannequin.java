@@ -11,9 +11,9 @@ import net.minecraft.client.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.BlockItem;
@@ -23,7 +23,7 @@ import net.minecraft.nbt.NBTUtil;
 import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.ScoreObjective;
 import net.minecraft.world.scores.Scoreboard;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -297,7 +297,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
 
    protected void rotateCorpse(EntityDisplayStandBaseClient entity, float f, float f1, float partialTicks) {
       GL11.glRotatef(180.0F - f1, 0.0F, 1.0F, 0.0F);
-      String s = ChatFormatting.getTextWithoutFormattingCodes(entity.getCommandSenderName());
+      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getCommandSenderName());
       if ((s.equals("Dinnerbone") || s.equals("Grumm")) && (!(entity instanceof Player) || !entity.getHideCape())) {
          GL11.glTranslatef(0.0F, entity.height + 0.1F, 0.0F);
          GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);

@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.book.Book;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.locale.Language;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ItemCactusJournal extends ItemMetahumanLog {
    public static final String TAG_ENTRIES = "Entries";

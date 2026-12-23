@@ -8,14 +8,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class ItemPizza extends BlockItem implements IAnimatedItem {
    public static final String TAG_PIZZA = "Pizza";

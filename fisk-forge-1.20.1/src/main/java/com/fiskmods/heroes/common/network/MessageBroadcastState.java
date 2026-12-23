@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.data.type.PlayerSize;
 import com.fiskmods.heroes.util.TemperatureHelper;
 import io.netty.buffer.ByteBuf;
 import java.util.Collections;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class MessageBroadcastState extends MessageSyncBase<MessageBroadcastState> {
    private int id;

@@ -5,9 +5,9 @@ import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 
 @Accessor("JS Renderer Resources")
 public class IconHolder extends ResourceHolder<IIcon[]> {

@@ -36,7 +36,7 @@ import com.fiskmods.heroes.pack.accessor.entity.JSPlayer;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.common.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.eventhandler.Event.Result;
@@ -55,14 +55,14 @@ import java.util.Random;
 import java.util.Map.Entry;
 import net.minecraft.crash.CrashReport;
 import net.minecraft.crash.CrashReportCategory;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemFood;
 import net.minecraft.world.item.ItemStack;
@@ -72,16 +72,16 @@ import com.fiskmods.heroes.common.compat.AchievementList;
 import net.minecraft.world.level.block.entity.TileEntityChest;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ReportedException;
 import net.minecraft.world.level.ChunkCoordIntPair;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import net.minecraft.world.level.WorldType;
-import net.minecraft.world.level.chunk.storage.ExtendedBlockStorage;
-import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.world.level.level.chunk.storage.ExtendedBlockStorage;
+import net.minecraft.world.level.level.storage.WorldInfo;
 import net.minecraftforge.common.util.FakePlayer;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -318,7 +318,7 @@ public enum CommonEventHandler {
          if (!(player instanceof ServerPlayer) || ((ServerPlayer)player).playerNetServerHandler != null) {
             player.addChatMessage(
                new ChatComponentTranslation("message.eternium.needTutridium." + (1 + player.getRNG().nextInt(4)), new Object[0])
-                  .setChatStyle(new Style().setColor(ChatFormatting.RED))
+                  .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
             );
          }
 

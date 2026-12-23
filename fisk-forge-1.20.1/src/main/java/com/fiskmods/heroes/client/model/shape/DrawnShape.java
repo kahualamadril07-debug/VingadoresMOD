@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.model.shape;
 
 import net.minecraft.client.model.PositionTextureVertex;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.phys.Vec3;
 
 public class DrawnShape {

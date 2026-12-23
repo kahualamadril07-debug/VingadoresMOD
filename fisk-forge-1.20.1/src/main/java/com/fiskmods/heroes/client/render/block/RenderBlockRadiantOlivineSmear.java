@@ -6,9 +6,9 @@ import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.BlockGetter;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.IBlockAccess;
 
 public enum RenderBlockRadiantOlivineSmear implements ISimpleBlockRenderingHandler {
    INSTANCE;

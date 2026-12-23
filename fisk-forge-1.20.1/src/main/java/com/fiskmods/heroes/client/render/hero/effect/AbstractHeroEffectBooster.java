@@ -14,10 +14,10 @@ import java.io.IOException;
 import java.util.function.BiConsumer;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.resources.language.IResourceManager;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 
 public abstract class AbstractHeroEffectBooster extends HeroEffectJson {

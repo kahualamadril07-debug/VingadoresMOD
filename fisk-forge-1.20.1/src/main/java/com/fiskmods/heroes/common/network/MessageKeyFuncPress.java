@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class MessageKeyFuncPress extends AbstractMessage<MessageKeyFuncPress> {
    private int id;

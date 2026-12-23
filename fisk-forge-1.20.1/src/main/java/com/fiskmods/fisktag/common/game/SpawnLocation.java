@@ -2,19 +2,19 @@ package com.fiskmods.fisktag.common.game;
 
 import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.fisktag.schematic.Schematic;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
 
 public class SpawnLocation {
    private final FTMap map;
    public final SpawnTeam team;
-   public final ChunkPos spawnpoint;
+   public final ChunkCoordinates spawnpoint;
    public final int direction;
 
-   public SpawnLocation(FTMap map, SpawnTeam team, ChunkPos spawnpoint, int direction) {
+   public SpawnLocation(FTMap map, SpawnTeam team, ChunkCoordinates spawnpoint, int direction) {
       this.map = map;
       this.team = team;
       this.spawnpoint = spawnpoint;
@@ -24,7 +24,7 @@ public class SpawnLocation {
    public SpawnLocation(FTMap map, CompoundTag nbt) {
       this.map = map;
       this.team = SpawnTeam.fromOrdinal(nbt.getByte("Team"));
-      this.spawnpoint = new ChunkPos(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
+      this.spawnpoint = new ChunkCoordinates(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
       this.direction = nbt.getByte("dir") & 3;
    }
 

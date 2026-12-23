@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PizzaExplosionEffect implements PizzaEffect {
@@ -27,7 +27,7 @@ public class PizzaExplosionEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return ChatFormatting.RED
+      return EnumChatFormatting.RED
          + Language.translateToLocalFormatted("tooltip.pizza.effects.explode", new Object[]{ItemStack.field_111284_a.format(this.size * (1 + amplified))});
    }
 }

@@ -4,7 +4,7 @@ import net.minecraftforge.registries.VillagerRegistry;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.levelgen.structure.MapGenStructureIO;
+import net.minecraft.world.level.level.levelgen.structure.MapGenStructureIO;
 
 public class SHVillagers {
    public static final ResourceLocation PIZZA_CHEF_TEXTURE = new ResourceLocation("fiskheroes", "textures/entity/villager/pizza_chef.png");

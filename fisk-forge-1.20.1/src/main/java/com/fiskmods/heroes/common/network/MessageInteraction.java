@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public class MessageInteraction extends AbstractMessage<MessageInteraction> {
    private int id;

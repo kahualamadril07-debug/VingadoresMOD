@@ -25,14 +25,14 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.ModelRenderer;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.locale.Language;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import org.lwjgl.opengl.GL11;
 
 public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon, IProjectileWeapon, IGun, IAnimatedItem {
@@ -139,29 +139,29 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
          I18n.format(
             "tooltip.gun.damage",
             new Object[]{
-               (dmg < 1.0F ? ChatFormatting.RED : ChatFormatting.BLUE) + ItemStack.field_111284_a.format(dmg * 100.0F) + "%" + ChatFormatting.GRAY
+               (dmg < 1.0F ? EnumChatFormatting.RED : EnumChatFormatting.BLUE) + ItemStack.field_111284_a.format(dmg * 100.0F) + "%" + EnumChatFormatting.GRAY
             }
          )
       );
       list.add(
          I18n.format(
-            "tooltip.gun.rate", new Object[]{ChatFormatting.GOLD + ItemStack.field_111284_a.format(this.getFirerate(stack)) + ChatFormatting.GRAY}
+            "tooltip.gun.rate", new Object[]{EnumChatFormatting.GOLD + ItemStack.field_111284_a.format(this.getFirerate(stack)) + EnumChatFormatting.GRAY}
          )
       );
       list.add(
          I18n.format(
             "tooltip.gun.accuracy",
-            new Object[]{ChatFormatting.GOLD + "\u00b1" + ItemStack.field_111284_a.format(this.getSpread(stack, null)) + ChatFormatting.GRAY}
+            new Object[]{EnumChatFormatting.GOLD + "\u00b1" + ItemStack.field_111284_a.format(this.getSpread(stack, null)) + EnumChatFormatting.GRAY}
          )
       );
       list.add(
          I18n.format(
-            "tooltip.gun.recoil", new Object[]{ChatFormatting.GOLD + ItemStack.field_111284_a.format(this.recoil.get()) + ChatFormatting.GRAY}
+            "tooltip.gun.recoil", new Object[]{EnumChatFormatting.GOLD + ItemStack.field_111284_a.format(this.recoil.get()) + EnumChatFormatting.GRAY}
          )
       );
       list.add(
          I18n.format(
-            "tooltip.gun.range", new Object[]{ChatFormatting.GOLD + ItemStack.field_111284_a.format(this.getRange(stack, null)) + ChatFormatting.GRAY}
+            "tooltip.gun.range", new Object[]{EnumChatFormatting.GOLD + ItemStack.field_111284_a.format(this.getRange(stack, null)) + EnumChatFormatting.GRAY}
          )
       );
       list.add("");
@@ -169,21 +169,21 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       list.add(
          I18n.format(
             "tooltip.gun.reload",
-            new Object[]{ChatFormatting.YELLOW + ItemStack.field_111284_a.format(this.getReloadTime(stack, null, null) / 20.0F) + ChatFormatting.GRAY}
+            new Object[]{EnumChatFormatting.YELLOW + ItemStack.field_111284_a.format(this.getReloadTime(stack, null, null) / 20.0F) + EnumChatFormatting.GRAY}
          )
       );
       int ammo = IReloadableWeapon.getAmmo(stack);
       Bullet type = IGun.getBulletType(stack);
-      String s = (ammo > 0 ? ChatFormatting.YELLOW : ChatFormatting.RED).toString() + ammo + ChatFormatting.GRAY;
+      String s = (ammo > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED).toString() + ammo + EnumChatFormatting.GRAY;
       if (ammo > 0 && type != null) {
          ItemStack stack1 = type.create();
-         String s1 = stack1.getDisplayName() + ChatFormatting.GRAY;
+         String s1 = stack1.getDisplayName() + EnumChatFormatting.GRAY;
          boolean flag1 = GuiScreen.isShiftKeyDown();
-         list.add(I18n.format("tooltip.gun.ammo.full", new Object[]{s, this.getMaxAmmo(stack), ChatFormatting.RESET + s1}));
+         list.add(I18n.format("tooltip.gun.ammo.full", new Object[]{s, this.getMaxAmmo(stack), EnumChatFormatting.RESET + s1}));
          if (flag1) {
             stack1.getItem().addInformation(stack1, player, list, flag);
          } else {
-            list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + Language.translateToLocal("tooltip.gun.info"));
+            list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + Language.translateToLocal("tooltip.gun.info"));
          }
       } else {
          list.add(I18n.format("tooltip.gun.ammo", new Object[]{s, this.getMaxAmmo(stack)}));

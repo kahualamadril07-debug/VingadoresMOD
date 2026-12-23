@@ -5,15 +5,15 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemPotion;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.level.Level;
 
 public class ItemVel9 extends Item {
    public ItemVel9() {

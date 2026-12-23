@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.WorldChunkManager;
+import net.minecraft.world.level.level.biome.Biome;
+import net.minecraft.world.level.level.biome.WorldChunkManager;
 
 public class WorldChunkManagerDim extends WorldChunkManager {
    private Biome biomeGenerator;

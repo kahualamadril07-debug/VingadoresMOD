@@ -20,27 +20,27 @@ import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockContainer;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.item.EntityItem;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NBTUtil;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.TileEntity;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.IBlockAccess;
+import net.minecraft.world.level.level.Level;
 
 public abstract class BlockDisplayStand extends BlockContainer {
    private final boolean topHalf;
@@ -270,7 +270,7 @@ public abstract class BlockDisplayStand extends BlockContainer {
             if (!tile.isOwner(player)) {
                player.addChatMessage(
                   new ChatComponentTranslation("message.displayStand.notOwner", new Object[0])
-                     .setChatStyle(new Style().setColor(ChatFormatting.RED))
+                     .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
                );
                return;
             }

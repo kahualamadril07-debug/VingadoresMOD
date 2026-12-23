@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.data.var;
 
 import com.fiskmods.heroes.client.animation.AnimationState;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class DataVarAnimation extends DataVar<AnimationState> {
    public DataVarAnimation() {

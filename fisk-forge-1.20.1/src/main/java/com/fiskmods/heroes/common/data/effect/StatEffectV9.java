@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.data.effect;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class StatEffectV9 extends StatEffect {
    public StatEffectV9(boolean negative) {

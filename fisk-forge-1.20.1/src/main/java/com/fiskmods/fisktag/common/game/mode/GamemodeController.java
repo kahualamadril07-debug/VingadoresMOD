@@ -6,8 +6,8 @@ import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
 import com.fiskmods.fisktag.common.game.match.ServerFiskTagMatch;
 import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import java.util.concurrent.atomic.AtomicInteger;
-import net.minecraft.util.ChunkPos;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.world.level.level.Level;
 
 public class GamemodeController extends Gamemode {
    public GamemodeController(String name, WinCondition winCondition) {
@@ -15,7 +15,7 @@ public class GamemodeController extends Gamemode {
    }
 
    @Override
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPos coords, FTMap map) {
+   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
       AtomicInteger index = new AtomicInteger();
       map.getObjectives().stream().map(t -> t.makeControlPoint(coords, map.getSchematic(), index.getAndIncrement())).forEach(match.controlPoints::add);
    }

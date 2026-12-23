@@ -12,7 +12,7 @@ import com.google.common.base.Preconditions;
 import com.google.gson.Gson;
 import java.util.Collection;
 import java.util.Map;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.FloatTag;

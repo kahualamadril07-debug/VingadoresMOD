@@ -17,7 +17,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.Map.Entry;
 import java.util.stream.Stream;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 

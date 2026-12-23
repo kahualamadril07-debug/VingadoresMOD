@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.TileEntityChest;
 import net.minecraft.util.WeightedRandomChestContent;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public abstract class Structure {
    protected final Level worldObj;

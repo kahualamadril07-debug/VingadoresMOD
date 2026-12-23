@@ -3,11 +3,11 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.world.AbstractContainerMenu;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemArmor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 
 public class SlotSuitCore extends Slot {
    public SlotSuitCore(Container inventory, int index, int x, int y) {

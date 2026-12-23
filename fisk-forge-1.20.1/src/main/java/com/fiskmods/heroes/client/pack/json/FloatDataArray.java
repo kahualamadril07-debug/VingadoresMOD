@@ -5,7 +5,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class FloatDataArray {
    public static final FloatDataArray EMPTY = new FloatDataArray();

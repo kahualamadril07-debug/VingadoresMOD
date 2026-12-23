@@ -2,13 +2,13 @@ package com.fiskmods.heroes.common.bullet.modifier;
 
 import com.fiskmods.heroes.common.BlockPos;
 import com.fiskmods.heroes.common.world.sfx.DwarfStarExplosion;
-import net.minecraft.world.entity.Entity;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import net.minecraft.world.level.entity.Entity;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class BulletModifierExplode extends BulletModifier {
-   public BulletModifierExplode(ChatFormatting color) {
+   public BulletModifierExplode(EnumChatFormatting color) {
       super(color);
    }
 

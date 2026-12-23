@@ -3,10 +3,10 @@ package com.fiskmods.heroes.common.entity.arrow;
 import com.fiskmods.heroes.common.config.GriefRules;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityFireChargeArrow extends EntityTrickArrow {

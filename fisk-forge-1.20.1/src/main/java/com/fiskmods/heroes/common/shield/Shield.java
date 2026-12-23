@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class Shield {
    public static final Shield DEFAULT = new Shield(80.0F, 10.0F, 20, 100);

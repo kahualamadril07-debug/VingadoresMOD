@@ -6,7 +6,7 @@ import java.util.function.IntFunction;
 import net.minecraft.world.level.block.BlockOre;
 import net.minecraft.world.item.Item;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.IBlockAccess;
 
 public class BlockOreBase extends BlockOre {
    private final boolean canSilkHarvest;

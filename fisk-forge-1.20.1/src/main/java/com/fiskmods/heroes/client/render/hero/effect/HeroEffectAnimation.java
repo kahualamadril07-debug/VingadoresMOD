@@ -10,7 +10,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 
 public class HeroEffectAnimation extends HeroEffectJson {

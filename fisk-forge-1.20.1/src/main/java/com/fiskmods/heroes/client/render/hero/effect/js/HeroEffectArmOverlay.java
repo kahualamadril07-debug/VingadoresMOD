@@ -9,7 +9,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.FiskMath;
 import javax.vecmath.Point3f;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class HeroEffectArmOverlay extends HeroEffectJS {

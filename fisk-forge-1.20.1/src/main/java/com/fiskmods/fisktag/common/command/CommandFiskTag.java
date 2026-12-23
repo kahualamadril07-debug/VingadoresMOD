@@ -24,11 +24,11 @@ import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import net.minecraft.util.ChunkPos;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
+import net.minecraft.world.level.level.Level;
 
 public class CommandFiskTag extends CommandBase {
    public CommandFiskTag() {
@@ -71,12 +71,12 @@ public class CommandFiskTag extends CommandBase {
             }
 
             if (args.length == 2) {
-               Component result = new ChatComponentTranslation(
+               IChatComponent result = new ChatComponentTranslation(
                      "commands.fisktag.setup.status.query." + (data.isEnabled() ? "enabled" : "disabled"), new Object[0]
                   )
-                  .setChatStyle(new Style().setColor(data.isActive() ? ChatFormatting.GREEN : ChatFormatting.RED));
-               Component message = new ChatComponentTranslation("commands.fisktag.setup.status.query", new Object[]{result})
-                  .setChatStyle(new Style().setColor(ChatFormatting.GOLD));
+                  .setChatStyle(new ChatStyle().setColor(data.isActive() ? EnumChatFormatting.GREEN : EnumChatFormatting.RED));
+               IChatComponent message = new ChatComponentTranslation("commands.fisktag.setup.status.query", new Object[]{result})
+                  .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD));
                sender.addChatMessage(message);
                return;
             }
@@ -98,14 +98,14 @@ public class CommandFiskTag extends CommandBase {
                      throw new WrongUsageException("commands.fisktag.setup.location.usage", new Object[0]);
                   }
 
-                  ChunkPos coords;
+                  ChunkCoordinates coords;
                   if (args.length == 2) {
                      coords = sender.getCommandSenderPosition();
                   } else {
                      int x = parseInt(sender, args[2]);
                      int y = parseInt(sender, args[3]);
                      int z = parseInt(sender, args[4]);
-                     coords = new ChunkPos(x, y, z);
+                     coords = new ChunkCoordinates(x, y, z);
                   }
 
                   data.mapCoords = coords;
@@ -359,7 +359,7 @@ public class CommandFiskTag extends CommandBase {
                      synchronized (data.maps) {
                         if (data.maps.size() > 0) {
                            ChatComponentTranslation message = new ChatComponentTranslation("commands.fisktag.maps.list.count", new Object[]{data.maps.size()});
-                           message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
+                           message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
                            sender.addChatMessage(message);
 
                            for (Entry<String, FTMap> e : data.maps.entrySet()) {

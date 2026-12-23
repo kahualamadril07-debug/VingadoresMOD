@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.google.gson.stream.JsonReader;
 import java.io.IOException;
 import java.util.function.Function;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class BoolData {
    public static final BoolData NULL = new BoolData() {

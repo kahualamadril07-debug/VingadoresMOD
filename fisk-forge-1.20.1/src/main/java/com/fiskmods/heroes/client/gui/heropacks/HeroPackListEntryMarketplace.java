@@ -9,9 +9,9 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.awt.Rectangle;
 import java.util.function.BiFunction;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.opengl.GL11;
@@ -52,13 +52,13 @@ public class HeroPackListEntryMarketplace extends HeroPackListEntry {
 
    @Override
    protected String getName() {
-      return this.isDisabled() ? ChatFormatting.DARK_GRAY + StringUtils.stripControlCodes(super.getName()) : super.getName();
+      return this.isDisabled() ? EnumChatFormatting.DARK_GRAY + StringUtils.stripControlCodes(super.getName()) : super.getName();
    }
 
    @Override
    protected String getDescription() {
       return this.isDisabled()
-         ? ChatFormatting.RED + " " + I18n.format("gui.heropacks.marketplace.disabled", new Object[0])
+         ? EnumChatFormatting.RED + " " + I18n.format("gui.heropacks.marketplace.disabled", new Object[0])
          : super.getDescription();
    }
 

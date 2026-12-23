@@ -11,7 +11,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.StringJoiner;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 
 public class PagePower extends Page {
@@ -43,7 +43,7 @@ public class PagePower extends Page {
             e -> {
                j.add(
                   "\t"
-                     + ChatFormatting.DARK_AQUA
+                     + EnumChatFormatting.DARK_AQUA
                      + String.format("* <link=%s?c=%s>%s</link>", e.modifier.getUnlocalizedName(), "DARK_AQUA", e.modifier.getLocalizedName())
                );
                String sx = e.modifier.format(e, "   ");

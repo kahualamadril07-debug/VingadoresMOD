@@ -10,7 +10,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.function.Consumer;
 import javax.vecmath.Point3f;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public abstract class AbstractHeroEffectPositioned extends HeroEffectJS {

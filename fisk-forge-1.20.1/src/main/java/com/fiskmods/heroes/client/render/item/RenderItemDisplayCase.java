@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;

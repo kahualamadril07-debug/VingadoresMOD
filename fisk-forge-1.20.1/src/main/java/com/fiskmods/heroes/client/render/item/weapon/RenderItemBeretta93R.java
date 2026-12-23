@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.item.weapon.IDualItem;
 import com.fiskmods.heroes.common.item.weapon.ItemGun;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHEnumHelper;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;

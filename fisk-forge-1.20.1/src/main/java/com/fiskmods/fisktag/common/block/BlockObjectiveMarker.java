@@ -4,9 +4,9 @@ import com.fiskmods.fisktag.client.render.block.RenderBlockObjectiveMarker;
 import com.fiskmods.fisktag.common.game.ObjectiveLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class BlockObjectiveMarker extends Block implements IMarkerBlock {
    public BlockObjectiveMarker() {

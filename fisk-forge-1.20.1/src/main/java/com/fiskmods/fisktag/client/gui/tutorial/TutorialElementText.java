@@ -4,20 +4,20 @@ import com.fiskmods.heroes.util.FiskMath;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.Tessellator;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 
 public class TutorialElementText extends TutorialElement {
-   private final Supplier<Component> text;
+   private final Supplier<IChatComponent> text;
    protected int maxW;
 
-   public TutorialElementText(Supplier<Component> text) {
+   public TutorialElementText(Supplier<IChatComponent> text) {
       this.text = text;
    }
 
-   public TutorialElementText(Component text) {
+   public TutorialElementText(IChatComponent text) {
       this(() -> text);
    }
 

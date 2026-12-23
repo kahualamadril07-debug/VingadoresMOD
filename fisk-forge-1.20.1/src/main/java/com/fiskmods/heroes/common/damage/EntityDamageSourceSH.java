@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.damage;
 
 import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 

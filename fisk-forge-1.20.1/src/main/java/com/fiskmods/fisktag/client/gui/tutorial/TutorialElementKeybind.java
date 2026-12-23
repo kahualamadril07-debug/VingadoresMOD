@@ -5,17 +5,17 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import org.lwjgl.opengl.GL11;
 
 public class TutorialElementKeybind extends TutorialElementText {
    private final IntSupplier keyCode;
    private final boolean isScroll;
 
-   public TutorialElementKeybind(IntSupplier keyCode, boolean isScroll, Supplier<Component> text) {
+   public TutorialElementKeybind(IntSupplier keyCode, boolean isScroll, Supplier<IChatComponent> text) {
       super(text);
       this.keyCode = keyCode;
       this.isScroll = isScroll;
@@ -25,17 +25,17 @@ public class TutorialElementKeybind extends TutorialElementText {
       this(key::getKeyCode, false, () -> new ChatComponentTranslation(translationKey, new Object[]{createKeyTranslation(key.getKeyCode())}));
    }
 
-   public static Component createScrollTranslation() {
-      Component text = new ChatComponentTranslation("key.desc.scroll", new Object[0]);
-      text.getChatStyle().setColor(ChatFormatting.GOLD);
+   public static IChatComponent createScrollTranslation() {
+      IChatComponent text = new ChatComponentTranslation("key.desc.scroll", new Object[0]);
+      text.getChatStyle().setColor(EnumChatFormatting.GOLD);
       return text;
    }
 
-   public static Component createKeyTranslation(int c) {
-      Component text = (Component)(c != -100 && c != -99
-         ? new TextComponent("'" + GameSettings.getKeyDisplayString(c) + "'")
+   public static IChatComponent createKeyTranslation(int c) {
+      IChatComponent text = (IChatComponent)(c != -100 && c != -99
+         ? new ChatComponentText("'" + GameSettings.getKeyDisplayString(c) + "'")
          : new ChatComponentTranslation(c == -100 ? "key.desc.lmb" : "key.desc.rmb", new Object[0]));
-      text.getChatStyle().setColor(ChatFormatting.GOLD);
+      text.getChatStyle().setColor(EnumChatFormatting.GOLD);
       return text;
    }
 

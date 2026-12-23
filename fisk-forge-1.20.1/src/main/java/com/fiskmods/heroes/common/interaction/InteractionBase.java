@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.google.common.collect.ImmutableList;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.function.BiPredicate;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 
 public abstract class InteractionBase extends Interaction {
    protected final ImmutableList<InteractionType> reqTypes;

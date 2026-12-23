@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.entity.player;
 
 import java.util.Optional;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public interface DisplayEntity {
    DisplayEntity.Type getDisplayType();

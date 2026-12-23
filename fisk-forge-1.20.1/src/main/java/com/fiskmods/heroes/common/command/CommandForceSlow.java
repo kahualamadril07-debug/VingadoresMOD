@@ -7,10 +7,10 @@ import com.fiskmods.heroes.common.compat.ICommandSender;
 import net.minecraft.commands.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
+import net.minecraft.world.level.level.Level;
 
 public class CommandForceSlow extends CommandSH {
    public CommandForceSlow() {
@@ -26,13 +26,13 @@ public class CommandForceSlow extends CommandSH {
          if (TickrateHandler.getForceSlow() != amount) {
             TickrateHandler.INSTANCE.forceSlow = amount;
             SHNetworkManager.wrapper.sendToAll(new MessageForceSlow(amount));
-            Component component = new ChatComponentTranslation("commands.forceslow.success." + (i > 0 ? "on" : "off"), new Object[0])
-               .setChatStyle(new Style().setColor(i > 0 ? ChatFormatting.GREEN : ChatFormatting.RED));
+            IChatComponent component = new ChatComponentTranslation("commands.forceslow.success." + (i > 0 ? "on" : "off"), new Object[0])
+               .setChatStyle(new ChatStyle().setColor(i > 0 ? EnumChatFormatting.GREEN : EnumChatFormatting.RED));
             MinecraftServer.getServer()
                .getConfigurationManager()
                .sendChatMsg(
                   new ChatComponentTranslation("commands.forceslow.success", new Object[]{component, Math.round(amount * 100.0F)})
-                     .setChatStyle(new Style().setColor(ChatFormatting.GOLD))
+                     .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD))
                );
          }
       } else {

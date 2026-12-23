@@ -2,8 +2,8 @@ package com.fiskmods.heroes.pack.exception;
 
 import java.util.function.Consumer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public class HeroPackVersionException extends HeroPackException {
    public final String packName;
@@ -18,11 +18,11 @@ public class HeroPackVersionException extends HeroPackException {
    }
 
    @Override
-   public void logError(Consumer<Component> logger) {
-      Component line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error", new Object[]{""});
-      Component line2 = new ChatComponentTranslation("commands.fiskheroes.reload.error.version", new Object[]{this.packName, this.version});
-      line1.getChatStyle().setColor(ChatFormatting.RED);
-      line2.getChatStyle().setColor(ChatFormatting.RED);
+   public void logError(Consumer<IChatComponent> logger) {
+      IChatComponent line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error", new Object[]{""});
+      IChatComponent line2 = new ChatComponentTranslation("commands.fiskheroes.reload.error.version", new Object[]{this.packName, this.version});
+      line1.getChatStyle().setColor(EnumChatFormatting.RED);
+      line2.getChatStyle().setColor(EnumChatFormatting.RED);
       logger.accept(line1);
       logger.accept(line2);
    }

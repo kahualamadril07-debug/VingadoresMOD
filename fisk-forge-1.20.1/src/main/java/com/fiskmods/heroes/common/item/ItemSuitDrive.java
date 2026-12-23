@@ -15,18 +15,18 @@ import java.util.Objects;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDye;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;
 
 public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataCallback {
@@ -85,14 +85,14 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
                Minecraft.getMinecraft()
                   .fontRendererObj
                   .listFormattedStringToWidth(
-                     ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
+                     EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
                   )
             );
          } else {
-            list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
+            list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
          }
       } else if (!GuiScreen.isShiftKeyDown()) {
-         list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
+         list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
       } else {
          int sel = getIndex(stack);
          list.add(I18n.format("tooltip.suitDrive.stored", new Object[0]));
@@ -100,7 +100,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          for (int i = 0; i < data.size(); i++) {
             Hero hero = Hero.getHeroFromName(data.get(i));
             if (hero != null) {
-               String s = Math.abs(sel % data.size()) == i ? "> " + ChatFormatting.YELLOW : "  ";
+               String s = Math.abs(sel % data.size()) == i ? "> " + EnumChatFormatting.YELLOW : "  ";
                list.add(s + SHFormatHelper.formatHero(hero.getDefault()));
             }
          }

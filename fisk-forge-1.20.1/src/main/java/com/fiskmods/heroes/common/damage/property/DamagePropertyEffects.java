@@ -5,8 +5,8 @@ import com.fiskmods.heroes.client.pack.json.NBTType;
 import com.fiskmods.heroes.common.data.effect.EffectContainer;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class DamagePropertyEffects extends DamageProperty<List<EffectContainer>> {

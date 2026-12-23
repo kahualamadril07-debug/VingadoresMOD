@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.pack.json.hero.SlotType;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public abstract class HeroEffectRenderer implements HeroRenderer.Pass {

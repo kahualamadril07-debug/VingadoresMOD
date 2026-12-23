@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.interaction;
 import com.fiskmods.heroes.common.network.MessageInteraction;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.network.Side;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent.Action;
 
 public enum InteractionType {

@@ -5,9 +5,9 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BlockRotatedPillar;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.BlockGetter;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.IBlockAccess;
 
 public class BlockDwarfStar extends BlockRotatedPillar {
    public BlockDwarfStar() {

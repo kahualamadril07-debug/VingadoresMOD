@@ -13,9 +13,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import net.minecraft.world.level.entity.player.Player;
+import com.fiskmods.heroes.common.compat.IIcon;
 
 public class RewardHelper {
    private static final String STATS_URL = "https://raw.githubusercontent.com/FiskFille/Superheroes/master/stats.json";

@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.render.item.weapon;
 
 import com.fiskmods.heroes.util.SHEnumHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions.ItemRenderType;

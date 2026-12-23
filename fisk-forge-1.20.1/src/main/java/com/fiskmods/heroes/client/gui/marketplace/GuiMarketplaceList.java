@@ -8,9 +8,9 @@ import com.fiskmods.heroes.util.SHFormatHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.awt.Dimension;
 import java.util.List;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
    private final GuiScreenMarketplace parent;
@@ -64,7 +64,7 @@ public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
             this.mc
                .fontRendererObj
                .drawString(
-                  ChatFormatting.RED + I18n.format("gui.heropacks.marketplace.list.unavailable", new Object[0]),
+                  EnumChatFormatting.RED + I18n.format("gui.heropacks.marketplace.list.unavailable", new Object[0]),
                   this.left + size + 12,
                   y + 19,
                   12303291

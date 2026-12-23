@@ -4,9 +4,9 @@ import com.fiskmods.heroes.client.render.block.RenderBlockVibraniumOre;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.level.BlockGetter;
+import com.fiskmods.heroes.common.compat.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIcon;
+import net.minecraft.world.level.IBlockAccess;
 
 public class BlockVibraniumOre extends BlockOreBase {
    public static int renderPass;

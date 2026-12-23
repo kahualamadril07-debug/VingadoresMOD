@@ -4,10 +4,10 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class EntityTorchArrow extends EntityTrickArrow {

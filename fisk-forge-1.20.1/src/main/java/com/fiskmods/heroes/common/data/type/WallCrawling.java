@@ -9,8 +9,8 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.SaveHelper;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
 

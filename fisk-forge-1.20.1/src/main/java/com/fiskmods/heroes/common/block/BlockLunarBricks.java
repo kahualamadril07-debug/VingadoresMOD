@@ -5,11 +5,11 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.IIcon;
+import com.fiskmods.heroes.common.compat.IIcon;
 
 public class BlockLunarBricks extends Block {
    public static final String[] NAMES = new String[]{"default", "polished", "chiseled"};

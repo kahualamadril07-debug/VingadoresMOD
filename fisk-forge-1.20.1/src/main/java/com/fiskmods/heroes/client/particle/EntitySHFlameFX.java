@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.particle;
 
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.client.compat.Tessellator;
+import net.minecraft.world.level.level.Level;
 
 public class EntitySHFlameFX extends EntityFX {
    private float flameScale;

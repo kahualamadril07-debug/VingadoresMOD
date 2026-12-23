@@ -8,9 +8,9 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 
 public class GuiDebugBook extends GuiSuperheroesBook {
@@ -63,12 +63,12 @@ public class GuiDebugBook extends GuiSuperheroesBook {
                   String s1 = s.substring(0, s.indexOf(": "));
                   String s2 = "";
 
-                  for (int i = this.fontRendererObj.getStringWidth(ChatFormatting.BOLD + s1);
+                  for (int i = this.fontRendererObj.getStringWidth(EnumChatFormatting.BOLD + s1);
                      (119 - i + this.fontRendererObj.getStringWidth(s2)) / 2 < 0;
                      s2 = s2 + " "
                   ) {
                      if (s2.isEmpty()) {
-                        s2 = s2 + ChatFormatting.BOLD;
+                        s2 = s2 + EnumChatFormatting.BOLD;
                      }
                   }
 

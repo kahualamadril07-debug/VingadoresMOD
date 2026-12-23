@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class SpeedsterSoundHandler {
    private static final WeakHashMap<UUID, SpeedsterSoundHandler.SpeedsterSoundState> STATES = new WeakHashMap<>();

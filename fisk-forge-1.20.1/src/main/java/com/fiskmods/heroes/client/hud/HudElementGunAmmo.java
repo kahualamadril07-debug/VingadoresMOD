@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -30,7 +30,7 @@ public class HudElementGunAmmo extends HudElement {
             int ammo = IReloadableWeapon.getAmmo(stack);
             int max = ((IReloadableWeapon)stack.getItem()).getMaxAmmo(stack);
             Bullet bullet = ammo > 0 ? IGun.getBulletType(stack) : null;
-            String s = ChatFormatting.DARK_GRAY + "/" + ChatFormatting.GRAY + max;
+            String s = EnumChatFormatting.DARK_GRAY + "/" + EnumChatFormatting.GRAY + max;
             int w = this.mc.fontRendererObj.getStringWidth(s) + 19;
             int x = width / 2 - w / 2;
             int y = height / 2 + 26;
@@ -54,7 +54,7 @@ public class HudElementGunAmmo extends HudElement {
             this.mc
                .fontRendererObj
                .drawStringWithShadow(
-                  (ammo > 0 ? ChatFormatting.YELLOW : ChatFormatting.RED) + String.valueOf(ammo) + s,
+                  (ammo > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED) + String.valueOf(ammo) + s,
                   x + 17 - this.mc.fontRendererObj.getStringWidth(String.valueOf(ammo)),
                   y + 18 - this.mc.fontRendererObj.FONT_HEIGHT,
                   16777215 | opacity << 24

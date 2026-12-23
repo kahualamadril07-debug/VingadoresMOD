@@ -3,10 +3,10 @@ package com.fiskmods.heroes.common.item;
 import java.io.File;
 import java.util.List;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.world.level.level.Level;
 
 public class ItemDebugBook extends ItemMetahumanLog {
    public ItemDebugBook() {
@@ -34,7 +34,7 @@ public class ItemDebugBook extends ItemMetahumanLog {
 
          list.add(s);
          if (!file.isFile() || !file.exists()) {
-            list.add(ChatFormatting.RED + I18n.format("item.debug_book.invalid", new Object[0]));
+            list.add(EnumChatFormatting.RED + I18n.format("item.debug_book.invalid", new Object[0]));
          }
       }
    }

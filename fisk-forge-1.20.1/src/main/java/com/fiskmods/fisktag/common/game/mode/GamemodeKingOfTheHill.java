@@ -11,10 +11,10 @@ import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.ChunkPos;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class GamemodeKingOfTheHill extends GamemodeController {
    public static final ScoreFormat SCORE_FORMAT = new ScoreFormat() {
@@ -32,14 +32,14 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         String filled = ChatFormatting.BOLD + s.toString();
+         String filled = EnumChatFormatting.BOLD + s.toString();
          s = new StringBuilder();
 
          for (int i = prog; i < 6; i++) {
             s.append('\u25a0');
          }
 
-         String blank = ChatFormatting.BOLD + s.toString();
+         String blank = EnumChatFormatting.BOLD + s.toString();
          int c = 4210752;
          if (this.hasControl(match, team)) {
             c = SHRenderHelper.blend(c, SHRenderHelper.getShadowColor(color), (1.0F + (float)Math.sin(System.currentTimeMillis() / 150.0)) / 2.0F);
@@ -65,7 +65,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         return Minecraft.getMinecraft().fontRendererObj.getStringWidth(ChatFormatting.BOLD + s.toString());
+         return Minecraft.getMinecraft().fontRendererObj.getStringWidth(EnumChatFormatting.BOLD + s.toString());
       }
    };
 
@@ -74,7 +74,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
    }
 
    @Override
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPos coords, FTMap map) {
+   public void onStartMatch(ServerFiskTagMatch match, ChunkCoordinates coords, FTMap map) {
       AtomicInteger index = new AtomicInteger();
       map.getObjectives()
          .stream()

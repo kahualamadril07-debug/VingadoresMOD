@@ -38,18 +38,18 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.Style;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
-import net.minecraft.world.level.Level;
+import com.fiskmods.heroes.common.compat.ChatStyle;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
+import net.minecraft.world.level.level.Level;
 
 public class ServerFiskTagMatch extends FiskTagMatch {
    private final FTMap map;
@@ -278,7 +278,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
    }
 
    private void teamVictory(Level world) {
-      Component message = null;
+      IChatComponent message = null;
       ScoreTeam winners = null;
       int red = this.gamemode.winCondition.eval(world, this, ScoreTeam.RED);
       int blue = this.gamemode.winCondition.eval(world, this, ScoreTeam.BLUE);
@@ -296,12 +296,12 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       }
 
       if (winners != null) {
-         Component c = new ChatComponentTranslation(winners.getUnlocalizedName(), new Object[0]);
+         IChatComponent c = new ChatComponentTranslation(winners.getUnlocalizedName(), new Object[0]);
          c.getChatStyle().setColor(winners.formatting);
          message = new ChatComponentTranslation("fisktag.ingame.win", new Object[]{c});
       }
 
-      message.setChatStyle(new Style().setBold(true).setColor(ChatFormatting.GOLD));
+      message.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
       FTHelper.broadcastChatMessage(world, message);
 
       for (Player player : world.playerEntities) {
@@ -314,8 +314,8 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          this.session.respawn(player, team, FiskTagMatch.MatchState.END);
          FiskTagConfig.dispatchSound(player, victory ? SoundTrigger.MATCH_VICTORY : (red == blue ? SoundTrigger.MATCH_DRAW : SoundTrigger.MATCH_DEFEAT));
          if (player instanceof ServerPlayer) {
-            Component var10 = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
-            var10.getChatStyle().setBold(true).setColor(victory ? ChatFormatting.GREEN : ChatFormatting.DARK_RED);
+            IChatComponent var10 = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
+            var10.getChatStyle().setBold(true).setColor(victory ? EnumChatFormatting.GREEN : EnumChatFormatting.DARK_RED);
             FTNetworkManager.wrapper.sendTo(new MessageOverlayMessage(0, var10, 80), (ServerPlayer)player);
          }
       }
@@ -346,9 +346,9 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          Player player = players.get(i);
          boolean victory = i == 0;
          if (victory) {
-            Component c = new TextComponent(player.getCommandSenderName());
+            IChatComponent c = new ChatComponentText(player.getCommandSenderName());
             c = new ChatComponentTranslation("fisktag.ingame.win.player", new Object[]{c});
-            c.setChatStyle(new Style().setBold(true).setColor(ChatFormatting.GOLD));
+            c.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
             FTHelper.broadcastChatMessage(world, c);
             ScoreEvent.ScoreReason.VICTORY.get(this.gamemode).add(player, 100);
          }
@@ -356,8 +356,8 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          this.session.respawn(player, null, FiskTagMatch.MatchState.END);
          FiskTagConfig.dispatchSound(player, victory ? SoundTrigger.MATCH_VICTORY : SoundTrigger.MATCH_DEFEAT);
          if (player instanceof ServerPlayer) {
-            Component message = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
-            message.getChatStyle().setBold(true).setColor(victory ? ChatFormatting.GREEN : ChatFormatting.DARK_RED);
+            IChatComponent message = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
+            message.getChatStyle().setBold(true).setColor(victory ? EnumChatFormatting.GREEN : EnumChatFormatting.DARK_RED);
             FTNetworkManager.wrapper.sendTo(new MessageOverlayMessage(0, message, 80), (ServerPlayer)player);
          }
       }

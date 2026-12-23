@@ -8,11 +8,11 @@ import javax.vecmath.Point2f;
 import javax.vecmath.Point3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Window;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.BufferUtils;
@@ -81,7 +81,7 @@ public class SHRenderHelper {
       return (hex & 16711422) >> 1 | hex & 0xFF000000;
    }
 
-   public static int getChatColor(ChatFormatting color, boolean shadow) {
+   public static int getChatColor(EnumChatFormatting color, boolean shadow) {
       int i = color.ordinal() + (shadow ? 16 : 0);
       int j = (i >> 3 & 1) * 85;
       int r = (i >> 2 & 1) * 170 + j;
@@ -100,7 +100,7 @@ public class SHRenderHelper {
       return (r & 0xFF) << 16 | (g & 0xFF) << 8 | b & 0xFF;
    }
 
-   public static void setChatColor(ChatFormatting color, boolean shadow, float alpha) {
+   public static void setChatColor(EnumChatFormatting color, boolean shadow, float alpha) {
       int i = color.ordinal() + (shadow ? 16 : 0);
       int j = (i >> 3 & 1) * 85;
       int r = (i >> 2 & 1) * 170 + j;
@@ -119,7 +119,7 @@ public class SHRenderHelper {
       GL11.glColor4f((r & 0xFF) / 255.0F, (g & 0xFF) / 255.0F, (b & 0xFF) / 255.0F, alpha);
    }
 
-   public static void setChatColor(ChatFormatting color, boolean shadow) {
+   public static void setChatColor(EnumChatFormatting color, boolean shadow) {
       setChatColor(color, shadow, 1.0F);
    }
 

@@ -15,9 +15,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
-import com.fiskmods.heroes.common.compat.TextComponent;
-import com.fiskmods.heroes.common.compat.Component;
-import com.fiskmods.heroes.common.compat.Component.Serializer;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
+import com.fiskmods.heroes.common.compat.IChatComponent;
+import com.fiskmods.heroes.common.compat.IChatComponent.Serializer;
 
 public class JsonHelper {
    public JsonHelper() {
@@ -233,9 +233,9 @@ public class JsonHelper {
       }
    }
 
-   public static Component readChatComponent(JsonReader in) throws IOException {
+   public static IChatComponent readChatComponent(JsonReader in) throws IOException {
       if (in.peek() == JsonToken.STRING) {
-         return new TextComponent(in.nextString());
+         return new ChatComponentText(in.nextString());
       }
 
       if (in.peek() == JsonToken.BEGIN_OBJECT) {

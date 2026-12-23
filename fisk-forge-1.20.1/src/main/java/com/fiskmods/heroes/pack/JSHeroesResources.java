@@ -19,14 +19,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.IResourcePack;
-import net.minecraft.client.resources.language.ResourcePackRepository;
-import net.minecraft.client.resources.language.SimpleReloadableResourceManager;
-import net.minecraft.client.resources.language.ResourcePackRepository.Entry;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import net.minecraft.server.packs.resources.language.IResourcePack;
+import net.minecraft.server.packs.resources.language.ResourcePackRepository;
+import net.minecraft.server.packs.resources.language.SimpleReloadableResourceManager;
+import net.minecraft.server.packs.resources.language.ResourcePackRepository.Entry;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 
 @SideOnly(Side.CLIENT)
@@ -121,17 +121,17 @@ public enum JSHeroesResources {
 
          if (this.releaseWarnings && mc.thePlayer != null) {
             for (java.util.Map.Entry<String, Set<String>> e : this.warnings.entrySet()) {
-               Component message = new ChatComponentTranslation(
+               IChatComponent message = new ChatComponentTranslation(
                   "commands.fiskheroes.reload.error.resources", new Object[]{e.getKey(), e.getValue().size()}
                );
-               message.getChatStyle().setColor(ChatFormatting.DARK_RED);
+               message.getChatStyle().setColor(EnumChatFormatting.DARK_RED);
                mc.thePlayer.addChatMessage(message);
                List<String> list = new ArrayList<>(e.getValue());
                list.sort(null);
 
                for (String s : list) {
-                  Component var12 = new TextComponent(s);
-                  var12.getChatStyle().setColor(ChatFormatting.RED);
+                  IChatComponent var12 = new ChatComponentText(s);
+                  var12.getChatStyle().setColor(EnumChatFormatting.RED);
                   mc.thePlayer.addChatMessage(var12);
                }
             }

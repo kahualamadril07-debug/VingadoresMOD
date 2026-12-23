@@ -12,7 +12,7 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class ModifierIntangibility extends Modifier {

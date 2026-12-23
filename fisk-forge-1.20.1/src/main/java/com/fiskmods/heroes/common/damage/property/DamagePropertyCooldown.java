@@ -3,9 +3,9 @@ package com.fiskmods.heroes.common.damage.property;
 import com.fiskmods.heroes.client.pack.json.JsonType;
 import com.fiskmods.heroes.client.pack.json.NBTType;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class DamagePropertyCooldown extends DamageProperty<Integer> {

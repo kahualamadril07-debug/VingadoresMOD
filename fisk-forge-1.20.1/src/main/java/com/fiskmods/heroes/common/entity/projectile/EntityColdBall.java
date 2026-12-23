@@ -5,11 +5,11 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.world.FreezeExplosion;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityColdBall extends ThrowableProjectile implements INonSolid {
    private DamageProfile damageProfile = DamageProfiles.COLD_BALL;

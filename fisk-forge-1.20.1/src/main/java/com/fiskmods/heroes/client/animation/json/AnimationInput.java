@@ -9,7 +9,7 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 import net.minecraft.resources.ResourceLocation;
 
 public class AnimationInput {

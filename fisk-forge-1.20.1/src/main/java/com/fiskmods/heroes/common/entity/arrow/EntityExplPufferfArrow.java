@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.client.sound.SHSounds;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityExplPufferfArrow extends EntityPufferfishArrow {
    private int fuse = 30;

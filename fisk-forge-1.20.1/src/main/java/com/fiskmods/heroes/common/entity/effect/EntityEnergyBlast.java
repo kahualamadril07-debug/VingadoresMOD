@@ -4,9 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import javax.vecmath.Point3f;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntityEnergyBlast extends AbstractEntityCastEffect {
    public Map[] clientOffsets = new Map[]{new HashMap(), new HashMap()};

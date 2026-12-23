@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.common.game.setup;
 import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
 import java.util.function.IntFunction;
 import net.minecraft.client.Minecraft;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public interface ScoreFormat {
    void draw(FiskTagMatch var1, ScoreTeam var2, int var3, int var4, boolean var5);
@@ -23,12 +23,12 @@ public interface ScoreFormat {
 
       @Override
       public void draw(FiskTagMatch match, ScoreTeam team, int score, int color, boolean rightToLeft) {
-         Minecraft.getMinecraft().fontRendererObj.drawStringWithShadow(ChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
+         Minecraft.getMinecraft().fontRendererObj.drawStringWithShadow(EnumChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
       }
 
       @Override
       public int getWidth(int score) {
-         return Minecraft.getMinecraft().fontRendererObj.getStringWidth(ChatFormatting.BOLD + this.format.apply(score));
+         return Minecraft.getMinecraft().fontRendererObj.getStringWidth(EnumChatFormatting.BOLD + this.format.apply(score));
       }
    }
 }

@@ -60,7 +60,7 @@ CLASS_RENAMES = {
     'WorldClient': 'ClientLevel',
     'World': 'Level',
     'WorldProviderSurface': '',
-    'ChunkCoordinates': 'ChunkPos',
+
     'ChunkPrimer': 'ProtoChunk',
     'IBlockAccess': 'BlockGetter',
     'Explosion': 'Explosion',
@@ -102,10 +102,6 @@ CLASS_RENAMES = {
     # diversos
     'ResourceLocation': 'ResourceLocation',
     'DamageSource': 'DamageSource',
-    'IChatComponent': 'Component',
-    'ChatComponentText': 'TextComponent',
-    'ChatStyle': 'Style',
-    'EnumChatFormatting': 'ChatFormatting',
     'StatCollector': 'Language',
     'TileEntity': 'BlockEntity',
     'Container': 'AbstractContainerMenu',
@@ -132,6 +128,21 @@ CLASS_RENAMES = {
 # ---------- 3. Pacotes (imports e referencias totalmente qualificadas) ----------
 PACKAGE_RENAMES = [
     # ordem importa: mais especifico primeiro
+    (r'net\.minecraft\.util\.ChunkCoordinates', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
+    (r'net\.minecraft\.util\.IIcon\b', 'com.fiskmods.heroes.common.compat.IIcon'),
+    (r'net\.minecraft\.util\.IIconRegister', 'com.fiskmods.heroes.common.compat.IIconRegister'),
+    (r'net\.minecraft\.client\.renderer\.texture\.IIconRegister', 'com.fiskmods.heroes.common.compat.IIconRegister'),
+    (r'net\.minecraft\.client\.renderer\.texture\.', 'net.minecraft.client.renderer.texture.'),
+    (r'cpw\.mods\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler'),
+    (r'cpw\.mods\.fml\.common\.discovery\.ASMDataTable', 'com.fiskmods.heroes.common.compat.ASMDataTable'),
+    (r'cpw\.mods\.fml\.common\.event\.FMLConstructionEvent', 'net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent'),
+    (r'cpw\.mods\.fml\.common\.event\.', 'net.minecraftforge.fml.event.lifecycle.'),
+    (r'net\.minecraft\.entity\.ai\.attributes\.IAttributeInstance', 'net.minecraft.world.entity.ai.attributes.AttributeInstance'),
+    (r'net\.minecraft\.entity\.ai\.attributes\.IAttribute\b', 'net.minecraft.world.entity.ai.attributes.Attribute'),
+    (r'net\.minecraft\.entity\.ai\.attributes\.', 'net.minecraft.world.entity.ai.attributes.'),
+    (r'net\.minecraft\.client\.renderer\.Tessellator', 'com.fiskmods.heroes.client.compat.Tessellator'),
+    (r'net\.minecraft\.client\.renderer\.WorldRenderer', 'com.fiskmods.heroes.client.compat.WorldRenderer'),
+    (r'net\.minecraft\.client\.renderer\.RenderHelper', 'com.mojang.blaze3d.platform.GlStateManager'),
     (r'net\.minecraft\.command\.ICommandSender', 'com.fiskmods.heroes.common.compat.ICommandSender'),
     (r'net\.minecraft\.command\.CommandBase', 'com.fiskmods.heroes.common.command.CommandBase'),
     (r'net\.minecraft\.command\.', 'net.minecraft.commands.'),
@@ -311,6 +322,9 @@ PACKAGE_RENAMES = [
 # ---------- 4. Metodos/campos MCP 1.7.10 -> MojMap 1.20.1 (curada, cresce) ----------
 MEMBER_RENAMES = {
     # extended properties (Forge 1.7.10) -> ExtendedEntityProps (proprio) — ver translate_file
+    'getMinecraftServerInstance': 'getMinecraftServer',
+    'getEffectiveSide': 'getEffectiveSide',
+
 
     # Entity
     'posX': None, 'posY': None, 'posZ': None,  # tratados por contexto depois
@@ -667,12 +681,52 @@ def translate_code(src, srg_tab):
     return code
 
 def apply_segment(code, srg_tab):
-    # 1. SRG -> MCP
+    # linhas de import: apenas SRG + pacotes (renome de classe quebraria o import)
+    linhas = code.split('\n')
+    novas = []
+    for ln in linhas:
+        if ln.strip().startswith('import '):
+            for pat, rep in PACKAGE_RENAMES:
+                ln = re.sub(pat, rep, ln)
+            novas.append(ln)
+        else:
+            novas.append(None)  # marca para processar depois
+    # processar nao-imports em bloco (preservando estrutura)
+    # 1. SRG -> MCP no codigo todo primeiro
+    code2 = '\n'.join(novas) if False else None
     def srg_sub(m):
         whole = m.group(0)
         if whole in srg_tab:
             return srg_tab[whole]
-        # tenta sem sufixo final (field_70165_t -> field_70165_)
+        return whole
+    # dividir: imports ja prontos, resto processado
+    out = []
+    buf = []
+    for ln in linhas:
+        if ln.strip().startswith('import '):
+            if buf:
+                out.append(('code', '\n'.join(buf)))
+                buf = []
+            out.append(('import', ln))
+        else:
+            buf.append(ln)
+    if buf:
+        out.append(('code', '\n'.join(buf)))
+    partes = []
+    for tipo, txt in out:
+        if tipo == 'import':
+            for pat, rep in PACKAGE_RENAMES:
+                txt = re.sub(pat, rep, txt)
+            partes.append(txt)
+        else:
+            partes.append(apply_code(txt, srg_tab))
+    return '\n'.join(partes)
+
+def apply_code(code, srg_tab):
+    def srg_sub(m):
+        whole = m.group(0)
+        if whole in srg_tab:
+            return srg_tab[whole]
         return whole
     code = SRG_RE.sub(srg_sub, code)
     # 2. pacotes (em imports e referencias) — UMA passada: cada padrao casado

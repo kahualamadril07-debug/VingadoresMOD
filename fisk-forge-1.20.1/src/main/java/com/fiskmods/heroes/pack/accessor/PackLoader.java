@@ -4,13 +4,13 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.js.JSExecutor;
-import net.minecraftforge.fml.common.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.script.Bindings;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.Item;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 
 @Accessor
 public enum PackLoader {
@@ -45,7 +45,7 @@ public enum PackLoader {
    public void printChat(Object obj) {
       Player p = FiskHeroes.proxy.getPlayer();
       if (p != null) {
-         p.addChatMessage(new TextComponent(String.valueOf(obj)));
+         p.addChatMessage(new ChatComponentText(String.valueOf(obj)));
       }
    }
 

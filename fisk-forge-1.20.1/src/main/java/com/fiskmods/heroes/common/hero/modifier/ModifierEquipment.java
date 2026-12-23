@@ -10,8 +10,8 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.util.function.IntConsumer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 
 public class ModifierEquipment extends Modifier {
    public static final String KEY = "UTILITY_BELT";

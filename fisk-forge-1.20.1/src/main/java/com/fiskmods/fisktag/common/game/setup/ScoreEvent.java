@@ -7,7 +7,7 @@ import com.fiskmods.fisktag.common.network.MessageScoreEvent;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
 
 public enum ScoreEvent {

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.network;
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.data.var.Vars;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class MessageWallCrawl extends AbstractMessage<MessageWallCrawl> {
    private int id;

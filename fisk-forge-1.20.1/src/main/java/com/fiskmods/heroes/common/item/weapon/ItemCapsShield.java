@@ -30,17 +30,17 @@ import mods.battlegear2.api.IOffhandWield;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.SharedMonsterAttributes;
+import net.minecraft.world.level.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.world.item.EnumAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.locale.Language;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 @Interface(modid = "battlegear2", iface = "mods.battlegear2.api.IOffhandWield")
 public class ItemCapsShield

@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.schematic.Schematic;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import java.util.Locale;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ChunkPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.locale.Language;
 
 public class ObjectiveLocation {
@@ -38,8 +38,8 @@ public class ObjectiveLocation {
       return nbt;
    }
 
-   public ControlPoint makeControlPoint(ChunkPos coords, Schematic s, int index) {
-      coords = new ChunkPos(coords);
+   public ControlPoint makeControlPoint(ChunkCoordinates coords, Schematic s, int index) {
+      coords = new ChunkCoordinates(coords);
       coords.posX = coords.posX + (this.x - s.width / 2);
       coords.posY = coords.posY + this.y;
       coords.posZ = coords.posZ + (this.z - s.length / 2);

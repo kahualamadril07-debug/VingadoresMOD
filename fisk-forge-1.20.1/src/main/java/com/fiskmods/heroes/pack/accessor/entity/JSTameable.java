@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.TamableAnimal;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.animal.EntityTameable;
 
 @Accessor
 public class JSTameable extends JSOwnable {

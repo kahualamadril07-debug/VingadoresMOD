@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.gui.heropacks;
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import com.fiskmods.heroes.pack.exception.HeroPackMinVersionException;
 import java.io.File;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class HeroPackTooNew extends AbstractHeroPackInfo {
    private final HeroPackMinVersionException exception;
@@ -25,7 +25,7 @@ public class HeroPackTooNew extends AbstractHeroPackInfo {
 
    @Override
    public String getDescription() {
-      return ChatFormatting.RED + this.exception.getMessage();
+      return EnumChatFormatting.RED + this.exception.getMessage();
    }
 
    @Override

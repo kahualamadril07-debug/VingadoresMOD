@@ -16,7 +16,7 @@ import java.util.StringJoiner;
 import java.util.Map.Entry;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.locale.Language;
 import org.apache.commons.lang3.StringUtils;
 
@@ -158,9 +158,9 @@ public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {
                this.effects
                   .add(
                      s
-                        + ChatFormatting.DARK_GRAY
+                        + EnumChatFormatting.DARK_GRAY
                         + " - "
-                        + ChatFormatting.DARK_GREEN
+                        + EnumChatFormatting.DARK_GREEN
                         + I18n.format(
                            "tooltip.pizza.flavor." + FlavorAttributes.getFlavors(e.getValue()).stream().findFirst().orElse("unknown"), new Object[0]
                         )

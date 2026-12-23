@@ -5,8 +5,8 @@ import com.fiskmods.heroes.common.world.GrenadeExplosion;
 import net.minecraftforge.fml.common.eventhandler.Cancelable;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import javax.annotation.Nullable;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.level.Level;
 
 @Cancelable
 public class GrenadeExplodeEvent extends Event {

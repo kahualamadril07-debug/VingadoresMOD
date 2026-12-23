@@ -6,7 +6,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.util.Mth;
 import org.lwjgl.opengl.GL11;
 

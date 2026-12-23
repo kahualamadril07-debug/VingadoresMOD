@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.common.bullet.modifier;
 
 import com.fiskmods.heroes.common.bullet.Bullet;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 
 public class BulletModifierCounterIntuitive extends BulletModifier {
-   public BulletModifierCounterIntuitive(ChatFormatting color) {
+   public BulletModifierCounterIntuitive(EnumChatFormatting color) {
       super(color);
    }
 

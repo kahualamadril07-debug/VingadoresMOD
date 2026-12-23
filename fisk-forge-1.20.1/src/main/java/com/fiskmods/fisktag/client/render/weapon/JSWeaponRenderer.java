@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.script.ScriptException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.IResourceManager;
+import net.minecraft.server.packs.resources.language.IResourceManager;
 
 @Accessor
 public class JSWeaponRenderer extends JSRendererClass<JSWeaponRenderer> {

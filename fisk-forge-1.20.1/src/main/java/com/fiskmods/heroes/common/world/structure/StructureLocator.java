@@ -9,10 +9,10 @@ import java.util.WeakHashMap;
 import com.fiskmods.heroes.common.command.CommandBase;
 import com.fiskmods.heroes.common.compat.ICommandSender;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.ChunkCoordIntPair;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class StructureLocator extends Thread {
    public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
@@ -91,7 +91,7 @@ public class StructureLocator extends Thread {
 
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
-            message.getChatStyle().setColor(ChatFormatting.RED);
+            message.getChatStyle().setColor(EnumChatFormatting.RED);
             this.sender.addChatMessage(message);
          } else {
             structures.sort(c);
@@ -113,7 +113,7 @@ public class StructureLocator extends Thread {
          List<ChunkCoordIntPair> structures = this.getStructures(world, this.structureType);
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
-            message.getChatStyle().setColor(ChatFormatting.RED);
+            message.getChatStyle().setColor(EnumChatFormatting.RED);
             this.sender.addChatMessage(message);
          } else {
             ChunkCoordIntPair chunk = structures.get(0);

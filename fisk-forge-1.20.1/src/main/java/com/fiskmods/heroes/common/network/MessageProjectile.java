@@ -11,10 +11,10 @@ import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.Vectors;
 import io.netty.buffer.ByteBuf;
 import javax.vecmath.Point3f;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class MessageProjectile {
    public MessageProjectile() {

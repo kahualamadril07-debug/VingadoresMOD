@@ -4,8 +4,8 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.level.Level;
+import net.minecraft.world.level.level.levelgen.feature.WorldGenerator;
 
 public class WorldGenOlivine extends WorldGenerator {
    private Block terrainBlock;

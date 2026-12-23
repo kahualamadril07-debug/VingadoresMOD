@@ -13,7 +13,7 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.TemperatureHelper;
 import java.util.Comparator;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.GuiIngameForge;

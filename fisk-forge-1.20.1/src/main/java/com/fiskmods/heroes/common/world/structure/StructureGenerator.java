@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.world.structure;
 
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import java.util.Random;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class StructureGenerator {
    public StructureGenerator() {

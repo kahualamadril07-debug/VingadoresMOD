@@ -7,9 +7,9 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
 import org.lwjgl.opengl.GL11;
@@ -138,7 +138,7 @@ public class HudElementAlerts extends HudElement {
          GL11.glEnable(3553);
          if (alpha > 4) {
             GL11.glPushMatrix();
-            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.fontRendererObj, ChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
+            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.fontRendererObj, EnumChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
             GL11.glTranslatef(x, y - 12, 0.0F);
             GL11.glScalef(1.5F, 1.5F, 1.5F);
             HudElementAlerts.this.drawCenteredString(

@@ -7,9 +7,9 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.resources.language.IResourceManager;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.packs.resources.language.IResourceManager;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public abstract class AbstractHeroEffectProp<T extends HeroRenderProp> extends HeroEffectJson {
    protected final T prop = this.instantiate();

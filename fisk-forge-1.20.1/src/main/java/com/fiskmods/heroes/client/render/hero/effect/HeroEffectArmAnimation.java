@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 
 public class HeroEffectArmAnimation extends HeroEffectJson {
    protected FloatData rightArm = FloatData.create(Vars.AIMING_TIMER::interpolate);

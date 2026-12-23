@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.container;
 
 import java.util.function.Function;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;

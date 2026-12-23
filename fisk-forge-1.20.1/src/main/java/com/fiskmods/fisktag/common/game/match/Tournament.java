@@ -14,16 +14,16 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
-import com.fiskmods.heroes.common.compat.TextComponent;
+import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
-import com.fiskmods.heroes.common.compat.Component;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class Tournament {
    public static final int MIN_PLAYERS = 2;
@@ -118,18 +118,18 @@ public class Tournament {
             if (count < 2) {
                this.resetCooldown(Tournament.State.CONTINUE);
                if (count != prevCount) {
-                  Component curr = new TextComponent(String.valueOf(count));
-                  Component min = new TextComponent(String.valueOf(2));
-                  curr.getChatStyle().setColor(ChatFormatting.YELLOW);
-                  min.getChatStyle().setColor(ChatFormatting.YELLOW);
-                  Component message = new ChatComponentTranslation("fisktag.ingame.tournament.waiting", new Object[]{curr, min});
-                  message.getChatStyle().setColor(ChatFormatting.GOLD);
+                  IChatComponent curr = new ChatComponentText(String.valueOf(count));
+                  IChatComponent min = new ChatComponentText(String.valueOf(2));
+                  curr.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+                  min.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+                  IChatComponent message = new ChatComponentTranslation("fisktag.ingame.tournament.waiting", new Object[]{curr, min});
+                  message.getChatStyle().setColor(EnumChatFormatting.GOLD);
                   message.getChatStyle().setBold(true);
                   FTHelper.broadcastChatMessage(world, message);
                }
             } else if (prevCount < 2) {
-               Component message = new ChatComponentTranslation("fisktag.ingame.tournament.starting", new Object[0]);
-               message.getChatStyle().setColor(ChatFormatting.GOLD);
+               IChatComponent message = new ChatComponentTranslation("fisktag.ingame.tournament.starting", new Object[0]);
+               message.getChatStyle().setColor(EnumChatFormatting.GOLD);
                message.getChatStyle().setBold(true);
                FTHelper.broadcastChatMessage(world, message);
             }
@@ -138,7 +138,7 @@ public class Tournament {
          if (this.nextWick != null) {
             if (--this.cooldown == -80) {
                ScoreTeam team = ScoreTeam.get(this.nextWick);
-               Component message = new ChatComponentTranslation("fisktag.ingame.gamemode.johnwick.info", new Object[0]);
+               IChatComponent message = new ChatComponentTranslation("fisktag.ingame.gamemode.johnwick.info", new Object[0]);
                if (team != null) {
                   message.getChatStyle().setColor(team.formatting);
                }
@@ -225,15 +225,15 @@ public class Tournament {
                s = s + "_";
             }
 
-            Component points = new TextComponent(p);
-            Component line = new TextComponent(s);
-            Component name = new TextComponent(player.getCommandSenderName());
-            Component c = new ChatComponentTranslation("#%s - %s%s - %s", new Object[]{i + 1, line, points, name});
-            points.getChatStyle().setColor(ChatFormatting.YELLOW);
-            line.getChatStyle().setColor(ChatFormatting.DARK_GRAY);
-            name.getChatStyle().setColor(ChatFormatting.GREEN);
+            IChatComponent points = new ChatComponentText(p);
+            IChatComponent line = new ChatComponentText(s);
+            IChatComponent name = new ChatComponentText(player.getCommandSenderName());
+            IChatComponent c = new ChatComponentTranslation("#%s - %s%s - %s", new Object[]{i + 1, line, points, name});
+            points.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+            line.getChatStyle().setColor(EnumChatFormatting.DARK_GRAY);
+            name.getChatStyle().setColor(EnumChatFormatting.GREEN);
             c.getChatStyle()
-               .setColor(i == 0 ? ChatFormatting.GOLD : (i == 1 ? ChatFormatting.GRAY : ChatFormatting.DARK_GREEN))
+               .setColor(i == 0 ? EnumChatFormatting.GOLD : (i == 1 ? EnumChatFormatting.GRAY : EnumChatFormatting.DARK_GREEN))
                .setBold(i == 0);
             FTHelper.broadcastChatMessage(world, c);
          }

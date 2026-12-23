@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.vecmath.Point3f;
-import net.minecraft.client.renderer.Tessellator;
+import com.fiskmods.heroes.client.compat.Tessellator;
 
 public class ShapeFactory {
    private static List<ShapeFactory.Vert> vertices = new ArrayList<>();

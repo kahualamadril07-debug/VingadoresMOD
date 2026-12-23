@@ -10,14 +10,14 @@ import com.fiskmods.heroes.util.SHHelper;
 import net.minecraftforge.registries.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
+import net.minecraft.world.level.entity.player.Player;
+import net.minecraft.world.level.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.level.Level;
 
 public class EntitySpellWhip extends ThrowableProjectile implements IEntityAdditionalSpawnData, MessageHookEntity.IHookingEntity {
    private final EntityContainer<Entity> targetContainer = new EntityContainer<>(Entity.class, this);

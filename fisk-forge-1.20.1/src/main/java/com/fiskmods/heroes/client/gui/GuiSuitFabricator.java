@@ -26,14 +26,14 @@ import net.minecraft.client.sounds.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderManager;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.ChatFormatting;
+import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
@@ -233,7 +233,7 @@ public class GuiSuitFabricator extends GuiContainer {
       ItemStack stack = this.tile.getStackInSlot(10);
       if (this.hoveredMissingStack != null) {
          this.drawHoveringText(
-            Arrays.asList(this.hoveredMissingStack.getDisplayName(), ChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
+            Arrays.asList(this.hoveredMissingStack.getDisplayName(), EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
             mouseX,
             mouseY,
             this.fontRendererObj
@@ -248,14 +248,14 @@ public class GuiSuitFabricator extends GuiContainer {
          if (flag && new Rectangle(this.guiLeft + 12, this.guiTop + 17, 36, 48).contains(mouseX, mouseY)) {
             if (stack == null) {
                this.drawHoveringText(
-                  Arrays.asList(ChatFormatting.RED + I18n.format("gui.suit_fabricator.no_drive", new Object[0])),
+                  Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.no_drive", new Object[0])),
                   mouseX,
                   mouseY,
                   this.fontRendererObj
                );
             } else {
                this.drawHoveringText(
-                  this.fontRendererObj.listFormattedStringToWidth(ChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
+                  this.fontRendererObj.listFormattedStringToWidth(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
                   mouseX,
                   mouseY,
                   this.fontRendererObj
@@ -284,8 +284,8 @@ public class GuiSuitFabricator extends GuiContainer {
                         (k, v) -> list.add(
                            String.format(
                               "%sx %s",
-                              ChatFormatting.YELLOW.toString() + v + ChatFormatting.GRAY,
-                              ChatFormatting.RESET + k.item.getItemStackDisplayName(k.createStack(v))
+                              EnumChatFormatting.YELLOW.toString() + v + EnumChatFormatting.GRAY,
+                              EnumChatFormatting.RESET + k.item.getItemStackDisplayName(k.createStack(v))
                            )
                         )
                      );
@@ -295,9 +295,9 @@ public class GuiSuitFabricator extends GuiContainer {
                   this.drawHoveringText(
                      Arrays.asList(
                         SHFormatHelper.formatHero(iter),
-                        ChatFormatting.GRAY
+                        EnumChatFormatting.GRAY
                            + I18n.format(
-                              "gui.suit_fabricator.slot", new Object[]{ChatFormatting.RESET.toString() + i, ItemSuitDrive.getHeroes(stack).count()}
+                              "gui.suit_fabricator.slot", new Object[]{EnumChatFormatting.RESET.toString() + i, ItemSuitDrive.getHeroes(stack).count()}
                            )
                      ),
                      mouseX,

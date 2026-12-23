@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import io.netty.buffer.ByteBuf;
 import java.util.Iterator;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.LivingEntity;
 
 public class MessageGrappleArrowCut extends AbstractMessage<MessageGrappleArrowCut> {
    private int id;

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.JsonType;
 import com.fiskmods.heroes.client.pack.json.NBTType;
 import com.fiskmods.heroes.util.SHHelper;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class DamagePropertyIgnite extends DamageProperty<Integer> {

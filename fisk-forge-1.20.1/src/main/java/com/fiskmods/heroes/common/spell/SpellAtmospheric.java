@@ -26,8 +26,8 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.IEntitySelector;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.entity.Entity;
+import net.minecraft.world.level.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
