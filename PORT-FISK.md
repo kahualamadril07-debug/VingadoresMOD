@@ -47,3 +47,20 @@ Se portarmos o mod **sem mudar nada**, o formato dos heropacks continua idêntic
 - São **2424 classes de 1.7.10** → 1.20.1 (Java 6→17, Forge reescrito, renderização GL11→PoseStack, GUI redesenhada, registros novos...). É um port **enorme** — o maior trabalho que já pegamos aqui.
 - "Sem mudar nada" = nenhum conteúdo novo, nenhuma mudança de gameplay — só o esforço de compatibilidade de API que TODO port exige.
 - Vamos em fases, com build verde a cada etapa. Cada fase entregue fica funcionando.
+
+---
+
+## PROGRESSO DO PORT (atualizado conforme as fases passam no CI)
+
+- [x] Fase 1 — Descompilar (1885 .java)
+- [x] Fase 2 — Esqueleto + CI verde + smoke test automático (servidor Forge sobe e checa crash A CADA BUILD)
+- [~] Fase 3 — Núcleo:
+  - [x] 15 utilitários puros (ArrayStack, BackupList/Map, Pair, Triple, Navigator...)
+  - [x] Vec3Container
+  - [x] Config completo e fiel: Configuration/Property (reimplementação 1.7.10), SHConfig, SHWorldConfig, SyncedConfig (mesmas chaves/padrões)
+  - [x] Rede 1.7.10 recriada sobre SimpleChannel: IMessage, IMessageHandler, MessageContext, AbstractMessage, CustomNetworkWrapper, FiskNetworkWrapper, TargetPoint (codec compartilhado fiel ao original)
+  - [x] MessageOnGround (1ª mensagem)
+  - [x] Proxies (Common/Client/Server) + classe principal FiskHeroes (ciclo de vida moderno, config fiskheroes.cfg, 1º de abril, battlegear check)
+  - [x] **VERIFICADO: build verde + servidor Forge sobe com o mod e carrega sem crash (run 51396228162)**
+  - [ ] Demais ~49 mensagens de rede (entram com seus sistemas nas fases 4-7)
+  - [ ] Registro de itens/blocks/entidades (fase 5)
