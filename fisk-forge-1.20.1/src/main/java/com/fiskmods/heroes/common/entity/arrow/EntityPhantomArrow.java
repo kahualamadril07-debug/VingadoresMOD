@@ -26,7 +26,7 @@ public class EntityPhantomArrow extends EntityTrickArrow {
    @Override
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       super.handlePostDamageEffects(entityHit);
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          StatusEffect.add(entityHit, StatEffect.PHASE_SUPPRESSANT, Rule.TICKS_PHANTOMARROW.getHero(this.getShooter()), 0);
       }
    }

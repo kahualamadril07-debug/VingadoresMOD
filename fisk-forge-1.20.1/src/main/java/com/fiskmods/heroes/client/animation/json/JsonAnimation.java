@@ -43,7 +43,7 @@ public class JsonAnimation<T> implements IJsonObject<JsonAnimation<T>>, IAnimati
    public void inherit(JsonAnimation parent) throws IOException {
    }
 
-   public void load(IResourceManager manager, AnimationType<T> type) throws IOException {
+   public void load(ResourceManager manager, AnimationType<T> type) throws IOException {
       for (Entry<String, AnimationInput> e : this.inputs.entrySet()) {
          e.getValue().load(manager, type);
       }

@@ -41,7 +41,7 @@ public class TexturePath {
    }
 
    public static TexturePath of(ResourceVarTx tx, String s) {
-      return tx != null && !StringUtils.isNullOrEmpty(s) ? new TexturePath(tx, s) : null;
+      return tx != null && !StringUtil.isNullOrEmpty(s) ? new TexturePath(tx, s) : null;
    }
 
    public static String format(String s, String textureDir) {

@@ -22,13 +22,13 @@ public class ItemSwordBlade extends Item implements IItemListEntry {
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconFromDamage(int metadata) {
-      int i = Mth.clamp_int(metadata, 0, this.icons.length - 1);
+      int i = Mth.clamp(metadata, 0, this.icons.length - 1);
       return this.icons[i];
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      int i = Mth.clamp_int(stack.getMetadata(), 0, NAMES.length - 1);
-      return super.getUnlocalizedName() + "." + NAMES[i];
+   public String getDescriptionId(ItemStack stack) {
+      int i = Mth.clamp(stack.getMetadata(), 0, NAMES.length - 1);
+      return super.getDescriptionId() + "." + NAMES[i];
    }
 
    @SideOnly(Side.CLIENT)
@@ -54,6 +54,6 @@ public class ItemSwordBlade extends Item implements IItemListEntry {
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return stack.getUnlocalizedName();
+      return stack.getDescriptionId();
    }
 }

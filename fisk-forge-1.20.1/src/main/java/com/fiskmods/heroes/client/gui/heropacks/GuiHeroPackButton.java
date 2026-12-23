@@ -36,7 +36,7 @@ public class GuiHeroPackButton extends GuiButton {
          }
 
          this.drawCenteredString(
-            mc.fontRendererObj, this.displayString, this.xPosition + this.width / 2, this.yPosition + (this.height - 8) / 2, color
+            mc.font, this.displayString, this.xPosition + this.width / 2, this.yPosition + (this.height - 8) / 2, color
          );
       }
    }

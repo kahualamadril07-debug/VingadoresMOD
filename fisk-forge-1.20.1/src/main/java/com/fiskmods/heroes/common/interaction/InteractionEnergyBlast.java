@@ -50,7 +50,7 @@ public class InteractionEnergyBlast extends InteractionBase {
                mop = new MovingObjectPosition(0, 0, 0, 0, Vectors.getOffsetCoords(sender, 0.0, 0.0, range), false);
             }
 
-            sender.worldObj.spawnEntityInWorld(new EntityEnergyBlast(sender.worldObj, sender, mop.hitVec));
+            sender.level.addFreshEntity(new EntityEnergyBlast(sender.level, sender, mop.hitVec));
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
          }
       } else if (sender == clientPlayer) {

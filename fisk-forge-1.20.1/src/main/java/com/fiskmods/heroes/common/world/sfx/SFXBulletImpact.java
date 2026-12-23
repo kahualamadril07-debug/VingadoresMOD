@@ -13,28 +13,28 @@ public class SFXBulletImpact {
    }
 
    public static void executeEntity(Level world, Vec3 hitVec, Vec3 dir) {
-      SFXType.BULLET_IMPACT_ENTITY.execute(world, hitVec.xCoord, hitVec.yCoord, hitVec.zCoord, 64.0, buf -> {
-         buf.writeFloat((float)hitVec.xCoord);
-         buf.writeFloat((float)hitVec.yCoord);
-         buf.writeFloat((float)hitVec.zCoord);
-         buf.writeFloat((float)dir.xCoord);
-         buf.writeFloat((float)dir.yCoord);
-         buf.writeFloat((float)dir.zCoord);
+      SFXType.BULLET_IMPACT_ENTITY.execute(world, hitVec.x, hitVec.y, hitVec.z, 64.0, buf -> {
+         buf.writeFloat((float)hitVec.x);
+         buf.writeFloat((float)hitVec.y);
+         buf.writeFloat((float)hitVec.z);
+         buf.writeFloat((float)dir.x);
+         buf.writeFloat((float)dir.y);
+         buf.writeFloat((float)dir.z);
       });
    }
 
    public static void executeBlock(Level world, Vec3 hitVec, BlockPos pos, int side) {
-      SFXType.BULLET_IMPACT_BLOCK.execute(world, hitVec.xCoord, hitVec.yCoord, hitVec.zCoord, 64.0, buf -> {
-         buf.writeFloat((float)hitVec.xCoord);
-         buf.writeFloat((float)hitVec.yCoord);
-         buf.writeFloat((float)hitVec.zCoord);
+      SFXType.BULLET_IMPACT_BLOCK.execute(world, hitVec.x, hitVec.y, hitVec.z, 64.0, buf -> {
+         buf.writeFloat((float)hitVec.x);
+         buf.writeFloat((float)hitVec.y);
+         buf.writeFloat((float)hitVec.z);
          BlockPos.toBytes(buf, pos);
          buf.writeByte(side);
       });
    }
 
    public static void executeClientEntity(Level world, ByteBuf buf) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          float x = buf.readFloat();
          float y = buf.readFloat();
          float z = buf.readFloat();
@@ -50,14 +50,14 @@ public class SFXBulletImpact {
    }
 
    public static void executeClientBlock(Level world, ByteBuf buf) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          float x = buf.readFloat();
          float y = buf.readFloat();
          float z = buf.readFloat();
          BlockPos pos = BlockPos.fromBytes(buf);
-         Block block = world.getBlock(pos.x, pos.y, pos.z);
+         Block block = world.getBlockState(pos.x, pos.y, pos.z);
          int side = buf.readByte();
-         if (block.getMaterial() != Material.air) {
+         if (block.defaultBlockState() != Material.air) {
             for (int i = 0; i < 4; i++) {
                world.spawnParticle("blockcrack_" + Block.getIdFromBlock(block) + "_" + world.getBlockMetadata(pos.x, pos.y, pos.z), x, y, z, 0.0, 0.0, 0.0);
             }

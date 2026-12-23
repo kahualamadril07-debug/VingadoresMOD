@@ -20,7 +20,7 @@ public class GuiHeroPackSelected extends GuiHeroPackList {
    }
 
    @Override
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       this.parent.hoveredDomain = null;
       if (mouseY < this.bottom) {
          synchronized (this.list) {
@@ -35,6 +35,6 @@ public class GuiHeroPackSelected extends GuiHeroPackList {
          }
       }
 
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
    }
 }

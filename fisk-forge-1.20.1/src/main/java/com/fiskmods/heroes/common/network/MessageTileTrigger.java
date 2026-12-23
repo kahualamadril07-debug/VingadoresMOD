@@ -21,7 +21,7 @@ public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
    private MessageTileTrigger(DimensionalCoords coords, @Nonnull Player player, byte[] data) {
       this.coords = coords;
       this.data = data;
-      this.id = player.getEntityId();
+      this.id = player.getId();
    }
 
    public void fromBytes(ByteBuf buf) {
@@ -43,7 +43,7 @@ public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
       if (sender != null && (!this.context.side.isClient() || sender != FiskHeroes.proxy.getPlayer())) {
          try {
             BlockEntity tile = this.getWorld(this.coords.dimension)
-               .getTileEntity(this.coords.posX, this.coords.posY, this.coords.posZ);
+               .getBlockEntity(this.coords.posX, this.coords.posY, this.coords.posZ);
             if (tile instanceof MessageTileTrigger.ITileDataCallback) {
                ((MessageTileTrigger.ITileDataCallback)tile).receive(sender, Unpooled.copiedBuffer(this.data));
                if (this.context.side.isServer()) {
@@ -61,7 +61,7 @@ public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
 
       default void sendToServer(Consumer<ByteBuf> c) {
          BlockEntity tile = (BlockEntity)this;
-         if (tile.getWorld().isRemote) {
+         if (tile.getWorld().isClientSide) {
             Player from = FiskHeroes.proxy.getPlayer();
             if (from != null) {
                ByteBuf buf = Unpooled.buffer();

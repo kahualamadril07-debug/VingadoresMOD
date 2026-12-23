@@ -26,7 +26,7 @@ public class BlockUnstableQM extends BlockSH {
       return renderPass == 0 ? 15728880 : super.getMixedBrightnessForBlock(world, x, y, z);
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockUnstableQM.RENDER_ID;
    }
 
@@ -36,7 +36,7 @@ public class BlockUnstableQM extends BlockSH {
 
    @SideOnly(Side.CLIENT)
    public IIcon getIcon(int side, int metadata) {
-      return renderPass == 1 ? this.blockIcon : this.icons[Mth.clamp_int(metadata, 0, this.icons.length - 1)];
+      return renderPass == 1 ? this.blockIcon : this.icons[Mth.clamp(metadata, 0, this.icons.length - 1)];
    }
 
    @SideOnly(Side.CLIENT)

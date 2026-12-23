@@ -15,7 +15,7 @@ public class MessageSyncExperience extends AbstractMessage<MessageSyncExperience
    }
 
    public MessageSyncExperience(Player player, Experience experience) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.experience = experience;
    }
 

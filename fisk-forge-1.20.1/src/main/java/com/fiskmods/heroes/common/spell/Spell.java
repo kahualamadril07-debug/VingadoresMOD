@@ -77,10 +77,10 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       if (this.spellSet != null && this.spellSet.getModifierEntry() != null) {
-         this.spellSet.getModifierEntry().writeToNBT(nbt);
-         nbt.setByte("Id", (byte)(this.id & 0xFF));
+         this.spellSet.getModifierEntry().save(nbt);
+         nbt.putByte("Id", (byte)(this.id & 0xFF));
       }
 
       return nbt;
@@ -105,7 +105,7 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
       return e != null && (set = e.get(PowerProperty.SPELLS)) != null ? set.get(nbt.getByte("Id") & 255) : null;
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.prevCooldown = this.cooldown;
       if (this.cooldown > 0) {
          this.cooldown--;
@@ -113,7 +113,7 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
    }
 
    public void trigger(Player player) {
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          TargetPoint target = this.getTargetPoint(player);
          if (target == null) {
             SHNetworkManager.wrapper.sendToDimension(new MessageTriggerSpell(player, this), player.dimension);

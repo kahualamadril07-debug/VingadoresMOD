@@ -60,7 +60,7 @@ public class FabricatorDummyWorld extends Level {
       }, "Dummy World", new WorldSettings(0L, GameType.SURVIVAL, true, false, WorldOptions.DEFAULT), null, null);
    }
 
-   public boolean isDaytime() {
+   public boolean isDay() {
       return true;
    }
 
@@ -72,7 +72,7 @@ public class FabricatorDummyWorld extends Level {
       return false;
    }
 
-   public Block getBlock(int x, int y, int z) {
+   public Block getBlockState(int x, int y, int z) {
       return Blocks.air;
    }
 

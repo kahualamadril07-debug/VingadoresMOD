@@ -44,18 +44,18 @@ public class ExperienceBarRenderer {
          if (xpDifference != null) {
             int c = xpDifference < 0 ? 13828127 : 16767052;
             String s = (xpDifference < 0 ? "" : "+") + SHFormatHelper.formatNumber(xpDifference);
-            mc.fontRendererObj.drawStringWithShadow(s, left + 182 - mc.fontRendererObj.getStringWidth(s), top - 12, c | a);
+            mc.font.drawStringWithShadow(s, left + 182 - mc.font.getStringWidth(s), top - 12, c | a);
          }
 
          if (level < 85) {
             String s = SHFormatHelper.formatNumber(total);
             String text = s + " / " + SHFormatHelper.formatNumber(cap);
-            GL11.glTranslatef(x + (4 - mc.fontRendererObj.getStringWidth(s + " /")) * scale, top + 7, 0.0F);
+            GL11.glTranslatef(x + (4 - mc.font.getStringWidth(s + " /")) * scale, top + 7, 0.0F);
             GL11.glScalef(scale, scale, 1.0F);
             SHRenderHooks.drawOutlinedString(text, 0, 0, 16777215 | a, a);
          } else {
             String text = I18n.format("fisktag.ingame.experience.max", new Object[0]);
-            GL11.glTranslatef(x - mc.fontRendererObj.getStringWidth(text) * scale / 2.0F, top + 7, 0.0F);
+            GL11.glTranslatef(x - mc.font.getStringWidth(text) * scale / 2.0F, top + 7, 0.0F);
             GL11.glScalef(scale, scale, 1.0F);
             SHRenderHooks.drawOutlinedString(text, 0, 0, 16777215 | a, a);
          }

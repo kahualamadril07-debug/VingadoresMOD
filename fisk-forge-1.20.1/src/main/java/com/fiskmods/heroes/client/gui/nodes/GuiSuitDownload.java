@@ -46,13 +46,13 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
       this.tileentity = tile;
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       this.nodeList = new GuiSuitNodeList(this, this.unlockedSuits, true, this.width / 2 - 180 - 6, (this.height - 164) / 2, 180, 164);
       this.driveList = new GuiSuitNodeList(this, this.selectedSuits, false, this.width / 2 + 6, (this.height - 164) / 2, 180, 164);
       Keyboard.enableRepeatEvents(true);
       this.searchField = new GuiTextField(
-         this.fontRendererObj, this.width / 2 - 180 - 6, (this.height + 164) / 2 + 6, 180, this.fontRendererObj.FONT_HEIGHT + 6
+         this.font, this.width / 2 - 180 - 6, (this.height + 164) / 2 + 6, 180, this.font.FONT_HEIGHT + 6
       );
       this.searchField.setMaxStringLength(31);
       this.searchField.setTextColor(-1);
@@ -61,14 +61,14 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
 
    public void doneLoading() {
       if (this.loadingStats) {
-         this.updateSuits(this.mc.thePlayer.getHeldItem());
+         this.updateSuits(this.mc.thePlayer.getMainHandItem());
          this.updateUnlockedSuits();
          this.loadingStats = false;
       }
    }
 
-   public void updateScreen() {
-      ItemStack stack = this.mc.thePlayer.getHeldItem();
+   public void tick() {
+      ItemStack stack = this.mc.thePlayer.getMainHandItem();
       if (!ItemStack.areItemStacksEqual(stack, this.prevItemStack)) {
          this.updateSuits(this.prevItemStack = stack);
       }
@@ -95,12 +95,12 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
 
       for (FabricatorNode node : FabricatorRegistry.nodes()) {
          if (node.getSuit() != null && node.get(this.mc.thePlayer).isUnlocked() && !this.selectedSuits.contains(node.getSuit())) {
-            if (!StringUtils.isNullOrEmpty(s)) {
+            if (!StringUtil.isNullOrEmpty(s)) {
                Hero h = node.getSuit();
                if (!h.getLocalizedName().toLowerCase(Locale.ROOT).contains(s)
                   && (h.getVersion() == null || !I18n.format(h.getVersion(), new Object[0]).toLowerCase(Locale.ROOT).contains(s))
                   && !h.getName().contains(s)) {
-                  PackReference ref = HeroPackLoader.INSTANCE.getPack(h.getRegistryName().getResourceDomain());
+                  PackReference ref = HeroPackLoader.INSTANCE.getPack(h.getRegistryName().getNamespace());
                   if (ref == null
                      || !ref.name.toLowerCase(Locale.ROOT).contains(s)
                      || ref.watermark != null && !ref.watermark.toLowerCase(Locale.ROOT).contains(s)) {
@@ -135,7 +135,7 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
       };
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
       if (key == 15 && !this.searchField.isFocused()) {
          this.searchField.setFocused(true);
       } else if (this.searchField.textboxKeyTyped(c, key)) {
@@ -144,7 +144,7 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
          this.mc.displayGuiScreen(null);
          this.mc.setIngameFocus();
       } else {
-         super.keyTyped(c, key);
+         super.keyPressed(c, key);
       }
    }
 
@@ -153,35 +153,35 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
       this.searchField.mouseClicked(mouseX, mouseY, mouseButton);
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       if (this.tileentity != null) {
          this.tileentity.sendToServer(buf -> buf.writeBoolean(false));
       }
 
       if (this.dirty && this.mc.thePlayer != null) {
          MessageItemTrigger.IItemDataCallback.sendDataToServer(
-            this.mc.thePlayer.getHeldItem(), buf -> ItemSuitDrive.toBytes(buf, this.selectedSuits)
+            this.mc.thePlayer.getMainHandItem(), buf -> ItemSuitDrive.toBytes(buf, this.selectedSuits)
          );
       }
 
       Keyboard.enableRepeatEvents(false);
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.mc != null) {
-         this.drawDefaultBackground();
+         this.renderBackground();
       }
 
       if (!this.loadingStats) {
-         int y = (this.height - 164) / 2 - this.fontRendererObj.FONT_HEIGHT - 4;
-         this.drawCenteredString(this.fontRendererObj, I18n.format("gui.suit_download.unlocked", new Object[0]), (this.width - 180 - 6) / 2, y, -1);
-         this.drawCenteredString(this.fontRendererObj, I18n.format("gui.suit_download.stored", new Object[0]), (this.width + 180 + 6) / 2, y, -1);
-         this.driveList.drawScreen(mouseX, mouseY, partialTicks);
-         this.nodeList.drawScreen(mouseX, mouseY, partialTicks);
+         int y = (this.height - 164) / 2 - this.font.FONT_HEIGHT - 4;
+         this.drawCenteredString(this.font, I18n.format("gui.suit_download.unlocked", new Object[0]), (this.width - 180 - 6) / 2, y, -1);
+         this.drawCenteredString(this.font, I18n.format("gui.suit_download.stored", new Object[0]), (this.width + 180 + 6) / 2, y, -1);
+         this.driveList.render(mouseX, mouseY, partialTicks);
+         this.nodeList.render(mouseX, mouseY, partialTicks);
          this.searchField.drawTextBox();
          Mouse.getDWheel();
       }

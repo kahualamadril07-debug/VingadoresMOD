@@ -15,9 +15,9 @@ public class EntitySHBarrierFX extends EntitySHTexturedFX {
       this.motionZ = 0.0;
       this.particleScale = 5.0F;
       this.particleMaxAge = 60;
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
       IIcon icon = FTBlocks.barrier.getIcon(0, 0);
       this.minU = icon.getMinU();
       this.maxU = icon.getMaxU();
@@ -30,15 +30,15 @@ public class EntitySHBarrierFX extends EntitySHTexturedFX {
       return TextureMap.locationBlocksTexture;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (++this.particleAge >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       } else {
-         int x = Mth.floor_double(this.posX);
-         int y = Mth.floor_double(this.posY);
-         int z = Mth.floor_double(this.posZ);
-         if (this.worldObj.getBlock(x, y, z) != FTBlocks.barrier) {
-            this.setDead();
+         int x = Mth.floor(this.posX);
+         int y = Mth.floor(this.posY);
+         int z = Mth.floor(this.posZ);
+         if (this.level.getBlockState(x, y, z) != FTBlocks.barrier) {
+            this.discard();
          }
       }
    }

@@ -36,8 +36,8 @@ public class StructurePizzeria extends Village {
 
    protected void writeStructureToNBT(CompoundTag nbt) {
       super.writeStructureToNBT(nbt);
-      nbt.setBoolean("Chest", this.hasMadeChest);
-      nbt.setBoolean("Pizza", this.hasMadePizza);
+      nbt.putBoolean("Chest", this.hasMadeChest);
+      nbt.putBoolean("Pizza", this.hasMadePizza);
    }
 
    protected void readStructureFromNBT(CompoundTag nbt) {
@@ -109,9 +109,9 @@ public class StructurePizzeria extends Village {
          int j = this.getXWithOffset(1, 8);
          int k = this.getZWithOffset(1, 8);
          if (bb.isVecInside(j, i, k)) {
-            if (world.getBlock(j, i, k) != ModBlocks.pizza) {
+            if (world.getBlockState(j, i, k) != ModBlocks.pizza) {
                world.setBlock(j, i, k, ModBlocks.pizza, 0, 2);
-               TileEntityPizza tile = (TileEntityPizza)world.getTileEntity(j, i, k);
+               TileEntityPizza tile = (TileEntityPizza)world.getBlockEntity(j, i, k);
                if (tile != null) {
                   tile.pizza = Pizza.generate(rand, 1 + rand.nextInt(3));
                }

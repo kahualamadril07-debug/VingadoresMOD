@@ -26,12 +26,12 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
       this.includeCaster = include;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.ticksExisted == 1) {
-         SHMapData data = SHMapData.get(this.worldObj);
+         SHMapData data = SHMapData.get(this.level);
          AABB aabb = this.boundingBox.expand(this.radius, this.radius, this.radius);
 
-         for (Entity entity : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, aabb)) {
+         for (Entity entity : this.level.getEntities(this, aabb)) {
             if (this.includeCaster || entity != this.casterEntity && entity.riddenByEntity != this.casterEntity) {
                data.setGravity(entity, this.gravity);
             }
@@ -39,7 +39,7 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
       }
 
       if (this.ticksExisted > 30) {
-         this.setDead();
+         this.discard();
       }
    }
 

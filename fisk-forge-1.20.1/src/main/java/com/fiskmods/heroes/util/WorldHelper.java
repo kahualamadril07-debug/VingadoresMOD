@@ -33,7 +33,7 @@ public class WorldHelper {
    }
 
    public static float getGravityFactor(Entity entity) {
-      return entity instanceof Player && ((Player)entity).capabilities.isFlying ? 1.0F : getGravityFactor(entity.worldObj);
+      return entity instanceof Player && ((Player)entity).getAbilities.flying ? 1.0F : getGravityFactor(entity.level);
    }
 
    public static float getExtraGravity(Level world) {
@@ -42,7 +42,7 @@ public class WorldHelper {
    }
 
    public static float getExtraGravity(Entity entity) {
-      return entity instanceof Player && ((Player)entity).capabilities.isFlying ? 0.0F : getExtraGravity(entity.worldObj);
+      return entity instanceof Player && ((Player)entity).getAbilities.flying ? 0.0F : getExtraGravity(entity.level);
    }
 
    public static boolean canBreatheInSpace(LivingEntity entity, HeroIteration iter) {
@@ -53,7 +53,7 @@ public class WorldHelper {
          || Hero.Property.BREATHE_SPACE.test(entity, iter);
    }
 
-   public static List<AABB> getCollidingBoundingBoxes(Entity entity, AABB aabb) {
-      return Vars.INTANGIBLE.get(entity) ? ASMHooks.getCollidingBoundingBoxes(entity, aabb) : entity.worldObj.getCollidingBoundingBoxes(entity, aabb);
+   public static List<AABB> getCollisions(Entity entity, AABB aabb) {
+      return Vars.INTANGIBLE.get(entity) ? ASMHooks.getCollisions(entity, aabb) : entity.level.getCollisions(entity, aabb);
    }
 }

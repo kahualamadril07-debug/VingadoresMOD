@@ -20,8 +20,8 @@ public class RenderSonicWave extends Render {
    public void render(EntitySonicWave entity, double x, double y, double z, float f, float partialTicks) {
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y + entity.height / 2.0F, (float)z);
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw), 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(-SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch), 1.0F, 0.0F, 0.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.yRot, entity.yRotO), 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(-SHRenderHelper.interpolate(entity.xRot, entity.xRotO), 1.0F, 0.0F, 0.0F);
       Tessellator tessellator = Tessellator.instance;
       tessellator.startDrawingQuads();
       tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, entity.getOpacity(partialTicks));
@@ -38,20 +38,20 @@ public class RenderSonicWave extends Render {
          float pitch = 0.0F;
          float yaw = 0.0F;
          float roll = i * angleIncr;
-         vec3.rotateAroundX(-pitch * (float) Math.PI / 180.0F);
-         vec3.rotateAroundY(-yaw * (float) Math.PI / 180.0F);
+         vec3.xRot(-pitch * (float) Math.PI / 180.0F);
+         vec3.yRot(-yaw * (float) Math.PI / 180.0F);
          vec3.rotateAroundZ(-roll * (float) Math.PI / 180.0F);
-         vec31.rotateAroundX(-pitch * (float) Math.PI / 180.0F);
-         vec31.rotateAroundY(-yaw * (float) Math.PI / 180.0F);
+         vec31.xRot(-pitch * (float) Math.PI / 180.0F);
+         vec31.yRot(-yaw * (float) Math.PI / 180.0F);
          vec31.rotateAroundZ(-roll * (float) Math.PI / 180.0F);
-         tessellator.addVertex(vec3.xCoord, vec3.yCoord, 0.0);
-         tessellator.addVertex(vec3.xCoord, vec3.yCoord, length);
-         tessellator.addVertex(prevVec.xCoord, prevVec.yCoord, length);
-         tessellator.addVertex(prevVec.xCoord, prevVec.yCoord, 0.0);
-         tessellator.addVertex(vec31.xCoord, vec31.yCoord, 0.0);
-         tessellator.addVertex(vec3.xCoord, vec3.yCoord, 0.0);
-         tessellator.addVertex(prevVec.xCoord, prevVec.yCoord, 0.0);
-         tessellator.addVertex(prevVec1.xCoord, prevVec1.yCoord, 0.0);
+         tessellator.addVertex(vec3.x, vec3.y, 0.0);
+         tessellator.addVertex(vec3.x, vec3.y, length);
+         tessellator.addVertex(prevVec.x, prevVec.y, length);
+         tessellator.addVertex(prevVec.x, prevVec.y, 0.0);
+         tessellator.addVertex(vec31.x, vec31.y, 0.0);
+         tessellator.addVertex(vec3.x, vec3.y, 0.0);
+         tessellator.addVertex(prevVec.x, prevVec.y, 0.0);
+         tessellator.addVertex(prevVec1.x, prevVec1.y, 0.0);
          prevVec = Vectors.copy(vec3);
          prevVec1 = Vectors.copy(vec31);
       }

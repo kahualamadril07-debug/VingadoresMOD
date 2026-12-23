@@ -15,7 +15,7 @@ public class DataVarAiming extends DataVar<Boolean> {
    }
 
    private static void onValueChanged(Entity entity, Boolean prev, Boolean value, SoundTrigger[] triggers) {
-      if (entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && entity instanceof LivingEntity) {
          SoundTrigger trigger = triggers[value ? 0 : 1];
          if (trigger == null) {
             return;
@@ -27,7 +27,7 @@ public class DataVarAiming extends DataVar<Boolean> {
          }
 
          if (entity instanceof LivingEntity) {
-            Optional.ofNullable(((LivingEntity)entity).getHeldItem()).map(ItemFTWeapon::get).ifPresent(t -> t.dispatchSoundAtEntity(entity, trigger));
+            Optional.ofNullable(((LivingEntity)entity).getMainHandItem()).map(ItemFTWeapon::get).ifPresent(t -> t.dispatchSoundAtEntity(entity, trigger));
          }
       }
    }

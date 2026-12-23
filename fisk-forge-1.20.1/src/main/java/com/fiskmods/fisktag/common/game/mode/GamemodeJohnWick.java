@@ -26,8 +26,8 @@ public class GamemodeJohnWick extends Gamemode {
 
    @Override
    public SpawnLocation selectSpawnLocation(ServerFiskTagMatch match, Player player, ScoreTeam team, FiskTagMatch.MatchState state) {
-      if (state == FiskTagMatch.MatchState.UNKNOWN && team.getSize(player.worldObj, match) <= 1) {
-         List<Player> enemies = team.swap().getMembers(player.worldObj);
+      if (state == FiskTagMatch.MatchState.UNKNOWN && team.getSize(player.level, match) <= 1) {
+         List<Player> enemies = team.swap().getMembers(player.level);
          return (SpawnLocation)FiskMath.getWeighted(
                player.getRNG(),
                Stream.of(SpawnTeam.TEAMS)

@@ -40,8 +40,8 @@ import com.fiskmods.heroes.util.GameProfileHelper;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.client.compat.FMLClientHandler;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.RenderTickEvent;
@@ -83,24 +83,24 @@ public enum ClientRenderHandler {
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onFOVUpdate(FOVUpdateEvent event) {
       Player player = event.entity;
-      ItemStack heldItem = player.getHeldItem();
-      AttributeInstance attr = player.getEntityAttribute(Attributes.movementSpeed);
+      ItemStack heldItem = player.getMainHandItem();
+      AttributeInstance attr = player.getAttribute(Attributes.movementSpeed);
       AttributeModifier modifier = attr.getModifier(SHAttributes.UUID_SPEEDSTER_MOD);
       if (modifier != null) {
          attr.removeModifier(modifier);
          double speed = attr.getAttributeValue();
          attr.applyModifier(modifier);
-         event.newfov = player.capabilities.isFlying ? 1.1F : 1.0F;
-         event.newfov = (float)(event.newfov * ((speed / player.capabilities.getWalkSpeed() + 1.0) / 2.0));
-         double vel = SHClientUtils.getCurrMotion(player).lengthVector();
+         event.newfov = player.getAbilities.flying ? 1.1F : 1.0F;
+         event.newfov = (float)(event.newfov * ((speed / player.getAbilities.getWalkSpeed() + 1.0) / 2.0));
+         double vel = SHClientUtils.getCurrMotion(player).length();
          double topSpeed = Vars.SPEED.get(player) < 1 ? 1.0 : SpeedsterHelper.getPlayerTopSpeed(player) * 50.0F / 60.0F / 60.0F;
          event.newfov = (float)(event.newfov + 0.5 * Math.min(vel / topSpeed, 1.0));
-         if (player.capabilities.getWalkSpeed() == 0.0F || Float.isNaN(event.newfov) || Float.isInfinite(event.newfov)) {
+         if (player.getAbilities.getWalkSpeed() == 0.0F || Float.isNaN(event.newfov) || Float.isInfinite(event.newfov)) {
             event.newfov = 1.0F;
          }
 
-         if (player.isUsingItem() && player.getItemInUse().getItem() == Items.bow) {
-            int i = player.getItemInUseDuration();
+         if (player.isUsingItem() && player.getUseItem().getItem() == Items.bow) {
+            int i = player.getUseItemRemainingTicks();
             float f1 = i / 20.0F;
             if (f1 > 1.0F) {
                f1 = 1.0F;
@@ -117,8 +117,8 @@ public enum ClientRenderHandler {
       }
 
       event.newfov = event.newfov + Vars.WEB_SWINGING_TIMER.interpolate(player) * 0.5F * (1.0F - Vars.WEB_RAPPEL_TIMER.interpolate(player));
-      if (player.isUsingItem() && player.getItemInUse().getItem() == ModItems.compoundBow) {
-         int i = player.getItemInUseDuration();
+      if (player.isUsingItem() && player.getUseItem().getItem() == ModItems.compoundBow) {
+         int i = player.getUseItemRemainingTicks();
          float f1 = i / ArmorAttribute.BOW_DRAWBACK.get(player, 30.0F);
          if (f1 > 1.0F) {
             f1 = 1.0F;
@@ -129,8 +129,8 @@ public enum ClientRenderHandler {
          event.newfov *= 1.0F - f1 * 0.15F;
       }
 
-      if (player.isUsingItem() && player.getItemInUse().getItem() == Items.bow) {
-         int i = player.getItemInUseDuration();
+      if (player.isUsingItem() && player.getUseItem().getItem() == Items.bow) {
+         int i = player.getUseItemRemainingTicks();
          float f1 = i / 20.0F;
          if (f1 > 1.0F) {
             f1 = 1.0F;
@@ -156,7 +156,7 @@ public enum ClientRenderHandler {
          zoom -= 0.1F * Vars.RECOIL.interpolate(player);
          event.newfov = FiskMath.lerp(
             event.newfov,
-            Mth.clamp_float(1.0F - 0.9F * zoom, 0.1F, 1.0F),
+            Mth.clamp(1.0F - 0.9F * zoom, 0.1F, 1.0F),
             f * Math.abs(Mth.cos(player.getSwingProgress(renderTick) * (float) Math.PI))
          );
       }
@@ -198,14 +198,14 @@ public enum ClientRenderHandler {
             }
          }
 
-         if (GuiSuperheroesBook.fakePlayer != null && GuiSuperheroesBook.fakePlayer.worldObj == this.mc.theWorld) {
-            GuiSuperheroesBook.fakePlayer.onUpdate();
+         if (GuiSuperheroesBook.fakePlayer != null && GuiSuperheroesBook.fakePlayer.level == this.mc.theWorld) {
+            GuiSuperheroesBook.fakePlayer.tick();
          } else if (this.mc != null && this.mc.theWorld != null) {
             GuiSuperheroesBook.fakePlayer = new EntityBookPlayer(this.mc);
          }
 
-         if (fakePlayer != null && fakePlayer.worldObj == this.mc.theWorld) {
-            fakePlayer.onUpdate();
+         if (fakePlayer != null && fakePlayer.level == this.mc.theWorld) {
+            fakePlayer.tick();
          } else if (this.mc != null && this.mc.theWorld != null) {
             fakePlayer = new EntityRenderItemPlayer(this.mc);
          }
@@ -261,10 +261,10 @@ public enum ClientRenderHandler {
          }
 
          for (ModelBiped model : new ModelBiped[]{event.renderer.modelArmorChestplate, event.renderer.modelArmor, event.renderer.modelBipedMain}) {
-            ItemStack stack = player.getHeldItem();
+            ItemStack stack = player.getMainHandItem();
             if (IDualItem.test(stack)) {
                model.heldItemLeft = 1;
-               if (player.getItemInUseCount() > 0 && player.getItemInUse() == stack) {
+               if (player.getItemInUseCount() > 0 && player.getUseItem() == stack) {
                   UseAnim enumaction = stack.getItemUseAction();
                   if (enumaction == UseAnim.block) {
                      model.heldItemLeft = 3;
@@ -320,12 +320,12 @@ public enum ClientRenderHandler {
             }
          }
 
-         Random random = new Random(player.getEntityId() + 1);
+         Random random = new Random(player.getId() + 1);
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
          for (IArrowData data : DataManager.getArrowsInEntity(player)) {
             if (data != null) {
-               EntityTrickArrow arrow = data.getEntity(player.worldObj);
+               EntityTrickArrow arrow = data.getEntity(player.level);
                if (arrow != null) {
                   GL11.glPushMatrix();
                   ModelRenderer modelrenderer = model.getRandomModelBox(random);
@@ -344,9 +344,9 @@ public enum ClientRenderHandler {
                   f1 *= -1.0F;
                   f2 *= -1.0F;
                   f3 *= -1.0F;
-                  float f7 = Mth.sqrt_float(f1 * f1 + f3 * f3);
-                  arrow.prevRotationYaw = arrow.rotationYaw = (float)(Math.atan2(f1, f3) * 180.0 / Math.PI);
-                  arrow.prevRotationPitch = arrow.rotationPitch = (float)(Math.atan2(f2, f7) * 180.0 / Math.PI);
+                  float f7 = Mth.sqrt(f1 * f1 + f3 * f3);
+                  arrow.yRotO = arrow.yRot = (float)(Math.atan2(f1, f3) * 180.0 / Math.PI);
+                  arrow.xRotO = arrow.xRot = (float)(Math.atan2(f2, f7) * 180.0 / Math.PI);
                   double d0 = 0.0;
                   double d1 = 0.0;
                   double d2 = 0.0;
@@ -373,13 +373,13 @@ public enum ClientRenderHandler {
                   GL11.glTranslatef(0.0F, 0.0F, 0.125F);
                   double d3 = player.field_71091_bM
                      + (player.field_71094_bP - player.field_71091_bM) * event.partialRenderTick
-                     - (player.prevPosX + (player.posX - player.prevPosX) * event.partialRenderTick);
+                     - (player.xo + (player.posX - player.xo) * event.partialRenderTick);
                   double d4 = player.field_71096_bN
                      + (player.field_71095_bQ - player.field_71096_bN) * event.partialRenderTick
-                     - (player.prevPosY + (player.posY - player.prevPosY) * event.partialRenderTick);
+                     - (player.yo + (player.posY - player.yo) * event.partialRenderTick);
                   double d0 = player.field_71097_bO
                      + (player.field_71085_bR - player.field_71097_bO) * event.partialRenderTick
-                     - (player.prevPosZ + (player.posZ - player.prevPosZ) * event.partialRenderTick);
+                     - (player.zo + (player.posZ - player.zo) * event.partialRenderTick);
                   float f4 = player.prevRenderYawOffset + (player.renderYawOffset - player.prevRenderYawOffset) * event.partialRenderTick;
                   double d1 = Mth.sin(f4 * (float) Math.PI / 180.0F);
                   double d2 = -Mth.cos(f4 * (float) Math.PI / 180.0F);
@@ -402,7 +402,7 @@ public enum ClientRenderHandler {
                   f5 += Mth.sin((player.prevDistanceWalkedModified + (player.distanceWalkedModified - player.prevDistanceWalkedModified) * event.partialRenderTick) * 6.0F)
                      * 32.0F
                      * f8;
-                  if (player.isSneaking()) {
+                  if (player.isShiftKeyDown()) {
                      f5 += 25.0F;
                   }
 

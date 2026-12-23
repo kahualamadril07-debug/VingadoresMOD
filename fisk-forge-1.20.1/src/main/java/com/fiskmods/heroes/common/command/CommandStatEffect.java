@@ -23,11 +23,11 @@ public class CommandStatEffect extends CommandSH {
       ServerPlayer player = getPlayer(sender, args[0]);
       if (args[1].equals("clear")) {
          if (StatusEffect.get(player).isEmpty()) {
-            throw new CommandException("commands.stateffect.failure.notActive.all", new Object[]{player.getCommandSenderName()});
+            throw new CommandException("commands.stateffect.failure.notActive.all", new Object[]{player.getName()});
          }
 
          StatusEffect.clear(player);
-         notifyOperators(sender, this, "commands.stateffect.success.removed.all", new Object[]{player.getCommandSenderName()});
+         notifyOperators(sender, this, "commands.stateffect.success.removed.all", new Object[]{player.getName()});
       } else {
          StatEffect effect = StatEffect.REGISTRY.lookup(args[1]);
          int seconds = 30;
@@ -48,7 +48,7 @@ public class CommandStatEffect extends CommandSH {
             if (!StatusEffect.has(player, effect)) {
                throw new CommandException(
                   "commands.stateffect.failure.notActive",
-                  new Object[]{new ChatComponentTranslation(effect.getUnlocalizedName(), new Object[0]), player.getCommandSenderName()}
+                  new Object[]{new ChatComponentTranslation(effect.getDescriptionId(), new Object[0]), player.getName()}
                );
             }
 
@@ -57,7 +57,7 @@ public class CommandStatEffect extends CommandSH {
                sender,
                this,
                "commands.stateffect.success.removed",
-               new Object[]{new ChatComponentTranslation(effect.getUnlocalizedName(), new Object[0]), player.getCommandSenderName()}
+               new Object[]{new ChatComponentTranslation(effect.getDescriptionId(), new Object[0]), player.getName()}
             );
          } else {
             StatusEffect.add(player, effect, seconds * 20, amplifier);
@@ -65,7 +65,7 @@ public class CommandStatEffect extends CommandSH {
                sender,
                this,
                "commands.stateffect.success",
-               new Object[]{new ChatComponentTranslation(effect.getUnlocalizedName(), new Object[0]), amplifier, player.getCommandSenderName(), seconds}
+               new Object[]{new ChatComponentTranslation(effect.getDescriptionId(), new Object[0]), amplifier, player.getName(), seconds}
             );
          }
       }

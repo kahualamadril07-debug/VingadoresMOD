@@ -33,7 +33,7 @@ public class ImpactNormal implements Impact {
    ) {
       Entity shooter = projectile.ray.getShooter();
       if (weapon.damage > 0) {
-         FTHelper.damageEntity(entity, shooter, FTPlayerData.FTDamageType.WEAPON, weapon, weapon.calculateDamage(behavior), ModDamageSources.ENERGY);
+         FTHelper.actuallyHurt(entity, shooter, FTPlayerData.FTDamageType.WEAPON, weapon, weapon.calculateDamage(behavior), ModDamageSources.ENERGY);
       } else if (weapon.damageProfile != null) {
          weapon.damageProfile.apply(entity, shooter, ModDamageSources.ENERGY.apply(shooter), behavior.getCharge(), false);
       }

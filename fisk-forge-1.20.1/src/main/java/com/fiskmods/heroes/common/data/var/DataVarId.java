@@ -13,7 +13,7 @@ public class DataVarId extends DataVar<Integer> {
    }
 
    protected void onValueChanged(Entity entity, Integer prev, Integer value, SoundTrigger[] triggers, Modifier[] modifiers) {
-      if (entity.worldObj.isRemote && (prev == -1 || value == -1) && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && (prev == -1 || value == -1) && entity instanceof LivingEntity) {
          SoundTrigger trigger = triggers[value != -1 ? 0 : 1];
          if (trigger != null) {
             SHHelper.dispatchSound((LivingEntity)entity, trigger, modifiers);

@@ -13,7 +13,7 @@ public interface IArrowData {
 
    void readFromNBT(CompoundTag var1);
 
-   void writeToNBT(CompoundTag var1);
+   void save(CompoundTag var1);
 
    EntityTrickArrow getEntity(Level var1);
 

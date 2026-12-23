@@ -67,7 +67,7 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }, e -> Minecraft.getMinecraft().displayGuiScreen(new GuiMarketplaceError(this.parent, e)));
    }
 
-   public void initGui() {
+   public void init() {
       this.listHeight = this.height - 24 - 35;
       this.buttonList.add(new GuiButton(0, 10, 24 + this.listHeight + 5, 150, 20, I18n.format("gui.done", new Object[0])));
       int padding = 30;
@@ -76,9 +76,9 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
          pane.copyFrom(this.marketplacePane.pane);
       }
 
-      int h = this.fontRendererObj.FONT_HEIGHT + 6;
+      int h = this.font.FONT_HEIGHT + 6;
       this.listHeight -= h + 3;
-      this.searchField = new GuiTextField(this.fontRendererObj, 11, 24 + this.listHeight + 1, 148, h);
+      this.searchField = new GuiTextField(this.font, 11, 24 + this.listHeight + 1, 148, h);
       this.searchField.setMaxStringLength(31);
       this.searchField.setTextColor(-1);
       this.marketplaceList = new GuiMarketplaceList(this, this.listPacks, 10, 24, 150, this.listHeight);
@@ -89,7 +89,7 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }
    }
 
-   public void updateScreen() {
+   public void tick() {
       synchronized (this.packQueue) {
          if (!this.packQueue.isEmpty()) {
             this.packs.addAll(this.packQueue);
@@ -155,7 +155,7 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
       if (!this.loading) {
          if (key == 1) {
             this.mc.displayGuiScreen(this.parent);
@@ -227,26 +227,26 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       Keyboard.enableRepeatEvents(false);
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.loading) {
          mouseY = Integer.MIN_VALUE;
          mouseX = Integer.MIN_VALUE;
       }
 
       this.drawBackground(0);
-      this.drawCenteredString(this.fontRendererObj, I18n.format("gui.heropacks.marketplace.title", new Object[0]), this.width / 2, 6, -1);
-      this.marketplaceList.drawScreen(mouseX, mouseY, partialTicks);
+      this.drawCenteredString(this.font, I18n.format("gui.heropacks.marketplace.title", new Object[0]), this.width / 2, 6, -1);
+      this.marketplaceList.render(mouseX, mouseY, partialTicks);
       this.searchField.drawTextBox();
       if (this.selectedPack != null) {
-         this.marketplacePane.drawScreen(mouseX, mouseY, partialTicks);
+         this.marketplacePane.render(mouseX, mouseY, partialTicks);
       }
 
       Mouse.getDWheel();
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
       if (this.loading) {
          this.drawLoadingSquares(0.0F, 0.0F, this.width, this.height);
       }

@@ -38,7 +38,7 @@ public class Spread {
          accuracy *= this.moving;
       }
 
-      if (entity.isSneaking()) {
+      if (entity.isShiftKeyDown()) {
          accuracy *= this.sneaking;
       }
 

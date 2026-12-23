@@ -64,7 +64,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
          this.printTime = 0;
       }
 
-      if (this.worldObj.isRemote) {
+      if (this.level.isClientSide) {
          this.doClientUpdate();
       } else {
          if ((this.isPrinting = this.isPrinting & this.canPrint()) && this.printTime > 1200) {
@@ -119,12 +119,12 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
                   this.printTime = 0;
                }
 
-               this.markBlockForUpdate();
+               this.sendBlockUpdated();
             }
 
-            int x = this.xCoord;
-            int y = this.yCoord;
-            int z = this.zCoord;
+            int x = this.x;
+            int y = this.y;
+            int z = this.z;
             if (BlockSuitFabricator.isVertical(this.getBlockMetadata())) {
                y++;
             } else {
@@ -133,7 +133,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
                z += BlockSuitFabricator.DIRECTIONS[dir][1];
             }
 
-            this.worldObj.notifyBlocksOfNeighborChange(x, y, z, this.worldObj.getBlock(x, y, z));
+            this.level.updateNeighborsAt(x, y, z, this.level.getBlockState(x, y, z));
          }
       }
    }
@@ -147,7 +147,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
    }
 
    public static int calcRedstoneFromProgress(int printTime) {
-      return Mth.ceiling_float_int(15.0F * printTime / 1200.0F);
+      return Mth.ceil(15.0F * printTime / 1200.0F);
    }
 
    public boolean isCosmic() {
@@ -167,7 +167,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
             Hero[] array = ItemSuitDrive.getHeroes(stack).toArray(Hero[]::new);
             if (array.length > 0) {
                ItemSuitDrive.setIndex(stack, (Math.abs(ItemSuitDrive.getIndex(stack)) + 1) % array.length);
-               this.markBlockForUpdate();
+               this.sendBlockUpdated();
             }
          }
       }
@@ -234,15 +234,15 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
 
    public AABB getRenderBoundingBox() {
       return AABB.getBoundingBox(
-         this.xCoord - 1, this.yCoord, this.zCoord - 1, this.xCoord + 2, this.yCoord + 2, this.zCoord + 2
+         this.x - 1, this.y, this.z - 1, this.x + 2, this.y + 2, this.z + 2
       );
    }
 
    @Override
    public void writeCustomNBT(CompoundTag compound) {
       super.writeCustomNBT(compound);
-      compound.setShort("PrintTime", (short)this.printTime);
-      compound.setByte("Powered", (byte)this.redstonePower);
+      compound.putShort("PrintTime", (short)this.printTime);
+      compound.putByte("Powered", (byte)this.redstonePower);
    }
 
    @Override
@@ -300,7 +300,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
       int i = buf.readByte();
       if (i == 0) {
          this.startPrint();
-      } else if (i == 1 && !this.worldObj.isRemote) {
+      } else if (i == 1 && !this.level.isClientSide) {
          this.cycleIndex();
       }
    }

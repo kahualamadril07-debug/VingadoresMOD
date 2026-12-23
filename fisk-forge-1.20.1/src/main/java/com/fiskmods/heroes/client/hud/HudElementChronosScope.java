@@ -22,7 +22,7 @@ public class HudElementChronosScope extends HudElement {
 
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      ItemStack stack = this.mc.thePlayer.getHeldItem();
+      ItemStack stack = this.mc.thePlayer.getMainHandItem();
       IScopeWeapon scopeWeapon;
       if (type == ElementType.HELMET
          && this.mc.gameSettings.thirdPersonView == 0
@@ -62,17 +62,17 @@ public class HudElementChronosScope extends HudElement {
             tessellator.addVertexWithUV(minX, minY, -90.0, 0.0, 0.0);
             tessellator.draw();
             if (transparency > 4) {
-               String[] astring = String.format("%.2f", Mth.wrapAngleTo180_float(this.mc.thePlayer.rotationYaw)).split("\\.");
-               String[] astring1 = String.format("%.2f", this.mc.thePlayer.rotationPitch).split("\\.");
+               String[] astring = String.format("%.2f", Mth.wrapDegrees(this.mc.thePlayer.yRot)).split("\\.");
+               String[] astring1 = String.format("%.2f", this.mc.thePlayer.xRot).split("\\.");
                if (astring.length > 1 && astring1.length > 1) {
                   int color = 10223573 | transparency << 24;
                   int left = width / 2 + (int)Math.round(1.6 * scale) + 20;
                   int top = height / 2 + (int)Math.round(0.25 * scale);
-                  this.mc.fontRendererObj.drawString(astring[0], left - this.mc.fontRendererObj.getStringWidth(astring[0]), top, color);
-                  this.mc.fontRendererObj.drawString("." + astring[1], left, top, color);
-                  top += this.mc.fontRendererObj.FONT_HEIGHT;
-                  this.mc.fontRendererObj.drawString(astring1[0], left - this.mc.fontRendererObj.getStringWidth(astring1[0]), top, color);
-                  this.mc.fontRendererObj.drawString("." + astring1[1], left, top, color);
+                  this.mc.font.drawString(astring[0], left - this.mc.font.getStringWidth(astring[0]), top, color);
+                  this.mc.font.drawString("." + astring[1], left, top, color);
+                  top += this.mc.font.FONT_HEIGHT;
+                  this.mc.font.drawString(astring1[0], left - this.mc.font.getStringWidth(astring1[0]), top, color);
+                  this.mc.font.drawString("." + astring1[1], left, top, color);
                }
             }
 

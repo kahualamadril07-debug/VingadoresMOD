@@ -38,21 +38,21 @@ public class ItemHeatGun extends ItemUntextured {
    }
 
    public void onUsingTick(ItemStack stack, Player player, int count) {
-      Level world = player.worldObj;
+      Level world = player.level;
       Hero hero;
       if (Vars.AIMING_TIMER.get(player) >= 1.0F && (hero = HeroTracker.get(player)) != null && hero.hasPermission(player, "USE_HEAT_GUN")) {
          double range = Rule.RANGE_HEATGUN.get(player, hero).floatValue();
          MovingObjectPosition mop = Raytrace.rayTrace(player, range, 0, 1.0F);
          if (mop != null) {
-            if (mop.typeOfHit == MovingObjectType.BLOCK && !player.worldObj.isRemote) {
+            if (mop.typeOfHit == MovingObjectType.BLOCK && !player.level.isClientSide) {
                ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
                int x = mop.blockX + dir.offsetX;
                int y = mop.blockY + dir.offsetY;
                int z = mop.blockZ + dir.offsetZ;
                if (GriefRules.HEATGUN.get()) {
-                  if (player.canPlayerEdit(x, y, z, mop.sideHit, stack)
-                     && world.isAirBlock(x, y, z)
-                     && world.getBlock(mop.blockX, mop.blockY, mop.blockZ)
+                  if (player.mayBuild(x, y, z, mop.sideHit, stack)
+                     && world.isEmptyBlock(x, y, z)
+                     && world.getBlockState(mop.blockX, mop.blockY, mop.blockZ)
                         .isFlammable(world, mop.blockX, mop.blockY, mop.blockZ, dir)) {
                      world.setBlock(x, y, z, Blocks.fire);
                   } else if (FiskServerUtils.canEntityEdit(player, mop, stack)) {
@@ -60,7 +60,7 @@ public class ItemHeatGun extends ItemUntextured {
                   }
                }
             } else if (mop.entityHit != null) {
-               if (mop.entityHit.attackEntityFrom(ModDamageSources.BURN.apply(player), Rule.DMG_HEATGUN.get(player, hero))) {
+               if (mop.entityHit.hurt(ModDamageSources.BURN.apply(player), Rule.DMG_HEATGUN.get(player, hero))) {
                   SHHelper.ignite(mop.entityHit, 5);
                }
 
@@ -68,7 +68,7 @@ public class ItemHeatGun extends ItemUntextured {
             }
          }
 
-         if (player.worldObj.isRemote) {
+         if (player.level.isClientSide) {
             double length = mop != null && mop.hitInfo instanceof Double ? (Double)mop.hitInfo : range;
             float spread = 0.2F;
             float motion = 0.05F;
@@ -80,9 +80,9 @@ public class ItemHeatGun extends ItemUntextured {
                Vec3 vec3 = Vectors.interpolateD(dest, src, point);
                SHParticleType.SHORT_FLAME
                   .spawn(
-                     vec3.xCoord + (Math.random() - 0.5) * spread,
-                     vec3.yCoord + (Math.random() - 0.5) * spread,
-                     vec3.zCoord + (Math.random() - 0.5) * spread,
+                     vec3.x + (Math.random() - 0.5) * spread,
+                     vec3.y + (Math.random() - 0.5) * spread,
+                     vec3.z + (Math.random() - 0.5) * spread,
                      (Math.random() - 0.5) * motion,
                      (Math.random() - 0.5) * motion,
                      (Math.random() - 0.5) * motion

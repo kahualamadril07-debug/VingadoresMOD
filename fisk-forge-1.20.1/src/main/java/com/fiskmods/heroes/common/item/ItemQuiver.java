@@ -29,7 +29,7 @@ public class ItemQuiver extends Item implements IEquipmentItem {
       return true;
    }
 
-   public int getItemEnchantability() {
+   public int getEnchantmentValue() {
       return 10;
    }
 
@@ -38,14 +38,14 @@ public class ItemQuiver extends Item implements IEquipmentItem {
       return true;
    }
 
-   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean currentlyHeld) {
+   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean currentlyHeld) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
          if (!stack.hasTagCompound()) {
             stack.setTagCompound(new CompoundTag());
          }
 
-         if (!player.worldObj.isRemote
+         if (!player.level.isClientSide
             && !currentlyHeld
             && stack.getMetadata() > 0
             && player.ticksExisted % 8 == 0
@@ -74,8 +74,8 @@ public class ItemQuiver extends Item implements IEquipmentItem {
       return stack;
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      return super.getUnlocalizedName(stack) + (stack.getMetadata() > 0 ? ".auto" : "");
+   public String getDescriptionId(ItemStack stack) {
+      return super.getDescriptionId(stack) + (stack.getMetadata() > 0 ? ".auto" : "");
    }
 
    @SideOnly(Side.CLIENT)

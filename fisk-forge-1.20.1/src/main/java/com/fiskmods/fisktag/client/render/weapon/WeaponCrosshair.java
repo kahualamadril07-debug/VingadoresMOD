@@ -39,7 +39,7 @@ public class WeaponCrosshair extends InitializableResource {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       if (this.cutoutsRaw != null) {
          try {
             JsonReader in = new JsonReader(new StringReader(this.cutoutsRaw));

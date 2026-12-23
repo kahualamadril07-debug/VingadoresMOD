@@ -41,7 +41,7 @@ public class JsonParticles implements IJsonObject<JsonParticles> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.emitters.isEmpty()) {
          throw new IOException(String.format("Particle emitter can't have no particles!"));
       }

@@ -26,7 +26,7 @@ public enum AmmoBagRenderer implements EquipmentRenderer {
    public boolean test(Player player, HeroIteration iter) {
       ItemStack stack;
       return InventoryAmmoBag.hasEquipped(player)
-         && ((stack = player.getHeldItem()) == null || stack.getItem() != ModItems.ammoBag || player instanceof EntityDisplayStandBaseClient);
+         && ((stack = player.getMainHandItem()) == null || stack.getItem() != ModItems.ammoBag || player instanceof EntityDisplayStandBaseClient);
    }
 
    @Override

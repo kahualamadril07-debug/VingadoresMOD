@@ -48,8 +48,8 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
 import com.google.common.collect.Lists;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import java.util.ArrayList;
@@ -96,7 +96,7 @@ public enum CommonEntityHandler {
       Entity entity = event.entity;
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             this.playersToSync.add(player);
          }
       }
@@ -105,7 +105,7 @@ public enum CommonEntityHandler {
    @SubscribeEvent
    public void onEntityInteract(EntityInteractEvent event) {
       Player player = event.entityPlayer;
-      ItemStack stack = player.getHeldItem();
+      ItemStack stack = player.getMainHandItem();
       if (!Vars.SHIELD.get(player)
          && !Vars.SHADOWFORM.get(player)
          && (!Vars.INTANGIBLE.get(player) || !SHPredicates.ABSOLUTE_INTANGIBILITY.test(player) || !Modifier.INTANGIBILITY.isActive(player))) {
@@ -116,14 +116,14 @@ public enum CommonEntityHandler {
          if (stack != null && stack.getItem() == Items.glass_bottle && event.target instanceof EntityCreetle) {
             EntityCreetle creetle = (EntityCreetle)event.target;
             if (creetle.getSize() == 1) {
-               creetle.setDead();
+               creetle.discard();
                stack.animationsToGo = 5;
                ItemStack jar = new ItemStack(ModBlocks.creetleJar);
-               if (creetle.hasCustomNameTag()) {
-                  jar.setStackDisplayName(((EntityCreetle)event.target).getCustomNameTag());
+               if (creetle.hasCustomName()) {
+                  jar.setStackDisplayName(((EntityCreetle)event.target).getName());
                }
 
-               if (!player.capabilities.isCreativeMode && --stack.stackSize == 0) {
+               if (!player.getAbilities.instabuild && --stack.stackSize == 0) {
                   player.inventory.setInventorySlotContents(player.inventory.currentItem, jar);
                } else if (!player.inventory.addItemStackToInventory(jar)) {
                   player.dropPlayerItemWithRandomChoice(jar, false);
@@ -141,9 +141,9 @@ public enum CommonEntityHandler {
       HeroIteration iter = HeroTracker.iter(player);
       if (event.phase == Phase.END) {
          Hero hero = iter != null ? iter.hero : null;
-         ItemStack heldItem = player.getHeldItem();
+         ItemStack heldItem = player.getMainHandItem();
 
-         for (Entity entity : Lists.newArrayList(player.worldObj.loadedEntityList)) {
+         for (Entity entity : Lists.newArrayList(player.level.loadedEntityList)) {
             if (entity instanceof EntityGrappleArrow) {
                EntityGrappleArrow arrow = (EntityGrappleArrow)entity;
                if (arrow.getShooter() == player) {
@@ -155,7 +155,7 @@ public enum CommonEntityHandler {
          }
 
          this.updateArmSwingProgress(player);
-         if (!player.worldObj.isRemote) {
+         if (!player.level.isClientSide) {
             ItemStack quiver = QuiverHelper.getEquippedQuiver(player);
             Vars.EQUIPPED_QUIVER.set(player, quiver != null ? new Quiver(player, quiver) : null).sync();
             Vars.EQUIPPED_AMMO_BAG.set(player, InventoryAmmoBag.pack(player)).sync();
@@ -173,13 +173,13 @@ public enum CommonEntityHandler {
          }
 
          PlayerSize size = PlayerSize.get(player);
-         size.updateTick(player, Vars.SCALE.get(player));
+         size.tick(player, Vars.SCALE.get(player));
          if (size.shouldOverrideScale()) {
             size.apply(player);
          }
 
          FiskHeroes.proxy.tickSuitEntity(player, iter, event.phase);
-         SHPlayerData.getData(player).onUpdate();
+         SHPlayerData.getData(player).tick();
          float recoil = Vars.RECOIL.get(player);
          if (recoil > 0.0F) {
             int time = Vars.PREV_WEAPON_COOLDOWN.get(player);
@@ -205,13 +205,13 @@ public enum CommonEntityHandler {
             float f = Vars.RELOAD_TIMER.get(player);
             if ((f = f + 1.0F / ((IReloadableWeapon)heldItem.getItem()).getReloadTime(heldItem, player, hero)) > 1.0F) {
                f = 1.0F;
-               if (!player.worldObj.isRemote) {
+               if (!player.level.isClientSide) {
                   ((IReloadableWeapon)heldItem.getItem()).reload(heldItem, player, hero);
                }
             }
 
             float f1 = f;
-            Vars.RELOAD_TIMER.set(player, f).syncIf(() -> !player.worldObj.isRemote && f1 >= 1.0F);
+            Vars.RELOAD_TIMER.set(player, f).syncIf(() -> !player.level.isClientSide && f1 >= 1.0F);
          } else {
             Vars.RELOAD_TIMER.set(player, 0.0F);
             Vars.RELOAD_TIMER.getPrevData().set(player, 0.0F);
@@ -234,23 +234,23 @@ public enum CommonEntityHandler {
          if (FTHelper.hasNewWeaponControls(player, heldItem)) {
             scoping = Vars.SCOPING.get(player);
          } else {
-            scoping = player.isSneaking() && Vars.AIMING_TIMER.get(player) >= 1.0F && IScopeWeapon.hasScope(heldItem);
+            scoping = player.isShiftKeyDown() && Vars.AIMING_TIMER.get(player) >= 1.0F && IScopeWeapon.hasScope(heldItem);
             Vars.SCOPING.set(player, scoping);
          }
 
          SHHelper.incr(Vars.SCOPE_TIMER, player, 6.0F, scoping);
          SHHelper.incr(Vars.GUN_SHOOTING_TIMER, player, 3.0F, heldItem != null && heldItem.getItem() == ModItems.coldGun && player.isUsingItem());
       } else {
-         DataVar.onUpdate(player);
+         DataVar.tick(player);
          if (player instanceof ServerPlayer) {
             ServerPlayer entityplayermp = (ServerPlayer)player;
             if (SHHelper.shouldOverrideReachDistance(player)) {
-               float originalDistance = player.capabilities.isCreativeMode ? 5.0F : 4.5F;
+               float originalDistance = player.getAbilities.instabuild ? 5.0F : 4.5F;
                entityplayermp.theItemInWorldManager.setBlockReachDistance(SHHelper.getReachDistance(player, originalDistance));
             }
          }
 
-         if (!player.worldObj.isRemote) {
+         if (!player.level.isClientSide) {
             FabricatorCriteria.tick.trigger(player, JSPlayer.wrap(player));
          }
 
@@ -275,9 +275,9 @@ public enum CommonEntityHandler {
          double radius = 1.5;
          AABB aabb = player.boundingBox.expand(radius, 0.0, radius);
 
-         for (Entity entity : player.worldObj.getEntitiesWithinAABBExcludingEntity(player, aabb)) {
+         for (Entity entity : player.level.getEntities(player, aabb)) {
             if (entity instanceof LivingEntity && player.canEntityBeSeen(entity)) {
-               entity.attackEntityFrom(DamageSource.causePlayerDamage(player), 1.0F);
+               entity.hurt(DamageSource.causePlayerDamage(player), 1.0F);
                SHHelper.knockbackWithoutNotify((LivingEntity)entity, player, 0.5F);
             }
          }
@@ -285,12 +285,12 @@ public enum CommonEntityHandler {
    }
 
    @SubscribeEvent
-   public void onLivingUpdate(LivingUpdateEvent event) {
+   public void aiStep(LivingUpdateEvent event) {
       LivingEntity entity = event.entityLiving;
-      SHEntityData.getData(entity).onUpdate();
+      SHEntityData.getData(entity).tick();
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (!player.worldObj.isRemote
+         if (!player.level.isClientSide
             && !HeroPackEngine.INSTANCE.isSyncing(player)
             && this.playersToSync.size() > 0
             && this.playersToSync.contains(player)) {
@@ -300,11 +300,11 @@ public enum CommonEntityHandler {
       }
 
       HeroIteration iter = null;
-      if (!entity.worldObj.isRemote && !WorldHelper.hasAtmosphere(entity) && !WorldHelper.canBreatheInSpace(entity, iter = HeroTracker.iter(entity))) {
-         entity.attackEntityFrom(ModDamageSources.SUFFOCATE, Rule.DMG_QR_SUFFOCATE.get(entity, iter));
+      if (!entity.level.isClientSide && !WorldHelper.hasAtmosphere(entity) && !WorldHelper.canBreatheInSpace(entity, iter = HeroTracker.iter(entity))) {
+         entity.hurt(ModDamageSources.SUFFOCATE, Rule.DMG_QR_SUFFOCATE.get(entity, iter));
       }
 
-      if (SHMapData.get(entity.worldObj).getGravity(entity) < 0.0F && entity.motionY >= 0.0) {
+      if (SHMapData.get(entity.level).getGravity(entity) < 0.0F && entity.motionY >= 0.0) {
          entity.fallDistance = 0.0F;
       } else if (entity.dimension == ModDimensions.QUANTUM_REALM_ID) {
          entity.fallDistance = 0.0F;
@@ -321,7 +321,7 @@ public enum CommonEntityHandler {
          attacker = (LivingEntity)event.source.getEntity();
       }
 
-      if (attacker instanceof Player && !entity.worldObj.isRemote) {
+      if (attacker instanceof Player && !entity.level.isClientSide) {
          FabricatorCriteria.entity_killed
             .trigger((Player)attacker, JSPlayer.wrap((Player)attacker), JSEntityLiving.wrap(entity), JSDamageSource.wrap(event.source));
          if (HeroTracker.get(attacker) == Heroes.captain_america) {
@@ -346,7 +346,7 @@ public enum CommonEntityHandler {
          }
 
          SHEntityData.getData(player).activeEffects.clear();
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             FabricatorCriteria.player_killed.trigger(player, JSPlayer.wrap(player), JSDamageSource.wrap(event.source));
          }
       }
@@ -364,7 +364,7 @@ public enum CommonEntityHandler {
       ShieldInfo shieldInfo = ShieldHelper.getShieldInfo(entity);
       if (ShieldHelper.canShieldBlock(entity, event.source, shieldInfo)) {
          if (entity.hurtResistantTime == 0) {
-            ItemStack heldItem = entity.getHeldItem();
+            ItemStack heldItem = entity.getMainHandItem();
             if (heldItem != null && heldItem.getItem() == ModItems.captainAmericasShield) {
                heldItem.damageItem(1, entity);
             }
@@ -400,7 +400,7 @@ public enum CommonEntityHandler {
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onLivingHurt(LivingHurtEvent event) {
       LivingEntity target = event.entityLiving;
-      if (!target.worldObj.isRemote) {
+      if (!target.level.isClientSide) {
          LivingEntity attacker = FiskServerUtils.getAttacker(event.source);
          if (attacker instanceof Player) {
             FabricatorCriteria.entity_hurt
@@ -419,8 +419,8 @@ public enum CommonEntityHandler {
       if (entity instanceof Zombie
          && !(entity instanceof EntityPigZombie)
          && event.recentlyHit
-         && !entity.isChild()
-         && entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
+         && !entity.isBaby()
+         && entity.level.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
          int i = 0;
          if (event.source.getEntity() instanceof Player) {
             i = EnchantmentHelper.getLootingModifier((LivingEntity)event.source.getEntity());

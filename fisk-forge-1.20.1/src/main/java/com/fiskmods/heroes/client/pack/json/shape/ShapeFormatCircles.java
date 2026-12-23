@@ -32,9 +32,9 @@ public enum ShapeFormatCircles implements IShapeFormat {
          float spin = entry.spin == null ? Mth.sin(1 + i) : entry.spin;
          float a = (float)Math.toRadians(shape.maxAngle / sides) * mult;
          Vec3 vec3 = Vec3.createVectorHelper(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F * scale, radius * scale);
-         vec3.rotateAroundX(entry.rotation[0]);
-         vec3.rotateAroundY(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
-         vec3.rotateAroundX(entry.rotation[2]);
+         vec3.xRot(entry.rotation[0]);
+         vec3.yRot(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
+         vec3.xRot(entry.rotation[2]);
          Vec3 prev = null;
 
          for (int j = 0; j <= sides; j++) {
@@ -44,7 +44,7 @@ public enum ShapeFormatCircles implements IShapeFormat {
             }
 
             prev = curr;
-            vec3.rotateAroundY(a);
+            vec3.yRot(a);
          }
 
          i++;
@@ -62,14 +62,14 @@ public enum ShapeFormatCircles implements IShapeFormat {
          float spin = entry.spin == null ? Mth.sin(1 + i) : entry.spin;
          float a = (float)Math.toRadians(shape.maxAngle / sides) * mult;
          Vec3 vec3 = Vec3.createVectorHelper(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F, size);
-         vec3.rotateAroundX(entry.rotation[0]);
-         vec3.rotateAroundY(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
-         vec3.rotateAroundX(entry.rotation[2]);
+         vec3.xRot(entry.rotation[0]);
+         vec3.yRot(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
+         vec3.xRot(entry.rotation[2]);
          tessellator.startDrawing(3);
 
          for (int j = 0; j <= sides; j++) {
-            tessellator.addVertex(vec3.xCoord, vec3.yCoord, vec3.zCoord);
-            vec3.rotateAroundY(a);
+            tessellator.addVertex(vec3.x, vec3.y, vec3.z);
+            vec3.yRot(a);
          }
 
          tessellator.draw();

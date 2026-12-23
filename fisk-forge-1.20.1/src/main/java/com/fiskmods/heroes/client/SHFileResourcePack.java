@@ -31,9 +31,9 @@ public class SHFileResourcePack extends FMLFileResourcePack implements IHeroReso
       if (SHResourceHandler.INSTANCE.logWarnings
          && this.prevLookup != null
          && this.prevLookup.toString().equals(location + ".mcmeta")
-         && !location.getResourcePath().endsWith("_n.png")
-         && !location.getResourcePath().endsWith("_s.png")) {
-         JSHeroesResources.warn(SHResourceHandler.getCurrentDomain(location.getResourceDomain()), location);
+         && !location.getPath().endsWith("_n.png")
+         && !location.getPath().endsWith("_s.png")) {
+         JSHeroesResources.warn(SHResourceHandler.getCurrentDomain(location.getNamespace()), location);
       }
 
       this.prevLookup = location;

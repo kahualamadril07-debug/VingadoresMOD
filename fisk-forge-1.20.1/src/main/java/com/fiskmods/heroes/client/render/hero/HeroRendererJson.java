@@ -51,7 +51,7 @@ public class HeroRendererJson extends HeroRenderer {
    }
 
    @Override
-   public void loadTextures(IResourceManager manager) throws IOException {
+   public void loadTextures(ResourceManager manager) throws IOException {
       this.json.load(manager, this.mc.getTextureManager());
    }
 
@@ -141,7 +141,7 @@ public class HeroRendererJson extends HeroRenderer {
    }
 
    @Override
-   public boolean hasEffect(Class type) {
+   public boolean hasFoil(Class type) {
       return this.json.effects != null && this.json.effects.values().stream().anyMatch(type::isInstance);
    }
 
@@ -180,7 +180,7 @@ public class HeroRendererJson extends HeroRenderer {
             }
 
             if (this.json.variables.containsKey(func)) {
-               ItemStack stack = entity.getEquipmentInSlot(4 - slot);
+               ItemStack stack = entity.getItemBySlot(4 - slot);
                this.variables.put("vars:" + func, String.valueOf(this.json.variables.get(func).get(entity, stack)));
             }
          }
@@ -206,8 +206,8 @@ public class HeroRendererJson extends HeroRenderer {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       if (pre) {
          this.applyAnimation(
@@ -221,8 +221,8 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
          this.applyAnimation(
             entity,
@@ -235,8 +235,8 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
       } else {
          for (HeroEffectAnimation effect : this.getEffects(HeroEffectAnimation.class, entity)) {
@@ -254,8 +254,8 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
          this.applyAnimation(
             entity,
@@ -268,8 +268,8 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
          this.applyAnimation(
             entity,
@@ -282,8 +282,8 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
          HeroEffectArmAnimation armAnim = this.getEffect(HeroEffectArmAnimation.class, entity);
          float aimLeft = 0.0F;
@@ -299,8 +299,8 @@ public class HeroRendererJson extends HeroRenderer {
                limbSwingAmount,
                ticks,
                renderYawOffset,
-               rotationYaw,
-               rotationPitch
+               yRot,
+               xRot
             );
             aiming = armAnim.rightArm(entity);
             aimLeft = armAnim.leftArm(entity);
@@ -308,7 +308,7 @@ public class HeroRendererJson extends HeroRenderer {
 
          for (AnimationEntry entry : state) {
             this.applyAnimation(
-               entity, entry, model, entry.getTimer(entity), motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+               entity, entry, model, entry.getTimer(entity), motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
             );
          }
 
@@ -323,13 +323,13 @@ public class HeroRendererJson extends HeroRenderer {
             limbSwingAmount,
             ticks,
             renderYawOffset,
-            rotationYaw,
-            rotationPitch
+            yRot,
+            xRot
          );
          if (heldItem == null || !(heldItem.getItem() instanceof ItemChronosRifle)) {
-            this.applyAnimation(entity, "AIMING", model, aiming, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+            this.applyAnimation(entity, "AIMING", model, aiming, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot);
             this.applyAnimation(
-               entity, "AIMING_LEFT", model, aimLeft, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+               entity, "AIMING_LEFT", model, aimLeft, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
             );
          }
       }
@@ -347,10 +347,10 @@ public class HeroRendererJson extends HeroRenderer {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
-      ItemStack heldItem = entity.getHeldItem();
+      ItemStack heldItem = entity.getMainHandItem();
       this.applyAnimation(
          entity,
          "PROPELLED_FLIGHT",
@@ -363,8 +363,8 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
       this.applyAnimation(
          entity,
@@ -378,8 +378,8 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
       this.applyAnimation(
          entity,
@@ -393,8 +393,8 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
       this.applyAnimation(
          entity,
@@ -408,8 +408,8 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
       this.applyAnimation(
          entity,
@@ -423,13 +423,13 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
 
       for (AnimationEntry entry : state) {
          this.applyAnimation(
-            entity, entry, gl, scale, entry.getTimer(entity), motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+            entity, entry, gl, scale, entry.getTimer(entity), motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
          );
       }
 
@@ -445,8 +445,8 @@ public class HeroRendererJson extends HeroRenderer {
          limbSwingAmount,
          ticks,
          renderYawOffset,
-         rotationYaw,
-         rotationPitch
+         yRot,
+         xRot
       );
       if (heldItem == null || !(heldItem.getItem() instanceof ItemChronosRifle)) {
          HeroEffectArmAnimation armAnim = this.getEffect(HeroEffectArmAnimation.class, entity);
@@ -465,16 +465,16 @@ public class HeroRendererJson extends HeroRenderer {
                limbSwingAmount,
                ticks,
                renderYawOffset,
-               rotationYaw,
-               rotationPitch
+               yRot,
+               xRot
             );
             aiming = armAnim.rightArm(entity);
             aimLeft = armAnim.leftArm(entity);
          }
 
-         this.applyAnimation(entity, "AIMING", gl, scale, aiming, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+         this.applyAnimation(entity, "AIMING", gl, scale, aiming, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot);
          this.applyAnimation(
-            entity, "AIMING_LEFT", gl, scale, aimLeft, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+            entity, "AIMING_LEFT", gl, scale, aimLeft, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
          );
       }
    }

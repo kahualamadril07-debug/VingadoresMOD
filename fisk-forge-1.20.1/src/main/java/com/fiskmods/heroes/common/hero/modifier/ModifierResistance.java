@@ -43,7 +43,7 @@ public class ModifierResistance extends Modifier {
             }
          }
 
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             entry.dispatchSoundAtEntity(entity, SoundTrigger.APPLY);
          }
 

@@ -52,8 +52,8 @@ public class GuiSuitAugmentor extends GuiContainer {
       this.updateAugmentLevels();
    }
 
-   public void updateScreen() {
-      super.updateScreen();
+   public void tick() {
+      super.tick();
 
       for (GuiSuitAugmentor.AugmentButton button : this.buttons) {
          button.tick();
@@ -112,8 +112,8 @@ public class GuiSuitAugmentor extends GuiContainer {
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format("gui.suit_augmentor", new Object[0]);
-      this.fontRendererObj.drawString(s, (this.xSize - this.fontRendererObj.getStringWidth(s)) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, (this.xSize - this.font.getStringWidth(s)) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
       ItemStack suit = this.container.input.getStackInSlot(0);
       Map<ArmorAttribute, IAttributeEntry> map = new HashMap<>();
       Hero hero;
@@ -144,7 +144,7 @@ public class GuiSuitAugmentor extends GuiContainer {
                      s = I18n.format("attribute.modifier.plus." + op, new Object[]{ItemStack.field_111284_a.format(d), ""});
                   }
 
-                  this.fontRendererObj.drawString(s, 27 + i / 3 * 79, 23 + i % 3 * 14, -1);
+                  this.font.drawString(s, 27 + i / 3 * 79, 23 + i % 3 * 14, -1);
                   this.mc.getTextureManager().bindTexture(TEXTURES);
                   this.drawTexturedModalRect(11 + i / 3 * 79, 20 + i % 3 * 14, 176 + e.attribute.iconIndex % 6 * 12, 36 + e.attribute.iconIndex / 6 * 12, 12, 12);
                }
@@ -184,7 +184,7 @@ public class GuiSuitAugmentor extends GuiContainer {
                }
             }
 
-            this.drawHoveringText(list, mouseX - this.guiLeft, mouseY - this.guiTop, this.fontRendererObj);
+            this.drawHoveringText(list, mouseX - this.guiLeft, mouseY - this.guiTop, this.font);
             SHRenderHelper.setupRenderItemIntoGUI();
          }
       }
@@ -228,8 +228,8 @@ public class GuiSuitAugmentor extends GuiContainer {
          }
 
          float prevZ = this.zLevel;
-         boolean flag = this.fontRendererObj.getUnicodeFlag();
-         this.fontRendererObj.setUnicodeFlag(true);
+         boolean flag = this.font.getUnicodeFlag();
+         this.font.setUnicodeFlag(true);
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          GL11.glEnable(3042);
 
@@ -243,7 +243,7 @@ public class GuiSuitAugmentor extends GuiContainer {
          }
 
          GL11.glDisable(3042);
-         this.fontRendererObj.setUnicodeFlag(flag);
+         this.font.setUnicodeFlag(flag);
          this.zLevel = prevZ;
       }
    }
@@ -363,10 +363,10 @@ public class GuiSuitAugmentor extends GuiContainer {
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, 1.0F);
             String sx = EnumChatFormatting.BOLD + I18n.format("enchantment.level." + level, new Object[0]);
-            this.t.drawString(this.t.fontRendererObj, sx, 7 - this.t.fontRendererObj.getStringWidth(sx) / 2, 3, this.defaulted ? 13027014 : -1);
+            this.t.drawString(this.t.font, sx, 7 - this.t.font.getStringWidth(sx) / 2, 3, this.defaulted ? 13027014 : -1);
             if (level >= this.entry.max) {
                String var7 = EnumChatFormatting.BOLD + I18n.format("gui.suit_augmentor.max", new Object[0]);
-               this.t.drawString(this.t.fontRendererObj, var7, -this.t.fontRendererObj.getStringWidth(var7) / 2, -14, -1);
+               this.t.drawString(this.t.font, var7, -this.t.font.getStringWidth(var7) / 2, -14, -1);
             } else {
                GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             }

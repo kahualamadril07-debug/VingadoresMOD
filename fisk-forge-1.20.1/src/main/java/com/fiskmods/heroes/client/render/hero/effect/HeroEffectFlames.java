@@ -33,7 +33,7 @@ public class HeroEffectFlames extends HeroEffectJson {
    public void postRenderBody(ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float f5) {
       if (entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
-         if ((living.isEntityAlive() || living instanceof EntityBookPlayer && !living.isInvisible())
+         if ((living.isAlive() || living instanceof EntityBookPlayer && !living.isInvisible())
             && (!this.fullSuit || HeroTracker.has(living))
             && this.conditionals.evaluate(entity)) {
             float mask = 1.0F - Vars.MASK_OPEN_TIMER2.interpolate(living);

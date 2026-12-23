@@ -38,7 +38,7 @@ public class GamemodeResurgence extends Gamemode {
       c.clear();
 
       for (EliminationMap.Elimination e : list) {
-         Player p = e.get(player.worldObj);
+         Player p = e.get(player.level);
          FTPlayerData data = FTPlayerData.getData(p);
          if (data.lastTeam != null) {
             data.setState(FTPlayerData.PlayerState.PLAYING);

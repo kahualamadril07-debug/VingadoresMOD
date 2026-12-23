@@ -37,7 +37,7 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
       this.yOffset = 0.0F;
       this.rotationYawHead = 0.0F;
       this.ticksExisted = this.rand.nextInt(100);
-      this.setLocationAndAngles(tile.xCoord + 0.5F, tile.yCoord + 0.0625, tile.zCoord + 0.5F, 0.0F, 0.0F);
+      this.moveTo(tile.x + 0.5F, tile.y + 0.0625, tile.z + 0.5F, 0.0F, 0.0F);
    }
 
    @Override
@@ -57,7 +57,7 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
 
    public void update(ItemStack[] stacks) {
       for (int i = 0; i < 5; i++) {
-         this.setCurrentItemOrArmor(4 - i, stacks[i]);
+         this.setItemSlot(4 - i, stacks[i]);
       }
 
       this.updateWornSuit();
@@ -76,17 +76,17 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
       return this.backItem;
    }
 
-   public void onUpdate() {
-      this.prevRotationYaw = this.rotationYaw;
+   public void tick() {
+      this.yRotO = this.yRot;
       this.prevRotationYawHead = this.rotationYawHead;
-      this.prevRotationPitch = this.rotationPitch;
+      this.xRotO = this.xRot;
       this.updateWornSuit();
-      this.setLocationAndAngles(this.displayStand.xCoord + 0.5F, -256.0, this.displayStand.zCoord + 0.5F, 0.0F, 0.0F);
+      this.moveTo(this.displayStand.x + 0.5F, -256.0, this.displayStand.z + 0.5F, 0.0F, 0.0F);
       FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.START);
       FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.END);
-      DataVar.onUpdate(this);
-      this.setLocationAndAngles(
-         this.displayStand.xCoord + 0.5F, this.displayStand.yCoord + 0.0625F, this.displayStand.zCoord + 0.5F, 0.0F, 0.0F
+      DataVar.tick(this);
+      this.moveTo(
+         this.displayStand.x + 0.5F, this.displayStand.y + 0.0625F, this.displayStand.z + 0.5F, 0.0F, 0.0F
       );
    }
 

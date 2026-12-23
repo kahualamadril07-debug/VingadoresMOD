@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 public enum PriceType {
    IRID_GOLD(t -> getItems(t, ModItems.iridescentGold), (t, u) -> consumeItems(t, u, ModItems.iridescentGold)),
    TUTRIDIUM(t -> getItems(t, ModItems.tutridiumGem), (t, u) -> consumeItems(t, u, ModItems.tutridiumGem)),
-   XP_LEVELS(t -> t.capabilities.isCreativeMode ? Integer.MAX_VALUE : t.experienceLevel, PriceType::consumeLevels);
+   XP_LEVELS(t -> t.getAbilities.instabuild ? Integer.MAX_VALUE : t.experienceLevel, PriceType::consumeLevels);
 
    private final Function<Player, Integer> getter;
    private final BiConsumer<Player, Integer> consumer;
@@ -34,7 +34,7 @@ public enum PriceType {
    }
 
    private static void consumeItems(Player player, int amount, Item item) {
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          for (int i = 0; i < player.inventory.mainInventory.length && amount > 0; i++) {
             ItemStack stack = player.inventory.mainInventory[i];
             if (stack != null && stack.getItem() == item) {
@@ -51,7 +51,7 @@ public enum PriceType {
    }
 
    private static void consumeLevels(Player player, int amount) {
-      if (!player.capabilities.isCreativeMode && !player.worldObj.isRemote) {
+      if (!player.getAbilities.instabuild && !player.level.isClientSide) {
          player.addExperienceLevel(-amount);
       }
    }

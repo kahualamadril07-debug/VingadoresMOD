@@ -35,10 +35,10 @@ public abstract class LivingLevelObject extends MovingLevelObject {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       this.ticksExisted++;
-      super.onUpdate();
-      this.onLivingUpdate();
+      super.tick();
+      this.aiStep();
       if (!this.hasGravity()) {
          float f = 0.8F;
          this.motionX *= f;
@@ -50,12 +50,12 @@ public abstract class LivingLevelObject extends MovingLevelObject {
       }
 
       float prev = this.walkAmount;
-      this.walkAmount = this.walkAmount + Math.abs(this.prevPosX - this.posX) / 4.0F;
+      this.walkAmount = this.walkAmount + Math.abs(this.xo - this.posX) / 4.0F;
       this.walkAmount %= 2.0F;
       this.walkDelta = Math.abs(this.walkAmount - prev);
    }
 
-   public abstract void onLivingUpdate();
+   public abstract void aiStep();
 
    @Override
    public void move(float x, float y) {

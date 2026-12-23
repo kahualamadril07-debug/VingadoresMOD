@@ -32,20 +32,20 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
       this.noClip = true;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.ticksExisted > this.duration) {
-         this.setDead();
+         this.discard();
       } else if (this.ticksExisted % (this.rand.nextInt(5) + 1) == 0) {
-         int r = Mth.floor_float(this.radius);
+         int r = Mth.floor(this.radius);
 
          for (int i = -r; i <= r; i++) {
             for (int j = -r; j <= r; j++) {
                for (int k = -r; k <= r; k++) {
-                  int x = Mth.floor_double(this.posX) + i;
-                  int y = Mth.floor_double(this.posY) + j;
-                  int z = Mth.floor_double(this.posZ) + k;
-                  if (!this.worldObj.isAirBlock(x, y - 1, z) && this.worldObj.isAirBlock(x, y, z) && this.rand.nextInt(200) == 0) {
-                     this.worldObj
+                  int x = Mth.floor(this.posX) + i;
+                  int y = Mth.floor(this.posY) + j;
+                  int z = Mth.floor(this.posZ) + k;
+                  if (!this.level.isEmptyBlock(x, y - 1, z) && this.level.isEmptyBlock(x, y, z) && this.rand.nextInt(200) == 0) {
+                     this.level
                         .spawnParticle(
                            "largeexplode",
                            x + this.rand.nextDouble(),
@@ -55,7 +55,7 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
                            0.0,
                            0.0
                         );
-                     this.worldObj
+                     this.level
                         .playSound(
                            x + this.rand.nextDouble(),
                            y + this.rand.nextDouble(),
@@ -70,8 +70,8 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
             }
          }
 
-         if (!this.worldObj.isRemote) {
-            for (LivingEntity entity : this.worldObj
+         if (!this.level.isClientSide) {
+            for (LivingEntity entity : this.level
                .selectEntitiesWithinAABB(
                   LivingEntity.class,
                   AABB.getBoundingBox(

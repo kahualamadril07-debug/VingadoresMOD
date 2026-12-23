@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import java.io.IOException;
 import net.minecraft.world.item.ItemStack;

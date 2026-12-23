@@ -27,18 +27,18 @@ public class EntityRottenTomato extends ThrowableProjectile {
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
-         if (!this.worldObj.isRemote) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
+         if (!this.level.isClientSide) {
             if (mop.typeOfHit == MovingObjectType.ENTITY) {
-               this.worldObj.setEntityState(this, (byte)17);
-               mop.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), 0.0F);
+               this.level.setEntityState(this, (byte)17);
+               mop.entityHit.hurt(DamageSource.causeThrownDamage(this, this.getThrower()), 0.0F);
             }
 
-            this.setDead();
+            this.discard();
          } else if (mop.typeOfHit == MovingObjectType.BLOCK) {
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
             this.handleHealthUpdate((byte)17);
          }
       }
@@ -46,10 +46,10 @@ public class EntityRottenTomato extends ThrowableProjectile {
 
    @SideOnly(Side.CLIENT)
    public void handleHealthUpdate(byte b) {
-      if (b == 17 && this.worldObj.isRemote) {
+      if (b == 17 && this.level.isClientSide) {
          for (int i = 0; i < 8; i++) {
             SHParticlesClient.spawnParticleClient(
-               new EntityBreakingFX(this.worldObj, this.posX, this.posY, this.posZ, ModItems.rottenTomato), 16.0
+               new EntityBreakingFX(this.level, this.posX, this.posY, this.posZ, ModItems.rottenTomato), 16.0
             );
          }
       }

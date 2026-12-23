@@ -46,15 +46,15 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       model.bipedRightArm.rotateAngleX -= (float) (Math.PI / 10);
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      String s = super.getUnlocalizedName(stack);
+   public String getDescriptionId(ItemStack stack) {
+      String s = super.getDescriptionId(stack);
       return this.isBoxed && stack.getMetadata() > 7 ? s + ".empty" : s;
    }
 
@@ -67,7 +67,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
    }
 
    public boolean onItemUse(ItemStack stack, Player player, Level world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
-      Block block = world.getBlock(x, y, z);
+      Block block = world.getBlockState(x, y, z);
       if (block == Blocks.snow_layer && (world.getBlockMetadata(x, y, z) & 7) < 1) {
          side = 1;
       } else if (block != Blocks.vine && block != Blocks.tallgrass && block != Blocks.deadbush) {
@@ -96,7 +96,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
          }
       }
 
-      if (!player.canPlayerEdit(x, y, z, side, stack)) {
+      if (!player.mayBuild(x, y, z, side, stack)) {
          return false;
       }
 
@@ -107,12 +107,12 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
       if (world.canPlaceEntityOnSide(this.blockInstance, x, y, z, false, side, null, stack)) {
          int i = this.blockInstance.onBlockPlaced(world, x, y, z, side, hitX, hitY, hitZ, 0);
          if (world.setBlock(x, y, z, this.blockInstance, i, 3)) {
-            if (world.getBlock(x, y, z) == this.blockInstance) {
+            if (world.getBlockState(x, y, z) == this.blockInstance) {
                this.blockInstance.onBlockPlacedBy(world, x, y, z, player, stack);
                this.blockInstance.onPostBlockPlaced(world, x, y, z, i);
             }
 
-            world.playSoundEffect(
+            world.playSound(
                x + 0.5F,
                y + 0.5F,
                z + 0.5F,
@@ -128,7 +128,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
    }
 
    public static Pizza get(ItemStack stack) {
-      return stack.hasTagCompound() ? Pizza.readFromNBT(stack.getTagCompound().getCompoundTag("Pizza")) : null;
+      return stack.hasTagCompound() ? Pizza.readFromNBT(stack.getTagCompound().getCompound("Pizza")) : null;
    }
 
    public static ItemStack set(ItemStack stack, Pizza pizza) {
@@ -136,7 +136,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setTag("Pizza", pizza.writeToNBT(new CompoundTag()));
+      stack.getTagCompound().put("Pizza", pizza.save(new CompoundTag()));
       return stack;
    }
 }

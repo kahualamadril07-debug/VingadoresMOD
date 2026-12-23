@@ -2,8 +2,8 @@ package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.world.GrenadeExplosion;
-import net.minecraftforge.fml.eventhandler.Cancelable;
-import net.minecraftforge.fml.eventhandler.Event;
+import net.minecraftforge.eventbus.api.Cancelable;
+import net.minecraftforge.eventbus.api.Event;
 import javax.annotation.Nullable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;

@@ -12,7 +12,7 @@ public class TrailHolder extends ResourceHolder<JsonTrail> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = JsonTrail.read(manager, this.key);
    }
 }

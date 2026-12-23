@@ -38,7 +38,7 @@ public enum RenderItemSuperheroArmor implements IItemRenderer {
       float gs = 0.35F;
       GL11.glColor4f(gs, gs, gs, 1.0F);
       this.renderItem.renderWithColor = false;
-      this.renderItem.renderItemIntoGUI(this.mc.fontRendererObj, this.mc.getTextureManager(), stack, 0, 0, true);
+      this.renderItem.renderItemIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, 0, 0, true);
       this.renderItem.renderWithColor = true;
       GL11.glEnable(3042);
       GL11.glDisable(2896);

@@ -21,12 +21,12 @@ public class EntitySHCloudSmokeFX extends EntitySHSmokeFX {
    }
 
    @Override
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge > this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
       float f = (this.particleAge + ClientRenderHandler.renderTick) / this.particleMaxAge;
@@ -35,7 +35,7 @@ public class EntitySHCloudSmokeFX extends EntitySHSmokeFX {
       this.particleGreen = this.colors.green(f);
       this.particleBlue = this.colors.blue(f);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       double d = 0.9;
       this.motionX *= d;
       this.motionY *= d;

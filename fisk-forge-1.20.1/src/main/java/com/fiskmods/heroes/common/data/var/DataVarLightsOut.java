@@ -13,7 +13,7 @@ public class DataVarLightsOut extends DataVar<Boolean> {
    }
 
    private static void onValueChanged(Entity entity, Boolean prev, Boolean value) {
-      if (entity.worldObj.isRemote && (value || Vars.LIGHTSOUT_ID.get(entity) == -1) && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && (value || Vars.LIGHTSOUT_ID.get(entity) == -1) && entity instanceof LivingEntity) {
          SHHelper.dispatchSound((LivingEntity)entity, value ? SoundTrigger.CAST : SoundTrigger.CAST_FAIL, Modifier.SHADOWDOME);
       }
    }

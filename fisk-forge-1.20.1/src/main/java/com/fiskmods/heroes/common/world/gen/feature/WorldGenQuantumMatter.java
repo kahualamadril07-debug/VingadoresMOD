@@ -5,7 +5,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenQuantumMatter extends Feature {
    private Block generatedBlock;
@@ -39,12 +39,12 @@ public class WorldGenQuantumMatter extends Feature {
          double d9 = rand.nextDouble() * this.numberOfBlocks / 16.0;
          double d10 = (Mth.sin(l * (float) Math.PI / this.numberOfBlocks) + 1.0F) * d9 + 1.0;
          double d11 = (Mth.sin(l * (float) Math.PI / this.numberOfBlocks) + 1.0F) * d9 + 1.0;
-         int i1 = Mth.floor_double(d6 - d10 / 2.0);
-         int j1 = Mth.floor_double(d7 - d11 / 2.0);
-         int k1 = Mth.floor_double(d8 - d10 / 2.0);
-         int l1 = Mth.floor_double(d6 + d10 / 2.0);
-         int i2 = Mth.floor_double(d7 + d11 / 2.0);
-         int j2 = Mth.floor_double(d8 + d10 / 2.0);
+         int i1 = Mth.floor(d6 - d10 / 2.0);
+         int j1 = Mth.floor(d7 - d11 / 2.0);
+         int k1 = Mth.floor(d8 - d10 / 2.0);
+         int l1 = Mth.floor(d6 + d10 / 2.0);
+         int i2 = Mth.floor(d7 + d11 / 2.0);
+         int j2 = Mth.floor(d8 + d10 / 2.0);
 
          for (int k2 = i1; k2 <= l1; k2++) {
             double d12 = (k2 + 0.5 - d6) / (d10 / 2.0);
@@ -55,7 +55,7 @@ public class WorldGenQuantumMatter extends Feature {
                      for (int i3 = k1; i3 <= j2; i3++) {
                         double d14 = (i3 + 0.5 - d8) / (d10 / 2.0);
                         if (d12 * d12 + d13 * d13 + d14 * d14 < 1.0
-                           && world.getBlock(k2, l2 + i, i3).isReplaceableOreGen(world, k2, l2 + i, i3, ModBlocks.quantumMatter)) {
+                           && world.getBlockState(k2, l2 + i, i3).isReplaceableOreGen(world, k2, l2 + i, i3, ModBlocks.quantumMatter)) {
                            world.setBlock(k2, l2 + i, i3, this.generatedBlock, this.mineableBlockMeta, 2);
                            i++;
                         }

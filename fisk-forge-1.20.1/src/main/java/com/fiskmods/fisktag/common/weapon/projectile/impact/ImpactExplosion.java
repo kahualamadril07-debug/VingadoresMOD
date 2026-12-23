@@ -36,7 +36,7 @@ public class ImpactExplosion implements Impact {
       Vec3 direction,
       int sideHit
    ) {
-      this.handle(projectile, entity.worldObj, hitVec, weapon, behavior);
+      this.handle(projectile, entity.level, hitVec, weapon, behavior);
       return true;
    }
 
@@ -74,14 +74,14 @@ public class ImpactExplosion implements Impact {
       ForgeDirection side = ForgeDirection.getOrientation(target.sideHit);
       Vec3 pos = Vectors.copy(target);
       float f = 0.01F;
-      pos.xCoord = pos.xCoord + side.offsetX * f;
-      pos.yCoord = pos.yCoord + side.offsetY * f;
-      pos.zCoord = pos.zCoord + side.offsetZ * f;
+      pos.x = pos.x + side.offsetX * f;
+      pos.y = pos.y + side.offsetY * f;
+      pos.z = pos.z + side.offsetZ * f;
       this.handle(projectile, world, pos, weapon, behavior);
    }
 
    private void handle(SimulatedProjectile projectile, Level world, Vec3 pos, FiskTagWeapon weapon, ProjectileBehaviorFT behavior) {
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          DamageProfile profile = null;
          if (weapon.damage > 0) {
             profile = new DamageProfile(weapon.calculateDamage(behavior));
@@ -93,9 +93,9 @@ public class ImpactExplosion implements Impact {
             world,
             projectile.ray.getShooter(),
             new GrenadeExplosion.GrenadeInfo(null, weapon),
-            pos.xCoord,
-            pos.yCoord,
-            pos.zCoord,
+            pos.x,
+            pos.y,
+            pos.z,
             this.radius,
             profile,
             this.affectsUser

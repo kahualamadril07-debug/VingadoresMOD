@@ -4,24 +4,24 @@ import java.util.Objects;
 import net.minecraft.world.phys.Vec3;
 
 public class ShadowDome {
-   public final double xCoord;
-   public final double yCoord;
-   public final double zCoord;
+   public final double x;
+   public final double y;
+   public final double z;
    public float radius;
    public float lightLevel;
 
    public ShadowDome(double x, double y, double z, float r, float light) {
-      this.xCoord = x;
-      this.yCoord = y;
-      this.zCoord = z;
+      this.x = x;
+      this.y = y;
+      this.z = z;
       this.radius = r;
       this.lightLevel = light;
    }
 
    public double centerDistanceSq(double x, double y, double z) {
-      double d0 = x - this.xCoord;
-      double d1 = y - this.yCoord;
-      double d2 = z - this.zCoord;
+      double d0 = x - this.x;
+      double d1 = y - this.y;
+      double d2 = z - this.z;
       return d0 * d0 + d1 * d1 + d2 * d2;
    }
 
@@ -30,16 +30,16 @@ public class ShadowDome {
    }
 
    public boolean contains(Vec3 vec3) {
-      return vec3.squareDistanceTo(this.xCoord, this.yCoord, this.zCoord) < this.radius * this.radius;
+      return vec3.distanceToSqr(this.x, this.y, this.z) < this.radius * this.radius;
    }
 
    public boolean intersects(ShadowDome dome) {
-      return this.centerDistanceSq(dome.xCoord, dome.yCoord, dome.zCoord) < (this.radius + dome.radius) * (this.radius + dome.radius);
+      return this.centerDistanceSq(dome.x, dome.y, dome.z) < (this.radius + dome.radius) * (this.radius + dome.radius);
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(this.radius, this.lightLevel, this.xCoord, this.yCoord, this.zCoord);
+      return Objects.hash(this.radius, this.lightLevel, this.x, this.y, this.z);
    }
 
    @Override
@@ -55,8 +55,8 @@ public class ShadowDome {
       ShadowDome other = (ShadowDome)obj;
       return this.radius == other.radius
          && this.lightLevel == other.lightLevel
-         && this.xCoord == other.xCoord
-         && this.yCoord == other.yCoord
-         && this.zCoord == other.zCoord;
+         && this.x == other.x
+         && this.y == other.y
+         && this.z == other.z;
    }
 }

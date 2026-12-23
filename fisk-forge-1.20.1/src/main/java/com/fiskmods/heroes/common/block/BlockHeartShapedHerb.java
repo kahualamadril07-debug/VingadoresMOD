@@ -32,7 +32,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
    @SideOnly(Side.CLIENT)
    public int colorMultiplier(BlockGetter world, int x, int y, int z) {
       if (renderPass == 2) {
-         int i = world.getBiomeGenForCoords(x, z).getBiomeGrassColor(x, y, z);
+         int i = world.getBiome(x, z).getBiomeGrassColor(x, y, z);
          if (this.getStage(world.getBlockMetadata(x, y, z)) == 6) {
             int g = i >> 8 & 0xFF;
             int b = i & 0xFF;
@@ -52,7 +52,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       return renderPass == 0 && this.getStage(world.getBlockMetadata(x, y, z)) < 5 ? 15728880 : super.getMixedBrightnessForBlock(world, x, y, z);
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockHeartShapedHerb.RENDER_ID;
    }
 
@@ -94,7 +94,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       return this.getStage(world.getBlockMetadata(x, y, z)) < 4;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return this.getStage(metadata) == 4 ? this.getCrop() : this.getSeed();
    }
 
@@ -110,11 +110,11 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       return ModItems.heartShapedHerb;
    }
 
-   public boolean canBlockStay(Level world, int x, int y, int z) {
+   public boolean canSurvive(Level world, int x, int y, int z) {
       Block block;
       return this.getStage(world.getBlockMetadata(x, y, z)) == 6
-         ? (block = world.getBlock(x, y - 1, z)) == Blocks.grass || block == Blocks.dirt
-         : super.canBlockStay(world, x, y, z);
+         ? (block = world.getBlockState(x, y - 1, z)) == Blocks.grass || block == Blocks.dirt
+         : super.canSurvive(world, x, y, z);
    }
 
    protected boolean canPlaceBlockOn(Block block) {
@@ -126,7 +126,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       int count = this.quantityDropped(metadata, fortune, world.rand);
 
       for (int i = 0; i < count; i++) {
-         Item item = this.getItemDropped(metadata, world.rand, fortune);
+         Item item = this.getCloneItemStack(metadata, world.rand, fortune);
          if (item != null) {
             ret.add(new ItemStack(item, 1, this.damageDropped(metadata)));
          }
@@ -148,8 +148,8 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
    public IIcon getIcon(int side, int metadata) {
       int stage = this.getStage(metadata);
       return renderPass == 0
-         ? this.icons[Mth.clamp_int(stage, 0, 5)]
-         : (renderPass == 1 ? this.rootsIcons : this.foliageIcons)[Mth.clamp_int(stage, 0, 3)];
+         ? this.icons[Mth.clamp(stage, 0, 5)]
+         : (renderPass == 1 ? this.rootsIcons : this.foliageIcons)[Mth.clamp(stage, 0, 3)];
    }
 
    @SideOnly(Side.CLIENT)

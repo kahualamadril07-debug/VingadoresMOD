@@ -41,19 +41,19 @@ public class SimulatedCapePhysics {
          v.vel = v.prevPos.subtract(v.pos);
          Vectors.copyFrom(v.pos, v.prevPos);
          Vec3 F = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-         F.yCoord = g * m;
+         F.y = g * m;
          F = Vectors.add(F, Vectors.multiply(v.vel, DAMPING));
          float t = (Minecraft.getMinecraft().thePlayer.ticksExisted + ClientRenderHandler.renderTick) / 200.0F;
          float f = 0.3F;
          Vec3 m1 = SHClientUtils.getMotion(Minecraft.getMinecraft().thePlayer);
-         m1.rotateAroundY(
+         m1.yRot(
             (float)Math.toRadians(
                SHRenderHelper.interpolate(Minecraft.getMinecraft().thePlayer.renderYawOffset, Minecraft.getMinecraft().thePlayer.prevRenderYawOffset)
             )
          );
-         F.xCoord = F.xCoord - m1.xCoord * 3.0;
-         F.yCoord = F.yCoord + m1.yCoord * 3.0;
-         F.zCoord = F.zCoord + m1.zCoord * 3.0;
+         F.x = F.x - m1.x * 3.0;
+         F.y = F.y + m1.y * 3.0;
+         F.z = F.z + m1.z * 3.0;
          v.acc = F;
       }
 
@@ -120,7 +120,7 @@ public class SimulatedCapePhysics {
          tessellator.setColorOpaque_I(face.hashCode());
 
          for (SimulatedCapePhysics.Vert v : face.verts) {
-            tessellator.addVertex(v.pos.xCoord, v.pos.yCoord, v.pos.zCoord);
+            tessellator.addVertex(v.pos.x, v.pos.y, v.pos.z);
          }
       }
 
@@ -129,8 +129,8 @@ public class SimulatedCapePhysics {
       for (SimulatedCapePhysics.Spring s : grid.springs) {
          tessellator.startDrawing(3);
          tessellator.setColorOpaque_I(s.hashCode());
-         tessellator.addVertex(s.a.pos.xCoord, s.a.pos.yCoord, s.a.pos.zCoord + 0.02F);
-         tessellator.addVertex(s.b.pos.xCoord, s.b.pos.yCoord, s.b.pos.zCoord + 0.02F);
+         tessellator.addVertex(s.a.pos.x, s.a.pos.y, s.a.pos.z + 0.02F);
+         tessellator.addVertex(s.b.pos.x, s.b.pos.y, s.b.pos.z + 0.02F);
          tessellator.draw();
       }
 
@@ -185,8 +185,8 @@ public class SimulatedCapePhysics {
          return this.verts.computeIfAbsent(x | y << 32, k -> {
             SimulatedCapePhysics.Vert v = new SimulatedCapePhysics.Vert((int)x, (int)y, d);
             v.pinned = y == 0L && (x == 0L || x == w - 1);
-            v.pos.xCoord -= (w - 1) / 2.0F;
-            v.prevPos.xCoord = v.pos.xCoord;
+            v.pos.x -= (w - 1) / 2.0F;
+            v.prevPos.x = v.pos.x;
             return v;
          });
       }
@@ -218,7 +218,7 @@ public class SimulatedCapePhysics {
       }
 
       public float getDist() {
-         return (float)this.delta().lengthVector();
+         return (float)this.delta().length();
       }
    }
 

@@ -75,7 +75,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
       return this.js.getResources().getResource(entity, stack, key);
    }
 
-   public void loadTextures(IResourceManager manager) throws IOException {
+   public void loadTextures(ResourceManager manager) throws IOException {
       this.js.load(manager, this.mc);
    }
 
@@ -111,7 +111,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
          tex.render(() -> {
             HolderAccess.primeAndApply(this.js.modelHolder, entity);
             HolderAccess.render(this.js.modelHolder, false, 0.0625F);
-         }, stack != null && stack.hasEffect(0));
+         }, stack != null && stack.hasFoil(0));
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          WeaponLineEffect.renderAll(entity, stack, weapon, this.js);
       }
@@ -176,8 +176,8 @@ public class WeaponRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       ANIMATIONS.clear();
 
@@ -190,7 +190,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
                if (data[i] != 0.0F) {
                   ANIMATIONS.add(
                      anim.priority,
-                     () -> bodyAnim.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
+                     () -> bodyAnim.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, motion, look, data)
                   );
                   break;
                }

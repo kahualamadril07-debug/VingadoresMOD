@@ -41,7 +41,7 @@ public class HudElementFlashbang extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.effect = StatusEffect.get(this.mc.thePlayer, StatEffect.FLASHBANG);
    }
 }

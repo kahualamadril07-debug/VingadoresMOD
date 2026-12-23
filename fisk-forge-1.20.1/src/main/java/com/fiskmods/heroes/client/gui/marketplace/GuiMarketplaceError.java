@@ -19,7 +19,7 @@ public class GuiMarketplaceError extends GuiScreen {
       this.exception = exception;
    }
 
-   public void initGui() {
+   public void init() {
       this.buttonList.clear();
       this.buttonList
          .add(
@@ -27,7 +27,7 @@ public class GuiMarketplaceError extends GuiScreen {
                0, this.width / 2 - 100, this.height / 4 + 120 + 12, I18n.format("gui.heropacks.marketplace.error.back", new Object[0])
             )
          );
-      this.text = this.fontRendererObj.listFormattedStringToWidth(this.exception.getMessage().replace(": ", ":\n"), this.width - 50);
+      this.text = this.font.listFormattedStringToWidth(this.exception.getMessage().replace(": ", ":\n"), this.width - 50);
    }
 
    protected void actionPerformed(GuiButton button) {
@@ -36,13 +36,13 @@ public class GuiMarketplaceError extends GuiScreen {
       }
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      this.drawDefaultBackground();
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      this.renderBackground();
       this.drawCenteredString(
-         this.fontRendererObj,
+         this.font,
          I18n.format("gui.heropacks.marketplace.error.title", new Object[0]),
          this.width / 2,
          this.height / 2 - 50,
@@ -52,11 +52,11 @@ public class GuiMarketplaceError extends GuiScreen {
          int y = this.height / 2 - 30;
 
          for (String s : this.text) {
-            this.drawCenteredString(this.fontRendererObj, s, this.width / 2, y, -1);
-            y += this.fontRendererObj.FONT_HEIGHT;
+            this.drawCenteredString(this.font, s, this.width / 2, y, -1);
+            y += this.font.FONT_HEIGHT;
          }
       }
 
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
    }
 }

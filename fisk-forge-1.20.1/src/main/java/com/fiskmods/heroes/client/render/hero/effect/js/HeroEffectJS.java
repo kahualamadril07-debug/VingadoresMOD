@@ -56,7 +56,7 @@ public abstract class HeroEffectJS extends InitializableResource {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
    }
 
    protected boolean shouldRenderLast() {

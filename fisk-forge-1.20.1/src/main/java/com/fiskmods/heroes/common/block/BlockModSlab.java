@@ -37,7 +37,7 @@ public abstract class BlockModSlab extends SlabBlock {
       return this.blockType.getBlockTextureFromSide(side);
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return Item.getItemFromBlock(this.singleSlab.get());
    }
 
@@ -46,7 +46,7 @@ public abstract class BlockModSlab extends SlabBlock {
    }
 
    public String getFullSlabName(int metadata) {
-      return super.getUnlocalizedName();
+      return super.getDescriptionId();
    }
 
    @SideOnly(Side.CLIENT)
@@ -62,12 +62,12 @@ public abstract class BlockModSlab extends SlabBlock {
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean shouldSideBeRendered(BlockGetter world, int x, int y, int z, int side) {
+   public boolean skipRendering(BlockGetter world, int x, int y, int z, int side) {
       if (this.isFullBlock) {
-         return super.shouldSideBeRendered(world, x, y, z, side);
+         return super.skipRendering(world, x, y, z, side);
       }
 
-      if (side != 1 && side != 0 && !super.shouldSideBeRendered(world, x, y, z, side)) {
+      if (side != 1 && side != 0 && !super.skipRendering(world, x, y, z, side)) {
          return false;
       }
 
@@ -80,18 +80,18 @@ public abstract class BlockModSlab extends SlabBlock {
             side == 0
                ? true
                : (
-                  side == 1 && super.shouldSideBeRendered(world, x, y, z, side)
+                  side == 1 && super.skipRendering(world, x, y, z, side)
                      ? true
-                     : !this.func_150003_a(world.getBlock(x, y, z)) || (world.getBlockMetadata(x, y, z) & 8) == 0
+                     : !this.func_150003_a(world.getBlockState(x, y, z)) || (world.getBlockMetadata(x, y, z) & 8) == 0
                )
          )
          : (
             side == 1
                ? true
                : (
-                  side == 0 && super.shouldSideBeRendered(world, x, y, z, side)
+                  side == 0 && super.skipRendering(world, x, y, z, side)
                      ? true
-                     : !this.func_150003_a(world.getBlock(x, y, z)) || (world.getBlockMetadata(x, y, z) & 8) != 0
+                     : !this.func_150003_a(world.getBlockState(x, y, z)) || (world.getBlockMetadata(x, y, z) & 8) != 0
                )
          );
    }

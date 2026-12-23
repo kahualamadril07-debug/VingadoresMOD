@@ -13,7 +13,7 @@ public class BeamRendererHolder extends ResourceHolder<JsonBeam> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = this.key == null ? null : JsonBeam.READER.read(manager, new ResourceLocation(this.key));
    }
 }

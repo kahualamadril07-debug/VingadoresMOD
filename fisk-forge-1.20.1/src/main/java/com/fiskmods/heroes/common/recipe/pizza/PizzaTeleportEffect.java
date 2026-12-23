@@ -19,7 +19,7 @@ public class PizzaTeleportEffect implements PizzaEffect {
 
    @Override
    public void execute(LivingEntity entity, Nutrition nutrition, int amplified) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          boolean flag = false;
          int i = 0;
 
@@ -30,7 +30,7 @@ public class PizzaTeleportEffect implements PizzaEffect {
             ((ServerPlayer)entity).mountEntity(null);
             ((ServerPlayer)entity)
                .playerNetServerHandler
-               .setPlayerLocation(entity.posX, entity.posY, entity.posZ, entity.rotationYaw, entity.rotationPitch);
+               .setPlayerLocation(entity.posX, entity.posY, entity.posZ, entity.yRot, entity.xRot);
          }
       }
    }
@@ -66,15 +66,15 @@ public class PizzaTeleportEffect implements PizzaEffect {
       entity.posY = event.targetY;
       entity.posZ = event.targetZ;
       boolean flag = false;
-      int i = Mth.floor_double(entity.posX);
-      int j = Mth.floor_double(entity.posY);
-      int k = Mth.floor_double(entity.posZ);
-      if (entity.worldObj.blockExists(i, j, k)) {
+      int i = Mth.floor(entity.posX);
+      int j = Mth.floor(entity.posY);
+      int k = Mth.floor(entity.posZ);
+      if (entity.level.hasChunkAt(i, j, k)) {
          boolean flag1 = false;
 
          while (!flag1 && j > 0) {
-            Block block = entity.worldObj.getBlock(i, j - 1, k);
-            if (block.getMaterial().blocksMovement()) {
+            Block block = entity.level.getBlockState(i, j - 1, k);
+            if (block.defaultBlockState().blocksMovement()) {
                flag1 = true;
             } else {
                entity.posY--;
@@ -83,15 +83,15 @@ public class PizzaTeleportEffect implements PizzaEffect {
          }
 
          if (flag1) {
-            entity.setPosition(entity.posX, entity.posY, entity.posZ);
-            if (entity.worldObj.getCollidingBoundingBoxes(entity, entity.boundingBox).isEmpty() && !entity.worldObj.isAnyLiquid(entity.boundingBox)) {
+            entity.setPos(entity.posX, entity.posY, entity.posZ);
+            if (entity.level.getCollisions(entity, entity.boundingBox).isEmpty() && !entity.level.isAnyLiquid(entity.boundingBox)) {
                flag = true;
             }
          }
       }
 
       if (!flag) {
-         entity.setPosition(d3, d4, d5);
+         entity.setPos(d3, d4, d5);
          return false;
       }
 
@@ -105,10 +105,10 @@ public class PizzaTeleportEffect implements PizzaEffect {
          double d7 = d3 + (entity.posX - d3) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
          double d8 = d4 + (entity.posY - d4) * d6 + entity.getRNG().nextDouble() * entity.height;
          double d9 = d5 + (entity.posZ - d5) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
-         entity.worldObj.spawnParticle("portal", d7, d8, d9, f, f1, f2);
+         entity.level.spawnParticle("portal", d7, d8, d9, f, f1, f2);
       }
 
-      entity.worldObj.playSoundEffect(d3, d4, d5, "mob.endermen.portal", 1.0F, 1.0F);
+      entity.level.playSound(d3, d4, d5, "mob.endermen.portal", 1.0F, 1.0F);
       entity.playSound("mob.endermen.portal", 1.0F, 1.0F);
       return true;
    }

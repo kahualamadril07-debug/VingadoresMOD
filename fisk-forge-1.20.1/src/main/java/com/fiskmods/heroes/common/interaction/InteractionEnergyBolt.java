@@ -38,13 +38,13 @@ public class InteractionEnergyBolt extends InteractionBase {
          ModifierEntry e;
          if (iter != null && (e = iter.hero.getEnabledModifier(sender, Modifier.ENERGY_BOLT)) != null) {
             Vec3 src = Vectors.getOffsetCoords(sender, -0.3, -0.3, 0.6);
-            EntityEnergyBolt entity = new EntityEnergyBolt(sender.worldObj, sender, e.get(PowerProperty.DAMAGE_PROFILE), iter, false);
-            entity.setPosition(src.xCoord, src.yCoord, src.zCoord);
+            EntityEnergyBolt entity = new EntityEnergyBolt(sender.level, sender, e.get(PowerProperty.DAMAGE_PROFILE), iter, false);
+            entity.setPos(src.x, src.y, src.z);
             if (e.get(PowerProperty.IS_EXPLOSIVE)) {
                entity.setExplosive(true);
             }
 
-            sender.worldObj.spawnEntityInWorld(entity);
+            sender.level.addFreshEntity(entity);
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
          }
       } else if (sender == clientPlayer) {

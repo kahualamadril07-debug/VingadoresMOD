@@ -30,7 +30,7 @@ public class EquipmentSet extends ArrayList<Equipment> implements IPowerProperty
       this.modifierEntry = entry;
       this.forEach(t -> {
          ResourceLocation name = t.equipmentType.getRegistryName();
-         t.init(entry, key.restart(name.getResourceDomain() + ":equipment").add(name.getResourcePath()), getter);
+         t.init(entry, key.restart(name.getNamespace() + ":equipment").add(name.getPath()), getter);
       });
       return this;
    }
@@ -69,7 +69,7 @@ public class EquipmentSet extends ArrayList<Equipment> implements IPowerProperty
             if (type == null) {
                HeroPackEngine.warnWithPath("Unknown Equipment '{}'", name);
             } else if (in.peek() == JsonToken.BEGIN_OBJECT) {
-               HeroPackEngine.getNavigator().push(name);
+               HeroPackEngine.getNavigation().push(name);
                Equipment equipment = type.constructor.apply(set);
                in.beginObject();
 
@@ -84,7 +84,7 @@ public class EquipmentSet extends ArrayList<Equipment> implements IPowerProperty
 
                in.endObject();
                set.add(equipment);
-               HeroPackEngine.getNavigator().back();
+               HeroPackEngine.getNavigation().back();
                continue;
             }
          }
@@ -105,7 +105,7 @@ public class EquipmentSet extends ArrayList<Equipment> implements IPowerProperty
       public void onRegister(Modifier modifier, PathJoiner key) {
          for (EquipmentType type : EquipmentType.REGISTRY) {
             ResourceLocation name = type.getRegistryName();
-            type.registerRules(modifier, key.restart(name.getResourceDomain() + ":equipment").add(name.getResourcePath()), this::registerRule);
+            type.registerRules(modifier, key.restart(name.getNamespace() + ":equipment").add(name.getPath()), this::registerRule);
          }
       }
    }

@@ -24,7 +24,7 @@ public abstract class BlockCropsSH extends BlockCrops {
       world.setBlockMetadataWithNotify(x, y, z, metadata, 2);
    }
 
-   public void updateTick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random rand) {
       this.checkAndDropBlock(world, x, y, z);
       int metadata = world.getBlockMetadata(x, y, z);
       if (this.canGrow(world, x, y, z, metadata, rand)) {
@@ -36,14 +36,14 @@ public abstract class BlockCropsSH extends BlockCrops {
    }
 
    protected float getFertility(Level world, int x, int y, int z) {
-      Block block = world.getBlock(x, y, z - 1);
-      Block block1 = world.getBlock(x, y, z + 1);
-      Block block2 = world.getBlock(x - 1, y, z);
-      Block block3 = world.getBlock(x + 1, y, z);
-      Block block4 = world.getBlock(x - 1, y, z - 1);
-      Block block5 = world.getBlock(x + 1, y, z - 1);
-      Block block6 = world.getBlock(x + 1, y, z + 1);
-      Block block7 = world.getBlock(x - 1, y, z + 1);
+      Block block = world.getBlockState(x, y, z - 1);
+      Block block1 = world.getBlockState(x, y, z + 1);
+      Block block2 = world.getBlockState(x - 1, y, z);
+      Block block3 = world.getBlockState(x + 1, y, z);
+      Block block4 = world.getBlockState(x - 1, y, z - 1);
+      Block block5 = world.getBlockState(x + 1, y, z - 1);
+      Block block6 = world.getBlockState(x + 1, y, z + 1);
+      Block block7 = world.getBlockState(x - 1, y, z + 1);
       boolean flag = block2 == this || block3 == this;
       boolean flag1 = block == this || block1 == this;
       boolean flag2 = block4 == this || block5 == this || block6 == this || block7 == this;
@@ -52,9 +52,9 @@ public abstract class BlockCropsSH extends BlockCrops {
       for (int x1 = x - 1; x1 <= x + 1; x1++) {
          for (int z1 = z - 1; z1 <= z + 1; z1++) {
             float f1 = 0.0F;
-            if (world.getBlock(x1, y - 1, z1).canSustainPlant(world, x1, y - 1, z1, ForgeDirection.UP, this)) {
+            if (world.getBlockState(x1, y - 1, z1).canSustainPlant(world, x1, y - 1, z1, ForgeDirection.UP, this)) {
                f1 = 1.0F;
-               if (world.getBlock(x1, y - 1, z1).isFertile(world, x1, y - 1, z1)) {
+               if (world.getBlockState(x1, y - 1, z1).isFertile(world, x1, y - 1, z1)) {
                   f1 = 3.0F;
                }
             }

@@ -22,11 +22,11 @@ public class ModifierEnergyManipulation extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          int ticks = entry.get(PowerProperty.CHARGE_TIME);
          SHHelper.incr(Vars.ENERGY_CHARGE, entity, ticks, ticks * 4, Vars.ENERGY_CHARGING.get(entity));
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             Vars.ENERGY_CHARGING.set(entity, entity.swingProgressInt == 0 && hero.isKeyPressed(entity, "CHARGE_ENERGY")).sync();
          }
       }
@@ -36,10 +36,10 @@ public class ModifierEnergyManipulation extends Modifier {
    public float damageDealt(
       LivingEntity entity, LivingEntity target, Hero hero, ModifierEntry entry, DamageSource source, float amount, float originalAmount
    ) {
-      if (FiskServerUtils.isMeleeDamage(source) && !entity.worldObj.isRemote) {
+      if (FiskServerUtils.isMeleeDamage(source) && !entity.level.isClientSide) {
          float f = Vars.ENERGY_CHARGE.get(entity);
          if (f > 0.0F) {
-            entity.worldObj.spawnEntityInWorld(new EntityEnergyDischarge(entity.worldObj, entity, target, Vectors.centerOf(target), 3));
+            entity.level.addFreshEntity(new EntityEnergyDischarge(entity.level, entity, target, Vectors.centerOf(target), 3));
             Vars.ENERGY_CHARGE.set(entity, 0.0F).sync();
             amount += Rule.DMG_ENERGYCHARGEBONUS.get(entity, hero) * f;
          }

@@ -39,7 +39,7 @@ public class JsonBeam implements IJsonObject<JsonBeam> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.aspects.isEmpty()) {
          throw new IOException(String.format("Beam can't have no aspects!"));
       }

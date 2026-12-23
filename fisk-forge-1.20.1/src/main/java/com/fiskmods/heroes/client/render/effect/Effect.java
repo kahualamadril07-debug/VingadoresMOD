@@ -9,7 +9,7 @@ public interface Effect {
 
    void doRender(Effect.Entry var1, LivingEntity var2, boolean var3, boolean var4, float var5);
 
-   default void onUpdate(Effect.Entry e, LivingEntity anchor) {
+   default void tick(Effect.Entry e, LivingEntity anchor) {
    }
 
    class Entry {
@@ -24,7 +24,7 @@ public interface Effect {
       }
 
       boolean tick(LivingEntity anchor) {
-         this.effect.onUpdate(this, anchor);
+         this.effect.tick(this, anchor);
          return this.delete || ++this.time > this.maxTime && !this.isIndefinite();
       }
 

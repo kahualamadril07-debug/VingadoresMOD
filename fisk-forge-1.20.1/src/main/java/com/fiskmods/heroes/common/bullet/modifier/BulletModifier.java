@@ -69,10 +69,10 @@ public abstract class BulletModifier extends FiskRegistryEntry<BulletModifier> {
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "tooltip.bullet.modifier." + this.getName();
    }
 
@@ -86,7 +86,7 @@ public abstract class BulletModifier extends FiskRegistryEntry<BulletModifier> {
    }
 
    public String getName() {
-      return this.getRegistryName().getResourcePath();
+      return this.getRegistryName().getPath();
    }
 
    public static void register() {

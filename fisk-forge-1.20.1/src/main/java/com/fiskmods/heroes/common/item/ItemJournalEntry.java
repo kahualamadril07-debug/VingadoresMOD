@@ -13,7 +13,7 @@ public class ItemJournalEntry extends Item {
    }
 
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
-      list.add(Language.translateToLocalFormatted(this.getUnlocalizedName() + ".desc", new Object[]{stack.getMetadata()}));
+      list.add(Language.translateToLocalFormatted(this.getDescriptionId() + ".desc", new Object[]{stack.getMetadata()}));
    }
 
    public void getSubItems(Item item, CreativeModeTab tab, List list) {

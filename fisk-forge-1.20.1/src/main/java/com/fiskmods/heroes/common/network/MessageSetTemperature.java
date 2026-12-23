@@ -12,7 +12,7 @@ public class MessageSetTemperature extends AbstractMessage<MessageSetTemperature
    }
 
    public MessageSetTemperature(LivingEntity entity, float f) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.temperature = f;
    }
 

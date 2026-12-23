@@ -23,7 +23,7 @@ public class DamagePropertyLightning extends DamageProperty<Float> {
 
    public float pre(Entity target, Entity attacker, Float value, DamageSource source, float damage, boolean hasNotify, ByteBuf buf) {
       if (Math.random() < value.floatValue() && target instanceof LivingEntity) {
-         LightningBolt lightning = new LightningBolt(target.worldObj, 0.0, -1024.0, 0.0);
+         LightningBolt lightning = new LightningBolt(target.level, 0.0, -1024.0, 0.0);
          LivingEntity entity = (LivingEntity)target;
          MobEffectInstance effect = entity.getActivePotionEffect(MobEffect.fireResistance);
          boolean flag = target.isBurning();

@@ -138,6 +138,6 @@ public enum RenderItemCapsShield implements IItemRenderer {
 
    public static void render(ItemStack stack, TexturePair texture, boolean straps) {
       int i = ItemCapsShield.isElectromagnetic(stack) ? 0 : (straps ? 1 : 2);
-      texture.render(() -> MODEL.render(i), stack != null && stack.hasEffect(0));
+      texture.render(() -> MODEL.render(i), stack != null && stack.hasFoil(0));
    }
 }

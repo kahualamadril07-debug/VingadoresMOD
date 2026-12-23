@@ -75,8 +75,8 @@ public class RenderBlastEffect extends Render {
             srcY += Vectors.getOffset(caster);
             if (isFirstPerson) {
                LocalPlayer player = (LocalPlayer)anchor;
-               float pitch = SHRenderHelper.interpolate(anchor.rotationPitch, anchor.prevRotationPitch);
-               float yaw = SHRenderHelper.interpolate(anchor.rotationYaw, anchor.prevRotationYaw);
+               float pitch = SHRenderHelper.interpolate(anchor.xRot, anchor.xRotO);
+               float yaw = SHRenderHelper.interpolate(anchor.yRot, anchor.yRotO);
                pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
                yaw -= (yaw - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
                yawOffset = 0.0F;

@@ -27,7 +27,7 @@ public class AnimationInput {
       return this.compiled;
    }
 
-   public <T> IAnimation<T> load(IResourceManager manager, AnimationType<T> type) throws IOException {
+   public <T> IAnimation<T> load(ResourceManager manager, AnimationType<T> type) throws IOException {
       if (this.compiled != null) {
          return this.compiled;
       } else {
@@ -35,7 +35,7 @@ public class AnimationInput {
       }
    }
 
-   private <T> IAnimation<T> loadInternal(IResourceManager manager, AnimationType<T> type) throws IOException {
+   private <T> IAnimation<T> loadInternal(ResourceManager manager, AnimationType<T> type) throws IOException {
       if (this.files.length == 1) {
          return FskAnimation.read(manager, new ResourceLocation(this.files[0]), type);
       }

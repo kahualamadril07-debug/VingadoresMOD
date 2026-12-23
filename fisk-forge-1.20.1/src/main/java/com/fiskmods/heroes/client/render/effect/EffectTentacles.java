@@ -49,7 +49,7 @@ public enum EffectTentacles implements Effect {
             Matrix m = new Matrix();
             m.scale(-1.0, 1.0, 1.0);
             if (isFirstPerson) {
-               yaw = SHRenderHelper.interpolate(anchor.rotationYaw, anchor.prevRotationYaw);
+               yaw = SHRenderHelper.interpolate(anchor.yRot, anchor.yRotO);
             }
 
             if (anchor.ticksExisted == 0) {
@@ -67,8 +67,8 @@ public enum EffectTentacles implements Effect {
             y += Vectors.getOffset(anchor) - (isFirstPerson ? 0.0F : 0.21F * scale * 16.0F);
 
             for (int i = 0; i < list.size(); i++) {
-               Entity e1 = anchor.worldObj.getEntityByID(list.get(i));
-               if (e1 instanceof EntityTentacle && e1.getDistanceSqToEntity(anchor) < 65536.0) {
+               Entity e1 = anchor.level.getEntityByID(list.get(i));
+               if (e1 instanceof EntityTentacle && e1.distanceToSqr(anchor) < 65536.0) {
                   EntityTentacle entity = (EntityTentacle)e1;
                   if (prop.getSegment() != null) {
                      HolderAccess.prime(prop.getSegment(), entity);
@@ -102,12 +102,12 @@ public enum EffectTentacles implements Effect {
                            src = Vec3.createVectorHelper(p.x, p.y, p.z);
                         }
 
-                        if (anchor.isSneaking() && !FiskHeroes.proxy.isClientPlayer(anchor)) {
-                           src.yCoord -= 2.0F * scale;
+                        if (anchor.isShiftKeyDown() && !FiskHeroes.proxy.isClientPlayer(anchor)) {
+                           src.y -= 2.0F * scale;
                         }
                      }
 
-                     src.rotateAroundY(-((float)Math.toRadians(yaw)));
+                     src.yRot(-((float)Math.toRadians(yaw)));
                      src = src.addVector(x, y, z);
                      Vec3 dst = Vectors.getPosition(entity, partialTicks);
                      float anchorTimer = 0.0F;
@@ -115,12 +115,12 @@ public enum EffectTentacles implements Effect {
                         Vec3 var39 = Vec3.createVectorHelper(
                            0.0, 0.0, -(Math.min(entity.hookedEntity.width, entity.hookedEntity.height) + entity.width) / 2.0F
                         );
-                        var39.rotateAroundX(-((float)Math.toRadians(anchor.rotationPitch)));
-                        var39.rotateAroundY(-((float)Math.toRadians(anchor.rotationYaw)));
+                        var39.xRot(-((float)Math.toRadians(anchor.xRot)));
+                        var39.yRot(-((float)Math.toRadians(anchor.yRot)));
                         dst = Vectors.add(var39, Vectors.getPosition(entity.hookedEntity, partialTicks));
-                        dst.yCoord = dst.yCoord + entity.hookedEntity.height / 2.0F;
+                        dst.y = dst.y + entity.hookedEntity.height / 2.0F;
                         if (entity.hookedEntity instanceof Player) {
-                           dst.yCoord = dst.yCoord
+                           dst.y = dst.y
                               + (Vectors.getOffset((Player)entity.hookedEntity) - Vars.SCALE.get(entity.hookedEntity) * 1.62F);
                         }
                      } else if ((anchorTimer = SHRenderHelper.interpolate(entity.anchorTimer, entity.prevAnchorTimer)) > 0.0F) {
@@ -129,12 +129,12 @@ public enum EffectTentacles implements Effect {
 
                      double dist = src.distanceTo(dst);
                      Vec3 mid = Vec3.createVectorHelper(
-                        tentacle.getDirection().xCoord * scale,
-                        tentacle.getDirection().yCoord * scale,
-                        tentacle.getDirection().zCoord * scale
+                        tentacle.getDirection().x * scale,
+                        tentacle.getDirection().y * scale,
+                        tentacle.getDirection().z * scale
                      );
                      mid = Vectors.multiply(mid, Math.max(Math.log(dist * 2.5), 1.5));
-                     mid.rotateAroundY(-((float)Math.toRadians(yaw)));
+                     mid.yRot(-((float)Math.toRadians(yaw)));
                      mid = Vectors.add(src, mid);
                      if (timer < 1.0F) {
                         dst = Vectors.bez(src, mid, dst, timer);
@@ -149,7 +149,7 @@ public enum EffectTentacles implements Effect {
                         Vec3 v0 = mid;
                         Vec3 v1 = dst;
                         GL11.glPushMatrix();
-                        GL11.glTranslated(v1.xCoord, v1.yCoord, v1.zCoord);
+                        GL11.glTranslated(v1.x, v1.y, v1.z);
                         if (entity.hookedEntity != null) {
                            v0 = Vectors.getPosition(anchor, partialTicks);
                         } else if (anchorTimer > 0.0F) {
@@ -196,9 +196,9 @@ public enum EffectTentacles implements Effect {
          GL11.glDisable(2896);
          GL11.glDisable(3553);
          tessellator.startDrawing(3);
-         tessellator.addVertex(src.xCoord, src.yCoord, src.zCoord);
-         tessellator.addVertex(mid.xCoord, mid.yCoord, mid.zCoord);
-         tessellator.addVertex(dst.xCoord, dst.yCoord, dst.zCoord);
+         tessellator.addVertex(src.x, src.y, src.z);
+         tessellator.addVertex(mid.x, mid.y, mid.z);
+         tessellator.addVertex(dst.x, dst.y, dst.z);
          tessellator.draw();
          GL11.glEnable(3553);
          GL11.glEnable(2896);
@@ -216,7 +216,7 @@ public enum EffectTentacles implements Effect {
          Vec3 v0 = vecs[i - 1];
          Vec3 v1 = vecs[i];
          GL11.glPushMatrix();
-         GL11.glTranslated(v0.xCoord, v0.yCoord, v0.zCoord);
+         GL11.glTranslated(v0.x, v0.y, v0.z);
          SHRenderHelper.faceVec(v0, v1);
          GL11.glRotatef(-90.0F, 1.0F, 0.0F, 0.0F);
          float segDist = (float)v0.distanceTo(v1);
@@ -233,7 +233,7 @@ public enum EffectTentacles implements Effect {
    }
 
    @Override
-   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
+   public void tick(Effect.Entry e, LivingEntity anchor) {
       if (Vars.TENTACLE_EXTEND_TIMER.interpolate(anchor) == 0.0F || !Modifier.TENTACLES.test(anchor)) {
          e.markForDeletion();
       }

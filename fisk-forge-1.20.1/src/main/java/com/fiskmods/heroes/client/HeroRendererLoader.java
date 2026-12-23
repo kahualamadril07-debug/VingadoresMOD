@@ -24,7 +24,7 @@ public class HeroRendererLoader {
    public HeroRendererLoader() {
    }
 
-   public static void load(IResourceManager manager) {
+   public static void load(ResourceManager manager) {
       HeroRenderer.REGISTRY.clear();
       ProgressBar bar = ProgressManager.push("Loading Hero models", HeroIteration.getKeys().size() + 1, true);
       bar.step("Default Model");
@@ -58,7 +58,7 @@ public class HeroRendererLoader {
       ProgressManager.pop(bar);
    }
 
-   public static void loadTextures(IResourceManager manager) {
+   public static void loadTextures(ResourceManager manager) {
       ProgressBar bar = ProgressManager.push("Loading Hero textures", HeroRenderer.REGISTRY.size(), true);
 
       for (Entry<String, HeroRenderer> e : HeroRenderer.REGISTRY.entrySet()) {
@@ -77,7 +77,7 @@ public class HeroRendererLoader {
       ProgressManager.pop(bar);
    }
 
-   public static boolean loadHeroRenderer(IResourceManager manager, String domain, String name, ResourceLocation location) {
+   public static boolean loadHeroRenderer(ResourceManager manager, String domain, String name, ResourceLocation location) {
       SHResourceHandler.INSTANCE.currentDomain = domain;
 
       try {

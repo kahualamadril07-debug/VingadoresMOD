@@ -46,9 +46,9 @@ public class ModifierEntry implements IDispatchTarget<ModifierEntry> {
       buf.writeShort(this.getIndex());
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setString("Power", this.power.getName());
-      nbt.setShort("Index", (short)this.index);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putString("Power", this.power.getName());
+      nbt.putShort("Index", (short)this.index);
       return nbt;
    }
 

@@ -32,13 +32,13 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
 
    public static ItemStack getItem(ItemStack stack) {
       if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().hasKey("FireworksItem")) {
-            stack.getTagCompound().setTag("AttachedItem", stack.getTagCompound().getCompoundTag("FireworksItem"));
+         if (stack.getTagCompound().contains("FireworksItem")) {
+            stack.getTagCompound().put("AttachedItem", stack.getTagCompound().getCompound("FireworksItem"));
             stack.getTagCompound().removeTag("FireworksItem");
          }
 
-         if (stack.getTagCompound().hasKey("AttachedItem")) {
-            return ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompoundTag("AttachedItem"));
+         if (stack.getTagCompound().contains("AttachedItem")) {
+            return ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompound("AttachedItem"));
          }
       }
 
@@ -47,7 +47,7 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
 
    public static void setItem(ItemStack stack, ItemStack stack1) {
       if (stack1 == null) {
-         if (stack.hasTagCompound() && stack.getTagCompound().hasKey("AttachedItem")) {
+         if (stack.hasTagCompound() && stack.getTagCompound().contains("AttachedItem")) {
             stack.getTagCompound().removeTag("AttachedItem");
          }
       } else {
@@ -56,8 +56,8 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
          }
 
          CompoundTag nbttagcompound = new CompoundTag();
-         stack1.writeToNBT(nbttagcompound);
-         stack.getTagCompound().setTag("AttachedItem", nbttagcompound);
+         stack1.save(nbttagcompound);
+         stack.getTagCompound().put("AttachedItem", nbttagcompound);
       }
    }
 
@@ -72,13 +72,13 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    public ItemStack onItemUseFinish(ItemStack stack, Level world, Player player) {
       ArrowType type = getType(stack);
       if (this.getItemUseAction(stack) == UseAnim.eat) {
-         player.getFoodStats().addStats(this, stack);
-         world.playSoundAtEntity(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+         player.getFoodData().addStats(this, stack);
+         world.playSound(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
          this.onFoodEaten(stack, world, player);
       }
 
       ItemStack[] result = type.onEaten(stack, world, player);
-      if (!player.capabilities.isCreativeMode) {
+      if (!player.getAbilities.instabuild) {
          if (result.length > 0) {
             for (int i = 1; i < result.length; i++) {
                player.inventory.addItemStackToInventory(result[i]);
@@ -120,8 +120,8 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
       }
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      return "item.arrow_" + getType(stack).getRegistryName().getResourcePath();
+   public String getDescriptionId(ItemStack stack) {
+      return "item.arrow_" + getType(stack).getRegistryName().getPath();
    }
 
    public void getSubItems(Item item, CreativeModeTab tab, List list) {
@@ -131,8 +131,8 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean hasEffect(ItemStack stack, int pass) {
-      return getType(stack).hasEffect(stack, pass);
+   public boolean hasFoil(ItemStack stack, int pass) {
+      return getType(stack).hasFoil(stack, pass);
    }
 
    @SideOnly(Side.CLIENT)

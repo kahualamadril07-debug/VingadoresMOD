@@ -42,7 +42,7 @@ public class ResourceMap {
    public ResourceLocation getResource(Entity entity, int slot, String key) {
       ItemStack stack = null;
       if (entity instanceof LivingEntity) {
-         stack = ((LivingEntity)entity).getEquipmentInSlot(4 - slot);
+         stack = ((LivingEntity)entity).getItemBySlot(4 - slot);
       }
 
       return this.getResource(entity, stack, key);
@@ -62,7 +62,7 @@ public class ResourceMap {
       this.resources.putAll(map);
    }
 
-   public void load(IResourceManager manager, TextureManager textureManager) throws IOException {
+   public void load(ResourceManager manager, TextureManager textureManager) throws IOException {
       if (!this.resources.isEmpty()) {
          Set<Entry<String, IResourceVar>> txJsons = this.resources
             .entrySet()

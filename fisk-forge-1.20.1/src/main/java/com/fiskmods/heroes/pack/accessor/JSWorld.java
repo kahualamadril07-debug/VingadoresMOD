@@ -16,8 +16,8 @@ public class JSWorld {
    public static final JSWorld NULL = new JSWorld.Null();
    private final Level world;
 
-   private JSWorld(Level worldObj) {
-      this.world = worldObj;
+   private JSWorld(Level level) {
+      this.world = level;
    }
 
    public static JSWorld wrap(Level world) {
@@ -31,12 +31,12 @@ public class JSWorld {
 
    @Accessor.Desc("Gets the name of this world.")
    public String name() {
-      return this.world.getWorldInfo().getWorldName();
+      return this.world.getLevelData().getWorldName();
    }
 
    @Accessor.Desc("Checks if it is currently daytime in this world.")
-   public boolean isDaytime() {
-      return this.world.isDaytime();
+   public boolean isDay() {
+      return this.world.isDay();
    }
 
    @Accessor.Desc("Checks if it is currently raining in this world.")
@@ -67,16 +67,16 @@ public class JSWorld {
    @Accessor.ParamNames({"x", "y", "z"})
    @Accessor.ParamDescs({"X-coordinate", "Y-coordinate", "Z-coordinate"})
    @Accessor.Desc("Gets the registry name of the block at the specified x-, y-, and z-coordinates.")
-   public String getBlock(int x, int y, int z) {
-      return Block.blockRegistry.getNameForObject(this.world.getBlock(x, y, z));
+   public String getBlockState(int x, int y, int z) {
+      return Block.blockRegistry.getNameForObject(this.world.getBlockState(x, y, z));
    }
 
    @Accessor.ParamNames("vector")
    @Accessor.ParamDescs("Block coordinates")
    @Accessor.Desc("Gets the registry name of the block at the x-, y-, and z-coordinates represented by the specified vector.")
-   public String getBlock(JSVector3 vector) {
+   public String getBlockState(JSVector3 vector) {
       int[] i = vector.toIntArray();
-      return this.getBlock(i[0], i[1], i[2]);
+      return this.getBlockState(i[0], i[1], i[2]);
    }
 
    @Accessor.ParamNames({"x", "y", "z"})
@@ -122,9 +122,9 @@ public class JSWorld {
       AABB aabb = AABB.getBoundingBox(
          pos.x() - radius, pos.y() - radius, pos.z() - radius, pos.x() + radius, pos.y() + radius, pos.z() + radius
       );
-      List<Entity> list = this.world.getEntitiesWithinAABBExcludingEntity(null, aabb);
+      List<Entity> list = this.world.getEntities(null, aabb);
       return !list.isEmpty()
-         ? list.stream().filter(t -> t.getDistanceSq(pos.x(), pos.y(), pos.z()) < radius * radius).map(JSEntity::wrap).collect(Collectors.toList())
+         ? list.stream().filter(t -> t.distanceToSqr(pos.x(), pos.y(), pos.z()) < radius * radius).map(JSEntity::wrap).collect(Collectors.toList())
          : Collections.emptyList();
    }
 
@@ -151,7 +151,7 @@ public class JSWorld {
       }
 
       @Override
-      public boolean isDaytime() {
+      public boolean isDay() {
          return false;
       }
 
@@ -176,12 +176,12 @@ public class JSWorld {
       }
 
       @Override
-      public String getBlock(int x, int y, int z) {
+      public String getBlockState(int x, int y, int z) {
          return "minecraft:air";
       }
 
       @Override
-      public String getBlock(JSVector3 vector) {
+      public String getBlockState(JSVector3 vector) {
          return "minecraft:air";
       }
 

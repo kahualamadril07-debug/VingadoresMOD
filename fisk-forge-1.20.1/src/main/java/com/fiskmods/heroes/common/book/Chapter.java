@@ -29,7 +29,7 @@ public class Chapter extends Page {
       for (Page page : this.parent.pages) {
          if (page instanceof Chapter) {
             chapter = (Chapter)page;
-         } else if (!StringUtils.isNullOrEmpty(page.getHeader()[0]) && chapter == this) {
+         } else if (!StringUtil.isNullOrEmpty(page.getHeader()[0]) && chapter == this) {
             list.add(page);
          }
       }

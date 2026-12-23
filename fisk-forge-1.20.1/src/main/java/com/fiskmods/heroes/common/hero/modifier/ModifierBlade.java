@@ -16,10 +16,10 @@ public class ModifierBlade extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          SHHelper.incr(Vars.BLADE_TIMER, entity, 8.0F, Vars.BLADE.get(entity));
-         if (enabled && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (enabled && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             Vars.BLADE.set(entity, hero.isKeyPressed(entity, "BLADE")).sync();
          }
       }

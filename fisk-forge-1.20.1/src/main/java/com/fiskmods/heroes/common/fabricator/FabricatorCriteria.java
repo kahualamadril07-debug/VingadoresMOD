@@ -106,7 +106,7 @@ public class FabricatorCriteria {
                      int s = e.getSuccessCount(c.key);
                      int var13;
                      e.criteria.put(c.key, var13 = Math.min(s + var12, c.minSuccessCount));
-                     if (s < c.minSuccessCount && var13 >= c.minSuccessCount && !player.worldObj.isRemote) {
+                     if (s < c.minSuccessCount && var13 >= c.minSuccessCount && !player.level.isClientSide) {
                         SHNetworkManager.wrapper.sendTo(new MessageCompleteObjective(node, c), (ServerPlayer)player);
                      }
                   }

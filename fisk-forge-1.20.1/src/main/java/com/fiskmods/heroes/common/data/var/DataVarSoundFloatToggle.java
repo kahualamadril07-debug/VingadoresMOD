@@ -17,7 +17,7 @@ public class DataVarSoundFloatToggle extends DataVarInterp<Float> {
    }
 
    private static void onValueChanged(Entity entity, Float prev, Float value, SoundTrigger[] triggers, Modifier[] modifiers) {
-      if ((prev == 0.0F && value > 0.0F || prev == 1.0F && value < 1.0F) && entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if ((prev == 0.0F && value > 0.0F || prev == 1.0F && value < 1.0F) && entity.level.isClientSide && entity instanceof LivingEntity) {
          SoundTrigger trigger = triggers[prev < 1.0F ? 0 : 1];
          if (trigger != null) {
             SHHelper.dispatchSound((LivingEntity)entity, trigger, modifiers);

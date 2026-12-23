@@ -37,8 +37,8 @@ public class ModelMartianManhunter extends ModelBipedMultiLayer {
             String from = Vars.SHAPE_SHIFTING_FROM.get(player);
             String to = Vars.SHAPE_SHIFTING_TO.get(player);
             this.renderNormal(player, pass, f, f1, f2, f3, f4, f5);
-            if (!StringUtils.isNullOrEmpty(from) && !StringUtils.isNullOrEmpty(to)
-               || !StringUtils.isNullOrEmpty(from) && StringUtils.isNullOrEmpty(to) && t > 0.5F
+            if (!StringUtil.isNullOrEmpty(from) && !StringUtil.isNullOrEmpty(to)
+               || !StringUtil.isNullOrEmpty(from) && StringUtil.isNullOrEmpty(to) && t > 0.5F
                || t < 0.5F) {
                SHRenderHelper.setAlpha(0.0F);
             }
@@ -56,7 +56,7 @@ public class ModelMartianManhunter extends ModelBipedMultiLayer {
          MODEL_PLAYER.aimedBow = this.aimedBow;
          MODEL_PLAYER.heldItemLeft = this.heldItemLeft;
          MODEL_PLAYER.heldItemRight = this.heldItemRight;
-         MODEL_PLAYER.isChild = this.isChild;
+         MODEL_PLAYER.isBaby = this.isBaby;
          MODEL_PLAYER.isRiding = this.isRiding;
          MODEL_PLAYER.isSneak = this.isSneak;
          MODEL_PLAYER.swingProgress = this.swingProgress;

@@ -86,7 +86,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
       return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((FTPlayerData)player, "FiskTagPlayer");
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.shieldCooldown > 0) {
          this.shieldCooldown--;
       }
@@ -95,16 +95,16 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
          this.spawnProtection--;
       }
 
-      if (!this.player.worldObj.isRemote) {
+      if (!this.player.level.isClientSide) {
          FTClass clazz = this.getSuitClass();
          if (this.weapon.get() != null && !clazz.isWeaponAllowed(this.weapon.get())) {
-            String key = clazz.getFirstAllowedWeapon(this.player.worldObj).map(FiskTagWeapon::getName).orElse(null);
+            String key = clazz.getFirstAllowedWeapon(this.player.level).map(FiskTagWeapon::getName).orElse(null);
             this.weapon.set(key);
             FTNetworkManager.wrapper.sendTo(new MessageSelectWeapon(key), (ServerPlayer)this.player);
          }
 
          this.updateHealthAndArmor();
-         FTMapData data = FTMapData.get(this.player.worldObj);
+         FTMapData data = FTMapData.get(this.player.level);
          FiskTagSession session;
          if ((session = data.getActiveSession()) == null) {
             this.setState(FTPlayerData.PlayerState.INACTIVE);
@@ -127,20 +127,20 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    private void updateHealthAndArmor() {
-      if (this.player.isEntityAlive()) {
+      if (this.player.isAlive()) {
          Hero hero = HeroTracker.get(this.player);
          AttributeWrapper healthWrapper = SHAttributes.getAttribute(this.player, hero, ArmorAttribute.FISKTAG_HEALTH);
          AttributeWrapper armorWrapper = SHAttributes.getAttribute(this.player, hero, ArmorAttribute.FISKTAG_ARMOR);
          int prevMaxHealth = this.maxHealth;
          int prevMaxArmor = this.maxArmor;
          if (healthWrapper != null) {
-            this.maxHealth = Math.max(Mth.ceiling_float_int(healthWrapper.getValue(0.0F)), 1);
+            this.maxHealth = Math.max(Mth.ceil(healthWrapper.getValue(0.0F)), 1);
          } else {
             this.maxHealth = 3;
          }
 
          if (armorWrapper != null) {
-            this.maxArmor = Mth.ceiling_float_int(armorWrapper.getValue(0.0F));
+            this.maxArmor = Mth.ceil(armorWrapper.getValue(0.0F));
          } else {
             this.maxArmor = 0;
          }
@@ -161,8 +161,8 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
             this.health = this.maxHealth = 0;
             this.player.setHealth(0.0F);
 
-            for (Objective obj : this.player.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.deathCount)) {
-               Score score = this.player.getWorldScoreboard().getValueFromObjective(this.player.getCommandSenderName(), obj);
+            for (Objective obj : this.player.level.getScoreboard().func_96520_a(ObjectiveCriteria.deathCount)) {
+               Score score = this.player.getWorldScoreboard().getValueFromObjective(this.player.getName(), obj);
                score.func_96648_a();
             }
 
@@ -205,17 +205,17 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    public void saveNBTData(CompoundTag nbt) {
       CompoundTag compound = new CompoundTag();
       if (!this.weapon.isEmpty()) {
-         compound.setString("Weapon", this.weapon.getKey());
+         compound.putString("Weapon", this.weapon.getKey());
       }
 
-      this.classData.writeToNBT(compound);
-      nbt.setTag("FiskTagPlayer", compound);
+      this.classData.save(compound);
+      nbt.put("FiskTagPlayer", compound);
    }
 
    public void loadNBTData(CompoundTag nbt) {
-      if (nbt.hasKey("FiskTagPlayer", 10)) {
-         CompoundTag compound = nbt.getCompoundTag("FiskTagPlayer");
-         if (compound.hasKey("Weapon", 8)) {
+      if (nbt.contains("FiskTagPlayer", 10)) {
+         CompoundTag compound = nbt.getCompound("FiskTagPlayer");
+         if (compound.contains("Weapon", 8)) {
             this.weapon.set(compound.getString("Weapon"));
          }
 
@@ -228,7 +228,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
          this.player = (Player)entity;
       }
 
-      this.experience = world.isRemote ? new ExperienceImpl() : new ScoreboardExperience(entity);
+      this.experience = world.isClientSide ? new ExperienceImpl() : new ScoreboardExperience(entity);
    }
 
    public void scrub() {
@@ -253,13 +253,13 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
       return this.weapon
          .optional()
          .map(Optional::of)
-         .orElseGet(() -> this.getSuitClass().getFirstAllowedWeapon(this.player.worldObj))
+         .orElseGet(() -> this.getSuitClass().getFirstAllowedWeapon(this.player.level))
          .map(FiskTagWeapon::create)
          .orElse(null);
    }
 
    public FTClass getSuitClass() {
-      return FTMapData.get(this.player.worldObj).config().map(t -> t.getClass(this.classData.index())).orElse(FTClass.UNKNOWN);
+      return FTMapData.get(this.player.level).config().map(t -> t.getClass(this.classData.index())).orElse(FTClass.UNKNOWN);
    }
 
    public HeroIteration getSuit(ScoreTeam team) {
@@ -287,7 +287,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    public void updateHealth(int maxHealth, int health, int maxArmor, int armor) {
-      if (this.player.worldObj.isRemote) {
+      if (this.player.level.isClientSide) {
          this.maxHealth = maxHealth;
          this.health = health;
          this.maxArmor = maxArmor;
@@ -296,8 +296,8 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    public void damage(Entity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon, int damage) {
-      if (!this.player.worldObj.isRemote) {
-         if (this.player.capabilities.disableDamage) {
+      if (!this.player.level.isClientSide) {
+         if (this.player.getAbilities.invulnerable) {
             return;
          }
 
@@ -314,19 +314,19 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
          }
 
          boolean flag = this.health > 0;
-         this.health = Mth.clamp_int(Math.min(this.health, this.maxHealth) - damage, 0, this.maxHealth);
+         this.health = Mth.clamp(Math.min(this.health, this.maxHealth) - damage, 0, this.maxHealth);
          if (!flag || this.health > 0) {
             return;
          }
 
-         FiskTagSession session = FTMapData.get(this.player.worldObj).getActiveSession();
+         FiskTagSession session = FTMapData.get(this.player.level).getActiveSession();
          FiskTagMatch match;
          if (session == null || (match = session.getMatch()) == null) {
             return;
          }
 
          Gamemode gamemode = match.getGamemode();
-         this.player.closeScreen();
+         this.player.closeContainer();
          if (attacker instanceof LivingEntity) {
             LivingEntity living = (LivingEntity)attacker;
             if (living != this.player && !living.isOnSameTeam(this.player)) {
@@ -350,14 +350,14 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
                   }
                }
             } else {
-               Collection c = living.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.totalKillCount);
-               c.addAll(living.worldObj.getScoreboard().func_96520_a(ObjectiveCriteria.playerKillCount));
+               Collection c = living.level.getScoreboard().func_96520_a(ObjectiveCriteria.totalKillCount);
+               c.addAll(living.level.getScoreboard().func_96520_a(ObjectiveCriteria.playerKillCount));
                if (living instanceof Player) {
                   ((Player)living).addStat(Stats.playerKillsStat, -1);
                }
 
                for (Objective objective : c) {
-                  Score score = living.worldObj.getScoreboard().getValueFromObjective(living.getCommandSenderName(), objective);
+                  Score score = living.level.getScoreboard().getValueFromObjective(living.getName(), objective);
                   score.decreaseScore(1);
                }
 
@@ -373,13 +373,13 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    public void damageWithAnimation(Entity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon, int damage) {
-      if (!this.player.capabilities.disableDamage) {
+      if (!this.player.getAbilities.invulnerable) {
          if (damageType.isExplosive() && attacker == this.player
             || attacker != this.player && (!(attacker instanceof LivingEntity) || !((LivingEntity)attacker).isOnSameTeam(this.player))) {
             ShieldInfo shieldInfo = ShieldHelper.getShieldInfo(this.player);
             if (ShieldHelper.canShieldBlock(this.player, ShieldHelper.DamageSourceInfo.from(attacker), shieldInfo)) {
                Shield shield = shieldInfo.getShield();
-               ItemStack heldItem = this.player.getHeldItem();
+               ItemStack heldItem = this.player.getMainHandItem();
                boolean wasDestroyed = shield.hit(this.player, damage);
                if (attacker != null && damageType.isExplosive()) {
                   float knockback = shieldInfo.getKnockback();
@@ -407,7 +407,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
             this.damage(attacker, damageType, weapon, damage);
             if (damage > 0) {
                this.player.hurtResistantTime = this.player.maxHurtResistantTime;
-               this.player.worldObj.setEntityState(this.player, (byte)2);
+               this.player.level.setEntityState(this.player, (byte)2);
                Vars.TIME_SINCE_DAMAGED.set(this.player, (short)0).sync();
                if (Vars.LIGHTSOUT.get(this.player)) {
                   Vars.LIGHTSOUT_TIMER.set(this.player, 0.0F).sync();
@@ -431,7 +431,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
 
    public void setState(FTPlayerData.PlayerState state) {
       if (this.state != state) {
-         if (!this.player.worldObj.isRemote) {
+         if (!this.player.level.isClientSide) {
             FTNetworkManager.wrapper.sendToDimension(new MessageSyncPlayerState(this.player, state), this.player.dimension);
          }
 
@@ -441,11 +441,11 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
 
    @Nullable
    public Entity getBountyEntity() {
-      return this.bountyTarget != null ? this.player.worldObj.getPlayerEntityByName(this.bountyTarget) : null;
+      return this.bountyTarget != null ? this.player.level.getPlayerByName(this.bountyTarget) : null;
    }
 
    public boolean isBountyTarget(Entity entity) {
-      return Objects.equals(entity.getCommandSenderName(), this.bountyTarget);
+      return Objects.equals(entity.getName(), this.bountyTarget);
    }
 
    public boolean hasBountyTarget() {
@@ -454,7 +454,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
 
    public void setBountyTarget(String bountyTarget) {
       if (this.bountyTarget != bountyTarget) {
-         if (!this.player.worldObj.isRemote) {
+         if (!this.player.level.isClientSide) {
             FTNetworkManager.wrapper.sendTo(new MessageBounty(this.player, bountyTarget), (ServerPlayer)this.player);
          }
 
@@ -468,7 +468,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
 
    public void setViewingScoreboard(boolean viewing) {
       if (this.viewingScoreboard != viewing) {
-         if (this.player.worldObj.isRemote) {
+         if (this.player.level.isClientSide) {
             FTNetworkManager.wrapper.sendToServer(new MessageFTScoreboard.View(viewing));
          }
 

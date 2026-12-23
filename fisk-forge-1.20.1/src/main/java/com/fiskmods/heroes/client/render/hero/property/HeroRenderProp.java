@@ -63,7 +63,7 @@ public abstract class HeroRenderProp extends InitializableResource implements He
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
    }
 
    public static <T extends HeroRenderProp, V> V get(HeroIteration iter, Entity entity, Class<T> c, Function<T, V> func, V defValue) {

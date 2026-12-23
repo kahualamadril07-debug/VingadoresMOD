@@ -15,6 +15,6 @@ public class SHTileHelper {
       int[] offsets = getTileBaseOffsets(tile, tile != null ? tile.getBlockMetadata() : 0);
       return (T)(offsets[0] == 0 && offsets[1] == 0 && offsets[2] == 0
          ? tile
-         : tile.getWorld().getTileEntity(tile.xCoord + offsets[0], tile.yCoord + offsets[1], tile.zCoord + offsets[2]));
+         : tile.getWorld().getBlockEntity(tile.x + offsets[0], tile.y + offsets[1], tile.z + offsets[2]));
    }
 }

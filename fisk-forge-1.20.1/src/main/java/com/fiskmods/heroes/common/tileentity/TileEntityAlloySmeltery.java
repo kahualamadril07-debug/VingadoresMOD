@@ -28,7 +28,7 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
    }
 
    public void updateEntity() {
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          ItemStack input1 = this.getStackInSlot(0);
          ItemStack input2 = this.getStackInSlot(1);
          ItemStack fuel = this.getStackInSlot(3);
@@ -80,7 +80,7 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
 
          if (prevBurning != this.isBurning()) {
             dirty = true;
-            BlockAlloySmeltery.setState(this.isBurning(), this.worldObj, this.xCoord, this.yCoord, this.zCoord);
+            BlockAlloySmeltery.setState(this.isBurning(), this.level, this.x, this.y, this.z);
          }
 
          if (dirty) {
@@ -96,15 +96,15 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
    @Override
    public void readCustomNBT(CompoundTag compound) {
       super.readCustomNBT(compound);
-      this.fuelAmount = compound.getInteger("FuelAmount");
-      this.burnTime = compound.getInteger("BurnTime");
+      this.fuelAmount = compound.getInt("FuelAmount");
+      this.burnTime = compound.getInt("BurnTime");
    }
 
    @Override
    public void writeCustomNBT(CompoundTag compound) {
       super.writeCustomNBT(compound);
-      compound.setInteger("FuelAmount", (short)this.fuelAmount);
-      compound.setInteger("BurnTime", (short)this.burnTime);
+      compound.putInt("FuelAmount", (short)this.fuelAmount);
+      compound.putInt("BurnTime", (short)this.burnTime);
    }
 
    public boolean isBurning() {

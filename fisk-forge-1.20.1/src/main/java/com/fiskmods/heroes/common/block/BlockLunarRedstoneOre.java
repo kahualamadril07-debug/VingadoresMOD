@@ -28,23 +28,23 @@ public class BlockLunarRedstoneOre extends Block {
       this.isLit = lit;
    }
 
-   public int tickRate(Level world) {
+   public int getTickSpeed(Level world) {
       return 30;
    }
 
-   public void onBlockClicked(Level world, int x, int y, int z, Player player) {
+   public void attack(Level world, int x, int y, int z, Player player) {
       this.lightUp(world, x, y, z);
-      super.onBlockClicked(world, x, y, z, player);
+      super.attack(world, x, y, z, player);
    }
 
-   public void onEntityWalking(Level world, int x, int y, int z, Entity entity) {
+   public void stepOn(Level world, int x, int y, int z, Entity entity) {
       this.lightUp(world, x, y, z);
-      super.onEntityWalking(world, x, y, z, entity);
+      super.stepOn(world, x, y, z, entity);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       this.lightUp(world, x, y, z);
-      return super.onBlockActivated(world, x, y, z, player, side, hitX, hitY, hitZ);
+      return super.use(world, x, y, z, player, side, hitX, hitY, hitZ);
    }
 
    private void lightUp(Level world, int x, int y, int z) {
@@ -54,13 +54,13 @@ public class BlockLunarRedstoneOre extends Block {
       }
    }
 
-   public void updateTick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random rand) {
       if (this == ModBlocks.litLunarRedstoneOre) {
          world.setBlock(x, y, z, ModBlocks.lunarRedstoneOre);
       }
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return Items.redstone;
    }
 
@@ -77,11 +77,11 @@ public class BlockLunarRedstoneOre extends Block {
    }
 
    public int getExpDrop(BlockGetter world, int metadata, int fortune) {
-      return this.getItemDropped(metadata, this.rand, fortune) != Item.getItemFromBlock(this) ? 1 + this.rand.nextInt(5) : 0;
+      return this.getCloneItemStack(metadata, this.rand, fortune) != Item.getItemFromBlock(this) ? 1 + this.rand.nextInt(5) : 0;
    }
 
    @SideOnly(Side.CLIENT)
-   public void randomDisplayTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random rand) {
       if (this.isLit) {
          this.spawnParticles(world, x, y, z);
       }
@@ -94,27 +94,27 @@ public class BlockLunarRedstoneOre extends Block {
          double x1 = x + world.rand.nextFloat();
          double y1 = y + world.rand.nextFloat();
          double z1 = z + world.rand.nextFloat();
-         if (l == 0 && !world.getBlock(x, y + 1, z).isOpaqueCube()) {
+         if (l == 0 && !world.getBlockState(x, y + 1, z).canOcclude()) {
             y1 = y + 1 + d;
          }
 
-         if (l == 1 && !world.getBlock(x, y - 1, z).isOpaqueCube()) {
+         if (l == 1 && !world.getBlockState(x, y - 1, z).canOcclude()) {
             y1 = y + 0 - d;
          }
 
-         if (l == 2 && !world.getBlock(x, y, z + 1).isOpaqueCube()) {
+         if (l == 2 && !world.getBlockState(x, y, z + 1).canOcclude()) {
             z1 = z + 1 + d;
          }
 
-         if (l == 3 && !world.getBlock(x, y, z - 1).isOpaqueCube()) {
+         if (l == 3 && !world.getBlockState(x, y, z - 1).canOcclude()) {
             z1 = z + 0 - d;
          }
 
-         if (l == 4 && !world.getBlock(x + 1, y, z).isOpaqueCube()) {
+         if (l == 4 && !world.getBlockState(x + 1, y, z).canOcclude()) {
             x1 = x + 1 + d;
          }
 
-         if (l == 5 && !world.getBlock(x - 1, y, z).isOpaqueCube()) {
+         if (l == 5 && !world.getBlockState(x - 1, y, z).canOcclude()) {
             x1 = x + 0 - d;
          }
 

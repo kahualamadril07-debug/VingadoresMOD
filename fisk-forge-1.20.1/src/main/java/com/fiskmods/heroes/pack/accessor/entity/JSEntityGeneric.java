@@ -11,7 +11,7 @@ import com.fiskmods.heroes.pack.JSHero;
 import com.fiskmods.heroes.pack.accessor.JSVector2;
 import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;
@@ -45,7 +45,7 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public JSWorld world() {
-      return JSWorld.wrap(this.entity.worldObj);
+      return JSWorld.wrap(this.entity.level);
    }
 
    @Override
@@ -54,8 +54,8 @@ public class JSEntityGeneric extends JSEntity {
    }
 
    @Override
-   public boolean isSneaking() {
-      return this.entity.isSneaking();
+   public boolean isShiftKeyDown() {
+      return this.entity.isShiftKeyDown();
    }
 
    @Override
@@ -75,12 +75,12 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public boolean isAlive() {
-      return this.entity.isEntityAlive();
+      return this.entity.isAlive();
    }
 
    @Override
    public boolean isInvulnerable() {
-      return this.entity.isEntityInvulnerable();
+      return this.entity.isInvulnerableTo();
    }
 
    @Override
@@ -95,7 +95,7 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public String getName() {
-      return this.entity.getCommandSenderName();
+      return this.entity.getName();
    }
 
    @Override
@@ -170,12 +170,12 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public double rotPitch() {
-      return this.entity.rotationPitch;
+      return this.entity.xRot;
    }
 
    @Override
    public double rotYaw() {
-      return this.entity.rotationYaw;
+      return this.entity.yRot;
    }
 
    @Override
@@ -211,7 +211,7 @@ public class JSEntityGeneric extends JSEntity {
    @Override
    public void hurt(JSHero hero, String damageProfile, String deathMessage, float amount) {
       DamageProfile profile = HeroPackHeroLoader.getDamageProfile(hero, damageProfile);
-      if (profile != null && !this.entity.worldObj.isRemote) {
+      if (profile != null && !this.entity.level.isClientSide) {
          profile.apply(this.entity, null, new CustomDamageSourceSH(deathMessage), amount, false);
       }
    }
@@ -219,7 +219,7 @@ public class JSEntityGeneric extends JSEntity {
    @Override
    public void hurtByAttacker(JSHero hero, String damageProfile, String deathMessage, float amount, JSEntity attacker) {
       DamageProfile profile = HeroPackHeroLoader.getDamageProfile(hero, damageProfile);
-      if (profile != null && !this.entity.worldObj.isRemote) {
+      if (profile != null && !this.entity.level.isClientSide) {
          Entity e = AccessorType.getEntity(attacker);
          profile.apply(this.entity, e, new CustomEntityDamageSourceSH(e, deathMessage), amount, false);
       }

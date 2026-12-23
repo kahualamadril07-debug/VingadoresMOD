@@ -26,8 +26,8 @@ public class ItemRipHuntersGun extends ItemUntextured implements ICooldownWeapon
          && Vars.RECOIL.get(player) == 0.0F
          && (iter = HeroTracker.iter(player)) != null
          && iter.hero.hasPermission(player, "USE_RIPS_GUN")) {
-         if (!world.isRemote) {
-            world.spawnEntityInWorld(new EntityEnergyBolt(world, player, DamageProfiles.LASER_BOLT, iter, true));
+         if (!world.isClientSide) {
+            world.addFreshEntity(new EntityEnergyBolt(world, player, DamageProfiles.LASER_BOLT, iter, true));
          }
 
          player.playSound(SHSounds.ITEM_RIPSGUN_SHOOT.toString(), 1.0F, 1.0F / (itemRand.nextFloat() * 0.3F + 0.7F));

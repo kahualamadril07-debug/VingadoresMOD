@@ -17,17 +17,17 @@ public class JSCoords {
    }
 
    @Accessor.Desc("Gets the x-component of these coordinates.")
-   public int xCoord() {
+   public int x() {
       return this.coords.posX;
    }
 
    @Accessor.Desc("Gets the y-component of these coordinates.")
-   public int yCoord() {
+   public int y() {
       return this.coords.posY;
    }
 
    @Accessor.Desc("Gets the z-component of these coordinates.")
-   public int zCoord() {
+   public int z() {
       return this.coords.posZ;
    }
 
@@ -43,7 +43,7 @@ public class JSCoords {
 
    @Override
    public String toString() {
-      return String.format("%s,%s,%s,%s", this.xCoord(), this.yCoord(), this.zCoord(), this.dimension());
+      return String.format("%s,%s,%s,%s", this.x(), this.y(), this.z(), this.dimension());
    }
 
    @Override

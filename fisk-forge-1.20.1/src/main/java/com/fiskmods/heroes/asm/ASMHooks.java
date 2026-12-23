@@ -68,13 +68,13 @@ public class ASMHooks {
    }
 
    public static List targetableEntitiesWithinAABB(PathfinderMob owner, Class clazz, AABB aabb, IEntitySelector selector) {
-      List<Entity> list = owner.worldObj.selectEntitiesWithinAABB(clazz, aabb, selector);
-      list.removeIf(t -> DataVar.isTracking(t) && SHHelper.isInvisibleToMobs(t, t.getDistanceSqToEntity(owner)));
+      List<Entity> list = owner.level.selectEntitiesWithinAABB(clazz, aabb, selector);
+      list.removeIf(t -> DataVar.isTracking(t) && SHHelper.isInvisibleToMobs(t, t.distanceToSqr(owner)));
       return list;
    }
 
    public static List getAllowedPressureEntitiesWithinAABB(Level world, Class clazz, AABB aabb) {
-      List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(null, aabb, null);
+      List<Entity> list = world.getEntities(null, aabb, null);
       list.removeIf(t -> !clazz.isAssignableFrom(t.getClass()) && !(t instanceof EntityTrickArrow));
       return list;
    }
@@ -88,7 +88,7 @@ public class ASMHooks {
    public static void unpressPressurePlate(BlockBasePressurePlate block, Level world, int x, int y, int z) {
       block.setBlockBoundsBasedOnState(world, x, y, z);
 
-      for (Entity entity : world.getEntitiesWithinAABB(
+      for (Entity entity : world.getEntitiesOfClass(
          Entity.class,
          AABB.getBoundingBox(
             x + block.getBlockBoundsMinX(),
@@ -100,7 +100,7 @@ public class ASMHooks {
          )
       )) {
          if (Vars.SCALE.get(entity) <= 0.125F) {
-            entity.addVelocity(0.0, 0.3, 0.0);
+            entity.push(0.0, 0.3, 0.0);
             entity.velocityChanged = true;
          }
       }
@@ -123,20 +123,20 @@ public class ASMHooks {
          y + block.getBlockBoundsMaxY(),
          z + block.getBlockBoundsMaxZ()
       );
-      return !world.getEntitiesWithinAABB(IButtonActivator.class, aabb).isEmpty();
+      return !world.getEntitiesOfClass(IButtonActivator.class, aabb).isEmpty();
    }
 
    public static Player getClosestVulnerablePlayer(Entity entity, double x, double y, double z, double radius) {
       Player entityplayer = null;
       double d = -1.0;
 
-      for (Object obj : entity.worldObj.playerEntities) {
+      for (Object obj : entity.level.playerEntities) {
          Player player = (Player)obj;
-         if (!player.capabilities.disableDamage && player.isEntityAlive()) {
-            double d1 = player.getDistanceSq(x, y, z);
+         if (!player.getAbilities.invulnerable && player.isAlive()) {
+            double d1 = player.distanceToSqr(x, y, z);
             double d2 = radius;
             if (!SHHelper.isInvisibleToMobs(player, d1)) {
-               if (player.isSneaking()) {
+               if (player.isShiftKeyDown()) {
                   d2 *= 0.8;
                }
 
@@ -204,17 +204,17 @@ public class ASMHooks {
       Hero hero = HeroTracker.get(player);
       if (hero != null) {
          OptionalDouble o = hero.getEnabledModifiers(player, Modifier.REGENERATION).mapToDouble(t -> t.get(PowerProperty.FACTOR).floatValue()).max();
-         return o.isPresent() ? (o.getAsDouble() <= 0.0 ? Integer.MAX_VALUE : Mth.ceiling_double_int(rate / o.getAsDouble())) : rate;
+         return o.isPresent() ? (o.getAsDouble() <= 0.0 ? Integer.MAX_VALUE : Mth.ceil(rate / o.getAsDouble())) : rate;
       } else {
          return rate;
       }
    }
 
    public static void addLiquidCollisionBoxesToList(LiquidBlock block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
-      AABB aabb1 = block.getCollisionBoundingBoxFromPool(world, x, y, z);
+      AABB aabb1 = block.getCollisionShape(world, x, y, z);
       if (aabb1 == null
          && block == Blocks.water
-         && !(world.getBlock(x, y + 1, z) instanceof LiquidBlock)
+         && !(world.getBlockState(x, y + 1, z) instanceof LiquidBlock)
          && HeroTracker.isTracking(entity)
          && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
@@ -233,7 +233,7 @@ public class ASMHooks {
 
    public static void addLeafCollisionBoxesToList(BlockLeavesBase block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
       if (!Vars.SHADOWFORM.get(entity)) {
-         AABB aabb1 = block.getCollisionBoundingBoxFromPool(world, x, y, z);
+         AABB aabb1 = block.getCollisionShape(world, x, y, z);
          if (aabb1 != null && aabb.intersectsWith(aabb1)) {
             list.add(aabb1);
          }
@@ -333,7 +333,7 @@ public class ASMHooks {
          entity.posZ = (entity.boundingBox.minZ + entity.boundingBox.maxZ) / 2.0;
       } else {
          int nextStepDistance = SHReflection.nextStepDistanceField.get(entity);
-         entity.worldObj.theProfiler.startSection("move");
+         entity.level.theProfiler.startSection("move");
          entity.yOffset2 *= 0.4F;
          double d3 = entity.posX;
          double d4 = entity.posY;
@@ -342,11 +342,11 @@ public class ASMHooks {
          double d7 = offsetY;
          double d8 = offsetZ;
          AABB axisalignedbb = entity.boundingBox.copy();
-         boolean flag1 = entity.onGround && entity.isSneaking() && entity instanceof Player;
+         boolean flag1 = entity.onGround && entity.isShiftKeyDown() && entity instanceof Player;
          if (flag1) {
             double d9 = 0.05;
 
-            while (offsetX != 0.0 && getCollidingBoundingBoxes(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, 0.0)).isEmpty()) {
+            while (offsetX != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, 0.0)).isEmpty()) {
                if (offsetX < d9 && offsetX >= -d9) {
                   offsetX = 0.0;
                } else if (offsetX > 0.0) {
@@ -358,7 +358,7 @@ public class ASMHooks {
                d6 = offsetX;
             }
 
-            for (; offsetZ != 0.0 && getCollidingBoundingBoxes(entity, entity.boundingBox.getOffsetBoundingBox(0.0, -1.0, offsetZ)).isEmpty(); d8 = offsetZ) {
+            for (; offsetZ != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(0.0, -1.0, offsetZ)).isEmpty(); d8 = offsetZ) {
                if (offsetZ < d9 && offsetZ >= -d9) {
                   offsetZ = 0.0;
                } else if (offsetZ > 0.0) {
@@ -368,7 +368,7 @@ public class ASMHooks {
                }
             }
 
-            while (offsetX != 0.0 && offsetZ != 0.0 && getCollidingBoundingBoxes(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, offsetZ)).isEmpty()) {
+            while (offsetX != 0.0 && offsetZ != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, offsetZ)).isEmpty()) {
                if (offsetX < d9 && offsetX >= -d9) {
                   offsetX = 0.0;
                } else if (offsetX > 0.0) {
@@ -390,7 +390,7 @@ public class ASMHooks {
             }
          }
 
-         List list = getCollidingBoundingBoxes(entity, entity.boundingBox.addCoord(offsetX, offsetY, offsetZ));
+         List list = getCollisions(entity, entity.boundingBox.addCoord(offsetX, offsetY, offsetZ));
 
          for (Object aList : list) {
             offsetY = ((AABB)aList).calculateYOffset(entity.boundingBox, offsetY);
@@ -436,7 +436,7 @@ public class ASMHooks {
             offsetZ = d8;
             AABB axisalignedbb1 = entity.boundingBox.copy();
             entity.boundingBox.setBB(axisalignedbb);
-            list = getCollidingBoundingBoxes(entity, entity.boundingBox.addCoord(d6, offsetY, d8));
+            list = getCollisions(entity, entity.boundingBox.addCoord(d6, offsetY, d8));
 
             for (int k = 0; k < list.size(); k++) {
                offsetY = ((AABB)list.get(k)).calculateYOffset(entity.boundingBox, offsetY);
@@ -493,8 +493,8 @@ public class ASMHooks {
             }
          }
 
-         entity.worldObj.theProfiler.endSection();
-         entity.worldObj.theProfiler.startSection("rest");
+         entity.level.theProfiler.endSection();
+         entity.level.theProfiler.startSection("rest");
          entity.posX = (entity.boundingBox.minX + entity.boundingBox.maxX) / 2.0;
          entity.posY = entity.boundingBox.minY + entity.yOffset - entity.yOffset2;
          entity.posZ = (entity.boundingBox.minZ + entity.boundingBox.maxZ) / 2.0;
@@ -518,13 +518,13 @@ public class ASMHooks {
          double d10 = entity.posY - d4;
          double d11 = entity.posZ - d5;
          if (SHReflection.canTriggerWalking(entity) && !flag1 && entity.ridingEntity == null) {
-            int j1 = Mth.floor_double(entity.posX);
-            int k = Mth.floor_double(entity.posY - 0.2 - entity.yOffset);
-            int l = Mth.floor_double(entity.posZ);
-            Block block = entity.worldObj.getBlock(j1, k, l);
-            int i1 = entity.worldObj.getBlock(j1, k - 1, l).getRenderType();
+            int j1 = Mth.floor(entity.posX);
+            int k = Mth.floor(entity.posY - 0.2 - entity.yOffset);
+            int l = Mth.floor(entity.posZ);
+            Block block = entity.level.getBlockState(j1, k, l);
+            int i1 = entity.level.getBlockState(j1, k - 1, l).getRenderShape();
             if (i1 == 11 || i1 == 32 || i1 == 21) {
-               block = entity.worldObj.getBlock(j1, k - 1, l);
+               block = entity.level.getBlockState(j1, k - 1, l);
             }
 
             if (block != Blocks.ladder) {
@@ -533,33 +533,33 @@ public class ASMHooks {
 
             entity.distanceWalkedModified = (float)(entity.distanceWalkedModified + Mth.sqrt_double(d12 * d12 + d11 * d11) * 0.6);
             entity.distanceWalkedOnStepModified = (float)(entity.distanceWalkedOnStepModified + Mth.sqrt_double(d12 * d12 + d10 * d10 + d11 * d11) * 0.6);
-            if (entity.distanceWalkedOnStepModified > nextStepDistance && block.getMaterial() != Material.air) {
+            if (entity.distanceWalkedOnStepModified > nextStepDistance && block.defaultBlockState() != Material.air) {
                nextStepDistance = (int)entity.distanceWalkedOnStepModified + 1;
             }
          }
 
-         entity.worldObj.theProfiler.endSection();
+         entity.level.theProfiler.endSection();
          SHReflection.nextStepDistanceField.set(entity, nextStepDistance);
       }
    }
 
-   public static List<AABB> getCollidingBoundingBoxes(Entity entity, AABB aabb) {
-      Level world = entity.worldObj;
+   public static List<AABB> getCollisions(Entity entity, AABB aabb) {
+      Level world = entity.level;
       List<AABB> collidingBoundingBoxes = new ArrayList<>();
-      int i = Mth.floor_double(aabb.minX);
-      int j = Mth.floor_double(aabb.maxX + 1.0);
-      int k = Mth.floor_double(aabb.minY);
-      int l = Mth.floor_double(aabb.maxY + 1.0);
-      int i1 = Mth.floor_double(aabb.minZ);
-      int j1 = Mth.floor_double(aabb.maxZ + 1.0);
+      int i = Mth.floor(aabb.minX);
+      int j = Mth.floor(aabb.maxX + 1.0);
+      int k = Mth.floor(aabb.minY);
+      int l = Mth.floor(aabb.maxY + 1.0);
+      int i1 = Mth.floor(aabb.minZ);
+      int j1 = Mth.floor(aabb.maxZ + 1.0);
 
       for (int k1 = i; k1 < j; k1++) {
          for (int l1 = i1; l1 < j1; l1++) {
-            if (world.blockExists(k1, 64, l1)) {
+            if (world.hasChunkAt(k1, 64, l1)) {
                for (int i2 = k - 1; i2 < l; i2++) {
                   Block block;
                   if (k1 >= -30000000 && k1 < 30000000 && l1 >= -30000000 && l1 < 30000000) {
-                     block = world.getBlock(k1, i2, l1);
+                     block = world.getBlockState(k1, i2, l1);
                   } else {
                      block = Blocks.stone;
                   }
@@ -601,7 +601,7 @@ public class ASMHooks {
       return result == 15 ? result : Math.max(result, SHMapData.get(world).getPower(world, x, y, z));
    }
 
-   public static boolean isBlockIndirectlyGettingPowered(boolean result, Level world, int x, int y, int z) {
+   public static boolean hasNeighborSignal(boolean result, Level world, int x, int y, int z) {
       return result || SHMapData.get(world).getPower(world, x, y, z) > 0;
    }
 
@@ -610,20 +610,20 @@ public class ASMHooks {
          Pair<String, Integer> p = LegacyHeroManager.fromId(nbt.getShort("id"));
          if (p != null) {
             stack.setItem(ModItems.heroArmor[p.getValue()]);
-            nbt.setShort("id", (short)Item.getIdFromItem(stack.getItem()));
+            nbt.putShort("id", (short)Item.getIdFromItem(stack.getItem()));
             if (!stack.hasTagCompound()) {
                stack.setTagCompound(new CompoundTag());
             }
 
-            if (!stack.getTagCompound().hasKey("HeroType", 8)) {
-               stack.getTagCompound().setString("HeroType", p.getKey());
+            if (!stack.getTagCompound().contains("HeroType", 8)) {
+               stack.getTagCompound().putString("HeroType", p.getKey());
             }
          }
-      } else if (stack.getItem() instanceof ItemHeroArmor && stack.hasTagCompound() && stack.getTagCompound().hasKey("HeroType", 8)) {
+      } else if (stack.getItem() instanceof ItemHeroArmor && stack.hasTagCompound() && stack.getTagCompound().contains("HeroType", 8)) {
          String s = stack.getTagCompound().getString("HeroType");
          String s1 = Hero.REGISTRY.getRemap(s);
-         if (!s.equals(s1) && !StringUtils.isNullOrEmpty(s1)) {
-            stack.getTagCompound().setString("HeroType", s1);
+         if (!s.equals(s1) && !StringUtil.isNullOrEmpty(s1)) {
+            stack.getTagCompound().putString("HeroType", s1);
          }
       }
    }
@@ -639,8 +639,8 @@ public class ASMHooks {
 
    public static void playStepSound(LivingEntity entity, int x, int y, int z, Block block) {
       Hero hero;
-      if (!entity.worldObj.isRemote
-         && !entity.worldObj
+      if (!entity.level.isClientSide
+         && !entity.level
             .isAnyLiquid(
                entity.boundingBox
                   .contract(0.0, entity.height / 2.0F, 0.0)
@@ -653,18 +653,18 @@ public class ASMHooks {
    }
 
    public static double getEntityGravity(double result, Entity entity) {
-      return result * WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.worldObj).getGravity(entity);
+      return result * WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.level).getGravity(entity);
    }
 
    public static double getEntityAcceleration(double result, Entity entity) {
       float factor = WorldHelper.getGravityFactor(entity);
-      float g = 0.08F - 0.08F * factor * SHMapData.get(entity.worldObj).getGravity(entity);
+      float g = 0.08F - 0.08F * factor * SHMapData.get(entity.level).getGravity(entity);
       return result + g;
    }
 
    public static void applyEntityGravity(Entity entity) {
       entity.motionY = entity.motionY
-         - Math.max(0.08 * (WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.worldObj).getGravity(entity) - 1.0F), 0.0);
+         - Math.max(0.08 * (WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.level).getGravity(entity) - 1.0F), 0.0);
    }
 
    public static int skipSetBlock(int maxHeight, Level world, int x, int y, int z, Block block, int metadata, int flags) {
@@ -683,15 +683,15 @@ public class ASMHooks {
       MinecraftForge.EVENT_BUS.post(new EntityRemovedEvent(world, entity));
    }
 
-   public static ItemStack getCurrentItem(ItemStack result, InventoryPlayer inventory) {
+   public static ItemStack getMainHandItem(ItemStack result, InventoryPlayer inventory) {
       return result;
    }
 
-   public static boolean attackEntityFrom(Entity target, DamageSource source, float amount, Player attacker) {
+   public static boolean hurt(Entity target, DamageSource source, float amount, Player attacker) {
       Hero hero;
       return !(source instanceof IExtendedDamage) && (hero = HeroTracker.get(attacker)) != null
          ? SHHelper.attackEntityMelee(source, amount, target, attacker, hero)
-         : target.attackEntityFrom(source, amount);
+         : target.hurt(source, amount);
    }
 
    public static int getEntityTrackingRange(int currentRange, Entity entity, int defaultRange) {
@@ -703,6 +703,6 @@ public class ASMHooks {
    }
 
    private static boolean isFiskTagEntity(Entity entity) {
-      return (entity instanceof Player || entity instanceof Projectile) && FTHelper.isFiskTagActive(entity.worldObj);
+      return (entity instanceof Player || entity instanceof Projectile) && FTHelper.isFiskTagActive(entity.level);
    }
 }

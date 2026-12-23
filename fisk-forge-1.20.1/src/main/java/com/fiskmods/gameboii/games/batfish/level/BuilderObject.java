@@ -24,23 +24,23 @@ public class BuilderObject extends LivingLevelObject {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.prevPosX = this.posX;
-         this.prevPosY = this.posY;
+         this.xo = this.posX;
+         this.yo = this.posY;
       } else {
-         super.onUpdate();
+         super.tick();
       }
    }
 
    @Override
-   public void onLivingUpdate() {
+   public void aiStep() {
       if (this.level != null && Batfish.INSTANCE.player.posY > this.posY - 20.0F) {
          this.panic = true;
       }
 
       if (this.panic) {
-         if (this.posX == this.prevPosX) {
+         if (this.posX == this.xo) {
             this.facing = !this.facing;
          }
 

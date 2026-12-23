@@ -30,7 +30,7 @@ public class ModifierControlledFlight extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flying = Vars.FLYING.get(entity);
          boolean canBoost = entry.get(PowerProperty.CAN_BOOST);
@@ -39,7 +39,7 @@ public class ModifierControlledFlight extends Modifier {
             entity.fallDistance = 0.0F;
          }
 
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
             this.toggle
                .tick(
                   (Player)entity,
@@ -106,12 +106,12 @@ public class ModifierControlledFlight extends Modifier {
    public boolean shouldDisable(LivingEntity entity) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (player.capabilities.isFlying) {
+         if (player.getAbilities.flying) {
             return true;
          }
       }
 
-      return entity.onGround || entity.isSneaking() || entity.isRiding();
+      return entity.onGround || entity.isShiftKeyDown() || entity.isRiding();
    }
 
    public static boolean moveEntityWithHeading(LivingEntity entity, float strafe, float forward) {
@@ -125,8 +125,8 @@ public class ModifierControlledFlight extends Modifier {
          }
 
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
-         double dx = entity.posX - entity.prevPosX;
-         double dz = entity.posZ - entity.prevPosZ;
+         double dx = entity.posX - entity.xo;
+         double dz = entity.posZ - entity.zo;
          float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
@@ -141,7 +141,7 @@ public class ModifierControlledFlight extends Modifier {
    }
 
    public static void handleHovering(LivingEntity entity, ModifierEntry e, float strafe, float forward) {
-      float g = WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.worldObj).getGravity(entity);
+      float g = WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.level).getGravity(entity);
       float f = PowerProperty.SPEED.getOr(e, 0.1F);
       float scale = Vars.SCALE.get(entity);
       if (entity.isSprinting() && !PowerProperty.CAN_BOOST.getOr(e, true)) {
@@ -154,7 +154,7 @@ public class ModifierControlledFlight extends Modifier {
 
       f = (float)(f * Math.pow(scale, 0.25));
       if (forward != 0.0F) {
-         float pitch = Mth.sin(-((float)Math.toRadians(entity.rotationPitch)));
+         float pitch = Mth.sin(-((float)Math.toRadians(entity.xRot)));
          entity.motionY = entity.motionY + (Math.abs(pitch) * pitch * forward * f + 0.08 * Math.min(g, 1.0F));
          entity.motionY *= 0.95;
          forward *= 1.0F - Math.abs(pitch * pitch);
@@ -174,7 +174,7 @@ public class ModifierControlledFlight extends Modifier {
       }
 
       entity.moveFlying(strafe, forward, f);
-      entity.moveEntity(entity.motionX, entity.motionY, entity.motionZ);
+      entity.move(entity.motionX, entity.motionY, entity.motionZ);
       entity.motionY -= 0.08 * g;
       entity.motionX *= 0.91;
       entity.motionZ *= 0.91;
@@ -182,7 +182,7 @@ public class ModifierControlledFlight extends Modifier {
    }
 
    public static void handleBoost(LivingEntity entity, Hero hero, ModifierEntry e, float strafe, float forward) {
-      Vec3 look = entity.getLookVec();
+      Vec3 look = entity.getLookAngle();
       double speed = PowerProperty.BOOST_SPEED.getOr(e, 0.2F).floatValue();
       double drag = 0.96;
       if (entity.isInWater() || entity.handleLavaMovement()) {
@@ -194,20 +194,20 @@ public class ModifierControlledFlight extends Modifier {
          entity.fallDistance = 0.0F;
       }
 
-      entity.motionX = entity.motionX * drag + look.xCoord * speed;
-      entity.motionY = entity.motionY * drag + look.yCoord * speed;
-      entity.motionZ = entity.motionZ * drag + look.zCoord * speed;
+      entity.motionX = entity.motionX * drag + look.x * speed;
+      entity.motionY = entity.motionY * drag + look.y * speed;
+      entity.motionZ = entity.motionZ * drag + look.z * speed;
       double vel = Math.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
-      float pitch = entity.rotationPitch * 0.01745329F;
+      float pitch = entity.xRot * 0.01745329F;
       float cosPitch = Mth.cos(pitch);
       float sinPitch = Mth.sin(pitch);
       if (cosPitch > 0.0F) {
-         entity.motionX = entity.motionX + (look.xCoord / cosPitch * vel - entity.motionX) * 0.1;
-         entity.motionZ = entity.motionZ + (look.zCoord / cosPitch * vel - entity.motionZ) * 0.1;
+         entity.motionX = entity.motionX + (look.x / cosPitch * vel - entity.motionX) * 0.1;
+         entity.motionZ = entity.motionZ + (look.z / cosPitch * vel - entity.motionZ) * 0.1;
       }
 
       if (sinPitch > 0.0F) {
-         entity.motionY = entity.motionY + (look.yCoord / sinPitch * Math.abs(entity.motionY) - entity.motionY) * 0.1;
+         entity.motionY = entity.motionY + (look.y / sinPitch * Math.abs(entity.motionY) - entity.motionY) * 0.1;
       }
 
       float rollTimer = Vars.BARREL_ROLL_TIMER.get(entity);
@@ -224,7 +224,7 @@ public class ModifierControlledFlight extends Modifier {
          entity.motionZ = entity.motionZ + amt * Mth.sin(yaw * (float) Math.PI / 180.0F);
       }
 
-      entity.moveEntity(entity.motionX, entity.motionY, entity.motionZ);
+      entity.move(entity.motionX, entity.motionY, entity.motionZ);
       entity.motionY = entity.motionY + ASMHooks.getEntityAcceleration(0.0, entity);
       entity.motionX *= 0.99;
       entity.motionY *= 0.98;

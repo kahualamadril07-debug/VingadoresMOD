@@ -43,7 +43,7 @@ public class ItemCactusJournal extends ItemMetahumanLog {
             list.add(s.substring(0, s.length() - 2));
          } else {
             for (Byte b : list1) {
-               list.add(Language.translateToLocalFormatted(ModItems.journalEntry.getUnlocalizedName() + ".desc", new Object[]{b & 255}));
+               list.add(Language.translateToLocalFormatted(ModItems.journalEntry.getDescriptionId() + ".desc", new Object[]{b & 255}));
             }
          }
       }
@@ -58,7 +58,7 @@ public class ItemCactusJournal extends ItemMetahumanLog {
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setByteArray("Entries", entries);
+      stack.getTagCompound().putByteArray("Entries", entries);
       return stack;
    }
 

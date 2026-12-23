@@ -70,9 +70,9 @@ public class RenderDisplayMannequin extends RenderPlayer {
             this.renderPassModel.isRiding = this.mainModel.isRiding;
          }
 
-         this.mainModel.isChild = entity.isChild();
+         this.mainModel.isBaby = entity.isBaby();
          if (this.renderPassModel != null) {
-            this.renderPassModel.isChild = this.mainModel.isChild;
+            this.renderPassModel.isBaby = this.mainModel.isBaby;
          }
 
          try {
@@ -164,9 +164,9 @@ public class RenderDisplayMannequin extends RenderPlayer {
                   GameProfile profile = null;
                   if (helmet.hasTagCompound()) {
                      CompoundTag tag = helmet.getTagCompound();
-                     if (tag.hasKey("SkullOwner", 10)) {
-                        profile = NBTUtil.readGameProfileFromNBT(tag.getCompoundTag("SkullOwner"));
-                     } else if (tag.hasKey("SkullOwner", 8) && !StringUtils.isNullOrEmpty(tag.getString("SkullOwner"))) {
+                     if (tag.contains("SkullOwner", 10)) {
+                        profile = NBTUtil.readGameProfileFromNBT(tag.getCompound("SkullOwner"));
+                     } else if (tag.contains("SkullOwner", 8) && !StringUtil.isNullOrEmpty(tag.getString("SkullOwner"))) {
                         profile = new GameProfile(null, tag.getString("SkullOwner"));
                      }
                   }
@@ -176,7 +176,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             } else {
                IItemRenderer renderer = MinecraftForgeClient.getItemRenderer(helmet, ItemRenderType.EQUIPPED);
                boolean is3D = renderer != null && renderer.shouldUseRenderHelper(ItemRenderType.EQUIPPED, helmet, ItemRendererHelper.BLOCK_3D);
-               if (is3D || RenderBlocks.renderItemIn3d(Block.getBlockFromItem(helmet.getItem()).getRenderType())) {
+               if (is3D || RenderBlocks.renderItemIn3d(Block.getBlockFromItem(helmet.getItem()).getRenderShape())) {
                   float scale = 0.625F;
                   GL11.glTranslatef(0.0F, -0.25F, 0.0F);
                   GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
@@ -189,7 +189,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             GL11.glPopMatrix();
          }
 
-         ItemStack heldItem = entity.inventory.getCurrentItem();
+         ItemStack heldItem = entity.inventory.getMainHandItem();
          if (heldItem != null && event.renderItem) {
             GL11.glPushMatrix();
             this.modelBipedMain.bipedRightArm.postRender(0.0625F);
@@ -202,7 +202,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             IItemRenderer renderer = MinecraftForgeClient.getItemRenderer(heldItem, ItemRenderType.EQUIPPED);
             boolean is3D = renderer != null && renderer.shouldUseRenderHelper(ItemRenderType.EQUIPPED, heldItem, ItemRendererHelper.BLOCK_3D);
             if (!is3D
-               && (!(heldItem.getItem() instanceof BlockItem) || !RenderBlocks.renderItemIn3d(Block.getBlockFromItem(heldItem.getItem()).getRenderType()))
+               && (!(heldItem.getItem() instanceof BlockItem) || !RenderBlocks.renderItemIn3d(Block.getBlockFromItem(heldItem.getItem()).getRenderShape()))
                )
              {
                if (heldItem.getItem() == Items.bow) {
@@ -277,11 +277,11 @@ public class RenderDisplayMannequin extends RenderPlayer {
          Scoreboard scoreboard = entity.getWorldScoreboard();
          Objective scoreobjective = scoreboard.getObjectiveInDisplaySlot(2);
          if (scoreobjective != null) {
-            Score score = scoreboard.getValueFromObjective(entity.getCommandSenderName(), scoreobjective);
-            if (entity.isPlayerSleeping()) {
-               this.renderLivingLabel(entity, score.getScorePoints() + " " + scoreobjective.getDisplayName(), x, y - 1.5, z, 64);
+            Score score = scoreboard.getValueFromObjective(entity.getName(), scoreobjective);
+            if (entity.isSleeping()) {
+               this.renderLivingLabel(entity, score.getScorePoints() + " " + scoreobjective.getHoverName(), x, y - 1.5, z, 64);
             } else {
-               this.renderLivingLabel(entity, score.getScorePoints() + " " + scoreobjective.getDisplayName(), x, y, z, 64);
+               this.renderLivingLabel(entity, score.getScorePoints() + " " + scoreobjective.getHoverName(), x, y, z, 64);
             }
 
             y += this.getFontRendererFromRenderManager().FONT_HEIGHT * 1.15F * yOffset;
@@ -297,7 +297,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
 
    protected void rotateCorpse(EntityDisplayStandBaseClient entity, float f, float f1, float partialTicks) {
       GL11.glRotatef(180.0F - f1, 0.0F, 1.0F, 0.0F);
-      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getCommandSenderName());
+      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getName());
       if ((s.equals("Dinnerbone") || s.equals("Grumm")) && (!(entity instanceof Player) || !entity.getHideCape())) {
          GL11.glTranslatef(0.0F, entity.height + 0.1F, 0.0F);
          GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);

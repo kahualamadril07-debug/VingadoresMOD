@@ -33,12 +33,12 @@ public class GuiFiskServer extends GuiScreen {
       this.usFiskTagServerEntry = new GuiFiskServer.ServerListEntryFisk(parent, "gui.fisk_server.fisktag", "fisktag.fiskmods.com");
    }
 
-   public void initGui() {
+   public void init() {
       this.buttonList.add(new GuiButton(0, this.width / 2 - 100, this.height / 6 + 168, I18n.format("gui.done", new Object[0])));
    }
 
-   public void updateScreen() {
-      this.parent.updateScreen();
+   public void tick() {
+      this.parent.tick();
    }
 
    protected void actionPerformed(GuiButton button) {
@@ -60,9 +60,9 @@ public class GuiFiskServer extends GuiScreen {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      this.drawDefaultBackground();
-      this.drawCenteredString(this.fontRendererObj, I18n.format("gui.fisk_server", new Object[0]), this.width / 2, 20, 16777215);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      this.renderBackground();
+      this.drawCenteredString(this.font, I18n.format("gui.fisk_server", new Object[0]), this.width / 2, 20, 16777215);
       this.hoveredServer = null;
       this.addServerButtonHovered = false;
       int listWidth = 304;
@@ -71,12 +71,12 @@ public class GuiFiskServer extends GuiScreen {
       int y = this.height / 6 + 50;
       this.drawServerSlot(x, y, listWidth, listHeight, mouseX, mouseY, this.baseServerEntry);
       this.drawServerSlot(x, y + listHeight + 4, listWidth, listHeight, mouseX, mouseY, this.usFiskTagServerEntry);
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
       if (this.promptLevel < 2) {
          float alpha = 1.0F - 0.2F * ((float)Math.sin(Math.PI * System.currentTimeMillis() / 600.0) + 1.0F);
          String s = I18n.format("gui.fisk_server.new", new Object[0]);
          this.drawString(
-            this.fontRendererObj, s, x - 8 - this.fontRendererObj.getStringWidth(s), y + listHeight + 15, 16777045 | Math.round(255.0F * alpha) << 24
+            this.font, s, x - 8 - this.font.getStringWidth(s), y + listHeight + 15, 16777045 | Math.round(255.0F * alpha) << 24
          );
       }
 
@@ -88,7 +88,7 @@ public class GuiFiskServer extends GuiScreen {
             ),
             mouseX,
             mouseY,
-            this.fontRendererObj
+            this.font
          );
       }
    }
@@ -114,8 +114,8 @@ public class GuiFiskServer extends GuiScreen {
          tessellator.addVertexWithUV(left, top, 0.0, left / f1, top / f1);
          tessellator.draw();
       } else {
-         drawRect(x - 2, y - 2, x + w + 2, y + h + 2, hovered2 ? -171 : -8355712);
-         drawRect(x - 1, y - 1, x + w + 1, y + h + 1, -16777216);
+         fill(x - 2, y - 2, x + w + 2, y + h + 2, hovered2 ? -171 : -8355712);
+         fill(x - 1, y - 1, x + w + 1, y + h + 1, -16777216);
          this.hoveredServer = entry;
          this.addServerButtonHovered = hovered2;
          float scale = 2.0F;
@@ -123,10 +123,10 @@ public class GuiFiskServer extends GuiScreen {
          GL11.glTranslatef(x + w + 14, y + h / 2, 0.0F);
          GL11.glScalef(scale, scale, 1.0F);
          this.drawCenteredString(
-            this.fontRendererObj,
+            this.font,
             (this.addServerButtonHovered ? EnumChatFormatting.YELLOW : EnumChatFormatting.GRAY) + "+",
             0,
-            -this.fontRendererObj.FONT_HEIGHT / 2,
+            -this.font.FONT_HEIGHT / 2,
             -1
          );
          GL11.glPopMatrix();

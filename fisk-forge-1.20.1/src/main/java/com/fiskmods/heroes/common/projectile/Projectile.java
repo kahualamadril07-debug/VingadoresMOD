@@ -96,7 +96,7 @@ public abstract class Projectile {
 
       float r = (float)this.ray.getRadius();
       AABB bounds = Vectors.aabb(origin, target).expand(r, r, r);
-      List<Entity> entities = world.getEntitiesWithinAABBExcludingEntity(this.ray.getShooter(), bounds);
+      List<Entity> entities = world.getEntities(this.ray.getShooter(), bounds);
       Map<MovingObjectPosition, Double> map = new HashMap<>();
       FiskTagMatch match = FiskTagSession.get(world).map(FiskTagSession::getMatch).orElse(null);
       double maxDist = Double.MAX_VALUE;
@@ -105,9 +105,9 @@ public abstract class Projectile {
             AABB aabb = barrier.getBounds().expand(r, r, r);
             MovingObjectPosition mop = aabb.calculateIntercept(origin, target);
             if (mop != null) {
-               double d = origin.squareDistanceTo(mop.hitVec);
+               double d = origin.distanceToSqr(mop.hitVec);
                if (d < maxDist) {
-                  maxDist = origin.squareDistanceTo(mop.hitVec);
+                  maxDist = origin.distanceToSqr(mop.hitVec);
                }
             } else if (aabb.isVecInside(origin)) {
                mop = new MovingObjectPosition(null, origin);
@@ -123,7 +123,7 @@ public abstract class Projectile {
             AABB aabb = entity.boundingBox.expand(border, border, border);
             MovingObjectPosition mop = aabb.calculateIntercept(origin, target);
             if (mop != null) {
-               double d = origin.squareDistanceTo(mop.hitVec);
+               double d = origin.distanceToSqr(mop.hitVec);
                if (!(d >= maxDist)) {
                   mop.entityHit = entity;
                   map.put(mop, d);
@@ -140,7 +140,7 @@ public abstract class Projectile {
    private MovingObjectPosition computeEntityIntercept(Level world, Vec3 origin, Vec3 target) {
       float r = (float)this.ray.getRadius();
       AABB bounds = Vectors.aabb(origin, target).expand(r, r, r);
-      List<Entity> entities = world.getEntitiesWithinAABBExcludingEntity(this.ray.getShooter(), bounds);
+      List<Entity> entities = world.getEntities(this.ray.getShooter(), bounds);
       MovingObjectPosition rayTrace = null;
       double minDist = Double.MAX_VALUE;
 
@@ -154,7 +154,7 @@ public abstract class Projectile {
                   return new MovingObjectPosition(entity, origin);
                }
             } else {
-               double d = origin.squareDistanceTo(mop.hitVec);
+               double d = origin.distanceToSqr(mop.hitVec);
                if (d < minDist) {
                   rayTrace = mop;
                   minDist = d;
@@ -176,7 +176,7 @@ public abstract class Projectile {
                   return mop;
                }
             } else {
-               double d = origin.squareDistanceTo(mop.hitVec);
+               double d = origin.distanceToSqr(mop.hitVec);
                if (d < minDist) {
                   rayTrace = mop;
                   minDist = d;
@@ -190,7 +190,7 @@ public abstract class Projectile {
    }
 
    private boolean canCollideWith(Entity entity) {
-      return entity.canBeCollidedWith() && entity.isEntityAlive() && !SHPredicates.ABSOLUTE_INTANGIBILITY.and(SHPredicates.IS_INTANGIBLE).test(entity);
+      return entity.canBeCollidedWith() && entity.isAlive() && !SHPredicates.ABSOLUTE_INTANGIBILITY.and(SHPredicates.IS_INTANGIBLE).test(entity);
    }
 
    public enum Result {

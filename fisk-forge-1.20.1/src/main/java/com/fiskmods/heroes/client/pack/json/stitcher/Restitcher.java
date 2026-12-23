@@ -19,8 +19,8 @@ public class Restitcher {
    public Restitcher() {
    }
 
-   private static IResourceManager fromDir(final File dir) {
-      return new IResourceManager() {
+   private static ResourceManager fromDir(final File dir) {
+      return new ResourceManager() {
          public Set getResourceDomains() {
             return null;
          }
@@ -37,7 +37,7 @@ public class Restitcher {
 
                public InputStream getInputStream() {
                   try {
-                     return new FileInputStream(new File(dir, location.getResourcePath()));
+                     return new FileInputStream(new File(dir, location.getPath()));
                   } catch (FileNotFoundException e) {
                      throw new RuntimeException(e);
                   }
@@ -53,7 +53,7 @@ public class Restitcher {
 
    public static void main(String[] args) throws IOException {
       File dir = new File("C:\\Users\\fiskr\\Desktop\\stitcher test");
-      IResourceManager manager = fromDir(dir);
+      ResourceManager manager = fromDir(dir);
       JsonTextureStitcher stitcher = JsonTextureStitcher.READER.read(manager, new ResourceLocation("stitcher"));
       BufferedImage in = TextureHelper.readImage(manager, new ResourceLocation("in.png"));
       BufferedImage out = stitcher.restitch(in);

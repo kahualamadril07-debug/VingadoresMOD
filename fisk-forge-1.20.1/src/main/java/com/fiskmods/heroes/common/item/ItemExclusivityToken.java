@@ -17,7 +17,7 @@ public class ItemExclusivityToken extends Item {
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconFromDamage(int damage) {
-      return this.icons[Mth.clamp_int(damage, 0, this.icons.length - 1)];
+      return this.icons[Mth.clamp(damage, 0, this.icons.length - 1)];
    }
 
    @SideOnly(Side.CLIENT)

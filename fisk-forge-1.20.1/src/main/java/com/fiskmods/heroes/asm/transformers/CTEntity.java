@@ -15,14 +15,14 @@ public class CTEntity extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.entity.Entity");
-      this.patchMethod("d", "moveEntity", "(DDD)V", this::moveEntity);
-      this.patchMethod("C", "onEntityUpdate", "()V", this::onEntityUpdate);
+      this.patchMethod("d", "moveEntity", "(DDD)V", this::move);
+      this.patchMethod("C", "onEntityUpdate", "()V", this::baseTick);
       this.sideOnly(Side.CLIENT);
       this.rerouteReturn("Y", "getShadowSize", "()F", 174, this::getShadowSize);
       this.patchMethod("c", "getBrightnessForRender", "(F)I", this::getBrightnessForRender);
    }
 
-   public boolean moveEntity(InsnList in, InsnList out) {
+   public boolean move(InsnList in, InsnList out) {
       int success = 0;
       boolean skipStart = false;
       boolean skipEnd = false;
@@ -85,7 +85,7 @@ public class CTEntity extends SHClassTransformer {
       return success >= 3 && endSection;
    }
 
-   public boolean onEntityUpdate(InsnList in, InsnList out) {
+   public boolean baseTick(InsnList in, InsnList out) {
       boolean success = false;
 
       for (AbstractInsnNode node : in.toArray()) {

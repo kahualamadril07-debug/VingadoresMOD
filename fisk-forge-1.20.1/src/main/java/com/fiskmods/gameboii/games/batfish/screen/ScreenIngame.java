@@ -57,7 +57,7 @@ public class ScreenIngame extends BatfishScreen {
 
    @Override
    public void update() {
-      this.level.onUpdate();
+      this.level.tick();
       if (this.dialoguePrompt) {
          Batfish.INSTANCE.player.startDialogue(BatfishDialogue.PRO_1, true);
          this.dialoguePrompt = false;
@@ -80,7 +80,7 @@ public class ScreenIngame extends BatfishScreen {
    }
 
    public void drawLevel(Graphics2D g2d, BatfishPlayer p) {
-      double altitude = GameboiiMath.interpolate(p.posY, p.prevPosY);
+      double altitude = GameboiiMath.interpolate(p.posY, p.yo);
       g2d.setColor(new Color(BatfishGraphics.sky_gradient[0]));
       g2d.fillRect(0, 0, this.width, this.height);
       if (BatfishGraphics.sky_gradient.length > 0) {
@@ -109,8 +109,8 @@ public class ScreenIngame extends BatfishScreen {
       }
 
       for (LevelObject obj : this.level.objects.stream().sorted(RENDER_ORDER).collect(Collectors.toList())) {
-         int x = getScreenPosX(this.width, GameboiiMath.interpolate(obj.posX, obj.prevPosX) - obj.width / 2.0F);
-         int y = getScreenPosY(this.height, altitude, GameboiiMath.interpolate(obj.posY, obj.prevPosY));
+         int x = getScreenPosX(this.width, GameboiiMath.interpolate(obj.posX, obj.xo) - obj.width / 2.0F);
+         int y = getScreenPosY(this.height, altitude, GameboiiMath.interpolate(obj.posY, obj.yo));
          obj.draw(g2d, this, x, y, this.width, this.height, 3);
       }
    }
@@ -162,7 +162,7 @@ public class ScreenIngame extends BatfishScreen {
          double f = Math.min(Math.sin(Math.PI * (p - m / 2.0F) / m) + 1.0, 1.0);
          if (f > 0.0) {
             BatfishPlayer player = Batfish.INSTANCE.player;
-            int cx = getScreenPosX(this.width, GameboiiMath.interpolate(player.posX, player.prevPosX));
+            int cx = getScreenPosX(this.width, GameboiiMath.interpolate(player.posX, player.xo));
             int cy = getScreenPosY(this.height, player.height / 2.0F, 0.0);
 
             for (int i = 0; i < pixels.length; i++) {

@@ -11,16 +11,16 @@ import net.minecraft.world.level.Level;
 
 public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu {
    protected final T tileentity;
-   protected final Level worldObj;
+   protected final Level level;
 
    public ContainerBasic(T tile) {
       this.tileentity = tile;
-      this.worldObj = tile != null ? tile.getWorld() : null;
+      this.level = tile != null ? tile.getWorld() : null;
    }
 
    public ContainerBasic(Level world) {
       this.tileentity = null;
-      this.worldObj = world;
+      this.level = world;
    }
 
    public void addPlayerInventory(InventoryPlayer inventoryPlayer, int yOffset) {
@@ -43,7 +43,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
       if (this.tileentity != null) {
          return this.tileentity instanceof Container
             ? ((Container)this.tileentity).isUseableByPlayer(player)
-            : player.getDistanceSq(this.tileentity.xCoord + 0.5, this.tileentity.yCoord + 0.5, this.tileentity.zCoord + 0.5) <= 64.0;
+            : player.distanceToSqr(this.tileentity.x + 0.5, this.tileentity.y + 0.5, this.tileentity.z + 0.5) <= 64.0;
       } else {
          return true;
       }

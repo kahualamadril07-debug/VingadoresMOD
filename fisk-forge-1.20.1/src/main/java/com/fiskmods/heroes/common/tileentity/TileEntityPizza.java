@@ -11,13 +11,13 @@ public class TileEntityPizza extends TileEntitySH {
 
    @Override
    protected void readCustomNBT(CompoundTag nbt) {
-      this.pizza = Pizza.readFromNBT(nbt.getCompoundTag("Pizza"));
+      this.pizza = Pizza.readFromNBT(nbt.getCompound("Pizza"));
    }
 
    @Override
    protected void writeCustomNBT(CompoundTag nbt) {
       if (this.pizza != null) {
-         nbt.setTag("Pizza", this.pizza.writeToNBT(new CompoundTag()));
+         nbt.put("Pizza", this.pizza.save(new CompoundTag()));
       }
    }
 }

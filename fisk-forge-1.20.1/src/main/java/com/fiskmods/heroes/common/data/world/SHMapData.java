@@ -46,7 +46,7 @@ public class SHMapData extends WorldSavedData {
       return instance;
    }
 
-   public void onUpdate(Level world) {
+   public void tick(Level world) {
       if (!this.power.isEmpty()) {
          this.power.entrySet().removeIf(e -> {
             if (e.getKey().dimension == world.provider.dimensionId && e.setValue(e.getValue() - 1) <= 0) {
@@ -54,7 +54,7 @@ public class SHMapData extends WorldSavedData {
                int y = e.getKey().posY;
                int z = e.getKey().posZ;
                if (world.getChunkProvider().chunkExists(x >> 4, z >> 4)) {
-                  Block block = world.getBlock(x, y, z);
+                  Block block = world.getBlockState(x, y, z);
                   world.notifyBlockOfNeighborChange(x, y, z, block);
                   world.markAndNotifyBlock(x, y, z, null, block, block, 3);
                   return true;
@@ -69,7 +69,7 @@ public class SHMapData extends WorldSavedData {
          this.gravity.get(world.provider.dimensionId).entrySet().removeIf(e -> --e.getValue().ticks < 0);
       }
 
-      if (world.isRemote) {
+      if (world.isClientSide) {
          this.doClientTick(world);
       } else if (!this.projectileSimulators.isEmpty() && this.projectileSimulators.containsKey(world.provider.dimensionId)) {
          this.projectileSimulators.get(world.provider.dimensionId).tick(world);
@@ -93,10 +93,10 @@ public class SHMapData extends WorldSavedData {
    }
 
    public void readFromNBT(CompoundTag nbt) {
-      if (nbt.hasKey("Structures", 9)) {
-         ListTag list = nbt.getTagList("Structures", 10);
+      if (nbt.contains("Structures", 9)) {
+         ListTag list = nbt.getList("Structures", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompoundTagAt(i);
             StructureType type = StructureType.get(tag.getString("Type"));
             if (type != null) {
@@ -105,7 +105,7 @@ public class SHMapData extends WorldSavedData {
          }
       }
 
-      if (nbt.hasKey("Power", 11)) {
+      if (nbt.contains("Power", 11)) {
          int[] aint = nbt.getIntArray("Power");
          if (aint.length > 0) {
             int i = 0;
@@ -120,17 +120,17 @@ public class SHMapData extends WorldSavedData {
       }
    }
 
-   public void writeToNBT(CompoundTag nbt) {
+   public void save(CompoundTag nbt) {
       if (!this.structures.isEmpty()) {
          ListTag list = new ListTag();
 
          for (StructureLocation location : this.structures.values()) {
-            CompoundTag tag = location.coords.writeToNBT();
-            tag.setString("Type", location.type.key);
-            list.appendTag(tag);
+            CompoundTag tag = location.coords.save();
+            tag.putString("Type", location.type.key);
+            list.add(tag);
          }
 
-         nbt.setTag("Structures", list);
+         nbt.put("Structures", list);
       }
 
       if (!this.power.isEmpty()) {
@@ -145,7 +145,7 @@ public class SHMapData extends WorldSavedData {
             aint[++i] = e.getValue();
          }
 
-         nbt.setIntArray("Power", aint);
+         nbt.putIntArray("Power", aint);
       }
    }
 

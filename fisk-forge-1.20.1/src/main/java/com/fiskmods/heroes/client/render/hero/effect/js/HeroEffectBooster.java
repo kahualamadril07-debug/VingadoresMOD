@@ -42,7 +42,7 @@ public class HeroEffectBooster extends AbstractHeroEffectPositioned {
    @Accessor.ParamNames({"x", "y"})
    @Accessor.ParamDescs({"The X-component of the flame's size", "The Y-component of the flame's size"})
    @Accessor.Desc("Sets the base size of the flame.")
-   public HeroEffectJS setSize(float x, float y) {
+   public HeroEffectJS refreshDimensions(float x, float y) {
       this.size.set(x, y);
       return this;
    }
@@ -99,9 +99,9 @@ public class HeroEffectBooster extends AbstractHeroEffectPositioned {
          double vel = 0.0;
          if (this.speedScale > 0.0F) {
             vel = Math.sqrt(
-               (entity.prevPosX - entity.posX) * (entity.prevPosX - entity.posX)
-                  + (entity.prevPosY - entity.posY) * (entity.prevPosY - entity.posY)
-                  + (entity.prevPosZ - entity.posZ) * (entity.prevPosZ - entity.posZ)
+               (entity.xo - entity.posX) * (entity.xo - entity.posX)
+                  + (entity.yo - entity.posY) * (entity.yo - entity.posY)
+                  + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
             );
             vel = Mth.clamp_double(vel, 0.0, 8.0) * this.speedScale;
          }

@@ -55,7 +55,7 @@ public class AnimationHolder extends ResourceHolder<BodyAnimation> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = new BodyAnimation(FskAnimation.read(manager, new ResourceLocation(this.key), AnimationType.BIPED));
    }
 }

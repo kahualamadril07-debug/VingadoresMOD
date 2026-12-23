@@ -115,7 +115,7 @@ public class HeroPackSerializer extends AbstractHeroPackSerializer implements IA
             for (Entry e : this.data[loader.index()].entrySet()) {
                ResourceLocation id = new ResourceLocation(String.valueOf(e.getKey()));
                String raw = String.valueOf(e.getValue());
-               HeroPackEngine.INSTANCE.currentDomain = id.getResourceDomain();
+               HeroPackEngine.INSTANCE.currentDomain = id.getNamespace();
 
                try {
                   loader.load(reload, reload, id, raw);

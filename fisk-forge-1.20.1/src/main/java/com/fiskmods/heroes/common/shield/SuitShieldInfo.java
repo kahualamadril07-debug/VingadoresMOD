@@ -15,7 +15,7 @@ public class SuitShieldInfo implements ShieldInfo {
 
    @Override
    public void onShieldHit(LivingEntity entity, ItemStack stack, float damage, boolean wasDestroyed) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          this.entry.dispatchSoundAtEntity(entity, wasDestroyed ? SoundTrigger.DISARM : SoundTrigger.DEFLECT);
       }
    }

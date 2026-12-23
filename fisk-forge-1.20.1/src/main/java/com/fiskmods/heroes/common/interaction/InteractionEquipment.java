@@ -20,7 +20,7 @@ public class InteractionEquipment extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null && Equipment.get(player, hero).equipmentType.canUse();
+      return player.getMainHandItem() == null && Equipment.get(player, hero).equipmentType.canUse();
    }
 
    @Override

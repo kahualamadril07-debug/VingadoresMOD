@@ -52,18 +52,18 @@ public class JSPlayer extends JSEntityLiving {
    }
 
    @Accessor.Desc("Checks if this player is in creative mode.")
-   public boolean isCreativeMode() {
-      return this.player.capabilities.isCreativeMode;
+   public boolean instabuild() {
+      return this.player.getAbilities.instabuild;
    }
 
    @Accessor.Desc("Gets the current food hunger level of this player, in half-haunches.")
    public int getFoodLevel() {
-      return this.player.getFoodStats().getFoodLevel();
+      return this.player.getFoodData().getFoodLevel();
    }
 
    @Accessor.Desc("Gets the current food saturation level of this player.")
    public float getFoodSaturation() {
-      return this.player.getFoodStats().getSaturationLevel();
+      return this.player.getFoodData().getSaturationLevel();
    }
 
    @Accessor.Desc("Gets the current total amount of experience points held by this player.")
@@ -88,7 +88,7 @@ public class JSPlayer extends JSEntityLiving {
 
    @Accessor.Desc("Checks if this player is currently standing within a FiskTag control point.")
    public boolean isInControlPoint() {
-      return FiskTagSession.get(this.player.worldObj)
+      return FiskTagSession.get(this.player.level)
          .map(FiskTagSession::getMatch)
          .map(t -> t.controlPoints.stream().anyMatch(p -> p.contains(this.player)))
          .orElse(false);
@@ -96,7 +96,7 @@ public class JSPlayer extends JSEntityLiving {
 
    @Accessor.Desc("Gets the FiskTag control point that this player is currently standing within, if any.")
    public JSControlPoint getControlPointIn() {
-      return FiskTagSession.get(this.player.worldObj)
+      return FiskTagSession.get(this.player.level)
          .map(FiskTagSession::getMatch)
          .flatMap(t -> t.controlPoints.stream().filter(p -> p.contains(this.player)).findFirst())
          .map(JSControlPoint::wrap)
@@ -105,8 +105,8 @@ public class JSPlayer extends JSEntityLiving {
 
    @Accessor.ParamNames("obj")
    @Accessor.Desc("Prints any string of text to this player's chat.")
-   public void addChatMessage(Object obj) {
-      this.player.addChatMessage(new ChatComponentText(String.valueOf(obj)));
+   public void sendSystemMessage(Object obj) {
+      this.player.sendSystemMessage(new ChatComponentText(String.valueOf(obj)));
    }
 
    private static class Null extends JSPlayer {
@@ -125,7 +125,7 @@ public class JSPlayer extends JSEntityLiving {
       }
 
       @Override
-      public boolean isCreativeMode() {
+      public boolean instabuild() {
          return false;
       }
 
@@ -170,7 +170,7 @@ public class JSPlayer extends JSEntityLiving {
       }
 
       @Override
-      public void addChatMessage(Object obj) {
+      public void sendSystemMessage(Object obj) {
       }
    }
 }

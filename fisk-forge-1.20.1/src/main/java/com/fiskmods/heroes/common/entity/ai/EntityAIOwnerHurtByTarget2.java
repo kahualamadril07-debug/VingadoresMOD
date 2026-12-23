@@ -27,7 +27,7 @@ public class EntityAIOwnerHurtByTarget2 extends EntityAITarget {
    }
 
    public void startExecuting() {
-      this.taskOwner.setAttackTarget(this.theOwnerAttacker);
+      this.taskOwner.setTarget(this.theOwnerAttacker);
       LivingEntity owner = this.theIronMan.getOwner();
       if (owner != null) {
          this.revenge = owner.getRevengeTimer();

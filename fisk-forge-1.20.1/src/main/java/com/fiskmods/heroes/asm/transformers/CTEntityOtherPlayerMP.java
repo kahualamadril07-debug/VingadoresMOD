@@ -14,10 +14,10 @@ public class CTEntityOtherPlayerMP extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.client.entity.EntityOtherPlayerMP");
-      this.patchMethod("h", "onUpdate", "()V", "()V", this::onUpdate);
+      this.patchMethod("h", "onUpdate", "()V", "()V", this::tick);
    }
 
-   public boolean onUpdate(InsnList in, InsnList out) {
+   public boolean tick(InsnList in, InsnList out) {
       boolean success = false;
 
       for (AbstractInsnNode node : in.toArray()) {

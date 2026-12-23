@@ -14,15 +14,15 @@ public class DataVarTentacles extends DataVar<List<Integer>> {
    }
 
    private static void onValueChanged(Entity entity, List<Integer> prev, List<Integer> value) {
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          if (entity instanceof LivingEntity && prev == null && value != null) {
             SHHelper.dispatchSound((LivingEntity)entity, SoundTrigger.ENABLE, Modifier.TENTACLES);
          }
       } else if (value == null && prev != null) {
          for (Integer id : prev) {
-            Entity e = entity.worldObj.getEntityByID(id);
+            Entity e = entity.level.getEntityByID(id);
             if (e != null) {
-               e.setDead();
+               e.discard();
             }
          }
       }

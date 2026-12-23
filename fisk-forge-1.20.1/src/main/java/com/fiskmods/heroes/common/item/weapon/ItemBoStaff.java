@@ -27,18 +27,18 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
    }
 
    public boolean onBlockStartBreak(ItemStack itemstack, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode;
+      return player.getAbilities.instabuild;
    }
 
    public boolean hitEntity(ItemStack stack, LivingEntity target, LivingEntity attacker) {
       float width = attacker.width * 2.0F;
       Vec3 vec3 = Vectors.getOffsetCoords(attacker, 0.0, 0.0, -0.2F);
       AABB aabb = AABB.getBoundingBox(-width, 0.0, -width, width, attacker.height, width)
-         .offset(vec3.xCoord, attacker.boundingBox.minY, vec3.zCoord);
+         .offset(vec3.x, attacker.boundingBox.minY, vec3.z);
 
-      for (LivingEntity entity : attacker.worldObj.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything)) {
+      for (LivingEntity entity : attacker.level.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything)) {
          if (entity != attacker) {
-            ItemStack heldItem = attacker.getHeldItem();
+            ItemStack heldItem = attacker.getMainHandItem();
             if ((
                   !(attacker instanceof Player)
                      || heldItem == null
@@ -46,7 +46,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                )
                && entity.canAttackWithItem()
                && !entity.hitByEntity(attacker)) {
-               float attackDamage = (float)attacker.getEntityAttribute(Attributes.attackDamage).getAttributeValue();
+               float attackDamage = (float)attacker.getAttribute(Attributes.attackDamage).getAttributeValue();
                float livingModifier = EnchantmentHelper.getEnchantmentModifierLiving(attacker, entity);
                int knockback = EnchantmentHelper.getKnockbackModifier(attacker, entity);
                if (attacker.isSprinting()) {
@@ -72,7 +72,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                      entity.setFire(1);
                   }
 
-                  boolean success = entity.attackEntityFrom(
+                  boolean success = entity.hurt(
                      attacker instanceof Player ? DamageSource.causePlayerDamage((Player)attacker) : DamageSource.causeMobDamage(attacker), attackDamage
                   );
                   if (success) {
@@ -93,7 +93,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                            z *= d1;
                         }
 
-                        entity.addVelocity(-x, 0.1, -z);
+                        entity.push(-x, 0.1, -z);
                         attacker.motionX *= 0.6;
                         attacker.motionZ *= 0.6;
                         attacker.setSprinting(false);
@@ -139,7 +139,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
       return true;
    }
 
-   public int getItemEnchantability() {
+   public int getEnchantmentValue() {
       return 10;
    }
 
@@ -148,7 +148,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
    }
 
    public boolean onBlockDestroyed(ItemStack stack, Level world, Block block, int x, int y, int z, LivingEntity entity) {
-      if (block.getBlockHardness(world, x, y, z) != 0.0) {
+      if (block.defaultDestroyTime(world, x, y, z) != 0.0) {
          stack.damageItem(2, entity);
       }
 

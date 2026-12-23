@@ -43,7 +43,7 @@ public class HeroEffectAntennae extends HeroEffectJS {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       if (this.segments > 0) {
          ShapeRenderer[] shapes = new ShapeRenderer[this.segments];
          float a = (float)Math.toRadians(this.angle / this.segments);

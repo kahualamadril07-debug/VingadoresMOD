@@ -34,14 +34,14 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
       return SHPlayerData.getData(player).fabricator;
    }
 
-   public void onUpdate(Player player) {
+   public void tick(Player player) {
       HeroPackLoader.loaded().ifPresent(() -> this.onUpdateUnsafe(player));
    }
 
    private void onUpdateUnsafe(Player player) {
       boolean flag = this.needsUpdate;
       if (this.needsUpdate) {
-         if (!player.worldObj.isRemote) {
+         if (!player.level.isClientSide) {
             SHNetworkManager.wrapper.sendTo(new MessageUpdateUnlockedSuits(this.unlocked), (ServerPlayer)player);
          }
 
@@ -62,7 +62,7 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
             FabricatorCriteria.suit_tier.trigger(player, JSPlayer.wrap(player), this.maxTier);
          }
 
-         if (!player.worldObj.isRemote) {
+         if (!player.level.isClientSide) {
             if (i == 0 && this.maxTier > 0) {
                player.triggerAchievement(SHAchievements.TIER1);
             }
@@ -141,33 +141,33 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
       return this.maxTier;
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       CompoundTag nodes = new CompoundTag();
 
       for (FabricatorData.NodeEntry e : this.data.values()) {
          CompoundTag node = new CompoundTag();
          CompoundTag criteria = new CompoundTag();
-         e.criteria.forEach((k, v) -> criteria.setShort(k, v.shortValue()));
-         node.setTag("Criteria", criteria);
-         node.setBoolean("Unlocked", e.isUnlocked());
-         nodes.setTag(e.nodeName, node);
+         e.criteria.forEach((k, v) -> criteria.putShort(k, v.shortValue()));
+         node.put("Criteria", criteria);
+         node.putBoolean("Unlocked", e.isUnlocked());
+         nodes.put(e.nodeName, node);
       }
 
-      nbt.setTag("Nodes", nodes);
+      nbt.put("Nodes", nodes);
       return nbt;
    }
 
    public void readFromNBT(CompoundTag nbt) {
       this.clear();
-      CompoundTag nodes = nbt.getCompoundTag("Nodes");
+      CompoundTag nodes = nbt.getCompound("Nodes");
 
-      for (String key : nodes.getKeySet()) {
-         CompoundTag node = nodes.getCompoundTag(key);
+      for (String key : nodes.getAllKeys()) {
+         CompoundTag node = nodes.getCompound(key);
          FabricatorData.NodeEntry e = new FabricatorData.NodeEntry(key, node.getBoolean("Unlocked"));
-         if (node.hasKey("Criteria", 10)) {
-            CompoundTag criteria = node.getCompoundTag("Criteria");
+         if (node.contains("Criteria", 10)) {
+            CompoundTag criteria = node.getCompound("Criteria");
 
-            for (String s : criteria.getKeySet()) {
+            for (String s : criteria.getAllKeys()) {
                e.criteria.put(s, criteria.getShort(s) & 65535);
             }
          }

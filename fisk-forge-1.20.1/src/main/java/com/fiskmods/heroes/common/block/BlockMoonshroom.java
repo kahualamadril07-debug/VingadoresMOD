@@ -20,7 +20,7 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
 
    public boolean grow(Level world, int x, int y, int z, Random rand) {
       int metadata = world.getBlockMetadata(x, y, z);
-      world.setBlockToAir(x, y, z);
+      world.removeBlock(x, y, z);
       if (new WorldGenBigMoonshroom().generate(world, rand, x, y, z)) {
          return true;
       }
@@ -48,7 +48,7 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
       this.setBlockBounds(f1, 0.0F, f1, 1.0F - f1, (5 + i) * f, 1.0F - f1);
    }
 
-   public void updateTick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random rand) {
       if (rand.nextInt(15) == 0) {
          byte r = 4;
          int maxGroupSize = 5;
@@ -56,7 +56,7 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
          for (int x1 = x - r; x1 <= x + r; x1++) {
             for (int y1 = z - r; y1 <= z + r; y1++) {
                for (int z1 = y - 1; z1 <= y + 1; z1++) {
-                  if (world.getBlock(x1, z1, y1) == this) {
+                  if (world.getBlockState(x1, z1, y1) == this) {
                      if (--maxGroupSize <= 0) {
                         return;
                      }
@@ -70,7 +70,7 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
          int z1 = z + rand.nextInt(3) - 1;
 
          for (int i = 0; i < 4; i++) {
-            if (world.isAirBlock(var12, y1, z1) && this.canBlockStay(world, var12, y1, z1)) {
+            if (world.isEmptyBlock(var12, y1, z1) && this.canSurvive(world, var12, y1, z1)) {
                x = var12;
                y = y1;
                z = z1;
@@ -81,23 +81,23 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
             z1 = z + rand.nextInt(3) - 1;
          }
 
-         if (world.isAirBlock(var12, y1, z1) && this.canBlockStay(world, var12, y1, z1)) {
+         if (world.isEmptyBlock(var12, y1, z1) && this.canSurvive(world, var12, y1, z1)) {
             world.setBlock(var12, y1, z1, this, rand.nextInt(5), 2);
          }
       }
    }
 
-   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
-      return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      return super.canSurvive(world, x, y, z) && this.canSurvive(world, x, y, z);
    }
 
    protected boolean canPlaceBlockOn(Block block) {
       return block.isFullBlock();
    }
 
-   public boolean canBlockStay(Level world, int x, int y, int z) {
+   public boolean canSurvive(Level world, int x, int y, int z) {
       if (y >= 0 && y < 256) {
-         Block block = world.getBlock(x, y - 1, z);
+         Block block = world.getBlockState(x, y - 1, z);
          return block == ModBlocks.lunarSoil || block == ModBlocks.compactedLunarSoil || block == ModBlocks.lunarRock;
       } else {
          return false;

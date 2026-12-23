@@ -25,7 +25,7 @@ public class KeyPressSpikeRing extends KeyPressBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.capabilities.isCreativeMode || player.getFoodStats().getFoodLevel() >= 12;
+      return player.getAbilities.instabuild || player.getFoodData().getFoodLevel() >= 12;
    }
 
    @Override
@@ -46,21 +46,21 @@ public class KeyPressSpikeRing extends KeyPressBase {
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.SPIKE_BURST)) != null) {
             DamageProfile profile = e.get(PowerProperty.DAMAGE_PROFILE);
-            if (!sender.capabilities.isCreativeMode) {
+            if (!sender.getAbilities.instabuild) {
                sender.addExhaustion(6.0F);
             }
 
             int spikes = 72;
-            float prevYaw = sender.rotationYaw;
+            float prevYaw = sender.yRot;
 
             for (int i = 0; i < spikes; i++) {
-               sender.rotationYaw = i * (360.0F / spikes);
-               sender.worldObj.spawnEntityInWorld(new EntityCactusSpike(sender.worldObj, sender, profile));
+               sender.yRot = i * (360.0F / spikes);
+               sender.level.addFreshEntity(new EntityCactusSpike(sender.level, sender, profile));
             }
 
-            sender.rotationYaw = prevYaw;
-            sender.worldObj
-               .playSoundAtEntity(sender, SHSounds.ITEM_BOW_SHOOT.toString(), 1.0F, 1.0F / (sender.getRNG().nextFloat() * 0.4F + 1.2F) + 0.75F);
+            sender.yRot = prevYaw;
+            sender.level
+               .playSound(sender, SHSounds.ITEM_BOW_SHOOT.toString(), 1.0F, 1.0F / (sender.getRNG().nextFloat() * 0.4F + 1.2F) + 0.75F);
          }
       } else if (sender == clientPlayer) {
          CooldownContainer.Cooldown.SPIKE_RING.set(sender);

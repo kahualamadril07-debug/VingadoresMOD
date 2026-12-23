@@ -44,8 +44,8 @@ public class EntityFireworkArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.fireworkAge++;
       if (this.fireworkAge > this.lifetime) {
          this.trigger(null);
@@ -64,10 +64,10 @@ public class EntityFireworkArrow extends EntityTrickArrow {
          int flight = 1;
          if (firework != null) {
             flight += firework.getByte("Flight");
-            if (firework.hasKey("Explosions", 9)) {
-               ListTag explosions = firework.getTagList("Explosions", 10);
+            if (firework.contains("Explosions", 9)) {
+               ListTag explosions = firework.getList("Explosions", 10);
 
-               for (int i = 0; i < explosions.tagCount(); i++) {
+               for (int i = 0; i < explosions.size(); i++) {
                   CompoundTag tag = explosions.getCompoundTagAt(i);
                   flicker |= tag.getBoolean("Flicker");
                   trail |= tag.getBoolean("Trail");
@@ -114,9 +114,9 @@ public class EntityFireworkArrow extends EntityTrickArrow {
       this.motionY = 0.0;
       this.motionZ = 0.0;
       if (mop.entityHit != null && mop.hitVec != null) {
-         double x = mop.hitVec.xCoord;
-         double y = mop.hitVec.yCoord + mop.entityHit.height / 2.0F;
-         double z = mop.hitVec.zCoord;
+         double x = mop.hitVec.x;
+         double y = mop.hitVec.y + mop.entityHit.height / 2.0F;
+         double z = mop.hitVec.z;
          float f = 0.5F;
          this.posX = this.posX + (x - this.posX) * f;
          this.posY = this.posY + (y - this.posY) * f;
@@ -134,10 +134,10 @@ public class EntityFireworkArrow extends EntityTrickArrow {
 
    @SideOnly(Side.CLIENT)
    public void handleHealthUpdate(byte b) {
-      if (b == 17 && this.worldObj.isRemote && this.getArrowItem() != null) {
+      if (b == 17 && this.level.isClientSide && this.getArrowItem() != null) {
          CompoundTag firework = this.getFireworksTag();
          if (firework != null) {
-            this.worldObj
+            this.level
                .makeFireworks(this.posX, this.posY, this.posZ, this.motionX, this.motionY, this.motionZ, firework);
          }
       }
@@ -146,16 +146,16 @@ public class EntityFireworkArrow extends EntityTrickArrow {
    }
 
    public void trigger(Entity entityHit) {
-      if (!this.worldObj.isRemote) {
-         this.worldObj.setEntityState(this, (byte)17);
-         this.setDead();
+      if (!this.level.isClientSide) {
+         this.level.setEntityState(this, (byte)17);
+         this.discard();
       }
 
       if (this.radius > 0.0F) {
          AABB aabb = this.boundingBox
             .expand(this.radius, this.radius, this.radius)
             .contract(this.width / 2.0F, this.height / 2.0F, this.width / 2.0F);
-         List<LivingEntity> list = this.worldObj.getEntitiesWithinAABB(LivingEntity.class, aabb);
+         List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
          LivingEntity shooter = null;
          if (this.getShooter() instanceof LivingEntity) {
             shooter = (LivingEntity)this.getShooter();
@@ -166,7 +166,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
                ((Creeper)entity).func_146079_cb();
             } else {
                float amount = entity == entityHit ? 1.0F : FiskMath.getScaledDistance(Vectors.centerOf(this), Vectors.centerOf(entity), this.radius);
-               StatusEffect.add(entity, StatEffect.FLASHBANG, Mth.ceiling_float_int(amount * this.strength), 0);
+               StatusEffect.add(entity, StatEffect.FLASHBANG, Mth.ceil(amount * this.strength), 0);
             }
          }
       }
@@ -181,27 +181,27 @@ public class EntityFireworkArrow extends EntityTrickArrow {
       }
 
       if (stack != null && stack.hasTagCompound()) {
-         nbttagcompound = stack.getTagCompound().getCompoundTag("Fireworks");
+         nbttagcompound = stack.getTagCompound().getCompound("Fireworks");
       }
 
       return nbttagcompound;
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag compound) {
-      super.writeEntityToNBT(compound);
-      compound.setInteger("Life", this.fireworkAge);
-      compound.setInteger("LifeTime", this.lifetime);
-      compound.setInteger("Strength", this.strength);
-      compound.setFloat("Radius", this.radius);
+   public void addAdditionalSaveData(CompoundTag compound) {
+      super.addAdditionalSaveData(compound);
+      compound.putInt("Life", this.fireworkAge);
+      compound.putInt("LifeTime", this.lifetime);
+      compound.putInt("Strength", this.strength);
+      compound.putFloat("Radius", this.radius);
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag compound) {
-      super.readEntityFromNBT(compound);
-      this.fireworkAge = compound.hasKey("Life", 3) ? compound.getInteger("Life") : this.fireworkAge;
-      this.lifetime = compound.hasKey("LifeTime", 3) ? compound.getInteger("LifeTime") : this.lifetime;
-      this.strength = compound.hasKey("Strength", 3) ? compound.getInteger("Strength") : this.strength;
-      this.radius = compound.hasKey("Radius", 5) ? compound.getFloat("Radius") : this.radius;
+   public void readAdditionalSaveData(CompoundTag compound) {
+      super.readAdditionalSaveData(compound);
+      this.fireworkAge = compound.contains("Life", 3) ? compound.getInt("Life") : this.fireworkAge;
+      this.lifetime = compound.contains("LifeTime", 3) ? compound.getInt("LifeTime") : this.lifetime;
+      this.strength = compound.contains("Strength", 3) ? compound.getInt("Strength") : this.strength;
+      this.radius = compound.contains("Radius", 5) ? compound.getFloat("Radius") : this.radius;
    }
 }

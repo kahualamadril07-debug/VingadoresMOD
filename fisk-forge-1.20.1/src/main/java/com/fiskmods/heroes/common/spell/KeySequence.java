@@ -13,7 +13,7 @@ public class KeySequence {
    public final KeySequence.Key[] keys;
 
    public KeySequence(String sequence) {
-      if (StringUtils.isNullOrEmpty(sequence)) {
+      if (StringUtil.isNullOrEmpty(sequence)) {
          this.keys = new KeySequence.Key[0];
       } else {
          List<KeySequence.Key> list = new ArrayList<>();

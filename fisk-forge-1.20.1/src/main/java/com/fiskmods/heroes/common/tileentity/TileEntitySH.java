@@ -16,19 +16,19 @@ public abstract class TileEntitySH extends BlockEntity {
       this.readCustomNBT(nbt);
    }
 
-   public final void writeToNBT(CompoundTag nbt) {
-      super.writeToNBT(nbt);
+   public final void save(CompoundTag nbt) {
+      super.save(nbt);
       this.writeCustomNBT(nbt);
    }
 
-   public void markBlockForUpdate() {
-      this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
+   public void sendBlockUpdated() {
+      this.level.sendBlockUpdated(this.x, this.y, this.z);
    }
 
    public Packet getDescriptionPacket() {
       CompoundTag tag = new CompoundTag();
       this.writeCustomNBT(tag);
-      return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 1, tag);
+      return new S35PacketUpdateTileEntity(this.x, this.y, this.z, 1, tag);
    }
 
    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
@@ -39,16 +39,16 @@ public abstract class TileEntitySH extends BlockEntity {
       super.markDirty();
       BlockEntity tile = SHTileHelper.getTileBase(this);
       if (tile == this) {
-         int y = this.yCoord;
+         int y = this.y;
 
-         while (SHTileHelper.getTileBase(this.worldObj.getTileEntity(this.xCoord, ++y, this.zCoord)) == this) {
-            this.worldObj.markBlockForUpdate(this.xCoord, y, this.zCoord);
+         while (SHTileHelper.getTileBase(this.level.getBlockEntity(this.x, ++y, this.z)) == this) {
+            this.level.sendBlockUpdated(this.x, y, this.z);
          }
       } else if (tile != null) {
-         this.worldObj.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord);
+         this.level.sendBlockUpdated(tile.x, tile.y, tile.z);
       }
 
-      this.markBlockForUpdate();
+      this.sendBlockUpdated();
    }
 
    protected abstract void writeCustomNBT(CompoundTag var1);

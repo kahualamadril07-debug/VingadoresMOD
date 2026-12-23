@@ -81,8 +81,8 @@ public class ItemFTWeapon
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       FiskTagWeapon weapon = get(stack);
@@ -105,8 +105,8 @@ public class ItemFTWeapon
             model.bipedLeftArm.rotateAngleY += 0.4F;
             model.bipedLeftArm.rotateAngleZ -= 0.2F;
             if (aiming > 0.0F) {
-               float headX = Math.min(Mth.wrapAngleTo180_float(rotationPitch) / (180.0F / (float)Math.PI), 0.6F);
-               float headY = Mth.wrapAngleTo180_float(rotationYaw) / (180.0F / (float)Math.PI);
+               float headX = Math.min(Mth.wrapDegrees(xRot) / (180.0F / (float)Math.PI), 0.6F);
+               float headY = Mth.wrapDegrees(yRot) / (180.0F / (float)Math.PI);
                float deg = Math.abs(headY) / (float) (Math.PI / 2);
                aiming = FiskMath.curve(aiming);
                model.bipedRightArm.rotationPointX += aiming * 1.0F;
@@ -124,7 +124,7 @@ public class ItemFTWeapon
             }
          }
 
-         renderer.applyAngles(entity, motion, look, model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+         renderer.applyAngles(entity, motion, look, model, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot);
       }
    }
 
@@ -146,9 +146,9 @@ public class ItemFTWeapon
       return SHHelper.hasLeftClickKey(entity, HeroTracker.get(entity));
    }
 
-   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean isHeld) {
-      if (!world.isRemote) {
-         FiskTagWeapon.get(stack).ifPresent(t -> t.onUpdate(entity, stack, isHeld));
+   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean isHeld) {
+      if (!world.isClientSide) {
+         FiskTagWeapon.get(stack).ifPresent(t -> t.tick(entity, stack, isHeld));
       }
    }
 
@@ -241,7 +241,7 @@ public class ItemFTWeapon
    }
 
    public boolean onBlockStartBreak(ItemStack stack, int x, int y, int z, Player player) {
-      return this.isPunchWeapon(stack) && player.capabilities.isCreativeMode;
+      return this.isPunchWeapon(stack) && player.getAbilities.instabuild;
    }
 
    public Multimap getAttributeModifiers(ItemStack stack) {
@@ -257,7 +257,7 @@ public class ItemFTWeapon
    }
 
    public static FiskTagWeapon get(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().hasKey("WeaponType", 8)
+      return stack.hasTagCompound() && stack.getTagCompound().contains("WeaponType", 8)
          ? FiskTagWeaponRegistry.get(stack.getTagCompound().getString("WeaponType"))
          : null;
    }
@@ -267,7 +267,7 @@ public class ItemFTWeapon
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setString("WeaponType", weapon.getName());
+      stack.getTagCompound().putString("WeaponType", weapon.getName());
       return stack;
    }
 }

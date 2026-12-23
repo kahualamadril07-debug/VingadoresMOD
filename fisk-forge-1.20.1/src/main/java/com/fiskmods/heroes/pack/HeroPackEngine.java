@@ -11,8 +11,8 @@ import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
 import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import com.fiskmods.heroes.common.network.FMLNetworkEvent.ServerConnectionFromClientEvent;
 import com.fiskmods.heroes.common.network.handshake.NetworkDispatcher;
@@ -39,7 +39,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraftforge.client.event.GuiOpenEvent;
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -243,7 +243,7 @@ public enum HeroPackEngine {
    @SubscribeEvent
    @SideOnly(Side.CLIENT)
    public void onPlayerTick(PlayerTickEvent event) {
-      if (event.player.worldObj.isRemote && this.receivedAll) {
+      if (event.player.level.isClientSide && this.receivedAll) {
          if (!this.receivedSlices.isEmpty()) {
             ByteBuf buf = ByteBufSlicer.merge(this.receivedSlices);
             int i = buf.readByte() & 255;
@@ -336,7 +336,7 @@ public enum HeroPackEngine {
    }
 
    public static HeroPackEngine.ReloadWarning warnWithPath(String message, Object... args) {
-      return warnWithPath2(getNavigator().path(), message, args);
+      return warnWithPath2(getNavigation().path(), message, args);
    }
 
    public static void logWarnings(Consumer<IChatComponent> logger, boolean debug, boolean shortWarning) {
@@ -348,7 +348,7 @@ public enum HeroPackEngine {
             for (int i = 0; i < astring.length; i++) {
                s = s
                   + "\n"
-                  + (i == 0 ? astring[0] : StringUtils.repeat(' ', i * 2 - 2) + EnumChatFormatting.YELLOW + "\ufe42" + EnumChatFormatting.RESET + astring[i]);
+                  + (i == 0 ? astring[0] : StringUtil.repeat(' ', i * 2 - 2) + EnumChatFormatting.YELLOW + "\ufe42" + EnumChatFormatting.RESET + astring[i]);
             }
 
             s = "In:" + s;
@@ -370,7 +370,7 @@ public enum HeroPackEngine {
       }
    }
 
-   public static Navigator getNavigator() {
+   public static Navigator getNavigation() {
       return INSTANCE.navigator;
    }
 

@@ -52,16 +52,16 @@ public class RenderSpellWhip extends Render {
          double dstY;
          double dstZ;
          if (target != null) {
-            dstX = SHRenderHelper.interpolate(target.posX, target.prevPosX);
-            dstY = SHRenderHelper.interpolate(target.posY, target.prevPosY) + target.height / 2.0F;
-            dstZ = SHRenderHelper.interpolate(target.posZ, target.prevPosZ);
+            dstX = SHRenderHelper.interpolate(target.posX, target.xo);
+            dstY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
+            dstZ = SHRenderHelper.interpolate(target.posZ, target.zo);
             if (target instanceof Player) {
                dstY += Vectors.getOffset((Player)target) - Vars.SCALE.get(target) * 1.62F;
             }
          } else {
-            dstX = SHRenderHelper.interpolate(entity.posX, entity.prevPosX);
-            dstY = SHRenderHelper.interpolate(entity.posY, entity.prevPosY);
-            dstZ = SHRenderHelper.interpolate(entity.posZ, entity.prevPosZ);
+            dstX = SHRenderHelper.interpolate(entity.posX, entity.xo);
+            dstY = SHRenderHelper.interpolate(entity.posY, entity.yo);
+            dstZ = SHRenderHelper.interpolate(entity.posZ, entity.zo);
          }
 
          float yawOffset = 0.0F;
@@ -72,9 +72,9 @@ public class RenderSpellWhip extends Render {
          if (isFirstPerson) {
             LocalPlayer player = (LocalPlayer)caster;
             float swingProgress = caster.getSwingProgress(partialTicks);
-            float f = Mth.sin(Mth.sqrt_float(swingProgress) * (float) Math.PI);
-            float pitch = SHRenderHelper.interpolate(caster.rotationPitch, caster.prevRotationPitch);
-            float yaw = SHRenderHelper.interpolate(caster.rotationYaw, caster.prevRotationYaw);
+            float f = Mth.sin(Mth.sqrt(swingProgress) * (float) Math.PI);
+            float pitch = SHRenderHelper.interpolate(caster.xRot, caster.xRotO);
+            float yaw = SHRenderHelper.interpolate(caster.yRot, caster.yRotO);
             pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
             yaw -= (yaw - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
             Point3f p = new Point3f(-0.3F, -0.15F, 0.4F);
@@ -102,9 +102,9 @@ public class RenderSpellWhip extends Render {
             );
          }
 
-         srcX += v.xCoord;
-         srcY += v.yCoord;
-         srcZ += v.zCoord;
+         srcX += v.x;
+         srcY += v.y;
+         srcZ += v.z;
          float pull = 1.0F - SHRenderHelper.interpolate(entity.whipPull, entity.prevWhipPull);
          float stretch = SHRenderHelper.interpolate(entity.stretch, entity.prevStretch);
          if (pull < 1.0F) {

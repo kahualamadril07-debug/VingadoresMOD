@@ -17,7 +17,7 @@ public class DataVarSoundBool extends DataVar<Boolean> {
    }
 
    protected void onValueChanged(Entity entity, Boolean prev, Boolean value, SoundTrigger[] triggers, Modifier[] modifiers) {
-      if (entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && entity instanceof LivingEntity) {
          SoundTrigger trigger = triggers[value ? 0 : 1];
          if (trigger != null) {
             SHHelper.dispatchSound((LivingEntity)entity, trigger, modifiers);

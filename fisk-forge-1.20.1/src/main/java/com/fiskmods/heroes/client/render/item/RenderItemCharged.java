@@ -54,7 +54,7 @@ public class RenderItemCharged implements IItemRenderer {
 
          GL11.glPopMatrix();
       } else {
-         renderItem.renderItemIntoGUI(mc.fontRendererObj, mc.getTextureManager(), item, 0, 0, true);
+         renderItem.renderItemIntoGUI(mc.font, mc.getTextureManager(), item, 0, 0, true);
       }
 
       if (type == ItemRenderType.INVENTORY && this.chargeType.handleRenderType(item)) {

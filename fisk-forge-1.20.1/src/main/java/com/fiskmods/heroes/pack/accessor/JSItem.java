@@ -66,7 +66,7 @@ public class JSItem {
 
    @Accessor.Desc("Gets the display name of this item.")
    public String displayName() {
-      return this.stack.getDisplayName();
+      return this.stack.getHoverName();
    }
 
    @Accessor.Desc("Checks if this item has an added Attack Damage value greater than 0.")
@@ -100,12 +100,12 @@ public class JSItem {
 
    @Accessor.Desc("Checks if this item has been renamed in an anvil.")
    public boolean isRenamed() {
-      return this.stack.hasDisplayName();
+      return this.stack.hasCustomHoverName();
    }
 
    @Accessor.Desc("Checks if this item has any enchantments.")
    public boolean isEnchanted() {
-      return this.stack.isItemEnchanted();
+      return this.stack.isEnchanted();
    }
 
    @Accessor.ParamNames("id")

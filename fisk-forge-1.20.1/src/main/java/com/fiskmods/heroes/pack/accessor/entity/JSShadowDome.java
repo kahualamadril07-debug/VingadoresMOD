@@ -63,9 +63,9 @@ public class JSShadowDome extends JSEntityGeneric {
    public List<JSEntity> getContainedEntities() {
       float r = this.entity.getRadius();
       AABB aabb = this.entity.boundingBox.expand(r - 0.5F, r - 0.5F, r - 0.5F);
-      List<Entity> list = this.entity.worldObj.getEntitiesWithinAABBExcludingEntity(this.entity, aabb);
+      List<Entity> list = this.entity.level.getEntities(this.entity, aabb);
       return !list.isEmpty()
-         ? list.stream().filter(t -> t.getDistanceSqToEntity(this.entity) < r * r).map(JSEntity::wrap).collect(Collectors.toList())
+         ? list.stream().filter(t -> t.distanceToSqr(this.entity) < r * r).map(JSEntity::wrap).collect(Collectors.toList())
          : Collections.emptyList();
    }
 

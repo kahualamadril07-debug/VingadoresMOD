@@ -32,7 +32,7 @@ public class ActivationCharged extends ActivationSlowed {
       if (this.canUse(player, stack, weapon) && (!this.releaseImmediately || count != 1)) {
          count = this.getMaxItemUseDuration(stack, weapon) - count;
          Vars.WEAPON_ANIMATION_TIMER.set(player, Math.min((float)count / this.maxTime, 1.0F));
-         if (player.worldObj.isRemote) {
+         if (player.level.isClientSide) {
             if (count == this.maxTime) {
                weapon.dispatchSoundAtEntity(player, SoundTrigger.CHARGED);
             } else if (count == 0) {
@@ -52,7 +52,7 @@ public class ActivationCharged extends ActivationSlowed {
          f = Math.min((f * f + f * 2.0F) / 3.0F, 1.0F);
          weapon.shoot(player, stack, f);
          ICooldownWeapon.setRecoil(player, stack);
-      } else if (!player.worldObj.isRemote) {
+      } else if (!player.level.isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.STOP);
       }
 
@@ -60,7 +60,7 @@ public class ActivationCharged extends ActivationSlowed {
    }
 
    @Override
-   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && (!(entity instanceof Player) || !((Player)entity).isUsingItem())) {
          Vars.WEAPON_ANIMATION_TIMER.set(entity, 0.0F);
       }

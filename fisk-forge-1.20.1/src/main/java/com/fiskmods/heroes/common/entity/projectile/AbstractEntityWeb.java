@@ -28,17 +28,17 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
 
    public AbstractEntityWeb(Level world) {
       super(world);
-      this.setSize(0.3F, 0.3F);
+      this.refreshDimensions(0.3F, 0.3F);
    }
 
    public AbstractEntityWeb(Level world, double x, double y, double z) {
       super(world, x, y, z);
-      this.setSize(0.3F, 0.3F);
+      this.refreshDimensions(0.3F, 0.3F);
    }
 
    public AbstractEntityWeb(Level world, LivingEntity shooter, DamageProfile profile, int side) {
       super(world, shooter);
-      this.setSize(0.3F, 0.3F);
+      this.refreshDimensions(0.3F, 0.3F);
       this.damageProfile = profile;
       this.shootSide = side;
       this.shootFrom(shooter, 1.0F);
@@ -53,31 +53,31 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    protected void shootFrom(Entity shooter, float velocity) {
       if (this.shootSide != -1) {
          if (this.velocityInitialized) {
-            Random rand = new Random(this.getEntityId());
+            Random rand = new Random(this.getId());
             rand.setSeed(rand.nextLong());
             float f = this.getStrayFactor() * 8.0F;
             float dyaw = (0.5F - rand.nextFloat()) * f;
             float dpitch = (0.5F - rand.nextFloat()) * f;
             this.setRotation(this.shootYaw + dyaw, this.shootPitch + dpitch);
-            this.motionX = -Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI)
-               * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-            this.motionZ = Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI)
-               * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-            this.motionY = -Mth.sin(this.rotationPitch / 180.0F * (float) Math.PI);
+            this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
+               * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+            this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
+               * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+            this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
             this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, velocity * this.getVelocityFactor(), 0.0F);
-         } else if (!shooter.worldObj.isRemote) {
+         } else if (!shooter.level.isClientSide) {
             float f = (this.shootSide == 0 ? 1 : -1) * 0.17F;
-            this.setLocationAndAngles(
+            this.moveTo(
                shooter.posX,
                shooter.boundingBox.minY + shooter.height * 0.8F,
                shooter.posZ,
-               this.shootYaw = shooter.rotationYaw,
-               this.shootPitch = shooter.rotationPitch
+               this.shootYaw = shooter.yRot,
+               this.shootPitch = shooter.xRot
             );
-            this.posX = this.posX - Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI) * f;
+            this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * f;
             this.posY -= 0.1;
-            this.posZ = this.posZ - Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI) * f;
-            this.setPosition(this.posX, this.posY, this.posZ);
+            this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * f;
+            this.setPos(this.posX, this.posY, this.posZ);
             this.yOffset = 0.0F;
          }
       }
@@ -108,37 +108,37 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (!this.velocityInitialized) {
          this.velocityInitialized = true;
          this.shootFrom(this.getShooter(), 1.0F);
-         this.rotationYaw = this.rotationPitch = 0.0F;
+         this.yRot = this.xRot = 0.0F;
       }
 
-      super.onUpdate();
+      super.tick();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.isInGround() && this.grappleTimer < 1.0F) {
          this.grappleTimer = Math.min(this.grappleTimer + 0.5F, 1.0F);
       }
 
       if (this.ticksExisted > this.getLifespan()) {
-         this.setDead();
+         this.discard();
       }
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
@@ -159,7 +159,7 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    protected void onImpactBlock(MovingObjectPosition mop) {
       super.onImpactBlock(mop);
       ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-      Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
+      Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
       this.blockSide = mop.sideHit;
       if (dir.offsetX != 0) {
          this.posX = mop.blockX + (dir.offsetX > 0 ? block.getBlockBoundsMaxX() : block.getBlockBoundsMinX()) + dir.offsetX * this.width / 2.0F;
@@ -185,14 +185,14 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
             if (this.damageProfile
                .apply(mop.entityHit, this.getShooter(), (DamageSource & IExtendedDamage)this.getDamageSource(mop.entityHit), dmg, false)) {
                if (this.canTargetEntity(mop.entityHit)) {
-                  this.setDead();
+                  this.discard();
                }
-            } else if (mop.entityHit.isEntityAlive()) {
+            } else if (mop.entityHit.isAlive()) {
                this.motionX *= -0.1;
                this.motionY *= -0.1;
                this.motionZ *= -0.1;
-               this.rotationYaw += 180.0F;
-               this.prevRotationYaw += 180.0F;
+               this.yRot += 180.0F;
+               this.yRotO += 180.0F;
                this.ticksInAir = 0;
             }
          }

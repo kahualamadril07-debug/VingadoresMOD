@@ -33,29 +33,29 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
       return 1.5F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.radius = nbt.getFloat("Radius");
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setFloat("Radius", this.radius);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putFloat("Radius", this.radius);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 1200) {
-         this.setDead();
+         this.discard();
       }
 
-      if (this.worldObj.isRemote) {
+      if (this.level.isClientSide) {
          float spread = 0.15F;
 
          for (int i = 0; i < 5; i++) {
@@ -73,21 +73,21 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!this.worldObj.isRemote) {
-         if (SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+      if (!this.level.isClientSide) {
+         if (SHHelper.shouldIgnoreCollision(this.level, mop)) {
             return;
          }
 
          if (mop.entityHit != null && mop.hitVec != null) {
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
          }
 
          FreezeExplosion.create(
-            this.worldObj, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, this.radius, true, true
+            this.level, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, this.radius, true, true
          );
-         this.setDead();
+         this.discard();
       }
    }
 }

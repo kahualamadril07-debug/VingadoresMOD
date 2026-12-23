@@ -38,11 +38,11 @@ public class FTProjectileBeam implements FTProjectile, FTProjectileBeamType {
 
    @Override
    public void shoot(LivingEntity entity, FiskTagWeapon weapon, ProjectileEntry e, Vec3 src, Vec3 dir, float charge) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          Vec3 dst = Vectors.add(src, Vectors.multiply(dir, this.range));
          ProjectileRay ray = ProjectileRay.castTowards(entity, src, dst, this.speed, 0.0, this.hitRadius);
          ProjectileBehavior behavior = new ProjectileBehaviorFT(weapon, e, entity, charge);
-         ProjectileSimulator.get(entity.worldObj)
+         ProjectileSimulator.get(entity.level)
             .add(ray.setTrailLength(this.trailLength).setPiercing(this.piercing), behavior, ProjectileRenderType.FISKTAG_LASER);
       }
    }
@@ -51,7 +51,7 @@ public class FTProjectileBeam implements FTProjectile, FTProjectileBeamType {
    public void shoot(Entity entity, FiskTagWeapon weapon, ProjectileEntry e, Vec3 src, Vec3 dir, ProjectileBehaviorFT behavior) {
       Vec3 dst = Vectors.add(src, Vectors.multiply(dir, this.range));
       ProjectileRay ray = ProjectileRay.castTowards(entity, src, dst, this.speed, 0.0, this.hitRadius);
-      ProjectileSimulator.get(entity.worldObj)
+      ProjectileSimulator.get(entity.level)
          .add(ray.setTrailLength(this.trailLength).setPiercing(this.piercing), behavior, ProjectileRenderType.FISKTAG_LASER_UNANCHORED);
    }
 
@@ -70,7 +70,7 @@ public class FTProjectileBeam implements FTProjectile, FTProjectileBeamType {
          return false;
       }
 
-      if (!entity.worldObj.isRemote && FTHelper.isGameInProgress(entity.worldObj)) {
+      if (!entity.level.isClientSide && FTHelper.isGameInProgress(entity.level)) {
          int damage = Math.round(10 * weapon.calculateDamage(behavior));
          FTNetworkManager.wrapper.sendToDimension(new MessageLaserImpact(projectile.ray.getShooter(), hitVec, direction, damage), entity.dimension);
       }
@@ -94,7 +94,7 @@ public class FTProjectileBeam implements FTProjectile, FTProjectileBeamType {
          return false;
       }
 
-      if (!world.isRemote && FTHelper.isGameInProgress(world)) {
+      if (!world.isClientSide && FTHelper.isGameInProgress(world)) {
          int damage = Math.round(10 * weapon.calculateDamage(behavior));
          FTNetworkManager.wrapper
             .sendToDimension(new MessageLaserImpact(projectile.ray.getShooter(), hitVec, direction, damage), world.provider.dimensionId);
@@ -114,8 +114,8 @@ public class FTProjectileBeam implements FTProjectile, FTProjectileBeamType {
       Vec3 direction
    ) {
       this.impact.handleBlockCollision(projectile, weapon, e, behavior, world, target, direction);
-      if (!world.isRemote && FTHelper.isGameInProgress(world)) {
-         Block block = world.getBlock(target.blockPos.x, target.blockPos.y, target.blockPos.z);
+      if (!world.isClientSide && FTHelper.isGameInProgress(world)) {
+         Block block = world.getBlockState(target.blockPos.x, target.blockPos.y, target.blockPos.z);
          if (block == FTBlocks.barrier) {
             return;
          }

@@ -42,7 +42,7 @@ public class RenderCreetle extends RenderLiving {
    protected void renderEquippedItems(LivingEntity entity, float partialTicks) {
       GL11.glColor3f(1.0F, 1.0F, 1.0F);
       super.renderEquippedItems(entity, partialTicks);
-      ItemStack held = entity.getHeldItem();
+      ItemStack held = entity.getMainHandItem();
       if (held != null && held.getItem() != null) {
          Item item = held.getItem();
          GL11.glPushMatrix();
@@ -50,7 +50,7 @@ public class RenderCreetle extends RenderLiving {
          this.creetleModel.legR3.postRender(0.0625F);
          IItemRenderer customRenderer = MinecraftForgeClient.getItemRenderer(held, ItemRenderType.EQUIPPED);
          boolean is3D = customRenderer != null && customRenderer.shouldUseRenderHelper(ItemRenderType.EQUIPPED, held, ItemRendererHelper.BLOCK_3D);
-         if (!(item instanceof BlockItem) || !is3D && !RenderBlocks.renderItemIn3d(Block.getBlockFromItem(item).getRenderType())) {
+         if (!(item instanceof BlockItem) || !is3D && !RenderBlocks.renderItemIn3d(Block.getBlockFromItem(item).getRenderShape())) {
             if (item == Items.bow) {
                float f1 = 0.625F;
                GL11.glTranslatef(0.0F, 0.125F, 0.3125F);

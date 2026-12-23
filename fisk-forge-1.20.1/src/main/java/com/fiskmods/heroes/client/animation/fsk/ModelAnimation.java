@@ -28,12 +28,12 @@ public class ModelAnimation {
       this.animation.prime(data);
       if (entity != null) {
          Vec3 motion = SHClientUtils.getMotion(entity);
-         this.animation.set(0, motion.xCoord);
-         this.animation.set(1, motion.yCoord);
-         this.animation.set(2, motion.zCoord);
+         this.animation.set(0, motion.x);
+         this.animation.set(1, motion.y);
+         this.animation.set(2, motion.z);
          this.animation.set(8, entity.ticksExisted + ClientRenderHandler.renderTick);
-         this.animation.set(10, SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw));
-         this.animation.set(11, SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch));
+         this.animation.set(10, SHRenderHelper.interpolate(entity.yRot, entity.yRotO));
+         this.animation.set(11, SHRenderHelper.interpolate(entity.xRot, entity.xRotO));
       } else {
          this.animation.set(0, 0.0);
          this.animation.set(1, 0.0);
@@ -45,10 +45,10 @@ public class ModelAnimation {
 
       if (entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
-         Vec3 look = living.getLook(ClientRenderHandler.renderTick);
-         this.animation.set(3, look.xCoord);
-         this.animation.set(4, look.yCoord);
-         this.animation.set(5, look.zCoord);
+         Vec3 look = living.getViewVector(ClientRenderHandler.renderTick);
+         this.animation.set(3, look.x);
+         this.animation.set(4, look.y);
+         this.animation.set(5, look.z);
          this.animation.set(6, living.limbSwing - living.limbSwingAmount * (1.0F - ClientRenderHandler.renderTick));
          this.animation.set(7, SHRenderHelper.interpolate(living.limbSwingAmount, living.prevLimbSwingAmount));
          this.animation.set(9, SHRenderHelper.interpolate(living.renderYawOffset, living.prevRenderYawOffset));

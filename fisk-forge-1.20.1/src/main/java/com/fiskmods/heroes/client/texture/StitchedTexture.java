@@ -24,7 +24,7 @@ public class StitchedTexture extends SimpleTexture {
       this.transforms = transforms;
    }
 
-   public void loadTexture(IResourceManager manager) throws IOException {
+   public void loadTexture(ResourceManager manager) throws IOException {
       this.deleteGlTexture();
       BufferedImage image = TextureHelper.readImage(manager, this.textureLocation);
 

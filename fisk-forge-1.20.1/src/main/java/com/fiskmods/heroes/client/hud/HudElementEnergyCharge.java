@@ -32,7 +32,7 @@ public class HudElementEnergyCharge extends HudElement {
             GL11.glColor4f(0.0F, 0.0F, 0.0F, f1 * 0.1F);
             this.drawTexturedModalRect(x, y, 0, 0, w, h);
             SHRenderHelper.setGlColor(AbstractRenderPropColor.get(iter, this.mc.thePlayer, RenderPropEnergyManip.class, SHRenderHelper.RED), f1 * 0.7F);
-            this.drawTexturedModalRect(x + 1, y + 1, 0, 0, Mth.ceiling_double_int(f * (w - 2)), h - 2);
+            this.drawTexturedModalRect(x + 1, y + 1, 0, 0, Mth.ceil(f * (w - 2)), h - 2);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             GL11.glEnable(3553);
             this.finishAlpha();

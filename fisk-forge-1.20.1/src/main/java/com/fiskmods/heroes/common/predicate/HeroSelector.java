@@ -51,25 +51,25 @@ public class HeroSelector {
 
    public HeroSelector(CompoundTag compound) {
       this.minTier = Math.max(compound.getByte("MinTier"), 1);
-      this.maxTier = compound.hasKey("MaxTier", 99) ? Math.min(compound.getByte("MaxTier"), 10) : 10;
-      if (compound.hasKey("Domain", 10)) {
-         CompoundTag tag = compound.getCompoundTag("Domain");
+      this.maxTier = compound.contains("MaxTier", 99) ? Math.min(compound.getByte("MaxTier"), 10) : 10;
+      if (compound.contains("Domain", 10)) {
+         CompoundTag tag = compound.getCompound("Domain");
          this.domainWlist = readNBTList(tag, "Whitelist");
          this.domainBlist = readNBTList(tag, "Blacklist");
       } else {
          this.domainWlist = this.domainBlist = null;
       }
 
-      if (compound.hasKey("Modifiers", 10)) {
-         CompoundTag tag = compound.getCompoundTag("Modifiers");
+      if (compound.contains("Modifiers", 10)) {
+         CompoundTag tag = compound.getCompound("Modifiers");
          this.modifierWlist = SaveHelper.readNBTList(tag, "Whitelist", Modifier.REGISTRY::getObject);
          this.modifierBlist = SaveHelper.readNBTList(tag, "Blacklist", Modifier.REGISTRY::getObject);
       } else {
          this.modifierWlist = this.modifierBlist = null;
       }
 
-      if (compound.hasKey("Powers", 10)) {
-         CompoundTag tag = compound.getCompoundTag("Powers");
+      if (compound.contains("Powers", 10)) {
+         CompoundTag tag = compound.getCompound("Powers");
          this.powerWlist = SaveHelper.readNBTList(tag, "Whitelist", PowerRegistry::get);
          this.powerBlist = SaveHelper.readNBTList(tag, "Blacklist", PowerRegistry::get);
       } else {
@@ -79,11 +79,11 @@ public class HeroSelector {
 
    public static List<String> readNBTList(CompoundTag compound, String name) {
       List<String> list = null;
-      if (compound.hasKey(name, 9)) {
-         ListTag tagList = compound.getTagList(name, 8);
+      if (compound.contains(name, 9)) {
+         ListTag tagList = compound.getList(name, 8);
          list = new ArrayList<>();
 
-         for (int i = 0; i < tagList.tagCount(); i++) {
+         for (int i = 0; i < tagList.size(); i++) {
             list.add(tagList.getStringTagAt(i));
          }
       }

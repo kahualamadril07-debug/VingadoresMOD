@@ -13,7 +13,7 @@ public class ParticleHolder extends ResourceHolder<JsonParticles> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = JsonParticles.READER.read(manager, new ResourceLocation(this.key));
    }
 }

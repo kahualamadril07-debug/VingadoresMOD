@@ -11,8 +11,8 @@ public class MessageHookEntity extends AbstractMessage<MessageHookEntity> {
    }
 
    private MessageHookEntity(MessageHookEntity.IHookingEntity entity, Entity target) {
-      this.id = ((Entity)entity).getEntityId();
-      this.targetId = target != null ? target.getEntityId() : -1;
+      this.id = ((Entity)entity).getId();
+      this.targetId = target != null ? target.getId() : -1;
    }
 
    public void fromBytes(ByteBuf buf) {
@@ -37,7 +37,7 @@ public class MessageHookEntity extends AbstractMessage<MessageHookEntity> {
       void hook(Entity var1);
 
       default void hookWithNotify(Entity entity) {
-         if (!((Entity)this).worldObj.isRemote) {
+         if (!((Entity)this).level.isClientSide) {
             this.hook(entity);
             SHNetworkManager.wrapper.sendToDimension(new MessageHookEntity(this, entity), ((Entity)this).dimension);
          }

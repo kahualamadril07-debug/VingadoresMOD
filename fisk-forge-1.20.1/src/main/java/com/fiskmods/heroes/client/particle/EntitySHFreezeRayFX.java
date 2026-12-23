@@ -20,9 +20,9 @@ public class EntitySHFreezeRayFX extends EntityFX {
       this.particleMaxAge = 3;
       this.noClip = false;
       this.setParticleTextureIndex(7);
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
       if (motionY == 0.0) {
          int divider = 10;
          EntitySHFreezeRayFX entity = new EntitySHFreezeRayFX(
@@ -56,15 +56,15 @@ public class EntitySHFreezeRayFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (this.particleAge++ >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.motionX *= 0.96F;
       this.motionY *= 0.96F;
       this.motionZ *= 0.96F;

@@ -23,8 +23,8 @@ public class Mesh extends JSObject<Mesh, IMesh> {
       return res.lengthSegs;
    }
 
-   public static IMesh read(IResourceManager manager, ResourceLocation location) throws IOException {
-      if (location.getResourcePath().endsWith(".mesh.json")) {
+   public static IMesh read(ResourceManager manager, ResourceLocation location) throws IOException {
+      if (location.getPath().endsWith(".mesh.json")) {
          String s = location.toString();
          return JsonMesh.READER.read(manager, new ResourceLocation(s.substring(0, s.length() - 5))).get();
       } else {

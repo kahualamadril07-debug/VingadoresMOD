@@ -24,11 +24,11 @@ public class BlockSuitDatabase extends Block implements EntityBlock {
       super(Material.iron);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       ItemStack stack;
-      if (world.isRemote && player.canPlayerEdit(x, y, z, side, stack = player.getHeldItem())) {
+      if (world.isClientSide && player.mayBuild(x, y, z, side, stack = player.getMainHandItem())) {
          player.openGui("fiskheroes", stack != null && stack.getItem() == ModItems.suitDrive ? 10 : 9, world, x, y, z);
-         BlockEntity tile = world.getTileEntity(x, y, z);
+         BlockEntity tile = world.getBlockEntity(x, y, z);
          if (tile instanceof TileEntitySuitDatabase) {
             ((TileEntitySuitDatabase)tile).sendToServer(buf -> buf.writeBoolean(true));
          }

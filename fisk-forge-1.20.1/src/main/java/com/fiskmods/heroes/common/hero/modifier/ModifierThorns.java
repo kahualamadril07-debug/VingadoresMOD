@@ -25,7 +25,7 @@ public class ModifierThorns extends Modifier {
          profile.apply(
             attacker, entity, ModDamageSources.THORNS.apply(entity), Math.max(originalAmount * entry.get(PowerProperty.FACTOR), 1.0F) / profile.damage(), false
          );
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             entry.dispatchSoundAtEntity(attacker, SoundTrigger.APPLY);
          }
       }

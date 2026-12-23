@@ -68,7 +68,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
       this.health = nbt.getShort("Health") & '\uffff';
       this.maxWidth = nbt.getFloat("MaxWidth");
       this.maxHeight = nbt.getFloat("MaxHeight");
-      if (nbt.hasKey("Team", 99)) {
+      if (nbt.contains("Team", 99)) {
          this.team = ScoreTeam.fromBias(nbt.getByte("Team"));
       } else {
          this.team = null;
@@ -86,24 +86,24 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
       this.maxHeight = buf.readFloat();
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setFloat("x", (float)this.pos.xCoord);
-      nbt.setFloat("y", (float)this.pos.yCoord);
-      nbt.setFloat("z", (float)this.pos.zCoord);
-      nbt.setByte("Facing", (byte)this.facing.ordinal());
-      nbt.setShort("Index", (short)this.index);
-      nbt.setShort("Health", (short)this.health);
-      nbt.setShort("MaxHealth", (short)this.maxHealth);
-      nbt.setFloat("MaxWidth", this.maxWidth);
-      nbt.setFloat("MaxHeight", this.maxHeight);
-      nbt.setByte("Team", (byte)(this.team != null ? this.team.getBias() : 0));
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putFloat("x", (float)this.pos.x);
+      nbt.putFloat("y", (float)this.pos.y);
+      nbt.putFloat("z", (float)this.pos.z);
+      nbt.putByte("Facing", (byte)this.facing.ordinal());
+      nbt.putShort("Index", (short)this.index);
+      nbt.putShort("Health", (short)this.health);
+      nbt.putShort("MaxHealth", (short)this.maxHealth);
+      nbt.putFloat("MaxWidth", this.maxWidth);
+      nbt.putFloat("MaxHeight", this.maxHeight);
+      nbt.putByte("Team", (byte)(this.team != null ? this.team.getBias() : 0));
       return nbt;
    }
 
    public void toBytes(ByteBuf buf) {
-      buf.writeFloat((float)this.pos.xCoord);
-      buf.writeFloat((float)this.pos.yCoord);
-      buf.writeFloat((float)this.pos.zCoord);
+      buf.writeFloat((float)this.pos.x);
+      buf.writeFloat((float)this.pos.y);
+      buf.writeFloat((float)this.pos.z);
       buf.writeByte(this.facing.ordinal());
       buf.writeByte(this.team != null ? this.team.getBias() : 0);
       buf.writeShort(this.index);
@@ -137,7 +137,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
          this.damageFlash--;
       }
 
-      if (this.needsInit && world.isRemote && FTMapData.get(world).getConfig() != null) {
+      if (this.needsInit && world.isClientSide && FTMapData.get(world).getConfig() != null) {
          this.needsInit = false;
       }
 
@@ -145,7 +145,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
          this.calculateBounds(world);
       }
 
-      if (world.isRemote) {
+      if (world.isClientSide) {
          this.getRenderer().update(this);
       } else if (!this.destroyed && this.health <= 0) {
          this.destroyed = true;
@@ -184,7 +184,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
 
    private void calculateBounds(Level world) {
       this.bounds = AABB.getBoundingBox(
-         this.pos.xCoord, this.pos.yCoord, this.pos.zCoord, this.pos.xCoord, this.pos.yCoord, this.pos.zCoord
+         this.pos.x, this.pos.y, this.pos.z, this.pos.x, this.pos.y, this.pos.z
       );
       MovingObjectPosition mop = Raytrace.rayTraceBlocks(world, this.pos, this.pos.addVector(0.0, this.maxHeight, 0.0), 0);
       if (mop != null) {
@@ -234,11 +234,11 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
 
       this.bounds = this.bounds.addCoord(-this.facing.offsetX * 0.2F, 0.0, -this.facing.offsetZ * 0.2F);
       if (this.facing.offsetZ != 0) {
-         this.pos.xCoord = (this.bounds.maxX + this.bounds.minX) / 2.0;
+         this.pos.x = (this.bounds.maxX + this.bounds.minX) / 2.0;
       }
 
       if (this.facing.offsetX != 0) {
-         this.pos.zCoord = (this.bounds.maxZ + this.bounds.minZ) / 2.0;
+         this.pos.z = (this.bounds.maxZ + this.bounds.minZ) / 2.0;
       }
    }
 
@@ -283,13 +283,13 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
       return false;
    }
 
-   public double getDistanceSqToEntity(Entity entity) {
-      return this.pos.squareDistanceTo(entity.posX, entity.posY, entity.posZ);
+   public double distanceToSqr(Entity entity) {
+      return this.pos.distanceToSqr(entity.posX, entity.posY, entity.posZ);
    }
 
    public void damage(Entity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon, int damage) {
-      if (!attacker.worldObj.isRemote && this.timer > 0.5F) {
-         int i = Mth.clamp_int(Math.min(this.health, this.maxHealth) - damage, 0, this.maxHealth);
+      if (!attacker.level.isClientSide && this.timer > 0.5F) {
+         int i = Mth.clamp(Math.min(this.health, this.maxHealth) - damage, 0, this.maxHealth);
          if (this.health != i) {
             this.health = i;
             FTNetworkManager.wrapper.sendToDimension(new MessageShieldBarrier.SyncHealth(this.index, this.health), attacker.dimension);

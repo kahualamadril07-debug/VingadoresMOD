@@ -16,7 +16,7 @@ public class InteractionBatfish extends Interaction {
    @Override
    public boolean listen(Player sender, Player clientPlayer, InteractionInfo info, Side side) {
       if (info.type == InteractionType.RIGHT_CLICK_BLOCK) {
-         BlockEntity tile = sender.worldObj.getTileEntity(info.x, info.y, info.z);
+         BlockEntity tile = sender.level.getBlockEntity(info.x, info.y, info.z);
          if (tile instanceof TileEntitySign) {
             TileEntitySign sign = (TileEntitySign)tile;
 
@@ -34,7 +34,7 @@ public class InteractionBatfish extends Interaction {
    @Override
    public void receive(Player sender, Player clientPlayer, InteractionInfo info, Side side) {
       if (side.isServer()) {
-         BlockEntity tile = sender.worldObj.getTileEntity(info.x, info.y, info.z);
+         BlockEntity tile = sender.level.getBlockEntity(info.x, info.y, info.z);
          if (tile instanceof TileEntitySign) {
             TileEntitySign sign = (TileEntitySign)tile;
 
@@ -46,7 +46,7 @@ public class InteractionBatfish extends Interaction {
             }
          }
 
-         sender.worldObj.playSoundEffect(info.x + 0.5, info.y + 0.5, info.z + 0.5, SHSounds.RANDOM_BATFISH.toString(), 1.0F, 1.0F);
+         sender.level.playSound(info.x + 0.5, info.y + 0.5, info.z + 0.5, SHSounds.RANDOM_BATFISH.toString(), 1.0F, 1.0F);
       }
    }
 

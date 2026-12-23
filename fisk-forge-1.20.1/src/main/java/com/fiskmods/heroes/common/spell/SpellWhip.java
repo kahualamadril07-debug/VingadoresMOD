@@ -34,13 +34,13 @@ public class SpellWhip extends Spell {
 
    @Override
    public void onTrigger(LivingEntity caster) {
-      if (!caster.worldObj.isRemote) {
-         caster.worldObj
+      if (!caster.level.isClientSide) {
+         caster.level
             .loadedEntityList
             .stream()
             .filter(t -> t instanceof EntitySpellWhip && ((EntitySpellWhip)t).casterEntity == caster)
-            .forEach(t -> ((Entity)t).setDead());
-         caster.worldObj.spawnEntityInWorld(new EntitySpellWhip(caster.worldObj, caster, this.whipDamage));
+            .forEach(t -> ((Entity)t).discard());
+         caster.level.addFreshEntity(new EntitySpellWhip(caster.level, caster, this.whipDamage));
       }
    }
 

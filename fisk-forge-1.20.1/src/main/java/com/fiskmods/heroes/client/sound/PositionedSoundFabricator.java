@@ -19,9 +19,9 @@ public class PositionedSoundFabricator extends MovingSound {
 
    public void update() {
       if (!this.tileentity.isInvalid() && !(this.tileentity.warmup < 1.0E-4)) {
-         this.xPosF = this.tileentity.xCoord;
-         this.yPosF = this.tileentity.yCoord;
-         this.zPosF = this.tileentity.zCoord;
+         this.xPosF = this.tileentity.x;
+         this.yPosF = this.tileentity.y;
+         this.zPosF = this.tileentity.z;
          this.volume = 0.3F * this.tileentity.warmup;
          this.pitch = TickrateHandler.clientTickrate / 20.0F;
       } else {

@@ -26,8 +26,8 @@ public class EntityExplPufferfArrow extends EntityPufferfishArrow {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.update();
    }
 
@@ -41,27 +41,27 @@ public class EntityExplPufferfArrow extends EntityPufferfishArrow {
       if (this.ticksInGround == 1) {
          this.playSound(SHSounds.ENTITY_ARROW_PUFFERFISH_PRIMED.toString(), 1.0F, 1.0F);
       } else if (this.ticksInGround > this.fuse) {
-         if (!this.worldObj.isRemote) {
-            this.worldObj.createExplosion(this.getShooter(), this.posX, this.posY, this.posZ, 1.5F, false);
-            this.setDead();
+         if (!this.level.isClientSide) {
+            this.level.explode(this.getShooter(), this.posX, this.posY, this.posZ, 1.5F, false);
+            this.discard();
          }
       } else if (this.ticksInGround > 1) {
-         this.worldObj.spawnParticle("smoke", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+         this.level.spawnParticle("smoke", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag compound) {
-      super.readEntityFromNBT(compound);
-      if (compound.hasKey("Fuse", 99)) {
+   public void readAdditionalSaveData(CompoundTag compound) {
+      super.readAdditionalSaveData(compound);
+      if (compound.contains("Fuse", 99)) {
          this.fuse = compound.getShort("Fuse");
       }
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag compound) {
-      super.writeEntityToNBT(compound);
-      compound.setShort("Fuse", (short)this.fuse);
+   public void addAdditionalSaveData(CompoundTag compound) {
+      super.addAdditionalSaveData(compound);
+      compound.putShort("Fuse", (short)this.fuse);
    }
 
    @Override

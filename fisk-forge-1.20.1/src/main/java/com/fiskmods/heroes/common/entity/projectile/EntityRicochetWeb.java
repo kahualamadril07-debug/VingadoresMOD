@@ -34,7 +34,7 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
    }
 
    @Override
-   protected void entityInit() {
+   protected void defineSynchedData() {
       this.dataWatcher.addObject(2, (byte)0);
    }
 
@@ -44,22 +44,22 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
          super.onImpactBlock(mop);
       } else {
          ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-         Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
-         if (block.getMaterial() != Material.air) {
-            block.onEntityCollidedWithBlock(this.worldObj, mop.blockX, mop.blockY, mop.blockZ, this);
+         Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
+         if (block.defaultBlockState() != Material.air) {
+            block.entityInside(this.level, mop.blockX, mop.blockY, mop.blockZ, this);
          }
 
-         if (block.getCollisionBoundingBoxFromPool(this.worldObj, mop.blockX, mop.blockY, mop.blockZ) != null
-            && this.worldObj.isAirBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
+         if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
+            && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
             float f = 0.6F;
             this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
             this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
             this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
             this.arrowShake = 7;
-            if (!this.worldObj.isRemote) {
+            if (!this.level.isClientSide) {
                this.dataWatcher.updateObject(2, (byte)1);
             } else {
                this.doParticles();
@@ -74,7 +74,7 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
    private void doParticles() {
       for (int i = 0; i < 4; i++) {
          EntityFX fx = new EntityDiggingFX(
-            this.worldObj, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.web, 0, 0
+            this.level, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.web, 0, 0
          );
          fx.setRBGColorF(1.0F, 1.0F, 1.0F);
          SHParticlesClient.spawnParticleClient(fx, 24.0);

@@ -16,7 +16,7 @@ public class MessageUpdateEffects extends AbstractMessage<MessageUpdateEffects> 
    }
 
    public MessageUpdateEffects(LivingEntity entity, List<StatusEffect> list) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.activeEffects = list;
    }
 

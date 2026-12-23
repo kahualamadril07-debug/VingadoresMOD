@@ -23,14 +23,14 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
       this.setHasSubtypes(true);
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      String s = super.getUnlocalizedName();
+   public String getDescriptionId(ItemStack stack) {
+      String s = super.getDescriptionId();
       int meta = stack.getMetadata();
       if (this.blockInstance == ModBlocks.woodDisplayStand) {
-         return s + "." + RotatedPillarBlock.field_150096_a[Mth.clamp_int(meta, 0, RotatedPillarBlock.field_150096_a.length - 1)];
+         return s + "." + RotatedPillarBlock.field_150096_a[Mth.clamp(meta, 0, RotatedPillarBlock.field_150096_a.length - 1)];
       } else if (meta != 16 && this.blockInstance != ModBlocks.glassDisplayStand) {
          int i = ItemDye.dyeColorNames.length - 1;
-         return s + "." + ItemDye.dyeColorNames[Mth.clamp_int(i - meta, 0, i)];
+         return s + "." + ItemDye.dyeColorNames[Mth.clamp(i - meta, 0, i)];
       } else {
          return s;
       }
@@ -38,14 +38,14 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
 
    public String getItemStackDisplayName(ItemStack stack) {
       if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().hasKey("Username", 10)) {
+         if (stack.getTagCompound().contains("Username", 10)) {
             return Language.translateToLocalFormatted(
-               super.getUnlocalizedName() + ".player.name", new Object[]{NBTUtil.readGameProfileFromNBT(stack.getTagCompound().getCompoundTag("Username")).getName()}
+               super.getDescriptionId() + ".player.name", new Object[]{NBTUtil.readGameProfileFromNBT(stack.getTagCompound().getCompound("Username")).getName()}
             );
          }
 
-         if (stack.getTagCompound().hasKey("Username", 8)) {
-            return Language.translateToLocalFormatted(super.getUnlocalizedName() + ".player.name", new Object[]{stack.getTagCompound().getString("Username")});
+         if (stack.getTagCompound().contains("Username", 8)) {
+            return Language.translateToLocalFormatted(super.getDescriptionId() + ".player.name", new Object[]{stack.getTagCompound().getString("Username")});
          }
       }
 
@@ -63,7 +63,7 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return super.getUnlocalizedName();
+      return super.getDescriptionId();
    }
 
    public void registerIcons(IIconRegister iconRegister) {

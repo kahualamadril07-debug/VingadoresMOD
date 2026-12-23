@@ -19,14 +19,14 @@ public class ModifierArrowCatching extends Modifier {
 
    @Override
    public boolean canTakeDamage(LivingEntity entity, LivingEntity attacker, Hero hero, ModifierEntry entry, DamageSource source, float amount) {
-      ItemStack heldItem = entity.getHeldItem();
+      ItemStack heldItem = entity.getMainHandItem();
       Entity projectile = source.getSourceOfDamage();
       if (projectile instanceof AbstractArrow
          && !(projectile instanceof EntityProjectile)
          && heldItem == null
          && FiskServerUtils.isEntityLookingAt(entity, projectile)
          && this.canCatchArrow(entity, projectile)) {
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             entry.dispatchSoundAtEntity(entity, SoundTrigger.CATCH);
          }
 
@@ -44,10 +44,10 @@ public class ModifierArrowCatching extends Modifier {
       ItemStack arrowItem = new ItemStack(Items.arrow);
       if (arrowItem != null) {
          arrowItem.stackSize = 1;
-         entity.setCurrentItemOrArmor(0, arrowItem);
+         entity.setItemSlot(0, arrowItem);
       }
 
-      projectile.setDead();
+      projectile.discard();
       return true;
    }
 }

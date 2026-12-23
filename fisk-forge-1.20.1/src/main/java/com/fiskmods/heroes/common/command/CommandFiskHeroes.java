@@ -79,16 +79,16 @@ public class CommandFiskHeroes extends CommandSH {
                         notifyOperators(sender, this, "commands.fiskheroes.reload.success", new Object[]{i});
                      } else {
                         notifyOperators(sender, this, "commands.fiskheroes.reload.success.error", new Object[]{i, HeroPackEngine.getWarnings().size()});
-                        HeroPackEngine.logWarnings(sender::addChatMessage, set.contains(CommandFiskHeroes.ReloadArgument.DEBUG), true);
+                        HeroPackEngine.logWarnings(sender::sendSystemMessage, set.contains(CommandFiskHeroes.ReloadArgument.DEBUG), true);
                      }
                   } catch (HeroPackException e) {
-                     ex.logError(sender::addChatMessage);
+                     ex.logError(sender::sendSystemMessage);
                      ex.printStackTrace();
                   }
 
                   if (!HeroPackEngine.getMissingMarketplacePacks().isEmpty()) {
                      if (MinecraftServer.getServer().isDedicatedServer()) {
-                        BiConsumer<IChatComponent, EnumChatFormatting> warn = (c, color) -> sender.addChatMessage(
+                        BiConsumer<IChatComponent, EnumChatFormatting> warn = (c, color) -> sender.sendSystemMessage(
                            c.setChatStyle(c.getChatStyle().setColor(color))
                         );
 
@@ -166,8 +166,8 @@ public class CommandFiskHeroes extends CommandSH {
                   int x = sender.getCommandSenderPosition().posX;
                   int z = sender.getCommandSenderPosition().posZ;
                   if (!arg.equals("locate") && args.length == 5) {
-                     x = Mth.floor_double(clamp_coord(sender, x, args[3]));
-                     z = Mth.floor_double(clamp_coord(sender, z, args[4]));
+                     x = Mth.floor(clamp_coord(sender, x, args[3]));
+                     z = Mth.floor(clamp_coord(sender, z, args[4]));
                   }
 
                   if (type == null && !targetAll) {
@@ -176,7 +176,7 @@ public class CommandFiskHeroes extends CommandSH {
 
                   Level world = sender.getEntityWorld();
                   if (arg.equals("locate")) {
-                     LevelData info = world.getWorldInfo();
+                     LevelData info = world.getLevelData();
                      if (info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled() && world.provider.isSurfaceWorld()) {
                         int range = Integer.MAX_VALUE;
                         if (args.length == 4) {
@@ -191,7 +191,7 @@ public class CommandFiskHeroes extends CommandSH {
                   }
 
                   if (arg.equals("generate")) {
-                     if (!world.blockExists(x, 64, z)) {
+                     if (!world.hasChunkAt(x, 64, z)) {
                         throw new CommandException("commands.fiskheroes.structure.generate.outOfWorld", new Object[]{arg});
                      }
 
@@ -229,14 +229,14 @@ public class CommandFiskHeroes extends CommandSH {
                         }
                      }
 
-                     notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.all", new Object[]{player.getCommandSenderName()});
+                     notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.all", new Object[]{player.getName()});
                      return;
                   }
 
                   FabricatorData.NodeEntry e = node.get(player);
                   if (give == e.isUnlocked()) {
                      throw new CommandException(
-                        "commands.fiskheroes.fabricator." + (give ? "alreadyHave" : "dontHave"), new Object[]{player.getCommandSenderName(), args[2]}
+                        "commands.fiskheroes.fabricator." + (give ? "alreadyHave" : "dontHave"), new Object[]{player.getName(), args[2]}
                      );
                   }
 
@@ -256,10 +256,10 @@ public class CommandFiskHeroes extends CommandSH {
                   if (node.getSuit() != null) {
                      component = new ChatComponentText(node.getLocalizedName());
                   } else {
-                     component = node.getDisplayName();
+                     component = node.getHoverName();
                   }
 
-                  notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.one", new Object[]{component, player.getCommandSenderName()});
+                  notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.one", new Object[]{component, player.getName()});
                   return;
                }
             }
@@ -441,11 +441,11 @@ public class CommandFiskHeroes extends CommandSH {
             key.getChatStyle().setColor(EnumChatFormatting.GREEN);
             value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
             message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
-            sender.addChatMessage(message);
+            sender.sendSystemMessage(message);
          } else {
             IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.rules.print.header", new Object[0]);
             message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
-            sender.addChatMessage(message);
+            sender.sendSystemMessage(message);
             List<Rule> rules = Lists.newArrayList(Rule.REGISTRY);
             rules.sort((o1, o2) -> o1.delegate.name().compareTo(o2.delegate.name()));
 
@@ -456,7 +456,7 @@ public class CommandFiskHeroes extends CommandSH {
                key.getChatStyle().setColor(EnumChatFormatting.GREEN);
                value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
                var10.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
-               sender.addChatMessage(var10);
+               sender.sendSystemMessage(var10);
             }
          }
       }, CommandFiskHeroes.ArgType.RULE),

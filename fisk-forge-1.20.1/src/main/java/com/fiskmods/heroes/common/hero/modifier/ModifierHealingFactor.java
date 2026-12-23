@@ -15,14 +15,14 @@ public class ModifierHealingFactor extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       short s;
       if (phase == Phase.END
          && enabled
          && entity.getHealth() < entity.getMaxHealth()
          && (s = Vars.TIME_SINCE_DAMAGED.get(entity)) >= entry.get(PowerProperty.DELAY)) {
          entity.heal(1.0F);
-         if (!entity.worldObj.isRemote && s == entry.get(PowerProperty.DELAY)) {
+         if (!entity.level.isClientSide && s == entry.get(PowerProperty.DELAY)) {
             entry.dispatchSoundAtEntity(entity, SoundTrigger.HEAL);
          }
       }

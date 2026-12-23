@@ -79,7 +79,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       this(domain, new ModelBipedMultiLayer());
    }
 
-   public void loadTextures(IResourceManager manager) throws IOException {
+   public void loadTextures(ResourceManager manager) throws IOException {
    }
 
    @Override
@@ -159,7 +159,7 @@ public class HeroRenderer implements ResourceMap.Provider {
       return Collections.EMPTY_LIST;
    }
 
-   public boolean hasEffect(Class type) {
+   public boolean hasFoil(Class type) {
       return false;
    }
 
@@ -236,8 +236,8 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
    }
 
@@ -252,8 +252,8 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
    }
 
@@ -285,11 +285,11 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       this.applyAnimation(
-         entity, entry, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
+         entity, entry, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, motion, look, data)
       );
    }
 
@@ -305,11 +305,11 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       this.applyAnimation(
-         entity, entry, data, t -> t.apply(motion, look, glProxy, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, data)
+         entity, entry, data, t -> t.apply(motion, look, glProxy, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, data)
       );
    }
 
@@ -337,11 +337,11 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       this.applyAnimation(
-         entity, key, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
+         entity, key, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, motion, look, data)
       );
    }
 
@@ -357,11 +357,11 @@ public class HeroRenderer implements ResourceMap.Provider {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       this.applyAnimation(
-         entity, key, data, t -> t.apply(motion, look, glProxy, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, data)
+         entity, key, data, t -> t.apply(motion, look, glProxy, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, data)
       );
    }
 

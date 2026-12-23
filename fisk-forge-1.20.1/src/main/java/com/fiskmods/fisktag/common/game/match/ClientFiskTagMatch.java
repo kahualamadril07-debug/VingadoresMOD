@@ -20,7 +20,7 @@ public class ClientFiskTagMatch extends FiskTagMatch {
    }
 
    @Override
-   public Tag writeToNBT(CompoundTag nbt) {
+   public Tag save(CompoundTag nbt) {
       return null;
    }
 

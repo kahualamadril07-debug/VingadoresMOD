@@ -34,7 +34,7 @@ public class HudElementMessages extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (this.mc.theWorld != null && this.mc.thePlayer != null && !this.mc.isGamePaused()) {
          for (HudElementMessages.MessageSlot slot : this.messages) {
             if (slot.ticksRemaining == 0 || --slot.ticksRemaining == 0) {
@@ -78,18 +78,18 @@ public class HudElementMessages extends HudElement {
                   as[0] = as[0] + String.format("%s%s (1/%d)", EnumChatFormatting.GRAY, EnumChatFormatting.ITALIC, this.messages.size() + 1);
                }
 
-               HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.fontRendererObj, as[0], x, y, -1);
-               HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.fontRendererObj, as[1], x, y + 10, -1);
+               HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.font, as[0], x, y, -1);
+               HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.font, as[1], x, y + 10, -1);
             } else {
                String[] as = this.message.split("\\\\n");
-               float f = 1.0F - Mth.clamp_float((this.ticksRemaining - FiskHeroes.proxy.getRenderTick()) / this.maxTicks, 0.0F, 1.0F);
+               float f = 1.0F - Mth.clamp((this.ticksRemaining - FiskHeroes.proxy.getRenderTick()) / this.maxTicks, 0.0F, 1.0F);
                float opacity = FiskMath.animate(f, 1.0F, 0.0F, 0.2F, 0.2F);
                int y = height / 3;
                GL11.glEnable(3042);
 
                for (int i = 0; i < as.length; i++) {
                   FTRenderHelper.drawScaledCenteredString(
-                     as[i], width / 2, y + i * 16, 16777215 | Math.max(Mth.ceiling_float_int(255.0F * opacity), 4) << 24, i == 0 ? 1.5F : 1.0F
+                     as[i], width / 2, y + i * 16, 16777215 | Math.max(Mth.ceil(255.0F * opacity), 4) << 24, i == 0 ? 1.5F : 1.0F
                   );
                }
 

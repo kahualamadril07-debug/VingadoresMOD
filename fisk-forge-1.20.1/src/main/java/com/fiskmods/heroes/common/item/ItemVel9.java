@@ -21,11 +21,11 @@ public class ItemVel9 extends Item {
    }
 
    public ItemStack onItemUseFinish(ItemStack stack, Level world, Player player) {
-      if (!player.capabilities.isCreativeMode) {
+      if (!player.getAbilities.instabuild) {
          stack.stackSize--;
       }
 
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          StatusEffect effectVel9 = StatusEffect.get(player, StatEffect.VELOCITY_9);
          StatusEffect effectSpeedSickness = StatusEffect.get(player, StatEffect.SPEED_SICKNESS);
          int duration = 6000;
@@ -40,7 +40,7 @@ public class ItemVel9 extends Item {
          StatusEffect.add(player, StatEffect.VELOCITY_9, duration / (amplifier + 1), amplifier);
       }
 
-      if (!player.capabilities.isCreativeMode) {
+      if (!player.getAbilities.instabuild) {
          if (stack.stackSize <= 0) {
             return new ItemStack(Items.glass_bottle);
          }
@@ -70,7 +70,7 @@ public class ItemVel9 extends Item {
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean hasEffect(ItemStack stack, int pass) {
+   public boolean hasFoil(ItemStack stack, int pass) {
       return pass == 0;
    }
 

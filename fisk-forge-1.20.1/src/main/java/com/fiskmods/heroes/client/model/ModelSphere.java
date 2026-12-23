@@ -16,8 +16,8 @@ public class ModelSphere extends ModelBase {
 
          for (int j = 0; j < domeSegs; j++) {
             Vec3 v = Vec3.createVectorHelper(0.0, radius, 0.0);
-            v.rotateAroundX((float)Math.toRadians((float)j / domeSegs * 180.0F));
-            v.rotateAroundY((float)Math.toRadians(f * 360.0F));
+            v.xRot((float)Math.toRadians((float)j / domeSegs * 180.0F));
+            v.yRot((float)Math.toRadians(f * 360.0F));
             verts[i][j] = v;
          }
       }

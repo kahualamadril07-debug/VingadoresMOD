@@ -124,7 +124,7 @@ public class SkyRendererMoon extends IRenderHandler {
       }
 
       Tessellator tessellator = Tessellator.instance;
-      float cycle = WorldProviderMoon.cycle(world.getWorldTime(), partialTicks);
+      float cycle = WorldProviderMoon.cycle(world.getDayTime(), partialTicks);
       float angle = world.getCelestialAngle(partialTicks);
       float w = 30.0F;
       GL11.glPushMatrix();
@@ -204,7 +204,7 @@ public class SkyRendererMoon extends IRenderHandler {
       GL11.glBlendFunc(770, 771);
       GL11.glPopMatrix();
       GL11.glDisable(3553);
-      double d = mc.thePlayer.getPosition(partialTicks).yCoord - (mc.theWorld.getHorizon() * 0.0 + 100.0);
+      double d = mc.thePlayer.getPosition(partialTicks).y - (mc.theWorld.getHorizon() * 0.0 + 100.0);
       GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);
       if (d < 0.0) {
          GL11.glPushMatrix();

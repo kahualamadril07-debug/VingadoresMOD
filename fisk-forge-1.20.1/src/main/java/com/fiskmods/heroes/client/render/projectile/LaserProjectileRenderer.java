@@ -54,7 +54,7 @@ public enum LaserProjectileRenderer implements ProjectileRenderer {
          double trailLength = projectile.ray.getTrailLength();
          Vec3 tail = projectile.ray.getOffsetClientPosition(-trailLength);
          Vec3 head = projectile.ray.getOffsetClientPosition(0.0);
-         double d = tail.squareDistanceTo(head);
+         double d = tail.distanceToSqr(head);
          if (d > 0.0) {
             Entity shooter = projectile.ray.getShooter();
             float fade = (float)projectile.getTrailFade();
@@ -134,10 +134,10 @@ public enum LaserProjectileRenderer implements ProjectileRenderer {
             Vec3 offsets = Vectors.multiply(Vectors.fromPoint(HolderAccess.getOffset(beam, isFirstPerson)), scale / 16.0F);
             Vec3 v;
             if (isFirstPerson) {
-               v = Vec3.createVectorHelper(offsets.xCoord, -offsets.yCoord, -offsets.zCoord);
-               v.rotateAroundX(-((float)Math.toRadians(pitch)));
-               v.rotateAroundY(-((float)Math.toRadians(yaw)));
-               v.yCoord += 0.21F * scale;
+               v = Vec3.createVectorHelper(offsets.x, -offsets.y, -offsets.z);
+               v.xRot(-((float)Math.toRadians(pitch)));
+               v.yRot(-((float)Math.toRadians(yaw)));
+               v.y += 0.21F * scale;
             } else {
                BodyPart anchorPart = data.hasAnchor() ? data.getAnchor() : this.defaultData.getAnchor();
                BodyPart part = HolderAccess.getAnchor(beam);

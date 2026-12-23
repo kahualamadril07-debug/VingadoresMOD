@@ -23,7 +23,7 @@ public class ModifierIntangibility extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = Vars.INTANGIBLE.get(entity);
          if (flag) {
@@ -35,7 +35,7 @@ public class ModifierIntangibility extends Modifier {
          }
 
          SHHelper.incr(Vars.INTANGIBILITY_TIMER, entity, 10.0F, flag);
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             boolean flag1 = hero.isKeyPressed(entity, "INTANGIBILITY");
             Vars.INTANGIBLE.set(entity, flag1).sync();
             if (flag != flag1) {

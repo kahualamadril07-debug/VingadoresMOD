@@ -8,5 +8,5 @@ public interface SchematicIDMap {
 
    void readFromNBT(CompoundTag var1);
 
-   void writeToNBT(CompoundTag var1);
+   void save(CompoundTag var1);
 }

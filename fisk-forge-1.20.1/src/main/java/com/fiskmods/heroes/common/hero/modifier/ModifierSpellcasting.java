@@ -17,15 +17,15 @@ public class ModifierSpellcasting extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
-         if (enabled && (MinecraftServer.getServer() == null || MinecraftServer.getServer().isDedicatedServer() || entity.worldObj.isRemote)) {
-            entry.get(PowerProperty.SPELLS).forEach(Spell::onUpdate);
+         if (enabled && (MinecraftServer.getServer() == null || MinecraftServer.getServer().isDedicatedServer() || entity.level.isClientSide)) {
+            entry.get(PowerProperty.SPELLS).forEach(Spell::tick);
          }
 
          float f = Vars.SPELLCAST_TIMER.get(entity);
          f += (Vars.SPELL_FRACTION.get(entity) - f) / 4.0F;
-         Vars.SPELLCAST_TIMER.set(entity, Mth.clamp_float(f, 0.0F, 1.0F));
+         Vars.SPELLCAST_TIMER.set(entity, Mth.clamp(f, 0.0F, 1.0F));
       }
    }
 }

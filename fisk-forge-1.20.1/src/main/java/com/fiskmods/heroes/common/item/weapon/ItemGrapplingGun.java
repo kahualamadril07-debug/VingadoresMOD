@@ -17,20 +17,20 @@ public class ItemGrapplingGun extends ItemUntextured implements IPunchWeapon {
    }
 
    public boolean onBlockStartBreak(ItemStack itemstack, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode;
+      return player.getAbilities.instabuild;
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
       if (SHHelper.hasPermission(player, "USE_GRAPPLING_GUN") && !Vars.GLIDING.get(player)) {
-         if (!world.isRemote) {
+         if (!world.isClientSide) {
             Entity entity = null;
 
             for (Entity e : world.loadedEntityList) {
                if (e instanceof EntityGrapplingHook && !(e instanceof EntityGrapplingPair)) {
                   EntityGrapplingHook hook = (EntityGrapplingHook)e;
-                  if (hook.isEntityAlive() && hook.getShooter() == player && hook.hookedEntity != null) {
+                  if (hook.isAlive() && hook.getShooter() == player && hook.hookedEntity != null) {
                      entity = new EntityGrapplingPair(world, player, hook.hookedEntity);
-                     hook.setDead();
+                     hook.discard();
                      break;
                   }
                }
@@ -40,7 +40,7 @@ public class ItemGrapplingGun extends ItemUntextured implements IPunchWeapon {
                entity = new EntityGrapplingHook(world, player);
             }
 
-            world.spawnEntityInWorld(entity);
+            world.addFreshEntity(entity);
          }
 
          stack.damageItem(1, player);

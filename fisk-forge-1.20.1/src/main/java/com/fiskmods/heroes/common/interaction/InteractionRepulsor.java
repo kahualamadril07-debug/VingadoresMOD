@@ -58,7 +58,7 @@ public class InteractionRepulsor extends InteractionBase {
          float radius = e.get(PowerProperty.RADIUS) * scale;
          ProjectileRay ray = ProjectileRay.castFrom(sender, range, speed, radius, e.get(PowerProperty.SPREAD));
          ProjectileBehavior behavior = new ProjectileBehaviorDamageProfile(e.get(PowerProperty.DAMAGE_PROFILE), ModDamageSources.REPULSOR);
-         ProjectileSimulator.get(sender.worldObj).add(ray.setTrailLength(3), behavior, ProjectileRenderType.REPULSOR_BLAST);
+         ProjectileSimulator.get(sender.level).add(ray.setTrailLength(3), behavior, ProjectileRenderType.REPULSOR_BLAST);
          e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
       }
    }

@@ -13,7 +13,7 @@ public class MessageSwingOffhand extends AbstractMessage<MessageSwingOffhand> {
    }
 
    public MessageSwingOffhand(Player player) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
    }
 
    public void fromBytes(ByteBuf buf) {

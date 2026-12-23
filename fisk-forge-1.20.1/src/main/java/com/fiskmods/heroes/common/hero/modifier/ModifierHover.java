@@ -16,8 +16,8 @@ public class ModifierHover extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
-      if (phase == Phase.END && enabled && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+      if (phase == Phase.END && enabled && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)
          )
        {
          Vars.HOVERING.set(entity, hero.isKeyPressed(entity, "HOVER")).sync();

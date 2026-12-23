@@ -43,8 +43,8 @@ public class ItemDualOptWeapon extends ItemUntextured implements IDualOptionalIt
       return this.isDual(stack) ? Math.round(i * 1.5F) : i;
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      String s = super.getUnlocalizedName(stack);
+   public String getDescriptionId(ItemStack stack) {
+      String s = super.getDescriptionId(stack);
       return this.isDual(stack) ? s + ".dual" : s;
    }
 
@@ -55,7 +55,7 @@ public class ItemDualOptWeapon extends ItemUntextured implements IDualOptionalIt
    }
 
    public boolean onBlockStartBreak(ItemStack itemstack, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode;
+      return player.getAbilities.instabuild;
    }
 
    @Override
@@ -81,7 +81,7 @@ public class ItemDualOptWeapon extends ItemUntextured implements IDualOptionalIt
       return false;
    }
 
-   public int getItemEnchantability() {
+   public int getEnchantmentValue() {
       return 10;
    }
 
@@ -91,7 +91,7 @@ public class ItemDualOptWeapon extends ItemUntextured implements IDualOptionalIt
    }
 
    public boolean onBlockDestroyed(ItemStack stack, Level world, Block block, int x, int y, int z, LivingEntity entity) {
-      if (block.getBlockHardness(world, x, y, z) != 0.0) {
+      if (block.defaultDestroyTime(world, x, y, z) != 0.0) {
          stack.damageItem(2, entity);
       }
 

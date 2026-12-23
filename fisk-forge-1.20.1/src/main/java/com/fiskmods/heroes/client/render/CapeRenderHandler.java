@@ -77,8 +77,8 @@ public class CapeRenderHandler {
             Mocap.setup((LivingEntity)entity, m, scale, srcX, srcY, srcZ, ClientRenderHandler.renderTick);
             AxisAngle4d a = m.getAngle();
             float bodyAngle = (float)(Math.toDegrees(a.angle) * a.x);
-            bodyAngle = Mth.wrapAngleTo180_float(bodyAngle - 180.0F);
-            angle = Mth.clamp_float(angle - bodyAngle, 0.0F, 160.0F);
+            bodyAngle = Mth.wrapDegrees(bodyAngle - 180.0F);
+            angle = Mth.clamp(angle - bodyAngle, 0.0F, 160.0F);
             angle += Mth.sin(
                SHRenderHelper.interpolate(((LivingEntity)entity).limbSwingAmount, ((LivingEntity)entity).prevLimbSwingAmount) * 10.0F
             );

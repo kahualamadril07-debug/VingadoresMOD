@@ -17,7 +17,7 @@ public class MessageTriggerSpell extends AbstractMessage<MessageTriggerSpell> {
    }
 
    public MessageTriggerSpell(Player player, Spell spell) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.entryId = spell.id();
    }
 
@@ -41,7 +41,7 @@ public class MessageTriggerSpell extends AbstractMessage<MessageTriggerSpell> {
             if (this.context.side.isServer() || spell.shouldSync(caster)) {
                spell.onTrigger(caster);
                if (spell.spellType.canDuplicatesUse) {
-                  for (Object obj : new ArrayList(caster.worldObj.loadedEntityList)) {
+                  for (Object obj : new ArrayList(caster.level.loadedEntityList)) {
                      if (obj instanceof EntitySpellDuplicate) {
                         EntitySpellDuplicate entity = (EntitySpellDuplicate)obj;
                         if (entity.isOwner(caster) && spell.canTrigger(entity)) {

@@ -73,7 +73,7 @@ public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
       if (this.name == null) {
          this.name = id.toString();
          Builder<FiskTagWeapon> builder = ImmutableList.builder();
-         HeroPackEngine.getNavigator().push(id.toString());
+         HeroPackEngine.getNavigation().push(id.toString());
 
          for (String key : this.weaponKeys) {
             FiskTagWeapon weapon = FiskTagWeaponRegistry.get(key);
@@ -84,7 +84,7 @@ public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
             }
          }
 
-         HeroPackEngine.getNavigator().back();
+         HeroPackEngine.getNavigation().back();
          this.weapons = builder.build();
       }
    }
@@ -163,7 +163,7 @@ public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
    }
 
    public static void dispatchSound(Entity entity, SoundTrigger trigger) {
-      ifPresent(entity.worldObj, t -> t.dispatchSoundAtEntity(entity, trigger));
+      ifPresent(entity.level, t -> t.dispatchSoundAtEntity(entity, trigger));
    }
 
    public static void dispatchSound(Level world, double x, double y, double z, SoundTrigger trigger) {
@@ -192,7 +192,7 @@ public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
             if (in.peek() == JsonToken.NAME) {
                String name = in.nextName();
                if (name.equals("roundLength") && in.peek() == JsonToken.NUMBER) {
-                  roundLength = Mth.ceiling_double_int(in.nextDouble());
+                  roundLength = Mth.ceil(in.nextDouble());
                   continue;
                }
 

@@ -38,13 +38,13 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
 
    public EntityGrenade(Level world) {
       super(world);
-      this.setSize(0.2F, 0.2F);
+      this.refreshDimensions(0.2F, 0.2F);
       this.renderDistanceWeight = 10.0;
    }
 
    public EntityGrenade(Level world, LivingEntity entity, DamageProfile profile, boolean instant, boolean self, int fuse, float r) {
       super(world, entity);
-      this.setSize(0.2F, 0.2F);
+      this.refreshDimensions(0.2F, 0.2F);
       this.thrower = entity;
       this.renderDistanceWeight = 10.0;
       this.damageProfile = profile;
@@ -62,14 +62,14 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       return 1.75F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.isInstant = nbt.getBoolean("Instant");
       this.affectsUser = nbt.getBoolean("AffectsUser");
       this.fuseTime = nbt.getShort("FuseTime");
       this.radius = nbt.getFloat("Radius");
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
 
       this.throwerName = nbt.getString("ThrowerName");
@@ -78,26 +78,26 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setBoolean("Instant", this.isInstant);
-      nbt.setBoolean("AffectsUser", this.affectsUser);
-      nbt.setShort("FuseTime", (short)this.fuseTime);
-      nbt.setFloat("Radius", this.radius);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putBoolean("Instant", this.isInstant);
+      nbt.putBoolean("AffectsUser", this.affectsUser);
+      nbt.putShort("FuseTime", (short)this.fuseTime);
+      nbt.putFloat("Radius", this.radius);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
 
       if ((this.throwerName == null || this.throwerName.length() == 0) && this.thrower != null && this.thrower instanceof Player) {
-         this.throwerName = this.thrower.getCommandSenderName();
+         this.throwerName = this.thrower.getName();
       }
 
-      nbt.setString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
+      nbt.putString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
    }
 
-   public void onUpdate() {
-      super.onUpdate();
-      if (this.worldObj.isRemote) {
+   public void tick() {
+      super.tick();
+      if (this.level.isClientSide) {
          this.prevSpinX = this.spinX;
          this.prevSpinY = this.spinY;
          float vel = Mth.sqrt_double(
@@ -107,14 +107,14 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          this.spinY = this.spinY - Mth.sin(this.angle) * vel;
       }
 
-      if (!this.worldObj.isRemote && this.ticksExisted > this.fuseTime) {
+      if (!this.level.isClientSide && this.ticksExisted > this.fuseTime) {
          this.explode();
       }
    }
 
    public void explode() {
       GrenadeExplosion.execute(
-         this.worldObj,
+         this.level,
          this.getThrower(),
          this,
          this.posX,
@@ -124,11 +124,11 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          this.damageProfile,
          this.affectsUser
       );
-      this.setDead();
+      this.discard();
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (FTHelper.isFiskTagActive(this.worldObj)) {
+      if (FTHelper.isFiskTagActive(this.level)) {
          if (mop.entityHit instanceof Player
             && (
                !FTPlayerData.PlayerState.get((Player)mop.entityHit).isPlaying()
@@ -138,18 +138,18 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          }
 
          if (mop.typeOfHit == MovingObjectType.BLOCK
-            && this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) == FTBlocks.barrier) {
+            && this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ) == FTBlocks.barrier) {
             return;
          }
       }
 
       if (mop.entityHit != null && mop.hitVec != null) {
-         this.posX = mop.hitVec.xCoord;
-         this.posY = mop.hitVec.yCoord;
-         this.posZ = mop.hitVec.zCoord;
+         this.posX = mop.hitVec.x;
+         this.posY = mop.hitVec.y;
+         this.posZ = mop.hitVec.z;
       }
 
-      if (this.isInstant && !this.worldObj.isRemote) {
+      if (this.isInstant && !this.level.isClientSide) {
          this.explode();
       } else {
          float velocity = Mth.sqrt_double(
@@ -158,12 +158,12 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          float f = 0.3F;
          if (velocity > 0.1F) {
             ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-            Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
-            if (block.getMaterial() != Material.air) {
-               block.onEntityCollidedWithBlock(this.worldObj, mop.blockX, mop.blockY, mop.blockZ, this);
+            Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
+            if (block.defaultBlockState() != Material.air) {
+               block.entityInside(this.level, mop.blockX, mop.blockY, mop.blockZ, this);
             }
 
-            if (block.getCollisionBoundingBoxFromPool(this.worldObj, mop.blockX, mop.blockY, mop.blockZ) != null) {
+            if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null) {
                this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
                this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
                this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
@@ -177,20 +177,20 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
 
    public LivingEntity getThrower() {
       if (this.thrower == null && this.throwerName != null && this.throwerName.length() > 0) {
-         this.thrower = this.worldObj.getPlayerEntityByName(this.throwerName);
+         this.thrower = this.level.getPlayerByName(this.throwerName);
       }
 
       return this.thrower;
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.thrower = (LivingEntity)entity;
       }
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.thrower != null ? this.thrower.getEntityId() : -1);
+      buf.writeInt(this.thrower != null ? this.thrower.getId() : -1);
    }
 }

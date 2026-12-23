@@ -114,12 +114,12 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
       return this.name;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return this.unlocalizedName;
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    @Nullable
@@ -162,7 +162,7 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
          }
       }
 
-      return i > 0 ? Math.max(Mth.floor_float(i * charge), 1) : 0;
+      return i > 0 ? Math.max(Mth.floor(i * charge), 1) : 0;
    }
 
    public int calculateDamage(ProjectileBehaviorFT behavior) {
@@ -178,7 +178,7 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
 
          if (!(this.activation instanceof ActivationAuto) || !(entity instanceof Player)) {
             IReloadableWeapon.setAmmo(stack, i);
-         } else if (entity.worldObj.isRemote) {
+         } else if (entity.level.isClientSide) {
             IReloadableWeapon.setAmmo(stack, i);
          } else {
             FTPlayerData.getData((Player)entity).ammoUsed++;
@@ -190,12 +190,12 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
       SplitShort side = SplitShort.RIGHT;
       if (this.holdingPose == HoldingPose.DUAL) {
          boolean flag = stack.hasTagCompound() && stack.getTagCompound().getBoolean("ShootLeft");
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             if (!stack.hasTagCompound()) {
                stack.setTagCompound(new CompoundTag());
             }
 
-            stack.getTagCompound().setBoolean("ShootLeft", !flag);
+            stack.getTagCompound().putBoolean("ShootLeft", !flag);
          }
 
          if (flag) {
@@ -204,8 +204,8 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
       }
 
       this.recoil.apply(entity, side);
-      SFXGunShoot.execute(entity.worldObj, entity, side, 1.0F);
-      if (!entity.worldObj.isRemote) {
+      SFXGunShoot.execute(entity.level, entity, side, 1.0F);
+      if (!entity.level.isClientSide) {
          this.dispatchSoundAtEntity(entity, SoundTrigger.SHOOT);
       } else if (FiskHeroes.proxy.isClientPlayer(entity)) {
          HudElementTutorial.get().get(TutorialElementShoot.class).ifPresent(TutorialElement::close);
@@ -224,20 +224,20 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
    public void trigger(LivingEntity entity, ItemStack stack) {
       boolean flag = FTHelper.hasNewWeaponControls(entity, stack);
       if (flag && !Vars.AIMING.get(entity)) {
-         if (!entity.worldObj.isRemote && Vars.AIM_SPRINT_COOLDOWN.get(entity) == 0) {
+         if (!entity.level.isClientSide && Vars.AIM_SPRINT_COOLDOWN.get(entity) == 0) {
             Vars.AIM_SPRINT_COOLDOWN.set(entity, (byte)(-(this.fisktag.sprintShootDelay + 1))).sync();
          }
       } else if (Vars.AIM_SPRINT_COOLDOWN.get(entity) >= -1) {
          this.activation.onItemRightClick(entity, stack, this);
-         if (!entity.worldObj.isRemote && flag) {
+         if (!entity.level.isClientSide && flag) {
             Vars.AIM_SPRINT_COOLDOWN.set(entity, (byte)this.fisktag.sprintDelay).sync();
          }
       }
    }
 
-   public void onUpdate(Entity entity, ItemStack stack, boolean isHeld) {
-      this.activation.onUpdate(entity, stack, this, isHeld);
-      if (isHeld && entity.worldObj.isRemote && entity instanceof LivingEntity) {
+   public void tick(Entity entity, ItemStack stack, boolean isHeld) {
+      this.activation.tick(entity, stack, this, isHeld);
+      if (isHeld && entity.level.isClientSide && entity instanceof LivingEntity) {
          this.onUpdateClient((LivingEntity)entity);
       }
    }

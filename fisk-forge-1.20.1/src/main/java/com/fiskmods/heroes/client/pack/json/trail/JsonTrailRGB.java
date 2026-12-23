@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 public class JsonTrailRGB extends JsonTrail {
    public final float hueShift;
 
-   public JsonTrailRGB(IResourceManager manager, int step) throws IOException {
+   public JsonTrailRGB(ResourceManager manager, int step) throws IOException {
       this.hueShift = step / 360.0F;
       this.parent = "fiskheroes:velocity_nine";
       this.inherit(SHResourceHandler.getV9Trail());

@@ -39,7 +39,7 @@ import com.fiskmods.heroes.common.compat.ForgeDirection;
 public class FreezeExplosion {
    private final Random rand = new Random();
    private final DamageProfile damageProfile;
-   private final Level worldObj;
+   private final Level level;
    public final Entity exploder;
    public boolean placeIceLayers;
    public boolean isSmoking = true;
@@ -51,7 +51,7 @@ public class FreezeExplosion {
    private final Map motionMap = new HashMap();
 
    public FreezeExplosion(Level world, Entity entity, double x, double y, double z, float size, DamageProfile profile) {
-      this.worldObj = world;
+      this.level = world;
       this.exploder = entity;
       this.explosionSize = size;
       this.explosionX = x;
@@ -63,7 +63,7 @@ public class FreezeExplosion {
    public void doExplosionA() {
       float f = this.explosionSize;
       HashSet set = new HashSet();
-      int max = Mth.ceiling_float_int(this.explosionSize * 5.0F);
+      int max = Mth.ceil(this.explosionSize * 5.0F);
 
       for (int i = 0; i < max; i++) {
          for (int j = 0; j < max; j++) {
@@ -76,19 +76,19 @@ public class FreezeExplosion {
                   d0 /= d3;
                   d1 /= d3;
                   d2 /= d3;
-                  float f1 = this.explosionSize * (0.7F + this.worldObj.rand.nextFloat() * 0.6F);
+                  float f1 = this.explosionSize * (0.7F + this.level.rand.nextFloat() * 0.6F);
                   double d5 = this.explosionX;
                   double d6 = this.explosionY;
                   double d7 = this.explosionZ;
 
                   for (float f2 = 0.3F; f1 > 0.0F; f1 -= f2 * 0.75F) {
-                     int x = Mth.floor_double(d5);
-                     int y = Mth.floor_double(d6);
-                     int z = Mth.floor_double(d7);
-                     Block block = this.worldObj.getBlock(x, y, z);
-                     if (block.getMaterial() != Material.air
-                        && !block.isReplaceable(this.worldObj, x, y, z)
-                        && block.isOpaqueCube()
+                     int x = Mth.floor(d5);
+                     int y = Mth.floor(d6);
+                     int z = Mth.floor(d7);
+                     Block block = this.level.getBlockState(x, y, z);
+                     if (block.defaultBlockState() != Material.air
+                        && !block.canBeReplaced(this.level, x, y, z)
+                        && block.canOcclude()
                         && block != ModBlocks.iceLayer) {
                         f1 = 0.0F;
                      }
@@ -108,17 +108,17 @@ public class FreezeExplosion {
 
       this.affectedBlockPositions.addAll(set);
       this.explosionSize *= 2.0F;
-      int var30 = Mth.floor_double(this.explosionX - this.explosionSize - 1.0);
-      int j = Mth.floor_double(this.explosionX + this.explosionSize + 1.0);
-      int k = Mth.floor_double(this.explosionY - this.explosionSize - 1.0);
-      int i2 = Mth.floor_double(this.explosionY + this.explosionSize + 1.0);
-      int l = Mth.floor_double(this.explosionZ - this.explosionSize - 1.0);
-      int j2 = Mth.floor_double(this.explosionZ + this.explosionSize + 1.0);
-      List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(this.exploder, AABB.getBoundingBox(var30, k, l, j, i2, j2));
+      int var30 = Mth.floor(this.explosionX - this.explosionSize - 1.0);
+      int j = Mth.floor(this.explosionX + this.explosionSize + 1.0);
+      int k = Mth.floor(this.explosionY - this.explosionSize - 1.0);
+      int i2 = Mth.floor(this.explosionY + this.explosionSize + 1.0);
+      int l = Mth.floor(this.explosionZ - this.explosionSize - 1.0);
+      int j2 = Mth.floor(this.explosionZ + this.explosionSize + 1.0);
+      List<Entity> list = this.level.getEntities(this.exploder, AABB.getBoundingBox(var30, k, l, j, i2, j2));
       Vec3 vec3 = Vec3.createVectorHelper(this.explosionX, this.explosionY, this.explosionZ);
 
       for (Entity entity : list) {
-         double dist = entity.getDistance(this.explosionX, this.explosionY, this.explosionZ) / this.explosionSize;
+         double dist = entity.distanceTo(this.explosionX, this.explosionY, this.explosionZ) / this.explosionSize;
          if (dist <= 1.0) {
             double d5 = entity.posX - this.explosionX;
             double d6 = entity.posY + entity.getEyeHeight() - this.explosionY;
@@ -128,7 +128,7 @@ public class FreezeExplosion {
                d5 /= d9;
                d6 /= d9;
                d7 /= d9;
-               double density = this.worldObj.getBlockDensity(vec3, entity.boundingBox);
+               double density = this.level.getBlockDensity(vec3, entity.boundingBox);
                double d11 = (1.0 - dist) * density;
                if (this.damageProfile != null) {
                   if (!(entity instanceof HangingEntity)) {
@@ -163,15 +163,15 @@ public class FreezeExplosion {
    }
 
    public void doExplosionB(boolean client) {
-      this.worldObj
-         .playSoundEffect(
+      this.level
+         .playSound(
             this.explosionX, this.explosionY, this.explosionZ, SHSounds.ENTITY_FREEZEGRENADE_FREEZE.toString(), 1.5F, 0.9F + this.rand.nextFloat() * 0.3F
          );
-      this.worldObj.playSoundEffect(this.explosionX, this.explosionY, this.explosionZ, "random.explode", 2.0F, 0.8F + this.rand.nextFloat() * 0.2F);
+      this.level.playSound(this.explosionX, this.explosionY, this.explosionZ, "random.explode", 2.0F, 0.8F + this.rand.nextFloat() * 0.2F);
       if (this.explosionSize >= 2.0F && this.isSmoking) {
-         this.worldObj.spawnParticle("hugeexplosion", this.explosionX, this.explosionY, this.explosionZ, 1.0, 0.0, 0.0);
+         this.level.spawnParticle("hugeexplosion", this.explosionX, this.explosionY, this.explosionZ, 1.0, 0.0, 0.0);
       } else {
-         this.worldObj.spawnParticle("largeexplode", this.explosionX, this.explosionY, this.explosionZ, 1.0, 0.0, 0.0);
+         this.level.spawnParticle("largeexplode", this.explosionX, this.explosionY, this.explosionZ, 1.0, 0.0, 0.0);
       }
 
       if (this.isSmoking) {
@@ -179,11 +179,11 @@ public class FreezeExplosion {
             int x = pos.chunkPosX;
             int y = pos.chunkPosY;
             int z = pos.chunkPosZ;
-            Block block = this.worldObj.getBlock(x, y, z);
+            Block block = this.level.getBlockState(x, y, z);
             if (client) {
-               double d0 = x + this.worldObj.rand.nextFloat();
-               double d1 = y + this.worldObj.rand.nextFloat();
-               double d2 = z + this.worldObj.rand.nextFloat();
+               double d0 = x + this.level.rand.nextFloat();
+               double d1 = y + this.level.rand.nextFloat();
+               double d2 = z + this.level.rand.nextFloat();
                double motX = d0 - this.explosionX;
                double motY = d1 - this.explosionY;
                double motZ = d2 - this.explosionZ;
@@ -192,7 +192,7 @@ public class FreezeExplosion {
                motY /= d6;
                motZ /= d6;
                double mult = 0.5 / (d6 / this.explosionSize + 0.1);
-               mult *= this.worldObj.rand.nextFloat() * this.worldObj.rand.nextFloat() + 0.3F;
+               mult *= this.level.rand.nextFloat() * this.level.rand.nextFloat() + 0.3F;
                motX *= mult;
                motY *= mult;
                motZ *= mult;
@@ -209,27 +209,27 @@ public class FreezeExplosion {
             int x = pos.chunkPosX;
             int y = pos.chunkPosY;
             int z = pos.chunkPosZ;
-            Block block = this.worldObj.getBlock(x, y, z);
+            Block block = this.level.getBlockState(x, y, z);
 
             for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
                int x1 = x - dir.offsetX;
                int y1 = y - dir.offsetY;
                int z1 = z - dir.offsetZ;
-               Block block1 = this.worldObj.getBlock(x1, y1, z1);
+               Block block1 = this.level.getBlockState(x1, y1, z1);
                AABB aabb = AABB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1);
-               List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(null, aabb);
+               List<Entity> list = this.level.getEntities(null, aabb);
                if (list.isEmpty() || list.stream().noneMatch(HangingEntity.class::isInstance)) {
                   if (block != Blocks.water && block != Blocks.flowing_water) {
                      if (block == ModBlocks.iceLayer
                         || block1 != ModBlocks.iceLayer
-                           && !this.worldObj.isAirBlock(x1, y1, z1)
-                           && !block.getMaterial().isLiquid()
-                           && block.isReplaceable(this.worldObj, x, y, z)
-                           && !block1.isReplaceable(this.worldObj, x1, y1, z1)) {
+                           && !this.level.isEmptyBlock(x1, y1, z1)
+                           && !block.defaultBlockState().isLiquid()
+                           && block.canBeReplaced(this.level, x, y, z)
+                           && !block1.canBeReplaced(this.level, x1, y1, z1)) {
                         map.putIfAbsent(new ChunkPosition(x, y, z), dir.ordinal());
                      }
                   } else {
-                     this.worldObj.setBlock(x, y, z, ModBlocks.frostedIce);
+                     this.level.setBlock(x, y, z, ModBlocks.frostedIce);
                   }
                }
             }
@@ -244,17 +244,17 @@ public class FreezeExplosion {
             int x = pos.chunkPosX;
             int y = pos.chunkPosY;
             int z = pos.chunkPosZ;
-            Block block = this.worldObj.getBlock(x, y, z);
-            float f = 1.0F - Math.min((float)(center.squareDistanceTo(x + 0.5, y + 0.5, z + 0.5) / (this.explosionSize * this.explosionSize)), 1.0F);
+            Block block = this.level.getBlockState(x, y, z);
+            float f = 1.0F - Math.min((float)(center.distanceToSqr(x + 0.5, y + 0.5, z + 0.5) / (this.explosionSize * this.explosionSize)), 1.0F);
             int i = Math.max((int)(f * 14.0F + this.rand.nextInt(8) + 2.0F), 1);
             if (block == ModBlocks.iceLayer) {
-               TileEntityIceLayer tile = (TileEntityIceLayer)this.worldObj.getTileEntity(x, y, z);
+               TileEntityIceLayer tile = (TileEntityIceLayer)this.level.getBlockEntity(x, y, z);
                if (tile != null) {
                   tile.setThickness(Math.min(tile.thickness + i, 64));
                }
             } else {
-               this.worldObj.setBlock(x, y, z, ModBlocks.iceLayer, e.getValue(), 2);
-               TileEntityIceLayer tile = (TileEntityIceLayer)this.worldObj.getTileEntity(x, y, z);
+               this.level.setBlock(x, y, z, ModBlocks.iceLayer, e.getValue(), 2);
+               TileEntityIceLayer tile = (TileEntityIceLayer)this.level.getBlockEntity(x, y, z);
                if (tile != null) {
                   tile.thickness = Math.min(i, 64);
                }
@@ -280,7 +280,7 @@ public class FreezeExplosion {
    public static FreezeExplosion create(
       Level world, Entity entity, DamageProfile profile, double x, double y, double z, float size, boolean iceLayers, boolean smoke
    ) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          FreezeExplosion explosion = new FreezeExplosion(world, entity, x, y, z, size, profile);
          explosion.placeIceLayers = iceLayers;
          explosion.isSmoking = smoke;
@@ -299,7 +299,7 @@ public class FreezeExplosion {
       }
 
       for (Player player : world.playerEntities) {
-         if (player.getDistanceSq(x, y, z) < 4096.0) {
+         if (player.distanceToSqr(x, y, z) < 4096.0) {
             SHNetworkManager.wrapper
                .sendTo(
                   new MessageFreezeExplosion(x, y, z, size, explosion.affectedBlockPositions, (Vec3)explosion.getMotion().get(player)), (ServerPlayer)player

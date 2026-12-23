@@ -25,11 +25,11 @@ public class EntitySHTelekinesisFX extends EntityFX {
       this.rotation = vec3;
       this.direction = vec31;
       this.colors = new ParticleColors(color, this.rand);
-      this.setSize(0.05F, 0.05F);
+      this.refreshDimensions(0.05F, 0.05F);
       this.particleScale = this.particleScale * (0.8F + this.rand.nextFloat() * 0.2F);
       this.particleMaxAge = (int)(6.0 / (Math.random() * 0.4 + 0.6));
       this.noClip = true;
-      this.onUpdate();
+      this.tick();
       this.particleAge--;
    }
 
@@ -46,22 +46,22 @@ public class EntitySHTelekinesisFX extends EntityFX {
       super.renderParticle(tessellator, partialTicks, f, f1, f2, f3, f4);
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       float f5 = (this.particleAge + ClientRenderHandler.renderTick) / 20.0F;
       double x = this.origin.posX;
       double y = this.origin.boundingBox.minY + this.origin.height / 2.0F;
       double z = this.origin.posZ;
       float f7 = 0.4F;
-      this.rotation.rotateAroundX((float)(this.direction.xCoord * f7));
-      this.rotation.rotateAroundY((float)(this.direction.yCoord * f7));
-      this.rotation.rotateAroundZ((float)(this.direction.zCoord * f7));
+      this.rotation.xRot((float)(this.direction.x * f7));
+      this.rotation.yRot((float)(this.direction.y * f7));
+      this.rotation.rotateAroundZ((float)(this.direction.z * f7));
       float f6 = 2.5F;
-      x += this.rotation.xCoord * this.origin.width / 2.0 * f6;
-      y += this.rotation.yCoord * this.origin.height / 2.0 * f6 * 0.6F;
-      z += this.rotation.zCoord * this.origin.width / 2.0 * f6;
+      x += this.rotation.x * this.origin.width / 2.0 * f6;
+      y += this.rotation.y * this.origin.height / 2.0 * f6 * 0.6F;
+      z += this.rotation.z * this.origin.width / 2.0 * f6;
       this.posX = x;
       this.posY = y;
       this.posZ = z;
@@ -72,7 +72,7 @@ public class EntitySHTelekinesisFX extends EntityFX {
       this.particleBlue = this.colors.blue(f);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       if (++this.particleAge > this.particleMaxAge + 1) {
-         this.setDead();
+         this.discard();
       }
    }
 }

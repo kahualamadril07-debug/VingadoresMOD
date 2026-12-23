@@ -36,7 +36,7 @@ public class ArrowRendererPhantom extends ArrowRenderer {
          float range = (5.0F + (1.0F - Mth.sin(ticks / 10.0F))) / 6.0F;
          float color = Mth.sin(ticks / 10.0F);
          if (arrow.addedToChunk) {
-            offset += arrow.getEntityId() * 100 % 1000;
+            offset += arrow.getId() * 100 % 1000;
          }
 
          GL11.glTranslatef(-1.0F, 0.0F, 0.0F);
@@ -51,15 +51,15 @@ public class ArrowRendererPhantom extends ArrowRenderer {
             tessellator.startDrawing(3);
             tessellator.setColorRGBA(54 + (int)(color * 25.0F), 84, 181, 255);
 
-            for (int j = 0; j <= Mth.ceiling_float_int(360.0F / angleIncr); j++) {
+            for (int j = 0; j <= Mth.ceil(360.0F / angleIncr); j++) {
                Vec3 vec3 = Vec3.createVectorHelper(0.0, range, 0.0);
                float pitch = j * angleIncr + offset;
                float yaw = i * 120 + offset;
                float roll = i * 120 + offset;
-               vec3.rotateAroundX(-pitch * (float) Math.PI / 180.0F);
-               vec3.rotateAroundY(-yaw * (float) Math.PI / 180.0F);
+               vec3.xRot(-pitch * (float) Math.PI / 180.0F);
+               vec3.yRot(-yaw * (float) Math.PI / 180.0F);
                vec3.rotateAroundZ(-roll * (float) Math.PI / 180.0F);
-               tessellator.addVertex(vec3.xCoord, vec3.yCoord, vec3.zCoord);
+               tessellator.addVertex(vec3.x, vec3.y, vec3.z);
             }
 
             tessellator.draw();

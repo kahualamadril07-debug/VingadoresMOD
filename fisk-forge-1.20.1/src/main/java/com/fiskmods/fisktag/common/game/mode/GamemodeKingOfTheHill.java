@@ -26,7 +26,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
       public void draw(FiskTagMatch match, ScoreTeam team, int score, int color, boolean rightToLeft) {
          Minecraft mc = Minecraft.getMinecraft();
          StringBuilder s = new StringBuilder();
-         int prog = Mth.floor_float(score / 3600.0F * 6.0F);
+         int prog = Mth.floor(score / 3600.0F * 6.0F);
 
          for (int i = 0; i < prog; i++) {
             s.append('\u25a0');
@@ -49,11 +49,11 @@ public class GamemodeKingOfTheHill extends GamemodeController {
          }
 
          if (rightToLeft) {
-            mc.fontRendererObj.drawStringWithShadow(filled, mc.fontRendererObj.getStringWidth(blank), 0, color);
-            mc.fontRendererObj.drawStringWithShadow(blank, 0, 0, c);
+            mc.font.drawStringWithShadow(filled, mc.font.getStringWidth(blank), 0, color);
+            mc.font.drawStringWithShadow(blank, 0, 0, c);
          } else {
-            mc.fontRendererObj.drawStringWithShadow(filled, 0, 0, color);
-            mc.fontRendererObj.drawStringWithShadow(blank, mc.fontRendererObj.getStringWidth(filled), 0, c);
+            mc.font.drawStringWithShadow(filled, 0, 0, color);
+            mc.font.drawStringWithShadow(blank, mc.font.getStringWidth(filled), 0, c);
          }
       }
 
@@ -65,7 +65,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         return Minecraft.getMinecraft().fontRendererObj.getStringWidth(EnumChatFormatting.BOLD + s.toString());
+         return Minecraft.getMinecraft().font.getStringWidth(EnumChatFormatting.BOLD + s.toString());
       }
    };
 

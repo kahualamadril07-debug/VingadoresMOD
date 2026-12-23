@@ -15,9 +15,9 @@ public class EntitySHGunSmokeFX extends EntitySHSmokeFX {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       this.motionY -= 0.002;
-      super.onUpdate();
+      super.tick();
       this.particleRed = (float)(this.particleRed + (0.4 - this.particleRed) / this.particleMaxAge);
       this.particleGreen = this.particleBlue = this.particleRed;
    }

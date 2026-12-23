@@ -21,8 +21,8 @@ public class ModifierArchery extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
-      if (phase == Phase.END && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+      if (phase == Phase.END && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
          Vars.HORIZONTAL_BOW
             .set(entity, Vars.HORIZONTAL_BOW.get(entity) && ((Player)entity).isUsingItem() || hero.isKeyPressed(entity, "HORIZONTAL_BOW"))
             .sync();
@@ -33,11 +33,11 @@ public class ModifierArchery extends Modifier {
    public float damageTaken(
       LivingEntity entity, LivingEntity attacker, Hero hero, ModifierEntry entry, DamageSource source, float amount, float originalAmount
    ) {
-      if (!entity.worldObj.isRemote && DamageType.SHURIKEN.isPresent(source) && Vars.HORIZONTAL_BOW_TIMER.get(entity) > 0.0F) {
-         ItemStack heldItem = entity.getHeldItem();
+      if (!entity.level.isClientSide && DamageType.SHURIKEN.isPresent(source) && Vars.HORIZONTAL_BOW_TIMER.get(entity) > 0.0F) {
+         ItemStack heldItem = entity.getMainHandItem();
          if (heldItem != null && heldItem.getItem() == ModItems.compoundBow) {
             ItemCompoundBow.setBroken(heldItem, true);
-            entity.worldObj.playSoundAtEntity(entity, "random.break", 0.8F, 0.8F + RAND.nextFloat() * 0.4F);
+            entity.level.playSound(entity, "random.break", 0.8F, 0.8F + RAND.nextFloat() * 0.4F);
          }
       }
 

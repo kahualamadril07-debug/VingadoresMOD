@@ -47,7 +47,7 @@ public class BlockOreBase extends DropExperienceBlock {
       return this.canSilkHarvest;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return this.itemToDrop != null ? this.itemToDrop.apply(metadata) : Item.getItemFromBlock(this);
    }
 
@@ -60,7 +60,7 @@ public class BlockOreBase extends DropExperienceBlock {
    }
 
    public int quantityDroppedWithBonus(int fortune, Random rand) {
-      if (fortune > 0 && this.canFortuneHarvest && this.getItemDropped(0, rand, fortune) != Item.getItemFromBlock(this)) {
+      if (fortune > 0 && this.canFortuneHarvest && this.getCloneItemStack(0, rand, fortune) != Item.getItemFromBlock(this)) {
          int i = rand.nextInt(fortune + 2) - 1;
          if (i < 0) {
             i = 0;

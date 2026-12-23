@@ -34,7 +34,7 @@ public enum InteractionType {
 
    public boolean interact(Player player, InteractionInfo info, boolean queued) {
       boolean flag = false;
-      if (player.worldObj.isRemote) {
+      if (player.level.isClientSide) {
          for (Interaction interaction : Interaction.REGISTRY) {
             if (interaction.tryListen(player, player, info, Side.CLIENT)) {
                if (interaction.syncWithServer()) {

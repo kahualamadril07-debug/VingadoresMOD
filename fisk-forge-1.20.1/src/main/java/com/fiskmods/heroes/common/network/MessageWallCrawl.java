@@ -14,7 +14,7 @@ public class MessageWallCrawl extends AbstractMessage<MessageWallCrawl> {
    }
 
    public MessageWallCrawl(Entity entity, int side, boolean includeClient) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.side = side;
       this.includeClient = includeClient;
    }

@@ -38,7 +38,7 @@ public class InstantSchematicExecutor implements SchematicExecutor {
          }
       }
 
-      for (int i = 0; i < agent.schematic.tileEntities.tagCount(); i++) {
+      for (int i = 0; i < agent.schematic.tileEntities.size(); i++) {
          CompoundTag tag = agent.schematic.tileEntities.getCompoundTagAt(i);
          agent.addTileEntityFromTag(tag);
       }
@@ -54,7 +54,7 @@ public class InstantSchematicExecutor implements SchematicExecutor {
             for (int y = 0; y < height; y++) {
                if (agent.schematic.blockAt(x, y, z) > 0) {
                   agent.setBlock(x, y, z, Blocks.air, 0, 2);
-               } else if (agent.getBlock(x, y, z) != Blocks.air) {
+               } else if (agent.getBlockState(x, y, z) != Blocks.air) {
                   agent.setBlock(x, y, z, Blocks.air, 0, 2);
                }
             }

@@ -21,8 +21,8 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.network.MessageSwingOffhand;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.fml.FMLCommonHandler;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.InputEvent.KeyInputEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
@@ -89,7 +89,7 @@ public enum ClientInputHandler {
    @SubscribeEvent
    public void onMouse(MouseEvent event) {
       if (this.mc.currentScreen == null) {
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          IntConsumer c = null;
          if (stack != null && stack.getItem() instanceof IScrollAction) {
             IScrollAction scrollAction = (IScrollAction)stack.getItem();
@@ -120,7 +120,7 @@ public enum ClientInputHandler {
          if ((float)l <= 200.0F * (20.0F / TickrateHandler.clientTickrate)) {
             i = Mouse.getEventDWheel();
             if (i != 0) {
-               c.accept(Mth.clamp_int(i, -1, 1));
+               c.accept(Mth.clamp(i, -1, 1));
             }
          }
 
@@ -133,15 +133,15 @@ public enum ClientInputHandler {
    public void onPlayerInteract(PlayerInteractEvent event) {
       Player player = event.entityPlayer;
       if (!Vars.SHIELD.get(player) && !Vars.SHADOWFORM.get(player)) {
-         if (event.action == Action.RIGHT_CLICK_BLOCK && (!player.isSneaking() || player.getHeldItem() == null) && Vars.SCALE.get(player) <= 0.125F) {
-            Block block = player.worldObj.getBlock(event.x, event.y, event.z);
+         if (event.action == Action.RIGHT_CLICK_BLOCK && (!player.isShiftKeyDown() || player.getMainHandItem() == null) && Vars.SCALE.get(player) <= 0.125F) {
+            Block block = player.level.getBlockState(event.x, event.y, event.z);
             if (block instanceof ButtonBlock || block instanceof LeverBlock) {
                event.setCanceled(true);
                return;
             }
          }
 
-         ItemStack stack = player.getHeldItem();
+         ItemStack stack = player.getMainHandItem();
          if (event.action == Action.RIGHT_CLICK_AIR) {
             if (stack != null
                && stack.getItem() instanceof IDualItem
@@ -166,9 +166,9 @@ public enum ClientInputHandler {
    @SubscribeEvent
    public void onPlayerTick(PlayerTickEvent event) {
       Player player = event.player;
-      if (event.phase != Phase.START && player.worldObj.isRemote && player == this.mc.thePlayer) {
+      if (event.phase != Phase.START && player.level.isClientSide && player == this.mc.thePlayer) {
          HeroIteration iter = HeroTracker.iter(player);
-         ItemStack stack = player.getHeldItem();
+         ItemStack stack = player.getMainHandItem();
          if (iter == null || !iter.hero.getFuncBoolean(player, "canAim", false)) {
             Vars.AIMING.set(player, false).sync();
          } else if (FTHelper.hasNewWeaponControls(player, stack)) {
@@ -241,8 +241,8 @@ public enum ClientInputHandler {
                      .set(
                         this.mc.thePlayer,
                         (byte)(
-                           !this.mc.thePlayer.onGround && !this.mc.thePlayer.capabilities.isFlying
-                              ? (this.mc.thePlayer.moveForward < 0.0F ? -1 : 1)
+                           !this.mc.thePlayer.onGround && !this.mc.thePlayer.getAbilities.flying
+                              ? (this.mc.thePlayer.zza < 0.0F ? -1 : 1)
                               : 0
                         )
                      )
@@ -253,7 +253,7 @@ public enum ClientInputHandler {
 
          this.systemTime = Minecraft.getSystemTime();
       } else if (this.mc.thePlayer != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          if (stack != null
             && stack.getItem() instanceof IDualItem
             && ((IDualItem)stack.getItem()).isDual(stack)

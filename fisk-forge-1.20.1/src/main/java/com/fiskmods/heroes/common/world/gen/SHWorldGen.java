@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.world.gen.feature.WorldGenHeartShapedHerb;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenOlivine;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenTutridium;
 import net.minecraftforge.fml.IWorldGenerator;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.registry.GameRegistry;
 import java.util.Random;
 import java.util.function.BiFunction;
@@ -16,10 +16,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.client.compat.WorldType;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.config.Configuration;
@@ -33,8 +33,8 @@ public enum SHWorldGen implements IWorldGenerator {
 
    private Level world;
    private Random rand;
-   private int xCoord;
-   private int zCoord;
+   private int x;
+   private int z;
    private final SHWorldGen.OreGen tutridiumGen = new SHWorldGen.OreGen("Tutridium Ore", () -> ModBlocks.tutridiumOre, WorldGenTutridium::new);
    private final SHWorldGen.OreGen vibraniumGen = new SHWorldGen.OreGen("Vibranium Ore", () -> ModBlocks.vibraniumOre);
    private final SHWorldGen.OreGen titaniumGen = new SHWorldGen.OreGen("Titanium Ore", () -> ModBlocks.titaniumOre);
@@ -81,7 +81,7 @@ public enum SHWorldGen implements IWorldGenerator {
    }
 
    public void generate(Random rand, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-      LevelData info = world.getWorldInfo();
+      LevelData info = world.getLevelData();
       if (world.provider.isSurfaceWorld()
          && info.getTerrainType() != WorldOptions.FLAT
          && info.isMapFeaturesEnabled()
@@ -90,7 +90,7 @@ public enum SHWorldGen implements IWorldGenerator {
          int x = chunkX * 16 + rand.nextInt(16);
          int z = chunkZ * 16 + rand.nextInt(16);
          int y = world.getTopSolidOrLiquidBlock(x, z);
-         if (!(world.getBlock(x, y, z) instanceof LiquidBlock)) {
+         if (!(world.getBlockState(x, y, z) instanceof LiquidBlock)) {
             world.setBlock(x, y, z, ModBlocks.weaponCrate);
          }
       }
@@ -100,34 +100,34 @@ public enum SHWorldGen implements IWorldGenerator {
    public void onOreGenPre(Pre event) {
       this.world = event.world;
       this.rand = event.rand;
-      this.xCoord = event.worldX;
-      this.zCoord = event.worldZ;
+      this.x = event.worldX;
+      this.z = event.worldZ;
    }
 
    @SubscribeEvent
    public void onOreGenPost(Post event) {
-      this.tutridiumGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
-      this.titaniumGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
-      this.eterniumGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
-      Biome biome = this.world.getBiomeGenForCoords(this.xCoord, this.zCoord);
+      this.tutridiumGen.generate(this.world, this.rand, this.x, this.z);
+      this.titaniumGen.generate(this.world, this.rand, this.x, this.z);
+      this.eterniumGen.generate(this.world, this.rand, this.x, this.z);
+      Biome biome = this.world.getBiome(this.x, this.z);
       if (biome.temperature >= 2.0F) {
-         this.dwarfStarGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
+         this.dwarfStarGen.generate(this.world, this.rand, this.x, this.z);
       }
 
       if (biome.temperature >= 0.9F && biome.temperature <= 1.5F && biome.rainfall <= 0.0F) {
-         this.vibraniumGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
+         this.vibraniumGen.generate(this.world, this.rand, this.x, this.z);
       }
 
       if (biome.temperature >= 0.9F && biome.rainfall >= 0.8F) {
-         this.olivineJungleGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
+         this.olivineJungleGen.generate(this.world, this.rand, this.x, this.z);
       } else {
-         this.olivineBaseGen.generate(this.world, this.rand, this.xCoord, this.zCoord);
+         this.olivineBaseGen.generate(this.world, this.rand, this.x, this.z);
       }
    }
 
    @SubscribeEvent
    public void onDecorateBiomePost(net.minecraftforge.event.level.DecorateBiomeEvent.Post event) {
-      Biome biome = event.world.getBiomeGenForCoords(event.chunkX, event.chunkZ);
+      Biome biome = event.world.getBiome(event.chunkX, event.chunkZ);
       if (SHWorldConfig.heartShapedHerbRarity > 0
          && biome.temperature >= 0.9F
          && biome.temperature <= 1.5F
@@ -137,7 +137,7 @@ public enum SHWorldGen implements IWorldGenerator {
          for (int i = 0; i < 4; i++) {
             int x = event.chunkX + event.rand.nextInt(16) + 8;
             int z = event.chunkZ + event.rand.nextInt(16) + 8;
-            int y = event.world.getHeightValue(x, z);
+            int y = event.world.getHeight(x, z);
             this.herbGen.generate(event.world, event.rand, x, y, z);
          }
       }
@@ -193,7 +193,7 @@ public enum SHWorldGen implements IWorldGenerator {
          this.generator = null;
       }
 
-      public void generate(Level world, Random rand, int xCoord, int zCoord) {
+      public void generate(Level world, Random rand, int x, int z) {
          if (this.veinSize != 0 && this.frequency != 0 && this.maxHeight - this.minHeight > 0) {
             if (this.generator == null) {
                this.generator = this.constructor.apply(this.block.get(), this.veinSize);
@@ -202,20 +202,20 @@ public enum SHWorldGen implements IWorldGenerator {
             if (this.frequency < 0) {
                if (rand.nextInt(-this.frequency) == 0
                   && TerrainGen.generateOre(
-                     world, rand, this.generator, xCoord, zCoord, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
+                     world, rand, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
                   )) {
-                  int x = xCoord + rand.nextInt(16);
+                  int x = x + rand.nextInt(16);
                   int y = rand.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
-                  int z = zCoord + rand.nextInt(16);
+                  int z = z + rand.nextInt(16);
                   this.generator.generate(world, rand, x, y, z);
                }
             } else if (TerrainGen.generateOre(
-               world, rand, this.generator, xCoord, zCoord, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
+               world, rand, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
             )) {
                for (int i = 0; i < this.frequency; i++) {
-                  int x = xCoord + rand.nextInt(16);
+                  int x = x + rand.nextInt(16);
                   int y = rand.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
-                  int z = zCoord + rand.nextInt(16);
+                  int z = z + rand.nextInt(16);
                   this.generator.generate(world, rand, x, y, z);
                }
             }

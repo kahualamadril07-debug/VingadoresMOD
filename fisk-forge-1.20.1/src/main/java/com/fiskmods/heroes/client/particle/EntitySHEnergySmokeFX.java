@@ -17,9 +17,9 @@ public class EntitySHEnergySmokeFX extends EntityFX {
       this.particleRed = (float)red;
       this.particleGreen = (float)green;
       this.particleBlue = (float)blue;
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
    }
 
    public int getBrightnessForRender(float partialTicks) {
@@ -35,16 +35,16 @@ public class EntitySHEnergySmokeFX extends EntityFX {
       super.renderParticle(tessellator, partialTicks, f, f1, f2, f3, f4);
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
       this.motionY = this.motionY + (0.014 - this.rand.nextFloat() * 0.02);
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.9;
       this.motionX *= d;

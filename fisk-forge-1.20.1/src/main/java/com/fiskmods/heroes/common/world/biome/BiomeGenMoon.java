@@ -9,7 +9,7 @@ import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 public class BiomeGenMoon extends Biome {
    public BiomeGenMoon(int id) {
@@ -48,7 +48,7 @@ public class BiomeGenMoon extends Biome {
             blocks[index] = Blocks.bedrock;
          } else {
             Block prev = blocks[index];
-            if (prev == null || prev.getMaterial() == Material.air) {
+            if (prev == null || prev.defaultBlockState() == Material.air) {
                layerRemaining = -1;
             } else if (prev == ModBlocks.lunarRock) {
                if (layerRemaining == -1) {

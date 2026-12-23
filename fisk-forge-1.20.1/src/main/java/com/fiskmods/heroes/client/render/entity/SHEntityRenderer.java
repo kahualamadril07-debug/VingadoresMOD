@@ -24,7 +24,7 @@ public class SHEntityRenderer extends EntityRenderer {
    }
 
    public void updateCameraAndRender(float partialTicks) {
-      if (this.mc.thePlayer != null && !this.mc.thePlayer.isPlayerSleeping()) {
+      if (this.mc.thePlayer != null && !this.mc.thePlayer.isSleeping()) {
          boolean flag = (Vars.WEB_RAPPEL_TIMER.get(this.mc.thePlayer) > 0.0F || WallCrawling.isInverted(this.mc.thePlayer))
             && Display.isActive()
             && this.mc.inGameHasFocus
@@ -78,8 +78,8 @@ public class SHEntityRenderer extends EntityRenderer {
             d1 = this.mc.objectMouseOver.hitVec.distanceTo(vec3);
          }
 
-         Vec3 vec31 = this.mc.renderViewEntity.getLook(partialTicks);
-         Vec3 vec32 = vec3.addVector(vec31.xCoord * dist, vec31.yCoord * dist, vec31.zCoord * dist);
+         Vec3 vec31 = this.mc.renderViewEntity.getViewVector(partialTicks);
+         Vec3 vec32 = vec3.addVector(vec31.x * dist, vec31.y * dist, vec31.z * dist);
          this.pointedEntity = null;
          Vec3 vec33 = null;
          float f1 = 1.0F;
@@ -87,12 +87,12 @@ public class SHEntityRenderer extends EntityRenderer {
 
          for (Entity entity : this.mc
             .theWorld
-            .getEntitiesWithinAABBExcludingEntity(
+            .getEntities(
                this.mc.renderViewEntity,
                this.mc
                   .renderViewEntity
                   .boundingBox
-                  .addCoord(vec31.xCoord * dist, vec31.yCoord * dist, vec31.zCoord * dist)
+                  .addCoord(vec31.x * dist, vec31.y * dist, vec31.z * dist)
                   .expand(f1, f1, f1)
             )) {
             if (entity.canBeCollidedWith()) {

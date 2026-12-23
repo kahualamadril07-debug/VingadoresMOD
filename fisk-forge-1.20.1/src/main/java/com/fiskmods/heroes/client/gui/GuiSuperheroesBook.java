@@ -87,7 +87,7 @@ public class GuiSuperheroesBook extends GuiScreen {
       this.book = book;
    }
 
-   public void initGui() {
+   public void init() {
       int x = (this.width - 278) / 2;
       int y = 3;
       this.buttonList.add(this.buttonDone = new GuiButton(0, this.width / 2 - 100, 199, 200, 20, I18n.format("gui.done", new Object[0])));
@@ -142,33 +142,33 @@ public class GuiSuperheroesBook extends GuiScreen {
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       if (this.mc.thePlayer != null) {
          if (!this.bookStack.hasTagCompound()) {
             this.bookStack.setTagCompound(new CompoundTag());
          }
 
-         this.writeToNBT(this.bookStack.getTagCompound());
+         this.save(this.bookStack.getTagCompound());
          MessageItemTrigger.IItemDataCallback.sendDataToServer(this.bookStack, buf -> ByteBufUtils.writeTag(buf, this.bookStack.getTagCompound()));
       }
    }
 
    public void readFromNBT(CompoundTag tag) {
-      this.currPage = Mth.clamp_int(tag.getInteger("Page"), 0, this.book.getTotalPagePairs());
-      if (tag.hasKey("Bookmarks", 9)) {
-         ListTag list = tag.getTagList("Bookmarks", 8);
+      this.currPage = Mth.clamp(tag.getInt("Page"), 0, this.book.getTotalPagePairs());
+      if (tag.contains("Bookmarks", 9)) {
+         ListTag list = tag.getList("Bookmarks", 8);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             Page page = this.book.getPageFromId(list.getStringTagAt(i));
             if (page != null) {
                this.bookmarks.add((page.pageNumber - 1) / 2);
             }
          }
-      } else if (tag.hasKey("Bookmarks", 11)) {
+      } else if (tag.contains("Bookmarks", 11)) {
          int[] aint = tag.getIntArray("Bookmarks");
 
          for (int pagePair : aint) {
@@ -181,20 +181,20 @@ public class GuiSuperheroesBook extends GuiScreen {
       }
    }
 
-   public void writeToNBT(CompoundTag tag) {
-      tag.setInteger("Page", this.currPage);
+   public void save(CompoundTag tag) {
+      tag.putInt("Page", this.currPage);
       if (!this.bookmarks.isEmpty()) {
          ListTag list = new ListTag();
 
          for (int pagePair : this.bookmarks) {
-            list.appendTag(new StringTag(this.book.getPageAt(pagePair * 2 + 1).pageId));
+            list.add(new StringTag(this.book.getPageAt(pagePair * 2 + 1).pageId));
          }
 
-         tag.setTag("Bookmarks", list);
+         tag.put("Bookmarks", list);
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       this.mc.getTextureManager().bindTexture(this.book.getBackground());
       int x = (this.width - 278) / 2;
@@ -204,14 +204,14 @@ public class GuiSuperheroesBook extends GuiScreen {
       boolean debug = false;
       ItemStack hoverItem = null;
       List<String> hoverText = null;
-      boolean unicode = this.fontRendererObj.getUnicodeFlag();
+      boolean unicode = this.font.getUnicodeFlag();
       boolean leftClick = Mouse.isButtonDown(0) && !this.leftMouseDown;
       boolean rightClick = Mouse.isButtonDown(1) && !this.rightMouseDown;
       boolean mousePressed = false;
       this.drawTexturedModalRect(x, y, 0, 0, 278, 180, 512, 256);
-      this.fontRendererObj.setUnicodeFlag(true);
-      this.fontRendererObj.drawString(currPage1 + "", x + 16, y + 10, 0);
-      this.fontRendererObj.drawString(currPage2 + "", x - 16 + 278 - this.fontRendererObj.getStringWidth(currPage2 + ""), y + 10, 0);
+      this.font.setUnicodeFlag(true);
+      this.font.drawString(currPage1 + "", x + 16, y + 10, 0);
+      this.font.drawString(currPage2 + "", x - 16 + 278 - this.font.getStringWidth(currPage2 + ""), y + 10, 0);
 
       for (Page page : this.book.pages) {
          page.clickables.clear();
@@ -221,14 +221,14 @@ public class GuiSuperheroesBook extends GuiScreen {
             boolean isChapter = page instanceof Chapter;
             int left = (page.pageNumber == currPage1 ? x + 16 : x + 146) + (isChapter ? 15 : 0);
             int top = isChapter ? y + 45 : y + 25;
-            if (!StringUtils.isNullOrEmpty(header[0])) {
+            if (!StringUtil.isNullOrEmpty(header[0])) {
                String s = EnumChatFormatting.BOLD + this.formatText(header[0]);
-               this.fontRendererObj.drawString(s, left + 58 - this.fontRendererObj.getStringWidth(s) / 2, top, 0);
+               this.font.drawString(s, left + 58 - this.font.getStringWidth(s) / 2, top, 0);
                top += 15;
-               if (!StringUtils.isNullOrEmpty(header[1])) {
+               if (!StringUtil.isNullOrEmpty(header[1])) {
                   top += 5;
                   s = this.formatText(header[1]);
-                  this.fontRendererObj.drawString(s, left + 58 - this.fontRendererObj.getStringWidth(s) / 2, top - 12, 0);
+                  this.font.drawString(s, left + 58 - this.font.getStringWidth(s) / 2, top - 12, 0);
                   top += 5;
                }
             }
@@ -248,7 +248,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                         int i = 0;
                         if (hero.getVersion() != null) {
                            String s = EnumChatFormatting.ITALIC + I18n.format(hero.getVersion(), new Object[0]);
-                           this.fontRendererObj.drawString(s, left + 58 - this.fontRendererObj.getStringWidth(s) / 2, y + 15, 0);
+                           this.font.drawString(s, left + 58 - this.font.getStringWidth(s) / 2, y + 15, 0);
                         }
 
                         if (!equipment.isEmpty()) {
@@ -293,7 +293,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                            fakePlayer.wornSuit = hero.getDefault();
 
                            for (int var93 = 0; var93 < Math.min(armor.size(), 4); var93++) {
-                              fakePlayer.setCurrentItemOrArmor(4 - var93, armor.get(var93));
+                              fakePlayer.setItemSlot(4 - var93, armor.get(var93));
                            }
 
                            Rectangle rect = new Rectangle(left + pageWidth, top - 5, 80, 0);
@@ -332,7 +332,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                         hero.getPowers()
                            .stream()
                            .sorted()
-                           .forEach(t -> list.add(String.format("<link=%s?c=%s>%s</link>", t.getUnlocalizedName(), "DARK_GREEN", t.getLocalizedName())));
+                           .forEach(t -> list.add(String.format("<link=%s?c=%s>%s</link>", t.getDescriptionId(), "DARK_GREEN", t.getLocalizedName())));
                         if (!hero.getPowers().isEmpty()) {
                            list.add("");
                         }
@@ -437,7 +437,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                               int i = -1;
                               if (button.cooldown != null && (i = button.cooldown.apply(fakePlayer, hero)) >= 0) {
                                  hoverText = Arrays.asList(
-                                    I18n.format("gui.metahuman_log.hero." + button.name, new Object[0]), StringUtils.ticksToElapsedTime(i)
+                                    I18n.format("gui.metahuman_log.hero." + button.name, new Object[0]), StringUtil.ticksToElapsedTime(i)
                                  );
                               } else {
                                  hoverText = Arrays.asList(I18n.format("gui.metahuman_log.hero." + button.name, new Object[0]));
@@ -525,11 +525,11 @@ public class GuiSuperheroesBook extends GuiScreen {
                this.drawParsedText(text, left, top, pageWidth, widgetBounds, page.clickables, lineColors);
             } else {
                String s2 = EnumChatFormatting.BOLD + I18n.format("book.metahumanLog.chapter", new Object[]{this.book.chapters.indexOf(page) + 1});
-               this.fontRendererObj.drawString(s2, left, top, 0);
+               this.font.drawString(s2, left, top, 0);
                GL11.glPushMatrix();
                GL11.glTranslatef(left, top + 20, 0.0F);
                GL11.glScalef(1.5F, 1.5F, 1.5F);
-               this.fontRendererObj.drawSplitString(EnumChatFormatting.BOLD + text, 0, 0, pageWidth, 0);
+               this.font.drawSplitString(EnumChatFormatting.BOLD + text, 0, 0, pageWidth, 0);
                GL11.glPopMatrix();
                this.updateWidgetBounds(left, top, pageWidth, page.widgets, widgetBounds);
             }
@@ -572,7 +572,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             }
 
             this.mc.getTextureManager().bindTexture(this.book.getBackground());
-            this.fontRendererObj.setUnicodeFlag(unicode);
+            this.font.setUnicodeFlag(unicode);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
             for (Widget widget : page.widgets) {
@@ -662,14 +662,14 @@ public class GuiSuperheroesBook extends GuiScreen {
 
                for (Rectangle rect : jsonClickable.getBounds()) {
                   Rectangle rect1 = new Rectangle(this.getOffset(jsonClickable, left, top, pageWidth));
-                  rect1.setSize(rect.width, rect.height);
+                  rect1.refreshDimensions(rect.width, rect.height);
                   clickable.bounds.add(rect1);
                }
 
                page.clickables.add(clickable);
             }
 
-            this.fontRendererObj.setUnicodeFlag(true);
+            this.font.setUnicodeFlag(true);
             SHRenderHelper.finishRenderItemIntoGUI();
          }
 
@@ -681,7 +681,7 @@ public class GuiSuperheroesBook extends GuiScreen {
          for (Clickable clickable : page.clickables) {
             for (Rectangle rect : clickable.bounds) {
                if (rect.contains(mouseX, mouseY)) {
-                  this.fontRendererObj.drawString(clickable.color.toString(), 0, 0, 0);
+                  this.font.drawString(clickable.color.toString(), 0, 0, 0);
                   this.zLevel += 100.0F;
 
                   for (Rectangle rect1 : clickable.bounds) {
@@ -733,9 +733,9 @@ public class GuiSuperheroesBook extends GuiScreen {
             || this.currPage > 0
                && !this.bookmarks.contains(this.currPage)
                && (
-                  this.currPage * 2 < this.book.pages.size() && !StringUtils.isNullOrEmpty(this.book.pages.get(this.currPage * 2).getSummaryTitle())
+                  this.currPage * 2 < this.book.pages.size() && !StringUtil.isNullOrEmpty(this.book.pages.get(this.currPage * 2).getSummaryTitle())
                      || this.currPage * 2 + 1 < this.book.pages.size()
-                        && !StringUtils.isNullOrEmpty(this.book.pages.get(this.currPage * 2 + 1).getSummaryTitle())
+                        && !StringUtil.isNullOrEmpty(this.book.pages.get(this.currPage * 2 + 1).getSummaryTitle())
                )) {
             Rectangle rect1 = new Rectangle(
                x1,
@@ -771,7 +771,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             }
 
             float shade = !hover && spacing <= 0
-               ? 1.0F - (1.0F - (float)index / this.bookmarks.size()) * Mth.clamp_float(0.25F - spacing / 8.0F, 0.0F, 0.5F)
+               ? 1.0F - (1.0F - (float)index / this.bookmarks.size()) * Mth.clamp(0.25F - spacing / 8.0F, 0.0F, 0.5F)
                : 1.0F;
             GL11.glColor4f(shade, shade, shade, 1.0F);
             this.zLevel += hover ? 100.0F : 0.0F;
@@ -784,10 +784,10 @@ public class GuiSuperheroesBook extends GuiScreen {
       }
 
       GL11.glDisable(3042);
-      this.fontRendererObj.setUnicodeFlag(unicode);
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      this.font.setUnicodeFlag(unicode);
+      super.render(mouseX, mouseY, partialTicks);
       if (hoverText != null && !hoverText.isEmpty()) {
-         this.drawHoveringText(hoverText, mouseX, mouseY, this.fontRendererObj);
+         this.drawHoveringText(hoverText, mouseX, mouseY, this.font);
       } else if (hoverItem != null) {
          this.renderToolTip(hoverItem, mouseX, mouseY);
       }
@@ -801,7 +801,7 @@ public class GuiSuperheroesBook extends GuiScreen {
    }
 
    public String getPageForItem(ItemStack stack) {
-      return stack.getItem() instanceof IItemListEntry ? ((IItemListEntry)stack.getItem()).getPageLink(stack) : stack.getUnlocalizedName();
+      return stack.getItem() instanceof IItemListEntry ? ((IItemListEntry)stack.getItem()).getPageLink(stack) : stack.getDescriptionId();
    }
 
    public List<String> getBookmarkText(int pageIndex) {
@@ -813,7 +813,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             Page page = this.book.pages.get(pageIndex * 2 + i);
             if (prevPage == null || !page.pageId.equals(prevPage.pageId)) {
                String s = page.getSummaryTitle();
-               if (!StringUtils.isNullOrEmpty(s)) {
+               if (!StringUtil.isNullOrEmpty(s)) {
                   hoverText.add(
                      EnumChatFormatting.GRAY
                         + I18n.format(
@@ -967,7 +967,7 @@ public class GuiSuperheroesBook extends GuiScreen {
          }
 
          while (index < s.length() && lineNum < 30) {
-            Rectangle rect = new Rectangle(left, top + lineNum * this.fontRendererObj.FONT_HEIGHT, 1, this.fontRendererObj.FONT_HEIGHT);
+            Rectangle rect = new Rectangle(left, top + lineNum * this.font.FONT_HEIGHT, 1, this.font.FONT_HEIGHT);
 
             while (!this.intersects(rect, widgetBounds) && rect.width < pageWidth) {
                rect.width++;
@@ -977,7 +977,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                lineNum++;
             } else {
                String s1 = s.substring(index);
-               List<String> list1 = this.fontRendererObj.listFormattedStringToWidth(s1, rect.width < pageWidth ? rect.width - 3 : rect.width);
+               List<String> list1 = this.font.listFormattedStringToWidth(s1, rect.width < pageWidth ? rect.width - 3 : rect.width);
                if (!list1.isEmpty()) {
                   String lineText = list1.get(0);
                   index += lineText.length();
@@ -1000,8 +1000,8 @@ public class GuiSuperheroesBook extends GuiScreen {
          String line1 = line;
 
          for (Entry<Integer[], String> e : links.entrySet()) {
-            int startIndex = Mth.clamp_int(e.getKey()[0] - column, 0, line.length());
-            int endIndex = Mth.clamp_int(e.getKey()[1] - column, 0, line.length());
+            int startIndex = Mth.clamp(e.getKey()[0] - column, 0, line.length());
+            int endIndex = Mth.clamp(e.getKey()[1] - column, 0, line.length());
             if (endIndex - startIndex > 0) {
                Clickable clickable = map.get(e.getKey());
                if (clickable == null) {
@@ -1018,10 +1018,10 @@ public class GuiSuperheroesBook extends GuiScreen {
                clickable.bounds
                   .add(
                      new Rectangle(
-                        left + this.fontRendererObj.getStringWidth(line.substring(0, startIndex)),
+                        left + this.font.getStringWidth(line.substring(0, startIndex)),
                         yPos,
-                        this.fontRendererObj.getStringWidth(line.substring(startIndex, endIndex)),
-                        this.fontRendererObj.FONT_HEIGHT
+                        this.font.getStringWidth(line.substring(startIndex, endIndex)),
+                        this.font.FONT_HEIGHT
                      )
                   );
                line1 = line.substring(0, startIndex)
@@ -1037,9 +1037,9 @@ public class GuiSuperheroesBook extends GuiScreen {
             prefix = prefix + lineColors.get(lines.indexOf(line));
          }
 
-         this.fontRendererObj.drawString(prefix + line1, left, yPos, 0);
+         this.font.drawString(prefix + line1, left, yPos, 0);
          column += line.length() + 1;
-         yPos += this.fontRendererObj.FONT_HEIGHT;
+         yPos += this.font.FONT_HEIGHT;
       }
    }
 

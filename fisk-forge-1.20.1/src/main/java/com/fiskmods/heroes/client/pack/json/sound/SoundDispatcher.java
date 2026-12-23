@@ -71,7 +71,7 @@ public class SoundDispatcher {
 
             for (String path : paths) {
                ResourceLocation location = new ResourceLocation(path);
-               PackSounds sounds = HeroPackLoader.INSTANCE.getSounds(location.getResourceDomain());
+               PackSounds sounds = HeroPackLoader.INSTANCE.getSounds(location.getNamespace());
                SoundRange r;
                if (sounds != null && (r = sounds.range.get(location)) != null) {
                   range = range == null ? r : r.add(range);
@@ -103,7 +103,7 @@ public class SoundDispatcher {
    }
 
    public void dispatchAtEntity(Entity entity, SoundDispatchData data) {
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          SoundRange range = this.getData(entity).getSyncRange(data.trigger);
          if (range.distance <= 0.0F) {
             return;
@@ -144,7 +144,7 @@ public class SoundDispatcher {
    }
 
    public void dispatchAt(Level world, double x, double y, double z, SoundDispatchData data) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          SoundRange range = this.soundData.getSyncRange(data.trigger);
          if (range.distance <= 0.0F) {
             return;
@@ -167,7 +167,7 @@ public class SoundDispatcher {
    }
 
    public void broadcastAtEntity(Entity entity, SoundDispatchData data) {
-      if (entity.worldObj.isRemote && this.hasTrigger(data.trigger)) {
+      if (entity.level.isClientSide && this.hasTrigger(data.trigger)) {
          SoundRange range = this.getData(entity).getSyncRange(data.trigger);
          if (range.distance <= 0.0F) {
             return;

@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
@@ -33,18 +33,18 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
       return false;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return -1;
    }
 
    @SideOnly(Side.CLIENT)
-   public AABB getSelectedBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getShape(Level world, int x, int y, int z) {
       this.setBounds(world.getBlockMetadata(x, y, z));
-      return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+      return super.getShape(world, x, y, z);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
@@ -67,9 +67,9 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
       float f = 0.0625F;
       float f1 = 0.0F;
       if (isBottom(metadata)) {
-         tile = (TileEntityBulletPress)world.getTileEntity(x, y, z);
-      } else if (world.getTileEntity(x, y - 1, z) instanceof TileEntityBulletPress) {
-         tile = (TileEntityBulletPress)world.getTileEntity(x, y - 1, z);
+         tile = (TileEntityBulletPress)world.getBlockEntity(x, y, z);
+      } else if (world.getBlockEntity(x, y - 1, z) instanceof TileEntityBulletPress) {
+         tile = (TileEntityBulletPress)world.getBlockEntity(x, y - 1, z);
       }
 
       if (tile != null) {
@@ -138,13 +138,13 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
       }
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote && player.canPlayerEdit(x, y, z, side, player.getHeldItem())) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide && player.mayBuild(x, y, z, side, player.getMainHandItem())) {
          if (!isBottom(world.getBlockMetadata(x, y, z))) {
             y--;
          }
 
-         if (world.getTileEntity(x, y, z) instanceof TileEntityBulletPress) {
+         if (world.getBlockEntity(x, y, z) instanceof TileEntityBulletPress) {
             player.openGui("fiskheroes", 11, world, x, y, z);
          }
       }
@@ -152,23 +152,23 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
       return true;
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (!isBottom(metadata)) {
-         if (world.getBlock(x, y - 1, z) != this) {
-            world.setBlockToAir(x, y, z);
+         if (world.getBlockState(x, y - 1, z) != this) {
+            world.removeBlock(x, y, z);
          }
-      } else if (world.getBlock(x, y + 1, z) != this) {
-         world.setBlockToAir(x, y, z);
+      } else if (world.getBlockState(x, y + 1, z) != this) {
+         world.removeBlock(x, y, z);
       }
    }
 
-   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
-      return y < world.getHeight() - 1 && super.canPlaceBlockAt(world, x, y, z) && super.canPlaceBlockAt(world, x, y + 1, z);
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      return y < world.getHeight() - 1 && super.canSurvive(world, x, y, z) && super.canSurvive(world, x, y + 1, z);
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      int rotation = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+      int rotation = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
       world.setBlock(x, y, z, this, rotation, 2);
       world.setBlock(x, y + 1, z, this, rotation | 4, 2);
    }
@@ -178,14 +178,14 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
    }
 
    public void onBlockHarvested(Level world, int x, int y, int z, int metadata, Player player) {
-      if (player.capabilities.isCreativeMode && !isBottom(metadata) && world.getBlock(x, y - 1, z) == this) {
-         world.setBlockToAir(x, y, z);
+      if (player.getAbilities.instabuild && !isBottom(metadata) && world.getBlockState(x, y - 1, z) == this) {
+         world.removeBlock(x, y, z);
       }
    }
 
    @SubscribeEvent
    public boolean onBlockEventReceived(Level world, int x, int y, int z, int key, int value) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       return tile != null && tile.receiveClientEvent(key, value);
    }
 

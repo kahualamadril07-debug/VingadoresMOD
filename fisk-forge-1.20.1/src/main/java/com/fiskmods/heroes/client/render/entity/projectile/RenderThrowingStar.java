@@ -21,7 +21,7 @@ public class RenderThrowingStar extends Render {
       this.bindEntityTexture(entity);
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y, (float)z);
-      GL11.glRotatef(entity.prevRotationYaw + (entity.rotationYaw - entity.prevRotationYaw) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
       GL11.glTranslatef(0.0F, 0.1F, 0.0F);
       GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
       float f11 = entity.arrowShake - partialTicks;

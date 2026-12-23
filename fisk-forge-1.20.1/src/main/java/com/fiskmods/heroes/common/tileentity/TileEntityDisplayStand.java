@@ -65,27 +65,27 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
          this.markDirty();
       }
 
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          Block block = this.getBlockType();
          if (block instanceof BlockDisplayStand
             && BlockDisplayStand.isTop(this.getBlockMetadata())
             && this.getBlockType() != ((BlockDisplayStand)block).getTopHalf()) {
             BlockDisplayStand.migrate(
-               this.worldObj, this.xCoord, this.yCoord, this.zCoord, ((BlockDisplayStand)block).getTopHalf()
+               this.level, this.x, this.y, this.z, ((BlockDisplayStand)block).getTopHalf()
             );
          }
       }
 
       if (this.fakePlayer != null) {
          for (int i = 0; i < 4; i++) {
-            this.fakePlayer.setCurrentItemOrArmor(4 - i, this.getStackInSlot(i));
+            this.fakePlayer.setItemSlot(4 - i, this.getStackInSlot(i));
          }
       }
 
       super.updateEntity();
       if (this.fakePlayer != null) {
-         this.fakePlayer.setCurrentItemOrArmor(0, this.getStackInSlot(6));
-         if (!this.worldObj.isRemote && SHTileHelper.getTileBase(this) == this) {
+         this.fakePlayer.setItemSlot(0, this.getStackInSlot(6));
+         if (!this.level.isClientSide && SHTileHelper.getTileBase(this) == this) {
             ItemStack equipped = this.getStackInSlot(4);
             if (equipped != null && equipped.getItem() == ModItems.tachyonPrototype && this.fakePlayer.ticksExisted % 20 == 0) {
                Hero hero = HeroTracker.get(this.fakePlayer);
@@ -164,7 +164,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
 
    public void setUsername(GameProfile profile) {
       this.displayProfile = profile;
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          Thread t = new Thread(this::validateUsername, "Display Stand User Profiler");
          t.setDaemon(true);
          t.start();
@@ -182,7 +182,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
 
    private void validateUsername() {
       if (this.displayProfile != null
-         && !StringUtils.isNullOrEmpty(this.displayProfile.getName())
+         && !StringUtil.isNullOrEmpty(this.displayProfile.getName())
          && (!this.displayProfile.isComplete() || !this.displayProfile.getProperties().containsKey("textures"))) {
          String name = this.displayProfile.getName();
          GameProfile profile = MinecraftServer.getServer().getPlayerProfileCache().getGameProfileForUsername(name);
@@ -207,7 +207,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
 
    public AABB getRenderBoundingBox() {
       return AABB.getBoundingBox(
-            this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1, this.yCoord + 2, this.zCoord + 1
+            this.x, this.y, this.z, this.x + 1, this.y + 2, this.z + 1
          )
          .expand(1.0, 1.0, 1.0);
    }
@@ -224,8 +224,8 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
    public void readCustomNBT(CompoundTag nbt) {
       super.readCustomNBT(nbt);
       this.displayColor = nbt.getByte("Color");
-      if (nbt.hasKey("Username", 10)) {
-         this.displayProfile = NBTUtil.readGameProfileFromNBT(nbt.getCompoundTag("Username"));
+      if (nbt.contains("Username", 10)) {
+         this.displayProfile = NBTUtil.readGameProfileFromNBT(nbt.getCompound("Username"));
       } else {
          this.displayProfile = null;
       }
@@ -234,11 +234,11 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
    @Override
    public void writeCustomNBT(CompoundTag nbt) {
       super.writeCustomNBT(nbt);
-      nbt.setByte("Color", (byte)this.displayColor);
+      nbt.putByte("Color", (byte)this.displayColor);
       if (this.displayProfile != null) {
          CompoundTag tag = new CompoundTag();
          NBTUtil.writeGameProfileToNBT(tag, this.displayProfile);
-         nbt.setTag("Username", tag);
+         nbt.put("Username", tag);
       }
    }
 

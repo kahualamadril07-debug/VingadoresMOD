@@ -49,13 +49,13 @@ public class SpellAtmospheric extends Spell {
 
    @Override
    public void onTrigger(LivingEntity caster) {
-      if (!caster.worldObj.isRemote && this.pushPower > 0.0F) {
+      if (!caster.level.isClientSide && this.pushPower > 0.0F) {
          double range = 34.0;
-         Vec3 look = caster.getLook(1.0F);
+         Vec3 look = caster.getViewVector(1.0F);
          AABB bounds = caster.boundingBox
-            .addCoord(look.xCoord * range, look.yCoord * range, look.zCoord * range)
+            .addCoord(look.x * range, look.y * range, look.z * range)
             .expand(1.0, 1.0, 1.0);
-         List<Entity> list = caster.worldObj.getEntitiesWithinAABBExcludingEntity(caster, bounds, IEntitySelector.selectAnything);
+         List<Entity> list = caster.level.getEntities(caster, bounds, IEntitySelector.selectAnything);
          LivingEntity realCaster = SHHelper.filterDuplicate(caster);
          float push = this.pushPower * this.pushPowerRule.get();
 
@@ -67,8 +67,8 @@ public class SpellAtmospheric extends Spell {
                   entity.boundingBox.minY + entity.getEyeHeight() - (caster.posY + caster.getEyeHeight()),
                   entity.posZ - caster.posZ
                );
-               double d0 = vec31.lengthVector();
-               double d1 = vec3.dotProduct(vec31.normalize());
+               double d0 = vec31.length();
+               double d1 = vec3.dot(vec31.normalize());
                if (d1 > 1.0 - 0.9 / d0 && caster.canEntityBeSeen(entity)) {
                   double d = Math.pow(entity.getDistanceToEntity(caster), 0.25) / 2.0;
                   if (d < 1.2 * push) {
@@ -78,9 +78,9 @@ public class SpellAtmospheric extends Spell {
                      }
 
                      d /= push;
-                     entity.motionX = entity.motionX + look.xCoord / d;
-                     entity.motionY = entity.motionY + look.yCoord / d;
-                     entity.motionZ = entity.motionZ + look.zCoord / d;
+                     entity.motionX = entity.motionX + look.x / d;
+                     entity.motionY = entity.motionY + look.y / d;
+                     entity.motionZ = entity.motionZ + look.z / d;
                   }
                }
             }
@@ -101,11 +101,11 @@ public class SpellAtmospheric extends Spell {
          .effectRenderer
          .addEffect(
             new EntitySHSpellWaveFX(
-               caster.worldObj,
+               caster.level,
                caster.posX,
                caster.posY + caster.getEyeHeight(),
                caster.posZ,
-               caster.getLookVec(),
+               caster.getLookAngle(),
                SHRenderHelper.hexToRGB(hex)
             )
          );

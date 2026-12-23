@@ -67,12 +67,12 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
             for (int i = 1; i < offsets.length; i++) {
                Vec3 v = Vec3.createVectorHelper(0.0, 0.0, 0.6875);
                float f1 = (float)Math.toRadians(360.0F / (i + 1));
-               v.rotateAroundY(f1 / 3.0F);
+               v.yRot(f1 / 3.0F);
 
                for (int j = 0; j <= i; j++) {
-                  offsets[i][j][0] = (float)v.xCoord;
-                  offsets[i][j][1] = (float)v.zCoord;
-                  v.rotateAroundY(f1);
+                  offsets[i][j][0] = (float)v.x;
+                  offsets[i][j][1] = (float)v.z;
+                  v.yRot(f1);
                }
             }
 

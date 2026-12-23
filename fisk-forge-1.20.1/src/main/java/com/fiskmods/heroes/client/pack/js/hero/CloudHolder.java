@@ -13,7 +13,7 @@ public class CloudHolder extends ResourceHolder<JsonCloud> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = JsonCloud.READER.read(manager, new ResourceLocation(this.key));
    }
 }

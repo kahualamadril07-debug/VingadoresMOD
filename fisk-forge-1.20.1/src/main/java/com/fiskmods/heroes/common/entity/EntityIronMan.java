@@ -62,7 +62,7 @@ public class EntityIronMan
 
    public EntityIronMan(Level world) {
       super(world);
-      this.getNavigator().setAvoidsWater(true);
+      this.getNavigation().setAvoidsWater(true);
       this.tasks.addTask(1, new EntityAISwimming(this));
       this.tasks.addTask(2, new EntityAIIronManAttack(this, 1.0, 30, 40, 30.0F));
       this.tasks.addTask(3, new EntityAIAttackOnCollide(this, 1.0, true));
@@ -75,10 +75,10 @@ public class EntityIronMan
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttributeMap().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
-      this.getAttributeMap().registerAttribute(ArmorAttribute.STEP_HEIGHT);
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(20.0);
-      this.getEntityAttribute(Attributes.movementSpeed).setBaseValue(0.275);
+      this.getAttributes().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
+      this.getAttributes().registerAttribute(ArmorAttribute.STEP_HEIGHT);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(20.0);
+      this.getAttribute(Attributes.movementSpeed).setBaseValue(0.275);
    }
 
    public boolean isAIEnabled() {
@@ -107,21 +107,21 @@ public class EntityIronMan
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
    }
 
-   public void onUpdate() {
-      if (this.isEntityAlive()) {
+   public void tick() {
+      if (this.isAlive()) {
          this.updateWornSuit();
          FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.START);
       }
 
-      super.onUpdate();
-      if (this.isEntityAlive()) {
+      super.tick();
+      if (this.isAlive()) {
          LivingEntity owner = this.getOwner();
-         this.data.onUpdate(this);
+         this.data.tick(this);
          if (this.exitTimer > 0 && --this.exitTimer == 0) {
             Vars.SUIT_OPEN.set(this, false);
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             if (this.getActivePotionEffects().size() > 0) {
                this.clearActivePotions();
             }
@@ -131,14 +131,14 @@ public class EntityIronMan
                   double dist = 0.25;
                   AABB aabb = this.boundingBox.expand(dist, dist, dist);
                   Player player = (Player)owner;
-                  if (player.isEntityAlive() && FiskMath.containsAABB(aabb, player.boundingBox)) {
+                  if (player.isAlive() && FiskMath.containsAABB(aabb, player.boundingBox)) {
                      for (int i = 1; i <= 4; i++) {
-                        if (this.getEquipmentInSlot(i) != null) {
-                           if (player.getEquipmentInSlot(i) != null && !player.inventory.addItemStackToInventory(player.getEquipmentInSlot(i))) {
-                              player.entityDropItem(player.getEquipmentInSlot(i), 0.0F);
+                        if (this.getItemBySlot(i) != null) {
+                           if (player.getItemBySlot(i) != null && !player.inventory.addItemStackToInventory(player.getItemBySlot(i))) {
+                              player.entityDropItem(player.getItemBySlot(i), 0.0F);
                            }
 
-                           player.setCurrentItemOrArmor(i, this.getEquipmentInSlot(i));
+                           player.setItemSlot(i, this.getItemBySlot(i));
                         }
                      }
 
@@ -152,16 +152,16 @@ public class EntityIronMan
                      Vars.MASK_OPEN_TIMER.set(player, (byte)0).sync();
                      Vars.MASK_OPEN_TIMER2.set(player, 0.0F).sync();
                      Vars.MASK_OPEN.set(player, false).sync();
-                     this.setDead();
+                     this.discard();
                   }
                }
 
                if (owner != null) {
-                  this.newRotationYaw = this.rotationYaw = this.renderYawOffset = this.rotationYawHead = owner.renderYawOffset;
+                  this.newRotationYaw = this.yRot = this.renderYawOffset = this.rotationYawHead = owner.renderYawOffset;
                }
             }
 
-            if (this.getAttackTarget() != null) {
+            if (this.getTarget() != null) {
                this.aggroTimer = 30;
             } else if (this.aggroTimer > 0) {
                this.aggroTimer--;
@@ -173,13 +173,13 @@ public class EntityIronMan
             }
          }
 
-         if (Vars.SUIT_OPEN.get(this) && !this.getNavigator().noPath()) {
-            this.getNavigator().setPath(null, 0.0);
+         if (Vars.SUIT_OPEN.get(this) && !this.getNavigation().noPath()) {
+            this.getNavigation().setPath(null, 0.0);
          }
 
          if (owner != null && Vars.FLYING.get(this) && Vars.SUIT_OPEN.get(this)) {
             double d = 1.0
-               - Mth.clamp_double(2.0 - this.getDistance(owner.posX, owner.boundingBox.minY, owner.posZ) * 0.75, 0.0, 1.0);
+               - Mth.clamp_double(2.0 - this.distanceTo(owner.posX, owner.boundingBox.minY, owner.posZ) * 0.75, 0.0, 1.0);
             this.motionY *= d;
          }
 
@@ -187,7 +187,7 @@ public class EntityIronMan
       }
    }
 
-   public boolean attackEntityFrom(DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
       if (source == DamageSource.magic
          || source == DamageSource.starve
          || source == DamageSource.cactus
@@ -195,15 +195,15 @@ public class EntityIronMan
          return false;
       }
 
-      if (super.attackEntityFrom(source, amount) && SHHelper.canArmorBlock(this, source)) {
+      if (super.hurt(source, amount) && SHHelper.canArmorBlock(this, source)) {
          for (int i = 4; i > 0; i--) {
-            ItemStack stack = this.getEquipmentInSlot(i);
+            ItemStack stack = this.getItemBySlot(i);
             if (stack != null) {
                stack.damageItem((int)Math.max(amount / 4.0F, 1.0F), this);
                if (stack.stackSize <= 0) {
-                  this.setCurrentItemOrArmor(i, null);
+                  this.setItemSlot(i, null);
                   this.hurtResistantTime = 0;
-                  super.attackEntityFrom(source, Float.MAX_VALUE);
+                  super.hurt(source, Float.MAX_VALUE);
                   break;
                }
             }
@@ -220,7 +220,7 @@ public class EntityIronMan
 
    protected boolean interact(Player player) {
       if (this.isOwner(player)) {
-         if (player.isSneaking()) {
+         if (player.isShiftKeyDown()) {
             if (!Vars.FLYING.get(this) && this.onGround) {
                this.motionY += 0.7;
             }
@@ -238,9 +238,9 @@ public class EntityIronMan
       return true;
    }
 
-   public String getCommandSenderName() {
+   public String getName() {
       Hero hero;
-      return this.hasCustomNameTag() ? this.getCustomNameTag() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getCommandSenderName());
+      return this.hasCustomName() ? this.getName() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getName());
    }
 
    public AABB getCollisionBox(Entity entity) {
@@ -289,8 +289,8 @@ public class EntityIronMan
       return entityData;
    }
 
-   public void entityInit() {
-      super.entityInit();
+   public void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(16, "");
    }
 
@@ -302,11 +302,11 @@ public class EntityIronMan
       this.dataWatcher.updateObject(16, owner);
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      this.data.readFromNBT(nbt.getCompoundTag("Data"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      this.data.readFromNBT(nbt.getCompound("Data"));
       String s = "";
-      if (nbt.hasKey("OwnerUUID", 8)) {
+      if (nbt.contains("OwnerUUID", 8)) {
          s = nbt.getString("OwnerUUID");
       } else {
          s = PreYggdrasilConverter.func_152719_a(nbt.getString("Owner"));
@@ -317,20 +317,20 @@ public class EntityIronMan
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setTag("Data", this.data.writeToNBT(new CompoundTag()));
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.put("Data", this.data.save(new CompoundTag()));
       if (this.func_152113_b() == null) {
-         nbt.setString("OwnerUUID", "");
+         nbt.putString("OwnerUUID", "");
       } else {
-         nbt.setString("OwnerUUID", this.func_152113_b());
+         nbt.putString("OwnerUUID", this.func_152113_b());
       }
    }
 
    public LivingEntity getOwner() {
       try {
          UUID uuid = UUID.fromString(this.func_152113_b());
-         return uuid == null ? null : this.worldObj.getPlayerEntityByUUID(uuid);
+         return uuid == null ? null : this.level.getPlayerByUUID(uuid);
       } catch (IllegalArgumentException e) {
          return null;
       }
@@ -362,11 +362,11 @@ public class EntityIronMan
       if (d3 >= 1.0E-7) {
          float f2 = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
          float f3 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
-         this.rotationYaw = f2;
-         this.rotationPitch = f3;
+         this.yRot = f2;
+         this.xRot = f3;
       }
 
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          InteractionRepulsor.shoot(this);
       }
    }

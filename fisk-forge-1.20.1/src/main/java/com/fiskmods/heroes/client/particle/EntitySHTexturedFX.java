@@ -34,9 +34,9 @@ public abstract class EntitySHTexturedFX extends EntityFX {
       EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
       EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
       EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
-      float x = (float)(SHRenderHelper.interpolate(this.posX, this.prevPosX) - interpPosX);
-      float y = (float)(SHRenderHelper.interpolate(this.posY, this.prevPosY) - interpPosY);
-      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.prevPosZ) - interpPosZ);
+      float x = (float)(SHRenderHelper.interpolate(this.posX, this.xo) - interpPosX);
+      float y = (float)(SHRenderHelper.interpolate(this.posY, this.yo) - interpPosY);
+      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.zo) - interpPosZ);
       float scale = 0.1F * this.particleScale;
       GL11.glDepthMask(false);
       GL11.glEnable(3042);

@@ -36,7 +36,7 @@ public class RenderCactus extends RenderLiving {
             if (entity.isRiding() && entity.ridingEntity instanceof LivingEntity) {
                LivingEntity entitylivingbase1 = (LivingEntity)entity.ridingEntity;
                f2 = this.interpolateRotation(entitylivingbase1.prevRenderYawOffset, entitylivingbase1.renderYawOffset, partialTicks);
-               float f4 = Mth.wrapAngleTo180_float(f3 - f2);
+               float f4 = Mth.wrapDegrees(f3 - f2);
                if (f4 < -85.0F) {
                   f4 = -85.0F;
                }
@@ -51,7 +51,7 @@ public class RenderCactus extends RenderLiving {
                }
             }
 
-            float f13 = entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks;
+            float f13 = entity.xRotO + (entity.xRot - entity.xRotO) * partialTicks;
             this.renderLivingAt(entity, x, y + 0.5, z);
             float f4 = this.handleRotationFloat(entity, partialTicks);
             this.rotateCorpse(entity, f4, f2, partialTicks);

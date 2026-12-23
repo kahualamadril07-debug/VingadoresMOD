@@ -29,8 +29,8 @@ public class GuiBulletPress extends GuiContainer {
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format("gui.bullet_press", new Object[0]);
-      this.fontRendererObj.drawString(s, (this.xSize - this.fontRendererObj.getStringWidth(s)) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, (this.xSize - this.font.getStringWidth(s)) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
       if (this.mc.thePlayer.inventory.getItemStack() == null) {
          mouseX -= this.guiLeft;
          mouseY -= this.guiTop;
@@ -56,7 +56,7 @@ public class GuiBulletPress extends GuiContainer {
          }
 
          if (s != null) {
-            this.drawHoveringText(Collections.singletonList(s), mouseX, mouseY, this.fontRendererObj);
+            this.drawHoveringText(Collections.singletonList(s), mouseX, mouseY, this.font);
             SHRenderHelper.setupRenderItemIntoGUI();
          }
       }

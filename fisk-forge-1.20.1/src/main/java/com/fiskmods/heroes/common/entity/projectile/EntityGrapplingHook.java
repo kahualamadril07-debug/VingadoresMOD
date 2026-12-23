@@ -33,7 +33,7 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
             || player.swingProgressInt == 1
             || iter != null && !iter.hero.hasPermission(player, "USE_GRAPPLING_GUN")
             || Vars.GLIDING.get(player)) {
-            this.setDead();
+            this.discard();
          }
 
          if (this.inGround || this.hookedEntity != null) {
@@ -50,10 +50,10 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
             }
 
             v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
-            e.motionX = e.motionX * d + v.xCoord;
-            e.motionY = e.motionY * d + v.yCoord;
-            e.motionZ = e.motionZ * d + v.zCoord;
-            if (e.motionY >= 0.0 || v.yCoord >= 0.0) {
+            e.motionX = e.motionX * d + v.x;
+            e.motionY = e.motionY * d + v.y;
+            e.motionZ = e.motionZ * d + v.z;
+            if (e.motionY >= 0.0 || v.y >= 0.0) {
                e.fallDistance = 0.0F;
             }
          }
@@ -62,16 +62,16 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
 
    @Override
    public void onUpdateInternal() {
-      for (Entity e : this.worldObj.loadedEntityList) {
+      for (Entity e : this.level.loadedEntityList) {
          if (e instanceof EntityGrapplingHook && !(e instanceof EntityGrapplingPair)) {
             EntityGrapplingHook hook = (EntityGrapplingHook)e;
-            if (hook != this && hook.isEntityAlive() && hook.getShooter() == this.getShooter()) {
+            if (hook != this && hook.isAlive() && hook.getShooter() == this.getShooter()) {
                if (hook.ticksExisted <= this.ticksExisted) {
-                  this.setDead();
+                  this.discard();
                   return;
                }
 
-               hook.setDead();
+               hook.discard();
             }
          }
       }
@@ -94,7 +94,7 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
 
    @Override
    protected void onImpactEntity(MovingObjectPosition mop) {
-      if (!this.worldObj.isRemote && this.hookedEntity == null && mop.entityHit != null && mop.entityHit != this.getShooter()) {
+      if (!this.level.isClientSide && this.hookedEntity == null && mop.entityHit != null && mop.entityHit != this.getShooter()) {
          this.hookWithNotify(mop.entityHit);
       }
    }

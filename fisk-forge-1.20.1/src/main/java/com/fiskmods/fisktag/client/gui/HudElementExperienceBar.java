@@ -39,7 +39,7 @@ public class HudElementExperienceBar extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.prevDisplayTimer = this.displayTimer;
       if (!this.mc.isGamePaused()) {
          Experience currXp = FTPlayerData.getData(this.mc.thePlayer).getExperience();
@@ -79,13 +79,13 @@ public class HudElementExperienceBar extends HudElement {
 
          if (this.displayTicks > 0 && --this.displayTicks > 0) {
             this.displayTimer = this.displayTimer + (1.0F - this.displayTimer) / 4.0F;
-            this.displayTimer = Mth.clamp_float(this.displayTimer, 0.0F, 1.0F);
+            this.displayTimer = Mth.clamp(this.displayTimer, 0.0F, 1.0F);
          }
 
          if (this.experience.matches(currXp)) {
             if (this.displayTicks == 0) {
                this.displayTimer = this.displayTimer - this.displayTimer / 3.0F;
-               this.displayTimer = Mth.clamp_float(this.displayTimer, 0.0F, 1.0F);
+               this.displayTimer = Mth.clamp(this.displayTimer, 0.0F, 1.0F);
                this.lastXp = null;
             }
 
@@ -97,7 +97,7 @@ public class HudElementExperienceBar extends HudElement {
          }
 
          this.displayTicks = 60;
-         int remaining = Mth.clamp_int(this.experience.computeDifference(currXp) / 6, 1, 4000);
+         int remaining = Mth.clamp(this.experience.computeDifference(currXp) / 6, 1, 4000);
          if (currXp.hasMoreThan(this.experience)) {
             this.mc
                .getSoundHandler()

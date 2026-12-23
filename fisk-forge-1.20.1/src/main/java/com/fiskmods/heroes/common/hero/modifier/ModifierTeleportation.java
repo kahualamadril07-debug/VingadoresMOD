@@ -23,13 +23,13 @@ public class ModifierTeleportation extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          int delay = Vars.TELEPORT_DELAY.get(entity) & 255;
          SHHelper.incr(Vars.TELEPORT_TIMER, entity, 5.0F, delay > 0);
          if (delay > 0) {
             delay--;
-            if (Vars.TELEPORT_DELAY.set(entity, (byte)delay).success() && delay == 0 && !entity.worldObj.isRemote) {
+            if (Vars.TELEPORT_DELAY.set(entity, (byte)delay).success() && delay == 0 && !entity.level.isClientSide) {
                DimensionalCoords coords = Vars.TELEPORT_DEST.get(entity);
                if (coords != null) {
                   if (entity.isRiding()) {
@@ -38,7 +38,7 @@ public class ModifierTeleportation extends Modifier {
 
                   int id = Vars.GRABBED_BY.get(entity);
                   Entity grabber;
-                  if (id > -1 && (grabber = entity.worldObj.getEntityByID(id)) != null) {
+                  if (id > -1 && (grabber = entity.level.getEntityByID(id)) != null) {
                      Vars.GRAB_ID.set(grabber, -1).sync();
                      Vars.GRABBED_BY.set(entity, -1).sync();
                   }
@@ -70,9 +70,9 @@ public class ModifierTeleportation extends Modifier {
                         playerMP.triggerAchievement(SHAchievements.MOON);
                      }
                   } else {
-                     Block block = entity.worldObj.getBlock(coords.posX, coords.posY - 1, coords.posZ);
-                     AABB aabb = block.getCollisionBoundingBoxFromPool(entity.worldObj, coords.posX, coords.posY - 1, coords.posZ);
-                     entity.setPositionAndUpdate(coords.posX + 0.5, aabb == null ? coords.posY - 1 : aabb.maxY, coords.posZ + 0.5);
+                     Block block = entity.level.getBlockState(coords.posX, coords.posY - 1, coords.posZ);
+                     AABB aabb = block.getCollisionShape(entity.level, coords.posX, coords.posY - 1, coords.posZ);
+                     entity.teleportTo(coords.posX + 0.5, aabb == null ? coords.posY - 1 : aabb.maxY, coords.posZ + 0.5);
                      entity.fallDistance = 0.0F;
                   }
                }

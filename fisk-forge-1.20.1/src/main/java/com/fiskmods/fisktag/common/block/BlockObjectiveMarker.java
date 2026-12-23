@@ -17,8 +17,8 @@ public class BlockObjectiveMarker extends Block implements IMarkerBlock {
       this.disableStats();
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide) {
          int metadata = world.getBlockMetadata(x, y, z);
          ObjectiveLocation.ObjectiveType type = ObjectiveLocation.ObjectiveType.fromOrdinal(metadata).cycle();
          world.setBlockMetadataWithNotify(x, y, z, type.ordinal(), 2);
@@ -27,11 +27,11 @@ public class BlockObjectiveMarker extends Block implements IMarkerBlock {
       return true;
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       return null;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockObjectiveMarker.RENDER_ID;
    }
 

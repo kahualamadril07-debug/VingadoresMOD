@@ -54,21 +54,21 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
       boolean prevBurning = this.isBurning();
       boolean dirty = false;
       if (this.burnTime > 0) {
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             float f = 0.0625F;
             AABB aabb = AABB.getBoundingBox(
-                  this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1, this.yCoord + 1, this.zCoord + 1
+                  this.x, this.y, this.z, this.x + 1, this.y + 1, this.z + 1
                )
                .contract(f, f, f);
 
-            for (LivingEntity entity : this.worldObj.getEntitiesWithinAABB(LivingEntity.class, aabb)) {
-               if (entity.attackEntityFrom(DamageSource.inFire, 4.0F) && entity.getHealth() <= 0.0F && entity instanceof Player) {
+            for (LivingEntity entity : this.level.getEntitiesOfClass(LivingEntity.class, aabb)) {
+               if (entity.hurt(DamageSource.inFire, 4.0F) && entity.getHealth() <= 0.0F && entity instanceof Player) {
                   ItemStack stack = new ItemStack(Items.skull, 1, 3);
                   CompoundTag nbt = new CompoundTag();
                   CompoundTag tag = new CompoundTag();
-                  tag.setString("Name", entity.getCommandSenderName());
-                  tag.setString("Id", entity.getUniqueID().toString());
-                  nbt.setTag("SkullOwner", tag);
+                  tag.putString("Name", entity.getName());
+                  tag.putString("Id", entity.getUniqueID().toString());
+                  nbt.put("SkullOwner", tag);
                   stack.setTagCompound(nbt);
                   ((Player)entity).func_146097_a(stack, true, false);
                }
@@ -79,7 +79,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
       }
 
       if (this.burnTime == 0 && fuel != null && fuel.getItem() == Items.coal) {
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             this.shrink(fuel, 1, 1);
          }
 
@@ -89,7 +89,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
 
       if (this.burnTime > 0 && this.cookTime < 600 && input != null && input.getItem() != Items.coal) {
          this.cookTime++;
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             if (this.cookTime == 400) {
                this.setInventorySlotContents(0, this.createPizza());
 
@@ -109,10 +109,10 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
          this.cookTime = 0;
       }
 
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          if (prevBurning != this.isBurning()) {
             dirty = true;
-            BlockPizzaOven.setState(this.isBurning(), this.worldObj, this.xCoord, this.yCoord, this.zCoord);
+            BlockPizzaOven.setState(this.isBurning(), this.level, this.x, this.y, this.z);
          }
 
          if (dirty) {
@@ -131,11 +131,11 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    public void onInventoryChanged(TileEntityContainer tile, int index, ItemStack stack, ItemStack prevStack) {
       if (index == 0 && !ItemStack.areItemStacksEqual(stack, prevStack)) {
          this.blockMetadata = -1;
-         this.worldObj
+         this.level
             .setBlockMetadataWithNotify(
-               this.xCoord,
-               this.yCoord,
-               this.zCoord,
+               this.x,
+               this.y,
+               this.z,
                this.getBlockMetadata() & 3
                   | (
                         stack == null
@@ -151,17 +151,17 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    @Override
    public void readCustomNBT(CompoundTag compound) {
       super.readCustomNBT(compound);
-      this.fuelAmount = compound.getInteger("FuelAmount");
-      this.burnTime = compound.getInteger("BurnTime");
-      this.cookTime = compound.getInteger("CookTime");
+      this.fuelAmount = compound.getInt("FuelAmount");
+      this.burnTime = compound.getInt("BurnTime");
+      this.cookTime = compound.getInt("CookTime");
    }
 
    @Override
    public void writeCustomNBT(CompoundTag compound) {
       super.writeCustomNBT(compound);
-      compound.setInteger("FuelAmount", (short)this.fuelAmount);
-      compound.setInteger("BurnTime", (short)this.burnTime);
-      compound.setInteger("CookTime", (short)this.cookTime);
+      compound.putInt("FuelAmount", (short)this.fuelAmount);
+      compound.putInt("BurnTime", (short)this.burnTime);
+      compound.putInt("CookTime", (short)this.cookTime);
    }
 
    public boolean isBurning() {
@@ -184,7 +184,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    public boolean addFuel(ItemStack stack) {
       ItemStack fuel = this.getStackInSlot(1);
       if (fuel == null || fuel.stackSize < 8 && stack.isItemEqual(fuel) && ItemStack.areItemStackTagsEqual(stack, fuel)) {
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             if (fuel == null) {
                fuel = stack.copy();
                fuel.stackSize = 1;
@@ -204,7 +204,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
 
    public boolean addBottom(ItemStack stack) {
       if (this.getStackInSlot(0) == null) {
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             stack = stack.copy();
             stack.stackSize = 1;
             this.setInventorySlotContents(0, stack);
@@ -222,7 +222,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
       if (!this.isCooked() && (input = this.getStackInSlot(0)) != null && input.getItem() == ModItems.pizzaBottom) {
          for (int slot : INGREDIENTS) {
             if (this.getStackInSlot(slot) == null) {
-               if (!this.worldObj.isRemote) {
+               if (!this.level.isClientSide) {
                   stack = stack.copy();
                   stack.stackSize = 1;
                   this.setInventorySlotContents(slot, stack);

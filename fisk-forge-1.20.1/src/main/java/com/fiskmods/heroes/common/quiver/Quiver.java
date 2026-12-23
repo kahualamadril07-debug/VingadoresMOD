@@ -35,7 +35,7 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
       }
 
       this.setMetadata(quiver.getMetadata());
-      this.setEnchanted(quiver.isItemEnchanted());
+      this.setEnchanted(quiver.isEnchanted());
    }
 
    public long getBinaryCode() {
@@ -157,7 +157,7 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
    }
 
    @Override
-   public Tag writeToNBT() {
+   public Tag save() {
       return new LongTag(this.getBinaryCode());
    }
 

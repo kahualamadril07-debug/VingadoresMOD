@@ -61,8 +61,8 @@ public class FTClassData {
       this.altIndices = nbt.getIntArray("ClassAlts");
    }
 
-   public void writeToNBT(CompoundTag nbt) {
-      nbt.setByte("Class", (byte)this.index);
-      nbt.setIntArray("ClassAlts", this.altIndices);
+   public void save(CompoundTag nbt) {
+      nbt.putByte("Class", (byte)this.index);
+      nbt.putIntArray("ClassAlts", this.altIndices);
    }
 }

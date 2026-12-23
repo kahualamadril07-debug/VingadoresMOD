@@ -36,14 +36,14 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
 
    public EntityProjectileNew(Level world) {
       super(world);
-      this.setSize(0.2F, 0.2F);
+      this.refreshDimensions(0.2F, 0.2F);
       this.renderDistanceWeight = 10.0;
       this.yOffset = 0.0F;
    }
 
    public EntityProjectileNew(Level world, double x, double y, double z) {
       this(world);
-      this.setPosition(x, y, z);
+      this.setPos(x, y, z);
    }
 
    public EntityProjectileNew(Level world, LivingEntity entity) {
@@ -53,19 +53,19 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    }
 
    protected void shootFrom(Entity shooter) {
-      this.setLocationAndAngles(
-         shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ, shooter.rotationYaw, shooter.rotationPitch
+      this.moveTo(
+         shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ, shooter.yRot, shooter.xRot
       );
-      this.posX = this.posX - Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
+      this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
       this.posY -= 0.1;
-      this.posZ = this.posZ - Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
-      this.setPosition(this.posX, this.posY, this.posZ);
+      this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+      this.setPos(this.posX, this.posY, this.posZ);
       this.yOffset = 0.0F;
-      this.motionX = -Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-      this.motionZ = Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-      this.motionY = -Mth.sin(this.rotationPitch / 180.0F * (float) Math.PI);
+      this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+      this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+      this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
       this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.getVelocityFactor(), this.getStrayFactor());
    }
 
@@ -84,14 +84,14 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.motionY = y;
       this.motionZ = z;
       float f1 = Mth.sqrt_double(x * x + z * z);
-      this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
-      this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(y, f1) * 180.0 / Math.PI);
+      this.yRotO = this.yRot = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
+      this.xRotO = this.xRot = (float)(Math.atan2(y, f1) * 180.0 / Math.PI);
       this.ticksInGround = 0;
    }
 
    @SideOnly(Side.CLIENT)
    public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int p_70056_9_) {
-      this.setPosition(x, y, z);
+      this.setPos(x, y, z);
       this.setRotation(yaw, pitch);
    }
 
@@ -100,26 +100,26 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.motionX = x;
       this.motionY = y;
       this.motionZ = z;
-      if (this.prevRotationPitch == 0.0F && this.prevRotationYaw == 0.0F) {
+      if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
          float f = Mth.sqrt_double(x * x + z * z);
-         this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
-         this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(y, f) * 180.0 / Math.PI);
-         this.prevRotationPitch = this.rotationPitch;
-         this.prevRotationYaw = this.rotationYaw;
-         this.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, this.rotationPitch);
+         this.yRotO = this.yRot = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
+         this.xRotO = this.xRot = (float)(Math.atan2(y, f) * 180.0 / Math.PI);
+         this.xRotO = this.xRot;
+         this.yRotO = this.yRot;
+         this.moveTo(this.posX, this.posY, this.posZ, this.yRot, this.xRot);
          this.ticksInGround = 0;
       }
    }
 
    public Entity getShooter() {
       if (this.shootingEntity == null && this.shooterName != null) {
-         this.shootingEntity = this.worldObj.getPlayerEntityByName(this.shooterName);
+         this.shootingEntity = this.level.getPlayerByName(this.shooterName);
       }
 
       return this.shootingEntity;
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
    }
 
    protected int getLifespan() {
@@ -154,11 +154,11 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.xTile = mop.blockX;
       this.yTile = mop.blockY;
       this.zTile = mop.blockZ;
-      this.inTile = this.worldObj.getBlock(this.xTile, this.yTile, this.zTile);
-      this.inData = this.worldObj.getBlockMetadata(this.xTile, this.yTile, this.zTile);
-      this.motionX = (float)(mop.hitVec.xCoord - this.posX);
-      this.motionY = (float)(mop.hitVec.yCoord - this.posY);
-      this.motionZ = (float)(mop.hitVec.zCoord - this.posZ);
+      this.inTile = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
+      this.inData = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
+      this.motionX = (float)(mop.hitVec.x - this.posX);
+      this.motionY = (float)(mop.hitVec.y - this.posY);
+      this.motionZ = (float)(mop.hitVec.z - this.posZ);
       float velocity = Mth.sqrt_double(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
@@ -168,26 +168,26 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
       this.inGround = true;
       this.arrowShake = 7;
-      if (this.inTile.getMaterial() != Material.air) {
-         this.inTile.onEntityCollidedWithBlock(this.worldObj, this.xTile, this.yTile, this.zTile, this);
+      if (this.inTile.defaultBlockState() != Material.air) {
+         this.inTile.entityInside(this.level, this.xTile, this.yTile, this.zTile, this);
       }
    }
 
    protected void onImpactEntity(MovingObjectPosition mop) {
    }
 
-   public void onUpdate() {
-      super.onUpdate();
-      if (this.prevRotationPitch == 0.0F && this.prevRotationYaw == 0.0F) {
+   public void tick() {
+      super.tick();
+      if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
          float f = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
+         this.yRotO = this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRotO = this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
       }
 
-      Block block = this.worldObj.getBlock(this.xTile, this.yTile, this.zTile);
-      if (block.getMaterial() != Material.air) {
-         block.setBlockBoundsBasedOnState(this.worldObj, this.xTile, this.yTile, this.zTile);
-         AABB aabb = block.getCollisionBoundingBoxFromPool(this.worldObj, this.xTile, this.yTile, this.zTile);
+      Block block = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
+      if (block.defaultBlockState() != Material.air) {
+         block.setBlockBoundsBasedOnState(this.level, this.xTile, this.yTile, this.zTile);
+         AABB aabb = block.getCollisionShape(this.level, this.xTile, this.yTile, this.zTile);
          if (aabb != null && aabb.isVecInside(Vec3.createVectorHelper(this.posX, this.posY, this.posZ))) {
             this.inGround = true;
          }
@@ -198,11 +198,11 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       }
 
       if (this.inGround) {
-         int metadata = this.worldObj.getBlockMetadata(this.xTile, this.yTile, this.zTile);
+         int metadata = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
          if (block == this.inTile && metadata == this.inData) {
             this.ticksInGround++;
             if (this.ticksInGround == this.getLifespan()) {
-               this.setDead();
+               this.discard();
             }
          } else {
             this.inGround = false;
@@ -218,15 +218,15 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          Vec3 vec3 = Vec3.createVectorHelper(
             this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
          );
-         MovingObjectPosition mop = this.worldObj.rayTraceBlocks(vec31, vec3, false, true, false);
+         MovingObjectPosition mop = this.level.rayTraceBlocks(vec31, vec3, false, true, false);
          vec31 = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
          vec3 = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          if (mop != null) {
-            vec3 = Vec3.createVectorHelper(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
+            vec3 = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
-         List<Entity> list = this.worldObj
-            .getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+         List<Entity> list = this.level
+            .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
          Entity entity = null;
          double d0 = 0.0;
 
@@ -251,7 +251,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
 
          if (mop != null && mop.entityHit != null && mop.entityHit instanceof Player) {
             Player player = (Player)mop.entityHit;
-            if (player.capabilities.disableDamage || this.shootingEntity instanceof Player && !((Player)this.shootingEntity).canAttackPlayer(player)
+            if (player.getAbilities.invulnerable || this.shootingEntity instanceof Player && !((Player)this.shootingEntity).canAttackPlayer(player)
                )
              {
                mop = null;
@@ -272,33 +272,33 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          }
 
          float f2 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.rotationPitch = (float)(Math.atan2(this.motionY, f2) * 180.0 / Math.PI);
+         this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRot = (float)(Math.atan2(this.motionY, f2) * 180.0 / Math.PI);
 
-         while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
-            this.prevRotationPitch -= 360.0F;
+         while (this.xRot - this.xRotO < -180.0F) {
+            this.xRotO -= 360.0F;
          }
 
-         while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
-            this.prevRotationPitch += 360.0F;
+         while (this.xRot - this.xRotO >= 180.0F) {
+            this.xRotO += 360.0F;
          }
 
-         while (this.rotationYaw - this.prevRotationYaw < -180.0F) {
-            this.prevRotationYaw -= 360.0F;
+         while (this.yRot - this.yRotO < -180.0F) {
+            this.yRotO -= 360.0F;
          }
 
-         while (this.rotationYaw - this.prevRotationYaw >= 180.0F) {
-            this.prevRotationYaw += 360.0F;
+         while (this.yRot - this.yRotO >= 180.0F) {
+            this.yRotO += 360.0F;
          }
 
-         this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
-         this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
+         this.xRot = this.xRotO + (this.xRot - this.xRotO) * 0.2F;
+         this.yRot = this.yRotO + (this.yRot - this.yRotO) * 0.2F;
          float f3 = 0.99F;
          float f1 = 0.05F;
          if (this.isInWater()) {
             for (int l = 0; l < 4; l++) {
                float f4 = 0.25F;
-               this.worldObj
+               this.level
                   .spawnParticle(
                      "bubble",
                      this.posX - this.motionX * f4,
@@ -321,33 +321,33 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          this.motionY *= f3;
          this.motionZ *= f3;
          this.motionY = this.motionY - ASMHooks.getEntityGravity(f1, this);
-         this.setPosition(this.posX, this.posY, this.posZ);
+         this.setPos(this.posX, this.posY, this.posZ);
          this.doBlockCollisions();
       }
    }
 
-   public void writeEntityToNBT(CompoundTag compound) {
-      compound.setShort("xTile", (short)this.xTile);
-      compound.setShort("yTile", (short)this.yTile);
-      compound.setShort("zTile", (short)this.zTile);
-      compound.setShort("life", (short)this.ticksInGround);
-      compound.setInteger("inTile", Block.getIdFromBlock(this.inTile));
-      compound.setByte("inData", (byte)this.inData);
-      compound.setByte("shake", (byte)this.arrowShake);
-      compound.setByte("inGround", (byte)(this.inGround ? 1 : 0));
+   public void addAdditionalSaveData(CompoundTag compound) {
+      compound.putShort("xTile", (short)this.xTile);
+      compound.putShort("yTile", (short)this.yTile);
+      compound.putShort("zTile", (short)this.zTile);
+      compound.putShort("life", (short)this.ticksInGround);
+      compound.putInt("inTile", Block.getIdFromBlock(this.inTile));
+      compound.putByte("inData", (byte)this.inData);
+      compound.putByte("shake", (byte)this.arrowShake);
+      compound.putByte("inGround", (byte)(this.inGround ? 1 : 0));
       if ((this.shooterName == null || this.shooterName.length() == 0) && this.shootingEntity instanceof Player) {
-         this.shooterName = this.shootingEntity.getCommandSenderName();
+         this.shooterName = this.shootingEntity.getName();
       }
 
-      compound.setString("shooter", this.shooterName == null ? "" : this.shooterName);
+      compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);
    }
 
-   public void readEntityFromNBT(CompoundTag compound) {
+   public void readAdditionalSaveData(CompoundTag compound) {
       this.xTile = compound.getShort("xTile");
       this.yTile = compound.getShort("yTile");
       this.zTile = compound.getShort("zTile");
       this.ticksInGround = compound.getShort("life");
-      this.inTile = Block.getBlockById(compound.getInteger("inTile"));
+      this.inTile = Block.getBlockById(compound.getInt("inTile"));
       this.inData = compound.getByte("inData") & 255;
       this.arrowShake = compound.getByte("shake") & 255;
       this.inGround = compound.getByte("inGround") == 1;
@@ -371,11 +371,11 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    }
 
    public void writeSpawnData(ByteBuf buffer) {
-      buffer.writeInt(this.shootingEntity != null ? this.shootingEntity.getEntityId() : -1);
+      buffer.writeInt(this.shootingEntity != null ? this.shootingEntity.getId() : -1);
    }
 
    public void readSpawnData(ByteBuf buffer) {
-      Entity shooter = this.worldObj.getEntityByID(buffer.readInt());
+      Entity shooter = this.level.getEntityByID(buffer.readInt());
       if (shooter instanceof LivingEntity) {
          this.shootingEntity = shooter;
       }

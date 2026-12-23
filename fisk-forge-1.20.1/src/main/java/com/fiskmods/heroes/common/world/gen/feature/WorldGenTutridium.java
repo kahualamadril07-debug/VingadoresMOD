@@ -17,7 +17,7 @@ public class WorldGenTutridium extends WorldGenMinable {
    }
 
    private void generate(Level world, Random rand, int cx, int cz, int x, int y, int z, int depth, Block block) {
-      if (x >= cx && x < cx + 16 && z >= cz && z < cz + 16 && world.getBlock(x, y, z).isReplaceableOreGen(world, x, y, z, Blocks.stone)) {
+      if (x >= cx && x < cx + 16 && z >= cz && z < cz + 16 && world.getBlockState(x, y, z).isReplaceableOreGen(world, x, y, z, Blocks.stone)) {
          if (block == this.ore || rand.nextInt(4) == 0) {
             world.setBlock(x, y, z, block, 0, 2);
          }

@@ -249,8 +249,8 @@ public class Sidebar extends Gui implements FabricatorColors {
                GL11.glTranslatef(0.0F, -this.parent.height * preview, 0.0F);
             }
 
-            this.drawGradientRect(0, 0, w, this.parent.height, 4615027 | g1, 2107434 | g2);
-            this.drawGradientRect(-2, 0, 0, this.parent.height, 4615027 | b1, 2107434 | b2);
+            this.renderGradientBackground(0, 0, w, this.parent.height, 4615027 | g1, 2107434 | g2);
+            this.renderGradientBackground(-2, 0, 0, this.parent.height, 4615027 | b1, 2107434 | b2);
             this.renderDescription(10, 15, w, xOffset, mouseX, mouseY, partialTicks, mc, fontRenderer);
             GL11.glPopMatrix();
          }
@@ -261,8 +261,8 @@ public class Sidebar extends Gui implements FabricatorColors {
                GL11.glTranslatef(0.0F, this.parent.height * (1.0F - preview), 0.0F);
             }
 
-            this.drawGradientRect(0, 0, w, this.parent.height, 2107434 | g2, 4615027 | g1);
-            this.drawGradientRect(-2, 0, 0, this.parent.height, 2107434 | b2, 4615027 | b1);
+            this.renderGradientBackground(0, 0, w, this.parent.height, 2107434 | g2, 4615027 | g1);
+            this.renderGradientBackground(-2, 0, 0, this.parent.height, 2107434 | b2, 4615027 | b1);
             if (this.selected.entry.getSuit() != null) {
                HeroIteration iter = this.selected.entry.getSuit().getDefault();
                this.renderPreview(iter, w / 2, this.parent.height / 2 + 80, 70.0F, partialTicks, mc);
@@ -418,7 +418,7 @@ public class Sidebar extends Gui implements FabricatorColors {
                int i = t.getMiddle();
                index += i;
                if (this.parent.unlocking) {
-                  i = Mth.clamp_int(i - index + this.parent.unlockAmount, 0, t.getRight());
+                  i = Mth.clamp(i - index + this.parent.unlockAmount, 0, t.getRight());
                }
 
                s = i + "/" + t.getRight();

@@ -82,7 +82,7 @@ public enum RenderItemMiniSuit implements IItemRenderer {
    public static void render(ItemStack stack) {
       if (stack.hasTagCompound()) {
          ItemStack[] armorFromNBT = null;
-         if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Suit", 8)) {
+         if (stack.hasTagCompound() && stack.getTagCompound().contains("Suit", 8)) {
             HeroIteration iter = ItemFlashRing.getContainedHero(stack);
             if (iter != null) {
                armorFromNBT = iter.createArmorStacks();

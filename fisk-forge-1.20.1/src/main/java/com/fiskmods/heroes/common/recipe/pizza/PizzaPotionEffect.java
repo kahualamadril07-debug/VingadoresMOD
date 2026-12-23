@@ -47,7 +47,7 @@ public class PizzaPotionEffect implements PizzaEffect {
       }
 
       if (i > 20) {
-         s = s + " (" + StringUtils.ticksToElapsedTime(i) + ")";
+         s = s + " (" + StringUtil.ticksToElapsedTime(i) + ")";
       }
 
       return (this.potion.isBadEffect() ? EnumChatFormatting.RED : EnumChatFormatting.GRAY) + s;

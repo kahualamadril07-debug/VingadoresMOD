@@ -46,9 +46,9 @@ public class GuiScrollPane<T extends GuiPane> extends Gui {
          i /= 2;
       }
 
-      this.scrollDistance = Mth.clamp_float(this.scrollDistance, 0.0F, i);
-      this.prevScrollDistance = Mth.clamp_float(this.prevScrollDistance, 0.0F, i);
-      this.targetScrollDistance = Mth.clamp_float(this.targetScrollDistance, 0.0F, i);
+      this.scrollDistance = Mth.clamp(this.scrollDistance, 0.0F, i);
+      this.prevScrollDistance = Mth.clamp(this.prevScrollDistance, 0.0F, i);
+      this.targetScrollDistance = Mth.clamp(this.targetScrollDistance, 0.0F, i);
    }
 
    public void resetScroll() {
@@ -68,7 +68,7 @@ public class GuiScrollPane<T extends GuiPane> extends Gui {
    }
 
    protected void drawGradientBackground(int right, int bottom) {
-      this.drawGradientRect(this.x, this.y, right, bottom, -1072689136, -804253680);
+      this.renderGradientBackground(this.x, this.y, right, bottom, -1072689136, -804253680);
    }
 
    protected void drawDirtBackground(int right, int bottom, float scroll) {
@@ -87,7 +87,7 @@ public class GuiScrollPane<T extends GuiPane> extends Gui {
       tessellator.draw();
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       SHRenderHelper.startGlScissor(this.x, this.y, this.width, this.height);
       int right = this.x + this.width;
       int bottom = this.y + this.height;
@@ -160,9 +160,9 @@ public class GuiScrollPane<T extends GuiPane> extends Gui {
       GL11.glTranslatef(0.0F, (int)this.scrollDistance - scroll, 0.0F);
       int boxLeft = this.x + (this.width - this.pane.width) / 2;
       if (mouseX >= this.x && mouseX < right && mouseY >= this.y && mouseY < bottom) {
-         this.pane.drawScreen(boxLeft, boxTop, mouseX, mouseY, partialTicks);
+         this.pane.render(boxLeft, boxTop, mouseX, mouseY, partialTicks);
       } else {
-         this.pane.drawScreen(boxLeft, boxTop, Integer.MIN_VALUE, Integer.MIN_VALUE, partialTicks);
+         this.pane.render(boxLeft, boxTop, Integer.MIN_VALUE, Integer.MIN_VALUE, partialTicks);
       }
 
       GL11.glPopMatrix();

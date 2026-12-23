@@ -33,39 +33,39 @@ public class ModelCapsShield extends ModelBase {
       float minV = 16.0F;
 
       for (int i = 0; i < 5; i++) {
-         Vec3 vec30 = Vectors.rotateAroundY(
-            Vec3.createVectorHelper(0.88593745F, vec0.yCoord + thickness / 4.0F * 3.0F, 0.0), Math.toRadians(angle * i - 90.0F)
+         Vec3 vec30 = Vectors.yRot(
+            Vec3.createVectorHelper(0.88593745F, vec0.y + thickness / 4.0F * 3.0F, 0.0), Math.toRadians(angle * i - 90.0F)
          );
-         Vec3 vec31 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * (i - 0.5F) - 90.0F));
-         Vec3 vec32 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * (i + 0.5F) - 90.0F));
-         this.shape.addVertex(vec31, vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(Vec3.createVectorHelper(0.0, vec0.yCoord, 0.0), minU, minV + 0.5F);
-         this.shape.addVertex(vec32, vec32.xCoord * res * 8.0 + minU, -vec32.zCoord * res * 8.0 + minV + 0.5);
+         Vec3 vec31 = Vectors.yRot(vec0, Math.toRadians(angle * (i - 0.5F) - 90.0F));
+         Vec3 vec32 = Vectors.yRot(vec0, Math.toRadians(angle * (i + 0.5F) - 90.0F));
+         this.shape.addVertex(vec31, vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(Vec3.createVectorHelper(0.0, vec0.y, 0.0), minU, minV + 0.5F);
+         this.shape.addVertex(vec32, vec32.x * res * 8.0 + minU, -vec32.z * res * 8.0 + minV + 0.5);
          this.shape.build();
-         this.shape.addVertex(vec30, vec30.xCoord * res * 8.0 + minU, -vec30.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec31, vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec32, vec32.xCoord * res * 8.0 + minU, -vec32.zCoord * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec30, vec30.x * res * 8.0 + minU, -vec30.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec31, vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec32, vec32.x * res * 8.0 + minU, -vec32.z * res * 8.0 + minV + 0.5);
          this.shape.build();
       }
 
       this.shape.startBuildingQuads();
 
       for (int i = 0; i < 5; i++) {
-         Vec3 vec30 = Vectors.rotateAroundY(
-            Vec3.createVectorHelper(0.88593745F, vec0.yCoord + thickness / 4.0F * 3.0F, 0.0), Math.toRadians(angle * i - 90.0F)
+         Vec3 vec30 = Vectors.yRot(
+            Vec3.createVectorHelper(0.88593745F, vec0.y + thickness / 4.0F * 3.0F, 0.0), Math.toRadians(angle * i - 90.0F)
          );
-         Vec3 vec31 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * (i - 0.5F) - 90.0F));
-         Vec3 vec32 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * (i + 0.5F) - 90.0F));
+         Vec3 vec31 = Vectors.yRot(vec0, Math.toRadians(angle * (i - 0.5F) - 90.0F));
+         Vec3 vec32 = Vectors.yRot(vec0, Math.toRadians(angle * (i + 0.5F) - 90.0F));
          Vec3 vec33 = vec30.addVector(0.0, thickness / 2.0F, 0.0);
-         this.shape.addVertex(vec33, vec33.xCoord * res * 8.0 + minU, -vec33.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec31.addVector(0.0, thickness, 0.0), vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec31, vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec30, vec30.xCoord * res * 8.0 + minU, -vec30.zCoord * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec33, vec33.x * res * 8.0 + minU, -vec33.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec31.addVector(0.0, thickness, 0.0), vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec31, vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec30, vec30.x * res * 8.0 + minU, -vec30.z * res * 8.0 + minV + 0.5);
          this.shape.build();
-         this.shape.addVertex(vec32, vec32.xCoord * res * 8.0 + minU, -vec32.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec32.addVector(0.0, thickness, 0.0), vec32.xCoord * res * 8.0 + minU, -vec32.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec33, vec33.xCoord * res * 8.0 + minU, -vec33.zCoord * res * 8.0 + minV + 0.5);
-         this.shape.addVertex(vec30, vec30.xCoord * res * 8.0 + minU, -vec30.zCoord * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec32, vec32.x * res * 8.0 + minU, -vec32.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec32.addVector(0.0, thickness, 0.0), vec32.x * res * 8.0 + minU, -vec32.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec33, vec33.x * res * 8.0 + minU, -vec33.z * res * 8.0 + minV + 0.5);
+         this.shape.addVertex(vec30, vec30.x * res * 8.0 + minU, -vec30.z * res * 8.0 + minV + 0.5);
          this.shape.build();
       }
 
@@ -77,17 +77,17 @@ public class ModelCapsShield extends ModelBase {
       this.shape.startBuilding(4);
 
       for (int i = 0; i < 48; i++) {
-         Vec3 vec30 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * i - 90.0F));
-         Vec3 vec31 = Vectors.rotateAroundY(vec0, Math.toRadians(angle * (i + 1) - 90.0F));
+         Vec3 vec30 = Vectors.yRot(vec0, Math.toRadians(angle * i - 90.0F));
+         Vec3 vec31 = Vectors.yRot(vec0, Math.toRadians(angle * (i + 1) - 90.0F));
          minU = 12.0F;
          minV = 16.0F;
-         this.shape.addVertex(vec30, vec30.xCoord * res * 8.0 + minU, -vec30.zCoord * res * 8.0 + minV);
+         this.shape.addVertex(vec30, vec30.x * res * 8.0 + minU, -vec30.z * res * 8.0 + minV);
          this.shape.addVertex(0.0F, -0.4F, 0.0F, minU, minV);
-         this.shape.addVertex(vec31, vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV);
+         this.shape.addVertex(vec31, vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV);
          this.shape.build();
          minU = 20.0F;
-         this.shape.addVertex(vec30.addVector(0.0, f, 0.0), -vec30.xCoord * res * 8.0 + minU, -vec30.zCoord * res * 8.0 + minV);
-         this.shape.addVertex(vec31.addVector(0.0, f, 0.0), -vec31.xCoord * res * 8.0 + minU, -vec31.zCoord * res * 8.0 + minV);
+         this.shape.addVertex(vec30.addVector(0.0, f, 0.0), -vec30.x * res * 8.0 + minU, -vec30.z * res * 8.0 + minV);
+         this.shape.addVertex(vec31.addVector(0.0, f, 0.0), -vec31.x * res * 8.0 + minU, -vec31.z * res * 8.0 + minV);
          this.shape.addVertex(Vec3.createVectorHelper(0.0, -0.4F + f, 0.0), minU, minV);
          this.shape.build();
       }
@@ -99,8 +99,8 @@ public class ModelCapsShield extends ModelBase {
       for (int i = 0; i < 48; i++) {
          double a0 = Math.toRadians(angle * i - 90.0F);
          double a1 = Math.toRadians(angle * (i + 1) - 90.0F);
-         Vec3 vec30 = Vectors.rotateAroundY(vec0.addVector(0.0, f, 0.0), a0);
-         Vec3 vec31 = Vectors.rotateAroundY(vec0.addVector(0.0, f, 0.0), a1);
+         Vec3 vec30 = Vectors.yRot(vec0.addVector(0.0, f, 0.0), a0);
+         Vec3 vec31 = Vectors.yRot(vec0.addVector(0.0, f, 0.0), a1);
          float u0 = texW * i / 48.0F;
          float u1 = texW * (i + 1) / 48.0F;
          float texY = 1.0F;
@@ -113,15 +113,15 @@ public class ModelCapsShield extends ModelBase {
             this.shape.addVertex(vec31, minU + u1, minV + texY * texH);
             texY -= (j + 1) / 6.0F - f1;
             Vec3 var61 = Vec3.createVectorHelper(0.9F + Math.sin(f1) * 1.5 / 0.9F, -0.4F + f1 * f + f, 0.0);
-            vec31 = Vectors.rotateAroundY(var61, a1);
-            vec30 = Vectors.rotateAroundY(var61, a0);
+            vec31 = Vectors.yRot(var61, a1);
+            vec30 = Vectors.yRot(var61, a0);
             this.shape.addVertex(vec31, minU + u1, minV + texY * texH);
             this.shape.addVertex(vec30, minU + u0, minV + texY * texH);
             this.shape.mirrorFace().build();
          }
 
-         vec30 = Vectors.rotateAroundY(vec0, a0);
-         vec31 = Vectors.rotateAroundY(vec0, a1);
+         vec30 = Vectors.yRot(vec0, a0);
+         vec31 = Vectors.yRot(vec0, a1);
          texY = 1.0F;
          minV = 0.0F;
          minU = 0.0F;
@@ -132,8 +132,8 @@ public class ModelCapsShield extends ModelBase {
             this.shape.addVertex(vec31, minU + u1, minV + texY * texH);
             texY -= (j + 1) / 6.0F - f1;
             Vec3 var63 = Vec3.createVectorHelper(0.9F + Math.sin(f1) * 1.5 / 0.9F, -0.4F + f1 * thickness, 0.0);
-            vec31 = Vectors.rotateAroundY(var63, a1);
-            vec30 = Vectors.rotateAroundY(var63, a0);
+            vec31 = Vectors.yRot(var63, a1);
+            vec30 = Vectors.yRot(var63, a0);
             this.shape.addVertex(vec31, minU + u1, minV + texY * texH);
             this.shape.addVertex(vec30, minU + u0, minV + texY * texH);
             this.shape.build();
@@ -158,11 +158,11 @@ public class ModelCapsShield extends ModelBase {
             float y = edg * Mth.cos(rot);
             rot += (float) (Math.PI / 2);
             this.straps
-               .addVertex(Vectors.rotateAroundY(Vectors.rotateAroundZ(Vec3.createVectorHelper(w, 0.0, -0.5), indent), rot).addVector(x, yOff, y), minU, minV);
-            this.straps.addVertex(Vectors.rotateAroundY(Vec3.createVectorHelper(0.0, 0.0, -0.5), rot).addVector(x, yOff, y), minU, maxV);
-            this.straps.addVertex(Vectors.rotateAroundY(Vec3.createVectorHelper(0.0, 0.0, 0.5), rot).addVector(x, yOff, y), maxU, maxV);
+               .addVertex(Vectors.yRot(Vectors.rotateAroundZ(Vec3.createVectorHelper(w, 0.0, -0.5), indent), rot).addVector(x, yOff, y), minU, minV);
+            this.straps.addVertex(Vectors.yRot(Vec3.createVectorHelper(0.0, 0.0, -0.5), rot).addVector(x, yOff, y), minU, maxV);
+            this.straps.addVertex(Vectors.yRot(Vec3.createVectorHelper(0.0, 0.0, 0.5), rot).addVector(x, yOff, y), maxU, maxV);
             this.straps
-               .addVertex(Vectors.rotateAroundY(Vectors.rotateAroundZ(Vec3.createVectorHelper(w, 0.0, 0.5), indent), rot).addVector(x, yOff, y), maxU, minV);
+               .addVertex(Vectors.yRot(Vectors.rotateAroundZ(Vec3.createVectorHelper(w, 0.0, 0.5), indent), rot).addVector(x, yOff, y), maxU, minV);
          }
       }
 

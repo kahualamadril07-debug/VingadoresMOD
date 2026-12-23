@@ -23,8 +23,8 @@ public class RotationOffset {
       float f3 = -Mth.cos(this.pitch + offsetPitch);
       float f4 = Mth.sin(this.pitch + offsetPitch);
       Vec3 v = Vec3.createVectorHelper(f2 * f3, f4, f1 * f3);
-      v.rotateAroundX((float)Math.toRadians(-entity.rotationPitch));
-      v.rotateAroundY((float)Math.toRadians(-entity.rotationYaw));
+      v.xRot((float)Math.toRadians(-entity.xRot));
+      v.yRot((float)Math.toRadians(-entity.yRot));
       return v;
    }
 

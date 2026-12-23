@@ -42,11 +42,11 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
       return false;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockDensityAnomaly.RENDER_ID;
    }
 
@@ -56,8 +56,8 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
 
    public int colorMultiplier(BlockGetter world, int x, int y, int z) {
       int metadata = world.getBlockMetadata(x, y, z);
-      if (world.getTileEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
-         TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getTileEntity(x, y, z);
+      if (world.getBlockEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
+         TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getBlockEntity(x, y, z);
          BlockDensityAnomaly.CoreType type = tile.getType();
          if (type == BlockDensityAnomaly.CoreType.WHITE) {
             if (renderPass == 0) {
@@ -79,27 +79,27 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
       return -1;
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
-      return BlockDensityAnomaly.CoreType.get(world.getBlockMetadata(x, y, z)).isCollidable ? super.getCollisionBoundingBoxFromPool(world, x, y, z) : null;
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
+      return BlockDensityAnomaly.CoreType.get(world.getBlockMetadata(x, y, z)).isCollidable ? super.getCollisionShape(world, x, y, z) : null;
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       BlockDensityAnomaly.CoreType type = BlockDensityAnomaly.CoreType.get(world.getBlockMetadata(x, y, z));
-      if (world.getTileEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
-         TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getTileEntity(x, y, z);
-         ItemStack heldItem = player.getHeldItem();
-         if (player.canPlayerEdit(x, y, z, side, heldItem) && tile.draining == tile.prevDraining && !world.isRemote) {
+      if (world.getBlockEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
+         TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getBlockEntity(x, y, z);
+         ItemStack heldItem = player.getMainHandItem();
+         if (player.mayBuild(x, y, z, side, heldItem) && tile.draining == tile.prevDraining && !world.isClientSide) {
             ItemStack stack = tile.getStackInSlot(side);
             if (heldItem == null && stack != null || heldItem != null && tile.canInsertItem(side, heldItem, side)) {
-               player.setCurrentItemOrArmor(0, stack);
+               player.setItemSlot(0, stack);
                tile.setInventorySlotContents(side, heldItem);
                if (heldItem != null) {
-                  tile.lastInteraction = player.getCommandSenderName();
+                  tile.lastInteraction = player.getName();
                }
 
-               tile.markBlockForUpdate();
-               if (!world.isRemote) {
-                  world.playSoundAtEntity(player, (heldItem == null ? SHSounds.ITEM_BATTERY_DETACH : SHSounds.ITEM_BATTERY_ATTACH).toString(), 1.0F, 1.0F);
+               tile.sendBlockUpdated();
+               if (!world.isClientSide) {
+                  world.playSound(player, (heldItem == null ? SHSounds.ITEM_BATTERY_DETACH : SHSounds.ITEM_BATTERY_ATTACH).toString(), 1.0F, 1.0F);
                }
 
                return true;
@@ -110,27 +110,27 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
       return false;
    }
 
-   public void onEntityCollidedWithBlock(Level world, int x, int y, int z, Entity entity) {
+   public void entityInside(Level world, int x, int y, int z, Entity entity) {
       BlockDensityAnomaly.CoreType type = BlockDensityAnomaly.CoreType.get(world.getBlockMetadata(x, y, z));
       if (type == BlockDensityAnomaly.CoreType.BLACK) {
          if (entity instanceof LivingEntity) {
-            ((LivingEntity)entity).attackEntityFrom(ModDamageSources.BLACK_HOLE, Float.MAX_VALUE);
+            ((LivingEntity)entity).hurt(ModDamageSources.BLACK_HOLE, Float.MAX_VALUE);
          } else {
-            entity.setDead();
+            entity.discard();
          }
       } else if (type == BlockDensityAnomaly.CoreType.POSITIVE && entity instanceof ServerPlayer) {
          if (entity.dimension != ModDimensions.QUANTUM_REALM_ID) {
-            world.setBlockToAir(x, y, z);
+            world.removeBlock(x, y, z);
          }
 
          SHHelper.setInQuantumRealm((Player)entity);
       }
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       FiskServerUtils.dropItems(world, x, y, z);
       world.updateNeighborsAboutBlockChange(x, y, z, block);
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
    public BlockEntity createNewTileEntity(Level world, int metadata) {

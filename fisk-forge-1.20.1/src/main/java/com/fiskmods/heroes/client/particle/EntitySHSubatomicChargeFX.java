@@ -34,20 +34,20 @@ public class EntitySHSubatomicChargeFX extends EntitySHFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (this.particleAge++ >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.motionX *= 0.96F;
       this.motionY *= 0.96F;
       this.motionZ *= 0.96F;
       if (this.onGround) {
-         this.setDead();
+         this.discard();
       }
    }
 }

@@ -31,8 +31,8 @@ public class Schematic {
       this.height = nbt.getShort("Height");
       this.blocks = nbt.getByteArray("Blocks");
       this.data = nbt.getByteArray("Data");
-      this.tileEntities = nbt.getTagList("TileEntities", 10);
-      if (nbt.hasKey("AddBlocks", 7)) {
+      this.tileEntities = nbt.getList("TileEntities", 10);
+      if (nbt.contains("AddBlocks", 7)) {
          this.addBlocks = nbt.getByteArray("AddBlocks");
       }
 
@@ -51,17 +51,17 @@ public class Schematic {
       }
    }
 
-   public CompoundTag writeToNBT() {
+   public CompoundTag save() {
       CompoundTag nbt = new CompoundTag();
-      nbt.setShort("Width", (short)this.width);
-      nbt.setShort("Length", (short)this.length);
-      nbt.setShort("Height", (short)this.height);
-      nbt.setByteArray("Blocks", this.blocks);
-      nbt.setByteArray("Data", this.data);
-      nbt.setTag("TileEntities", this.tileEntities);
-      this.idMap.writeToNBT(nbt);
+      nbt.putShort("Width", (short)this.width);
+      nbt.putShort("Length", (short)this.length);
+      nbt.putShort("Height", (short)this.height);
+      nbt.putByteArray("Blocks", this.blocks);
+      nbt.putByteArray("Data", this.data);
+      nbt.put("TileEntities", this.tileEntities);
+      this.idMap.save(nbt);
       if (this.addBlocks != null) {
-         nbt.setByteArray("AddBlocks", this.addBlocks);
+         nbt.putByteArray("AddBlocks", this.addBlocks);
       }
 
       return nbt;

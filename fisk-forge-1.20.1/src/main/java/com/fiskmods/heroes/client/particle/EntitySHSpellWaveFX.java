@@ -12,9 +12,9 @@ import com.fiskmods.heroes.client.compat.GL11;
 public class EntitySHSpellWaveFX extends EntityFX {
    public EntitySHSpellWaveFX(Level world, double x, double y, double z, Vec3 motion, float[] color) {
       super(world, x, y, z, 0.0, 0.0, 0.0);
-      this.motionX = motion.xCoord * 1.5;
-      this.motionY = motion.yCoord * 1.5;
-      this.motionZ = motion.zCoord * 1.5;
+      this.motionX = motion.x * 1.5;
+      this.motionY = motion.y * 1.5;
+      this.motionZ = motion.z * 1.5;
       this.particleRed = color[0];
       this.particleGreen = color[1];
       this.particleBlue = color[2];
@@ -23,9 +23,9 @@ public class EntitySHSpellWaveFX extends EntityFX {
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float f, float f1, float f2, float f3, float f4) {
-      float x = (float)(this.prevPosX + (this.posX - this.prevPosX) * partialTicks - interpPosX);
-      float y = (float)(this.prevPosY + (this.posY - this.prevPosY) * partialTicks - interpPosY);
-      float z = (float)(this.prevPosZ + (this.posZ - this.prevPosZ) * partialTicks - interpPosZ);
+      float x = (float)(this.xo + (this.posX - this.xo) * partialTicks - interpPosX);
+      float y = (float)(this.yo + (this.posY - this.yo) * partialTicks - interpPosY);
+      float z = (float)(this.zo + (this.posZ - this.zo) * partialTicks - interpPosZ);
       float f5 = (this.particleAge + partialTicks) / this.particleMaxAge;
       float opacity = 0.4F * FiskMath.curve(1.0F - f5);
       float radius = f5 + f5 * (1.0F + f5) * 10.0F;
@@ -82,14 +82,14 @@ public class EntitySHSpellWaveFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
    }
 }

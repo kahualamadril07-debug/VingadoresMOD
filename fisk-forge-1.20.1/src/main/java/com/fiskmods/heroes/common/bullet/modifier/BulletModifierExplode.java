@@ -14,8 +14,8 @@ public class BulletModifierExplode extends BulletModifier {
 
    @Override
    public void onImpact(Level world, Entity shooter, Entity target, Vec3 hitVec, Vec3 direction, BlockPos pos, int sideHit, boolean successful) {
-      if (!world.isRemote) {
-         DwarfStarExplosion.execute(world, shooter, hitVec.xCoord, hitVec.yCoord, hitVec.zCoord, 6.0F);
+      if (!world.isClientSide) {
+         DwarfStarExplosion.execute(world, shooter, hitVec.x, hitVec.y, hitVec.z, 6.0F);
       }
    }
 }

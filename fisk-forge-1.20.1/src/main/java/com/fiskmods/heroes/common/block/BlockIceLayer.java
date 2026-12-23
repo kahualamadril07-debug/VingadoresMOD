@@ -19,7 +19,7 @@ public class BlockIceLayer extends Block implements EntityBlock {
       this.slipperiness = 0.98F;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
@@ -27,7 +27,7 @@ public class BlockIceLayer extends Block implements EntityBlock {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return 0;
    }
 
@@ -35,15 +35,15 @@ public class BlockIceLayer extends Block implements EntityBlock {
       this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.0625F, 1.0F);
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       this.setBlockBoundsBasedOnState(world, x, y, z);
-      return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+      return super.getCollisionShape(world, x, y, z);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
       float f = 0.0625F;
       int i = world.getBlockMetadata(x, y, z);
-      TileEntityIceLayer tile = (TileEntityIceLayer)world.getTileEntity(x, y, z);
+      TileEntityIceLayer tile = (TileEntityIceLayer)world.getBlockEntity(x, y, z);
       if (tile != null) {
          float f1 = tile.thickness / 4.0F;
          if (i == 0) {
@@ -65,8 +65,8 @@ public class BlockIceLayer extends Block implements EntityBlock {
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean shouldSideBeRendered(BlockGetter world, int x, int y, int z, int side) {
-      return side == 1 || super.shouldSideBeRendered(world, x, y, z, side);
+   public boolean skipRendering(BlockGetter world, int x, int y, int z, int side) {
+      return side == 1 || super.skipRendering(world, x, y, z, side);
    }
 
    public int quantityDropped(Random rand) {

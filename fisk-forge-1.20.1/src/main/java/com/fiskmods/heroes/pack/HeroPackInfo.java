@@ -191,12 +191,12 @@ public class HeroPackInfo extends AbstractHeroPackInfo {
       try {
          Map properties = (Map)HeroPack.GSON.fromJson(reader, Map.class);
          this.domain = String.valueOf(properties.get("domain"));
-         if (StringUtils.isNullOrEmpty(this.domain)) {
+         if (StringUtil.isNullOrEmpty(this.domain)) {
             throw new IllegalStateException("heropack.json file is missing required field 'domain'!");
          }
 
          this.name = String.valueOf(properties.get("name"));
-         if (StringUtils.isNullOrEmpty(this.name)) {
+         if (StringUtil.isNullOrEmpty(this.name)) {
             throw new IllegalStateException("heropack.json file is missing required field 'name'!");
          }
 

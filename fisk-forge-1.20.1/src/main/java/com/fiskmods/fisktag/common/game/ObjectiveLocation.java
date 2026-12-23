@@ -24,17 +24,17 @@ public class ObjectiveLocation {
 
    public ObjectiveLocation(FTMap map, CompoundTag nbt) {
       this.type = ObjectiveLocation.ObjectiveType.fromOrdinal(nbt.getByte("Type"));
-      this.x = nbt.getInteger("x");
-      this.y = nbt.getInteger("y");
-      this.z = nbt.getInteger("z");
+      this.x = nbt.getInt("x");
+      this.y = nbt.getInt("y");
+      this.z = nbt.getInt("z");
       this.map = map;
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setByte("Type", (byte)this.type.ordinal());
-      nbt.setInteger("x", this.x);
-      nbt.setInteger("y", this.y);
-      nbt.setInteger("z", this.z);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putByte("Type", (byte)this.type.ordinal());
+      nbt.putInt("x", this.x);
+      nbt.putInt("y", this.y);
+      nbt.putInt("z", this.z);
       return nbt;
    }
 

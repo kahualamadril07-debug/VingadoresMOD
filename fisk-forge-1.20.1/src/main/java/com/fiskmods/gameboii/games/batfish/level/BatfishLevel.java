@@ -30,12 +30,12 @@ public class BatfishLevel extends Level {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       for (BatfishSection section : new ArrayList<>(this.sections)) {
-         section.onUpdate();
+         section.tick();
       }
 
       this.sections.removeIf(BatfishSection::isEmpty);
-      super.onUpdate();
+      super.tick();
    }
 }

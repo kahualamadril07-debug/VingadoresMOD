@@ -41,14 +41,14 @@ public class DataManager {
       IArrowData data = type.getDataFactory().apply(type, arrow);
       if (data != null) {
          getArrowsInEntity(entity).add(data);
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             SHNetworkManager.wrapper.sendToDimension(new MessageAddArrowToEntity(entity, arrow), arrow.dimension);
          }
       }
    }
 
    public static int speedXpBarCap(Player player) {
-      return 20 + (int)(6.0F * Mth.sqrt_float(Vars.SPEED_EXPERIENCE_LEVEL.get(player).byteValue()));
+      return 20 + (int)(6.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(player).byteValue()));
    }
 
    public static void addSpeedExperience(Player player, int amount) {
@@ -90,12 +90,12 @@ public class DataManager {
 
          if (amount > 0 && Vars.SPEED_LEVEL_UP_COOLDOWN.get(player).intValue() < player.ticksExisted - 20.0F) {
             float f = speedExperienceLevel > 30 ? 1.0F : speedExperienceLevel / 30.0F;
-            player.worldObj.playSoundAtEntity(player, "random.levelup", f * 0.75F, 1.0F);
+            player.level.playSound(player, "random.levelup", f * 0.75F, 1.0F);
             Vars.SPEED_LEVEL_UP_COOLDOWN.set(player, player.ticksExisted);
          }
       }
 
-      Vars.SPEED_EXPERIENCE_LEVEL.set(player, (byte)Mth.clamp_int(speedExperienceLevel, 0, 30)).sync();
+      Vars.SPEED_EXPERIENCE_LEVEL.set(player, (byte)Mth.clamp(speedExperienceLevel, 0, 30)).sync();
       Vars.SPEED_EXPERIENCE_TOTAL.set(player, Math.max(speedExperienceTotal, 0)).sync();
       Vars.SPEED_EXPERIENCE_BAR.set(player, speedExperience).sync();
    }

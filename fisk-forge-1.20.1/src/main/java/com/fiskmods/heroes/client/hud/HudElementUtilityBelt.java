@@ -30,7 +30,7 @@ public class HudElementUtilityBelt extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.prevScroll = this.scroll;
       if (this.highlight != null) {
          System.arraycopy(this.highlight, 0, this.prevHighlight, 0, this.highlight.length);
@@ -78,7 +78,7 @@ public class HudElementUtilityBelt extends HudElement {
          if ((slot >= 0 || ModifierEquipment.beltTimer > 0.0F || ModifierEquipment.prevBeltTimer > 0.0F)
             && (iter = HeroTracker.iter(this.mc.thePlayer)) != null
             && Modifier.EQUIPMENT.test(this.mc.thePlayer, iter)) {
-            ItemStack stack = this.mc.thePlayer.getHeldItem();
+            ItemStack stack = this.mc.thePlayer.getMainHandItem();
             if (stack != null && stack.getItem() instanceof IGun) {
                return;
             }
@@ -137,7 +137,7 @@ public class HudElementUtilityBelt extends HudElement {
                         GL11.glRotatef(-80.0F, 1.0F, 0.0F, 0.0F);
                         GL11.glTranslatef(0.0F, -hl * 4.0F, 300.0F);
                         if (opacity > 3) {
-                           this.drawCenteredString(this.mc.fontRendererObj, entry.equipmentType.getLocalizedName(), 0, 10, 16777215 | opacity << 24);
+                           this.drawCenteredString(this.mc.font, entry.equipmentType.getLocalizedName(), 0, 10, 16777215 | opacity << 24);
                         }
 
                         GL11.glScalef(scale, scale, scale);
@@ -161,7 +161,7 @@ public class HudElementUtilityBelt extends HudElement {
                         GL11.glEnable(3553);
                         if (opacity > 3) {
                            String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
-                           this.drawString(this.mc.fontRendererObj, s, 18 - this.mc.fontRendererObj.getStringWidth(s), -2, 16777215 | opacity << 24);
+                           this.drawString(this.mc.font, s, 18 - this.mc.font.getStringWidth(s), -2, 16777215 | opacity << 24);
                         }
 
                         GL11.glPopMatrix();
@@ -185,7 +185,7 @@ public class HudElementUtilityBelt extends HudElement {
                   this.drawTexturedModalRect(-9, -9, 0 + Equipment.get(this.mc.thePlayer, iter.hero).equipmentType.ordinal * 18, 65, 18, 18);
                   if (opacity > 3) {
                      String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
-                     this.drawString(this.mc.fontRendererObj, s, 10 - this.mc.fontRendererObj.getStringWidth(s), 1, 16777215 | opacity << 24);
+                     this.drawString(this.mc.font, s, 10 - this.mc.font.getStringWidth(s), 1, 16777215 | opacity << 24);
                   }
 
                   GL11.glPopMatrix();

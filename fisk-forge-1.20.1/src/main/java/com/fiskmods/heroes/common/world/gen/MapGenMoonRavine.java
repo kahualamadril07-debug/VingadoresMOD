@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
 
 public class MapGenMoonRavine extends MapGenBase {
@@ -83,12 +83,12 @@ public class MapGenMoonRavine extends MapGenBase {
             }
 
             if (startX >= d4 - 16.0 - d12 * 2.0 && startZ >= d5 - 16.0 - d12 * 2.0 && startX <= d4 + 16.0 + d12 * 2.0 && startZ <= d5 + 16.0 + d12 * 2.0) {
-               int minX = Mth.floor_double(startX - d12) - chunkX * 16 - 1;
-               int maxX = Mth.floor_double(startX + d12) - chunkX * 16 + 1;
-               int minY = Mth.floor_double(startY - d6) - 1;
-               int maxY = Mth.floor_double(startY + d6) + 1;
-               int minZ = Mth.floor_double(startZ - d12) - chunkZ * 16 - 1;
-               int maxZ = Mth.floor_double(startZ + d12) - chunkZ * 16 + 1;
+               int minX = Mth.floor(startX - d12) - chunkX * 16 - 1;
+               int maxX = Mth.floor(startX + d12) - chunkX * 16 + 1;
+               int minY = Mth.floor(startY - d6) - 1;
+               int maxY = Mth.floor(startY + d6) + 1;
+               int minZ = Mth.floor(startZ - d12) - chunkZ * 16 - 1;
+               int maxZ = Mth.floor(startZ + d12) - chunkZ * 16 + 1;
                if (minX < 0) {
                   minX = 0;
                }
@@ -198,12 +198,12 @@ public class MapGenMoonRavine extends MapGenBase {
    }
 
    private boolean isTopBlock(Block[] data, int index, int x, int y, int z, int chunkX, int chunkZ) {
-      Biome biome = this.worldObj.getBiomeGenForCoords(x + chunkX * 16, z + chunkZ * 16);
+      Biome biome = this.level.getBiome(x + chunkX * 16, z + chunkZ * 16);
       return this.isExceptionBiome(biome) ? data[index] == Blocks.grass : data[index] == biome.topBlock;
    }
 
    protected void digBlock(Block[] data, int index, int x, int y, int z, int chunkX, int chunkZ, boolean foundTop) {
-      Biome biome = this.worldObj.getBiomeGenForCoords(x + chunkX * 16, z + chunkZ * 16);
+      Biome biome = this.level.getBiome(x + chunkX * 16, z + chunkZ * 16);
       Block top = (Block)(this.isExceptionBiome(biome) ? Blocks.grass : biome.topBlock);
       Block filler = this.isExceptionBiome(biome) ? Blocks.dirt : biome.fillerBlock;
       Block block = data[index];

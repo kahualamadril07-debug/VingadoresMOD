@@ -17,7 +17,7 @@ public class MessageEquipment extends AbstractMessage<MessageEquipment> {
    }
 
    public MessageEquipment(Entity entity, int index) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.index = index;
    }
 
@@ -45,17 +45,17 @@ public class MessageEquipment extends AbstractMessage<MessageEquipment> {
          && this.index >= 0
          && this.index < weapons.length) {
          ItemStack weapon = weapons[this.index];
-         ItemStack held = entity.getHeldItem();
+         ItemStack held = entity.getMainHandItem();
          if (weapon != null && held == null) {
             weapons[this.index] = null;
             ItemHeroArmor.setWeapons(core, weapons);
-            entity.setCurrentItemOrArmor(0, weapon.copy());
+            entity.setItemSlot(0, weapon.copy());
             hero.dispatchSoundAtEntity(entity, SoundTrigger.WEAPON_EQUIP);
          } else if (weapon == null && held != null && hero.getWeaponStacks().isValid(this.index, held)) {
             weapons[this.index] = held;
             ItemHeroArmor.setWeapons(core, weapons);
             hero.dispatchSoundAtEntity(entity, SoundTrigger.WEAPON_UNEQUIP);
-            entity.setCurrentItemOrArmor(0, null);
+            entity.setItemSlot(0, null);
          } else if (weapon != null && held != null) {
             int i = hero.getWeaponStacks().indexOf(held);
             if (i > -1 && (weapons[i] == null || i == this.index)) {
@@ -66,7 +66,7 @@ public class MessageEquipment extends AbstractMessage<MessageEquipment> {
 
                ItemHeroArmor.setWeapons(core, weapons);
                hero.dispatchSoundAtEntity(entity, SoundTrigger.WEAPON_UNEQUIP);
-               entity.setCurrentItemOrArmor(0, weapon);
+               entity.setItemSlot(0, weapon);
                hero.dispatchSoundAtEntity(entity, SoundTrigger.WEAPON_EQUIP);
             }
          }

@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.client.gui.GuiScreenReloading;
 import net.minecraftforge.fml.ProgressManager;
 import net.minecraftforge.fml.ProgressManager.ProgressBar;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
@@ -125,14 +125,14 @@ public enum JSHeroesResources {
                   "commands.fiskheroes.reload.error.resources", new Object[]{e.getKey(), e.getValue().size()}
                );
                message.getChatStyle().setColor(EnumChatFormatting.DARK_RED);
-               mc.thePlayer.addChatMessage(message);
+               mc.thePlayer.sendSystemMessage(message);
                List<String> list = new ArrayList<>(e.getValue());
                list.sort(null);
 
                for (String s : list) {
                   IChatComponent var12 = new ChatComponentText(s);
                   var12.getChatStyle().setColor(EnumChatFormatting.RED);
-                  mc.thePlayer.addChatMessage(var12);
+                  mc.thePlayer.sendSystemMessage(var12);
                }
             }
 

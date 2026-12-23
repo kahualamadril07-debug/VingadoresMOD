@@ -22,7 +22,7 @@ public class FabricatorDummyEntity extends LivingEntity {
       return 300;
    }
 
-   public boolean isSneaking() {
+   public boolean isShiftKeyDown() {
       return false;
    }
 
@@ -34,11 +34,11 @@ public class FabricatorDummyEntity extends LivingEntity {
       return false;
    }
 
-   public boolean isEntityAlive() {
+   public boolean isAlive() {
       return true;
    }
 
-   public boolean isEntityInvulnerable() {
+   public boolean isInvulnerableTo() {
       return false;
    }
 
@@ -53,15 +53,15 @@ public class FabricatorDummyEntity extends LivingEntity {
    public void playSound(String sound, float volume, float pitch) {
    }
 
-   public ItemStack getHeldItem() {
+   public ItemStack getMainHandItem() {
       return null;
    }
 
-   public ItemStack getEquipmentInSlot(int slot) {
+   public ItemStack getItemBySlot(int slot) {
       return null;
    }
 
-   public void setCurrentItemOrArmor(int slot, ItemStack stack) {
+   public void setItemSlot(int slot, ItemStack stack) {
    }
 
    public ItemStack[] getInventory() {

@@ -92,17 +92,17 @@ public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegi
          int c2 = -14606047;
          int w = 8 + GuiDraw.getStringWidth(pair.component.getLocalizedName());
          int y = 5;
-         GuiDraw.drawGradientRect(5, 3, 18, 18, c1, 0);
-         GuiDraw.drawRect(23, y - 2, w - 1, 12, c1);
-         GuiDraw.drawRect(23, y - 1, w, 10, c2);
+         GuiDraw.renderGradientBackground(5, 3, 18, 18, c1, 0);
+         GuiDraw.fill(23, y - 2, w - 1, 12, c1);
+         GuiDraw.fill(23, y - 1, w, 10, c2);
          if (!pair.stats.isEmpty()) {
             int h = 8 + 10 * pair.stats.size();
             int x = 2;
             y += 22;
             int var9 = 162;
-            GuiDraw.drawRect(x + 1, y, var9 - 2, h, c1);
-            GuiDraw.drawRect(x, y + 1, var9, h - 2, c1);
-            GuiDraw.drawRect(x + 1, y + 1, var9 - 2, h - 2, c2);
+            GuiDraw.fill(x + 1, y, var9 - 2, h, c1);
+            GuiDraw.fill(x, y + 1, var9, h - 2, c1);
+            GuiDraw.fill(x + 1, y + 1, var9 - 2, h - 2, c2);
          }
       }
    }

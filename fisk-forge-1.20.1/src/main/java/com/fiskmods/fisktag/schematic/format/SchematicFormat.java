@@ -22,7 +22,7 @@ public enum SchematicFormat {
 
    public static SchematicFormat find(CompoundTag nbt) {
       for (SchematicFormat format : values()) {
-         if (format.tagName != null && nbt.hasKey(format.tagName, 10)) {
+         if (format.tagName != null && nbt.contains(format.tagName, 10)) {
             return format;
          }
       }

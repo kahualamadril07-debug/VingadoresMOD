@@ -43,14 +43,14 @@ public class BeamRendererLine implements IBeamRenderer {
          double w = (width + height) * scale * 400.0F;
          tessellator.startDrawing(3);
          GL11.glLineWidth((float)((isFirstPerson ? w * 2.0 : w) * scale0));
-         tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, opacity0);
-         tessellator.addVertex(src.xCoord, src.yCoord, src.zCoord);
+         tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, opacity0);
+         tessellator.addVertex(src.x, src.y, src.z);
          GL11.glLineWidth((float)((isFirstPerson ? w * 2.0 : w) * scale1));
-         tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, opacity1);
-         tessellator.addVertex(dst.xCoord, dst.yCoord, dst.zCoord);
+         tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, opacity1);
+         tessellator.addVertex(dst.x, dst.y, dst.z);
          tessellator.draw();
       } else {
-         int layers = Math.max(Mth.floor_double((6 + MC.gameSettings.ambientOcclusion * 10) * this.bloom.getQuality()), 2);
+         int layers = Math.max(Mth.floor((6 + MC.gameSettings.ambientOcclusion * 10) * this.bloom.getQuality()), 2);
          float alpha = 1.0F / layers * this.bloom.getStrength();
          if (alpha * opacity0 < 1.0F && alpha * opacity1 < 1.0F || this.isGlowing) {
             GL11.glDepthMask(false);
@@ -70,11 +70,11 @@ public class BeamRendererLine implements IBeamRenderer {
             double w = (width + height + size * 2.0) * scale * 400.0;
             tessellator.startDrawing(3);
             GL11.glLineWidth((float)((isFirstPerson ? w * 2.0 : w) * scale0));
-            tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alpha * opacity0);
-            tessellator.addVertex(src.xCoord, src.yCoord, src.zCoord);
+            tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alpha * opacity0);
+            tessellator.addVertex(src.x, src.y, src.z);
             GL11.glLineWidth((float)((isFirstPerson ? w * 2.0 : w) * scale1));
-            tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alpha * opacity1);
-            tessellator.addVertex(dst.xCoord, dst.yCoord, dst.zCoord);
+            tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alpha * opacity1);
+            tessellator.addVertex(dst.x, dst.y, dst.z);
             tessellator.draw();
          }
       }

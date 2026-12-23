@@ -65,13 +65,13 @@ public class Gamemode {
       return this.minPlayerCount;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "fisktag.ingame.gamemode." + this.name;
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return I18n.format(this.getUnlocalizedName(), new Object[0]);
+      return I18n.format(this.getDescriptionId(), new Object[0]);
    }
 
    public boolean isTeamBased() {
@@ -139,7 +139,7 @@ public class Gamemode {
    }
 
    public static Gamemode get(int index) {
-      return ID_REGISTRY.get(Mth.clamp_int(index, 0, REGISTRY.size() - 1));
+      return ID_REGISTRY.get(Mth.clamp(index, 0, REGISTRY.size() - 1));
    }
 
    public static Gamemode get(Level world) {

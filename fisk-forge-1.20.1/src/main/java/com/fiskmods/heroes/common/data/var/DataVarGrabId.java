@@ -14,8 +14,8 @@ public class DataVarGrabId extends DataVarId {
    @Override
    protected void onValueChanged(Entity entity, Integer prev, Integer value, SoundTrigger[] triggers, Modifier[] modifiers) {
       super.onValueChanged(entity, prev, value, triggers, modifiers);
-      if (!entity.worldObj.isRemote) {
-         Entity target = entity.worldObj.getEntityByID(prev);
+      if (!entity.level.isClientSide) {
+         Entity target = entity.level.getEntityByID(prev);
          if (target != null) {
             List<Integer> tentacles = Vars.TENTACLES.get(entity);
             if (tentacles != null) {

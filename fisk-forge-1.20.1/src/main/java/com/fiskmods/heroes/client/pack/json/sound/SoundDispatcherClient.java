@@ -60,7 +60,7 @@ public class SoundDispatcherClient extends SoundDispatcher {
       if (map != null) {
          SoundHandler soundHandler = Minecraft.getMinecraft().getSoundHandler();
          Map<String, SoundRange> rangeMap = this.getData(entity).getRangeMap(data.trigger);
-         Object context = data.getContext(entity.worldObj);
+         Object context = data.getContext(entity.level);
 
          for (Entry<String, JsonSound> e : map.get(entity).entrySet()) {
             if (e.getValue().condition.shouldStart(entity, context)) {

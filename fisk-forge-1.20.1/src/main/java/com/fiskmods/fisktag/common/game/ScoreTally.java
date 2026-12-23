@@ -7,7 +7,7 @@ import net.minecraft.nbt.ListTag;
 public interface ScoreTally {
    ScoreTally EMPTY = new ScoreTally() {
       @Override
-      public ListTag writeToNBT() {
+      public ListTag save() {
          return null;
       }
 
@@ -31,22 +31,22 @@ public interface ScoreTally {
 
    void readFromNBT(ListTag var1);
 
-   ListTag writeToNBT();
+   ListTag save();
 
    default void add(String name, int amount) {
       this.put(name, amount + this.get(name));
    }
 
    default int get(Entity entity) {
-      return this.get(entity.getCommandSenderName());
+      return this.get(entity.getName());
    }
 
    default void put(Entity entity, int value) {
-      this.put(entity.getCommandSenderName(), value);
+      this.put(entity.getName(), value);
    }
 
    default void add(Entity entity, int amount) {
-      this.add(entity.getCommandSenderName(), amount);
+      this.add(entity.getName(), amount);
    }
 
    default Comparator<Entity> comparator() {

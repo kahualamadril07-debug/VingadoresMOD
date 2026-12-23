@@ -29,9 +29,9 @@ public class MessageFreezeExplosion extends AbstractMessage<MessageFreezeExplosi
       this.explosionSize = size;
       this.affectedBlocks = new ArrayList(list);
       if (vec3 != null) {
-         this.motionX = (float)vec3.xCoord;
-         this.motionY = (float)vec3.yCoord;
-         this.motionZ = (float)vec3.zCoord;
+         this.motionX = (float)vec3.x;
+         this.motionY = (float)vec3.y;
+         this.motionZ = (float)vec3.z;
       }
    }
 
@@ -85,7 +85,7 @@ public class MessageFreezeExplosion extends AbstractMessage<MessageFreezeExplosi
    @Override
    public void receive() {
       Player player = FiskHeroes.proxy.getPlayer();
-      FreezeExplosion explosion = new FreezeExplosion(player.worldObj, null, this.posX, this.posY, this.posZ, this.explosionSize, null);
+      FreezeExplosion explosion = new FreezeExplosion(player.level, null, this.posX, this.posY, this.posZ, this.explosionSize, null);
       explosion.affectedBlockPositions = this.affectedBlocks;
       explosion.doExplosionB(true);
       player.motionX = player.motionX + this.motionX;

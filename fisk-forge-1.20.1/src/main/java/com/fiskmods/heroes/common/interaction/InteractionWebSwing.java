@@ -23,7 +23,7 @@ public class InteractionWebSwing extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null && Vars.WEB_SWINGING.get(player);
+      return player.getMainHandItem() == null && Vars.WEB_SWINGING.get(player);
    }
 
    @Override
@@ -38,14 +38,14 @@ public class InteractionWebSwing extends InteractionBase {
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.WEB_SWINGING)) != null) {
             Animation anim = Animation.SWING_DEFAULT;
-            double diff = Mth.wrapAngleTo180_double(sender.renderYawOffset - sender.rotationYaw);
+            double diff = Mth.wrapDegrees(sender.renderYawOffset - sender.yRot);
             if (Math.random() < 0.25 + Math.min(Math.abs(diff) / 40.0, 0.5)) {
                anim = diff > 0.0 ? Animation.SWING_LEFT : Animation.SWING_RIGHT;
             }
 
-            EntityWebRope entity = new EntityWebRope(sender.worldObj, sender, anim);
-            sender.worldObj.spawnEntityInWorld(entity);
-            Vars.WEB_ROPE_ID.set(sender, entity.getEntityId()).sync();
+            EntityWebRope entity = new EntityWebRope(sender.level, sender, anim);
+            sender.level.addFreshEntity(entity);
+            Vars.WEB_ROPE_ID.set(sender, entity.getId()).sync();
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
          }
       } else if (sender == clientPlayer) {

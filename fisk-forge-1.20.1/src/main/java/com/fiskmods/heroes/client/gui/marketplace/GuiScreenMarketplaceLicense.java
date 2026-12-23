@@ -20,10 +20,10 @@ public class GuiScreenMarketplaceLicense extends GuiScreen {
       this.callback = callback;
    }
 
-   public void initGui() {
+   public void init() {
       int w = Math.min(this.width * 2 / 3, Math.max(this.width - 20, 400));
       int y = Math.min(this.height * 9 / 10, this.height - 60);
-      int top = Math.max(this.height / 10, 30 + this.mc.fontRendererObj.FONT_HEIGHT);
+      int top = Math.max(this.height / 10, 30 + this.mc.font.FONT_HEIGHT);
       int bottom = Math.min(this.height * 9 / 10, y);
       this.licensePane = new GuiScrollPane<>(new GuiMarketplaceLicensePane(this, w), (this.width - w) / 2, top, w, bottom - top);
       y += 10;
@@ -41,10 +41,10 @@ public class GuiScreenMarketplaceLicense extends GuiScreen {
          );
       this.buttonList
          .add(new GuiButton(-1, this.width / 2 - 155, y, 150, 20, I18n.format("gui.heropacks.marketplace.license.cancel", new Object[0])));
-      this.updateScreen();
+      this.tick();
    }
 
-   public void updateScreen() {
+   public void tick() {
       this.licensePane.update();
       this.agreeButton.enabled = this.agreeCheckBox.isChecked();
    }
@@ -56,16 +56,16 @@ public class GuiScreenMarketplaceLicense extends GuiScreen {
       }
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       this.callback.respond(this.response);
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      this.drawDefaultBackground();
-      this.drawCenteredString(this.fontRendererObj, I18n.format("gui.heropacks.marketplace.license.title", new Object[0]), this.width / 2, 6, -1);
-      this.drawCenteredString(this.fontRendererObj, this.callback.fileName, this.width / 2, 26, 16777045);
-      this.licensePane.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      this.renderBackground();
+      this.drawCenteredString(this.font, I18n.format("gui.heropacks.marketplace.license.title", new Object[0]), this.width / 2, 6, -1);
+      this.drawCenteredString(this.font, this.callback.fileName, this.width / 2, 26, 16777045);
+      this.licensePane.render(mouseX, mouseY, partialTicks);
       Mouse.getDWheel();
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
    }
 }

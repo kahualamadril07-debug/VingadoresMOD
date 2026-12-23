@@ -45,7 +45,7 @@ public enum RenderItemFlashRing implements IItemRenderer {
          GL11.glRotatef(-5.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(210.0F, 0.0F, 0.0F, 1.0F);
          GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
-         GL11.glRotatef(70.0F * Mth.sin(Math.max(mc.thePlayer.rotationPitch / 90.0F, 0.0F)), -1.0F, 1.0F, 1.0F);
+         GL11.glRotatef(70.0F * Mth.sin(Math.max(mc.thePlayer.xRot / 90.0F, 0.0F)), -1.0F, 1.0F, 1.0F);
          float scale = 0.75F;
          GL11.glScalef(scale, scale, scale);
          render();
@@ -85,7 +85,7 @@ public enum RenderItemFlashRing implements IItemRenderer {
             if (type == ItemRenderType.INVENTORY) {
                float scale = 0.01171875F;
                GL11.glScalef(-scale, -scale, scale);
-               RenderItem.getInstance().renderItemIntoGUI(mc.fontRendererObj, mc.getTextureManager(), item, -8, -8);
+               RenderItem.getInstance().renderItemIntoGUI(mc.font, mc.getTextureManager(), item, -8, -8);
             } else {
                IIcon icon = item.getIconIndex();
                ResourceLocation location = mc.getTextureManager().getResourceLocation(item.getItemSpriteNumber());

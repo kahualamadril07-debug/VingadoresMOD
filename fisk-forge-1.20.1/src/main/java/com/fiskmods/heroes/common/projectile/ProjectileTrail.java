@@ -45,8 +45,8 @@ public class ProjectileTrail {
 
    @SideOnly(Side.CLIENT)
    public int getBrightnessForRender(Level world, Vec3 v) {
-      int x = Mth.floor_double(v.xCoord);
-      int z = Mth.floor_double(v.zCoord);
-      return world.blockExists(x, 0, z) ? world.getLightBrightnessForSkyBlocks(x, Mth.floor_double(v.yCoord), z, 0) : 0;
+      int x = Mth.floor(v.x);
+      int z = Mth.floor(v.z);
+      return world.hasChunkAt(x, 0, z) ? world.getBrightness(x, Mth.floor(v.y), z, 0) : 0;
    }
 }

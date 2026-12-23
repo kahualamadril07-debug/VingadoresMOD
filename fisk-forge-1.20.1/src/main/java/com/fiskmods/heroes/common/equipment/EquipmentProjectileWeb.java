@@ -31,7 +31,7 @@ public class EquipmentProjectileWeb extends Equipment implements IWebGadget {
 
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
-      return t -> this.constructor.apply(t.worldObj, t, this.damageProfile, this.getShootSide(t));
+      return t -> this.constructor.apply(t.level, t, this.damageProfile, this.getShootSide(t));
    }
 
    @Override

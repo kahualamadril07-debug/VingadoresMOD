@@ -58,7 +58,7 @@ public class RenderPropOpacity extends HeroRenderProp {
       }
 
       @Override
-      public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+      public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
          super.load(json, manager, textureManager);
          this.prop.opacityFunc = (entity, renderLayer) -> (double)FiskMath.lerp(this.opacityMax, this.opacityMin, this.data.get(entity, 1.0F));
       }

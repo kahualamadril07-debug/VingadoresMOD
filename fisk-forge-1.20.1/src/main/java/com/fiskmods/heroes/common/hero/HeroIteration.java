@@ -78,7 +78,7 @@ public class HeroIteration implements Comparable<HeroIteration> {
    }
 
    public boolean hasVanity(Player player) {
-      return player.capabilities.isCreativeMode ? true : SHPlayerData.getData(player).vanityCollection.contains(this);
+      return player.getAbilities.instabuild ? true : SHPlayerData.getData(player).vanityCollection.contains(this);
    }
 
    public boolean isVanity() {

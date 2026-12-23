@@ -25,7 +25,7 @@ public interface IModeChangingItem<T extends Enum<T>> extends IScrollAction, Mes
       HudElementItemModeDial hud = this.getState().getHud();
       if (hud.scrollCooldown == 0) {
          int index = this.getState().getIndex(stack);
-         int i = this.getState().clamp(index + Mth.clamp_int(scroll, -1, 1));
+         int i = this.getState().clamp(index + Mth.clamp(scroll, -1, 1));
          if (index != i) {
             hud.scrollCooldown = 3;
             this.sendToServer(stack, buf -> buf.writeByte(i));
@@ -35,7 +35,7 @@ public interface IModeChangingItem<T extends Enum<T>> extends IScrollAction, Mes
 
    @Override
    default void receive(Player sender, ItemStack stack, ByteBuf buf) {
-      if (!sender.worldObj.isRemote) {
+      if (!sender.level.isClientSide) {
          T from = this.getState().get(stack);
          T to = this.getState().valueOf(this.getState().set(stack, buf.readByte() & 255));
          this.onChangeMode(sender, stack, from, to);

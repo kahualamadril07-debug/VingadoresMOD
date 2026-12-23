@@ -99,7 +99,7 @@ public class ASMHooksClient {
       swingProgress = swingProgressInt / f;
       invertMouseKeys = MC.theWorld != null && FTHelper.hasNewWeaponControls(MC.thePlayer);
       if (MC.theWorld != null) {
-         rightClickDelay = FiskTagWeapon.get(MC.thePlayer.getHeldItem()).map(t -> t.cooldown == 5 ? 3 : (t.cooldown < 4 ? 0 : -1)).orElse(-1);
+         rightClickDelay = FiskTagWeapon.get(MC.thePlayer.getMainHandItem()).map(t -> t.cooldown == 5 ? 3 : (t.cooldown < 4 ? 0 : -1)).orElse(-1);
       } else {
          rightClickDelay = -1;
       }
@@ -127,13 +127,13 @@ public class ASMHooksClient {
    public static int getBrightnessY(Entity entity) {
       if (DataVar.isTracking(entity)) {
          if (Vars.INTANGIBLE.get(entity)) {
-            int x = Mth.floor_double(entity.posX);
-            int z = Mth.floor_double(entity.posZ);
-            int y = Mth.floor_double(entity.boundingBox.minY);
-            int maxY = Mth.ceiling_double_int(entity.boundingBox.maxY);
-            Block block = entity.worldObj.getBlock(x, y, z);
+            int x = Mth.floor(entity.posX);
+            int z = Mth.floor(entity.posZ);
+            int y = Mth.floor(entity.boundingBox.minY);
+            int maxY = Mth.ceil(entity.boundingBox.maxY);
+            Block block = entity.level.getBlockState(x, y, z);
 
-            while (block.getLightOpacity(entity.worldObj, x, y, z) > 0 && y < maxY) {
+            while (block.getLightOpacity(entity.level, x, y, z) > 0 && y < maxY) {
                y++;
             }
 
@@ -141,12 +141,12 @@ public class ASMHooksClient {
          }
 
          if (Vars.SCALE.get(entity) < 1.0F || Vars.GLIDING.get(entity) || Vars.SHADOWFORM.get(entity)) {
-            return Mth.floor_double(entity.boundingBox.minY);
+            return Mth.floor(entity.boundingBox.minY);
          }
       }
 
       double d0 = (entity.boundingBox.maxY - entity.boundingBox.minY) * 0.66;
-      return Mth.floor_double(entity.posY - entity.yOffset + d0);
+      return Mth.floor(entity.posY - entity.yOffset + d0);
    }
 
    public static float getShadowHeight(float result, Entity entity) {
@@ -177,29 +177,29 @@ public class ASMHooksClient {
       return dist / ASMHooks.getModifiedEntityScale(entity);
    }
 
-   public static float getScaledWalkSpeedForFOV(PlayerCapabilities capabilities, LocalPlayer player) {
-      return capabilities.getWalkSpeed() * ASMHooks.getStrengthScale(player);
+   public static float getScaledWalkSpeedForFOV(PlayerCapabilities getAbilities, LocalPlayer player) {
+      return getAbilities.getWalkSpeed() * ASMHooks.getStrengthScale(player);
    }
 
    public static void updatePlayerMovementInput(LocalPlayer player) {
       if (SpectatorHandler.isSpectating(player)) {
          player.movementInput.moveStrafe = 0.0F;
-         player.movementInput.moveForward = 0.0F;
+         player.movementInput.zza = 0.0F;
          player.movementInput.jump = false;
          player.movementInput.sneak = false;
       }
 
       if (player.isUsingItem() && !player.isRiding()) {
          FiskTagWeapon weapon;
-         if (player.getHeldItem() != null && (weapon = ItemFTWeapon.get(player.getHeldItem())) != null && weapon.activation instanceof ActivationSlowed) {
+         if (player.getMainHandItem() != null && (weapon = ItemFTWeapon.get(player.getMainHandItem())) != null && weapon.activation instanceof ActivationSlowed) {
             float slow = ((ActivationSlowed)weapon.activation).getMoveSlowdown();
             if (slow < 1.0F) {
                float f = 0.2F / (1.0F - slow);
                player.movementInput.moveStrafe /= f;
-               player.movementInput.moveForward /= f;
+               player.movementInput.zza /= f;
             } else {
                player.movementInput.moveStrafe = 0.0F;
-               player.movementInput.moveForward = 0.0F;
+               player.movementInput.zza = 0.0F;
             }
          }
       }
@@ -216,13 +216,13 @@ public class ASMHooksClient {
 
    public static boolean hasStepParticles(Block block) {
       return block != FTBlocks.barrier
-         || MC.thePlayer.getHeldItem() != null && MC.thePlayer.getHeldItem().getItem() == Item.getItemFromBlock(FTBlocks.barrier);
+         || MC.thePlayer.getMainHandItem() != null && MC.thePlayer.getMainHandItem().getItem() == Item.getItemFromBlock(FTBlocks.barrier);
    }
 
-   public static boolean shouldSideBeRendered(boolean result, Block block, BlockGetter world, int x, int y, int z, int side) {
+   public static boolean skipRendering(boolean result, Block block, BlockGetter world, int x, int y, int z, int side) {
       return result
-         || shadowform && !(block instanceof BlockLeavesBase) && world.getBlock(x, y, z) instanceof BlockLeavesBase
-         || intangible && !SHConfig.get().canPhase(block) && SHConfig.get().canPhase(world.getBlock(x, y, z));
+         || shadowform && !(block instanceof BlockLeavesBase) && world.getBlockState(x, y, z) instanceof BlockLeavesBase
+         || intangible && !SHConfig.get().canPhase(block) && SHConfig.get().canPhase(world.getBlockState(x, y, z));
    }
 
    public static float getInventoryPlayerScale(int scale, LivingEntity entity) {
@@ -242,7 +242,7 @@ public class ASMHooksClient {
          if (HeroPackLoader.INSTANCE.getVisiblePacks() > 1) {
             for (GuiButton b : SHReflection.buttonListField.get(gui)) {
                if (b.isMouseOver() && b instanceof GuiSuitFilterButton) {
-                  CreativeTabFiskHeroes.filter = HeroPackLoader.INSTANCE.getPackFilter().cycle(Mth.clamp_int(scroll, -1, 1));
+                  CreativeTabFiskHeroes.filter = HeroPackLoader.INSTANCE.getPackFilter().cycle(Mth.clamp(scroll, -1, 1));
                   Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.0F));
                   Minecraft.getMinecraft().displayGuiScreen(gui);
                   return 0;
@@ -256,7 +256,7 @@ public class ASMHooksClient {
             HeroIteration iter;
             if (stack != null && (iter = ItemHeroArmor.get(stack)) != null && iter.hero.getIterations().size() > 1) {
                String s = iter.hero.getName();
-               int id = ItemHeroArmor.CREATIVE_TAB_ALT.getOrDefault(s, -1) + Mth.clamp_int(scroll, -1, 1);
+               int id = ItemHeroArmor.CREATIVE_TAB_ALT.getOrDefault(s, -1) + Mth.clamp(scroll, -1, 1);
 
                while (id >= iter.hero.getIterations().size() - 1) {
                   id -= iter.hero.getIterations().size();
@@ -314,7 +314,7 @@ public class ASMHooksClient {
    public static int getSkyBlockTypeBrightness(int result, Level world, EnumSkyBlock skyBlock, int x, int y, int z) {
       ShadowDome dome;
       return !preserveLightValues && skyBlock == EnumSkyBlock.Sky && (dome = ClientEventHandler.INSTANCE.getShadow(world, x + 0.5, y + 0.5, z + 0.5)) != null
-         ? Mth.ceiling_float_int(FiskMath.lerp(result, Math.min(result, 2), dome.lightLevel))
+         ? Mth.ceil(FiskMath.lerp(result, Math.min(result, 2), dome.lightLevel))
          : result;
    }
 
@@ -337,7 +337,7 @@ public class ASMHooksClient {
    }
 
    public static void onPickBlock() {
-      if (MC.objectMouseOver != null && MC.thePlayer.capabilities.isCreativeMode && MC.thePlayer.isSneaking()) {
+      if (MC.objectMouseOver != null && MC.thePlayer.getAbilities.instabuild && MC.thePlayer.isShiftKeyDown()) {
          MovingObjectPosition target = MC.objectMouseOver;
          if (target.typeOfHit != MovingObjectType.BLOCK) {
             return;
@@ -347,8 +347,8 @@ public class ASMHooksClient {
          int y = target.blockY;
          int z = target.blockZ;
          TileEntityDisplayStandBase tile = BlockDisplayStand.getTile(MC.theWorld, x, y, z);
-         if (tile == null && MC.theWorld.getTileEntity(x, y, z) instanceof TileEntityDisplayStandBase) {
-            tile = (TileEntityDisplayStandBase)MC.theWorld.getTileEntity(x, y, z);
+         if (tile == null && MC.theWorld.getBlockEntity(x, y, z) instanceof TileEntityDisplayStandBase) {
+            tile = (TileEntityDisplayStandBase)MC.theWorld.getBlockEntity(x, y, z);
          }
 
          if (tile != null) {
@@ -374,7 +374,7 @@ public class ASMHooksClient {
    }
 
    public static boolean disableBlockDestruction() {
-      return MC.thePlayer.capabilities.isCreativeMode && SHHelper.shouldDisableCreativeModeBlockBreaking(MC.thePlayer);
+      return MC.thePlayer.getAbilities.instabuild && SHHelper.shouldDisableCreativeModeBlockBreaking(MC.thePlayer);
    }
 
    public static boolean hasNightVisionPotion(Player player) {

@@ -32,8 +32,8 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
    }
 
    @Override
-   public void updateScreen() {
-      super.updateScreen();
+   public void tick() {
+      super.tick();
       this.ticks++;
    }
 
@@ -89,21 +89,21 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
          }
 
          if (x1 < x) {
-            x1 -= this.fontRendererObj.getStringWidth(s) - 8;
+            x1 -= this.font.getStringWidth(s) - 8;
          }
 
          if (y1 < y) {
             y1 -= 9;
          }
 
-         this.drawString(this.fontRendererObj, s, x1, y1, -1);
+         this.drawString(this.font, s, x1, y1, -1);
       }
 
       x1 = (int)((xPos - x) * 0.6F + x);
       y1 = (int)((yPos - y) * 0.6F + y);
       if (flag) {
-         String s = EnumChatFormatting.GRAY + StringUtils.ticksToElapsedTime(value.cooldown);
-         this.drawCenteredString(this.fontRendererObj, s, x1, y1 - this.fontRendererObj.FONT_HEIGHT / 2, -1);
+         String s = EnumChatFormatting.GRAY + StringUtil.ticksToElapsedTime(value.cooldown);
+         this.drawCenteredString(this.font, s, x1, y1 - this.font.FONT_HEIGHT / 2, -1);
       } else {
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          this.mc.getTextureManager().bindTexture(HudElement.ICONS);

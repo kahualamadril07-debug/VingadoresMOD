@@ -15,7 +15,7 @@ public abstract class JSClass<T extends JSClass<T>> {
    private JSClass.Phase phase = JSClass.Phase.PRE_INIT;
    private boolean hasEval;
 
-   protected JSClass(IResourceManager manager, String s, T parent) throws ScriptException {
+   protected JSClass(ResourceManager manager, String s, T parent) throws ScriptException {
       T root = (T)(parent != null ? parent : this);
       this.script = JSScript.compile(s).requireBindings();
       this.bindFunctions(manager, s, root);
@@ -25,7 +25,7 @@ public abstract class JSClass<T extends JSClass<T>> {
 
    protected abstract void onInit();
 
-   protected void bindFunctions(IResourceManager manager, String s, T root) {
+   protected void bindFunctions(ResourceManager manager, String s, T root) {
       this.script.bind(PackLoader.class.getSimpleName(), PackLoader.INSTANCE);
       this.script.bind("implement", (Function<String, Bindings>)path -> root.implement(manager, path));
    }
@@ -84,7 +84,7 @@ public abstract class JSClass<T extends JSClass<T>> {
       }
    }
 
-   protected Bindings implement(IResourceManager manager, String path) {
+   protected Bindings implement(ResourceManager manager, String path) {
       this.assertEval("implement");
       this.assertPreInit("implement");
       ResourceLocation location = new ResourceLocation(path);

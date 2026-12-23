@@ -26,30 +26,30 @@ public class EntityCactusArrow extends EntityTrickArrow {
    @Override
    protected void onImpact(MovingObjectPosition mop) {
       super.onImpact(mop);
-      this.createExplosion();
+      this.explode();
    }
 
-   public void createExplosion() {
-      if (!this.worldObj.isRemote) {
+   public void explode() {
+      if (!this.level.isClientSide) {
          int j = 20 + this.rand.nextInt(2);
 
          for (int i = 0; i < j; i++) {
-            EntityCactusSpike entity = new EntityCactusSpike(this.worldObj);
+            EntityCactusSpike entity = new EntityCactusSpike(this.level);
             if (this.getShooter() instanceof LivingEntity) {
-               entity = new EntityCactusSpike(this.worldObj, (LivingEntity)this.getShooter(), DamageProfiles.SPIKE);
+               entity = new EntityCactusSpike(this.level, (LivingEntity)this.getShooter(), DamageProfiles.SPIKE);
             }
 
             float multiplier = 0.2F;
             float divider = 0.05F;
-            entity.motionX = (this.posX - this.prevPosX) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionY = (this.posY - this.prevPosY) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionZ = (this.posZ - this.prevPosZ) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.setPosition(this.posX, this.posY, this.posZ);
-            this.worldObj.spawnEntityInWorld(entity);
+            entity.motionX = (this.posX - this.xo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionY = (this.posY - this.yo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionZ = (this.posZ - this.zo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.setPos(this.posX, this.posY, this.posZ);
+            this.level.addFreshEntity(entity);
          }
 
-         this.worldObj.createExplosion(this.getShooter(), this.posX, this.posY, this.posZ, 1.999F, false);
-         this.setDead();
+         this.level.explode(this.getShooter(), this.posX, this.posY, this.posZ, 1.999F, false);
+         this.discard();
       }
    }
 }

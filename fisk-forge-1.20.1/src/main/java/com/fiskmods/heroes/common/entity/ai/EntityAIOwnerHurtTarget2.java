@@ -21,13 +21,13 @@ public class EntityAIOwnerHurtTarget2 extends EntityAITarget {
          return false;
       }
 
-      this.theTarget = owner.getLastAttacker();
+      this.theTarget = owner.getLastHurtByMob();
       int i = owner.getLastAttackerTime();
       return i != this.attackTime && this.isSuitableTarget(this.theTarget, false);
    }
 
    public void startExecuting() {
-      this.taskOwner.setAttackTarget(this.theTarget);
+      this.taskOwner.setTarget(this.theTarget);
       LivingEntity owner = this.theIronMan.getOwner();
       if (owner != null) {
          this.attackTime = owner.getLastAttackerTime();

@@ -22,7 +22,7 @@ public abstract class MessageData<T extends MessageData<T>> extends AbstractMess
    }
 
    private MessageData(Entity entity, Map<DataVar, Object> map) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.data = map;
    }
 
@@ -91,7 +91,7 @@ public abstract class MessageData<T extends MessageData<T>> extends AbstractMess
       }
 
       public Sync(Entity entity, Map<DataVar, Object> map) {
-         this(entity, map, entity.worldObj.isRemote ? Side.CLIENT : Side.SERVER);
+         this(entity, map, entity.level.isClientSide ? Side.CLIENT : Side.SERVER);
       }
 
       @Override
@@ -137,7 +137,7 @@ public abstract class MessageData<T extends MessageData<T>> extends AbstractMess
             for (Entry<DataVar, Object> e : this.data.entrySet()) {
                if (!e.getKey().hasPerms(senderSide)) {
                   FiskHeroes.LOGGER
-                     .warn("Player {} tried to set {} to {} on illegal side {}!", new Object[]{entity.getCommandSenderName(), e.getKey(), e.getValue(), senderSide});
+                     .warn("Player {} tried to set {} to {} on illegal side {}!", new Object[]{entity.getName(), e.getKey(), e.getValue(), senderSide});
                } else {
                   e.getKey().set(entity, e.getValue());
                   if (this.context.side.isServer() && e.getKey().hasPerms(Side.SERVER)) {

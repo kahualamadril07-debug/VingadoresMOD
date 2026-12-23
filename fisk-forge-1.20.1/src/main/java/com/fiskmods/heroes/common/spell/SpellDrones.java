@@ -38,31 +38,31 @@ public class SpellDrones extends SpellTargeted {
 
    @Override
    public void cast(LivingEntity caster, LivingEntity target) {
-      int j = Mth.ceiling_float_int(this.quantity * this.rules[0].get());
+      int j = Mth.ceil(this.quantity * this.rules[0].get());
       Vec3 v = Vectors.getPosition(target, 1.0F).subtract(Vectors.getPosition(caster, 1.0F)).normalize();
 
       for (int i = 1; i < j; i++) {
          EntityIllusionDrone entity = new EntityIllusionDrone(caster, target, this.damageProfile);
-         v.rotateAroundY((float)Math.toRadians(360.0F / j));
+         v.yRot((float)Math.toRadians(360.0F / j));
          float f = this.dist;
 
          do {
-            entity.setLocationAndAngles(target.posX + v.xCoord * f, target.posY + 1.0, target.posZ + v.zCoord * f, 0.0F, 0.0F);
+            entity.moveTo(target.posX + v.x * f, target.posY + 1.0, target.posZ + v.z * f, 0.0F, 0.0F);
             f -= 0.5F;
          } while (
             f > 0.5F
                && (
-                  !entity.worldObj
-                        .isAirBlock(
-                           Mth.floor_double(entity.posX),
-                           Mth.floor_double(entity.posY),
-                           Mth.floor_double(entity.posZ)
+                  !entity.level
+                        .isEmptyBlock(
+                           Mth.floor(entity.posX),
+                           Mth.floor(entity.posY),
+                           Mth.floor(entity.posZ)
                         )
                      || !entity.canEntityBeSeen(target)
                )
          );
 
-         caster.worldObj.spawnEntityInWorld(entity);
+         caster.level.addFreshEntity(entity);
       }
    }
 

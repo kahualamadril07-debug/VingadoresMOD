@@ -45,16 +45,16 @@ public class HudElementMatchInfo extends HudElement {
       String b = EnumChatFormatting.BOLD.toString();
       String r = EnumChatFormatting.RESET.toString();
       String s = EnumChatFormatting.YELLOW
-         + I18n.format("gui.ingame.time", new Object[]{(flag ? EnumChatFormatting.DARK_RED : r) + b + StringUtils.ticksToElapsedTime(timer)});
+         + I18n.format("gui.ingame.time", new Object[]{(flag ? EnumChatFormatting.DARK_RED : r) + b + StringUtil.ticksToElapsedTime(timer)});
       String s1 = gamemode.winCondition.getLocalizedName();
       String s2 = b + gamemode.getLocalizedName() + r + ": " + s1;
       ScoreFormat format = gamemode.winCondition.scoreFormat();
       int pad = 16;
       int w = Math.max(
-         this.mc.fontRendererObj.getStringWidth(s) + pad * 2 + format.getWidth(match.getRedScore()) + format.getWidth(match.getBlueScore()),
-         this.mc.fontRendererObj.getStringWidth(s2)
+         this.mc.font.getStringWidth(s) + pad * 2 + format.getWidth(match.getRedScore()) + format.getWidth(match.getBlueScore()),
+         this.mc.font.getStringWidth(s2)
       );
-      int h = this.mc.fontRendererObj.FONT_HEIGHT * 2 + 8;
+      int h = this.mc.font.FONT_HEIGHT * 2 + 8;
       int a1 = 96;
       w = (w + 16) / 2 + 30;
       this.setupAlpha();
@@ -79,12 +79,12 @@ public class HudElementMatchInfo extends HudElement {
       GL11.glShadeModel(7424);
       GL11.glEnable(3553);
       this.finishAlpha();
-      this.drawCenteredString(this.mc.fontRendererObj, s2, x, y + 4, -1);
-      y += this.mc.fontRendererObj.FONT_HEIGHT + 2;
-      this.drawCenteredString(this.mc.fontRendererObj, s, x, y + 4, -1);
+      this.drawCenteredString(this.mc.font, s2, x, y + 4, -1);
+      y += this.mc.font.FONT_HEIGHT + 2;
+      this.drawCenteredString(this.mc.font, s, x, y + 4, -1);
       if (match.getGamemode().isTeamBased()) {
          Optional<FiskTagConfig> config = FTMapData.get(this.mc.theWorld).config();
-         w = this.mc.fontRendererObj.getStringWidth(s);
+         w = this.mc.font.getStringWidth(s);
          GL11.glPushMatrix();
          GL11.glTranslatef(x - w / 2 - pad - format.getWidth(match.getRedScore()), y + 4, 0.0F);
          format.draw(match, ScoreTeam.RED, match.getRedScore(), config.map(ScoreTeam.RED::fromConfig).map(FTTeam::getUIColor).orElse(-1), true);
@@ -99,7 +99,7 @@ public class HudElementMatchInfo extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          boolean flag = this.warningTime > 0;
          if (flag) {

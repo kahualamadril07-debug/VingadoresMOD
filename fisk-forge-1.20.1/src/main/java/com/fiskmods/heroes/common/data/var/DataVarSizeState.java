@@ -13,7 +13,7 @@ public class DataVarSizeState extends DataVar<Byte> {
    }
 
    private static void onValueChanged(Entity entity, Byte prev, Byte value) {
-      if (entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && entity instanceof LivingEntity) {
          SHHelper.dispatchSound(
             (LivingEntity)entity,
             value > 0 ? SoundTrigger.GROW : (value < 0 ? SoundTrigger.SHRINK : (prev > 0 ? SoundTrigger.GROW_STOP : SoundTrigger.SHRINK_STOP)),

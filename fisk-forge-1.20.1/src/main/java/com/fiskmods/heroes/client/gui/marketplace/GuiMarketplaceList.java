@@ -43,26 +43,26 @@ public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
          if (mod.allowModDistribution) {
             int maxWidth = 108;
             String author = SHRenderHelper.shortenStringToLength(
-               this.mc.fontRendererObj, I18n.format("gui.heropacks.marketplace.list.author", new Object[]{mod.authors[0].name}), maxWidth
+               this.mc.font, I18n.format("gui.heropacks.marketplace.list.author", new Object[]{mod.authors[0].name}), maxWidth
             );
             this.mc
-               .fontRendererObj
-               .drawString(SHRenderHelper.shortenStringToLength(this.mc.fontRendererObj, mod.name, maxWidth + size + 4), this.left + 5, y + 3, -1);
-            this.mc.fontRendererObj.drawString(author, this.left + size + 9, y + 15, 12303291);
+               .font
+               .drawString(SHRenderHelper.shortenStringToLength(this.mc.font, mod.name, maxWidth + size + 4), this.left + 5, y + 3, -1);
+            this.mc.font.drawString(author, this.left + size + 9, y + 15, 12303291);
             if (this.parent.marketplace.isInstalled(pack)) {
                this.mc
-                  .fontRendererObj
+                  .font
                   .drawString(I18n.format("gui.heropacks.marketplace.list.installed", new Object[0]), this.left + size + 9, y + 26, 5635925);
             }
 
             String s = SHFormatHelper.formatNumber(mod.downloadCount);
-            this.mc.fontRendererObj.drawString(s, this.right - 11 - this.mc.fontRendererObj.getStringWidth(s), y + 30, 12303291);
+            this.mc.font.drawString(s, this.right - 11 - this.mc.font.getStringWidth(s), y + 30, 12303291);
             this.mc.getTextureManager().bindTexture(HudElement.WIDGETS);
-            this.parent.drawTexturedModalRect(this.right - 20 - this.mc.fontRendererObj.getStringWidth(s), y + 30, 46, 0, 7, 9);
+            this.parent.drawTexturedModalRect(this.right - 20 - this.mc.font.getStringWidth(s), y + 30, 46, 0, 7, 9);
          } else {
-            this.mc.fontRendererObj.drawString(mod.name, this.left + 5, y + 4, 7368816);
+            this.mc.font.drawString(mod.name, this.left + 5, y + 4, 7368816);
             this.mc
-               .fontRendererObj
+               .font
                .drawString(
                   EnumChatFormatting.RED + I18n.format("gui.heropacks.marketplace.list.unavailable", new Object[0]),
                   this.left + size + 12,
@@ -78,15 +78,15 @@ public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
    }
 
    @Override
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      super.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      super.render(mouseX, mouseY, partialTicks);
       if (this.entries.isEmpty()) {
          this.parent
             .drawCenteredString(
-               this.mc.fontRendererObj,
+               this.mc.font,
                I18n.format("gui.heropacks.marketplace.list.noResults", new Object[0]),
                this.left + this.listWidth / 2,
-               this.top + (this.listHeight - this.mc.fontRendererObj.FONT_HEIGHT) / 2,
+               this.top + (this.listHeight - this.mc.font.FONT_HEIGHT) / 2,
                7368816
             );
       }

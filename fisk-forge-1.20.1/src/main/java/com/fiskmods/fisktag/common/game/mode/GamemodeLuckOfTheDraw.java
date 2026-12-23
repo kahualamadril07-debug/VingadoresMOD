@@ -26,7 +26,7 @@ public class GamemodeLuckOfTheDraw extends Gamemode {
 
    @Override
    public Pair<HeroIteration, ItemStack> getEquipment(ServerFiskTagMatch match, Player player, ScoreTeam team, FTPlayerData data) {
-      FiskTagConfig config = FTMapData.get(player.worldObj).getConfig();
+      FiskTagConfig config = FTMapData.get(player.level).getConfig();
       if (config == null) {
          return super.getEquipment(match, player, team, data);
       }

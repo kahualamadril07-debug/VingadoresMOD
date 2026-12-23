@@ -28,7 +28,7 @@ public class BlockRadiantOlivineSmear extends Block {
       this.setLightLevel(0.75F);
    }
 
-   public MovingObjectPosition collisionRayTrace(Level world, int x, int y, int z, Vec3 src, Vec3 dst) {
+   public MovingObjectPosition clip(Level world, int x, int y, int z, Vec3 src, Vec3 dst) {
       int metadata = world.getBlockMetadata(x, y, z);
       float f = 0.0625F;
 
@@ -44,7 +44,7 @@ public class BlockRadiantOlivineSmear extends Block {
                this.setBlockBounds(0.0F, 0.0F, 0.0F, f, 1.0F, 1.0F);
             }
 
-            MovingObjectPosition mop = super.collisionRayTrace(world, x, y, z, src, dst);
+            MovingObjectPosition mop = super.clip(world, x, y, z, src, dst);
             if (mop != null) {
                mop.subHit = i;
                return mop;
@@ -54,17 +54,17 @@ public class BlockRadiantOlivineSmear extends Block {
 
       if (this == ModBlocks.radiantOlivineDust2) {
          this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, f, 1.0F);
-         return super.collisionRayTrace(world, x, y, z, src, dst);
+         return super.clip(world, x, y, z, src, dst);
       } else {
          return null;
       }
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       return null;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
@@ -72,7 +72,7 @@ public class BlockRadiantOlivineSmear extends Block {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockRadiantOlivineSmear.RENDER_ID;
    }
 
@@ -89,7 +89,7 @@ public class BlockRadiantOlivineSmear extends Block {
       }
    }
 
-   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
+   public boolean canSurvive(Level world, int x, int y, int z) {
       return world.isSideSolid(x - 1, y, z, ForgeDirection.EAST, true)
          || world.isSideSolid(x + 1, y, z, ForgeDirection.WEST, true)
          || world.isSideSolid(x, y, z - 1, ForgeDirection.SOUTH, true)
@@ -97,7 +97,7 @@ public class BlockRadiantOlivineSmear extends Block {
          || this == ModBlocks.radiantOlivineDust2 && world.isSideSolid(x, y - 1, z, ForgeDirection.UP, true);
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       this.checkCanStayOrDropBlock(world, x, y, z, block);
    }
 
@@ -120,15 +120,15 @@ public class BlockRadiantOlivineSmear extends Block {
 
          if (flag || metadata != prevMeta) {
             this.dropAmount = this.countSides(prevMeta) - this.countSides(metadata) + (flag ? 1 : 0);
-            this.dropBlockAsItem(world, x, y, z, prevMeta, 0);
+            this.destroy(world, x, y, z, prevMeta, 0);
             if (flag) {
                if (metadata > 0) {
                   world.setBlock(x, y, z, ModBlocks.radiantOlivineDust, metadata, 3);
                } else {
-                  world.setBlockToAir(x, y, z);
+                  world.removeBlock(x, y, z);
                }
             } else if (metadata <= 0 && this != ModBlocks.radiantOlivineDust2) {
-               world.setBlockToAir(x, y, z);
+               world.removeBlock(x, y, z);
             } else {
                world.setBlockMetadataWithNotify(x, y, z, metadata, 3);
             }
@@ -139,12 +139,12 @@ public class BlockRadiantOlivineSmear extends Block {
    }
 
    protected boolean dropBlockIfCantStay(Level world, int x, int y, int z) {
-      if (!this.canPlaceBlockAt(world, x, y, z)) {
-         if (world.getBlock(x, y, z) == this) {
+      if (!this.canSurvive(world, x, y, z)) {
+         if (world.getBlockState(x, y, z) == this) {
             int metadata = world.getBlockMetadata(x, y, z);
             this.dropAmount = this.countSides(metadata);
-            this.dropBlockAsItem(world, x, y, z, metadata, 0);
-            world.setBlockToAir(x, y, z);
+            this.destroy(world, x, y, z, metadata, 0);
+            world.removeBlock(x, y, z);
             this.dropAmount = 1;
          }
 
@@ -163,18 +163,18 @@ public class BlockRadiantOlivineSmear extends Block {
       return this == ModBlocks.radiantOlivineDust2 ? i + 1 : i;
    }
 
-   public boolean removedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
+   public boolean onDestroyedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
       if (player instanceof ServerPlayer) {
          double d = ((ServerPlayer)player).theItemInWorldManager.getBlockReachDistance();
          Vec3 src = Vectors.getPosition(player, 1.0F).addVector(0.0, Vectors.getOffset(player), 0.0);
-         Vec3 dst = Vectors.add(src, Vectors.multiply(player.getLook(1.0F), d));
-         MovingObjectPosition mop = player.worldObj.rayTraceBlocks(src, dst, false, false, true);
+         Vec3 dst = Vectors.add(src, Vectors.multiply(player.getViewVector(1.0F), d));
+         MovingObjectPosition mop = player.level.rayTraceBlocks(src, dst, false, false, true);
          if (mop != null && mop.typeOfHit == MovingObjectType.BLOCK && mop.blockX == x && mop.blockY == y && mop.blockZ == z) {
             int metadata = world.getBlockMetadata(x, y, z);
             if (mop.subHit == -1 && this == ModBlocks.radiantOlivineDust2) {
                return metadata > 0
                   ? world.setBlock(x, y, z, ModBlocks.radiantOlivineDust, metadata, 3)
-                  : super.removedByPlayer(world, player, x, y, z, willHarvest);
+                  : super.onDestroyedByPlayer(world, player, x, y, z, willHarvest);
             }
 
             metadata &= 15 ^ 1 << mop.subHit;
@@ -184,14 +184,14 @@ public class BlockRadiantOlivineSmear extends Block {
          }
       }
 
-      return super.removedByPlayer(world, player, x, y, z, willHarvest);
+      return super.onDestroyedByPlayer(world, player, x, y, z, willHarvest);
    }
 
    public int quantityDropped(int meta, int fortune, Random random) {
       return this.dropAmount;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return ModItems.radiantOlivineDust;
    }
 

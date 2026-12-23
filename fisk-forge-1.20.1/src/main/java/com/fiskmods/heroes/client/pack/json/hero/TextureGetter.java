@@ -28,7 +28,7 @@ public abstract class TextureGetter {
 
    public static void registerFunctions() {
       FUNCTIONS.put("renderLayer", (entity, slot) -> SlotType.values()[slot].name());
-      FUNCTIONS.put("heldItem", (entity, slot) -> entity.getHeldItem() != null ? entity.getHeldItem().getItem().delegate.name() : "null");
+      FUNCTIONS.put("heldItem", (entity, slot) -> entity.getMainHandItem() != null ? entity.getMainHandItem().getItem().delegate.name() : "null");
       String[] equipment = new String[]{"wornBoots", "wornLeggings", "wornChestplate", "wornHelmet"};
 
       for (int i = 0; i < equipment.length; i++) {

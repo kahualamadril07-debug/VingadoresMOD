@@ -28,7 +28,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
       if (this.mc.thePlayer != null) {
          List<Hero> heroes = FabricatorData.get(this.mc.thePlayer).getUnlockedSuits().filter(t -> !t.isHidden()).collect(Collectors.toList());
          long max = Hero.REGISTRY.getValues().stream().filter(t -> !t.isHidden() && t.getDomain().equals("fiskheroes")).count();
-         int progress = Math.min(Mth.floor_float(heroes.size() / (float)max * 100.0F), 100);
+         int progress = Math.min(Mth.floor(heroes.size() / (float)max * 100.0F), 100);
          String var9 = s
             + "\n\n"
             + (heroes.size() < max ? "" : EnumChatFormatting.GREEN)

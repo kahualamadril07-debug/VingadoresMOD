@@ -17,7 +17,7 @@ public class CommandSeeMartians extends CommandSH {
          boolean flag = parseBoolean(commandSender, args[0]);
          Vars.PENETRATE_MARTIAN_INVIS.set(player, flag).sync();
          if (player != commandSender) {
-            notifyOperators(commandSender, this, 1, "commands.seemartians.success.other", new Object[]{player.getCommandSenderName(), flag});
+            notifyOperators(commandSender, this, 1, "commands.seemartians.success.other", new Object[]{player.getName(), flag});
          } else {
             notifyOperators(commandSender, this, 1, "commands.seemartians.success.self", new Object[]{flag});
          }

@@ -22,9 +22,9 @@ public class MovingSoundAbsorb extends MovingSound {
    public void update() {
       float draining = SHRenderHelper.interpolate(this.tileentity.draining, this.tileentity.prevDraining);
       if (!this.tileentity.isInvalid() && !(draining <= 0.0F) && this.tileentity.getType() != BlockDensityAnomaly.CoreType.BLACK) {
-         this.xPosF = this.tileentity.xCoord;
-         this.yPosF = this.tileentity.yCoord;
-         this.zPosF = this.tileentity.zCoord;
+         this.xPosF = this.tileentity.x;
+         this.yPosF = this.tileentity.y;
+         this.zPosF = this.tileentity.z;
          this.volume = 8.0F * draining;
          this.pitch = TickrateHandler.clientTickrate / 20.0F;
       } else {

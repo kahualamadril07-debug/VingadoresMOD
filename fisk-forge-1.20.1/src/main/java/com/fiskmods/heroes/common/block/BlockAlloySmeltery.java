@@ -38,8 +38,8 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       this.isBurning = burning;
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote && player.canPlayerEdit(x, y, z, side, player.getHeldItem()) && world.getTileEntity(x, y, z) instanceof TileEntityAlloySmeltery
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide && player.mayBuild(x, y, z, side, player.getMainHandItem()) && world.getBlockEntity(x, y, z) instanceof TileEntityAlloySmeltery
          )
        {
          player.openGui("fiskheroes", 7, world, x, y, z);
@@ -48,17 +48,17 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       return true;
    }
 
-   public void onBlockAdded(Level world, int x, int y, int z) {
-      super.onBlockAdded(world, x, y, z);
+   public void onPlace(Level world, int x, int y, int z) {
+      super.onPlace(world, x, y, z);
       this.setDefaultFacing(world, x, y, z);
    }
 
    private void setDefaultFacing(Level world, int x, int y, int z) {
-      if (!world.isRemote) {
-         Block block = world.getBlock(x, y, z - 1);
-         Block block1 = world.getBlock(x, y, z + 1);
-         Block block2 = world.getBlock(x - 1, y, z);
-         Block block3 = world.getBlock(x + 1, y, z);
+      if (!world.isClientSide) {
+         Block block = world.getBlockState(x, y, z - 1);
+         Block block1 = world.getBlockState(x, y, z + 1);
+         Block block2 = world.getBlockState(x - 1, y, z);
+         Block block3 = world.getBlockState(x + 1, y, z);
          byte b = 3;
          if (block.isFullBlock() && !block1.isFullBlock()) {
             b = 3;
@@ -82,7 +82,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
 
    public static void setState(boolean state, Level world, int x, int y, int z) {
       int i = world.getBlockMetadata(x, y, z);
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       updatingState = true;
       if (state) {
          world.setBlock(x, y, z, ModBlocks.alloySmelteryLit);
@@ -94,13 +94,13 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       world.setBlockMetadataWithNotify(x, y, z, i, 2);
       if (tile != null) {
          tile.validate();
-         world.setTileEntity(x, y, z, tile);
+         world.setBlockEntity(x, y, z, tile);
          tile.updateContainingBlockInfo();
       }
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      int l = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+      int l = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
       if (l == 0) {
          world.setBlockMetadataWithNotify(x, y, z, 2, 2);
       }
@@ -118,12 +118,12 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       }
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockAlloySmeltery.RENDER_ID;
    }
 
    @SideOnly(Side.CLIENT)
-   public void randomDisplayTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random rand) {
       if (this.isBurning) {
          int l = world.getBlockMetadata(x, y, z);
          float f = x + 0.5F;
@@ -147,7 +147,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       }
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return Item.getItemFromBlock(ModBlocks.alloySmeltery);
    }
 
@@ -156,13 +156,13 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       return Item.getItemFromBlock(ModBlocks.alloySmeltery);
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       if (!updatingState) {
          FiskServerUtils.dropItems(world, x, y, z);
          world.updateNeighborsAboutBlockChange(x, y, z, block);
       }
 
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
    public BlockEntity createNewTileEntity(Level world, int metadata) {
@@ -174,7 +174,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
    }
 
    public int getComparatorInputOverride(Level world, int x, int y, int z, int metadata) {
-      return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getTileEntity(x, y, z));
+      return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
    }
 
    @SideOnly(Side.CLIENT)

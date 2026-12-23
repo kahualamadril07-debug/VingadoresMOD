@@ -14,8 +14,8 @@ public class MessageAddArrowToEntity extends AbstractMessage<MessageAddArrowToEn
    }
 
    public MessageAddArrowToEntity(LivingEntity entity, EntityTrickArrow arrow) {
-      this.id = entity.getEntityId();
-      this.arrowId = arrow.getEntityId();
+      this.id = entity.getId();
+      this.arrowId = arrow.getId();
    }
 
    public void fromBytes(ByteBuf buf) {

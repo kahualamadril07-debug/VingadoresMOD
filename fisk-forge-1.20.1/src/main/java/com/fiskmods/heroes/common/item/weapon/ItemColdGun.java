@@ -52,14 +52,14 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
    }
 
    public void onChangeMode(Player player, ItemStack stack, ColdGunMode from, ColdGunMode to) {
-      player.worldObj.playSoundAtEntity(player, SHSounds.ITEM_COLDGUN_AIM.toString(), 1.0F, 0.9F - to.ordinal() * 0.1F);
+      player.level.playSound(player, SHSounds.ITEM_COLDGUN_AIM.toString(), 1.0F, 0.9F - to.ordinal() * 0.1F);
    }
 
    @SideOnly(Side.CLIENT)
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       list.add(
          I18n.format(
-            "tooltip.mode", new Object[]{EnumChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getUnlocalizedName(), new Object[0])}
+            "tooltip.mode", new Object[]{EnumChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getDescriptionId(), new Object[0])}
          )
       );
    }
@@ -71,15 +71,15 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
          && Vars.AIMING_TIMER.get(player) >= 1.0F
          && Vars.RECOIL.get(player) == 0.0F) {
          if (ColdGunMode.STATE.get(stack) == ColdGunMode.GRENADE) {
-            if (!world.isRemote) {
-               player.worldObj.spawnEntityInWorld(new EntityColdBall(world, player, DamageProfiles.COLD_BALL, 1.0F));
+            if (!world.isClientSide) {
+               player.level.addFreshEntity(new EntityColdBall(world, player, DamageProfiles.COLD_BALL, 1.0F));
             }
 
-            world.playSoundAtEntity(player, SHSounds.ITEM_COLDGUN_GRENADE.toString(), 1.0F, 1.0F);
+            world.playSound(player, SHSounds.ITEM_COLDGUN_GRENADE.toString(), 1.0F, 1.0F);
             ICooldownWeapon.setRecoil(player, stack, hero);
          } else {
             player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
-            if (!world.isRemote) {
+            if (!world.isClientSide) {
                SHNetworkManager.wrapper.sendToDimension(new MessageSHSound(player, "cold_gun"), player.dimension);
             }
          }
@@ -102,7 +102,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
             if (mop != null
                && (
                   mop.typeOfHit != MovingObjectType.BLOCK
-                     || !(player.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) instanceof LiquidBlock)
+                     || !(player.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ) instanceof LiquidBlock)
                )) {
                mop = Raytrace.rayTrace(player, range, 0, 1.0F);
             }
@@ -110,7 +110,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
             if (mop != null) {
                if (mop.typeOfHit != MovingObjectType.BLOCK) {
                   if (mop.entityHit != null) {
-                     mop.entityHit.attackEntityFrom(ModDamageSources.FREEZE.apply(player), Rule.DMG_COLDGUN.get(player, hero));
+                     mop.entityHit.hurt(ModDamageSources.FREEZE.apply(player), Rule.DMG_COLDGUN.get(player, hero));
                      if (mop.entityHit instanceof LivingEntity) {
                         LivingEntity target = (LivingEntity)mop.entityHit;
                         if (TemperatureHelper.getCurrentBodyTemperature(target) > 0.0F) {
@@ -124,15 +124,15 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
                   int z = mop.blockZ;
                   int side = mop.sideHit;
                   ForgeDirection dir = ForgeDirection.getOrientation(side);
-                  Block block = player.worldObj.getBlock(x, y, z);
+                  Block block = player.level.getBlockState(x, y, z);
                   if (!(block instanceof LiquidBlock)
                      && (
                         block == Blocks.vine
                            || block == Blocks.tallgrass
                            || block == Blocks.deadbush
-                           || block.isReplaceable(player.worldObj, x, y, z)
+                           || block.canBeReplaced(player.level, x, y, z)
                      )) {
-                     if (block.isReplaceable(player.worldObj, x, y, z) && block != Blocks.vine) {
+                     if (block.canBeReplaced(player.level, x, y, z) && block != Blocks.vine) {
                         side = 1;
                      }
                   } else {
@@ -142,13 +142,13 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
                   }
 
                   if (GriefRules.COLDGUN.get()) {
-                     List<Entity> list = player.worldObj.getEntitiesWithinAABBExcludingEntity(null, AABB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1));
+                     List<Entity> list = player.level.getEntities(null, AABB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1));
                      boolean canPlaceLayer = list.isEmpty();
                      if (canPlaceLayer
                         && FiskServerUtils.canEntityEdit(player, mop, stack)
-                        && player.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) == ModBlocks.iceLayer) {
-                        TileEntityIceLayer tile = (TileEntityIceLayer)player.worldObj
-                           .getTileEntity(mop.blockX, mop.blockY, mop.blockZ);
+                        && player.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ) == ModBlocks.iceLayer) {
+                        TileEntityIceLayer tile = (TileEntityIceLayer)player.level
+                           .getBlockEntity(mop.blockX, mop.blockY, mop.blockZ);
                         if (tile != null && tile.thickness < 64) {
                            canPlaceLayer = false;
                            tile.setThickness(++tile.thickness);
@@ -156,20 +156,20 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
                      }
 
                      if (canPlaceLayer
-                        && !player.worldObj.isRemote
-                        && player.canPlayerEdit(x, y, z, side, stack)
+                        && !player.level.isClientSide
+                        && player.mayBuild(x, y, z, side, stack)
                         && (
-                           player.worldObj.isAirBlock(x, y, z)
-                              || player.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ) == ModBlocks.iceLayer
-                                 && player.worldObj.getBlockMetadata(mop.blockX, mop.blockY, mop.blockZ) != side
+                           player.level.isEmptyBlock(x, y, z)
+                              || player.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ) == ModBlocks.iceLayer
+                                 && player.level.getBlockMetadata(mop.blockX, mop.blockY, mop.blockZ) != side
                         )) {
-                        player.worldObj.setBlock(x, y, z, ModBlocks.iceLayer, side, 3);
+                        player.level.setBlock(x, y, z, ModBlocks.iceLayer, side, 3);
                      }
                   }
                }
             }
 
-            if (player.worldObj.isRemote) {
+            if (player.level.isClientSide) {
                EffectRenderHandler.addPersistent(player, EffectBeam.COLD_BEAM);
             } else if (count > 610) {
                player.stopUsingItem();
@@ -185,7 +185,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
    public void onPlayerStoppedUsing(ItemStack stack, Level world, Player player, int count) {
       ICooldownWeapon.setRecoil(player, stack);
       if (HeroTracker.has(player)) {
-         world.playSoundAtEntity(player, SHSounds.ITEM_COLDGUN_BEAM_STOP.toString(), 1.0F, 1.0F);
+         world.playSound(player, SHSounds.ITEM_COLDGUN_BEAM_STOP.toString(), 1.0F, 1.0F);
       }
    }
 

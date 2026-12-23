@@ -27,7 +27,7 @@ public class BulletModifierEffect extends BulletModifier {
 
    @Override
    public void onImpact(Level world, Entity shooter, Entity target, Vec3 hitVec, Vec3 direction, BlockPos pos, int sideHit, boolean successful) {
-      if (!world.isRemote && target instanceof LivingEntity) {
+      if (!world.isClientSide && target instanceof LivingEntity) {
          StatusEffect.add((LivingEntity)target, this.effect, this.duration, this.amplifier);
       }
    }

@@ -80,13 +80,13 @@ public class EquipmentType extends FiskRegistryEntry<EquipmentType> {
       return this.defaultEntry;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "equipment." + this.getName().replace(':', '.');
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName() + ".name");
+      return Language.translateToLocal(this.getDescriptionId() + ".name");
    }
 
    public String getName() {

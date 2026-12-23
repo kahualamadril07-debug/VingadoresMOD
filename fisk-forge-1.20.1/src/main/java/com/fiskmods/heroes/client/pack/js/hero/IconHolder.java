@@ -28,7 +28,7 @@ public class IconHolder extends ResourceHolder<IIcon[]> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = new IIcon[2];
       this.value[0] = IconTextureMap.get(String.format(this.key, 0));
       this.value[1] = IconTextureMap.get(String.format(this.key, 1));

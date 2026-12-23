@@ -44,11 +44,11 @@ public class StatusEffect implements Comparable<StatusEffect> {
       return effect != null ? new StatusEffect(effect, tag.getShort("Duration") & 65535, tag.getByte("Amplifier") & 255) : null;
    }
 
-   public CompoundTag writeToNBT() {
+   public CompoundTag save() {
       CompoundTag nbt = new CompoundTag();
-      nbt.setString("Id", this.effect.delegate.name());
-      nbt.setShort("Duration", (short)this.duration);
-      nbt.setByte("Amplifier", (byte)this.amplifier);
+      nbt.putString("Id", this.effect.delegate.name());
+      nbt.putShort("Duration", (short)this.duration);
+      nbt.putByte("Amplifier", (byte)this.amplifier);
       return nbt;
    }
 
@@ -57,9 +57,9 @@ public class StatusEffect implements Comparable<StatusEffect> {
    }
 
    public static void add(LivingEntity entity, StatEffect effect, int duration, int amplifier) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          List<StatusEffect> list = get(entity);
-         duration = Mth.clamp_int(duration, 0, 32767);
+         duration = Mth.clamp(duration, 0, 32767);
 
          for (StatusEffect status : list) {
             if (status.effect == effect) {
@@ -116,7 +116,7 @@ public class StatusEffect implements Comparable<StatusEffect> {
    }
 
    public static void clear(LivingEntity entity) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          List<StatusEffect> list = get(entity);
          if (!list.isEmpty()) {
             List<StatusEffect> removed = new ArrayList<>(list);
@@ -128,7 +128,7 @@ public class StatusEffect implements Comparable<StatusEffect> {
    }
 
    public static void clear(LivingEntity entity, StatEffect effect) {
-      if (!entity.worldObj.isRemote && has(entity, effect)) {
+      if (!entity.level.isClientSide && has(entity, effect)) {
          List<StatusEffect> list = get(entity);
          List<StatusEffect> removed = new ArrayList<>();
          Iterator<StatusEffect> iter = list.iterator();

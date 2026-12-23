@@ -19,7 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.phys.AABB;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 public class FTMap {
    private final EnumMap<SpawnTeam, List<SpawnLocation>> teamSpawns = new EnumMap<>(SpawnTeam.class);
@@ -42,66 +42,66 @@ public class FTMap {
 
    public FTMap(CompoundTag nbt) {
       this.identifier = nbt.getString("Id");
-      this.schematic = new Schematic(nbt.getCompoundTag("Schematic"));
+      this.schematic = new Schematic(nbt.getCompound("Schematic"));
       this.name = nbt.getString("Name");
       this.author = nbt.getString("Author");
       this.biome = Biome.getBiome(nbt.getByte("Biome") & 255);
-      this.time = nbt.getInteger("Time");
+      this.time = nbt.getInt("Time");
       this.roundLength = nbt.getFloat("RoundLength");
       this.deadlyWater = nbt.getBoolean("DeadlyWater");
-      if (nbt.hasKey("Spawns", 9)) {
-         ListTag list = nbt.getTagList("Spawns", 10);
+      if (nbt.contains("Spawns", 9)) {
+         ListTag list = nbt.getList("Spawns", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             SpawnLocation spawn = new SpawnLocation(this, list.getCompoundTagAt(i));
             this.getSpawns(spawn.team).add(spawn);
          }
       }
 
-      if (nbt.hasKey("Objectives", 9)) {
-         ListTag list = nbt.getTagList("Objectives", 10);
+      if (nbt.contains("Objectives", 9)) {
+         ListTag list = nbt.getList("Objectives", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             this.objectives.add(new ObjectiveLocation(this, list.getCompoundTagAt(i)));
          }
       }
 
-      if (nbt.hasKey("ControlPoints", 10)) {
-         CompoundTag tag = nbt.getCompoundTag("ControlPoints");
+      if (nbt.contains("ControlPoints", 10)) {
+         CompoundTag tag = nbt.getCompound("ControlPoints");
 
          for (ObjectiveLocation.ObjectiveType type : ObjectiveLocation.ObjectiveType.values()) {
-            if (tag.hasKey(type.key, 10)) {
-               this.controlPoints.put(type, new ControlPointInfo(tag.getCompoundTag(type.key)));
+            if (tag.contains(type.key, 10)) {
+               this.controlPoints.put(type, new ControlPointInfo(tag.getCompound(type.key)));
             }
          }
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setString("Id", this.identifier);
-      nbt.setTag("Schematic", this.schematic.writeToNBT());
-      nbt.setString("Name", this.name);
-      nbt.setString("Author", this.author);
-      nbt.setByte("Biome", (byte)this.biome.biomeID);
-      nbt.setInteger("Time", this.time);
-      nbt.setFloat("RoundLength", this.roundLength);
-      nbt.setBoolean("DeadlyWater", this.deadlyWater);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putString("Id", this.identifier);
+      nbt.put("Schematic", this.schematic.save());
+      nbt.putString("Name", this.name);
+      nbt.putString("Author", this.author);
+      nbt.putByte("Biome", (byte)this.biome.biomeID);
+      nbt.putInt("Time", this.time);
+      nbt.putFloat("RoundLength", this.roundLength);
+      nbt.putBoolean("DeadlyWater", this.deadlyWater);
       if (!this.teamSpawns.isEmpty()) {
          ListTag list = new ListTag();
-         this.teamSpawns.values().stream().flatMap(Collection::stream).map(t -> t.writeToNBT(new CompoundTag())).forEach(list::appendTag);
-         nbt.setTag("Spawns", list);
+         this.teamSpawns.values().stream().flatMap(Collection::stream).map(t -> t.save(new CompoundTag())).forEach(list::add);
+         nbt.put("Spawns", list);
       }
 
       if (!this.objectives.isEmpty()) {
          ListTag list = new ListTag();
-         this.objectives.forEach(t -> list.appendTag(t.writeToNBT(new CompoundTag())));
-         nbt.setTag("Objectives", list);
+         this.objectives.forEach(t -> list.add(t.save(new CompoundTag())));
+         nbt.put("Objectives", list);
       }
 
       if (!this.controlPoints.isEmpty()) {
          CompoundTag tag = new CompoundTag();
-         this.controlPoints.forEach((k, v) -> tag.setTag(k.key, v.writeToNBT(new CompoundTag())));
-         nbt.setTag("ControlPoints", tag);
+         this.controlPoints.forEach((k, v) -> tag.put(k.key, v.save(new CompoundTag())));
+         nbt.put("ControlPoints", tag);
       }
 
       return nbt;

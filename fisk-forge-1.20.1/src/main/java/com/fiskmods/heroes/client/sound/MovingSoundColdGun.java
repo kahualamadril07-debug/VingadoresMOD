@@ -28,8 +28,8 @@ public class MovingSoundColdGun extends MovingSound {
       if (!this.living.isDead
          && this.living instanceof Player
          && ((Player)this.living).isUsingItem()
-         && this.living.getHeldItem() != null
-         && this.living.getHeldItem().getItem() == ModItems.coldGun) {
+         && this.living.getMainHandItem() != null
+         && this.living.getMainHandItem().getItem() == ModItems.coldGun) {
          this.xPosF = (float)this.living.posX;
          this.yPosF = (float)this.living.posY;
          this.zPosF = (float)this.living.posZ;

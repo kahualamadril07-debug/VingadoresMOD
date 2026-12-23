@@ -20,7 +20,7 @@ public class GamemodeBountyHunt extends Gamemode {
 
    @Override
    public void onUpdatePlayer(ServerFiskTagMatch match, Player player, FTPlayerData data) {
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          if (!data.hasBountyTarget()) {
             this.rerollBountyTarget(player, data);
          } else {
@@ -50,9 +50,9 @@ public class GamemodeBountyHunt extends Gamemode {
    private void rerollBountyTarget(Player player, FTPlayerData data) {
       ScoreTeam team = ScoreTeam.get(player).swap();
       List<Player> enemies;
-      if (team != null && !(enemies = team.getMembers(player.worldObj)).isEmpty()) {
+      if (team != null && !(enemies = team.getMembers(player.level)).isEmpty()) {
          Player target = enemies.get(player.getRNG().nextInt(enemies.size()));
-         data.setBountyTarget(target.getCommandSenderName());
+         data.setBountyTarget(target.getName());
       } else {
          data.setBountyTarget(null);
       }

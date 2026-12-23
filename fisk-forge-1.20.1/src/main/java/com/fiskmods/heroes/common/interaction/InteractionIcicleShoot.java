@@ -21,7 +21,7 @@ public class InteractionIcicleShoot extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null && !player.isSneaking() && !Vars.CRYO_CHARGING.get(player);
+      return player.getMainHandItem() == null && !player.isShiftKeyDown() && !Vars.CRYO_CHARGING.get(player);
    }
 
    @Override
@@ -41,14 +41,14 @@ public class InteractionIcicleShoot extends InteractionBase {
             int j = (int)(f * e.get(PowerProperty.QUANTITY).intValue());
 
             for (int i = 0; i <= j; i++) {
-               EntityIcicle entity = new EntityIcicle(sender.worldObj, sender, profile);
+               EntityIcicle entity = new EntityIcicle(sender.level, sender, profile);
                if (i > 0) {
                   entity.motionX = entity.motionX + (Math.random() - 0.5) * spread;
                   entity.motionY = entity.motionY + (Math.random() - 0.5) * spread;
                   entity.motionZ = entity.motionZ + (Math.random() - 0.5) * spread;
                }
 
-               sender.worldObj.spawnEntityInWorld(entity);
+               sender.level.addFreshEntity(entity);
             }
 
             Vars.CRYO_CHARGE.set(sender, 0.0F).sync();

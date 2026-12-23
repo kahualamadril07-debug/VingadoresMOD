@@ -34,7 +34,7 @@ public class RenderPropCloud extends AbstractRenderPropCloud {
 
             for (int i = 0; i < thickness; i++) {
                EntitySHCloudSmokeFX particle = new EntitySHCloudSmokeFX(
-                  entity.worldObj,
+                  entity.level,
                   cloud.color,
                   x + (Math.random() * 2.0 - 1.0) * spread,
                   y + (Math.random() * 2.0 - 1.0) * spread,

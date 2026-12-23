@@ -59,7 +59,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
       this.isBurning = burning;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
@@ -98,10 +98,10 @@ public class BlockPizzaOven extends BaseEntityBlock {
       }
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       ItemStack stack;
-      if (player.canPlayerEdit(x, y, z, side, stack = player.getHeldItem())) {
-         TileEntityPizzaOven tile = (TileEntityPizzaOven)world.getTileEntity(x, y, z);
+      if (player.mayBuild(x, y, z, side, stack = player.getMainHandItem())) {
+         TileEntityPizzaOven tile = (TileEntityPizzaOven)world.getBlockEntity(x, y, z);
          if (tile != null) {
             ItemStack result = null;
             int slot = 0;
@@ -126,7 +126,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
                   player.dropPlayerItemWithRandomChoice(result, false);
                }
 
-               if (!world.isRemote) {
+               if (!world.isClientSide) {
                   if (result.getItem() == Item.getItemFromBlock(ModBlocks.pizza)) {
                      Pizza pizza = ItemPizza.get(result);
                      if (pizza != null && (pizza.flavor & 198104) > 0) {
@@ -137,7 +137,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
                   if (stack != null) {
                      stack.damageItem(1, player);
                   } else if (tile.isBurning()) {
-                     player.attackEntityFrom(ModDamageSources.HOT_OVEN, 2.0F);
+                     player.hurt(ModDamageSources.HOT_OVEN, 2.0F);
                   }
 
                   tile.setInventorySlotContents(slot, null);
@@ -158,8 +158,8 @@ public class BlockPizzaOven extends BaseEntityBlock {
                }
 
                if (hasResult) {
-                  if (!world.isRemote && !player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
-                     player.setCurrentItemOrArmor(0, null);
+                  if (!world.isClientSide && !player.getAbilities.instabuild && --stack.stackSize <= 0) {
+                     player.setItemSlot(0, null);
                   }
 
                   return true;
@@ -171,17 +171,17 @@ public class BlockPizzaOven extends BaseEntityBlock {
       return false;
    }
 
-   public void onBlockAdded(Level world, int x, int y, int z) {
-      super.onBlockAdded(world, x, y, z);
+   public void onPlace(Level world, int x, int y, int z) {
+      super.onPlace(world, x, y, z);
       this.setDefaultFacing(world, x, y, z);
    }
 
    private void setDefaultFacing(Level world, int x, int y, int z) {
-      if (!world.isRemote) {
-         Block block = world.getBlock(x, y, z - 1);
-         Block block1 = world.getBlock(x, y, z + 1);
-         Block block2 = world.getBlock(x - 1, y, z);
-         Block block3 = world.getBlock(x + 1, y, z);
+      if (!world.isClientSide) {
+         Block block = world.getBlockState(x, y, z - 1);
+         Block block1 = world.getBlockState(x, y, z + 1);
+         Block block2 = world.getBlockState(x - 1, y, z);
+         Block block3 = world.getBlockState(x + 1, y, z);
          byte b = 0;
          if (block.isFullBlock() && !block1.isFullBlock()) {
             b = 2;
@@ -205,7 +205,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
 
    public static void setState(boolean state, Level world, int x, int y, int z) {
       int i = world.getBlockMetadata(x, y, z);
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       updatingState = true;
       if (state) {
          world.setBlock(x, y, z, ModBlocks.pizzaOvenLit);
@@ -217,22 +217,22 @@ public class BlockPizzaOven extends BaseEntityBlock {
       world.setBlockMetadataWithNotify(x, y, z, i, 2);
       if (tile != null) {
          tile.validate();
-         world.setTileEntity(x, y, z, tile);
+         world.setBlockEntity(x, y, z, tile);
          tile.updateContainingBlockInfo();
       }
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      int rot = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+      int rot = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
       world.setBlockMetadataWithNotify(x, y, z, rot, 2);
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockPizzaOven.RENDER_ID;
    }
 
    @SideOnly(Side.CLIENT)
-   public void randomDisplayTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random rand) {
       if (this.isBurning) {
          int l = world.getBlockMetadata(x, y, z);
          float f = x + 0.5F;
@@ -244,11 +244,11 @@ public class BlockPizzaOven extends BaseEntityBlock {
          world.spawnParticle("flame", f + f3, f1, f2 + f4, 0.0, 0.0, 0.0);
 
          Block block;
-         while ((block = world.getBlock(x, y + 1, z)) == Blocks.brick_block || block instanceof WallBlock) {
+         while ((block = world.getBlockState(x, y + 1, z)) == Blocks.brick_block || block instanceof WallBlock) {
             y++;
          }
 
-         if (!world.getBlock(x, y + 1, z).isOpaqueCube() && world.getBlock(x, y, z) != Blocks.brick_block) {
+         if (!world.getBlockState(x, y + 1, z).canOcclude() && world.getBlockState(x, y, z) != Blocks.brick_block) {
             f3 = (rand.nextFloat() - 0.5F) * 0.4F;
             f4 = (rand.nextFloat() - 0.5F) * 0.4F;
             world.spawnParticle("largesmoke", f + f3, y + 1, f2 + f4, 0.0, 0.0, 0.0);
@@ -257,16 +257,16 @@ public class BlockPizzaOven extends BaseEntityBlock {
    }
 
    private Point3i getSmokeOutput(Level world, int x, int y, int z) {
-      if (world.getBlock(x, y + 1, z) instanceof WallBlock) {
+      if (world.getBlockState(x, y + 1, z) instanceof WallBlock) {
       }
 
-      if (!world.getBlock(x, y + 1, z).isOpaqueCube()) {
+      if (!world.getBlockState(x, y + 1, z).canOcclude()) {
       }
 
       return null;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return Item.getItemFromBlock(ModBlocks.pizzaOven);
    }
 
@@ -275,13 +275,13 @@ public class BlockPizzaOven extends BaseEntityBlock {
       return Item.getItemFromBlock(ModBlocks.pizzaOven);
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       if (!updatingState) {
          FiskServerUtils.dropItems(world, x, y, z);
          world.updateNeighborsAboutBlockChange(x, y, z, block);
       }
 
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
    public BlockEntity createNewTileEntity(Level world, int metadata) {
@@ -293,11 +293,11 @@ public class BlockPizzaOven extends BaseEntityBlock {
    }
 
    public int getComparatorInputOverride(Level world, int x, int y, int z, int metadata) {
-      return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getTileEntity(x, y, z));
+      return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean shouldSideBeRendered(BlockGetter world, int x, int y, int z, int side) {
+   public boolean skipRendering(BlockGetter world, int x, int y, int z, int side) {
       return side != renderingPart ? renderingPart == -1 : renderingInside == (side != 0 && side != 1 && side != ROTATION_MATRIX[renderingMetadata & 3]);
    }
 

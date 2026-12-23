@@ -66,7 +66,7 @@ public class NodeTree extends Gui implements FabricatorColors {
 
    public void onResized() {
       if (this.bounds != null) {
-         this.panTargetY = Mth.clamp_float(this.panTargetY, -this.parent.height / 3, this.parent.height / 3);
+         this.panTargetY = Mth.clamp(this.panTargetY, -this.parent.height / 3, this.parent.height / 3);
          if (this.panTargetY < -this.parent.height / 2 + 54) {
             this.panTargetY = -this.parent.height / 2 + 54;
          }
@@ -176,7 +176,7 @@ public class NodeTree extends Gui implements FabricatorColors {
       this.bounds = new Float(minX, minY, maxX - minX, maxY - minY);
       if (this.bounds != null) {
          this.panTargetX = 0.0F;
-         this.panTargetY = Mth.clamp_float(-this.bounds.y - this.bounds.height / 2.0F, -this.parent.height / 3, this.parent.height / 3);
+         this.panTargetY = Mth.clamp(-this.bounds.y - this.bounds.height / 2.0F, -this.parent.height / 3, this.parent.height / 3);
          this.onResized();
       }
    }
@@ -249,7 +249,7 @@ public class NodeTree extends Gui implements FabricatorColors {
    private void calculateChildPos(Node node) {
       if (!node.children.isEmpty()) {
          if (node.children.size() > (node.parents.isEmpty() ? 16 : 8)) {
-            float maxW = Mth.floor_float(Mth.sqrt_float(node.children.size())) * 24.0F / 2.0F;
+            float maxW = Mth.floor(Mth.sqrt(node.children.size())) * 24.0F / 2.0F;
             float left = -maxW - 6.0F;
             float x = left;
             float y = -43.0F;
@@ -461,7 +461,7 @@ public class NodeTree extends Gui implements FabricatorColors {
             Point2f p = this.hovered.positions.get(i);
             float hl = this.hovered.getHoverTimer();
             if (hl > 0.0F) {
-               String s = StringUtils.stripControlCodes(this.hovered.entry.getLocalizedName());
+               String s = StringUtil.stripControlCodes(this.hovered.entry.getLocalizedName());
                int textWidth = fontRenderer.getStringWidth(s);
                s = s.substring(0, Math.round(s.length() * hl));
                if (!s.isEmpty()) {
@@ -518,19 +518,19 @@ public class NodeTree extends Gui implements FabricatorColors {
    public void scrollInput(int mouseX, int mouseY) {
       int wheel = Mouse.getDWheel();
       if (wheel != 0) {
-         this.zoomTarget = Mth.clamp_int(this.zoomTarget + Mth.clamp_int(wheel, -1, 1), -2, 2);
+         this.zoomTarget = Mth.clamp(this.zoomTarget + Mth.clamp(wheel, -1, 1), -2, 2);
          this.limitEdgePanning(1.0F + this.zoomTarget * 0.25F);
       }
    }
 
    private void limitEdgePanning(float scale) {
       if (this.bounds != null) {
-         this.panTargetX = Mth.clamp_float(
+         this.panTargetX = Mth.clamp(
             this.panTargetX,
             -(this.bounds.x + this.bounds.width) * scale - this.parent.width / 2,
             this.parent.width / 2 - this.bounds.x * scale
          );
-         this.panTargetY = Mth.clamp_float(
+         this.panTargetY = Mth.clamp(
             this.panTargetY,
             -(this.bounds.y + this.bounds.height) * scale - this.parent.height / 2,
             this.parent.height / 2 - this.bounds.y * scale

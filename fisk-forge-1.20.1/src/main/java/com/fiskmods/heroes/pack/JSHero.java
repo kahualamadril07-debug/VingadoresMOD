@@ -152,7 +152,7 @@ public class JSHero {
    }
 
    private void setArmor(String name, int armorType) {
-      if (StringUtils.isNullOrEmpty(name)) {
+      if (StringUtil.isNullOrEmpty(name)) {
          throw new IllegalArgumentException("name cannot be left blank");
       }
 
@@ -474,12 +474,12 @@ public class JSHero {
       }
 
       @Override
-      public void onUpdate(LivingEntity entity, Phase phase) {
+      public void tick(LivingEntity entity, Phase phase) {
          if (JSHero.this.tickHandler != null && phase == Phase.END) {
             HeroPackLoader.loaded().ifPresent(() -> JSHero.this.tickHandler.apply(JSEntity.wrap(entity), JSDataManager.INSTANCE));
          }
 
-         super.onUpdate(entity, phase);
+         super.tick(entity, phase);
       }
 
       @Override

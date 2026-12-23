@@ -46,7 +46,7 @@ public enum FTLaserProjectileRenderer implements ProjectileRenderer {
          double trailLength = projectile.ray.getTrailLength();
          Vec3 tail = projectile.ray.getOffsetClientPosition(-trailLength);
          Vec3 head = projectile.ray.getOffsetClientPosition(0.0);
-         double d = tail.squareDistanceTo(head);
+         double d = tail.distanceToSqr(head);
          if (d > 0.0) {
             Entity shooter = projectile.ray.getShooter();
             float fade = (float)projectile.getTrailFade();
@@ -125,7 +125,7 @@ public enum FTLaserProjectileRenderer implements ProjectileRenderer {
       boolean isFirstPerson,
       boolean isClientPlayer
    ) {
-      ItemStack stack = entity.getHeldItem();
+      ItemStack stack = entity.getMainHandItem();
       WeaponRenderer renderer;
       if (stack != null && stack.getItem() == FTItems.weapon && (renderer = WeaponRenderer.get(ItemFTWeapon.get(stack))) != null) {
          Multimap<Pair<JsonBeam, Vec3>, Pair<BeamConstlnHolder.Beam, Vec3>> map = HashMultimap.create();
@@ -140,15 +140,15 @@ public enum FTLaserProjectileRenderer implements ProjectileRenderer {
 
                Vec3 offsets = Vectors.multiply(Vectors.fromPoint(HolderAccess.getOffset(beam, isFirstPerson)), scale / 16.0F);
                if (left) {
-                  offsets.xCoord *= -1.0;
+                  offsets.x *= -1.0;
                }
 
                Vec3 v;
                if (isFirstPerson) {
-                  v = Vec3.createVectorHelper(offsets.xCoord, -offsets.yCoord, -offsets.zCoord);
-                  v.rotateAroundX(-((float)Math.toRadians(pitch)));
-                  v.rotateAroundY(-((float)Math.toRadians(yaw)));
-                  v.yCoord += 0.21F * scale;
+                  v = Vec3.createVectorHelper(offsets.x, -offsets.y, -offsets.z);
+                  v.xRot(-((float)Math.toRadians(pitch)));
+                  v.yRot(-((float)Math.toRadians(yaw)));
+                  v.y += 0.21F * scale;
                } else {
                   BodyPart part = left ? BodyPart.LEFT_ARM : BodyPart.RIGHT_ARM;
                   v = RenderPropParticles.orient(entity, biped, part, offsets, m, yawOffset, scale, isClientPlayer).addVector(0.0, -yOffset, 0.0);

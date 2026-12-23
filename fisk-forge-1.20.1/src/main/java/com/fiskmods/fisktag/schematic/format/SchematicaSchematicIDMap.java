@@ -10,7 +10,7 @@ public class SchematicaSchematicIDMap extends AbstractSchematicIDMap {
 
    @Override
    protected void readFromTag(CompoundTag tag, IntHashMap idMap) {
-      for (String key : tag.getKeySet()) {
+      for (String key : tag.getAllKeys()) {
          idMap.addKey(tag.getShort(key), key);
       }
    }

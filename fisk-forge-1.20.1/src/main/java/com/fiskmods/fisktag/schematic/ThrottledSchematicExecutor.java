@@ -80,7 +80,7 @@ public class ThrottledSchematicExecutor implements SchematicExecutor {
 
       private void finish() {
          if (this.op != SchematicOperation.CLEAR) {
-            for (int i = 0; i < this.agent.schematic.tileEntities.tagCount(); i++) {
+            for (int i = 0; i < this.agent.schematic.tileEntities.size(); i++) {
                CompoundTag tag = this.agent.schematic.tileEntities.getCompoundTagAt(i);
                this.agent.addTileEntityFromTag(tag);
             }
@@ -115,7 +115,7 @@ public class ThrottledSchematicExecutor implements SchematicExecutor {
                      this.lightBlocks[i] = id;
                   }
                }
-            } else if (this.op == SchematicOperation.CLEAR && this.agent.getBlock(x, y, z) != Blocks.air) {
+            } else if (this.op == SchematicOperation.CLEAR && this.agent.getBlockState(x, y, z) != Blocks.air) {
                this.agent.setBlock(x, y, z, Blocks.air, 0, 2);
             }
          }

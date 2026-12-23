@@ -39,7 +39,7 @@ public class ImpactLightning extends ImpactNormal {
       int sideHit
    ) {
       super.handleEntityCollision(projectile, weapon, e, behavior, entity, hitVec, direction, sideHit);
-      this.handle(projectile, entity.worldObj, hitVec, direction, weapon, e, behavior, null);
+      this.handle(projectile, entity.level, hitVec, direction, weapon, e, behavior, null);
       return true;
    }
 
@@ -71,14 +71,14 @@ public class ImpactLightning extends ImpactNormal {
          behavior.data = 0;
       }
 
-      if (!world.isRemote && (Integer)behavior.data <= this.maxBounces) {
+      if (!world.isClientSide && (Integer)behavior.data <= this.maxBounces) {
          Vec3 src = Vectors.add(target, Vectors.multiply(direction, -0.5));
          float a = 90.0F;
 
          for (int i = 0; i == 0 || i == 1 && world.rand.nextBoolean(); i++) {
             Vec3 dir = Vectors.multiply(direction, -1.0);
-            dir.rotateAroundX((world.rand.nextFloat() * 2.0F - 1.0F) * a);
-            dir.rotateAroundY((world.rand.nextFloat() * 2.0F - 1.0F) * a);
+            dir.xRot((world.rand.nextFloat() * 2.0F - 1.0F) * a);
+            dir.yRot((world.rand.nextFloat() * 2.0F - 1.0F) * a);
             dir.rotateAroundZ((world.rand.nextFloat() * 2.0F - 1.0F) * a);
             dir = dir.normalize();
             Vec3 dst = Vectors.add(src, Vectors.multiply(dir, this.range));

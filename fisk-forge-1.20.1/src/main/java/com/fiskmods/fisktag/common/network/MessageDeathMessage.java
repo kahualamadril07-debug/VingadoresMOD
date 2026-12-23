@@ -19,8 +19,8 @@ public class MessageDeathMessage extends AbstractMessage<MessageDeathMessage> {
    }
 
    public MessageDeathMessage(LivingEntity attacker, LivingEntity target, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon) {
-      this.attackerId = attacker.getEntityId();
-      this.targetId = target.getEntityId();
+      this.attackerId = attacker.getId();
+      this.targetId = target.getId();
       this.damageType = damageType;
       this.weapon = weapon;
    }

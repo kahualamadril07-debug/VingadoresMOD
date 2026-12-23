@@ -22,7 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringUtil;
 
 public class Book {
-   private final Font fontRendererObj;
+   private final Font font;
    public final IBookParser bookParser;
    public final List<Page> pages = new ArrayList<>();
    public final List<Chapter> chapters = new ArrayList<>();
@@ -33,7 +33,7 @@ public class Book {
       this.bookParser = parser;
 
       try {
-         this.fontRendererObj = Minecraft.getMinecraft().fontRendererObj;
+         this.font = Minecraft.getMinecraft().font;
          if (container != null) {
             try {
                this.parse(container.book, container.chapters);
@@ -57,7 +57,7 @@ public class Book {
          String filePath = String.format("%s:books/%s/%s.json", modid, "%s", name);
          String lang = Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode();
          JsonBook jsonBook = null;
-         IResourceManager manager = Minecraft.getMinecraft().getResourceManager();
+         ResourceManager manager = Minecraft.getMinecraft().getResourceManager();
 
          for (int i = 0; i < 2; i++) {
             try {
@@ -76,7 +76,7 @@ public class Book {
             lang = "en_US";
          }
 
-         this.fontRendererObj = Minecraft.getMinecraft().fontRendererObj;
+         this.font = Minecraft.getMinecraft().font;
 
          try {
             List<JsonChapter> list = new ArrayList<>();
@@ -110,8 +110,8 @@ public class Book {
 
    protected void parse(JsonBook jsonBook, List<JsonChapter> jsonChapters) {
       if (jsonBook != null) {
-         boolean prevUnicode = this.fontRendererObj.getUnicodeFlag();
-         this.fontRendererObj.setUnicodeFlag(true);
+         boolean prevUnicode = this.font.getUnicodeFlag();
+         this.font.setUnicodeFlag(true);
 
          try {
             if (this.background == null) {
@@ -122,12 +122,12 @@ public class Book {
                }
             }
 
-            this.bookParser.parse(jsonBook, jsonChapters, this, this.fontRendererObj);
+            this.bookParser.parse(jsonBook, jsonChapters, this, this.font);
          } catch (Exception e) {
             e.printStackTrace();
          }
 
-         this.fontRendererObj.setUnicodeFlag(prevUnicode);
+         this.font.setUnicodeFlag(prevUnicode);
       }
    }
 
@@ -203,7 +203,7 @@ public class Book {
          }
       }
 
-      if (page.pageNumber % 2 == 0 && this.pages.size() >= page.pageNumber && StringUtils.isNullOrEmpty(this.pages.get(page.pageNumber).text)) {
+      if (page.pageNumber % 2 == 0 && this.pages.size() >= page.pageNumber && StringUtil.isNullOrEmpty(this.pages.get(page.pageNumber).text)) {
          this.pages.remove(page.pageNumber);
 
          for (int i = 0; i < this.pages.size(); i++) {

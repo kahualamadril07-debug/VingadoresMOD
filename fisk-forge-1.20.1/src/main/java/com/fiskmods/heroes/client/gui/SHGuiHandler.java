@@ -37,7 +37,7 @@ public class SHGuiHandler implements IGuiHandler {
    }
 
    public Object getServerGuiElement(int id, Player player, Level world, int x, int y, int z) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       switch (id) {
          case 0:
             return InventoryItemFactory.get(x).create(player, y).createContainer(player.inventory);
@@ -66,7 +66,7 @@ public class SHGuiHandler implements IGuiHandler {
    }
 
    public Object getClientGuiElement(int id, Player player, Level world, int x, int y, int z) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       switch (id) {
          case 0:
             return InventoryItemFactory.get(x).create(player, y).createGui(player.inventory);
@@ -77,7 +77,7 @@ public class SHGuiHandler implements IGuiHandler {
          case 3:
             return new GuiSuitFabricator(player.inventory, (TileEntitySuitFabricator)tile);
          case 4:
-            ItemStack stack = player.getHeldItem();
+            ItemStack stack = player.getMainHandItem();
             switch (x) {
                case 0:
                   return new GuiSuperheroesBook(player, stack, ItemMetahumanLog.getBook(stack));
@@ -103,7 +103,7 @@ public class SHGuiHandler implements IGuiHandler {
                                     stack.setTagCompound(new CompoundTag());
                                  }
 
-                                 stack.getTagCompound().setString("Path", file.getPath());
+                                 stack.getTagCompound().putString("Path", file.getPath());
                                  MessageItemTrigger.IItemDataCallback.sendDataToServer(stack, buf -> ByteBufUtils.writeTag(buf, stack.getTagCompound()));
                               }
                            }

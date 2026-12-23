@@ -22,24 +22,24 @@ public class EntitySHEterniumAuraFX extends EntityFX {
       this.originY = y;
       this.originZ = z;
       this.setParticleTextureIndex(0);
-      this.setSize(0.02F, 0.02F);
+      this.refreshDimensions(0.02F, 0.02F);
       this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.6F + 0.5F);
       this.particleMaxAge = (int)(20.0 / (Math.random() * 0.8 + 0.2));
       this.direction = this.rand.nextInt(2) * 2 - 1;
       this.noClip = true;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       float f = (this.particleMaxAge - this.particleAge) / 8.0F * this.direction;
       float f1 = 0.75F;
       this.posX = this.originX + Mth.cos(f) * f1;
       this.posY = this.originY + Mth.sin(f * 100.0F) * f1 / 2.0F;
       this.posZ = this.originZ + Mth.sin(f) * f1;
       if (++this.particleAge > this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
    }
 }

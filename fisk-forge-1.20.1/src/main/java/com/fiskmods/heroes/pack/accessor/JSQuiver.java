@@ -30,7 +30,7 @@ public class JSQuiver {
    @Accessor.ParamDescs("The number of the quiver slot to check. Must be an integer value from 0 to 4 (inclusive)")
    @Accessor.Desc("Gets the registry name of the arrow in the specified quiver slot, or null if the slot is empty.")
    public String getType(int slot) {
-      return String.valueOf(ArrowType.getNameForArrow(this.quiver.getType(Mth.clamp_int(slot, 0, 4))));
+      return String.valueOf(ArrowType.getNameForArrow(this.quiver.getType(Mth.clamp(slot, 0, 4))));
    }
 
    @Accessor.ParamNames("slot")

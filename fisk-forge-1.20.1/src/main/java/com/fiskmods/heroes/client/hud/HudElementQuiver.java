@@ -29,8 +29,8 @@ public class HudElementQuiver extends HudElement {
       if (type == ElementType.BOSSHEALTH
          && this.quiver != null
          && QuiverHelper.getEquippedQuiver(this.mc.thePlayer) != null
-         && this.mc.thePlayer.getHeldItem() != null
-         && this.mc.thePlayer.getHeldItem().getItem() == ModItems.compoundBow) {
+         && this.mc.thePlayer.getMainHandItem() != null
+         && this.mc.thePlayer.getMainHandItem().getItem() == ModItems.compoundBow) {
          int x = SHClientConfig.quiverHotbarAlign.left() ? 0 : width - 22;
          int y = height / 2 - 51;
          int w = 22;
@@ -47,15 +47,15 @@ public class HudElementQuiver extends HudElement {
          for (int slot = 0; slot < 5; slot++) {
             ItemStack stack = this.quiver.getStackInSlot(slot);
             if (stack != null) {
-               this.renderItem.renderItemAndEffectIntoGUI(this.mc.fontRendererObj, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);
-               this.renderItem.renderItemOverlayIntoGUI(this.mc.fontRendererObj, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);
+               this.renderItem.renderItemAndEffectIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);
+               this.renderItem.renderItemOverlayIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);
             }
          }
 
          RenderHelper.disableStandardItemLighting();
          GL11.glDisable(32826);
          if (this.mc.gameSettings.heldItemTooltips && this.highlight > 0 && this.hightlightStack != null) {
-            String name = this.hightlightStack.getDisplayName();
+            String name = this.hightlightStack.getHoverName();
             int opacity = this.highlight * 256 / 10;
             if (opacity > 255) {
                opacity = 255;
@@ -63,7 +63,7 @@ public class HudElementQuiver extends HudElement {
 
             if (opacity > 0) {
                Font font = this.hightlightStack.getItem().getFontRenderer(this.hightlightStack);
-               font = font == null ? this.mc.fontRendererObj : font;
+               font = font == null ? this.mc.font : font;
                if (font != null) {
                   int x1 = x;
                   if (SHClientConfig.quiverHotbarAlign.left()) {
@@ -83,7 +83,7 @@ public class HudElementQuiver extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused() && QuiverHelper.getEquippedQuiver(this.mc.thePlayer) != null) {
          this.quiver = QuiverHelper.getQuiverInventory(this.mc.thePlayer);
          ItemStack stack = this.quiver.getCurrentArrow();

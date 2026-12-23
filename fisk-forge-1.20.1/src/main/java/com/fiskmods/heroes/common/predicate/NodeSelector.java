@@ -25,7 +25,7 @@ public class NodeSelector {
             Hero hero;
             if ((hero = node.getSuit()) != null) {
                return matches(hero, s);
-            } else if ((s = matchDomain(new ResourceLocation(node.getName()).getResourceDomain(), s)) == null) {
+            } else if ((s = matchDomain(new ResourceLocation(node.getName()).getNamespace(), s)) == null) {
                return false;
             } else {
                return s.isEmpty() ? true : node.getLocalizedName().toLowerCase(Locale.ROOT).contains(s);
@@ -35,7 +35,7 @@ public class NodeSelector {
    }
 
    public static boolean matches(Hero hero, String s) {
-      if ((s = matchDomain(hero.getRegistryName().getResourceDomain(), s)) == null) {
+      if ((s = matchDomain(hero.getRegistryName().getNamespace(), s)) == null) {
          return false;
       } else if (s.isEmpty()) {
          return true;

@@ -251,11 +251,11 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
    public DataVar.DataResult incr(Entity entity, T value) {
       if (value instanceof Byte) {
          Byte a = (Byte)this.get(entity);
-         Byte b = (byte)Mth.clamp_int(a + (Byte)value, -128, 127);
+         Byte b = (byte)Mth.clamp(a + (Byte)value, -128, 127);
          return Objects.equal(a, b) ? DataVar.DataResult.NO_RESULT : this.set(entity, (T)b);
       } else if (value instanceof Short) {
          Short a = (Short)this.get(entity);
-         Short b = (short)Mth.clamp_int(a + (Short)value, -32768, 32767);
+         Short b = (short)Mth.clamp(a + (Short)value, -32768, 32767);
          return Objects.equal(a, b) ? DataVar.DataResult.NO_RESULT : this.set(entity, (T)b);
       } else if (value instanceof Integer) {
          return this.set(entity, (T)((Integer)this.get(entity) + (Integer)value));
@@ -274,16 +274,16 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
 
    public DataVar.DataResult clamp(Entity entity, T min, T max) {
       if (min instanceof Byte) {
-         return this.set(entity, (T)((byte)Mth.clamp_int((Byte)this.get(entity), (Byte)min, (Byte)max)));
+         return this.set(entity, (T)((byte)Mth.clamp((Byte)this.get(entity), (Byte)min, (Byte)max)));
       } else if (min instanceof Short) {
-         return this.set(entity, (T)((short)Mth.clamp_int((Short)this.get(entity), (Short)min, (Short)max)));
+         return this.set(entity, (T)((short)Mth.clamp((Short)this.get(entity), (Short)min, (Short)max)));
       } else if (min instanceof Integer) {
-         return this.set(entity, (T)Mth.clamp_int((Integer)this.get(entity), (Integer)min, (Integer)max));
+         return this.set(entity, (T)Mth.clamp((Integer)this.get(entity), (Integer)min, (Integer)max));
       } else if (min instanceof Long) {
          long l = (Long)this.get(entity);
          return this.set(entity, (T)(l < (Long)min ? (Long)min : (l > (Long)max ? (Long)max : l)));
       } else if (min instanceof Float) {
-         return this.set(entity, (T)Mth.clamp_float((Float)this.get(entity), (Float)min, (Float)max));
+         return this.set(entity, (T)Mth.clamp((Float)this.get(entity), (Float)min, (Float)max));
       } else if (min instanceof Double) {
          return this.set(entity, (T)Mth.clamp_double((Double)this.get(entity), (Double)min, (Double)max));
       } else {
@@ -299,7 +299,7 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
    public void update(Entity entity) {
    }
 
-   public static void onUpdate(Entity entity) {
+   public static void tick(Entity entity) {
       HeroIteration iter = null;
       boolean flag = false;
       if (entity instanceof LivingEntity && (iter = HeroTracker.iter((LivingEntity)entity)) == null) {

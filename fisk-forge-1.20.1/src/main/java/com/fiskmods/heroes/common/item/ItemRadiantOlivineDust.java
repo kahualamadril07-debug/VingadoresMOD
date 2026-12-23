@@ -18,7 +18,7 @@ public class ItemRadiantOlivineDust extends Item {
          return false;
       }
 
-      if (world.getBlock(x, y, z) != Blocks.snow_layer) {
+      if (world.getBlockState(x, y, z) != Blocks.snow_layer) {
          if (side == 1) {
             y++;
          }
@@ -39,18 +39,18 @@ public class ItemRadiantOlivineDust extends Item {
             x++;
          }
 
-         if (!world.isAirBlock(x, y, z) && !(world.getBlock(x, y, z) instanceof BlockRadiantOlivineSmear)) {
+         if (!world.isEmptyBlock(x, y, z) && !(world.getBlockState(x, y, z) instanceof BlockRadiantOlivineSmear)) {
             return false;
          }
       }
 
-      if (!player.canPlayerEdit(x, y, z, side, stack)) {
+      if (!player.mayBuild(x, y, z, side, stack)) {
          return false;
       }
 
       Block newBlock = side == 1 ? ModBlocks.radiantOlivineDust2 : ModBlocks.radiantOlivineDust;
       if (newBlock.canPlaceBlockOnSide(world, x, y, z, side)) {
-         Block block = world.getBlock(x, y, z);
+         Block block = world.getBlockState(x, y, z);
          int i = side > 1 ? 1 << side - 2 : 0;
          if (block instanceof BlockRadiantOlivineSmear) {
             int metadata = world.getBlockMetadata(x, y, z);

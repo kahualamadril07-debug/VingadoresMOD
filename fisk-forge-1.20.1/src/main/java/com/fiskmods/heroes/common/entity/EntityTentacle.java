@@ -90,7 +90,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.noClip = true;
       this.isImmuneToFire = true;
       this.preventEntitySpawning = false;
-      this.setSize(0.4F, 0.4F);
+      this.refreshDimensions(0.4F, 0.4F);
    }
 
    public EntityTentacle(
@@ -119,16 +119,16 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.maxStrikeCharge = chargeTime;
       this.reachRange = range;
       this.breakGlass = grief;
-      Vec3 v = Vectors.getYawOffset(caster, offset.xCoord, offset.yCoord, offset.zCoord);
-      this.setLocationAndAngles(v.xCoord, v.yCoord, v.zCoord, 0.0F, 0.0F);
+      Vec3 v = Vectors.getYawOffset(caster, offset.x, offset.y, offset.z);
+      this.moveTo(v.x, v.y, v.z, 0.0F, 0.0F);
    }
 
    public LivingEntity getCaster() {
       if (this.casterEntity == null
          && this.casterName != null
          && this.casterName.length() > 0
-         && (this.casterEntity = this.worldObj.getPlayerEntityByName(this.casterName)) != null
-         && !this.worldObj.isRemote) {
+         && (this.casterEntity = this.level.getPlayerByName(this.casterName)) != null
+         && !this.level.isClientSide) {
          List<Integer> list = Vars.TENTACLES.get(this.casterEntity);
          if (list != null && list.size() != 4) {
             list = new ArrayList<>(list);
@@ -136,7 +136,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             list = new ArrayList<>();
          }
 
-         list.add(this.getEntityId());
+         list.add(this.getId());
          Vars.TENTACLES.set(this.casterEntity, list);
          Vars.TENTACLES.sync((Player)this.casterEntity);
          if (this.isLifting) {
@@ -165,14 +165,14 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       return this.getJabbing() > 0;
    }
 
-   public boolean attackEntityFrom(DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
       if (source.getEntity() != null && this.getCaster() != null && source.getEntity() != this.getCaster() && this.canBeCollidedWith()) {
          if (this.hookedEntity != null) {
             this.hookWithNotify(null);
          }
 
          this.setJabbing(0);
-         return this.getCaster().attackEntityFrom(source, amount / 2.0F);
+         return this.getCaster().hurt(source, amount / 2.0F);
       } else {
          return false;
       }
@@ -186,8 +186,8 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          float scale = Vars.SCALE.get(caster);
          float range = this.reachRange * scale;
          Vars.GRAB_DISTANCE.set(caster, Math.max(caster.getDistanceToEntity(entity) - 2.0F, 0.0F) / range);
-         Vars.GRABBED_BY.set(entity, caster.getEntityId());
-         Vars.GRAB_ID.set(caster, entity.getEntityId());
+         Vars.GRABBED_BY.set(entity, caster.getId());
+         Vars.GRAB_ID.set(caster, entity.getId());
          this.setJabbing(4);
       } else {
          if (caster != null && !ModifierTentacles.anyMatch(caster, Vars.TENTACLES.get(caster), t -> t != this && t.hookedEntity == this.hookedEntity)) {
@@ -198,29 +198,29 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       }
 
       this.hookedEntity = entity;
-      if (this.modifierEntry != null && this.worldObj.isRemote) {
+      if (this.modifierEntry != null && this.level.isClientSide) {
          this.modifierEntry.dispatchSoundAtEntity(this, entity != null ? SoundTrigger.GRAB : SoundTrigger.RELEASE);
       }
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.lastTickPosX = this.posX;
-      this.prevPosY = this.lastTickPosY = this.posY;
-      this.prevPosZ = this.lastTickPosZ = this.posZ;
-      super.onUpdate();
+   public void tick() {
+      this.xo = this.lastTickPosX = this.posX;
+      this.yo = this.lastTickPosY = this.posY;
+      this.zo = this.lastTickPosZ = this.posZ;
+      super.tick();
       if ((this.getJabbing() & 3) == 2) {
          Vec3 src = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
          Vec3 dst = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
-         MovingObjectPosition mop = this.worldObj.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst), false, false, false);
+         MovingObjectPosition mop = this.level.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst), false, false, false);
          if (mop != null) {
-            dst = Vec3.createVectorHelper(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
+            dst = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             Entity entity = null;
             LivingEntity caster = this.getCaster();
-            List<Entity> list = this.worldObj
-               .getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+            List<Entity> list = this.level
+               .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
             float f = this.isGrabbing() ? 0.6F : 0.3F;
             double d = 0.0;
 
@@ -252,32 +252,32 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.posY = this.posY + this.motionY;
       this.posZ = this.posZ + this.motionZ;
       float f1 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-      this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-      this.rotationPitch = (float)(Math.atan2(this.motionY, f1) * 180.0 / Math.PI);
+      this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+      this.xRot = (float)(Math.atan2(this.motionY, f1) * 180.0 / Math.PI);
 
-      while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
-         this.prevRotationPitch -= 360.0F;
+      while (this.xRot - this.xRotO < -180.0F) {
+         this.xRotO -= 360.0F;
       }
 
-      while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
-         this.prevRotationPitch += 360.0F;
+      while (this.xRot - this.xRotO >= 180.0F) {
+         this.xRotO += 360.0F;
       }
 
-      while (this.rotationYaw - this.prevRotationYaw < -180.0F) {
-         this.prevRotationYaw -= 360.0F;
+      while (this.yRot - this.yRotO < -180.0F) {
+         this.yRotO -= 360.0F;
       }
 
-      while (this.rotationYaw - this.prevRotationYaw >= 180.0F) {
-         this.prevRotationYaw += 360.0F;
+      while (this.yRot - this.yRotO >= 180.0F) {
+         this.yRotO += 360.0F;
       }
 
-      this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
-      this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
+      this.xRot = this.xRotO + (this.xRot - this.xRotO) * 0.2F;
+      this.yRot = this.yRotO + (this.yRot - this.yRotO) * 0.2F;
       float f2 = 0.99F;
       if (this.isInWater()) {
          for (int i = 0; i < 4; i++) {
             float f4 = 0.25F;
-            this.worldObj
+            this.level
                .spawnParticle(
                   "bubble",
                   this.posX - this.motionX * f4,
@@ -295,42 +295,42 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.motionX *= f2;
       this.motionY *= f2;
       this.motionZ *= f2;
-      this.setPosition(this.posX, this.posY, this.posZ);
+      this.setPos(this.posX, this.posY, this.posZ);
    }
 
    public void setInPortal() {
    }
 
-   public void onEntityUpdate() {
-      super.onEntityUpdate();
+   public void baseTick() {
+      super.baseTick();
       this.prevGrabTimer = this.grabTimer;
       this.prevStrikeTimer = this.strikeTimer;
       this.prevAnchorTimer = this.anchorTimer;
       LivingEntity caster = this.getCaster();
       if (caster != null) {
-         if (!this.worldObj.isRemote && (this.dimension != caster.dimension || this.getDistanceSqToEntity(caster) > 4096.0)) {
+         if (!this.level.isClientSide && (this.dimension != caster.dimension || this.distanceToSqr(caster) > 4096.0)) {
             Vars.TENTACLES.set(caster, null).sync();
-            this.setDead();
+            this.discard();
          }
 
          if (this.hookedEntity != null
             && (
-               !this.hookedEntity.isEntityAlive()
+               !this.hookedEntity.isAlive()
                   || !this.canImpact(this.hookedEntity)
-                  || this.getDistanceSqToEntity(this.hookedEntity) > (this.reachRange + 32.0F) * (this.reachRange + 32.0F)
+                  || this.distanceToSqr(this.hookedEntity) > (this.reachRange + 32.0F) * (this.reachRange + 32.0F)
             )) {
             this.hook(null);
          }
 
          if (this.anchorCooldown > 0 && --this.anchorCooldown == 0 && this.anchorSet) {
-            if (this.worldObj.isRemote && this.modifierEntry != null) {
+            if (this.level.isClientSide && this.modifierEntry != null) {
                this.modifierEntry.dispatchSoundAtEntity(this, SoundTrigger.ANCHOR);
             }
 
             this.anchorSet = false;
          }
 
-         Vec3 v = Vectors.getYawOffset(caster, this.idleOffset.xCoord, this.idleOffset.yCoord, this.idleOffset.zCoord);
+         Vec3 v = Vectors.getYawOffset(caster, this.idleOffset.x, this.idleOffset.y, this.idleOffset.z);
          boolean extended = !Vars.TENTACLES_RETRACTING.get(caster);
          boolean lift = this.climbRange > 0.0F && Vars.TENTACLE_LIFT.get(caster);
          int jab = this.getJabbing();
@@ -360,24 +360,24 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 
          if (!this.isStriking()) {
             this.strikeCharge = 0;
-         } else if ((jab & 3) == 1 && ++this.strikeCharge == this.maxStrikeCharge && this.worldObj.isRemote && this.modifierEntry != null) {
+         } else if ((jab & 3) == 1 && ++this.strikeCharge == this.maxStrikeCharge && this.level.isClientSide && this.modifierEntry != null) {
             this.modifierEntry.dispatchSoundAtEntity(this, SoundTrigger.STRIKE_CHARGED);
          }
 
          if (jab == 0 && lift) {
-            if (!this.worldObj.isRemote) {
-               if (this.anchorPoint != null && this.worldObj.isAirBlock(this.anchorX, this.anchorY, this.anchorZ)) {
+            if (!this.level.isClientSide) {
+               if (this.anchorPoint != null && this.level.isEmptyBlock(this.anchorX, this.anchorY, this.anchorZ)) {
                   this.setAnchorPoint(null);
                }
 
                Vec3 src = Vectors.centerOf(caster);
                float f = this.climbTolerance * this.climbTolerance;
                float f1 = 6.0F;
-               src.xCoord = src.xCoord + (caster.posX - this.casterPrevX) * f1;
-               src.yCoord = src.yCoord + (caster.posY - this.casterPrevY) * f1 / 2.0;
-               src.zCoord = src.zCoord + (caster.posZ - this.casterPrevZ) * f1;
+               src.x = src.x + (caster.posX - this.casterPrevX) * f1;
+               src.y = src.y + (caster.posY - this.casterPrevY) * f1 / 2.0;
+               src.z = src.z + (caster.posZ - this.casterPrevZ) * f1;
                if (this.anchorPoint == null
-                  || this.isAnchored() && this.anchorPoint.squareDistanceTo(src) > f && this.anchorPoint.squareDistanceTo(Vectors.centerOf(caster)) > f) {
+                  || this.isAnchored() && this.anchorPoint.distanceToSqr(src) > f && this.anchorPoint.distanceToSqr(Vectors.centerOf(caster)) > f) {
                   MovingObjectPosition mop = this.findAnchorPoint(src, this.climbRange);
                   if (mop != null && mop.hitVec != null) {
                      this.setAnchorPoint(mop);
@@ -394,8 +394,8 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             this.anchorCooldown = 15;
             if (this.hookedEntity != null) {
                v = Vec3.createVectorHelper(0.0, 0.0, -(Math.min(this.hookedEntity.width, this.hookedEntity.height) + this.width) / 2.0F);
-               v.rotateAroundX(-((float)Math.toRadians(caster.rotationPitch)));
-               v.rotateAroundY(-((float)Math.toRadians(caster.rotationYaw)));
+               v.xRot(-((float)Math.toRadians(caster.xRot)));
+               v.yRot(-((float)Math.toRadians(caster.yRot)));
                v = v.addVector(
                   this.hookedEntity.posX,
                   this.hookedEntity.boundingBox.minY + (this.hookedEntity.height - this.height) / 2.0F,
@@ -403,17 +403,17 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
                );
             } else {
                if (this.isStriking()) {
-                  v = Vectors.getOffsetCoords(caster, 0.5F * (this.idleOffset.xCoord > 0.0 ? 1 : -1), 0.0, 0.5);
+                  v = Vectors.getOffsetCoords(caster, 0.5F * (this.idleOffset.x > 0.0 ? 1 : -1), 0.0, 0.5);
                }
 
-               if (!this.worldObj.isRemote) {
+               if (!this.level.isClientSide) {
                   this.setAnchorPoint(null);
                   if ((jab & 3) == 2) {
                      double range = this.reachRange * Vars.SCALE.get(caster);
-                     if (Vectors.centerOf(caster).squareDistanceTo(this.posX, this.posY, this.posZ) > range * range) {
+                     if (Vectors.centerOf(caster).distanceToSqr(this.posX, this.posY, this.posZ) > range * range) {
                         jab = this.setJabbing(0);
                      }
-                  } else if (!this.isStriking() && v.squareDistanceTo(this.posX, this.posY, this.posZ) < 1.0) {
+                  } else if (!this.isStriking() && v.distanceToSqr(this.posX, this.posY, this.posZ) < 1.0) {
                      jab = this.setJabbing(2 | jab & 12);
                   }
                }
@@ -427,17 +427,17 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             this.motionX *= f1;
             this.motionY *= f1;
             this.motionZ *= f1;
-            this.motionX = this.motionX + (v.xCoord - this.posX) * f;
-            this.motionY = this.motionY + (v.yCoord - this.posY) * f;
-            this.motionZ = this.motionZ + (v.zCoord - this.posZ) * f;
+            this.motionX = this.motionX + (v.x - this.posX) * f;
+            this.motionY = this.motionY + (v.y - this.posY) * f;
+            this.motionZ = this.motionZ + (v.z - this.posZ) * f;
          }
 
          if (this.anchorSide != -1) {
             ForgeDirection dir = ForgeDirection.getOrientation(this.anchorSide);
             float f = 0.2F;
-            this.anchorDir.xCoord = this.anchorDir.xCoord + (-dir.offsetX - this.anchorDir.xCoord) * f;
-            this.anchorDir.yCoord = this.anchorDir.yCoord + (-dir.offsetY - this.anchorDir.yCoord) * f;
-            this.anchorDir.zCoord = this.anchorDir.zCoord + (-dir.offsetZ - this.anchorDir.zCoord) * f;
+            this.anchorDir.x = this.anchorDir.x + (-dir.offsetX - this.anchorDir.x) * f;
+            this.anchorDir.y = this.anchorDir.y + (-dir.offsetY - this.anchorDir.y) * f;
+            this.anchorDir.z = this.anchorDir.z + (-dir.offsetZ - this.anchorDir.z) * f;
          }
 
          if (this.strikeFinished) {
@@ -445,9 +445,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             this.strikeFinished = false;
          }
 
-         this.grabTimer = Mth.clamp_float(this.grabTimer, 0.0F, 1.0F);
-         this.strikeTimer = Mth.clamp_float(this.strikeTimer, 0.0F, 1.0F);
-         this.anchorTimer = Mth.clamp_float(this.anchorTimer, 0.0F, 1.0F);
+         this.grabTimer = Mth.clamp(this.grabTimer, 0.0F, 1.0F);
+         this.strikeTimer = Mth.clamp(this.strikeTimer, 0.0F, 1.0F);
+         this.anchorTimer = Mth.clamp(this.anchorTimer, 0.0F, 1.0F);
          this.casterPrevX = caster.posX;
          this.casterPrevY = caster.posY;
          this.casterPrevZ = caster.posZ;
@@ -465,41 +465,41 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void onImpact(MovingObjectPosition mop) {
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          int type = this.getJabbing() & 12;
          if (mop.typeOfHit == MovingObjectType.BLOCK) {
             int x = mop.blockX;
             int y = mop.blockY;
             int z = mop.blockZ;
             Vec3 v = mop.hitVec.addVector(-x, -y, -z);
-            Block block = this.worldObj.getBlock(x, y, z);
+            Block block = this.level.getBlockState(x, y, z);
             boolean flag = true;
             if (type != 4) {
-               if (this.breakGlass && block.getMaterial() == Material.glass && GriefRules.TENTACLEJAB.get()) {
-                  this.worldObj.breakBlock(x, y, z, true);
+               if (this.breakGlass && block.defaultBlockState() == Material.glass && GriefRules.TENTACLEJAB.get()) {
+                  this.level.onRemove(x, y, z, true);
                }
 
-               block.onFallenUpon(this.worldObj, x, y, z, this, 4.0F);
+               block.onFallenUpon(this.level, x, y, z, this, 4.0F);
             } else if (this.getCaster() instanceof ServerPlayer) {
                ((ServerPlayer)this.getCaster())
                   .theItemInWorldManager
                   .activateBlockOrUseItem(
                      (Player)this.getCaster(),
-                     this.worldObj,
+                     this.level,
                      null,
                      x,
                      y,
                      z,
                      mop.sideHit,
-                     (float)v.xCoord,
-                     (float)v.yCoord,
-                     (float)v.zCoord
+                     (float)v.x,
+                     (float)v.y,
+                     (float)v.z
                   );
                this.setJabbing(0);
                flag = false;
             }
 
-            if (flag && block.getCollisionBoundingBoxFromPool(this.worldObj, x, y, z) == null) {
+            if (flag && block.getCollisionShape(this.level, x, y, z) == null) {
                return;
             }
          }
@@ -531,12 +531,12 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       }
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
       this.dataWatcher.addObject(2, (byte)0);
    }
 
    public void startJab(int type) {
-      if (!this.worldObj.isRemote && this.getJabbing() == 0) {
+      if (!this.level.isClientSide && this.getJabbing() == 0) {
          LivingEntity caster = this.getCaster();
          if (type == 8 && ModifierTentacles.anyMatch(caster, Vars.TENTACLES.get(caster), EntityTentacle::isStriking)) {
             return;
@@ -547,7 +547,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void finishStrike() {
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          this.strikeFinished = true;
       }
    }
@@ -555,7 +555,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    public int setJabbing(int i) {
       if ((i & 3) == 2) {
          LivingEntity caster = this.getCaster();
-         if (this.modifierEntry != null && !this.worldObj.isRemote) {
+         if (this.modifierEntry != null && !this.level.isClientSide) {
             this.modifierEntry
                .dispatchSoundAtEntity(caster, (i & 12) == 8 ? SoundTrigger.STRIKE_START : ((i & 12) == 4 ? SoundTrigger.GRAB_START : SoundTrigger.JAB_START));
          }
@@ -587,9 +587,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          }
 
          v = v.addVector(-this.posX, -this.posY, -this.posZ).normalize();
-         this.motionX = v.xCoord * f;
-         this.motionY = v.yCoord * f;
-         this.motionZ = v.zCoord * f;
+         this.motionX = v.x * f;
+         this.motionY = v.y * f;
+         this.motionZ = v.z * f;
       }
 
       i = i & 3 | i & 12;
@@ -630,7 +630,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          this.anchorPoint = vec3;
          this.anchorSide = side;
          this.anchorSet = vec3 != null;
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             SHNetworkManager.wrapper.sendToDimension(new MessageTentacle.Anchor(this, vec3, side), this.dimension);
          } else if (this.modifierEntry != null && (vec3 == null || this.anchorCooldown == 0)) {
             this.modifierEntry.dispatchSoundAtEntity(this, vec3 == null ? SoundTrigger.UNANCHOR : SoundTrigger.ANCHOR);
@@ -658,13 +658,13 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       List<MovingObjectPosition> list = this.collect(src, radius);
       if (!list.isEmpty()) {
          Vec3 p = Vec3.createVectorHelper(this.zones[0] * radius, this.zones[1] * radius, this.zones[2] * radius);
-         p.rotateAroundY(-this.getCaster().rotationYaw * (float) Math.PI / 180.0F);
-         p.xCoord = p.xCoord + src.xCoord;
-         p.yCoord = p.yCoord + src.yCoord;
-         p.zCoord = p.zCoord + src.zCoord;
-         list.sort(Comparator.comparingDouble(t -> t.hitVec.squareDistanceTo(p)));
+         p.yRot(-this.getCaster().yRot * (float) Math.PI / 180.0F);
+         p.x = p.x + src.x;
+         p.y = p.y + src.y;
+         p.z = p.z + src.z;
+         list.sort(Comparator.comparingDouble(t -> t.hitVec.distanceToSqr(p)));
          return list.get(
-            Mth.floor_float(
+            Mth.floor(
                this.rand.nextInt(list.size()) * this.rand.nextFloat() * this.rand.nextFloat() * this.rand.nextFloat()
             )
          );
@@ -675,16 +675,16 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 
    public List<MovingObjectPosition> collect(Vec3 src, float radius) {
       List<MovingObjectPosition> list = new ArrayList<>();
-      int x = Mth.floor_double(src.xCoord);
-      int y = Mth.floor_double(src.yCoord);
-      int z = Mth.floor_double(src.zCoord);
-      int r = Mth.floor_double(radius);
+      int x = Mth.floor(src.x);
+      int y = Mth.floor(src.y);
+      int z = Mth.floor(src.z);
+      int r = Mth.floor(radius);
 
       for (int i = -r; i <= r; i++) {
          for (int j = -r; j <= r; j++) {
             for (int k = -r; k <= r; k++) {
-               if (!this.worldObj.isAirBlock(x + i, y + j, z + k)) {
-                  MovingObjectPosition mop = this.worldObj
+               if (!this.level.isEmptyBlock(x + i, y + j, z + k)) {
+                  MovingObjectPosition mop = this.level
                      .rayTraceBlocks(Vectors.copy(src), Vec3.createVectorHelper(x + i + 0.5, y + j + 0.5, z + k + 0.5), false, true, false);
                   if (mop != null && mop.hitVec != null) {
                      list.add(mop);
@@ -697,19 +697,19 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       return list;
    }
 
-   public void setDead() {
-      super.setDead();
-      if (this.hookedEntity != null && this.getCaster() != null && this.hookedEntity.getEntityId() == Vars.GRAB_ID.get(this.getCaster())) {
+   public void discard() {
+      super.discard();
+      if (this.hookedEntity != null && this.getCaster() != null && this.hookedEntity.getId() == Vars.GRAB_ID.get(this.getCaster())) {
          Vars.GRAB_ID.set(this.getCaster(), -1);
       }
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
+   public void readAdditionalSaveData(CompoundTag nbt) {
       this.index = nbt.getByte("Index") & 255;
       this.idleOffset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
       this.zones = new int[]{0, 0, 0};
       this.setJabbing(nbt.getByte("Jabbing") & 255);
-      if (nbt.hasKey("ModifierEntry", 10) && (this.modifierEntry = ModifierEntry.readFromNBT(nbt.getCompoundTag("ModifierEntry"))) != null) {
+      if (nbt.contains("ModifierEntry", 10) && (this.modifierEntry = ModifierEntry.readFromNBT(nbt.getCompound("ModifierEntry"))) != null) {
          Tentacles t = this.modifierEntry.get(PowerProperty.TENTACLES);
          Climbing c = this.modifierEntry.get(PowerProperty.CLIMBING);
          TentacleStrike strike = this.modifierEntry.get(PowerProperty.TENTACLE_STRIKE);
@@ -730,13 +730,13 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          this.breakGlass = this.modifierEntry.get(PowerProperty.CAN_BREAK_GLASS);
       }
 
-      if (nbt.hasKey("AnchorPoint", 10)) {
-         CompoundTag compound = nbt.getCompoundTag("AnchorPoint");
+      if (nbt.contains("AnchorPoint", 10)) {
+         CompoundTag compound = nbt.getCompound("AnchorPoint");
          this.anchorPoint = Vec3.createVectorHelper(compound.getDouble("x"), compound.getDouble("y"), compound.getDouble("z"));
          this.anchorSide = compound.getByte("side");
-         this.anchorX = compound.getInteger("blockX");
-         this.anchorY = compound.getInteger("blockY");
-         this.anchorZ = compound.getInteger("blockZ");
+         this.anchorX = compound.getInt("blockX");
+         this.anchorY = compound.getInt("blockY");
+         this.anchorZ = compound.getInt("blockZ");
       }
 
       this.isLifting = nbt.getBoolean("IsLifting");
@@ -746,38 +746,38 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      nbt.setByte("Index", (byte)this.index);
-      nbt.setByte("Jabbing", (byte)this.getJabbing());
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      nbt.putByte("Index", (byte)this.index);
+      nbt.putByte("Jabbing", (byte)this.getJabbing());
       if (this.modifierEntry != null) {
-         nbt.setTag("ModifierEntry", this.modifierEntry.writeToNBT(new CompoundTag()));
+         nbt.put("ModifierEntry", this.modifierEntry.save(new CompoundTag()));
       }
 
       if (this.anchorPoint != null) {
          CompoundTag compound = new CompoundTag();
-         compound.setDouble("x", this.anchorPoint.xCoord);
-         compound.setDouble("y", this.anchorPoint.yCoord);
-         compound.setDouble("z", this.anchorPoint.zCoord);
-         compound.setByte("side", (byte)this.anchorSide);
-         compound.setInteger("blockX", this.anchorX);
-         compound.setInteger("blockY", this.anchorY);
-         compound.setInteger("blockZ", this.anchorZ);
-         nbt.setTag("AnchorPoint", compound);
+         compound.putDouble("x", this.anchorPoint.x);
+         compound.putDouble("y", this.anchorPoint.y);
+         compound.putDouble("z", this.anchorPoint.z);
+         compound.putByte("side", (byte)this.anchorSide);
+         compound.putInt("blockX", this.anchorX);
+         compound.putInt("blockY", this.anchorY);
+         compound.putInt("blockZ", this.anchorZ);
+         nbt.put("AnchorPoint", compound);
       }
 
       if (this.casterEntity != null && this.casterEntity instanceof Player) {
          if (this.casterName == null || this.casterName.length() == 0) {
-            this.casterName = this.casterEntity.getCommandSenderName();
+            this.casterName = this.casterEntity.getName();
          }
 
-         nbt.setBoolean("IsLifting", Vars.TENTACLE_LIFT.get(this.casterEntity));
+         nbt.putBoolean("IsLifting", Vars.TENTACLE_LIFT.get(this.casterEntity));
       }
 
-      nbt.setString("CasterName", this.casterName == null ? "" : this.casterName);
+      nbt.putString("CasterName", this.casterName == null ? "" : this.casterName);
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.casterEntity != null ? this.casterEntity.getEntityId() : -1);
+      buf.writeInt(this.casterEntity != null ? this.casterEntity.getId() : -1);
       if (this.casterName != null) {
          buf.writeBoolean(true);
          ByteBufUtils.writeUTF8String(buf, this.casterName);
@@ -793,9 +793,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          buf.writeBoolean(false);
       }
 
-      buf.writeFloat((float)this.idleOffset.xCoord);
-      buf.writeFloat((float)this.idleOffset.yCoord);
-      buf.writeFloat((float)this.idleOffset.zCoord);
+      buf.writeFloat((float)this.idleOffset.x);
+      buf.writeFloat((float)this.idleOffset.y);
+      buf.writeFloat((float)this.idleOffset.z);
       buf.writeByte(this.index & 0xFF);
       buf.writeFloat(this.reachRange);
       buf.writeFloat(this.climbRange);
@@ -803,7 +803,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.casterEntity = (LivingEntity)entity;
       }
@@ -825,12 +825,12 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void writeSyncData(ByteBuf buf) {
-      buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getEntityId() : -1);
+      buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getId() : -1);
       if (this.anchorPoint != null) {
          buf.writeBoolean(true);
-         buf.writeFloat((float)this.anchorPoint.xCoord);
-         buf.writeFloat((float)this.anchorPoint.yCoord);
-         buf.writeFloat((float)this.anchorPoint.zCoord);
+         buf.writeFloat((float)this.anchorPoint.x);
+         buf.writeFloat((float)this.anchorPoint.y);
+         buf.writeFloat((float)this.anchorPoint.z);
          buf.writeByte(this.anchorSide);
       } else {
          buf.writeBoolean(false);
@@ -838,7 +838,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void readSyncData(ByteBuf buf) {
-      this.hook(this.worldObj.getEntityByID(buf.readInt()));
+      this.hook(this.level.getEntityByID(buf.readInt()));
       if (buf.readBoolean()) {
          this.anchorPoint = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
          this.anchorSide = buf.readByte();

@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.hud;
 
 import com.fiskmods.heroes.client.gui.GuiGameboii;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.InputEvent.KeyInputEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
@@ -58,7 +58,7 @@ public abstract class HudLayout extends Gui {
    public void onClientTick(ClientTickEvent event) {
       if (event.phase == Phase.END && this.mc.thePlayer != null && this.mc.theWorld != null) {
          synchronized (this.elements) {
-            this.elements.forEach(HudElement::updateTick);
+            this.elements.forEach(HudElement::tick);
          }
       }
    }

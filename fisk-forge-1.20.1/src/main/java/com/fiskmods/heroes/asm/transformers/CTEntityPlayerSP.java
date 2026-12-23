@@ -23,7 +23,7 @@ public class CTEntityPlayerSP extends SHClassTransformer {
       this.varPlayerSP = map("blk", "net/minecraft/client/entity/EntityPlayerSP");
       this.visit("net.minecraft.client.entity.EntityPlayerSP");
       this.patchMethod("t", "getFOVMultiplier", "()F", this::getFOVMultiplier);
-      this.patchMethod("e", "onLivingUpdate", "()V", this::onLivingUpdate);
+      this.patchMethod("e", "onLivingUpdate", "()V", this::aiStep);
       this.patchMethod("c", "setSprinting", "(Z)V", this::setSprinting);
    }
 
@@ -51,7 +51,7 @@ public class CTEntityPlayerSP extends SHClassTransformer {
       return success;
    }
 
-   public boolean onLivingUpdate(InsnList in, InsnList out) {
+   public boolean aiStep(InsnList in, InsnList out) {
       int success = 0;
 
       for (AbstractInsnNode node : in.toArray()) {

@@ -60,7 +60,7 @@ public class HeroPackExtLoader implements IHeroPackObjectLoader {
    @Override
    public void load(IHeroPack pack, ReloadContainer reload, ResourceLocation id, Callable<InputStream> input, AbstractHeroPackSerializer serializer) throws Exception {
       try {
-         HeroPackEngine.getNavigator().push(id.toString());
+         HeroPackEngine.getNavigation().push(id.toString());
          String raw = FileHelper.readLines(new BufferedReader(new InputStreamReader(input.call())));
          if (serializer != null) {
             serializer.putData(this.index(), id, raw);
@@ -68,7 +68,7 @@ public class HeroPackExtLoader implements IHeroPackObjectLoader {
 
          this.load(pack, reload, id, raw);
       } finally {
-         HeroPackEngine.getNavigator().back();
+         HeroPackEngine.getNavigation().back();
       }
    }
 }

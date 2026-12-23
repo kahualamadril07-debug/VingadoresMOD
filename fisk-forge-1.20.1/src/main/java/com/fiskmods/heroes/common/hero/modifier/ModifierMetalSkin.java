@@ -36,7 +36,7 @@ public class ModifierMetalSkin extends Modifier {
                   Vars.METAL_HEAT.incr(entity, -0.033333335F);
 
                   for (int i = 0; i < 3; i++) {
-                     entity.worldObj
+                     entity.level
                         .spawnParticle(
                            "largesmoke",
                            entity.posX + (entity.getRNG().nextDouble() - 0.5) * entity.width,
@@ -48,7 +48,7 @@ public class ModifierMetalSkin extends Modifier {
                         );
                   }
                }
-            } else if (entity.worldObj.func_147470_e(aabb) && entity.worldObj.isAnyLiquid(aabb)) {
+            } else if (entity.level.func_147470_e(aabb) && entity.level.isAnyLiquid(aabb)) {
                ModifierMetalSkin.HeatSource.LAVA.applyHeat(entity);
             }
          }

@@ -25,7 +25,7 @@ public class ImmutableRuleSet extends RuleSet {
 
    @Deprecated
    @Override
-   public CompoundTag writeToNBT(CompoundTag compound) {
+   public CompoundTag save(CompoundTag compound) {
       throw new UnsupportedOperationException();
    }
 

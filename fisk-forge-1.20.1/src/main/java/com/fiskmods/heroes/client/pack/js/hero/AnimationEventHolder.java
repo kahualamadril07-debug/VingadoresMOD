@@ -35,7 +35,7 @@ public class AnimationEventHolder extends InitializableResource {
 
    AnimationHolder getRandom(Entity entity) {
       Entry<AnimationHolder, Float>[] set = this.animations.entrySet().stream().filter(t -> HolderAccess.isActive(t.getKey(), entity)).toArray(Entry[]::new);
-      Random rand = entity.worldObj.rand;
+      Random rand = entity.level.rand;
       float totalWeight = 0.0F;
 
       for (Entry<AnimationHolder, Float> e : set) {
@@ -64,7 +64,7 @@ public class AnimationEventHolder extends InitializableResource {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.animations.keySet().forEach(t -> t.priority = this.priority);
    }
 }

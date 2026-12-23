@@ -75,12 +75,12 @@ public class FTMapData extends WorldSavedData {
 
    public void readFromNBT(CompoundTag nbt) {
       this.enabled = nbt.getBoolean("Enabled");
-      if (nbt.hasKey("Maps", 9)) {
-         ListTag list = nbt.getTagList("Maps", 10);
+      if (nbt.contains("Maps", 9)) {
+         ListTag list = nbt.getList("Maps", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             FTMap map = new FTMap(list.getCompoundTagAt(i));
-            if (!StringUtils.isNullOrEmpty(map.identifier)) {
+            if (!StringUtil.isNullOrEmpty(map.identifier)) {
                this.maps.put(map.identifier, map);
             }
          }
@@ -88,65 +88,65 @@ public class FTMapData extends WorldSavedData {
          this.projectedMap = this.maps.get(nbt.getString("ProjectedMap"));
       }
 
-      if (nbt.hasKey("Configuration", 8)) {
+      if (nbt.contains("Configuration", 8)) {
          this.configRef.set(nbt.getString("Configuration"));
       }
 
-      if (nbt.hasKey("MapCoords", 10)) {
-         CompoundTag tag = nbt.getCompoundTag("MapCoords");
-         this.mapCoords = new ChunkPosition(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
+      if (nbt.contains("MapCoords", 10)) {
+         CompoundTag tag = nbt.getCompound("MapCoords");
+         this.mapCoords = new ChunkPosition(tag.getInt("x"), tag.getInt("y"), tag.getInt("z"));
       }
 
-      if (nbt.hasKey("PrevGameRules", 10)) {
-         CompoundTag tag = nbt.getCompoundTag("PrevGameRules");
-         tag.getKeySet().forEach(t -> {
+      if (nbt.contains("PrevGameRules", 10)) {
+         CompoundTag tag = nbt.getCompound("PrevGameRules");
+         tag.getAllKeys().forEach(t -> {
             Boolean var10000 = this.prevGameRules.put(t, tag.getBoolean(t));
          });
       }
 
-      if (nbt.hasKey("Session", 10)) {
-         this.setSession(new FiskTagSession(this, nbt.getCompoundTag("Session")));
+      if (nbt.contains("Session", 10)) {
+         this.setSession(new FiskTagSession(this, nbt.getCompound("Session")));
       }
    }
 
-   public void writeToNBT(CompoundTag nbt) {
-      nbt.setBoolean("Enabled", this.enabled);
+   public void save(CompoundTag nbt) {
+      nbt.putBoolean("Enabled", this.enabled);
       synchronized (this.maps) {
          if (!this.maps.isEmpty()) {
             ListTag list = new ListTag();
 
             for (Entry<String, FTMap> e : this.maps.entrySet()) {
-               list.appendTag(e.getValue().writeToNBT(new CompoundTag()));
+               list.add(e.getValue().save(new CompoundTag()));
             }
 
-            nbt.setTag("Maps", list);
+            nbt.put("Maps", list);
          }
       }
 
       if (!this.configRef.isEmpty()) {
-         nbt.setString("Configuration", this.configRef.getKey());
+         nbt.putString("Configuration", this.configRef.getKey());
       }
 
       if (this.projectedMap != null) {
-         nbt.setString("ProjectedMap", this.projectedMap.identifier);
+         nbt.putString("ProjectedMap", this.projectedMap.identifier);
       }
 
       if (this.mapCoords != null) {
          CompoundTag tag = new CompoundTag();
-         tag.setInteger("x", this.mapCoords.posX);
-         tag.setInteger("y", this.mapCoords.posY);
-         tag.setInteger("z", this.mapCoords.posZ);
-         nbt.setTag("MapCoords", tag);
+         tag.putInt("x", this.mapCoords.posX);
+         tag.putInt("y", this.mapCoords.posY);
+         tag.putInt("z", this.mapCoords.posZ);
+         nbt.put("MapCoords", tag);
       }
 
       if (!this.prevGameRules.isEmpty()) {
          CompoundTag tag = new CompoundTag();
-         this.prevGameRules.forEach(tag::setBoolean);
-         nbt.setTag("PrevGameRules", tag);
+         this.prevGameRules.forEach(tag::putBoolean);
+         nbt.put("PrevGameRules", tag);
       }
 
       if (this.session != null) {
-         nbt.setTag("Session", this.session.writeToNBT(new CompoundTag()));
+         nbt.put("Session", this.session.save(new CompoundTag()));
       }
    }
 
@@ -171,7 +171,7 @@ public class FTMapData extends WorldSavedData {
 
    public void setEnabled(boolean flag) {
       boolean updateTracking = false;
-      if (!this.world.isRemote) {
+      if (!this.world.isClientSide) {
          if (this.enabled != flag) {
             GameRules gr = this.world.getGameRules();
             if (this.enabled) {
@@ -204,11 +204,11 @@ public class FTMapData extends WorldSavedData {
       this.enabled = flag;
       this.markDirty();
       if (!FiskTag.DEVENV) {
-         if (!this.world.isRemote && updateTracking && !FiskTag.DEVENV) {
+         if (!this.world.isClientSide && updateTracking && !FiskTag.DEVENV) {
             ChunkMap tracker = ((ServerLevel)this.world).getEntityTracker();
 
             for (Player tracked : this.world.playerEntities) {
-               ChunkMap.TrackedEntity e = (ChunkMap.TrackedEntity)tracker.trackedEntityHashTable.lookup(tracked.getEntityId());
+               ChunkMap.TrackedEntity e = (ChunkMap.TrackedEntity)tracker.trackedEntityHashTable.lookup(tracked.getId());
                if (e != null) {
                   e.trackingDistanceThreshold = ASMHooks.getEntityTrackingRange(e.trackingDistanceThreshold, tracked, e.trackingDistanceThreshold);
 
@@ -263,7 +263,7 @@ public class FTMapData extends WorldSavedData {
    public void setConfig(String key) {
       if (!Objects.equals(this.configRef.getKey(), key)) {
          this.configRef.set(key);
-         if (!this.world.isRemote) {
+         if (!this.world.isClientSide) {
             FTNetworkManager.wrapper.sendToAll(new MessageSetConfiguration(key));
          }
       }

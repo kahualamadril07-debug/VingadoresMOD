@@ -11,10 +11,10 @@ public class CTBlock extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.block.Block");
-      this.rerouteReturn("a", "shouldSideBeRendered", "(L" + varIBlockAccess + ";IIII)Z", 172, this::shouldSideBeRendered);
+      this.rerouteReturn("a", "shouldSideBeRendered", "(L" + varIBlockAccess + ";IIII)Z", 172, this::skipRendering);
    }
 
-   public void shouldSideBeRendered(InsnList out) {
+   public void skipRendering(InsnList out) {
       out.add(new VarInsnNode(25, 0));
       out.add(new VarInsnNode(25, 1));
       out.add(new VarInsnNode(21, 2));

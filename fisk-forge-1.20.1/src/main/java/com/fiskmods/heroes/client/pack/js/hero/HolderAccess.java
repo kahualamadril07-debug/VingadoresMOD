@@ -29,7 +29,7 @@ public class HolderAccess {
       resource.init = true;
    }
 
-   public static void load(LoadableResource resource, IResourceManager manager) throws IOException {
+   public static void load(LoadableResource resource, ResourceManager manager) throws IOException {
       resource.load(manager);
    }
 
@@ -161,7 +161,7 @@ public class HolderAccess {
       animation.prime(entity).apply(pair);
    }
 
-   public static void load(WingAnimationHolder animation, IResourceManager manager) throws IOException {
+   public static void load(WingAnimationHolder animation, ResourceManager manager) throws IOException {
       animation.load(manager);
    }
 

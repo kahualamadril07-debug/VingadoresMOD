@@ -17,7 +17,7 @@ public class EntitySHBulletSparkFX extends EntityFX {
       this.particleBlue = 0.2F;
       this.particleGravity = 2.0F;
       this.setParticleTextureIndex(this.rand.nextInt(2));
-      this.setSize(0.02F, 0.02F);
+      this.refreshDimensions(0.02F, 0.02F);
       this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.5F + 1.0F);
       this.particleMaxAge = (int)(3.0F / (this.rand.nextFloat() * 0.6F + 0.4F));
    }
@@ -31,8 +31,8 @@ public class EntitySHBulletSparkFX extends EntityFX {
       return Math.min(this.particleRed * 2.0F + super.getBrightness(partialTicks), 1.0F);
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       float t = 0.2F;
       this.particleRed = this.particleRed * (1.0F + (t / this.particleRed - 1.0F) / 10.0F);
       this.particleGreen = this.particleGreen * (1.0F + (t / this.particleGreen - 1.0F) / 8.0F);

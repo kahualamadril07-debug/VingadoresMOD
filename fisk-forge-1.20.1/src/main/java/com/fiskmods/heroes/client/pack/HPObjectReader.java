@@ -37,13 +37,13 @@ public abstract class HPObjectReader<T extends IHPObject<T>> {
       CACHE_LIST.forEach(Map::clear);
    }
 
-   public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+   public T read(ResourceManager manager, ResourceLocation location) throws IOException {
       T obj = this.readInternal(manager, location);
       obj.postInit(manager);
       return obj;
    }
 
-   public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+   public T read(ResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
       if (!this.disableCaching && this.cache.containsKey(location)) {
          return this.cache.get(location);
       }
@@ -53,19 +53,19 @@ public abstract class HPObjectReader<T extends IHPObject<T>> {
       return obj;
    }
 
-   protected T readInternal(IResourceManager manager, ResourceLocation location) throws IOException {
+   protected T readInternal(ResourceManager manager, ResourceLocation location) throws IOException {
       if (!this.disableCaching && this.cache.containsKey(location)) {
          return this.cache.get(location);
       }
 
       IResource iresource = manager.getResource(
-         new ResourceLocation(location.getResourceDomain(), this.fileDir + location.getResourcePath() + "." + this.getFileType())
+         new ResourceLocation(location.getNamespace(), this.fileDir + location.getPath() + "." + this.getFileType())
       );
       InputStreamReader reader = new InputStreamReader(iresource.getInputStream());
       return this.readInternal(manager, reader, location);
    }
 
-   protected T readInternal(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+   protected T readInternal(ResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
       T obj = null;
 
       try {
@@ -84,9 +84,9 @@ public abstract class HPObjectReader<T extends IHPObject<T>> {
 
    protected abstract String getFileType();
 
-   protected abstract T constructObj(IResourceManager var1, Reader var2, ResourceLocation var3) throws Exception;
+   protected abstract T constructObj(ResourceManager var1, Reader var2, ResourceLocation var3) throws Exception;
 
-   protected void onInit(IResourceManager manager, T obj) throws IOException {
+   protected void onInit(ResourceManager manager, T obj) throws IOException {
       obj.init(manager);
    }
 }

@@ -52,8 +52,8 @@ public abstract class Screen {
    public void playButtonPressSound() {
    }
 
-   public void keyTyped(char character, int keyCode) {
-      this.buttonList.keyTyped(keyCode);
+   public void keyPressed(char character, int keyCode) {
+      this.buttonList.keyPressed(keyCode);
 
       for (ConsoleButton button : this.consoleButtons) {
          if (keyCode == button.type.keyCode) {

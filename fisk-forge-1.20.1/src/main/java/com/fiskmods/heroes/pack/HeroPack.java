@@ -164,14 +164,14 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
 
       for (IHeroPackObjectLoader loader : AbstractHeroPackSerializer.LOADERS) {
          if (loader != null) {
-            HeroPackEngine.getNavigator().push(loader.name());
+            HeroPackEngine.getNavigation().push(loader.name());
 
             for (int i = 0; i < entries.size(); i++) {
                ZipEntry e = entries.get(i);
                Matcher m = loader.getPattern().matcher(e.getName());
                if (m.matches()) {
                   ResourceLocation id = new ResourceLocation(HeroPackEngine.INSTANCE.currentDomain = m.group(1), m.group(2));
-                  if (!this.domainFilter.isAllowedData(id.getResourceDomain())) {
+                  if (!this.domainFilter.isAllowedData(id.getNamespace())) {
                      this.domainFilter.log(loader, id);
                   } else {
                      try {
@@ -184,7 +184,7 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
                }
             }
 
-            HeroPackEngine.getNavigator().back();
+            HeroPackEngine.getNavigation().back();
          }
       }
 
@@ -221,13 +221,13 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
                   if (loader != null) {
                      File dir = new File(domainDir, loader.directory());
                      if (dir.isDirectory()) {
-                        HeroPackEngine.getNavigator().push(loader.name());
+                        HeroPackEngine.getNavigation().push(loader.name());
 
                         for (File file : dir.listFiles()) {
                            String name = file.getName();
                            if (name.matches("^[a-z_0-9]+\\." + loader.fileExtension() + "$")) {
                               ResourceLocation id = new ResourceLocation(domain, name.substring(0, name.indexOf(46)));
-                              if (!this.domainFilter.isAllowedData(id.getResourceDomain())) {
+                              if (!this.domainFilter.isAllowedData(id.getNamespace())) {
                                  this.domainFilter.log(loader, id);
                               } else {
                                  try {
@@ -241,7 +241,7 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
                            }
                         }
 
-                        HeroPackEngine.getNavigator().back();
+                        HeroPackEngine.getNavigation().back();
                      }
                   }
                }

@@ -12,14 +12,14 @@ public class ItemRottenTomato extends Item {
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
-      if (!player.capabilities.isCreativeMode) {
+      if (!player.getAbilities.instabuild) {
          stack.stackSize--;
       }
 
-      world.playSoundAtEntity(player, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
+      world.playSound(player, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
       player.swingItem();
-      if (!world.isRemote) {
-         world.spawnEntityInWorld(new EntityRottenTomato(world, player));
+      if (!world.isClientSide) {
+         world.addFreshEntity(new EntityRottenTomato(world, player));
       }
 
       return stack;

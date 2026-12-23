@@ -42,7 +42,7 @@ public class InteractionEarthquake extends InteractionBase {
             float radius = e.get(PowerProperty.RADIUS);
             float knockback = e.get(PowerProperty.KNOCKBACK);
             int duration = e.get(PowerProperty.DURATION);
-            sender.worldObj.spawnEntityInWorld(new EntityEarthquake(sender.worldObj, sender, vec3, profile, radius, knockback, duration));
+            sender.level.addFreshEntity(new EntityEarthquake(sender.level, sender, vec3, profile, radius, knockback, duration));
          }
       } else if (sender == clientPlayer) {
          sender.swingItem();

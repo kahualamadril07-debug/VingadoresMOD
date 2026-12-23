@@ -11,7 +11,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
    public final T inventory;
 
    public ContainerItem(InventoryPlayer inventoryPlayer, final T inventoryItem, int offset, Function<Integer, int[]> slotPos) {
-      super(inventoryPlayer.player.worldObj);
+      super(inventoryPlayer.player.level);
       this.inventory = inventoryItem;
 
       for (int i = 0; i < inventoryItem.getSizeInventory(); i++) {

@@ -120,7 +120,7 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
    }
 
    @Override
-   public void onLivingUpdate() {
+   public void aiStep() {
       if (this.level != null) {
          if (this.onBossFloor) {
             this.skinAvailable[BatfishPlayer.Skin.SPODERMEN.ordinal()] = true;
@@ -200,15 +200,15 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
       this.onBossFloor = false;
       this.motionX = 0.0F;
       this.motionY = 0.0F;
-      this.setPosition(0.0F, 0.0F);
+      this.setPos(0.0F, 0.0F);
       Batfish.INSTANCE.worldPowerup = 0;
       Engine.save();
    }
 
    public void setSkin(BatfishPlayer.Skin newSkin) {
       float f = newSkin.height - this.height;
-      this.setSize(newSkin.width, newSkin.height);
-      this.setPosition(this.posX, this.posY + f);
+      this.refreshDimensions(newSkin.width, newSkin.height);
+      this.setPos(this.posX, this.posY + f);
       this.skin = newSkin;
       if (Batfish.INSTANCE.player != null) {
          Engine.save();

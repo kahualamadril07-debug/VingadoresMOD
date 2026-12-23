@@ -31,8 +31,8 @@ public class GuiDisplayHologram extends GuiContainer {
       this.ySize = 176;
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       this.buttonList
          .add(this.scaleButton = new GuiDisplayHologram.Button(0, this.guiLeft + 17, this.guiTop + 19, () -> this.tileentity.normalizeScale));
       this.buttonList
@@ -49,8 +49,8 @@ public class GuiDisplayHologram extends GuiContainer {
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format(this.tileentity.getInventoryName(), new Object[0]);
-      this.fontRendererObj.drawString(s, this.xSize / 2 - this.fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, this.xSize / 2 - this.font.getStringWidth(s) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
    }
 
    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
@@ -67,12 +67,12 @@ public class GuiDisplayHologram extends GuiContainer {
       );
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      super.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      super.render(mouseX, mouseY, partialTicks);
       if (this.scaleButton != null && this.scaleButton.isMouseOver()) {
-         this.drawHoveringText(this.makeHoveringText("scaling", "accurate", "normalized", this.tileentity.normalizeScale), mouseX, mouseY, this.fontRendererObj);
+         this.drawHoveringText(this.makeHoveringText("scaling", "accurate", "normalized", this.tileentity.normalizeScale), mouseX, mouseY, this.font);
       } else if (this.animationButton != null && this.animationButton.isMouseOver()) {
-         this.drawHoveringText(this.makeHoveringText("animations", "enabled", "disabled", !this.tileentity.idleAnimations), mouseX, mouseY, this.fontRendererObj);
+         this.drawHoveringText(this.makeHoveringText("animations", "enabled", "disabled", !this.tileentity.idleAnimations), mouseX, mouseY, this.font);
       }
    }
 

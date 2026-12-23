@@ -30,23 +30,23 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
       this.renderDistanceWeight = 10.0;
       this.ignoreFrustumCheck = true;
       this.preventEntitySpawning = false;
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
    }
 
    public EntityEarthCrack(Level world, LivingEntity caster, LivingEntity target, DamageProfile profile) {
       this(world);
       this.caster = caster;
       this.target = target;
-      int x = Mth.floor_double(target.posX);
-      int y = Mth.floor_double(target.posY) - 1;
-      int z = Mth.floor_double(target.posZ);
+      int x = Mth.floor(target.posX);
+      int y = Mth.floor(target.posY) - 1;
+      int z = Mth.floor(target.posZ);
       Block block = null;
 
       while (
          y > 0
             && (
-               (block = this.worldObj.getBlock(x, y, z)).isAir(this.worldObj, x, y, z)
-                  || !block.isSideSolid(this.worldObj, x, y, z, ForgeDirection.UP)
+               (block = this.level.getBlockState(x, y, z)).isAir(this.level, x, y, z)
+                  || !block.isSideSolid(this.level, x, y, z, ForgeDirection.UP)
             )
       ) {
          y--;
@@ -56,11 +56,11 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
          y = (int)(y + block.getBlockBoundsMaxY());
       }
 
-      this.setPosition(x + 0.5, y, z + 0.5);
+      this.setPos(x + 0.5, y, z + 0.5);
       this.damageProfile = profile;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.target != null) {
          int ticks = 60;
          this.target.motionX = this.target.motionZ = 0.0;
@@ -76,7 +76,7 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
       }
 
       if (this.ticksExisted > 60 || this.target != null && this.target.isDead) {
-         if (this.target != null && !this.target.isDead && !this.worldObj.isRemote) {
+         if (this.target != null && !this.target.isDead && !this.level.isClientSide) {
             if (this.target instanceof Creeper) {
                SHReflection.creeperExplode((Creeper)this.target);
             } else {
@@ -86,7 +86,7 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
             }
          }
 
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -107,27 +107,27 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
       return false;
    }
 
-   public void readEntityFromNBT(CompoundTag nbttagcompound) {
+   public void readAdditionalSaveData(CompoundTag nbttagcompound) {
    }
 
-   public void writeEntityToNBT(CompoundTag nbttagcompound) {
+   public void addAdditionalSaveData(CompoundTag nbttagcompound) {
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.caster != null ? this.caster.getEntityId() : -1);
-      buf.writeInt(this.target != null ? this.target.getEntityId() : -1);
+      buf.writeInt(this.caster != null ? this.caster.getId() : -1);
+      buf.writeInt(this.target != null ? this.target.getId() : -1);
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.caster = (LivingEntity)entity;
       }
 
-      entity = this.worldObj.getEntityByID(buf.readInt());
+      entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.target = (LivingEntity)entity;
       }

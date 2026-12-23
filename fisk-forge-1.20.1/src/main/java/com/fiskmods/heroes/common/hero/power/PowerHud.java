@@ -10,7 +10,7 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.io.IOException;
@@ -56,7 +56,7 @@ public class PowerHud {
       return this.condition.get(player, true);
    }
 
-   public void onUpdate(Player player) {
+   public void tick(Player player) {
       HeroPackLoader.loaded().ifPresent(() -> {
          if (this.type.hasFade()) {
             this.prevFade = this.fade;

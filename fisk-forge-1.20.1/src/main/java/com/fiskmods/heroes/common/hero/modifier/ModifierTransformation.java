@@ -17,12 +17,12 @@ public class ModifierTransformation extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          Transformation t = entry.get(PowerProperty.TRANSFORMATION);
          if (t.timer.hasResult() && t.toggle.hasResult()) {
             SHHelper.incr(t.timer.get(), entity, t.time, t.toggle.get().get(entity));
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                boolean flag = hero.isKeyPressed(entity, entry.get(PowerProperty.KEY));
                if (t.toggle.get().set(entity, flag).success()) {
                   entry.broadcastSoundAtEntity(entity, flag ? SoundTrigger.ENABLE : SoundTrigger.DISABLE);

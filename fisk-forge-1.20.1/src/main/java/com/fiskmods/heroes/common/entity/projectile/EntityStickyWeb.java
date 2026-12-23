@@ -46,19 +46,19 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.hitEntity != null) {
          this.ignoreFrustumCheck = true;
          if (!this.hitEntity.isDead) {
             this.posX = this.hitEntity.posX;
             this.posY = this.hitEntity.boundingBox.minY + this.hitEntity.height / 2.0F;
             this.posZ = this.hitEntity.posZ;
-            if (this.hitOffset != null && this.hitOffset.yCoord < 0.5) {
+            if (this.hitOffset != null && this.hitOffset.y < 0.5) {
                SHEntityData.getData(this.hitEntity).webSlowness++;
             }
          } else {
-            this.setDead();
+            this.discard();
          }
       }
    }
@@ -69,7 +69,7 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
          super.updatePosition();
       } else {
          this.motionX = this.motionY = this.motionZ = 0.0;
-         this.setPosition(this.posX, this.posY, this.posZ);
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
@@ -83,43 +83,43 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
       if (this.hitEntity == null && mop.entityHit != this.getShooter() && mop.entityHit instanceof LivingEntity) {
          this.yawOffset = mop.entityHit instanceof LivingEntity
             ? ((LivingEntity)mop.entityHit).renderYawOffset
-            : mop.entityHit.rotationYaw;
-         this.hitOffset = Vectors.rotateAroundY(
+            : mop.entityHit.yRot;
+         this.hitOffset = Vectors.yRot(
             Vec3.createVectorHelper(mop.entityHit.posX, mop.entityHit.boundingBox.minY, mop.entityHit.posZ)
                .subtract(mop.hitVec),
             Math.toRadians(this.yawOffset)
          );
-         double d = this.hitOffset.yCoord;
-         this.hitOffset.yCoord = 0.0;
+         double d = this.hitOffset.y;
+         this.hitOffset.y = 0.0;
          this.hitOffset = this.hitOffset.normalize();
-         this.hitOffset.yCoord = Math.max(Math.min(d, mop.entityHit.height - 0.4F), 0.0);
+         this.hitOffset.y = Math.max(Math.min(d, mop.entityHit.height - 0.4F), 0.0);
          this.hookWithNotify(mop.entityHit);
       }
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      this.maxLifespan = nbt.getInteger("Lifespan");
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      this.maxLifespan = nbt.getInt("Lifespan");
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setInteger("Lifespan", this.maxLifespan);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putInt("Lifespan", this.maxLifespan);
    }
 
    @Override
    public void writeSpawnData(ByteBuf buf) {
       super.writeSpawnData(buf);
-      buf.writeInt(this.hitEntity != null ? this.hitEntity.getEntityId() : -1);
+      buf.writeInt(this.hitEntity != null ? this.hitEntity.getId() : -1);
       buf.writeInt(this.maxLifespan);
    }
 
    @Override
    public void readSpawnData(ByteBuf buf) {
       super.readSpawnData(buf);
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.hitEntity = (LivingEntity)entity;
       }

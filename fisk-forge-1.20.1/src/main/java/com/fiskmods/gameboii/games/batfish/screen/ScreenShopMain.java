@@ -91,8 +91,8 @@ public class ScreenShopMain extends BatfishScreen {
    }
 
    @Override
-   public void keyTyped(char character, int keyCode) {
-      super.keyTyped(character, keyCode);
+   public void keyPressed(char character, int keyCode) {
+      super.keyPressed(character, keyCode);
       if (keyCode == 37 || keyCode == 65) {
          this.cycleSkin(-1);
       } else if (keyCode == 39 || keyCode == 68) {

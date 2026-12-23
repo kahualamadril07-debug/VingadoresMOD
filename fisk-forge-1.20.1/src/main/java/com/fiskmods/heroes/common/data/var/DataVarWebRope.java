@@ -9,10 +9,10 @@ public class DataVarWebRope extends DataVar<Integer> {
    }
 
    private static void onValueChanged(Entity entity, Integer prev, Integer value) {
-      if (value == null && prev != null && !entity.worldObj.isRemote) {
-         Entity e = entity.worldObj.getEntityByID(prev);
+      if (value == null && prev != null && !entity.level.isClientSide) {
+         Entity e = entity.level.getEntityByID(prev);
          if (e != null) {
-            e.setDead();
+            e.discard();
          }
       }
    }

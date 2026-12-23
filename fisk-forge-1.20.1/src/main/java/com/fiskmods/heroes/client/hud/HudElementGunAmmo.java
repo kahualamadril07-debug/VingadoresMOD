@@ -25,17 +25,17 @@ public class HudElementGunAmmo extends HudElement {
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          if (stack != null && stack.getItem() instanceof IGun) {
             int ammo = IReloadableWeapon.getAmmo(stack);
             int max = ((IReloadableWeapon)stack.getItem()).getMaxAmmo(stack);
             Bullet bullet = ammo > 0 ? IGun.getBulletType(stack) : null;
             String s = EnumChatFormatting.DARK_GRAY + "/" + EnumChatFormatting.GRAY + max;
-            int w = this.mc.fontRendererObj.getStringWidth(s) + 19;
+            int w = this.mc.font.getStringWidth(s) + 19;
             int x = width / 2 - w / 2;
             int y = height / 2 + 26;
             this.setupAlpha();
-            float alpha = 0.4F + 0.6F * Mth.clamp_float((this.highlight - partialTicks) / 10.0F, 0.0F, 1.0F);
+            float alpha = 0.4F + 0.6F * Mth.clamp((this.highlight - partialTicks) / 10.0F, 0.0F, 1.0F);
             if (bullet == null) {
                bullet = new Bullet();
                GL11.glColor4f(0.5F, 0.5F, 0.5F, alpha * 0.6F);
@@ -52,11 +52,11 @@ public class HudElementGunAmmo extends HudElement {
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             int opacity = Math.max(Math.round(255.0F * alpha), 4);
             this.mc
-               .fontRendererObj
+               .font
                .drawStringWithShadow(
                   (ammo > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED) + String.valueOf(ammo) + s,
-                  x + 17 - this.mc.fontRendererObj.getStringWidth(String.valueOf(ammo)),
-                  y + 18 - this.mc.fontRendererObj.FONT_HEIGHT,
+                  x + 17 - this.mc.font.getStringWidth(String.valueOf(ammo)),
+                  y + 18 - this.mc.font.FONT_HEIGHT,
                   16777215 | opacity << 24
                );
             this.finishAlpha();
@@ -67,9 +67,9 @@ public class HudElementGunAmmo extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          if (stack != null && stack.getItem() instanceof IGun) {
             int ammo = IReloadableWeapon.getAmmo(stack);
             Bullet bullet = ammo > 0 ? IGun.getBulletType(stack) : null;

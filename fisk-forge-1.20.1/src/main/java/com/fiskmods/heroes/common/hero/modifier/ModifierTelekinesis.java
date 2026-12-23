@@ -64,23 +64,23 @@ public class ModifierTelekinesis extends Modifier {
 
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
       float f = entry.get(PowerProperty.RANGE);
-      Vars.GRAB_DISTANCE.set(player, Mth.clamp_float(Vars.GRAB_DISTANCE.get(player) + scroll / f * 2.0F, 0.0F, 1.0F)).sync();
+      Vars.GRAB_DISTANCE.set(player, Mth.clamp(Vars.GRAB_DISTANCE.get(player) + scroll / f * 2.0F, 0.0F, 1.0F)).sync();
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          if (Vars.TELEKINESIS.get(entity)) {
-            Entity grabbed = entity.worldObj.getEntityByID(Vars.GRAB_ID.get(entity));
+            Entity grabbed = entity.level.getEntityByID(Vars.GRAB_ID.get(entity));
             float scale = Vars.SCALE.get(entity);
             float range = entry.get(PowerProperty.RANGE) * scale;
             if (grabbed != null) {
                double d = FiskMath.lerp(2.0F * scale, range, Vars.GRAB_DISTANCE.get(entity) * scale);
                Vec3 v = Vectors.getOffsetCoords(entity, 0.0, 0.0, d).subtract(Vectors.centerOf(grabbed));
-               grabbed.motionX = grabbed.motionX * 0.2 - v.xCoord * 0.2;
-               grabbed.motionY = grabbed.motionY * 0.2 - v.yCoord * 0.2;
-               grabbed.motionZ = grabbed.motionZ * 0.2 - v.zCoord * 0.2;
-               if (entity.isSneaking()) {
+               grabbed.motionX = grabbed.motionX * 0.2 - v.x * 0.2;
+               grabbed.motionY = grabbed.motionY * 0.2 - v.y * 0.2;
+               grabbed.motionZ = grabbed.motionZ * 0.2 - v.z * 0.2;
+               if (entity.isShiftKeyDown()) {
                   Telekinesis perms = entry.get(PowerProperty.TELEKINESIS);
                   if (perms.throwables && grabbed instanceof ThrowableProjectile) {
                      SHReflection.onImpact((ThrowableProjectile)grabbed, new MovingObjectPosition(grabbed, Vectors.centerOf(grabbed)));
@@ -96,11 +96,11 @@ public class ModifierTelekinesis extends Modifier {
                      grabbed.motionY = grabbed.motionY + (Math.random() - 0.5) * 0.2;
                      grabbed.motionZ = grabbed.motionZ + (Math.random() - 0.5) * 0.2;
                      if ((((EntityChicken)grabbed).timeUntilNextEgg -= 400) <= 0) {
-                        grabbed.attackEntityFrom(ModDamageSources.SUFFOCATE, 1.0F);
+                        grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                      }
                   } else if (perms.melons && grabbed instanceof ItemEntity) {
                      ItemStack stack = ((ItemEntity)grabbed).getEntityItem();
-                     if (stack != null && stack.getItem() == Item.getItemFromBlock(Blocks.melon_block) && !entity.worldObj.isRemote) {
+                     if (stack != null && stack.getItem() == Item.getItemFromBlock(Blocks.melon_block) && !entity.level.isClientSide) {
                         for (int i = 0; i < stack.stackSize; i++) {
                            ItemStack stack1 = new ItemStack(Items.melon, 9);
                            float f = RAND.nextFloat() * 1.6F - 0.8F;
@@ -115,7 +115,7 @@ public class ModifierTelekinesis extends Modifier {
 
                               stack1.stackSize -= j1;
                               ItemEntity entityitem = new ItemEntity(
-                                 entity.worldObj,
+                                 entity.level,
                                  (float)grabbed.posX + f,
                                  (float)grabbed.posY + f1,
                                  (float)grabbed.posZ + f2,
@@ -129,39 +129,39 @@ public class ModifierTelekinesis extends Modifier {
                                  entityitem.getEntityItem().setTagCompound((CompoundTag)stack1.getTagCompound().copy());
                               }
 
-                              entity.worldObj.spawnEntityInWorld(entityitem);
+                              entity.level.addFreshEntity(entityitem);
                            }
                         }
 
-                        grabbed.setDead();
+                        grabbed.discard();
                      }
                   } else if (perms.inanimates && !(grabbed instanceof LivingEntity) && !(grabbed instanceof ItemEntity)) {
-                     grabbed.attackEntityFrom(ModDamageSources.SUFFOCATE, 1.0F);
+                     grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                   }
                }
 
                grabbed.fallDistance = 0.0F;
-               if (entity.worldObj.isRemote) {
+               if (entity.level.isClientSide) {
                   this.doParticles(entity, grabbed);
                }
-            } else if (!entity.worldObj.isRemote) {
+            } else if (!entity.level.isClientSide) {
                float border = 0.2F;
                int id = -1;
-               Vec3 look = entity.getLook(1.0F);
+               Vec3 look = entity.getViewVector(1.0F);
                Vec3 src = Vectors.getPosition(entity, 1.0F).addVector(0.0, Vectors.getOffset(entity), 0.0);
                Vec3 dest = Vectors.add(src, Vectors.multiply(look, range));
                Grabbables canGrab = entry.get(PowerProperty.CAN_GRAB);
-               MovingObjectPosition rt = entity.worldObj.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dest), false, true, true);
+               MovingObjectPosition rt = entity.level.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dest), false, true, true);
                Entity pointedEntity = null;
                Vec3 hitVec = null;
                double length = rt != null ? rt.hitVec.distanceTo(src) : range;
                double newLength = length;
 
-               for (Entity target : entity.worldObj
-                  .getEntitiesWithinAABBExcludingEntity(
+               for (Entity target : entity.level
+                  .getEntities(
                      entity,
                      entity.boundingBox
-                        .addCoord(look.xCoord * range, look.yCoord * range, look.zCoord * range)
+                        .addCoord(look.x * range, look.y * range, look.z * range)
                         .expand(1.0, 1.0, 1.0)
                   )) {
                   if (canGrab.canGrab(target)) {
@@ -194,16 +194,16 @@ public class ModifierTelekinesis extends Modifier {
                }
 
                if (rt != null && rt.entityHit != null) {
-                  id = rt.entityHit.getEntityId();
+                  id = rt.entityHit.getId();
                   Vars.GRAB_DISTANCE.set(entity, Math.max(entity.getDistanceToEntity(rt.entityHit) - 2.0F, 0.0F) / range).sync();
-                  Vars.GRABBED_BY.set(rt.entityHit, entity.getEntityId());
+                  Vars.GRABBED_BY.set(rt.entityHit, entity.getId());
                }
 
                Vars.GRAB_ID.set(entity, id).sync();
             }
          }
 
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity)) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
             Vars.TELEKINESIS.set(entity, hero.isKeyPressed(entity, "TELEKINESIS")).sync();
          }
       }
@@ -217,7 +217,7 @@ public class ModifierTelekinesis extends Modifier {
          List<RenderPropTelekinesis> aura = renderer.getProps(RenderPropTelekinesis.class, entity);
          List<RenderPropTelekinesisChain> chain = renderer.getProps(RenderPropTelekinesisChain.class, entity);
          if (!aura.isEmpty()) {
-            int i = Mth.floor_double(1.0 + Math.sqrt(grabbed.width * grabbed.height) * 10.0);
+            int i = Mth.floor(1.0 + Math.sqrt(grabbed.width * grabbed.height) * 10.0);
             int index = 0;
 
             for (RenderPropTelekinesis prop : aura) {
@@ -229,7 +229,7 @@ public class ModifierTelekinesis extends Modifier {
                   for (int j = 0; j < i; j++) {
                      Vec3 vec3 = Vec3.createVectorHelper(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
                      Vec3 vec31 = Vec3.createVectorHelper(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
-                     SHParticlesClient.spawnParticleClient(new EntitySHTelekinesisFX(grabbed.worldObj, grabbed, cloud.color, vec3, vec31));
+                     SHParticlesClient.spawnParticleClient(new EntitySHTelekinesisFX(grabbed.level, grabbed, cloud.color, vec3, vec31));
                   }
                }
             }
@@ -244,7 +244,7 @@ public class ModifierTelekinesis extends Modifier {
             ModelBiped biped = null;
             Matrix m = null;
             if (!isClientPlayer) {
-               pos.yCoord -= 1.62F;
+               pos.y -= 1.62F;
             }
 
             float scale = Vars.SCALE.get(entity);
@@ -261,13 +261,13 @@ public class ModifierTelekinesis extends Modifier {
                   Vec3 v = null;
                   if (isFirstPerson) {
                      LocalPlayer player = (LocalPlayer)entity;
-                     float pitch = entity.rotationPitch;
-                     float yaw = entity.rotationYaw;
+                     float pitch = entity.xRot;
+                     float yaw = entity.yRot;
                      pitch -= (pitch - player.renderArmPitch) * 0.1F;
                      yaw -= (yaw - player.renderArmYaw) * 0.1F;
                      v = Vectors.multiply(offsets, -1.0);
-                     v.rotateAroundX(-((float)Math.toRadians(pitch)));
-                     v.rotateAroundY(-((float)Math.toRadians(yaw)));
+                     v.xRot(-((float)Math.toRadians(pitch)));
+                     v.yRot(-((float)Math.toRadians(yaw)));
                   } else {
                      HolderAccess.primeAndApply(prop.anchor, entity);
                      v = RenderPropParticles.orient(entity, biped, prop.anchor, offsets, m, false, entity.renderYawOffset, scale, isClientPlayer);
@@ -276,7 +276,7 @@ public class ModifierTelekinesis extends Modifier {
                   v = Vectors.add(pos, v);
 
                   for (float f = 0.0F; f <= length; f += 0.15F) {
-                     SHParticlesClient.spawnParticleClient(new EntitySHChainFX(grabbed.worldObj, entity, grabbed, v, f / length, cloud.color));
+                     SHParticlesClient.spawnParticleClient(new EntitySHChainFX(grabbed.level, entity, grabbed, v, f / length, cloud.color));
                   }
                }
             }

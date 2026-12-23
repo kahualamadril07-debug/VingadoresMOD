@@ -22,12 +22,12 @@ public class TeleporterMoon extends Teleporter {
          int y1 = 256;
 
          while (y1 > 0) {
-            if (!this.worldServer.isAirBlock(x1, --y1, z1)) {
+            if (!this.worldServer.isEmptyBlock(x1, --y1, z1)) {
                break;
             }
          }
 
-         entity.setLocationAndAngles(x1 + 0.5, y1 + 1, z1 + 0.5, entity.rotationYaw, 0.0F);
+         entity.moveTo(x1 + 0.5, y1 + 1, z1 + 0.5, entity.yRot, 0.0F);
          entity.motionX = entity.motionY = entity.motionZ = 0.0;
       }
    }

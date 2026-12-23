@@ -23,6 +23,17 @@ def load_srg():
     return tab
 
 # ---------- 2. Classes simples (word-boundary, fora de strings/comentarios) ----------
+CLASS_RENAMES_EXTRA2 = {
+    'IResourceManager': 'ResourceManager',
+    'StringUtils': 'StringUtil',
+    'BiomeGenBase': 'Biome',
+    'WorldGenerator': 'Feature',
+    'SubscribeEvent': 'SubscribeEvent',
+    'PositionedStack': 'PositionedStack',
+    'ISimpleBlockRenderingHandler': 'ISimpleBlockRenderingHandler',
+    'RenderWorldLastEvent': 'RenderWorldLastEvent',
+    'EventPriority': 'EventPriority',
+}
 CLASS_RENAMES_EXTRA = {
     'IAttribute': 'Attribute',
     'IAttributeInstance': 'AttributeInstance',
@@ -304,6 +315,7 @@ CLASS_RENAMES = {
     'ScaledResolution': 'Window',
 }
 CLASS_RENAMES.update(CLASS_RENAMES_EXTRA)
+CLASS_RENAMES.update(CLASS_RENAMES_EXTRA2)
 
 # ---------- 3. Pacotes (imports e referencias totalmente qualificadas) ----------
 PACKAGE_RENAMES = [
@@ -313,6 +325,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.server\.packs\.resources\.SimpleReloadableResourceManager', 'net.minecraft.server.packs.resources.ReloadableResourceManager'),
     (r'net\.minecraft\.client\.renderer\.tileentity\.TileEntitySpecialRenderer', 'com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer'),
     (r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\.Start', 'net.minecraft.world.level.levelgen.structure.structures.VillageStructure'),
+    (r'net\.minecraftforge\.client\.registry\.ISimpleBlockRenderingHandler', 'com.fiskmods.heroes.client.compat.ISimpleBlockRenderingHandler'),
     (r'net\.minecraftforge\.fml\.common\.event\.FMLPostInitializationEvent', 'net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent'),
     (r'net\.minecraftforge\.event\.entity\.EntityEvent\.EntityConstructing', 'net.minecraftforge.event.entity.EntityJoinLevelEvent'),
     (r'net\.minecraft\.client\.resources\.SimpleReloadableResourceManager', 'net.minecraft.server.packs.resources.ReloadableResourceManager'),
@@ -324,10 +337,11 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.entity\.ai\.attributes\.IAttributeInstance', 'net.minecraft.world.entity.ai.attributes.AttributeInstance'),
     (r'net\.minecraft\.network\.play\.server\.S35PacketUpdateTileEntity', 'net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket'),
     (r'net\.minecraft\.network\.play\.server\.S22PacketMultiBlockChange', 'net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket'),
+    (r'net\.minecraft\.world\.level\.levelgen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature'),
     (r'net\.minecraft\.network\.play\.server\.S2BPacketChangeGameState', 'net.minecraft.network.protocol.game.ClientboundGameEventPacket'),
     (r'net\.minecraftforge\.fml\.common\.event\.FMLInitializationEvent', 'net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent'),
     (r'net\.minecraft\.entity\.ai\.attributes\.SharedMonsterAttributes', 'net.minecraft.world.entity.ai.attributes.Attributes'),
-    (r'net\.minecraft\.world\.level\.levelgen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature'),
+    (r'cpw\.mods\.fml\.client\.registry\.ISimpleBlockRenderingHandler', 'com.fiskmods.heroes.client.compat.ISimpleBlockRenderingHandler'),
     (r'net\.minecraft\.network\.play\.server\.S12PacketEntityVelocity', 'net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket'),
     (r'net\.minecraftforge\.client\.IItemRenderer\.ItemRendererHelper', 'com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper'),
     (r'net\.minecraft\.client\.renderer\.entity\.RendererLivingEntity', 'com.fiskmods.heroes.client.compat.RenderLiving'),
@@ -356,11 +370,13 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.levelgen\.feature\.WorldGenMinable', 'net.minecraft.world.level.levelgen.feature.OreFeature'),
     (r'net\.minecraft\.network\.play\.server\.S21PacketChunkData', 'net.minecraft.network.protocol.game.ClientboundLevelChunkPacket'),
     (r'net\.minecraft\.server\.management\.PreYggdrasilConverter', 'com.fiskmods.heroes.common.compat.PreYggdrasilConverter'),
+    (r'net\.minecraftforge\.client\.event\.RenderWorldLastEvent', 'com.fiskmods.heroes.client.compat.RenderWorldLastEvent'),
     (r'cpw\.mods\.fml\.common\.event\.FMLPreInitializationEvent', 'net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent'),
     (r'net\.minecraft\.server\.management\.DestroyBlockProgress', 'com.fiskmods.heroes.common.compat.DestroyBlockProgress'),
     (r'net\.minecraftforge\.event\.entity\.EntityJoinWorldEvent', 'net.minecraftforge.event.entity.EntityJoinLevelEvent'),
     (r'net\.minecraft\.client\.renderer\.texture\.IIconRegister', 'com.fiskmods.heroes.common.compat.IIconRegister'),
     (r'net\.minecraft\.world\.level\.block\.ITileEntityProvider', 'net.minecraft.world.level.block.EntityBlock'),
+    (r'com\.fiskmods\.heroes\.common\.command\.IEntitySelector', 'com.fiskmods.heroes.common.command.IEntitySelector'),
     (r'cpw\.mods\.fml\.common\.network\.ThreadedMessageHandler', 'com.fiskmods.heroes.common.network.IMessageHandler'),
     (r'cpw\.mods\.fml\.common\.network\.simpleimpl\.IMessage\b', 'com.fiskmods.heroes.common.network.IMessage'),
     (r'net\.minecraft\.world\.level\.block\.BlockRotatedPillar', 'net.minecraft.world.level.block.RotatedPillarBlock'),
@@ -403,6 +419,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.entity\.ai\.EntityAIOwnerHurtByTarget', 'net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal'),
     (r'net\.minecraft\.world\.entity\.animal\.EntityVillager', 'net.minecraft.world.entity.npc.Villager'),
     (r'net\.minecraft\.world\.level\.block\.BlockDirectional', 'net.minecraft.world.level.block.HorizontalDirectionalBlock'),
+    (r'cpw\.mods\.fml\.common\.eventhandler\.SubscribeEvent', 'net.minecraftforge.eventbus.api.SubscribeEvent'),
     (r'net\.minecraft\.world\.gen\.feature\.WorldGenMinable', 'net.minecraft.world.level.levelgen.feature.OreFeature'),
     (r'net\.minecraft\.entity\.ai\.attributes\.IAttribute\b', 'net.minecraft.world.entity.ai.attributes.Attribute'),
     (r'net\.minecraft\.network\.play\.server\.S02PacketChat', 'net.minecraft.network.protocol.game.ClientboundSystemChatPacket'),
@@ -417,6 +434,9 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.entity\.monster\.EntityVillagerGolem', 'net.minecraft.world.entity.animal.IronGolem'),
     (r'net\.minecraft\.entity\.ai\.EntityAIRestrictOpenDoor', 'net.minecraft.world.entity.ai.goal.RestrictOpenDoorGoal'),
     (r'net\.minecraft\.world\.level\.block\.BlockEnderChest', 'net.minecraft.world.level.block.EnderChestBlock'),
+    (r'cpw\.mods\.fml\.common\.eventhandler\.EventPriority', 'net.minecraftforge.eventbus.api.EventPriority'),
+    (r'net\.minecraft\.world\.gen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature'),
+    (r'net\.minecraft\.client\.resources\.IResourceManager', 'net.minecraft.server.packs.resources.ResourceManager'),
     (r'cpw\.mods\.fml\.common\.event\.FMLConstructionEvent', 'net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent'),
     (r'cpw\.mods\.fml\.client\.registry\.RenderingRegistry', 'com.fiskmods.heroes.client.compat.RenderingRegistry'),
     (r'net\.minecraft\.client\.gui\.GuiScreenResourcePacks', 'com.fiskmods.heroes.client.compat.GuiScreen'),
@@ -425,7 +445,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.storage\.ISaveHandler', 'net.minecraft.world.level.storage.LevelStorageSource'),
     (r'net\.minecraft\.client\.gui\.inventory\.GuiCrafting', 'com.fiskmods.heroes.client.compat.GuiContainer'),
     (r'net\.minecraft\.client\.entity\.EntityOtherPlayerMP', 'net.minecraft.client.player.RemotePlayer'),
-    (r'net\.minecraft\.client\.resources\.IResourceManager', 'net.minecraft.server.packs.resources.ResourceManager'),
     (r'net\.minecraft\.entity\.projectile\.EntityThrowable', 'net.minecraft.world.entity.projectile.ThrowableProjectile'),
     (r'net\.minecraft\.entity\.effect\.EntityLightningBolt', 'net.minecraft.world.entity.LightningBolt'),
     (r'net\.minecraft\.entity\.effect\.EntityWeatherEffect', 'net.minecraft.world.entity.Entity'),
@@ -437,10 +456,10 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockBreakable', 'net.minecraft.world.level.block.HalfTransparentBlock'),
     (r'net\.minecraft\.world\.level\.chunk\.IChunkProvider', 'net.minecraft.world.level.chunk.ChunkSource'),
     (r'net\.minecraft\.scoreboard\.IScoreObjectiveCriteria', 'net.minecraft.world.scores.criteria.ObjectiveCriteria'),
+    (r'net\.minecraftforge\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler'),
     (r'net\.minecraft\.client\.renderer\.culling\.ICamera', 'net.minecraft.client.renderer.culling.Frustum'),
     (r'net\.minecraft\.client\.particle\.EntityBreakingFX', 'net.minecraft.client.particle.BreakingItemParticle'),
     (r'net\.minecraft\.world\.level\.NoiseGeneratorPerlin', 'com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin'),
-    (r'net\.minecraftforge\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler'),
     (r'net\.minecraft\.client\.renderer\.entity\.Render\b', 'com.fiskmods.heroes.client.compat.Render'),
     (r'net\.minecraft\.client\.gui\.inventory\.GuiFurnace', 'com.fiskmods.heroes.client.compat.GuiContainer'),
     (r'net\.minecraft\.entity\.monster\.EntityGiantZombie', 'net.minecraft.world.entity.monster.Giant'),
@@ -454,6 +473,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.S35PacketUpdateTileEntity', 'net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket'),
     (r'net\.minecraft\.network\.S22PacketMultiBlockChange', 'net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket'),
     (r'net\.minecraft\.network\.S20PacketEntityProperties', 'net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket'),
+    (r'net\.minecraft\.world\.level\.biome\.BiomeGenBase', 'net.minecraft.world.level.biome.Biome'),
     (r'net\.minecraftforge\.common\.util\.ForgeDirection', 'com.fiskmods.heroes.common.compat.ForgeDirection'),
     (r'net\.minecraft\.entity\.player\.InventoryCrafting', 'net.minecraft.world.inventory.CraftingContainer'),
     (r'net\.minecraft\.world\.gen\.NoiseGeneratorOctaves', 'com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves'),
@@ -507,6 +527,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.S12PacketEntityVelocity', 'net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket'),
     (r'net\.minecraft\.network\.S18PacketEntityTeleport', 'net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket'),
     (r'net\.minecraft\.util\.EntityDamageSourceIndirect', 'net.minecraft.world.damagesource.IndirectEntityDamageSource'),
+    (r'net\.minecraft\.item\.crafting\.PositionedStack', 'com.fiskmods.heroes.common.compat.PositionedStack'),
     (r'net\.minecraft\.client\.gui\.GuiScreenAddServer', 'com.fiskmods.heroes.client.compat.GuiScreen'),
     (r'cpw\.mods\.fml\.common\.discovery\.ASMDataTable', 'com.fiskmods.heroes.common.compat.ASMDataTable'),
     (r'net\.minecraft\.item\.crafting\.CraftingManager', 'net.minecraft.world.item.crafting.RecipeManager'),
@@ -674,6 +695,8 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.util\.ChatAllowedCharacters', 'net.minecraft.util.StringUtil'),
     (r'net\.minecraft\.scoreboard\.ScorePlayerTeam', 'net.minecraft.world.scores.PlayerTeam'),
     (r'net\.minecraft\.village\.VillagerProfession', 'net.minecraft.world.entity.npc.VillagerProfession'),
+    (r'net\.minecraftforge\.fml\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler'),
+    (r'net\.minecraft\.world\.biome\.BiomeGenBase', 'net.minecraft.world.level.biome.Biome'),
     (r'net\.minecraft\.entity\.EntityTrackerEntry', 'net.minecraft.server.level.ChunkMap.TrackedEntity'),
     (r'net\.minecraft\.nbt\.NBTBase\.NBTPrimitive', 'net.minecraft.nbt.NumericTag'),
     (r'net\.minecraft\.client\.gui\.GuiIngameMenu', 'com.fiskmods.heroes.client.compat.GuiScreen'),
@@ -740,6 +763,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.item\.ItemSeedFood', 'net.minecraft.world.item.Item'),
     (r'net\.minecraft\.world\.entity\.Attributes', 'net.minecraft.world.entity.ai.attributes.Attributes'),
     (r'net\.minecraft\.creativetab\.CreativeTabs', 'net.minecraft.world.item.CreativeModeTab'),
+    (r'cpw\.mods\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler'),
     (r'net\.minecraft\.stats\.IStatStringFormat', 'net.minecraft.stats.StatFormatter'),
     (r'net\.minecraft\.util\.EnumChatFormatting', 'com.fiskmods.heroes.common.compat.EnumChatFormatting'),
     (r'net\.minecraft\.world\.level\.Teleporter', 'net.minecraft.world.level.portal.PortalForcer'),
@@ -824,6 +848,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.util\.ResourceLocation', 'net.minecraft.resources.ResourceLocation'),
     (r'net\.minecraft\.scoreboard\.Scoreboard', 'net.minecraft.world.scores.Scoreboard'),
     (r'net\.minecraft\.pathfinding\.PathPoint', 'net.minecraft.world.level.pathfinder.Node'),
+    (r'net\.minecraft\.world\.biome\.Biome\b', 'net.minecraft.world.level.biome.Biome'),
     (r'net\.minecraft\.entity\.EntityTracker', 'net.minecraft.server.level.ChunkMap'),
     (r'net\.minecraft\.network\.PacketBuffer', 'net.minecraft.network.FriendlyByteBuf'),
     (r'net\.minecraft\.util\.StringTranslate', 'net.minecraft.locale.Language'),
@@ -1063,6 +1088,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.play\.server\.', 'net.minecraft.network.protocol.game.'),
     (r'net\.minecraft\.world\.level\.storage\.', 'net.minecraft.world.level.storage.'),
     (r'net\.minecraft\.network\.play\.client\.', 'net.minecraft.network.protocol.game.'),
+    (r'cpw\.mods\.fml\.common\.eventhandler\.', 'net.minecraftforge.eventbus.api.'),
     (r'net\.minecraftforge\.fml\.relauncher\.', 'net.minecraftforge.api.distmarker.'),
     (r'net\.minecraftforge\.fml\.discovery\.', 'com.fiskmods.heroes.common.compat.'),
     (r'net\.minecraft\.world\.level\.block\.', 'net.minecraft.world.level.block.'),
@@ -1225,7 +1251,6 @@ MEMBER_RENAMES = {
     'randomYawVelocity': None,
     'newPosRotationIncrements': None,
     # Player
-    'inventory': 'getInventory()',  # campo -> metodo (tratamento especial)
     'getCurrentEquippedItem': 'getMainHandItem',
     'isUsingItem': 'isUsingItem',
     'getItemInUse': 'getUseItem',
@@ -1341,7 +1366,7 @@ MEMBER_RENAMES = {
     'hasDisplayName': 'hasCustomHoverName',
     'getUnlocalizedName': 'getDescriptionId',
     'getItem': 'getItem',
-    'stackSize': 'getCount',  # campo!
+    # stackSize tratado por contexto
     'getMaxStackSize': 'getMaxStackSize',
     'getItemDamage': 'getDamageValue',
     'setItemDamage': 'setDamageValue',
@@ -1458,6 +1483,7 @@ MEMBER_RENAMES = {
     'heal': 'heal',
     'getMaxHealth': 'getMaxHealth',
 }
+MEM_PAT = re.compile(r'\b(' + '|'.join(sorted((re.escape(k) for k in MEMBER_RENAMES), key=len, reverse=True)) + r')\b')
 
 SRG_RE = re.compile(r'\b(field|func|p)_(\d+)_([A-Za-z0-9_]*)\b')
 
@@ -1574,6 +1600,14 @@ def apply_code(code, srg_tab):
     code = re.sub(r'([\w.()]+?)\.getExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.get(\1, ', code)
     code = re.sub(r'([\w.()]+?)\.registerExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(\1, ', code)
     code = re.sub(r'([\w.()]+?)\.removeExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.remove(\1, ', code)
+    # 4. membros vanilla 1.7.10 -> 1.20.1 (palavra inteira, so codigo)
+    def mem_sub(m):
+        w = m.group(0)
+        v = MEMBER_RENAMES.get(w, w)
+        if v is None:
+            return w
+        return v
+    code = MEM_PAT.sub(mem_sub, code)
     return code
 
 def translate_file(src, srg_tab):

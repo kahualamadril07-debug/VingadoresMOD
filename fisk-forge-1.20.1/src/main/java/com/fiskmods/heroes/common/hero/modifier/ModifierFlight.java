@@ -17,15 +17,15 @@ public class ModifierFlight extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = !entity.onGround;
          if (entity instanceof Player) {
-            flag &= !((Player)entity).capabilities.isFlying;
+            flag &= !((Player)entity).getAbilities.flying;
          }
 
          if (flag) {
-            if (entity.worldObj.isRemote && Vars.PREV_ON_GROUND.get(entity)) {
+            if (entity.level.isClientSide && Vars.PREV_ON_GROUND.get(entity)) {
                entry.dispatchSoundAtEntity(entity, SoundTrigger.TAKEOFF);
             }
 
@@ -51,7 +51,7 @@ public class ModifierFlight extends Modifier {
                }
             }
 
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
                float f = entry.get(PowerProperty.SPEED) / 0.1F;
                if (hovering) {
                   f *= 0.2F;
@@ -65,7 +65,7 @@ public class ModifierFlight extends Modifier {
                   f *= 1.2F;
                }
 
-               entity.moveFlying(entity.moveStrafing, entity.moveForward, 0.075F * f);
+               entity.moveFlying(entity.xxa, entity.zza, 0.075F * f);
                f = 1.0F + (f - 1.0F) / 3.0F;
                if (FiskHeroes.proxy.getMovementInput().jump()) {
                   entity.motionY += (hovering ? 0.2F : 0.125F) * f - g;
@@ -75,7 +75,7 @@ public class ModifierFlight extends Modifier {
                   entity.motionY -= (hovering ? 0.125F : 0.075F) * f;
                }
             }
-         } else if (entity.worldObj.isRemote && entity.onGround && !Vars.PREV_ON_GROUND.get(entity)) {
+         } else if (entity.level.isClientSide && entity.onGround && !Vars.PREV_ON_GROUND.get(entity)) {
             entry.dispatchSoundAtEntity(entity, SoundTrigger.LAND);
          }
 

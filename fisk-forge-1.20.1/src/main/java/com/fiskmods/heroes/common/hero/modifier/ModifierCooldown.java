@@ -15,7 +15,7 @@ public class ModifierCooldown extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          Cooldown c = entry.get(PowerProperty.COOLDOWN);
          if (c.cooldown.hasResult() && c.toggle.hasResult()) {
@@ -30,14 +30,14 @@ public class ModifierCooldown extends Modifier {
                      entry.dispatchSoundAtEntity(entity, SoundTrigger.START);
                   }
 
-                  if ((f += 1.0F / c.duration) >= 1.0F && c.toggle.disable(entity) && entity.worldObj.isRemote) {
+                  if ((f += 1.0F / c.duration) >= 1.0F && c.toggle.disable(entity) && entity.level.isClientSide) {
                      entry.dispatchSoundAtEntity(entity, SoundTrigger.TIMEOUT);
                   }
-               } else if (!flag && f > 0.0F && (f -= 1.0F / c.duration * c.recovery) <= 0.0F && entity.worldObj.isRemote) {
+               } else if (!flag && f > 0.0F && (f -= 1.0F / c.duration * c.recovery) <= 0.0F && entity.level.isClientSide) {
                   entry.dispatchSoundAtEntity(entity, SoundTrigger.RECOVER);
                }
 
-               cooldown.set(entity, Mth.clamp_float(f, 0.0F, 1.0F));
+               cooldown.set(entity, Mth.clamp(f, 0.0F, 1.0F));
             }
          }
       }

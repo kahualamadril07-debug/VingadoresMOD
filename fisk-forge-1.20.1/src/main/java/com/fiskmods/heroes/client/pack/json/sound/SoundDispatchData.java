@@ -26,7 +26,7 @@ public class SoundDispatchData {
    }
 
    public SoundDispatchData(ByteBuf buf) {
-      this.trigger = SoundTrigger.values()[Mth.clamp_int(buf.readByte() & 255, 0, SoundTrigger.values().length - 1)];
+      this.trigger = SoundTrigger.values()[Mth.clamp(buf.readByte() & 255, 0, SoundTrigger.values().length - 1)];
       int i = buf.readByte();
       this.includeSender = (i & 1) == 1;
       this.target = DispatchTargetFormat.values()[i >> 4 & 15].fromBytes(buf);

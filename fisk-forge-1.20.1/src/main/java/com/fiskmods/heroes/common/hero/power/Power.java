@@ -26,7 +26,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.language.I18n;
 
 public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
-   public static final Comparator<Power> COMPARATOR = Comparator.comparing(Power::getLocalizedName).thenComparing(Power::getUnlocalizedName);
+   public static final Comparator<Power> COMPARATOR = Comparator.comparing(Power::getLocalizedName).thenComparing(Power::getDescriptionId);
    private final ImmutableMap<String, ModifierEntry> modifiers;
    private final ImmutableList<PowerHud> hudElements;
    private final ModifierEntry[] entries;
@@ -54,12 +54,12 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
       return this.name;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return this.unlocalizedName;
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    public Stream<PowerHud> getHudElements() {
@@ -95,7 +95,7 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
 
       while (var4.hasNext()) {
          ModifierEntry e = (ModifierEntry)var4.next();
-         e.modifier.onUpdate(entity, hero, e, phase, hero.isModifierEnabled(entity, e));
+         e.modifier.tick(entity, hero, e, phase, hero.isModifierEnabled(entity, e));
       }
    }
 
@@ -145,7 +145,7 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
                         if (modifier == null) {
                            HeroPackEngine.warnWithPath("Unknown Modifier '{}'", name);
                         } else if (in.peek() == JsonToken.BEGIN_OBJECT) {
-                           HeroPackEngine.getNavigator().push(name);
+                           HeroPackEngine.getNavigation().push(name);
                            Map<PowerProperty, Object> map = new HashMap<>();
                            in.beginObject();
 
@@ -155,9 +155,9 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
                                  if (prop == null) {
                                     HeroPackEngine.warnWithPath("Unknown PowerProperty '{}'", name);
                                  } else if (modifier.getProperties().containsKey(prop)) {
-                                    HeroPackEngine.getNavigator().push(name);
+                                    HeroPackEngine.getNavigation().push(name);
                                     Object value = prop.read(in);
-                                    HeroPackEngine.getNavigator().back();
+                                    HeroPackEngine.getNavigation().back();
                                     if (value != null) {
                                        map.put(prop, value);
                                        continue;
@@ -170,7 +170,7 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
 
                            modifiers.put(id, new ModifierEntry(modifier, id, map));
                            in.endObject();
-                           HeroPackEngine.getNavigator().back();
+                           HeroPackEngine.getNavigation().back();
                            continue;
                         }
                      }

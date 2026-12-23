@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.world.gen.feature;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenMoonshrooms extends Feature {
    private Block genBlock;
@@ -17,7 +17,7 @@ public class WorldGenMoonshrooms extends Feature {
          int x1 = x + rand.nextInt(8) - rand.nextInt(8);
          int y1 = y + rand.nextInt(4) - rand.nextInt(4);
          int z1 = z + rand.nextInt(8) - rand.nextInt(8);
-         if (world.isAirBlock(x1, y1, z1) && (!world.provider.hasNoSky || y1 < 255) && this.genBlock.canBlockStay(world, x1, y1, z1)) {
+         if (world.isEmptyBlock(x1, y1, z1) && (!world.provider.hasNoSky || y1 < 255) && this.genBlock.canSurvive(world, x1, y1, z1)) {
             world.setBlock(x1, y1, z1, this.genBlock, rand.nextInt(5), 2);
          }
       }

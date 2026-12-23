@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.render.equipment;
 
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import net.minecraftforge.fml.eventhandler.Cancelable;
-import net.minecraftforge.fml.eventhandler.Event;
+import net.minecraftforge.eventbus.api.Cancelable;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraft.world.entity.player.Player;
 
 @Cancelable

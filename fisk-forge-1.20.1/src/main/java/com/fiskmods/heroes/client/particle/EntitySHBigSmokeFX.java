@@ -17,9 +17,9 @@ public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
       this.particleScale = this.baseScale = 2.3F + this.rand.nextFloat();
       this.particleMaxAge = (int)(5.0F / (this.rand.nextFloat() * 0.8F + 0.2F)) + 4;
       this.noClip = false;
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
    }
 
    @Override
@@ -30,7 +30,7 @@ public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
    @Override
    public void renderParticle(Tessellator tessellator, float partialTicks, float f, float f1, float f2, float f3, float f4) {
       float f5 = (this.particleAge + partialTicks) / this.particleMaxAge;
-      int i = Mth.floor_float(f5 * 12.0F);
+      int i = Mth.floor(f5 * 12.0F);
       this.minU = i % 4 / 4.0F;
       this.maxU = this.minU + 0.26F;
       this.minV = i / 4 / 4.0F;
@@ -41,16 +41,16 @@ public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
       super.renderParticle(tessellator, partialTicks, f, f1, f2, f3, f4);
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
       this.motionY += 0.004F;
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.motionX *= 0.96;
       this.motionY *= 0.96;
       this.motionZ *= 0.96;

@@ -19,11 +19,11 @@ public class SuitMovementHandler {
       Vec3 pos = Vectors.centerOf(entity);
       Vec3 prev = this.lastPos.put(entity.getUniqueID(), pos);
       if (prev != null) {
-         Vars.MOVING.set(entity, pos.squareDistanceTo(prev) > 1.0E-6F);
+         Vars.MOVING.set(entity, pos.distanceToSqr(prev) > 1.0E-6F);
       }
    }
 
    public static Vec3 getLastPos(Entity entity) {
-      return FiskHeroes.proxy.getMovementHandler(entity.worldObj.isRemote).lastPos.get(entity.getUniqueID());
+      return FiskHeroes.proxy.getMovementHandler(entity.level.isClientSide).lastPos.get(entity.getUniqueID());
    }
 }

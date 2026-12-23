@@ -29,7 +29,7 @@ public class JSBlock {
          return EMPTY;
       }
 
-      Block block = world.getBlock(x, y, z);
+      Block block = world.getBlockState(x, y, z);
       return block != Blocks.air ? new JSBlock(world, block, x, y, z) : EMPTY;
    }
 
@@ -60,12 +60,12 @@ public class JSBlock {
 
    @Accessor.Desc("Gets the hardness of this block, i.e. a value representing how long it takes to be mined.")
    public float hardness() {
-      return this.block.getBlockHardness(this.world, this.x, this.y, this.z);
+      return this.block.defaultDestroyTime(this.world, this.x, this.y, this.z);
    }
 
    @Accessor.Desc("Checks if this block is solid, i.e. it can be collided with.")
    public boolean isSolid() {
-      return this.block.getCollisionBoundingBoxFromPool(this.world, this.x, this.y, this.z) != null;
+      return this.block.getCollisionShape(this.world, this.x, this.y, this.z) != null;
    }
 
    @Accessor.Desc("Gets this block in item form, as it would appear in an inventory.")
@@ -78,7 +78,7 @@ public class JSBlock {
       int meta = this.metadata();
       return JSItem.wrap(
          new ItemStack(
-            this.block.getItemDropped(meta, this.world.rand, 0),
+            this.block.getCloneItemStack(meta, this.world.rand, 0),
             this.block.quantityDropped(meta, 0, this.world.rand),
             this.block.damageDropped(meta)
          )

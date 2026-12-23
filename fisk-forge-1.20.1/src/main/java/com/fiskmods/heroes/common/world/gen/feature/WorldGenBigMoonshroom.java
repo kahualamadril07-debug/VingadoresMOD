@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenBigMoonshroom extends Feature {
    public WorldGenBigMoonshroom() {
@@ -24,7 +24,7 @@ public class WorldGenBigMoonshroom extends Feature {
             for (int x1 = x - r; x1 <= x + r && flag; x1++) {
                for (int z1 = z - r; z1 <= z + r && flag; z1++) {
                   if (y1 >= 0 && y1 < 256) {
-                     Block block = world.getBlock(x1, y1, z1);
+                     Block block = world.getBlockState(x1, y1, z1);
                      if (!block.isAir(world, x1, y1, z1) && !block.isLeaves(world, x1, y1, z1)) {
                         flag = false;
                      }
@@ -36,7 +36,7 @@ public class WorldGenBigMoonshroom extends Feature {
          }
 
          if (flag) {
-            Block soil = world.getBlock(x, y - 1, z);
+            Block soil = world.getBlockState(x, y - 1, z);
             if (soil == ModBlocks.lunarRock || soil == ModBlocks.compactedLunarSoil || soil == ModBlocks.lunarSoil) {
                int capStart = y + height - 1;
 
@@ -62,7 +62,7 @@ public class WorldGenBigMoonshroom extends Feature {
                            i++;
                         }
 
-                        if (i < 2 && world.getBlock(x1, y1, z1).canBeReplacedByLeaves(world, x1, y1, z1)) {
+                        if (i < 2 && world.getBlockState(x1, y1, z1).canBeReplacedByLeaves(world, x1, y1, z1)) {
                            this.setBlockAndNotifyAdequately(world, x1, y1, z1, ModBlocks.moonshroomCap, 0);
                         }
                      }
@@ -70,7 +70,7 @@ public class WorldGenBigMoonshroom extends Feature {
                }
 
                for (int i = 0; i < height; i++) {
-                  Block block = world.getBlock(x, y + i, z);
+                  Block block = world.getBlockState(x, y + i, z);
                   if (block.canBeReplacedByLeaves(world, x, y + i, z)) {
                      this.setBlockAndNotifyAdequately(world, x, y + i, z, ModBlocks.moonshroomStem, 0);
                   }

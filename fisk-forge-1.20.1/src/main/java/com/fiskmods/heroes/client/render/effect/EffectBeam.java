@@ -71,7 +71,7 @@ public enum EffectBeam implements Effect {
          float time = anchor.ticksExisted + partialTicks;
          double range = Vars.HEAT_VISION_LENGTH.interpolate(anchor);
          double yOffset = Vectors.getOffset(anchor);
-         float pitch = SHRenderHelper.interpolate(anchor.rotationPitch, anchor.prevRotationPitch);
+         float pitch = SHRenderHelper.interpolate(anchor.xRot, anchor.xRotO);
          float scale = Vars.SCALE.interpolate(anchor);
          ModelBiped biped = null;
          Matrix m = null;
@@ -98,7 +98,7 @@ public enum EffectBeam implements Effect {
                float var30;
                if (isFirstPerson) {
                   LocalPlayer player = (LocalPlayer)anchor;
-                  var30 = SHRenderHelper.interpolate(anchor.rotationYaw, anchor.prevRotationYaw);
+                  var30 = SHRenderHelper.interpolate(anchor.yRot, anchor.yRotO);
                   var30 -= (var30 - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
                } else if (!data.hasAnchor() && !data.isBodyAnchored()) {
                   var30 = headYaw;
@@ -166,14 +166,14 @@ public enum EffectBeam implements Effect {
                   src = Mocap.orient(anchor, biped, part == null ? anchorPart : part, offset, m, 0.0F, scale, isClientPlayer);
                } else {
                   src = Vec3.createVectorHelper(offset.x * scale, offset.y * scale, (offset.z + 4.0F) * scale);
-                  if (!isClientPlayer && anchor.isSneaking()) {
-                     src.yCoord -= 2.0F * scale;
+                  if (!isClientPlayer && anchor.isShiftKeyDown()) {
+                     src.y -= 2.0F * scale;
                   }
                }
 
                if (data.hasAnchor() || data.isBodyAnchored()) {
-                  dst.rotateAroundX(-((float)Math.toRadians(pitch)));
-                  dst.rotateAroundY((float)Math.toRadians(yaw - headYaw));
+                  dst.xRot(-((float)Math.toRadians(pitch)));
+                  dst.yRot((float)Math.toRadians(yaw - headYaw));
                }
             }
 
@@ -203,14 +203,14 @@ public enum EffectBeam implements Effect {
    }
 
    @Override
-   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
+   public void tick(Effect.Entry e, LivingEntity anchor) {
       if (this.data.interpolate(anchor) == 0.0F || !this.predicate.test(anchor)) {
          e.markForDeletion();
       }
    }
 
    private static boolean isUsingColdGun(LivingEntity e, HeroIteration h) {
-      return e.getHeldItem() != null && e.getHeldItem().getItem() == ModItems.coldGun;
+      return e.getMainHandItem() != null && e.getMainHandItem().getItem() == ModItems.coldGun;
    }
 
    static {

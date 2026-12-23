@@ -17,6 +17,6 @@ public class ScoreboardHelper {
    }
 
    public static boolean removeFromTeams(LivingEntity entity) {
-      return removeFromTeams(entity.worldObj, entity.getCommandSenderName());
+      return removeFromTeams(entity.level, entity.getName());
    }
 }

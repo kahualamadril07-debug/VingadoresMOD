@@ -44,14 +44,14 @@ public class CooldownContainer implements SaveHelper.ISerializableObject<Cooldow
    }
 
    @Override
-   public Tag writeToNBT() {
+   public Tag save() {
       ListTag nbttaglist = new ListTag();
 
       for (Entry<CooldownContainer.Cooldown, CooldownContainer.CooldownEntry> e : this.values.entrySet()) {
          CompoundTag tag = new CompoundTag();
-         tag.setString("K", e.getKey().name());
-         tag.setInteger("V", e.getValue().ticks);
-         nbttaglist.appendTag(tag);
+         tag.putString("K", e.getKey().name());
+         tag.putInt("V", e.getValue().ticks);
+         nbttaglist.add(tag);
       }
 
       return nbttaglist;
@@ -77,11 +77,11 @@ public class CooldownContainer implements SaveHelper.ISerializableObject<Cooldow
             if (nbttaglist.getTagType() == 10) {
                CooldownContainer cooldowns = new CooldownContainer();
 
-               for (int i = 0; i < nbttaglist.tagCount(); i++) {
+               for (int i = 0; i < nbttaglist.size(); i++) {
                   CompoundTag nbt = nbttaglist.getCompoundTagAt(i);
                   CooldownContainer.Cooldown key = CooldownContainer.Cooldown.find(nbt.getString("K"));
                   if (key != null) {
-                     cooldowns.values.put(key, new CooldownContainer.CooldownEntry(key, nbt.getInteger("V")));
+                     cooldowns.values.put(key, new CooldownContainer.CooldownEntry(key, nbt.getInt("V")));
                   }
                }
 

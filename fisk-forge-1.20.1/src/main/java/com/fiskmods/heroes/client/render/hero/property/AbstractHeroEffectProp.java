@@ -36,7 +36,7 @@ public abstract class AbstractHeroEffectProp<T extends HeroRenderProp> extends H
    }
 
    @Override
-   public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+   public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
       this.prop.load(manager);
    }
 }

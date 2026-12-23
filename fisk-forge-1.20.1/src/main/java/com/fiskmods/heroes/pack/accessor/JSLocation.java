@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.world.structure.StructureType;
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 @Accessor
 public class JSLocation {
@@ -15,17 +15,17 @@ public class JSLocation {
    private final int y;
    private final int z;
 
-   private JSLocation(Level worldObj, Biome biomeGen, int xCoord, int yCoord, int zCoord) {
-      this.world = worldObj;
+   private JSLocation(Level level, Biome biomeGen, int x, int y, int z) {
+      this.world = level;
       this.biome = biomeGen;
-      this.x = xCoord;
-      this.y = yCoord;
-      this.z = zCoord;
+      this.x = x;
+      this.y = y;
+      this.z = z;
    }
 
    public static JSLocation wrap(Level world, int x, int y, int z) {
       Biome biome;
-      return world != null && (biome = world.getBiomeGenForCoords(x, z)) != null ? new JSLocation(world, biome, x, y, z) : NULL;
+      return world != null && (biome = world.getBiome(x, z)) != null ? new JSLocation(world, biome, x, y, z) : NULL;
    }
 
    @Accessor.Desc("Gets the name of the biome in this location.")

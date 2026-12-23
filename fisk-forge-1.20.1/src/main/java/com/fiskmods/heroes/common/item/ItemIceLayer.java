@@ -21,15 +21,15 @@ public class ItemIceLayer extends BlockItem {
          return false;
       }
 
-      if (!player.canPlayerEdit(x, y, z, side, stack)) {
+      if (!player.mayBuild(x, y, z, side, stack)) {
          return false;
       }
 
-      Block block = world.getBlock(x, y, z);
+      Block block = world.getBlockState(x, y, z);
       if (block == ModBlocks.iceLayer) {
-         TileEntityIceLayer tile = (TileEntityIceLayer)world.getTileEntity(x, y, z);
-         if (tile != null && tile.thickness < 64 && world.checkNoEntityCollision(this.blockInstance.getCollisionBoundingBoxFromPool(world, x, y, z)) && !player.isSneaking()) {
-            world.playSoundEffect(
+         TileEntityIceLayer tile = (TileEntityIceLayer)world.getBlockEntity(x, y, z);
+         if (tile != null && tile.thickness < 64 && world.checkNoEntityCollision(this.blockInstance.getCollisionShape(world, x, y, z)) && !player.isShiftKeyDown()) {
+            world.playSound(
                x + 0.5F,
                y + 0.5F,
                z + 0.5F,
@@ -43,7 +43,7 @@ public class ItemIceLayer extends BlockItem {
          }
       }
 
-      if (block != Blocks.vine && block != Blocks.tallgrass && block != Blocks.deadbush && !block.isReplaceable(world, x, y, z)) {
+      if (block != Blocks.vine && block != Blocks.tallgrass && block != Blocks.deadbush && !block.canBeReplaced(world, x, y, z)) {
          if (side == 0) {
             y--;
          }
@@ -73,23 +73,23 @@ public class ItemIceLayer extends BlockItem {
          return false;
       }
 
-      if (!player.canPlayerEdit(x, y, z, side, stack)) {
+      if (!player.mayBuild(x, y, z, side, stack)) {
          return false;
       }
 
-      if (y == 255 && this.blockInstance.getMaterial().isSolid()) {
+      if (y == 255 && this.blockInstance.defaultBlockState().isSolid()) {
          return false;
       }
 
       if (world.canPlaceEntityOnSide(this.blockInstance, x, y, z, false, side, player, stack)) {
          int j1 = this.blockInstance.onBlockPlaced(world, x, y, z, side, hitX, hitY, hitZ, side);
          if (this.placeBlockAt(stack, player, world, x, y, z, side, hitX, hitY, hitZ, j1)) {
-            TileEntityIceLayer tile = (TileEntityIceLayer)world.getTileEntity(x, y, z);
+            TileEntityIceLayer tile = (TileEntityIceLayer)world.getBlockEntity(x, y, z);
             if (tile != null) {
                tile.thickness = 4;
             }
 
-            world.playSoundEffect(
+            world.playSound(
                x + 0.5F,
                y + 0.5F,
                z + 0.5F,
@@ -108,10 +108,10 @@ public class ItemIceLayer extends BlockItem {
 
    @SideOnly(Side.CLIENT)
    public boolean func_150936_a(Level world, int x, int y, int z, int side, Player player, ItemStack stack) {
-      Block block = world.getBlock(x, y, z);
+      Block block = world.getBlockState(x, y, z);
       int metadata = world.getBlockMetadata(x, y, z);
       if (block == ModBlocks.iceLayer) {
-         TileEntityIceLayer tile = (TileEntityIceLayer)world.getTileEntity(x, y, z);
+         TileEntityIceLayer tile = (TileEntityIceLayer)world.getBlockEntity(x, y, z);
          if (tile != null && tile.thickness < 64) {
             return true;
          }

@@ -27,9 +27,9 @@ public class InteractionCactusSummon extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return !player.isSneaking()
+      return !player.isShiftKeyDown()
          && Vars.AIMING.get(player)
-         && (info.type != InteractionType.RIGHT_CLICK_BLOCK || player.worldObj.getBlock(info.x, info.y, info.z) == Blocks.cactus);
+         && (info.type != InteractionType.RIGHT_CLICK_BLOCK || player.level.getBlockState(info.x, info.y, info.z) == Blocks.cactus);
    }
 
    @Override
@@ -45,34 +45,34 @@ public class InteractionCactusSummon extends InteractionBase {
          double range = e.get(PowerProperty.RANGE).floatValue();
          Vec3 src = Vectors.getOffsetCoords(sender, -0.3, -0.4, 0.6);
          Vec3 dst = Vectors.getOffsetCoords(sender, 0.0, 0.0, range);
-         MovingObjectPosition mop = sender.worldObj.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst));
+         MovingObjectPosition mop = sender.level.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst));
          if (mop != null && mop.typeOfHit == MovingObjectType.BLOCK) {
             dst = mop.hitVec;
             int x1 = mop.blockX;
             int y1 = mop.blockY;
             int z1 = mop.blockZ;
-            if (sender.worldObj.getBlock(x1, y1, z1) == Blocks.cactus) {
+            if (sender.level.getBlockState(x1, y1, z1) == Blocks.cactus) {
                if (side.isServer()) {
                   int start = y1;
                   int end = y1;
 
-                  while (sender.worldObj.getBlock(x1, start - 1, z1) == Blocks.cactus) {
+                  while (sender.level.getBlockState(x1, start - 1, z1) == Blocks.cactus) {
                      start--;
                   }
 
-                  while (sender.worldObj.getBlock(x1, end + 1, z1) == Blocks.cactus) {
+                  while (sender.level.getBlockState(x1, end + 1, z1) == Blocks.cactus) {
                      end++;
                   }
 
                   for (int i = end; i >= start; i--) {
-                     sender.worldObj.setBlockToAir(x1, i, z1);
+                     sender.level.removeBlock(x1, i, z1);
                   }
 
-                  EntityCactus entity = new EntityCactus(sender.worldObj);
-                  entity.setPosition(x1 + 0.5F, start, z1 + 0.5F);
+                  EntityCactus entity = new EntityCactus(sender.level);
+                  entity.setPos(x1 + 0.5F, start, z1 + 0.5F);
                   entity.setCactusSize(end - start + 1);
                   entity.setDonatorSummoned(RewardHelper.hasReward(sender));
-                  sender.worldObj.spawnEntityInWorld(entity);
+                  sender.level.addFreshEntity(entity);
                   e.dispatchSoundAtEntity(sender, SoundTrigger.RECRUIT);
                } else {
                   double distance = src.distanceTo(dst);
@@ -85,12 +85,12 @@ public class InteractionCactusSummon extends InteractionBase {
                      double d3 = Mth.sin(2.0F + (float)point) / range * distance;
 
                      for (int i = 0; i < 1.0 + d0 * 3.0; i++) {
-                        sender.worldObj
+                        sender.level
                            .spawnParticle(
                               "happyVillager",
-                              particleVec.xCoord + (d1 + Math.random() * 2.0 - 1.0) * d0,
-                              particleVec.yCoord + (d2 + Math.random() * 2.0 - 1.0) * d0,
-                              particleVec.zCoord + (d3 + Math.random() * 2.0 - 1.0) * d0,
+                              particleVec.x + (d1 + Math.random() * 2.0 - 1.0) * d0,
+                              particleVec.y + (d2 + Math.random() * 2.0 - 1.0) * d0,
+                              particleVec.z + (d3 + Math.random() * 2.0 - 1.0) * d0,
                               0.0,
                               0.0,
                               0.0

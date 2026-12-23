@@ -35,7 +35,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
       this.posX = x;
       this.posY = y;
       this.posZ = z;
-      BlockEntity tileentity = world.getTileEntity(x, y + 1, z);
+      BlockEntity tileentity = world.getBlockEntity(x, y + 1, z);
       if (tileentity instanceof TileEntityDisplayStandBase) {
          TileEntityDisplayStandBase tile = (TileEntityDisplayStandBase)tileentity;
          tile.addListener(this);
@@ -97,7 +97,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
          ((TileEntityContainer)this.input).removeListener(this);
       }
 
-      if (!this.worldObj.isRemote && this.input instanceof SimpleContainer) {
+      if (!this.level.isClientSide && this.input instanceof SimpleContainer) {
          for (int i = 0; i < this.input.getSizeInventory(); i++) {
             ItemStack stack = this.input.getStackInSlotOnClosing(i);
             if (stack != null) {
@@ -109,8 +109,8 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
 
    @Override
    public boolean canInteractWith(Player player) {
-      return this.worldObj.getBlock(this.posX, this.posY, this.posZ) == ModBlocks.suitIterator
-         && player.getDistanceSq(this.posX + 0.5, this.posY + 0.5, this.posZ + 0.5) <= 64.0;
+      return this.level.getBlockState(this.posX, this.posY, this.posZ) == ModBlocks.suitIterator
+         && player.distanceToSqr(this.posX + 0.5, this.posY + 0.5, this.posZ + 0.5) <= 64.0;
    }
 
    public ItemStack transferStackInSlot(Player player, int slotId) {

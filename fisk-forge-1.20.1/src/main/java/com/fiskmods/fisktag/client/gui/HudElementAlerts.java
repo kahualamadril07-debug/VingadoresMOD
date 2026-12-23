@@ -34,7 +34,7 @@ public class HudElementAlerts extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.alerts.removeIf(rec$ -> rec$.tick());
       }
@@ -98,7 +98,7 @@ public class HudElementAlerts extends HudElement {
          int alpha = Math.round(255.0F * t) & 0xFF;
          String top = I18n.format(this.topText, new Object[0]);
          String bottom = I18n.format(this.bottomText, new Object[0]);
-         float offset = Math.max(HudElementAlerts.this.mc.fontRendererObj.getStringWidth(top) * 1.5F, HudElementAlerts.this.mc.fontRendererObj.getStringWidth(bottom))
+         float offset = Math.max(HudElementAlerts.this.mc.font.getStringWidth(top) * 1.5F, HudElementAlerts.this.mc.font.getStringWidth(bottom))
                / 2.0F
             + 8.0F;
          float w = (85.0F + offset) * FiskMath.curve(t);
@@ -138,11 +138,11 @@ public class HudElementAlerts extends HudElement {
          GL11.glEnable(3553);
          if (alpha > 4) {
             GL11.glPushMatrix();
-            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.fontRendererObj, EnumChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
+            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.font, EnumChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
             GL11.glTranslatef(x, y - 12, 0.0F);
             GL11.glScalef(1.5F, 1.5F, 1.5F);
             HudElementAlerts.this.drawCenteredString(
-               HudElementAlerts.this.mc.fontRendererObj, I18n.format(this.topText, new Object[0]), 0, 0, this.color | alpha << 24
+               HudElementAlerts.this.mc.font, I18n.format(this.topText, new Object[0]), 0, 0, this.color | alpha << 24
             );
             GL11.glPopMatrix();
          }

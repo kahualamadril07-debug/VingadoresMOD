@@ -69,19 +69,19 @@ public class RenderWebRope extends Render {
             boolean isFirstPerson = this.renderManager.options.thirdPersonView == 0 && target == Minecraft.getMinecraft().thePlayer;
             Tessellator tessellator = Tessellator.instance;
             Vec3 src = Vectors.getPosition(entity, partialTicks).addVector(0.0, entity.height / 2.0F, 0.0);
-            double targetPosX = SHRenderHelper.interpolate(target.posX, target.prevPosX);
-            double targetPosY = SHRenderHelper.interpolate(target.posY, target.prevPosY);
-            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.prevPosZ);
+            double targetPosX = SHRenderHelper.interpolate(target.posX, target.xo);
+            double targetPosY = SHRenderHelper.interpolate(target.posY, target.yo);
+            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo);
             if (entity.hookedEntity != null) {
                Vec3 pos = Vectors.getPosition(entity.hookedEntity, partialTicks);
-               double dx = targetPosX - pos.xCoord;
-               double dz = targetPosZ - pos.zCoord;
+               double dx = targetPosX - pos.x;
+               double dz = targetPosZ - pos.z;
                Vec3 var46 = Vec3.createVectorHelper(0.0, 0.0, -(entity.hookedEntity.width + entity.width) / 3.0F);
-               var46.rotateAroundY(yawOffset = -((float)(Math.atan2(dz, dx) + (Math.PI / 2))));
+               var46.yRot(yawOffset = -((float)(Math.atan2(dz, dx) + (Math.PI / 2))));
                src = Vectors.add(var46, pos);
-               src.yCoord = src.yCoord + entity.hookedEntity.height / 2.0F;
+               src.y = src.y + entity.hookedEntity.height / 2.0F;
                if (entity.hookedEntity instanceof Player) {
-                  src.yCoord = src.yCoord + (Vectors.getOffset((Player)entity.hookedEntity) - Vars.SCALE.get(entity.hookedEntity) * 1.62F);
+                  src.y = src.y + (Vectors.getOffset((Player)entity.hookedEntity) - Vars.SCALE.get(entity.hookedEntity) * 1.62F);
                }
             }
 
@@ -89,9 +89,9 @@ public class RenderWebRope extends Render {
                if (isFirstPerson) {
                   LocalPlayer player = (LocalPlayer)shooter;
                   float f9 = shooter.getSwingProgress(partialTicks);
-                  float f10 = Mth.sin(Mth.sqrt_float(f9) * (float) Math.PI);
-                  float pitch = SHRenderHelper.interpolate(target.rotationPitch, target.prevRotationPitch);
-                  float yaw = SHRenderHelper.interpolate(target.rotationYaw, target.prevRotationYaw);
+                  float f10 = Mth.sin(Mth.sqrt(f9) * (float) Math.PI);
+                  float pitch = SHRenderHelper.interpolate(target.xRot, target.xRotO);
+                  float yaw = SHRenderHelper.interpolate(target.yRot, target.yRotO);
                   pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
                   yaw -= (yaw - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
                   Matrix m = new Matrix();
@@ -120,9 +120,9 @@ public class RenderWebRope extends Render {
                   float scale = Vars.SCALE.interpolate(shooter);
                   targetPosY += SHClientUtils.getDefaultEyeHeight(shooter, scale) - 0.21F * scale;
                   if (timer > 0.0F) {
-                     double dx = src.xCoord - targetPosX;
-                     double dy = src.yCoord - targetPosY;
-                     double dz = src.zCoord - targetPosZ;
+                     double dx = src.x - targetPosX;
+                     double dy = src.y - targetPosY;
+                     double dz = src.z - targetPosZ;
                      ModelHelper.rotateWebSwing(shooter, motion, m, dx, dy, dz, timer, partialTicks);
                   }
 
@@ -137,18 +137,18 @@ public class RenderWebRope extends Render {
                   p.scale(scale);
                   m.transform(p);
                   Vec3 v = Vec3.createVectorHelper(p.x, p.y, p.z);
-                  if (shooter.isSneaking() && !FiskHeroes.proxy.isClientPlayer(shooter)) {
-                     v.yCoord -= 2.0F * scale;
+                  if (shooter.isShiftKeyDown() && !FiskHeroes.proxy.isClientPlayer(shooter)) {
+                     v.y -= 2.0F * scale;
                   }
 
                   float yaw = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset);
-                  v.rotateAroundY(-((float)Math.toRadians(yaw)));
-                  targetPosX += v.xCoord;
-                  targetPosY += v.yCoord - 1.41F * scale * 16.0F;
-                  targetPosZ += v.zCoord;
+                  v.yRot(-((float)Math.toRadians(yaw)));
+                  targetPosX += v.x;
+                  targetPosY += v.y - 1.41F * scale * 16.0F;
+                  targetPosZ += v.z;
                }
             } else {
-               targetPosY = SHRenderHelper.interpolate(target.posY, target.prevPosY) + target.height / 2.0F;
+               targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
             }
 
             if (entity.isDetached()) {
@@ -163,11 +163,11 @@ public class RenderWebRope extends Render {
                targetPosZ = SHRenderHelper.interpolate(entity.endZ, entity.prevEndZ);
             }
 
-            x = src.xCoord - RenderManager.renderPosX;
-            y = src.yCoord - RenderManager.renderPosY;
-            z = src.zCoord - RenderManager.renderPosZ;
+            x = src.x - RenderManager.renderPosX;
+            y = src.y - RenderManager.renderPosY;
+            z = src.z - RenderManager.renderPosZ;
             GL11.glPushMatrix();
-            GL11.glTranslatef((float)(x - src.xCoord), (float)(y - src.yCoord), (float)(z - src.zCoord));
+            GL11.glTranslatef((float)(x - src.x), (float)(y - src.y), (float)(z - src.z));
             renderRope(entity, ropeTexture, src, Vec3.createVectorHelper(targetPosX, targetPosY, targetPosZ), alpha);
             GL11.glPopMatrix();
          }
@@ -242,24 +242,24 @@ public class RenderWebRope extends Render {
       float tension = 1.0F - SHRenderHelper.interpolate(entity.tension, entity.prevTension);
       int segments = tension <= 0.001 ? 1 : 24;
       Vec3 mid;
-      if (src.yCoord > dst.yCoord) {
-         mid = Vec3.createVectorHelper(src.xCoord, FiskMath.lerp(src.yCoord, dst.yCoord, tension * 2.0F), src.zCoord);
+      if (src.y > dst.y) {
+         mid = Vec3.createVectorHelper(src.x, FiskMath.lerp(src.y, dst.y, tension * 2.0F), src.z);
       } else {
-         mid = Vec3.createVectorHelper(dst.xCoord, FiskMath.lerp(dst.yCoord, src.yCoord, tension * 2.0F), dst.zCoord);
+         mid = Vec3.createVectorHelper(dst.x, FiskMath.lerp(dst.y, src.y, tension * 2.0F), dst.z);
       }
 
       if (RenderManager.debugBoundingBox) {
          GL11.glDisable(3553);
          tessellator.startDrawing(3);
          tessellator.setColorOpaque_I(16711680);
-         tessellator.addVertex(src.xCoord, src.yCoord, src.zCoord);
-         tessellator.addVertex(mid.xCoord, mid.yCoord, mid.zCoord);
-         tessellator.addVertex(dst.xCoord, dst.yCoord, dst.zCoord);
+         tessellator.addVertex(src.x, src.y, src.z);
+         tessellator.addVertex(mid.x, mid.y, mid.z);
+         tessellator.addVertex(dst.x, dst.y, dst.z);
          tessellator.draw();
          tessellator.startDrawing(3);
          tessellator.setColorOpaque_I(16776960);
-         tessellator.addVertex(src.xCoord, src.yCoord, src.zCoord);
-         tessellator.addVertex(dst.xCoord, dst.yCoord, dst.zCoord);
+         tessellator.addVertex(src.x, src.y, src.z);
+         tessellator.addVertex(dst.x, dst.y, dst.z);
          tessellator.draw();
          GL11.glEnable(3553);
       }
@@ -283,7 +283,7 @@ public class RenderWebRope extends Render {
          double d = v0.distanceTo(v1);
          float maxV = (float)(minV + d * 2.0 / s);
          GL11.glPushMatrix();
-         GL11.glTranslatef((float)v0.xCoord, (float)v0.yCoord, (float)v0.zCoord);
+         GL11.glTranslatef((float)v0.x, (float)v0.y, (float)v0.z);
          SHRenderHelper.faceVec(v0, v1);
          tessellator.startDrawingQuads();
          tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, alpha);

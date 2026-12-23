@@ -49,8 +49,8 @@ public class JSNBTList {
    }
 
    @Accessor.Desc("Gets the number of tags contained within this list.")
-   public int tagCount() {
-      return this.list.tagCount();
+   public int size() {
+      return this.list.size();
    }
 
    @Accessor.ParamNames("index")
@@ -58,7 +58,7 @@ public class JSNBTList {
    @Accessor.Desc(
       "Gets the (JSNBT) value of the sub-tag at the specified index, or a new empty NBT list if no such tag exists at that index. Validates that the tag type of this list is JSNBT."
    )
-   public JSNBT getCompoundTag(int index) {
+   public JSNBT getCompound(int index) {
       return JSNBT.wrap(this.list.getCompoundTagAt(index));
    }
 

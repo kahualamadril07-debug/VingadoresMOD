@@ -55,11 +55,11 @@ public class HudElementScoreEvent extends HudElement {
          GL11.glTranslatef(-40.0F, 0.0F, 0.0F);
          String s = (this.pointTotal < 0 ? "" : "+") + SHFormatHelper.formatNumber(this.pointTotal);
          int c = this.pointTotal < 0 ? 13828127 : 16767052;
-         this.drawString(this.mc.fontRendererObj, s, -this.mc.fontRendererObj.getStringWidth(s), 0, c | transparency << 24);
+         this.drawString(this.mc.font, s, -this.mc.font.getStringWidth(s), 0, c | transparency << 24);
          scale = 0.75F;
          GL11.glScalef(scale, scale, scale);
          float offset = 0.0F;
-         int h = this.mc.fontRendererObj.FONT_HEIGHT;
+         int h = this.mc.font.FONT_HEIGHT;
 
          for (int i = this.alerts.size() - 1; i >= 0; i--) {
             HudElementScoreEvent.PointAlert alert = this.alerts.get(i);
@@ -68,7 +68,7 @@ public class HudElementScoreEvent extends HudElement {
             if (tr > 4) {
                c = alert.event.amount < 0 ? 13828127 : 16777215;
                s = alert.event.getLocalizedName();
-               this.drawString(this.mc.fontRendererObj, s, 6, 1, c | tr << 24);
+               this.drawString(this.mc.font, s, 6, 1, c | tr << 24);
                GL11.glTranslatef(0.0F, this.ticks > 0 && this.timer < 1.0F ? h : h * t1, 0.0F);
             }
          }
@@ -82,7 +82,7 @@ public class HudElementScoreEvent extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.prevTimer = this.timer;
 

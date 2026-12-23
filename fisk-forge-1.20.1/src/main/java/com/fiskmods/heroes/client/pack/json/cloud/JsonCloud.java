@@ -38,7 +38,7 @@ public class JsonCloud implements IJsonObject<JsonCloud> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.color == null) {
          throw new IOException("Particle cloud can't have no aspects!");
       }

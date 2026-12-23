@@ -51,10 +51,10 @@ public class Mocap {
       int id = Vars.WEB_ROPE_ID.get(entity);
       Entity rope;
       float t;
-      if (id > -1 && (t = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.worldObj.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = FiskMath.lerp(rope.prevPosX, rope.posX, partialTicks) - anchorX;
-         double dy = FiskMath.lerp(rope.prevPosY, rope.posY, partialTicks) + rope.height / 2.0F - anchorY;
-         double dz = FiskMath.lerp(rope.prevPosZ, rope.posZ, partialTicks) - anchorZ;
+      if (id > -1 && (t = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.level.getEntityByID(id)) instanceof EntityWebRope) {
+         double dx = FiskMath.lerp(rope.xo, rope.posX, partialTicks) - anchorX;
+         double dy = FiskMath.lerp(rope.yo, rope.posY, partialTicks) + rope.height / 2.0F - anchorY;
+         double dz = FiskMath.lerp(rope.zo, rope.posZ, partialTicks) - anchorZ;
          ModelHelper.rotateWebSwing(entity, motion, m, dx, dy, dz, t, partialTicks);
       }
 
@@ -76,13 +76,13 @@ public class Mocap {
       m.transform(p);
       m.pop();
       Vec3 v = Vec3.createVectorHelper(p.x, p.y, p.z);
-      v.yCoord = v.yCoord - 1.41F * entity.height / 1.8F;
-      if (!isClientPlayer && entity.isSneaking()) {
-         v.yCoord -= 2.0F * scale;
+      v.y = v.y - 1.41F * entity.height / 1.8F;
+      if (!isClientPlayer && entity.isShiftKeyDown()) {
+         v.y -= 2.0F * scale;
       }
 
       if (yawOffset != 0.0F) {
-         v.rotateAroundY(-((float)Math.toRadians(yawOffset)));
+         v.yRot(-((float)Math.toRadians(yawOffset)));
       }
 
       return v;

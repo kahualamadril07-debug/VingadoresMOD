@@ -16,7 +16,7 @@ public interface IDualOptionalItem extends IDualItem {
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setBoolean("Dual", true);
+      stack.getTagCompound().putBoolean("Dual", true);
       return stack;
    }
 

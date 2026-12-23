@@ -76,7 +76,7 @@ public class RenderPropTrail extends HeroRenderProp {
       }
 
       @Override
-      public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+      public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
          super.load(json, manager, textureManager);
          if (this.prop.trailHolder != null) {
             HolderAccess.load(this.prop.trailHolder, manager);

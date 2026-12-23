@@ -174,7 +174,7 @@ public class SHReflection {
       rotateCorpseMethod.invoke(instance, entity, f, f1, f2);
    }
 
-   public static void setSize(Entity instance, float f, float f1) {
+   public static void refreshDimensions(Entity instance, float f, float f1) {
       setSizeMethod.invoke(instance, f, f1);
    }
 

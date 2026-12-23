@@ -25,7 +25,7 @@ public class ItemMiniSuit extends ItemFlashRing {
          if (hero != null) {
             setContainedArmor(stack, hero.getDefault().createArmorStacks());
          }
-      } else if (stack.getTagCompound().hasKey("Suit", 8)) {
+      } else if (stack.getTagCompound().contains("Suit", 8)) {
          HeroIteration iter = HeroIteration.lookup(stack.getTagCompound().getString("Suit"));
          if (iter != null) {
             setContainedArmor(stack, iter.createArmorStacks());
@@ -36,7 +36,7 @@ public class ItemMiniSuit extends ItemFlashRing {
 
       ItemStack[] armorFromNBT = getArmorFromNBT(stack);
       if (armorFromNBT != null) {
-         player.setCurrentItemOrArmor(0, null);
+         player.setItemSlot(0, null);
 
          for (int i = 0; i < 4; i++) {
             this.swapArmor(player, armorFromNBT[i], 3 - i);

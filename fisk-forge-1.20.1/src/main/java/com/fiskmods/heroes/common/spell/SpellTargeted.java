@@ -21,7 +21,7 @@ public abstract class SpellTargeted extends Spell {
 
    @Override
    public void onTrigger(LivingEntity caster) {
-      if (!caster.worldObj.isRemote) {
+      if (!caster.level.isClientSide) {
          if (this.target == null) {
             this.collectTarget(caster);
          }

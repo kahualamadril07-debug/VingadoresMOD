@@ -40,7 +40,7 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
             Vars.PLAYER_ANIMATION.get(entity).add(Animation.WALL_CRAWL, 6);
          }
 
-         if (entity.worldObj.isRemote && entity instanceof LivingEntity && s != 1 != this.enabled) {
+         if (entity.level.isClientSide && entity instanceof LivingEntity && s != 1 != this.enabled) {
             SHHelper.dispatchSound((LivingEntity)entity, this.enabled ? SoundTrigger.DISMOUNT : SoundTrigger.MOUNT, Modifier.WALL_CRAWLING);
          }
 
@@ -52,7 +52,7 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
       }
    }
 
-   public void onUpdate(Entity entity) {
+   public void tick(Entity entity) {
       this.prevTimer = this.timer;
       this.prevCeilTimer = this.ceilTimer;
       this.prevInvertTimer = this.invertTimer;
@@ -75,10 +75,10 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
    }
 
    @Override
-   public Tag writeToNBT() {
+   public Tag save() {
       CompoundTag nbt = new CompoundTag();
-      nbt.setByte("Side", (byte)this.side);
-      nbt.setBoolean("Inverted", this.inverted);
+      nbt.putByte("Side", (byte)this.side);
+      nbt.putBoolean("Inverted", this.inverted);
       return nbt;
    }
 

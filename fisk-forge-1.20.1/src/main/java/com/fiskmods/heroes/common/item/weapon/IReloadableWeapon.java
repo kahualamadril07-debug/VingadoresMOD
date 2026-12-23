@@ -37,7 +37,7 @@ public interface IReloadableWeapon {
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setShort("Ammo", (short)ammo);
+      stack.getTagCompound().putShort("Ammo", (short)ammo);
       return stack;
    }
 }

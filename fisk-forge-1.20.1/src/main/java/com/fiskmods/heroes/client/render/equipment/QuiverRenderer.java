@@ -32,7 +32,7 @@ public enum QuiverRenderer implements EquipmentRenderer {
    }
 
    public boolean test(Player player, HeroIteration iter) {
-      ItemStack stack = player.getHeldItem();
+      ItemStack stack = player.getMainHandItem();
       return QuiverHelper.hasQuiver(player) && (stack == null || stack.getItem() != ModItems.quiver || player instanceof EntityDisplayStandBaseClient);
    }
 

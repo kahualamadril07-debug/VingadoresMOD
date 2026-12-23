@@ -14,7 +14,7 @@ public class ItemTreadmill extends BlockItem {
    }
 
    public boolean onItemUse(ItemStack stack, Player player, Level world, int x, int y, int z, int side, float f, float f1, float f2) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          return true;
       }
 
@@ -23,7 +23,7 @@ public class ItemTreadmill extends BlockItem {
       }
 
       y++;
-      int i1 = Mth.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+      int i1 = Mth.floor(player.yRot * 4.0F / 360.0F + 0.5) & 3;
       byte b0 = 0;
       byte b1 = 0;
       if (i1 == 0) {
@@ -42,16 +42,16 @@ public class ItemTreadmill extends BlockItem {
          b0 = 1;
       }
 
-      if (!player.canPlayerEdit(x, y, z, side, stack) || !player.canPlayerEdit(x + b0, y, z + b1, side, stack)) {
+      if (!player.mayBuild(x, y, z, side, stack) || !player.mayBuild(x + b0, y, z + b1, side, stack)) {
          return false;
       }
 
-      if (world.isAirBlock(x, y, z)
-         && world.isAirBlock(x + b0, y, z + b1)
+      if (world.isEmptyBlock(x, y, z)
+         && world.isEmptyBlock(x + b0, y, z + b1)
          && Level.doesBlockHaveSolidTopSurface(world, x, y - 1, z)
          && Level.doesBlockHaveSolidTopSurface(world, x + b0, y - 1, z + b1)) {
          world.setBlock(x, y, z, ModBlocks.treadmill, i1, 3);
-         if (world.getBlock(x, y, z) == ModBlocks.treadmill) {
+         if (world.getBlockState(x, y, z) == ModBlocks.treadmill) {
             world.setBlock(x + b0, y, z + b1, ModBlocks.treadmill, i1 + 8, 3);
          }
 

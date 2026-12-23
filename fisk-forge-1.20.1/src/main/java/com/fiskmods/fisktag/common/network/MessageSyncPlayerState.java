@@ -16,7 +16,7 @@ public class MessageSyncPlayerState extends AbstractMessage<MessageSyncPlayerSta
    }
 
    public MessageSyncPlayerState(Player player, FTPlayerData.PlayerState state) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.state = state;
    }
 

@@ -24,7 +24,7 @@ public class ModifierProjectileImmunity extends Modifier {
          return true;
       }
 
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          entry.dispatchSoundAtEntity(entity, SoundTrigger.DEFLECT);
       }
 

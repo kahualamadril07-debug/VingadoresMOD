@@ -39,7 +39,7 @@ public class HudElementTutorial extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused() && FTHelper.isFiskTagActive(this.mc.theWorld)) {
          this.handler.tick();
       }

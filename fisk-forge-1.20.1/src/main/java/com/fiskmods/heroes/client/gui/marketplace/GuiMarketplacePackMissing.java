@@ -43,12 +43,12 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       this(parent, exceptions, false);
    }
 
-   public void initGui() {
+   public void init() {
       HeroPackMarketplaceException.MissingInfo info = this.exceptions.get(0);
-      this.text1 = this.fontRendererObj
+      this.text1 = this.font
          .listFormattedStringToWidth(I18n.format("gui.heropacks.marketplace.error.missing.line1", new Object[0]), this.width - 50);
       if (info.reason != null) {
-         this.text2 = this.fontRendererObj.listFormattedStringToWidth(info.reason, this.width - 50);
+         this.text2 = this.font.listFormattedStringToWidth(info.reason, this.width - 50);
          this.line2 = I18n.format("gui.heropacks.marketplace.error.missing.line2.reason", new Object[0]);
          this.buttonList
             .add(
@@ -122,7 +122,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       }
    }
 
-   public void updateScreen() {
+   public void tick() {
       if (this.loading != null && this.loading.isDone()) {
          this.proceed();
       }
@@ -152,7 +152,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       }
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
    }
 
    protected void mouseClicked(int mouseX, int mouseY, int button) {
@@ -161,24 +161,24 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.loading != null && !this.loading.isDone()) {
          mouseY = Integer.MIN_VALUE;
          mouseX = Integer.MIN_VALUE;
       }
 
-      this.drawDefaultBackground();
+      this.renderBackground();
       int y = this.height / 2 - 50;
       if (this.text1 != null) {
          for (String s : this.text1) {
-            this.drawCenteredString(this.fontRendererObj, s, this.width / 2, y, 11184810);
-            y += this.fontRendererObj.FONT_HEIGHT;
+            this.drawCenteredString(this.font, s, this.width / 2, y, 11184810);
+            y += this.font.FONT_HEIGHT;
          }
       }
 
       HeroPackMarketplaceException.MissingInfo info = this.exceptions.get(0);
       this.drawCenteredString(
-         this.fontRendererObj,
+         this.font,
          String.format(
             "%s (%s)", EnumChatFormatting.GOLD + info.domain + EnumChatFormatting.GRAY, EnumChatFormatting.YELLOW + info.version + EnumChatFormatting.GRAY
          ),
@@ -186,18 +186,18 @@ public class GuiMarketplacePackMissing extends GuiScreen {
          y + 10,
          -1
       );
-      y += this.fontRendererObj.FONT_HEIGHT * 4;
-      this.drawCenteredString(this.fontRendererObj, this.line2, this.width / 2, y, -1);
+      y += this.font.FONT_HEIGHT * 4;
+      this.drawCenteredString(this.font, this.line2, this.width / 2, y, -1);
       if (this.text2 != null) {
-         y += this.fontRendererObj.FONT_HEIGHT * 2;
+         y += this.font.FONT_HEIGHT * 2;
 
          for (String s : this.text2) {
-            this.drawCenteredString(this.fontRendererObj, EnumChatFormatting.RED + s, this.width / 2, y, -1);
-            y += this.fontRendererObj.FONT_HEIGHT;
+            this.drawCenteredString(this.font, EnumChatFormatting.RED + s, this.width / 2, y, -1);
+            y += this.font.FONT_HEIGHT;
          }
       }
 
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
       if (this.loading != null && !this.loading.isDone()) {
          SHRenderHooks.drawLoadingSquares(0.0F, 0.0F, this.width, this.height, this.zLevel);
       }

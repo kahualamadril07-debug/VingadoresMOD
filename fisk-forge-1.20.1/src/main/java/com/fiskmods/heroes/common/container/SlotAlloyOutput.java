@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.recipe.AlloyRecipes;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;
@@ -41,15 +41,15 @@ public class SlotAlloyOutput extends Slot {
    }
 
    protected void onCrafting(ItemStack stack) {
-      stack.onCrafting(this.player.worldObj, this.player, this.removeCount);
-      if (!this.player.worldObj.isRemote) {
+      stack.onCrafting(this.player.level, this.player, this.removeCount);
+      if (!this.player.level.isClientSide) {
          int i = this.removeCount;
          float f = AlloyRecipes.INSTANCE.getSmeltingExperience(stack);
          if (f == 0.0F) {
             i = 0;
          } else if (f < 1.0F) {
-            int j = Mth.floor_float(i * f);
-            if (j < Mth.ceiling_float_int(i * f) && Math.random() < i * f - j) {
+            int j = Mth.floor(i * f);
+            if (j < Mth.ceil(i * f) && Math.random() < i * f - j) {
                j++;
             }
 
@@ -60,9 +60,9 @@ public class SlotAlloyOutput extends Slot {
             int k = ExperienceOrb.getXPSplit(i);
             i -= k;
             this.player
-               .worldObj
-               .spawnEntityInWorld(
-                  new ExperienceOrb(this.player.worldObj, this.player.posX, this.player.posY + 0.5, this.player.posZ + 0.5, k)
+               .level
+               .addFreshEntity(
+                  new ExperienceOrb(this.player.level, this.player.posX, this.player.posY + 0.5, this.player.posZ + 0.5, k)
                );
          }
       }

@@ -79,9 +79,9 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
 
    public CompoundTag getDataForWriting(SaveHandler handler, LevelData info) {
       CompoundTag tag = new CompoundTag();
-      LegacyHeroManager.INSTANCE.writeToNBT(tag);
-      TickrateHandler.INSTANCE.writeToNBT(tag);
-      RuleHandler.INSTANCE.writeToNBT(tag);
+      LegacyHeroManager.INSTANCE.save(tag);
+      TickrateHandler.INSTANCE.save(tag);
+      RuleHandler.INSTANCE.save(tag);
       return tag;
    }
 

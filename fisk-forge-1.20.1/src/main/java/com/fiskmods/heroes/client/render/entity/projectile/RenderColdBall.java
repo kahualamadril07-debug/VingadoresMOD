@@ -21,8 +21,8 @@ public class RenderColdBall extends Render {
    public void doRender(EntityColdBall entity, double x, double y, double z, float f, float partialTicks) {
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y, (float)z);
-      GL11.glRotatef(entity.prevRotationYaw + (entity.rotationYaw - entity.prevRotationYaw) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(entity.xRotO + (entity.xRot - entity.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
       render(0.25F, entity.ticksExisted + partialTicks);
       GL11.glPopMatrix();
    }

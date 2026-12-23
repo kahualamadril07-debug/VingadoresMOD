@@ -21,7 +21,7 @@ public class KeyPressMiniaturizeSuit extends KeyPressBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null;
+      return player.getMainHandItem() == null;
    }
 
    @SideOnly(Side.CLIENT)
@@ -35,13 +35,13 @@ public class KeyPressMiniaturizeSuit extends KeyPressBase {
       if (side.isServer()) {
          ItemStack stack = new ItemStack(ModItems.miniSuit);
          stack.setTagCompound(new CompoundTag());
-         ItemFlashRing.setContainedArmor(stack, sender.getEquipmentInSlot(4), sender.getEquipmentInSlot(3), sender.getEquipmentInSlot(2), sender.getEquipmentInSlot(1));
+         ItemFlashRing.setContainedArmor(stack, sender.getItemBySlot(4), sender.getItemBySlot(3), sender.getItemBySlot(2), sender.getItemBySlot(1));
 
          for (int i = 0; i < sender.inventory.armorInventory.length; i++) {
-            sender.setCurrentItemOrArmor(i + 1, null);
+            sender.setItemSlot(i + 1, null);
          }
 
-         sender.setCurrentItemOrArmor(0, stack);
+         sender.setItemSlot(0, stack);
       }
    }
 

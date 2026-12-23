@@ -41,22 +41,22 @@ public class SchematicAgent {
    }
 
    public void addTileEntity(BlockEntity tile) {
-      this.world.getChunkFromBlockCoords(tile.xCoord, tile.zCoord).addTileEntity(tile);
+      this.world.getChunkAt(tile.x, tile.z).addTileEntity(tile);
    }
 
    public void addTileEntityFromTag(CompoundTag tag) {
       BlockEntity tile = BlockEntity.createAndLoadEntity(tag);
       if (tile != null) {
-         tile.xCoord = tile.xCoord + this.x;
-         tile.yCoord = tile.yCoord + this.y;
-         tile.zCoord = tile.zCoord + this.z;
+         tile.x = tile.x + this.x;
+         tile.y = tile.y + this.y;
+         tile.z = tile.z + this.z;
          tile.validate();
-         this.world.setTileEntity(tile.xCoord, tile.yCoord, tile.zCoord, tile);
+         this.world.setBlockEntity(tile.x, tile.y, tile.z, tile);
       }
    }
 
-   public Block getBlock(int x, int y, int z) {
-      return this.world.getBlock(this.x + x, this.y + y, this.z + z);
+   public Block getBlockState(int x, int y, int z) {
+      return this.world.getBlockState(this.x + x, this.y + y, this.z + z);
    }
 
    public int getBlockMetadata(int x, int y, int z) {

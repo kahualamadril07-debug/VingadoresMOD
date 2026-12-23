@@ -4,12 +4,12 @@ import java.awt.Point;
 import java.util.Objects;
 
 public class Point2f {
-   public float xCoord;
-   public float yCoord;
+   public float x;
+   public float y;
 
    public Point2f(float x, float y) {
-      this.xCoord = x;
-      this.yCoord = y;
+      this.x = x;
+      this.y = y;
    }
 
    public Point2f() {
@@ -22,60 +22,60 @@ public class Point2f {
 
    public Point2f normalize() {
       float l = this.length();
-      return l < 1.0E-4F ? new Point2f() : new Point2f(this.xCoord / l, this.yCoord / l);
+      return l < 1.0E-4F ? new Point2f() : new Point2f(this.x / l, this.y / l);
    }
 
-   public double dotProduct(Point2f p) {
-      return this.xCoord * p.xCoord + this.yCoord * p.yCoord;
+   public double dot(Point2f p) {
+      return this.x * p.x + this.y * p.y;
    }
 
    public Point2f add(float x, float y) {
-      return new Point2f(this.xCoord + x, this.yCoord + y);
+      return new Point2f(this.x + x, this.y + y);
    }
 
-   public float squareDistanceTo(float x, float y) {
-      x -= this.xCoord;
-      y -= this.yCoord;
+   public float distanceToSqr(float x, float y) {
+      x -= this.x;
+      y -= this.y;
       return x * x + y * y;
    }
 
-   public float squareDistanceTo(Point2f p) {
-      return this.squareDistanceTo(p.xCoord, p.yCoord);
+   public float distanceToSqr(Point2f p) {
+      return this.distanceToSqr(p.x, p.y);
    }
 
    public float distanceTo(Point2f p) {
-      return (float)Math.sqrt(this.squareDistanceTo(p));
+      return (float)Math.sqrt(this.distanceToSqr(p));
    }
 
    public float length() {
-      return (float)Math.sqrt(this.xCoord * this.xCoord + this.yCoord * this.yCoord);
+      return (float)Math.sqrt(this.x * this.x + this.y * this.y);
    }
 
    public Point2f getIntermediateWithXValue(Point2f p, float x) {
-      float dx = p.xCoord - this.xCoord;
+      float dx = p.x - this.x;
       if (dx * dx < 1.0E-7F) {
          return null;
       }
 
-      float f = (x - this.xCoord) / dx;
-      float dy = p.yCoord - this.yCoord;
-      return f >= 0.0F && f <= 1.0F ? new Point2f(this.xCoord + dx * f, this.yCoord + dy * f) : null;
+      float f = (x - this.x) / dx;
+      float dy = p.y - this.y;
+      return f >= 0.0F && f <= 1.0F ? new Point2f(this.x + dx * f, this.y + dy * f) : null;
    }
 
    public Point2f getIntermediateWithYValue(Point2f p, float y) {
-      float dy = p.yCoord - this.yCoord;
+      float dy = p.y - this.y;
       if (dy * dy < 1.0E-7F) {
          return null;
       }
 
-      float f = (y - this.yCoord) / dy;
-      float dx = p.xCoord - this.xCoord;
-      return f >= 0.0F && f <= 1.0F ? new Point2f(this.xCoord + dx * f, this.yCoord + dy * f) : null;
+      float f = (y - this.y) / dy;
+      float dx = p.x - this.x;
+      return f >= 0.0F && f <= 1.0F ? new Point2f(this.x + dx * f, this.y + dy * f) : null;
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(this.xCoord, this.yCoord);
+      return Objects.hash(this.x, this.y);
    }
 
    @Override
@@ -89,11 +89,11 @@ public class Point2f {
       }
 
       Point2f other = (Point2f)obj;
-      return Float.floatToIntBits(this.xCoord) == Float.floatToIntBits(other.xCoord) && Float.floatToIntBits(this.yCoord) == Float.floatToIntBits(other.yCoord);
+      return Float.floatToIntBits(this.x) == Float.floatToIntBits(other.x) && Float.floatToIntBits(this.y) == Float.floatToIntBits(other.y);
    }
 
    @Override
    public String toString() {
-      return "(" + this.xCoord + ", " + this.yCoord + ")";
+      return "(" + this.x + ", " + this.y + ")";
    }
 }

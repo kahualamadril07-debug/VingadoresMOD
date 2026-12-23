@@ -62,11 +62,11 @@ public class HeroTracker {
    }
 
    public static Hero getHeroFromArmor(LivingEntity entity, int slot) {
-      return getHeroFromArmor(entity.getEquipmentInSlot(slot + 1));
+      return getHeroFromArmor(entity.getItemBySlot(slot + 1));
    }
 
    public static HeroIteration getHeroIterFromArmor(LivingEntity entity, int slot) {
-      return getHeroIterFromArmor(entity.getEquipmentInSlot(slot + 1));
+      return getHeroIterFromArmor(entity.getItemBySlot(slot + 1));
    }
 
    public static HeroIteration getHeroIterFromArmor(ItemStack stack) {
@@ -94,7 +94,7 @@ public class HeroTracker {
    }
 
    public static ItemStack getHeroCore(LivingEntity entity, Hero hero) {
-      return entity.getEquipmentInSlot(4 - hero.getCorePieceOfSet());
+      return entity.getItemBySlot(4 - hero.getCorePieceOfSet());
    }
 
    public static ItemStack getHeroCore(LivingEntity entity) {

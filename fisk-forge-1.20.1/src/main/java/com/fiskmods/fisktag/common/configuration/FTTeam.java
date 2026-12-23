@@ -15,12 +15,12 @@ public class FTTeam {
       this.color = color;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return this.unlocalizedName;
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    public int getUIColor() {

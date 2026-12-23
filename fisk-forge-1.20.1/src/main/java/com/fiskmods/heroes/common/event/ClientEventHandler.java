@@ -23,7 +23,7 @@ import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.RewardHelper;
 import com.fiskmods.heroes.client.compat.event.ConfigChangedEvent.OnConfigChangedEvent;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent;
@@ -95,11 +95,11 @@ public enum ClientEventHandler {
    }
 
    public void updateRegion(Level world, ShadowDome dome) {
-      int x = Mth.floor_double(dome.xCoord);
-      int y = Mth.floor_double(dome.yCoord);
-      int z = Mth.floor_double(dome.zCoord);
-      int r = Mth.ceiling_float_int(dome.radius);
-      world.markBlockRangeForRenderUpdate(x - r, y - r, z - r, x + r, y + r, z + r);
+      int x = Mth.floor(dome.x);
+      int y = Mth.floor(dome.y);
+      int z = Mth.floor(dome.z);
+      int r = Mth.ceil(dome.radius);
+      world.setBlocksDirty(x - r, y - r, z - r, x + r, y + r, z + r);
    }
 
    public void clearMessages() {
@@ -225,10 +225,10 @@ public enum ClientEventHandler {
          if (sound.getClass() == PositionedSoundRecord.class) {
             float pitchMultiplier = TickrateHandler.clientTickrate / 20.0F;
             if (sound.getSoundLocation().toString().equals(SHSounds.RANDOM_BATFISH.toString())) {
-               int x = Mth.floor_float(sound.getXPosF());
-               int y = Mth.floor_float(sound.getYPosF());
-               int z = Mth.floor_float(sound.getZPosF());
-               BlockEntity tile = this.mc.theWorld.getTileEntity(x, y, z);
+               int x = Mth.floor(sound.getXPosF());
+               int y = Mth.floor(sound.getYPosF());
+               int z = Mth.floor(sound.getZPosF());
+               BlockEntity tile = this.mc.theWorld.getBlockEntity(x, y, z);
                if (tile instanceof TileEntitySign) {
                   TileEntitySign sign = (TileEntitySign)tile;
 
@@ -338,7 +338,7 @@ public enum ClientEventHandler {
                      this.prevMouseSensitivity = this.mc.gameSettings.mouseSensitivity;
                   }
 
-                  ItemStack stack = this.mc.thePlayer.getHeldItem();
+                  ItemStack stack = this.mc.thePlayer.getMainHandItem();
                   IScopeWeapon scope;
                   if (this.mc.gameSettings.thirdPersonView == 0 && stack != null && (scope = IScopeWeapon.get(stack)).canUseScope(stack)) {
                      this.mc.gameSettings.mouseSensitivity = this.prevMouseSensitivity * (1.0F - scope.getScopeZoom(stack) * 0.7F * f);
@@ -360,7 +360,7 @@ public enum ClientEventHandler {
             this.prevMouseSensitivity = -1.0F;
          }
       } else if (this.mc.thePlayer != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
-         SHMapData.get(this.mc.theWorld).onUpdate(this.mc.theWorld);
+         SHMapData.get(this.mc.theWorld).tick(this.mc.theWorld);
       }
    }
 }

@@ -37,7 +37,7 @@ public class EntityTorchArrow extends EntityTrickArrow {
       if (this.dimension != ModDimensions.MOON_ID) {
          float f = 0.03F;
          if (this.rand.nextFloat() < 0.5) {
-            this.worldObj
+            this.level
                .spawnParticle(
                   this.getParticleName(),
                   this.posX,
@@ -48,7 +48,7 @@ public class EntityTorchArrow extends EntityTrickArrow {
                   (this.rand.nextDouble() * 2.0 - 1.0) * f
                );
          } else {
-            this.worldObj
+            this.level
                .spawnParticle(
                   "flame",
                   this.posX,
@@ -77,35 +77,35 @@ public class EntityTorchArrow extends EntityTrickArrow {
          int x = mop.blockX;
          int y = mop.blockY;
          int z = mop.blockZ;
-         if (!moon && this.worldObj.getBlock(x, y, z) == Blocks.pumpkin) {
+         if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
             flag = true;
             flag1 = true;
-         } else if (!this.worldObj.isAirBlock(x, y, z)) {
-            Block block = this.worldObj.getBlock(x, y, z);
-            if ((block != Blocks.snow_layer || (this.worldObj.getBlockMetadata(x, y, z) & 7) >= 1) && !block.isReplaceable(this.worldObj, x, y, z)) {
+         } else if (!this.level.isEmptyBlock(x, y, z)) {
+            Block block = this.level.getBlockState(x, y, z);
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
                x += dir.offsetX;
                y += dir.offsetY;
                z += dir.offsetZ;
-               block = this.worldObj.getBlock(x, y, z);
-               flag = this.worldObj.isAirBlock(x, y, z)
-                  || block == Blocks.snow_layer && (this.worldObj.getBlockMetadata(x, y, z) & 7) < 1
-                  || block.isReplaceable(this.worldObj, x, y, z);
+               block = this.level.getBlockState(x, y, z);
+               flag = this.level.isEmptyBlock(x, y, z)
+                  || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                  || block.canBeReplaced(this.level, x, y, z);
             } else {
                flag = true;
             }
          }
 
          if (flag && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
-            if (!this.worldObj.isRemote) {
+            if (!this.level.isClientSide) {
                Block block = moon ? ModBlocks.torchUnlit : Blocks.torch;
                int metadata = 0;
                if (flag1) {
                   block = Blocks.lit_pumpkin;
-                  metadata = this.worldObj.getBlockMetadata(x, y, z);
+                  metadata = this.level.getBlockMetadata(x, y, z);
                }
 
-               this.worldObj
-                  .playSoundEffect(
+               this.level
+                  .playSound(
                      x + 0.5,
                      y + 0.5,
                      z + 0.5,
@@ -113,7 +113,7 @@ public class EntityTorchArrow extends EntityTrickArrow {
                      (block.stepSound.getVolume() + 1.0F) / 2.0F,
                      block.stepSound.getFrequency() * 0.8F
                   );
-               this.worldObj.setBlock(x, y, z, block, metadata, 3);
+               this.level.setBlock(x, y, z, block, metadata, 3);
             }
 
             this.setArrowId(0);

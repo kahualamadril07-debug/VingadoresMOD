@@ -36,18 +36,18 @@ public class RenderSpeedBlur extends Render {
          this.modelBiped.bipedHeadwear.showModel = false;
          this.modelBiped.swingProgress = entity.getSwingProgress(1.0F);
          this.modelBiped.isRiding = entity.isRiding();
-         this.modelBiped.isChild = entity.isChild();
+         this.modelBiped.isBaby = entity.isBaby();
 
          try {
             float bodyYaw = FiskMath.rotLerp(entity.prevRenderYawOffset, entity.renderYawOffset, 1.0F);
             float headYaw = FiskMath.rotLerp(entity.prevRotationYawHead, entity.rotationYawHead, 1.0F);
             float ticks = entity.ticksExisted + 1;
-            float pitch = entity.rotationPitch;
+            float pitch = entity.xRot;
             float f = 0.0625F;
             float progress = 1.0F - (entity.progress + partialTicks) / entity.trail.fade.intValue();
             float limbSwingAmount = entity.limbSwingAmount;
             float limbSwing = entity.limbSwing;
-            if (entity.isChild()) {
+            if (entity.isBaby()) {
                limbSwing *= 3.0F;
             }
 

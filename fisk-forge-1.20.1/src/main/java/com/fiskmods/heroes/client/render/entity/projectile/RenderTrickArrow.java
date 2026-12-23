@@ -28,8 +28,8 @@ public class RenderTrickArrow extends Render {
 
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y, (float)z);
-      GL11.glRotatef(arrow.prevRotationYaw + (arrow.rotationYaw - arrow.prevRotationYaw) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(arrow.prevRotationPitch + (arrow.rotationPitch - arrow.prevRotationPitch) * partialTicks, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(arrow.yRotO + (arrow.yRot - arrow.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(arrow.xRotO + (arrow.xRot - arrow.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
       GL11.glRotatef(90.0F, 0.0F, 0.0F, 1.0F);
       GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
       GL11.glEnable(2896);

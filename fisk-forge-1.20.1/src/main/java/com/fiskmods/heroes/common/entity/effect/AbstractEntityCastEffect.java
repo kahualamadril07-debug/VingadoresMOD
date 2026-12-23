@@ -16,7 +16,7 @@ public abstract class AbstractEntityCastEffect extends AbstractEntityEffect {
    public AbstractEntityCastEffect(Level world, LivingEntity caster, Vec3 vec3) {
       super(world);
       this.casterEntity = caster;
-      this.setLocationAndAngles(vec3.xCoord, vec3.yCoord, vec3.zCoord, 0.0F, 0.0F);
+      this.moveTo(vec3.x, vec3.y, vec3.z, 0.0F, 0.0F);
    }
 
    public boolean shouldRenderInPass(int pass) {
@@ -24,11 +24,11 @@ public abstract class AbstractEntityCastEffect extends AbstractEntityEffect {
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.casterEntity != null ? this.casterEntity.getEntityId() : -1);
+      buf.writeInt(this.casterEntity != null ? this.casterEntity.getId() : -1);
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.casterEntity = (LivingEntity)entity;
       }

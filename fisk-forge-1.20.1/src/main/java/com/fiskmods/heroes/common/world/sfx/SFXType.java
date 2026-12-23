@@ -31,7 +31,7 @@ public enum SFXType {
       ByteBuf buf = Unpooled.buffer();
       c.accept(buf);
       SHNetworkManager.wrapper.sendTo(new MessageSFX(this, buf.array()), player);
-      this.handler.accept(player.worldObj, buf);
+      this.handler.accept(player.level, buf);
    }
 
    public void execute(Level world, double x, double y, double z, double range, Consumer<ByteBuf> c) {

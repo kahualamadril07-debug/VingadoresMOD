@@ -25,20 +25,20 @@ public class TileEntityCreetleJar extends TileEntitySH {
          this.creetle.distanceWalkedOnStepModified = (float)(this.creetle.distanceWalkedOnStepModified + d0 * 0.1);
          if (this.creetle.distanceWalkedOnStepModified > SHReflection.nextStepDistanceField.get(this.creetle).intValue()) {
             SHReflection.nextStepDistanceField.set(this.creetle, (int)this.creetle.distanceWalkedOnStepModified + 1);
-            this.creetle.playStepSound(this.xCoord, this.yCoord, this.zCoord, this.getBlockType());
+            this.creetle.playStepSound(this.x, this.y, this.z, this.getBlockType());
          }
 
-         this.creetle.prevRotationYaw = this.creetle.rotationYaw;
+         this.creetle.yRotO = this.creetle.yRot;
          this.creetle.prevRotationYawHead = this.creetle.rotationYawHead;
          this.creetle.prevRenderYawOffset = this.creetle.renderYawOffset;
-         this.creetle.prevRotationPitch = this.creetle.rotationPitch;
+         this.creetle.xRotO = this.creetle.xRot;
          Player player = null;
          float range = 8.0F * (1.0F + this.getFoodLevel() / 8.0F);
          double maxDist = -1.0;
 
-         for (Player player1 : this.worldObj.playerEntities) {
-            if (this.customName == null || this.customName.equals(player1.getCommandSenderName())) {
-               double dist = player1.getDistanceSq(this.xCoord + 0.5F, this.yCoord + 0.5F, this.zCoord + 0.5F);
+         for (Player player1 : this.level.playerEntities) {
+            if (this.customName == null || this.customName.equals(player1.getName())) {
+               double dist = player1.distanceToSqr(this.x + 0.5F, this.y + 0.5F, this.z + 0.5F);
                if (dist < range * range && (maxDist == -1.0 || dist < maxDist)) {
                   maxDist = dist;
                   player = player1;
@@ -49,8 +49,8 @@ public class TileEntityCreetleJar extends TileEntitySH {
          if (player != null) {
             this.creetle.getLookHelper().setLookPositionWithEntity(player, 20.0F, 20.0F);
             this.creetle.setAngry(true);
-            double dist = player.getDistance(this.xCoord + 0.5F, this.yCoord + 0.5F, this.zCoord + 0.5F) - 0.5;
-            int i = 16 - Mth.ceiling_double_int(dist / range * 15.0);
+            double dist = player.distanceTo(this.x + 0.5F, this.y + 0.5F, this.z + 0.5F) - 0.5;
+            int i = 16 - Mth.ceil(dist / range * 15.0);
             if (this.power != i) {
                this.power = i;
                this.markDirty();
@@ -63,7 +63,7 @@ public class TileEntityCreetleJar extends TileEntitySH {
             }
          }
 
-         if (this.worldObj.rand.nextInt(1000) < ++this.creetle.livingSoundTime) {
+         if (this.level.rand.nextInt(1000) < ++this.creetle.livingSoundTime) {
             this.creetle.livingSoundTime = -this.creetle.getTalkInterval();
             this.creetle.playLivingSound();
          }
@@ -72,12 +72,12 @@ public class TileEntityCreetleJar extends TileEntitySH {
          this.creetle.renderYawOffset = this.creetle.rotationYawHead;
          this.creetle.onGround = true;
 
-         while (this.creetle.rotationYaw - this.creetle.prevRotationYaw < -180.0F) {
-            this.creetle.prevRotationYaw -= 360.0F;
+         while (this.creetle.yRot - this.creetle.yRotO < -180.0F) {
+            this.creetle.yRotO -= 360.0F;
          }
 
-         while (this.creetle.rotationYaw - this.creetle.prevRotationYaw >= 180.0F) {
-            this.creetle.prevRotationYaw += 360.0F;
+         while (this.creetle.yRot - this.creetle.yRotO >= 180.0F) {
+            this.creetle.yRotO += 360.0F;
          }
 
          while (this.creetle.renderYawOffset - this.creetle.prevRenderYawOffset < -180.0F) {
@@ -88,12 +88,12 @@ public class TileEntityCreetleJar extends TileEntitySH {
             this.creetle.prevRenderYawOffset += 360.0F;
          }
 
-         while (this.creetle.rotationPitch - this.creetle.prevRotationPitch < -180.0F) {
-            this.creetle.prevRotationPitch -= 360.0F;
+         while (this.creetle.xRot - this.creetle.xRotO < -180.0F) {
+            this.creetle.xRotO -= 360.0F;
          }
 
-         while (this.creetle.rotationPitch - this.creetle.prevRotationPitch >= 180.0F) {
-            this.creetle.prevRotationPitch += 360.0F;
+         while (this.creetle.xRot - this.creetle.xRotO >= 180.0F) {
+            this.creetle.xRotO += 360.0F;
          }
 
          while (this.creetle.rotationYawHead - this.creetle.prevRotationYawHead < -180.0F) {
@@ -136,18 +136,18 @@ public class TileEntityCreetleJar extends TileEntitySH {
 
    public void feed() {
       if (++this.foodLevel >= 8) {
-         EntityCreetle entity = new EntityCreetle(this.worldObj);
-         entity.setSize(2);
-         entity.setLocationAndAngles(
-            this.creetle.posX, this.creetle.posY, this.creetle.posZ, this.creetle.renderYawOffset, this.creetle.rotationPitch
+         EntityCreetle entity = new EntityCreetle(this.level);
+         entity.refreshDimensions(2);
+         entity.moveTo(
+            this.creetle.posX, this.creetle.posY, this.creetle.posZ, this.creetle.renderYawOffset, this.creetle.xRot
          );
          entity.renderYawOffset = this.creetle.renderYawOffset;
          if (this.customName != null) {
-            entity.setCustomNameTag(this.customName);
+            entity.setCustomName(this.customName);
          }
 
-         this.worldObj.breakBlock(this.xCoord, this.yCoord, this.zCoord, false);
-         this.worldObj.spawnEntityInWorld(entity);
+         this.level.onRemove(this.x, this.y, this.z, false);
+         this.level.addFreshEntity(entity);
       } else {
          this.markDirty();
       }
@@ -156,34 +156,34 @@ public class TileEntityCreetleJar extends TileEntitySH {
    public void validate() {
       super.validate();
       if (this.creetle == null) {
-         this.creetle = new EntityCreetle(this.worldObj);
+         this.creetle = new EntityCreetle(this.level);
       }
 
-      this.creetle.setLocationAndAngles(this.xCoord + 0.5, this.yCoord, this.zCoord + 0.5, 0.0F, 0.0F);
+      this.creetle.moveTo(this.x + 0.5, this.y, this.z + 0.5, 0.0F, 0.0F);
    }
 
    public void invalidate() {
       super.invalidate();
       if (this.creetle != null) {
-         this.creetle.setDead();
+         this.creetle.discard();
          this.creetle = null;
       }
    }
 
    @Override
    protected void writeCustomNBT(CompoundTag nbt) {
-      nbt.setInteger("Food", this.foodLevel);
-      nbt.setInteger("Power", this.power);
+      nbt.putInt("Food", this.foodLevel);
+      nbt.putInt("Power", this.power);
       if (this.customName != null) {
-         nbt.setString("CustomName", this.customName);
+         nbt.putString("CustomName", this.customName);
       }
    }
 
    @Override
    protected void readCustomNBT(CompoundTag nbt) {
-      this.foodLevel = nbt.getInteger("Food");
-      this.power = nbt.getInteger("Power");
-      if (nbt.hasKey("CustomName", 8)) {
+      this.foodLevel = nbt.getInt("Food");
+      this.power = nbt.getInt("Power");
+      if (nbt.contains("CustomName", 8)) {
          this.customName = nbt.getString("CustomName");
       }
    }

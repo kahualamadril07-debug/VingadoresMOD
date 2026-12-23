@@ -19,14 +19,14 @@ public class ActivationNormal implements Activation {
       if (Vars.RECOIL.get(entity) == 0.0F && this.canUse(entity, stack, weapon)) {
          weapon.shoot(entity, stack, 1.0F);
          ICooldownWeapon.setRecoil(entity, stack);
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             Vars.WEAPON_ANIMATION_TIMER.incr(entity, 1.0F).sync();
          }
       }
    }
 
    @Override
-   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld) {
          float f = Vars.WEAPON_ANIMATION_TIMER.get(entity);
          Vars.WEAPON_ANIMATION_TIMER.set(entity, f / 2.0F);

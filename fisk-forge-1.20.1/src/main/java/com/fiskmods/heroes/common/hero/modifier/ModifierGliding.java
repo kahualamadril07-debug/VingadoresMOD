@@ -26,7 +26,7 @@ public class ModifierGliding extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean controlled = entry.get(PowerProperty.IS_CONTROLLED);
          boolean gliding = Vars.GLIDING.get(entity);
@@ -59,7 +59,7 @@ public class ModifierGliding extends Modifier {
                }
             }
 
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
                boolean flag = this.shouldDisable(entity, entry.get(PowerProperty.IS_POWERED));
                if (this.flyToggleTimer > 0) {
                   this.flyToggleTimer--;
@@ -81,14 +81,14 @@ public class ModifierGliding extends Modifier {
                this.prevJumping = FiskHeroes.proxy.getMovementInput().jump();
                if (controlled) {
                   boolean var11;
-                  Vars.GLIDE_FLYING.set(entity, var11 = !flag && gliding && entity.moveForward > 0.0F).sync();
+                  Vars.GLIDE_FLYING.set(entity, var11 = !flag && gliding && entity.zza > 0.0F).sync();
                   Vars.JETPACKING.set(entity, gliding && !var11 && this.prevJumping).sync();
                }
 
                if (controlled && gliding && !Minecraft.getMinecraft().gameSettings.keyBindSprint.getIsKeyPressed()) {
                   entity.setSprinting(false);
                } else if (gliding && entry.get(PowerProperty.IS_POWERED)) {
-                  entity.setSprinting(entity.moveForward > 0.0F);
+                  entity.setSprinting(entity.zza > 0.0F);
                }
             }
          }
@@ -103,20 +103,20 @@ public class ModifierGliding extends Modifier {
    public boolean shouldDisable(LivingEntity entity, boolean powered) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (player.capabilities.isFlying) {
+         if (player.getAbilities.flying) {
             return true;
          }
       }
 
       return entity.onGround
-         || entity.worldObj.provider.dimensionId == ModDimensions.QUANTUM_REALM_ID
-         || entity.isSneaking()
+         || entity.level.provider.dimensionId == ModDimensions.QUANTUM_REALM_ID
+         || entity.isShiftKeyDown()
          || entity.isRiding()
          || !powered && entity.isInWater();
    }
 
    public static boolean moveEntityWithHeading(LivingEntity entity, float strafe, float forward) {
-      if (!entity.handleLavaMovement() && entity.worldObj.provider.dimensionId != ModDimensions.QUANTUM_REALM_ID && Vars.GLIDING.get(entity)) {
+      if (!entity.handleLavaMovement() && entity.level.provider.dimensionId != ModDimensions.QUANTUM_REALM_ID && Vars.GLIDING.get(entity)) {
          HeroIteration iter = HeroTracker.iter(entity);
          boolean flight = SHPredicates.GLIDING_FLIGHT2.test(entity, iter);
          if (flight && !Vars.GLIDE_FLYING.get(entity)) {
@@ -139,8 +139,8 @@ public class ModifierGliding extends Modifier {
             stall = g.getStall();
          }
 
-         Vec3 look = entity.getLookVec();
-         float pitch = entity.rotationPitch * 0.01745329F;
+         Vec3 look = entity.getLookAngle();
+         float pitch = entity.xRot * 0.01745329F;
          float cosPitch = Mth.cos(pitch);
          if (powered && entity.isSprinting()) {
             double d = 0.98;
@@ -149,9 +149,9 @@ public class ModifierGliding extends Modifier {
                d1 += (1.0F - cosPitch) * 0.1;
             }
 
-            entity.motionX = entity.motionX * d + look.xCoord * d1;
-            entity.motionY = entity.motionY * d + look.yCoord * d1;
-            entity.motionZ = entity.motionZ * d + look.zCoord * d1;
+            entity.motionX = entity.motionX * d + look.x * d1;
+            entity.motionY = entity.motionY * d + look.y * d1;
+            entity.motionZ = entity.motionZ * d + look.z * d1;
          }
 
          double vel = Math.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
@@ -170,32 +170,32 @@ public class ModifierGliding extends Modifier {
             if (entity.motionY < 0.0) {
                double d = entity.motionY * -0.1 * cosPitch;
                entity.motionY += d * cosPitch;
-               entity.motionX = entity.motionX + look.xCoord * d;
-               entity.motionZ = entity.motionZ + look.zCoord * d;
+               entity.motionX = entity.motionX + look.x * d;
+               entity.motionZ = entity.motionZ + look.z * d;
             }
 
             if (pitch < 0.0F) {
                double d = vel * Mth.sin(pitch) * 0.04 * lift;
                entity.motionY -= d * 3.2;
-               entity.motionX = entity.motionX + look.xCoord * d / cosPitch * speed;
-               entity.motionZ = entity.motionZ + look.zCoord * d / cosPitch * speed;
+               entity.motionX = entity.motionX + look.x * d / cosPitch * speed;
+               entity.motionZ = entity.motionZ + look.z * d / cosPitch * speed;
             }
 
-            entity.motionX = entity.motionX + (look.xCoord / cosPitch * vel - entity.motionX) * 0.1 * speed;
-            entity.motionZ = entity.motionZ + (look.zCoord / cosPitch * vel - entity.motionZ) * 0.1 * speed;
+            entity.motionX = entity.motionX + (look.x / cosPitch * vel - entity.motionX) * 0.1 * speed;
+            entity.motionZ = entity.motionZ + (look.z / cosPitch * vel - entity.motionZ) * 0.1 * speed;
          }
 
          entity.motionX *= 0.99;
          entity.motionY *= 0.98;
          entity.motionZ *= 0.99;
-         entity.moveEntity(entity.motionX, entity.motionY, entity.motionZ);
+         entity.move(entity.motionX, entity.motionY, entity.motionZ);
          if (iter != null) {
             SHHelper.doFlightCollision(entity, iter.hero, e, Vars.GLIDING, vel);
          }
 
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
-         double dx = entity.posX - entity.prevPosX;
-         double dz = entity.posZ - entity.prevPosZ;
+         double dx = entity.posX - entity.xo;
+         double dz = entity.posZ - entity.zo;
          float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;

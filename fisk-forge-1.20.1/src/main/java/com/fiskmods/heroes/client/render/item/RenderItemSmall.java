@@ -87,7 +87,7 @@ public enum RenderItemSmall implements IItemRenderer {
          GL11.glRotatef(335.0F, 0.0F, 0.0F, 1.0F);
          GL11.glTranslatef(this.offsets[0], this.offsets[1], this.offsets[2]);
          ItemRenderer.renderItemIn2D(tessellator, f1, f2, f, f3, iicon.getIconWidth(), iicon.getIconHeight(), 0.0625F);
-         if (stack.hasEffect(pass)) {
+         if (stack.hasFoil(pass)) {
             GL11.glDepthFunc(514);
             GL11.glDisable(2896);
             this.mc.getTextureManager().bindTexture(TextureHelper.RES_ITEM_GLINT);

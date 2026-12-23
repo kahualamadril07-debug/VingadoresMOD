@@ -21,7 +21,7 @@ public class MessageShieldCreate extends AbstractMessage<MessageShieldCreate> {
    }
 
    public MessageShieldCreate(LivingEntity entity, ShieldBarrier shield) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.shield = shield;
    }
 
@@ -40,7 +40,7 @@ public class MessageShieldCreate extends AbstractMessage<MessageShieldCreate> {
       FiskTagSession.get(this.getWorld()).map(FiskTagSession::getMatch).ifPresent(t -> {
          Player player = FiskHeroes.proxy.getPlayer();
          t.shields.add(this.shield);
-         if (player.getEntityId() == this.id) {
+         if (player.getId() == this.id) {
             Hero hero = HeroTracker.get(player);
             ModifierEntry e;
             if (hero != null && (e = hero.getEnabledModifier(player, FTModifiers.SHIELD)) != null) {

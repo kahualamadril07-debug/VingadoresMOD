@@ -56,12 +56,12 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public ControlPoint(CompoundTag nbt, int index) {
-      this.coords = new ChunkPosition(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
+      this.coords = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
       this.type = ObjectiveLocation.ObjectiveType.fromOrdinal(nbt.getByte("Type"));
-      this.info = new ControlPointInfo(nbt.getCompoundTag("Info"));
+      this.info = new ControlPointInfo(nbt.getCompound("Info"));
       this.index = index;
-      if (nbt.hasKey("State", 10)) {
-         this.setState(new CaptureState(nbt.getCompoundTag("State")));
+      if (nbt.contains("State", 10)) {
+         this.setState(new CaptureState(nbt.getCompound("State")));
       } else {
          this.setState(new CaptureState());
       }
@@ -77,13 +77,13 @@ public class ControlPoint implements IDispatchContext {
       this.setState(new CaptureState(buf));
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setInteger("x", this.coords.posX);
-      nbt.setInteger("y", this.coords.posY);
-      nbt.setInteger("z", this.coords.posZ);
-      nbt.setByte("Type", (byte)this.type.ordinal());
-      nbt.setTag("Info", this.info.writeToNBT(new CompoundTag()));
-      nbt.setTag("State", this.state.writeToNBT(new CompoundTag()));
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putInt("x", this.coords.posX);
+      nbt.putInt("y", this.coords.posY);
+      nbt.putInt("z", this.coords.posZ);
+      nbt.putByte("Type", (byte)this.type.ordinal());
+      nbt.put("Info", this.info.save(new CompoundTag()));
+      nbt.put("State", this.state.save(new CompoundTag()));
       return nbt;
    }
 
@@ -114,11 +114,11 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public boolean contains(Entity entity) {
-      return this.playerIds.contains(entity.getEntityId());
+      return this.playerIds.contains(entity.getId());
    }
 
    public String getLocalizedName() {
-      return this.info.getUnlocalizedName() != null ? this.info.getLocalizedName() : this.type.getLocalizedName();
+      return this.info.getDescriptionId() != null ? this.info.getLocalizedName() : this.type.getLocalizedName();
    }
 
    public int getColor(Level world, ScoreTeam team) {
@@ -175,7 +175,7 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public void tick(Level world, FiskTagMatch match) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          if (!this.contains(FiskHeroes.proxy.getPlayer())) {
             this.state.tick(world, match);
          }
@@ -196,14 +196,14 @@ public class ControlPoint implements IDispatchContext {
             this.captureFade += 0.16666667F;
          }
       } else {
-         List<Player> list = world.getEntitiesWithinAABB(Player.class, this.getBounds());
+         List<Player> list = world.getEntitiesOfClass(Player.class, this.getBounds());
          int balance = 0;
 
          for (Player player : list) {
             ScoreTeam team = ScoreTeam.get(player);
             if (team != null) {
                if (this.info.getEdges() != 4) {
-                  double dist = player.getDistanceSq(this.coords.posX + 0.5, player.posY, this.coords.posZ + 0.5);
+                  double dist = player.distanceToSqr(this.coords.posX + 0.5, player.posY, this.coords.posZ + 0.5);
                   double d = this.info.getRange() + player.width / 2.0F;
                   if (dist > d * d) {
                      continue;
@@ -225,7 +225,7 @@ public class ControlPoint implements IDispatchContext {
 
          this.players.values().removeIf(ControlPoint.Entry::tryRemove);
          int playerHash = this.playerIds.hashCode();
-         int[] newIds = this.getPlayers().mapToInt(Entity::getEntityId).toArray();
+         int[] newIds = this.getPlayers().mapToInt(Entity::getId).toArray();
          if (this.state.getBalance() != balance || this.playerIds.hashCode() != playerHash) {
             FTNetworkManager.wrapper.sendToDimension(new MessageControlPoint.SyncBalance(this.index, balance, newIds), world.provider.dimensionId);
             this.state.setBalance(balance);
@@ -249,7 +249,7 @@ public class ControlPoint implements IDispatchContext {
    }
 
    protected void dispatchSoundAt(Entity entity, SoundTrigger trigger) {
-      this.makeDispatchData(entity.worldObj, trigger).ifPresent(t -> t.dispatch(entity));
+      this.makeDispatchData(entity.level, trigger).ifPresent(t -> t.dispatch(entity));
    }
 
    protected void dispatchSoundAt(Level world, SoundTrigger trigger) {

@@ -26,25 +26,25 @@ public class BlockSuitIterator extends Block {
       super(Material.iron);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote && player.canPlayerEdit(x, y, z, side, player.getHeldItem())) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide && player.mayBuild(x, y, z, side, player.getMainHandItem())) {
          player.openGui("fiskheroes", 6, world, x, y, z);
       }
 
       return true;
    }
 
-   public int tickRate(Level world) {
+   public int getTickSpeed(Level world) {
       return 1;
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
-      boolean powered = world.isBlockIndirectlyGettingPowered(x, y, z) || world.isBlockIndirectlyGettingPowered(x, y + 1, z);
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
+      boolean powered = world.hasNeighborSignal(x, y, z) || world.hasNeighborSignal(x, y + 1, z);
       boolean prevPowered = world.getBlockMetadata(x, y, z) > 0;
       if (powered && !prevPowered) {
          world.setBlockMetadataWithNotify(x, y, z, 1, 2);
-         if (!world.isRemote) {
-            BlockEntity tileentity = world.getTileEntity(x, y + 1, z);
+         if (!world.isClientSide) {
+            BlockEntity tileentity = world.getBlockEntity(x, y + 1, z);
             if (tileentity instanceof TileEntityDisplayStandBase) {
                TileEntityDisplayStandBase tile = (TileEntityDisplayStandBase)tileentity;
                if (HeroTracker.getPartialHero(tile) != null) {
@@ -63,7 +63,7 @@ public class BlockSuitIterator extends Block {
                         }
                      }
 
-                     world.playAuxSFX(1000, x, y, z, 0);
+                     world.levelEvent(1000, x, y, z, 0);
                      tile.markDirty();
                   }
                }

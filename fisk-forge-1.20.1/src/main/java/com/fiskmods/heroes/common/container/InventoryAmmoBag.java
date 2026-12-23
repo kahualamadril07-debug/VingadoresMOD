@@ -61,7 +61,7 @@ public class InventoryAmmoBag extends InventoryItem<InventoryAmmoBag> {
    }
 
    public static byte pack(ItemStack stack, int slot) {
-      return (byte)(stack != null && slot != -1 ? slot | (stack.isItemEnchanted() ? 128 : 0) : -1);
+      return (byte)(stack != null && slot != -1 ? slot | (stack.isEnchanted() ? 128 : 0) : -1);
    }
 
    public static byte pack(Player player) {

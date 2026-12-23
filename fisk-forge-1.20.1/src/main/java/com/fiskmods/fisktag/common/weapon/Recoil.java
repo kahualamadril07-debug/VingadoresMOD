@@ -20,8 +20,8 @@ public class Recoil {
    }
 
    public void apply(LivingEntity entity, SplitShort side) {
-      entity.rotationPitch = entity.rotationPitch - this.amount;
-      if (this.cameraShake != 0.0F && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity)) {
+      entity.xRot = entity.xRot - this.amount;
+      if (this.cameraShake != 0.0F && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
          GunEffectManager.shake(side.ordinal(), this.cameraShake);
       }
    }

@@ -69,16 +69,16 @@ public class HudElementKeybinds extends HudElement {
                + EnumChatFormatting.RESET
                + I18n.format(k.suitKeyDescription, new Object[0]);
             if (disabled) {
-               s = EnumChatFormatting.STRIKETHROUGH + StringUtils.stripControlCodes(s);
+               s = EnumChatFormatting.STRIKETHROUGH + StringUtil.stripControlCodes(s);
             }
 
             GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.3F);
             GL11.glDisable(3553);
-            this.drawTexturedModalRect(18, 18 + yOffset, 0, 0, this.mc.fontRendererObj.getStringWidth(s) + 4, this.mc.fontRendererObj.FONT_HEIGHT + 2);
+            this.drawTexturedModalRect(18, 18 + yOffset, 0, 0, this.mc.font.getStringWidth(s) + 4, this.mc.font.FONT_HEIGHT + 2);
             GL11.glEnable(3553);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-            this.mc.fontRendererObj.drawString(s, 20, 20 + yOffset, -1);
-            yOffset += this.mc.fontRendererObj.FONT_HEIGHT + 2;
+            this.mc.font.drawString(s, 20, 20 + yOffset, -1);
+            yOffset += this.mc.font.FONT_HEIGHT + 2;
          }
 
          this.finishAlpha();

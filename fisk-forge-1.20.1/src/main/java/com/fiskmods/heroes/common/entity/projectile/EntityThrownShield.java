@@ -47,7 +47,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
    public EntityThrownShield(Level world) {
       super(world);
-      this.setSize(0.8F, 0.09375F);
+      this.refreshDimensions(0.8F, 0.09375F);
    }
 
    public EntityThrownShield(Level world, LivingEntity entity, HeroIteration iter, ItemStack stack, boolean griefing) {
@@ -55,15 +55,15 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       this.thrower = entity;
       this.shooterSuit = iter;
       this.canDoGriefing = griefing;
-      this.setSize(0.8F, 0.09375F);
+      this.refreshDimensions(0.8F, 0.09375F);
       this.setShieldItem(stack);
       this.motionX = this.motionX + entity.motionX / 2.0;
       this.motionY = this.motionY + entity.motionY / 2.0;
       this.motionZ = this.motionZ + entity.motionZ / 2.0;
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(2, (byte)0);
    }
 
@@ -95,28 +95,28 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       return 2.5F;
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setBoolean("ShouldReturn", this.getShouldReturn());
-      nbt.setBoolean("CanDoGriefing", this.canDoGriefing);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putBoolean("ShouldReturn", this.getShouldReturn());
+      nbt.putBoolean("CanDoGriefing", this.canDoGriefing);
       if (this.shieldItem != null) {
-         nbt.setTag("ShieldItem", this.shieldItem.writeToNBT(new CompoundTag()));
+         nbt.put("ShieldItem", this.shieldItem.save(new CompoundTag()));
       }
 
       if ((this.throwerName == null || this.throwerName.length() == 0) && this.thrower != null && this.thrower instanceof Player) {
-         this.throwerName = this.thrower.getCommandSenderName();
+         this.throwerName = this.thrower.getName();
       }
 
-      nbt.setString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
+      nbt.putString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.setShouldReturn(nbt.getBoolean("ShouldReturn"));
       this.electroMagnetic = nbt.getBoolean("ElectroMagnetic");
       this.canDoGriefing = nbt.getBoolean("CanDoGriefing");
-      if (nbt.hasKey("ShieldItem", 10)) {
-         this.setShieldItem(ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("ShieldItem")));
+      if (nbt.contains("ShieldItem", 10)) {
+         this.setShieldItem(ItemStack.loadItemStackFromNBT(nbt.getCompound("ShieldItem")));
       }
 
       this.throwerName = nbt.getString("ThrowerName");
@@ -125,13 +125,13 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       }
    }
 
-   public void onUpdate() {
-      if (!this.worldObj.isRemote && (this.getThrower() == null || !this.getThrower().isEntityAlive())) {
-         this.setDead();
+   public void tick() {
+      if (!this.level.isClientSide && (this.getThrower() == null || !this.getThrower().isAlive())) {
+         this.discard();
       }
 
       float velocity;
-      if (this.isEntityAlive() && this.getShouldReturn() && this.getThrower() instanceof Player) {
+      if (this.isAlive() && this.getShouldReturn() && this.getThrower() instanceof Player) {
          Player player = (Player)this.getThrower();
          double dist = this.getDistanceToEntity(player);
          if (this.electroMagnetic && this.ticksExisted > 50) {
@@ -142,24 +142,24 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
                )
                .normalize();
             double d = 0.2 + this.ticksExisted / 15.0F;
-            this.motionX = vec3.xCoord * d;
-            this.motionY = vec3.yCoord * d;
-            this.motionZ = vec3.zCoord * d;
+            this.motionX = vec3.x * d;
+            this.motionY = vec3.y * d;
+            this.motionZ = vec3.z * d;
             this.noClip = true;
          }
 
          velocity = Mth.sqrt_double(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
-         if (!this.worldObj.isRemote && dist <= Mth.clamp_double(velocity * 3.0F, 1.0, 5.0)) {
-            if (player.inventory.getCurrentItem() == null) {
-               player.setCurrentItemOrArmor(0, this.shieldItem);
+         if (!this.level.isClientSide && dist <= Mth.clamp_double(velocity * 3.0F, 1.0, 5.0)) {
+            if (player.inventory.getMainHandItem() == null) {
+               player.setItemSlot(0, this.shieldItem);
                this.shieldItem = null;
             } else if (player.inventory.addItemStackToInventory(this.shieldItem)) {
                this.shieldItem = null;
             }
 
-            this.setDead();
+            this.discard();
          }
       } else {
          velocity = Mth.sqrt_double(
@@ -175,24 +175,24 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
       this.spinTime += velocity;
       if (!this.getShouldReturn()) {
-         super.onUpdate();
+         super.tick();
       } else {
-         super.onEntityUpdate();
+         super.baseTick();
          Vec3 pos = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
          Vec3 nextPos = Vec3.createVectorHelper(
             this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
          );
-         MovingObjectPosition mop = this.worldObj.rayTraceBlocks(pos, nextPos);
+         MovingObjectPosition mop = this.level.rayTraceBlocks(pos, nextPos);
          pos = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
          nextPos = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          if (mop != null) {
-            nextPos = Vec3.createVectorHelper(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
+            nextPos = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             Entity entity = null;
-            List<Entity> list = this.worldObj
-               .getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+            List<Entity> list = this.level
+               .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
             double minDist = 0.0;
 
             for (Entity entity1 : list) {
@@ -219,27 +219,27 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          }
 
          float motion = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.rotationPitch = (float)(Math.atan2(this.motionY, motion) * 180.0 / Math.PI);
+         this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRot = (float)(Math.atan2(this.motionY, motion) * 180.0 / Math.PI);
 
-         while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
-            this.prevRotationPitch -= 360.0F;
+         while (this.xRot - this.xRotO < -180.0F) {
+            this.xRotO -= 360.0F;
          }
 
-         while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
-            this.prevRotationPitch += 360.0F;
+         while (this.xRot - this.xRotO >= 180.0F) {
+            this.xRotO += 360.0F;
          }
 
-         while (this.rotationYaw - this.prevRotationYaw < -180.0F) {
-            this.prevRotationYaw -= 360.0F;
+         while (this.yRot - this.yRotO < -180.0F) {
+            this.yRotO -= 360.0F;
          }
 
-         while (this.rotationYaw - this.prevRotationYaw >= 180.0F) {
-            this.prevRotationYaw += 360.0F;
+         while (this.yRot - this.yRotO >= 180.0F) {
+            this.yRotO += 360.0F;
          }
 
-         this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
-         this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
+         this.xRot = this.xRotO + (this.xRot - this.xRotO) * 0.2F;
+         this.yRot = this.yRotO + (this.yRot - this.yRotO) * 0.2F;
          this.posX = this.posX + this.motionX;
          this.posY = this.posY + this.motionY;
          this.posZ = this.posZ + this.motionZ;
@@ -248,7 +248,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          if (this.isInWater()) {
             for (int i = 0; i < 4; i++) {
                float f2 = 0.25F;
-               this.worldObj
+               this.level
                   .spawnParticle(
                      "bubble",
                      this.posX - this.motionX * f2,
@@ -267,7 +267,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          this.motionY *= f;
          this.motionZ *= f;
          this.motionY -= f1;
-         this.setPosition(this.posX, this.posY, this.posZ);
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
@@ -276,11 +276,11 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          int x = mop.blockX;
          int y = mop.blockY;
          int z = mop.blockZ;
-         Block block = this.worldObj.getBlock(x, y, z);
-         if (!this.worldObj.isRemote
+         Block block = this.level.getBlockState(x, y, z);
+         if (!this.level.isClientSide
             && this.canDoGriefing
-            && block.getMaterial() == Material.glass
-            && block.getBlockHardness(this.worldObj, x, y, z) >= 0.0F
+            && block.defaultBlockState() == Material.glass
+            && block.defaultDestroyTime(this.level, x, y, z) >= 0.0F
             && GriefRules.THROWNSHIELD.get()) {
             ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
             ForgeDirection rot = dir.getRotation(ForgeDirection.UP);
@@ -291,28 +291,28 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
                   int x1 = x + (dir.ordinal() >= 2 && rot.offsetX == 0 ? 0 : i);
                   int y1 = y + (dir.ordinal() > 1 && rot.offsetY == 0 ? j : 0);
                   int z1 = z + (dir.ordinal() < 2 ? j : (rot.offsetZ != 0 ? i : 0));
-                  Block block1 = this.worldObj.getBlock(x1, y1, z1);
-                  if (block1.getMaterial() == Material.glass && block.getBlockHardness(this.worldObj, x1, y1, z1) >= 0.0F) {
-                     this.worldObj.breakBlock(x1, y1, z1, true);
+                  Block block1 = this.level.getBlockState(x1, y1, z1);
+                  if (block1.defaultBlockState() == Material.glass && block.defaultDestroyTime(this.level, x1, y1, z1) >= 0.0F) {
+                     this.level.onRemove(x1, y1, z1, true);
                   }
                }
             }
-         } else if (block.getCollisionBoundingBoxFromPool(this.worldObj, x, y, z) == null) {
-            if (!this.worldObj.isRemote
+         } else if (block.getCollisionShape(this.level, x, y, z) == null) {
+            if (!this.level.isClientSide
                && this.canDoGriefing
                && (block == Blocks.vine || block == Blocks.double_plant)
                && GriefRules.THROWNSHIELD.get()) {
                if (block == Blocks.double_plant) {
-                  int metadata = this.worldObj.getBlockMetadata(x, y, z);
+                  int metadata = this.level.getBlockMetadata(x, y, z);
                   int i = BlockDoublePlant.func_149890_d(metadata);
                   if (BlockDoublePlant.func_149887_c(metadata) && (i == 0 || i == 2)) {
-                     this.worldObj.breakBlock(x, y, z, true);
-                     this.worldObj.setBlock(x, y - 1, z, Blocks.tallgrass, i == 0 ? 1 : 2, 2);
+                     this.level.onRemove(x, y, z, true);
+                     this.level.setBlock(x, y - 1, z, Blocks.tallgrass, i == 0 ? 1 : 2, 2);
                      return;
                   }
                }
 
-               this.worldObj.breakBlock(x, y, z, true);
+               this.level.onRemove(x, y, z, true);
             }
 
             return;
@@ -329,40 +329,40 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             Hero hero = HeroTracker.get(this.getThrower());
             float damage = 7.0F;
             damage = SHHelper.calculateItemDamage(this.getThrower(), hero, mop.entityHit, this.shieldItem, damage, true) * 1.5F;
-            if (mop.entityHit.attackEntityFrom(source, Mth.clamp_float(damage * velocity, 0.0F, damage))) {
+            if (mop.entityHit.hurt(source, Mth.clamp(damage * velocity, 0.0F, damage))) {
                SHHelper.ignite(mop.entityHit, EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, this.shieldItem) * 2);
-               if (!this.worldObj.isRemote && this.shieldItem != null) {
+               if (!this.level.isClientSide && this.shieldItem != null) {
                   this.shieldItem.damageItem(1, this.getThrower());
                }
             }
 
             Vec3 motion = Vectors.multiply(Vectors.centerOf(this).subtract(Vectors.centerOf(this.getThrower())), velocity * f / 10.0F);
-            this.motionX = motion.xCoord;
-            this.motionY = motion.yCoord + 0.175;
-            this.motionZ = motion.zCoord;
+            this.motionX = motion.x;
+            this.motionY = motion.y + 0.175;
+            this.motionZ = motion.z;
          } else {
-            int x = Mth.floor_double(this.posX);
-            int y = Mth.floor_double(this.posY + this.getEyeHeight());
-            int z = Mth.floor_double(this.posZ);
+            int x = Mth.floor(this.posX);
+            int y = Mth.floor(this.posY + this.getEyeHeight());
+            int z = Mth.floor(this.posZ);
             if (velocity < 0.75F && this.electroMagnetic && this.ticksExisted < 50) {
                this.ticksExisted = 50;
-            } else if (!this.worldObj.isAirBlock(x, y, z) && this.worldObj.getBlock(x, y, z).isOpaqueCube()) {
+            } else if (!this.level.isEmptyBlock(x, y, z) && this.level.getBlockState(x, y, z).canOcclude()) {
                if (this.electroMagnetic) {
                   if (this.ticksExisted < 50) {
                      this.ticksExisted = 50;
                   }
                } else {
-                  this.setDead();
+                  this.discard();
                }
             } else if (velocity > 0.5F) {
                ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-               Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
-               if (block.getMaterial() != Material.air) {
-                  block.onEntityCollidedWithBlock(this.worldObj, mop.blockX, mop.blockY, mop.blockZ, this);
+               Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
+               if (block.defaultBlockState() != Material.air) {
+                  block.entityInside(this.level, mop.blockX, mop.blockY, mop.blockZ, this);
                }
 
-               if (block.getCollisionBoundingBoxFromPool(this.worldObj, mop.blockX, mop.blockY, mop.blockZ) != null
-                  && this.worldObj.isAirBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
+               if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
+                  && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
                   this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
                   this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
                   this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
@@ -372,22 +372,22 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
                   this.ticksExisted = 50;
                }
             } else {
-               this.setDead();
+               this.discard();
             }
          }
 
-         this.worldObj.playSoundAtEntity(this, SHSounds.ITEM_SHIELD_HIT.toString(), 1.0F, 1.0F + (this.rand.nextFloat() - 0.5F) * 0.2F);
+         this.level.playSound(this, SHSounds.ITEM_SHIELD_HIT.toString(), 1.0F, 1.0F + (this.rand.nextFloat() - 0.5F) * 0.2F);
          this.setShouldReturn(true);
       }
    }
 
-   public void setDead() {
-      if (!this.worldObj.isRemote && this.shieldItem != null && !this.isDead) {
+   public void discard() {
+      if (!this.level.isClientSide && this.shieldItem != null && !this.isDead) {
          if (this.getThrower() instanceof Player) {
             Player player = (Player)this.getThrower();
             if (this.getDistanceToEntity(player) <= 5.0F) {
-               if (player.inventory.getCurrentItem() == null) {
-                  player.setCurrentItemOrArmor(0, this.shieldItem);
+               if (player.inventory.getMainHandItem() == null) {
+                  player.setItemSlot(0, this.shieldItem);
                   this.shieldItem = null;
                } else if (player.inventory.addItemStackToInventory(this.shieldItem)) {
                   this.shieldItem = null;
@@ -396,14 +396,14 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          }
 
          if (this.shieldItem != null) {
-            ItemEntity entityitem = new ItemEntity(this.worldObj);
-            entityitem.setLocationAndAngles(this.posX, this.posY, this.posZ, 0.0F, 0.0F);
+            ItemEntity entityitem = new ItemEntity(this.level);
+            entityitem.moveTo(this.posX, this.posY, this.posZ, 0.0F, 0.0F);
             entityitem.setEntityItemStack(this.shieldItem);
-            this.worldObj.spawnEntityInWorld(entityitem);
+            this.level.addFreshEntity(entityitem);
          }
       }
 
-      super.setDead();
+      super.discard();
    }
 
    public HeroIteration getShooterSuit() {
@@ -412,14 +412,14 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
    public LivingEntity getThrower() {
       if (this.thrower == null && this.throwerName != null && this.throwerName.length() > 0) {
-         this.thrower = this.worldObj.getPlayerEntityByName(this.throwerName);
+         this.thrower = this.level.getPlayerByName(this.throwerName);
       }
 
       return this.thrower;
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.thrower = (LivingEntity)entity;
       }
@@ -433,7 +433,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.thrower != null ? this.thrower.getEntityId() : -1);
+      buf.writeInt(this.thrower != null ? this.thrower.getId() : -1);
       buf.writeBoolean(this.shieldItem != null);
       if (this.shieldItem != null) {
          ByteBufUtils.writeItemStack(buf, this.shieldItem);

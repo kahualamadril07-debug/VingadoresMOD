@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import com.fiskmods.heroes.client.compat.RenderHelper;
@@ -32,7 +32,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
@@ -51,7 +51,7 @@ public enum FTShieldRenderer {
       FiskTagMatch match = FiskTagSession.get(this.mc.theWorld).map(FiskTagSession::getMatch).orElse(null);
       if (match != null) {
          this.camera
-            .setPosition(TileEntityRendererDispatcher.staticPlayerX, TileEntityRendererDispatcher.staticPlayerY, TileEntityRendererDispatcher.staticPlayerZ);
+            .setPos(TileEntityRendererDispatcher.staticPlayerX, TileEntityRendererDispatcher.staticPlayerY, TileEntityRendererDispatcher.staticPlayerZ);
          this.mc.entityRenderer.enableLightmap(event.partialTicks);
          RenderHelper.enableStandardItemLighting();
          SHRenderHelper.setupRenderLightning();
@@ -71,7 +71,7 @@ public enum FTShieldRenderer {
                if (this.camera.isBoundingBoxInFrustum(shield.getRenderBounds())) {
                   float h = shield.getHeight() / 2.0F;
                   GL11.glPushMatrix();
-                  GL11.glTranslatef((float)shield.pos.xCoord, (float)shield.pos.yCoord + h, (float)shield.pos.zCoord);
+                  GL11.glTranslatef((float)shield.pos.x, (float)shield.pos.y + h, (float)shield.pos.z);
                   GL11.glRotatef(90 * ROT_MATRIX[shield.facing.ordinal()], 0.0F, 1.0F, 0.0F);
                   this.drawShield(shield, shield.getColor(this.mc.theWorld), shader, event.partialTicks);
                   GL11.glPopMatrix();
@@ -88,12 +88,12 @@ public enum FTShieldRenderer {
 
                for (ShieldBarrier shield : match.shields) {
                   if (this.camera.isBoundingBoxInFrustum(shield.getRenderBounds())) {
-                     double dist = shield.getDistanceSqToEntity(player);
+                     double dist = shield.distanceToSqr(player);
                      double range = 64.0;
                      if (!(dist > range * range)) {
                         float h = shield.getHeight() / 2.0F;
                         GL11.glPushMatrix();
-                        GL11.glTranslatef((float)shield.pos.xCoord, (float)shield.pos.yCoord + h * 2.5F, (float)shield.pos.zCoord);
+                        GL11.glTranslatef((float)shield.pos.x, (float)shield.pos.y + h * 2.5F, (float)shield.pos.z);
                         this.renderHealth(shield, shield.getUIColor(this.mc.theWorld), event.partialTicks);
                         GL11.glPopMatrix();
                      }
@@ -106,7 +106,7 @@ public enum FTShieldRenderer {
          }
 
          if (player != null
-            && player.getHeldItem() == null
+            && player.getMainHandItem() == null
             && player instanceof Player
             && FTPlayerData.getData((Player)player).shieldCooldown <= 0) {
             MovingObjectPosition mop = this.mc.objectMouseOver;
@@ -115,11 +115,11 @@ public enum FTShieldRenderer {
             if (hero != null && (e = hero.getEnabledModifier(player, FTModifiers.SHIELD)) != null) {
                if (mop == null || mop.typeOfHit != MovingObjectType.BLOCK || mop.sideHit != 1) {
                   float r = 3.0F;
-                  Vec3 look = player.getLook(event.partialTicks);
+                  Vec3 look = player.getViewVector(event.partialTicks);
                   Vec3 src = Vectors.getPosition(player, event.partialTicks)
-                     .addVector(look.xCoord * 3.0, look.yCoord * 3.0 + Vectors.getOffset(player), look.zCoord * 3.0);
+                     .addVector(look.x * 3.0, look.y * 3.0 + Vectors.getOffset(player), look.z * 3.0);
                   Vec3 dst = src.addVector(0.0, -e.get(PowerProperty.MAX_HEIGHT), 0.0);
-                  mop = player.worldObj.rayTraceBlocks(src, dst, false, false, true);
+                  mop = player.level.rayTraceBlocks(src, dst, false, false, true);
                }
 
                if (mop != null && mop.typeOfHit == MovingObjectType.BLOCK && mop.sideHit == 1) {
@@ -128,9 +128,9 @@ public enum FTShieldRenderer {
                      player,
                      e,
                      color,
-                     mop.hitVec.xCoord,
-                     mop.hitVec.yCoord + 0.5,
-                     mop.hitVec.zCoord,
+                     mop.hitVec.x,
+                     mop.hitVec.y + 0.5,
+                     mop.hitVec.z,
                      event.partialTicks
                   );
                }
@@ -205,8 +205,8 @@ public enum FTShieldRenderer {
       float bx = 0.3F;
       float by = 0.5F;
       float indent = 0.3F;
-      float xbendLength = Mth.sqrt_float(bx * bx * w * w + indent * indent) / w;
-      float ybendLength = Mth.sqrt_float(by * by * h * h + indent * indent) / h;
+      float xbendLength = Mth.sqrt(bx * bx * w * w + indent * indent) / w;
+      float ybendLength = Mth.sqrt(by * by * h * h + indent * indent) / h;
       float totU = 2.0F + xbendLength * 2.0F;
       float totV = 2.0F + ybendLength * 2.0F;
       float ux = xbendLength / totU;
@@ -215,7 +215,7 @@ public enum FTShieldRenderer {
       by++;
       if (shader != null) {
          shader.setAR(w / h * totU / totV);
-         shader.setSize(5.0F * h);
+         shader.refreshDimensions(5.0F * h);
       }
 
       int a = Math.round(255.0F * opacity);

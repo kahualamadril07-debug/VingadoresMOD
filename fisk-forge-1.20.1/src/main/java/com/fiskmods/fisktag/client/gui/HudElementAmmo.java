@@ -61,11 +61,11 @@ public class HudElementAmmo extends HudElement {
          int x = width / 2;
          int y = height / 2 + 50;
          this.setupAlpha();
-         this.drawCenteredString(this.mc.fontRendererObj, s, x, y, 16777215 | a);
+         this.drawCenteredString(this.mc.font, s, x, y, 16777215 | a);
          this.finishAlpha();
       }
 
-      ItemStack stack = this.mc.thePlayer.getHeldItem();
+      ItemStack stack = this.mc.thePlayer.getMainHandItem();
       FiskTagWeapon weapon;
       if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null) {
          int a1 = 100;
@@ -115,7 +115,7 @@ public class HudElementAmmo extends HudElement {
 
             for (int i = 0; i < max; i++) {
                if (reload > 0.0F && i < ammo) {
-                  float f = FiskMath.curve(Mth.clamp_float((1.0F - reload) * max - i, 0.0F, 1.0F));
+                  float f = FiskMath.curve(Mth.clamp((1.0F - reload) * max - i, 0.0F, 1.0F));
                   if (f > 0.0F) {
                      tessellator.setColorRGBA_I(c1, 100);
                      tessellator.addVertex(cx - 3.5F, cy + ch, this.zLevel);
@@ -236,7 +236,7 @@ public class HudElementAmmo extends HudElement {
          float timer = Vars.RELOAD_TIMER.interpolate(this.mc.thePlayer);
          if (timer > 0.0F && timer < 1.0F) {
             int corners = 6;
-            int curr = Mth.floor_float(timer * corners);
+            int curr = Mth.floor(timer * corners);
             float angle = 360.0F / corners;
             float[] r = new float[]{10.0F, 18.0F};
             tessellator.setColorOpaque_I(-1);
@@ -272,7 +272,7 @@ public class HudElementAmmo extends HudElement {
          GL11.glEnable(3553);
          this.finishAlpha();
          String s = usesAmmo ? ammo + EnumChatFormatting.DARK_GRAY.toString() + "/" + EnumChatFormatting.GRAY + max : "\u221e";
-         this.drawString(this.mc.fontRendererObj, s, x - w / 2 - 10 - this.mc.fontRendererObj.getStringWidth(s), (int)cy + 2, ammo == 0 && usesAmmo ? 12263456 : c1);
+         this.drawString(this.mc.font, s, x - w / 2 - 10 - this.mc.font.getStringWidth(s), (int)cy + 2, ammo == 0 && usesAmmo ? 12263456 : c1);
          return true;
       } else {
          return true;
@@ -280,11 +280,11 @@ public class HudElementAmmo extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.prevShootTimer = this.shootTimer;
          this.prevReloadTimer = this.reloadTimer;
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          boolean flag = false;
          FiskTagWeapon weapon;
          if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null && weapon.usesAmmo()) {

@@ -50,8 +50,8 @@ public class EntityBatarang extends EntityProjectile {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.prevSpinTime = this.spinTime;
       if (this.spinTime == 0.0F) {
          this.spinTime = this.spinTime + this.rand.nextFloat() * 100.0F;
@@ -67,18 +67,18 @@ public class EntityBatarang extends EntityProjectile {
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
@@ -111,14 +111,14 @@ public class EntityBatarang extends EntityProjectile {
 
                this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
                if (!(mop.entityHit instanceof EnderMan)) {
-                  this.setDead();
+                  this.discard();
                }
             } else {
                this.motionX *= -0.1;
                this.motionY *= -0.1;
                this.motionZ *= -0.1;
-               this.rotationYaw += 180.0F;
-               this.prevRotationYaw += 180.0F;
+               this.yRot += 180.0F;
+               this.yRotO += 180.0F;
                this.ticksInAir = 0;
             }
          }

@@ -32,7 +32,7 @@ public class BeamConstlnHolder extends InitializableResource {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       for (BeamConstlnHolder.Beam beam : this.beams) {
          beam.load();
       }

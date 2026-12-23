@@ -13,8 +13,8 @@ public class DataVarScopeTimer extends DataVarInterp<Float> {
    }
 
    private static void onValueChanged(Entity entity, Float prev, Float value) {
-      if ((prev == 0.0F && value > 0.0F || prev == 1.0F && value < 1.0F) && entity.worldObj.isRemote && entity instanceof LivingEntity) {
-         Optional.ofNullable(((LivingEntity)entity).getHeldItem())
+      if ((prev == 0.0F && value > 0.0F || prev == 1.0F && value < 1.0F) && entity.level.isClientSide && entity instanceof LivingEntity) {
+         Optional.ofNullable(((LivingEntity)entity).getMainHandItem())
             .map(ItemFTWeapon::get)
             .ifPresent(t -> t.dispatchSoundAtEntity(entity, prev < 1.0F ? SoundTrigger.SCOPE_START : SoundTrigger.SCOPE_STOP));
       }

@@ -43,11 +43,11 @@ public class ModifierTentacles extends Modifier {
 
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
       float f = entry.get(PowerProperty.RANGE);
-      Vars.GRAB_DISTANCE.set(player, Mth.clamp_float(Vars.GRAB_DISTANCE.get(player) + scroll / f * 2.0F, 0.0F, 1.0F)).sync();
+      Vars.GRAB_DISTANCE.set(player, Mth.clamp(Vars.GRAB_DISTANCE.get(player) + scroll / f * 2.0F, 0.0F, 1.0F)).sync();
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          Climbing c = entry.get(PowerProperty.CLIMBING);
          List<Integer> list = Vars.TENTACLES.get(entity);
@@ -57,7 +57,7 @@ public class ModifierTentacles extends Modifier {
             && Vars.TENTACLE_EXTEND_TIMER.get(entity) >= 1.0F
             && count(entity, list, EntityTentacle::isAnchored) >= c.minAnchors;
          if (entity instanceof Player) {
-            climbing = !((Player)entity).capabilities.isFlying && climbing;
+            climbing = !((Player)entity).getAbilities.flying && climbing;
          }
 
          if (lift && climbing) {
@@ -75,7 +75,7 @@ public class ModifierTentacles extends Modifier {
             entity.fallDistance = 0.0F;
          }
 
-         if (entity.worldObj.isRemote) {
+         if (entity.level.isClientSide) {
             EffectRenderHandler.addPersistent(entity, EffectTentacles.INSTANCE);
             if (climbRange > 0.0F && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
                Player player = (Player)entity;
@@ -91,8 +91,8 @@ public class ModifierTentacles extends Modifier {
                if (list != null && !list.isEmpty() && FiskHeroes.proxy.getMovementInput().jump() && !this.prevJumping) {
                   if (this.liftToggleTimer > 0) {
                      Vars.TENTACLE_LIFT.set(player, !lift).sync();
-                     if (!lift && player.capabilities.isFlying) {
-                        player.capabilities.isFlying = false;
+                     if (!lift && player.getAbilities.flying) {
+                        player.getAbilities.flying = false;
                         player.sendPlayerAbilities();
                      }
                   }
@@ -116,20 +116,20 @@ public class ModifierTentacles extends Modifier {
                      f *= 1.2F;
                   }
 
-                  player.moveFlying(player.moveStrafing, player.moveForward, f);
+                  player.moveFlying(player.xxa, player.zza, f);
                }
             }
          }
 
-         Entity grabbed = entity.worldObj.getEntityByID(Vars.GRAB_ID.get(entity));
-         if (grabbed != null && grabbed.isEntityAlive()) {
+         Entity grabbed = entity.level.getEntityByID(Vars.GRAB_ID.get(entity));
+         if (grabbed != null && grabbed.isAlive()) {
             float scale = Vars.SCALE.get(entity);
             float range = entry.get(PowerProperty.RANGE);
             double d = (grabbed instanceof ItemEntity ? 1.0F : FiskMath.lerp(2.0F, range, Vars.GRAB_DISTANCE.get(entity))) * scale;
             Vec3 v = Vectors.getOffsetCoords(entity, 0.0, 0.0, d).subtract(Vectors.centerOf(grabbed));
-            grabbed.motionX = grabbed.motionX * 0.2 - v.xCoord * 0.2;
-            grabbed.motionY = grabbed.motionY * 0.2 - v.yCoord * 0.2;
-            grabbed.motionZ = grabbed.motionZ * 0.2 - v.zCoord * 0.2;
+            grabbed.motionX = grabbed.motionX * 0.2 - v.x * 0.2;
+            grabbed.motionY = grabbed.motionY * 0.2 - v.y * 0.2;
+            grabbed.motionZ = grabbed.motionZ * 0.2 - v.z * 0.2;
             grabbed.fallDistance = 0.0F;
          } else if (Vars.GRAB_ID.get(entity) > -1) {
             forEach(entity, list, t -> t.hook(null));
@@ -145,7 +145,7 @@ public class ModifierTentacles extends Modifier {
    }
 
    public static <T> T stream(Entity entity, List<Integer> list, Function<Stream<Entity>, T> func, T defVal) {
-      return list != null && !list.isEmpty() ? func.apply(list.stream().map(entity.worldObj::getEntityByID)) : defVal;
+      return list != null && !list.isEmpty() ? func.apply(list.stream().map(entity.level::getEntityByID)) : defVal;
    }
 
    public static int count(Entity entity, List<Integer> list, Predicate<EntityTentacle> p) {
@@ -165,7 +165,7 @@ public class ModifierTentacles extends Modifier {
    public static void forEach(Entity entity, List<Integer> list, Predicate<EntityTentacle> p, Consumer<EntityTentacle> c) {
       if (list != null) {
          for (Integer id : list) {
-            Entity e = entity.worldObj.getEntityByID(id);
+            Entity e = entity.level.getEntityByID(id);
             if (e instanceof EntityTentacle && p.test((EntityTentacle)e)) {
                c.accept((EntityTentacle)e);
             }

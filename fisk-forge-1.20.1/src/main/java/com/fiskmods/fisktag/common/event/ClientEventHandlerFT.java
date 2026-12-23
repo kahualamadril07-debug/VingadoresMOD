@@ -29,8 +29,8 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.RenderTickEvent;
@@ -106,7 +106,7 @@ public enum ClientEventHandlerFT {
             SpectatorHandler.update(this.mc);
          }
 
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          FiskTagWeapon weapon;
          if (stack != null
             && (weapon = ItemFTWeapon.get(stack)) != null
@@ -123,7 +123,7 @@ public enum ClientEventHandlerFT {
          FiskTagSession session = FTMapData.get(this.mc.theWorld).getActiveSession();
          if (session != null) {
             if (this.mc.thePlayer != null && this.mc.currentScreen == null) {
-               if (this.mc.thePlayer.capabilities.isCreativeMode || !GameSettings.isKeyDown(this.mc.gameSettings.keyBindInventory)) {
+               if (this.mc.thePlayer.getAbilities.instabuild || !GameSettings.isKeyDown(this.mc.gameSettings.keyBindInventory)) {
                   GuiSelectWeapon.INSTANCE.closed = false;
                } else if (!GuiSelectWeapon.INSTANCE.closed) {
                   this.mc.displayGuiScreen(GuiSelectWeapon.INSTANCE.init());
@@ -152,7 +152,7 @@ public enum ClientEventHandlerFT {
                               double y = entity.posY + entity.motionY * f * i;
                               double z = entity.posZ + entity.motionZ * f * i;
                               EntityFX particle = SHParticlesClient.spawnParticleClient(
-                                 SHParticleType.ENERGY_SMOKE, x, y, z, rgb.xCoord, rgb.yCoord, rgb.zCoord, 128.0
+                                 SHParticleType.ENERGY_SMOKE, x, y, z, rgb.x, rgb.y, rgb.z, 128.0
                               );
                               if (particle != null) {
                                  particle.multipleParticleScaleBy(2.0F);
@@ -166,7 +166,7 @@ public enum ClientEventHandlerFT {
                if (this.mc.thePlayer != null) {
                   HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
                   if (iter != null && iter.hero.getFuncBoolean(this.mc.thePlayer, "fisktagScroll", false)) {
-                     this.mc.thePlayer.inventory.currentItem = Mth.clamp_int(this.mc.thePlayer.inventory.currentItem, 0, 1);
+                     this.mc.thePlayer.inventory.currentItem = Mth.clamp(this.mc.thePlayer.inventory.currentItem, 0, 1);
                   } else {
                      this.mc.thePlayer.inventory.currentItem = 0;
                   }
@@ -179,7 +179,7 @@ public enum ClientEventHandlerFT {
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onRenderLivingPre(Pre event) {
       if (this.mc.thePlayer != null && event.entity instanceof Player) {
-         if (FTHelper.isGameInProgress(event.entity.worldObj) && FTHelper.isFiskTagActive(event.entity.worldObj)) {
+         if (FTHelper.isGameInProgress(event.entity.level) && FTHelper.isFiskTagActive(event.entity.level)) {
             FTPlayerData.PlayerState state = FTPlayerData.PlayerState.get(event.entity);
             if (state == FTPlayerData.PlayerState.SPECTATING || !state.isPlaying() && FTPlayerData.PlayerState.get(this.mc.thePlayer).isPlaying()) {
                event.setCanceled(true);
@@ -199,8 +199,8 @@ public enum ClientEventHandlerFT {
 
    @SubscribeEvent
    public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
-      if (this.mc.thePlayer != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.worldObj)) {
-         FiskTagMatch match = FiskTagSession.get(event.entity.worldObj).map(FiskTagSession::getMatch).orElse(null);
+      if (this.mc.thePlayer != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.level)) {
+         FiskTagMatch match = FiskTagSession.get(event.entity.level).map(FiskTagSession::getMatch).orElse(null);
          if (match != null) {
             if (SpectatorHandler.isSpectating(this.mc.thePlayer)) {
                if (!FTPlayerData.PlayerState.get(event.entity).isPlaying()) {
@@ -226,8 +226,8 @@ public enum ClientEventHandlerFT {
             && !event.entity.isInvisibleToPlayer(Minecraft.getMinecraft().thePlayer)
             && event.entity.riddenByEntity == null) {
             float scale = 0.02666667F;
-            double distSq = event.entity.getDistanceSqToEntity(RenderManager.instance.livingPlayer);
-            float maxRange = event.entity.isSneaking() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
+            double distSq = event.entity.distanceToSqr(RenderManager.instance.livingPlayer);
+            float maxRange = event.entity.isShiftKeyDown() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
             if (distSq >= maxRange * maxRange) {
                return;
             }
@@ -247,7 +247,7 @@ public enum ClientEventHandlerFT {
             GL11.glDisable(2896);
             GL11.glDepthMask(false);
             OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-            if (event.entity.isSneaking()) {
+            if (event.entity.isShiftKeyDown()) {
                GL11.glTranslatef(0.0F, 0.25F / scale, 0.0F);
             } else {
                GL11.glDisable(2929);
@@ -266,7 +266,7 @@ public enum ClientEventHandlerFT {
             tessellator.addVertex(maxX, -1.0, 0.0);
             tessellator.draw();
             GL11.glEnable(3553);
-            if (event.entity.isSneaking()) {
+            if (event.entity.isShiftKeyDown()) {
                GL11.glDepthMask(true);
                fontRenderer.drawString(text, -textWidth, 0, 553648127);
                this.renderExperienceBadge(e.getLevel(), textWidth, 1.0F, 1.0F, 1.0F, 0.125F);
@@ -294,7 +294,7 @@ public enum ClientEventHandlerFT {
          event.setCanceled(true);
       } else if (event.gui instanceof InventoryEffectRenderer
          && FTHelper.isFiskTagActive(this.mc.theWorld)
-         && !this.mc.thePlayer.capabilities.isCreativeMode) {
+         && !this.mc.thePlayer.getAbilities.instabuild) {
          event.setCanceled(true);
       }
    }
@@ -304,7 +304,7 @@ public enum ClientEventHandlerFT {
       int x = event.target.blockX;
       int y = event.target.blockY;
       int z = event.target.blockZ;
-      if (this.mc.theWorld.getBlock(x, y, z) == FTBlocks.barrier
+      if (this.mc.theWorld.getBlockState(x, y, z) == FTBlocks.barrier
          && (event.currentItem == null || event.currentItem.getItem() != Item.getItemFromBlock(FTBlocks.barrier))) {
          event.setCanceled(true);
       }

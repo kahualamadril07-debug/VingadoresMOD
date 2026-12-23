@@ -11,7 +11,7 @@ import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
@@ -22,7 +22,7 @@ import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum BountyTagRenderer {
@@ -39,22 +39,22 @@ public enum BountyTagRenderer {
          FiskTagMatch match = FiskTagSession.get(this.mc.theWorld).map(FiskTagSession::getMatch).orElse(null);
          if (match != null && match.getGamemode() == Gamemode.BOUNTYHUNT) {
             Entity target = FTPlayerData.getData(this.mc.thePlayer).getBountyEntity();
-            if (target != null && target.isEntityAlive() && target != this.mc.renderViewEntity && !target.isInvisibleToPlayer(this.mc.thePlayer)) {
-               double d0 = FiskMath.lerp(this.mc.renderViewEntity.prevPosX, this.mc.renderViewEntity.posX, event.partialTicks);
-               double d1 = FiskMath.lerp(this.mc.renderViewEntity.prevPosY, this.mc.renderViewEntity.posY, event.partialTicks);
-               double d2 = FiskMath.lerp(this.mc.renderViewEntity.prevPosZ, this.mc.renderViewEntity.posZ, event.partialTicks);
+            if (target != null && target.isAlive() && target != this.mc.renderViewEntity && !target.isInvisibleToPlayer(this.mc.thePlayer)) {
+               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.posX, event.partialTicks);
+               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.posY, event.partialTicks);
+               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.posZ, event.partialTicks);
                ScoreTeam team;
                if (target.isInRangeToRender3d(d0, d1, d2) && target instanceof LivingEntity && (team = ScoreTeam.get((LivingEntity)target)) != null) {
-                  double x = FiskMath.lerp(target.prevPosX, target.posX, event.partialTicks);
-                  double y = FiskMath.lerp(target.prevPosY, target.posY, event.partialTicks) + target.height + 0.3F;
-                  double z = FiskMath.lerp(target.prevPosZ, target.posZ, event.partialTicks);
-                  float dist = this.getDistance(x, y, z, this.mc.renderViewEntity, event.partialTicks);
+                  double x = FiskMath.lerp(target.xo, target.posX, event.partialTicks);
+                  double y = FiskMath.lerp(target.yo, target.posY, event.partialTicks) + target.height + 0.3F;
+                  double z = FiskMath.lerp(target.zo, target.posZ, event.partialTicks);
+                  float dist = this.distanceTo(x, y, z, this.mc.renderViewEntity, event.partialTicks);
                   float fov = FiskMath.lerp(
                      SHReflection.fovModifierHandPrevField.get(this.mc.entityRenderer),
                      SHReflection.fovModifierHandField.get(this.mc.entityRenderer),
                      event.partialTicks
                   );
-                  float scale = Mth.sqrt_float(dist * 32.0F) / 500.0F * (1.0F + (fov - 1.0F) / 2.0F);
+                  float scale = Mth.sqrt(dist * 32.0F) / 500.0F * (1.0F + (fov - 1.0F) / 2.0F);
                   Optional<FiskTagConfig> config = FTMapData.get(this.mc.theWorld).config();
                   String text = String.format(Locale.ROOT, "%.1f m", dist);
                   int color = config.map(team::fromConfig).map(FTTeam::getUIColor).orElse(-1);
@@ -76,7 +76,7 @@ public enum BountyTagRenderer {
                   GL11.glRotatef(-RenderManager.instance.playerViewY, 0.0F, 1.0F, 0.0F);
                   GL11.glRotatef(RenderManager.instance.playerViewX, 1.0F, 0.0F, 0.0F);
                   GL11.glScalef(-scale, -scale, scale);
-                  GL11.glTranslatef(-(size - 4.0F + this.mc.fontRendererObj.getStringWidth(text)) / 2.0F, 0.0F, 0.0F);
+                  GL11.glTranslatef(-(size - 4.0F + this.mc.font.getStringWidth(text)) / 2.0F, 0.0F, 0.0F);
                   this.mc.getTextureManager().bindTexture(HudElementDeathMessages.TYPE_ICONS);
                   GL11.glPushMatrix();
                   GL11.glTranslatef(size / 12.0F, size / 12.0F, 0.0F);
@@ -84,11 +84,11 @@ public enum BountyTagRenderer {
                   GL11.glEnable(2929);
                   this.drawIcon(size, scale, color, 255);
                   GL11.glPopMatrix();
-                  GL11.glTranslatef(4.0F + size, -this.mc.fontRendererObj.FONT_HEIGHT / 2 + 0.5F, 0.0F);
+                  GL11.glTranslatef(4.0F + size, -this.mc.font.FONT_HEIGHT / 2 + 0.5F, 0.0F);
                   GL11.glDisable(2929);
-                  this.mc.fontRendererObj.drawString(text, 0, 0, -2130706433);
+                  this.mc.font.drawString(text, 0, 0, -2130706433);
                   GL11.glEnable(2929);
-                  this.mc.fontRendererObj.drawString(text, 0, 0, -1);
+                  this.mc.font.drawString(text, 0, 0, -1);
                   GL11.glShadeModel(7424);
                   GL11.glAlphaFunc(516, 0.1F);
                   GL11.glBlendFunc(770, 771);
@@ -132,10 +132,10 @@ public enum BountyTagRenderer {
       tessellator.draw();
    }
 
-   private float getDistance(double x, double y, double z, Entity entity2, float partialTicks) {
-      float dx = (float)(x - FiskMath.lerp(entity2.prevPosX, entity2.posX, partialTicks));
-      float dy = (float)(y - FiskMath.lerp(entity2.prevPosY, entity2.posY, partialTicks) - entity2.getEyeHeight());
-      float dz = (float)(z - FiskMath.lerp(entity2.prevPosZ, entity2.posZ, partialTicks));
-      return Mth.sqrt_float(dx * dx + dy * dy + dz * dz);
+   private float distanceTo(double x, double y, double z, Entity entity2, float partialTicks) {
+      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.posX, partialTicks));
+      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.posY, partialTicks) - entity2.getEyeHeight());
+      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.posZ, partialTicks));
+      return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 }

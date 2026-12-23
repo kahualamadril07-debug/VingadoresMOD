@@ -13,10 +13,10 @@ public class DataVarLightsOutId extends DataVar<Integer> {
 
    private static void onValueChanged(Entity entity, Integer prev, Integer value) {
       Entity e;
-      if (entity.worldObj.isRemote
+      if (entity.level.isClientSide
          && value > -1
          && entity instanceof LivingEntity
-         && (e = entity.worldObj.getEntityByID(value)) instanceof EntityShadowDome) {
+         && (e = entity.level.getEntityByID(value)) instanceof EntityShadowDome) {
          ((EntityShadowDome)e).modifierEntry.dispatchSoundAtEntity(e, SoundTrigger.FORM);
       }
    }

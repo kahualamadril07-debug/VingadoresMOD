@@ -22,9 +22,9 @@ public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTracked
       this.width = 0.6F;
       this.height = 1.8F;
       this.yOffset = 0.0F;
-      this.capabilities.isFlying = true;
+      this.getAbilities.flying = true;
       this.rotationYawHead = 0.0F;
-      this.setDead();
+      this.discard();
    }
 
    @Override
@@ -46,7 +46,7 @@ public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTracked
       this.setup(HeroTracker.getHeroIter(SHHelper.getEquipment(this), null), type);
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.ticksExisted++;
    }
 

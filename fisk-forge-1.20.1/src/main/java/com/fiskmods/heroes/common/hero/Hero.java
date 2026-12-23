@@ -107,9 +107,9 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
          this.iterations = ImmutableMap.copyOf(idMap);
          this.iterationKeyMap = ImmutableMap.copyOf(keyMap);
          this.init();
-         HeroPackEngine.getNavigator().push(id.toString());
+         HeroPackEngine.getNavigation().push(id.toString());
          this.powers.bake();
-         HeroPackEngine.getNavigator().back();
+         HeroPackEngine.getNavigation().back();
          this.postInit();
       }
    }
@@ -123,7 +123,7 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    }
 
    public final String getDomain() {
-      return this.registryName.getResourceDomain();
+      return this.registryName.getNamespace();
    }
 
    protected final void setHelmet(String armorType) {
@@ -243,13 +243,13 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    }
 
    public final void dispatchSound(LivingEntity entity, SoundTrigger trigger, Modifier modifier) {
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          this.getEnabledModifiers(entity, modifier).forEach(t -> t.dispatchSoundAtEntity(entity, trigger));
       }
    }
 
    public final void dispatchSound(LivingEntity entity, SoundTrigger trigger, Modifier... modifiers) {
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          List<Modifier> list = Arrays.asList(modifiers);
          this.getModifierEntries()
             .filter(t -> list.contains(t.modifier) && this.isModifierEnabled(entity, t))
@@ -269,15 +269,15 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
       return String.valueOf(this.getVersion());
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "hero." + this.getName().replace(':', '.');
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName() + ".name").trim().replace("\\u00f1", "\u00f1");
+      return Language.translateToLocal(this.getDescriptionId() + ".name").trim().replace("\\u00f1", "\u00f1");
    }
 
-   public void onUpdate(LivingEntity entity, Phase phase) {
+   public void tick(LivingEntity entity, Phase phase) {
       this.powers.updateModifiers(entity, this, phase);
       ModifierMetalSkin.onUpdateGlobal(entity, this, phase);
    }
@@ -531,7 +531,7 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    }
 
    @Override
-   public Tag writeToNBT() {
+   public Tag save() {
       return new StringTag(this.getName());
    }
 

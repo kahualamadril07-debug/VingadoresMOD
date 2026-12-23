@@ -33,20 +33,20 @@ public class WhipDamage implements IPowerProperty<WhipDamage> {
       return this;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
 
-      if (nbt.hasKey("Burn", 10)) {
-         CompoundTag tag = nbt.getCompoundTag("Burn");
+      if (nbt.contains("Burn", 10)) {
+         CompoundTag tag = nbt.getCompound("Burn");
          this.burnFrequencyRule = PropertyGetter.CONST_1;
-         this.burnFrequency = tag.getInteger("Frequency");
-         if (tag.hasKey("DamageProfile", 10)) {
-            this.burnProfile = DamageProfile.readFromNBT(tag.getCompoundTag("DamageProfile"));
+         this.burnFrequency = tag.getInt("Frequency");
+         if (tag.contains("DamageProfile", 10)) {
+            this.burnProfile = DamageProfile.readFromNBT(tag.getCompound("DamageProfile"));
          }
 
-         if (tag.hasKey("FrequencyRule", 8)) {
+         if (tag.contains("FrequencyRule", 8)) {
             Rule<Float> rule = Rule.getFromName(tag.getString("FrequencyRule"));
             if (rule != null) {
                this.burnFrequencyRule = rule;
@@ -55,19 +55,19 @@ public class WhipDamage implements IPowerProperty<WhipDamage> {
       }
    }
 
-   public CompoundTag writeEntityToNBT(CompoundTag nbt) {
+   public CompoundTag addAdditionalSaveData(CompoundTag nbt) {
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
 
       CompoundTag tag = new CompoundTag();
       if (this.burnProfile != null) {
-         tag.setTag("DamageProfile", this.burnProfile.writeToNBT(new CompoundTag()));
+         tag.put("DamageProfile", this.burnProfile.save(new CompoundTag()));
       }
 
-      tag.setString("FrequencyRule", this.burnFrequencyRule.delegate.name());
-      tag.setInteger("Frequency", this.burnFrequency);
-      nbt.setTag("Burn", tag);
+      tag.putString("FrequencyRule", this.burnFrequencyRule.delegate.name());
+      tag.putInt("Frequency", this.burnFrequency);
+      nbt.put("Burn", tag);
       return nbt;
    }
 

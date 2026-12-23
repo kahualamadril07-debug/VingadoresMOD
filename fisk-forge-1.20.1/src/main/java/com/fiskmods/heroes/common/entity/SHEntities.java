@@ -38,7 +38,7 @@ import java.util.Locale;
 import java.util.Set;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 public class SHEntities {
    private static int nextID;
@@ -50,7 +50,7 @@ public class SHEntities {
       nextID = -1;
 
       for (ArrowType type : ArrowType.REGISTRY) {
-         String s = type.getDomain() + ":arrow_" + type.getRegistryName().getResourcePath();
+         String s = type.getDomain() + ":arrow_" + type.getRegistryName().getPath();
          registerEntity(type.entity, s, 64, 20, true);
       }
 

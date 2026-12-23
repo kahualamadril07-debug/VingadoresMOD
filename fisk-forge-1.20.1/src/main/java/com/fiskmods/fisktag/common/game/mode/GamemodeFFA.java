@@ -26,13 +26,13 @@ public class GamemodeFFA extends Gamemode {
 
    @Override
    public SpawnLocation selectSpawnLocation(ServerFiskTagMatch match, Player player, ScoreTeam team, FiskTagMatch.MatchState state) {
-      if (player.worldObj.playerEntities.size() < 2) {
+      if (player.level.playerEntities.size() < 2) {
          return super.selectSpawnLocation(match, player, team, state);
       }
 
       List<SpawnLocation> spawns = match.getMap().getSpawns(SpawnTeam.NEUTRAL);
       List<Player> enemies = new ArrayList<>();
-      enemies.addAll(player.worldObj.playerEntities);
+      enemies.addAll(player.level.playerEntities);
       enemies.remove(player);
       if (spawns.isEmpty()) {
          spawns = match.getMap().getSpawns(SpawnTeam.RED);

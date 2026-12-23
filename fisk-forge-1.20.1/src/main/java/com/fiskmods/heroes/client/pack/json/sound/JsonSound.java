@@ -81,8 +81,8 @@ public class JsonSound implements IJsonObject<JsonSound> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
-      if (StringUtils.isNullOrEmpty(this.sound)) {
+   public void init(ResourceManager manager) throws IOException {
+      if (StringUtil.isNullOrEmpty(this.sound)) {
          throw new IOException(String.format("Sound event can't have no sound path!"));
       }
 

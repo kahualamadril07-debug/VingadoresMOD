@@ -37,26 +37,26 @@ public class BlockCreetleJar extends Block implements EntityBlock {
       return false;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return -1;
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityCreetleJar) {
          TileEntityCreetleJar jar = (TileEntityCreetleJar)tile;
-         ItemStack stack = player.getHeldItem();
+         ItemStack stack = player.getMainHandItem();
          if (stack != null && stack.getItem() == ModItems.creetleChip) {
-            if (!world.isRemote) {
+            if (!world.isClientSide) {
                jar.feed();
-               if (!player.capabilities.isCreativeMode) {
+               if (!player.getAbilities.instabuild) {
                   stack.animationsToGo = 5;
                   if (--stack.stackSize == 0) {
-                     player.setCurrentItemOrArmor(0, null);
+                     player.setItemSlot(0, null);
                   }
                }
             }
@@ -71,21 +71,21 @@ public class BlockCreetleJar extends Block implements EntityBlock {
 
                for (int i = 0; i < num; i++) {
                   Vec3 mot = Vec3.createVectorHelper((world.rand.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0.0);
-                  mot.rotateAroundX(player.rotationPitch * (float) Math.PI / 180.0F);
-                  mot.rotateAroundY(-(player.rotationYaw + 180.0F) * (float) Math.PI / 180.0F);
+                  mot.xRot(player.xRot * (float) Math.PI / 180.0F);
+                  mot.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
                   Vec3 pos = Vec3.createVectorHelper((world.rand.nextFloat() - 0.5) * 0.3, -world.rand.nextFloat() * 0.6 - 0.3, 0.6);
-                  pos.rotateAroundX(player.rotationPitch * (float) Math.PI / 180.0F);
-                  pos.rotateAroundY(-(player.rotationYaw + 180.0F) * (float) Math.PI / 180.0F);
+                  pos.xRot(player.xRot * (float) Math.PI / 180.0F);
+                  pos.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
                   pos = pos.addVector(creetle.posX, creetle.posY + creetle.getEyeHeight(), creetle.posZ);
-                  world.spawnParticle(s, pos.xCoord, pos.yCoord, pos.zCoord, mot.xCoord, mot.yCoord + 0.05, mot.zCoord);
+                  world.spawnParticle(s, pos.x, pos.y, pos.z, mot.x, mot.y + 0.05, mot.z);
                }
             }
 
             if (world.rand.nextFloat() < 0.3F) {
-               world.playSoundAtEntity(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+               world.playSound(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
             }
 
-            world.playSoundAtEntity(player, "random.eat", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+            world.playSound(player, "random.eat", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
             return true;
          }
       }
@@ -94,12 +94,12 @@ public class BlockCreetleJar extends Block implements EntityBlock {
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityCreetleJar) {
          TileEntityCreetleJar jar = (TileEntityCreetleJar)tile;
          jar.setFoodLevel(stack.getMetadata());
-         if (stack.hasDisplayName()) {
-            jar.setCustomName(stack.getDisplayName());
+         if (stack.hasCustomHoverName()) {
+            jar.setCustomName(stack.getHoverName());
          }
       }
    }
@@ -112,12 +112,12 @@ public class BlockCreetleJar extends Block implements EntityBlock {
    }
 
    public ItemStack getPickBlock(MovingObjectPosition target, Level world, int x, int y, int z, Player player) {
-      if (player.capabilities.isCreativeMode && player.isSneaking()) {
+      if (player.getAbilities.instabuild && player.isShiftKeyDown()) {
          return null;
       }
 
       ItemStack stack = super.getPickBlock(target, world, x, y, z, player);
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityCreetleJar) {
          this.writeToItemStack((TileEntityCreetleJar)tile, stack);
       }
@@ -125,11 +125,11 @@ public class BlockCreetleJar extends Block implements EntityBlock {
       return stack;
    }
 
-   public boolean removedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
+   public boolean onDestroyedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
       int metadata = world.getBlockMetadata(x, y, z);
-      if (!world.isRemote && (player == null || !player.capabilities.isCreativeMode)) {
+      if (!world.isClientSide && (player == null || !player.getAbilities.instabuild)) {
          ItemStack stack = new ItemStack(this, 1, this.damageDropped(metadata));
-         BlockEntity tile = world.getTileEntity(x, y, z);
+         BlockEntity tile = world.getBlockEntity(x, y, z);
          if (tile instanceof TileEntityCreetleJar) {
             this.writeToItemStack((TileEntityCreetleJar)tile, stack);
          }
@@ -140,10 +140,10 @@ public class BlockCreetleJar extends Block implements EntityBlock {
          double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
-         world.spawnEntityInWorld(entityitem);
+         world.addFreshEntity(entityitem);
       }
 
-      return super.removedByPlayer(world, player, x, y, z, willHarvest);
+      return super.onDestroyedByPlayer(world, player, x, y, z, willHarvest);
    }
 
    public int quantityDropped(Random random) {
@@ -155,7 +155,7 @@ public class BlockCreetleJar extends Block implements EntityBlock {
    }
 
    public int getComparatorInputOverride(Level world, int x, int y, int z, int side) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       return tile instanceof TileEntityCreetleJar ? ((TileEntityCreetleJar)tile).getPower() : 0;
    }
 

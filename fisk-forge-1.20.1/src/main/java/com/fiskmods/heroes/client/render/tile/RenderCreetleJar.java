@@ -38,7 +38,7 @@ public class RenderCreetleJar extends TileEntitySpecialRenderer {
       GL11.glTranslatef(0.0F, -1.5F, 0.0F);
       EntityCreetle creetle = tile.getCreetle();
       if (creetle != null) {
-         float yaw = SHRenderHelper.interpolate(creetle.rotationYaw, creetle.prevRotationYaw);
+         float yaw = SHRenderHelper.interpolate(creetle.yRot, creetle.yRotO);
          float scale = tile.getScale();
          GL11.glPushMatrix();
          GL11.glScalef(scale, scale, scale);
@@ -49,10 +49,10 @@ public class RenderCreetleJar extends TileEntitySpecialRenderer {
             Render render = RenderManager.instance.getEntityRenderObject(creetle);
             if (render instanceof RendererLivingEntity
                && mop != null
-               && mop.blockX == tile.xCoord
-               && mop.blockY == tile.yCoord
-               && mop.blockZ == tile.zCoord) {
-               double dist = creetle.getDistanceSqToEntity(Minecraft.getMinecraft().thePlayer);
+               && mop.blockX == tile.x
+               && mop.blockY == tile.y
+               && mop.blockZ == tile.z) {
+               double dist = creetle.distanceToSqr(Minecraft.getMinecraft().thePlayer);
                float f = 0.02666667F;
                SHReflection.renderNametag((RendererLivingEntity)render, creetle, 0.0, 0.4, 0.0, tile.getCustomName(), f, dist);
             }

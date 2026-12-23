@@ -53,14 +53,14 @@ public class EquipmentRapidWebs extends Equipment implements IWebGadget {
 
    public void shoot(LivingEntity entity) {
       super.onUsed(entity);
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          this.dispatchSoundAtEntity(entity, SoundTrigger.SHOOT);
       }
    }
 
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
-      return t -> this.constructor.apply(t.worldObj, t, this.damageProfile, 0);
+      return t -> this.constructor.apply(t.level, t, this.damageProfile, 0);
    }
 
    @Override

@@ -43,7 +43,7 @@ public class SpellEarthSwallow extends Spell {
 
    @Override
    public boolean canTrigger(LivingEntity caster) {
-      if (caster.worldObj.isRemote) {
+      if (caster.level.isClientSide) {
          return true;
       }
 
@@ -53,14 +53,14 @@ public class SpellEarthSwallow extends Spell {
 
    @Override
    public void onTrigger(LivingEntity caster) {
-      if (!caster.worldObj.isRemote) {
+      if (!caster.level.isClientSide) {
          if (this.targets.isEmpty()) {
             this.collectTargets(caster);
          }
 
          for (LivingEntity entity : this.targets) {
-            EntityEarthCrack crack = new EntityEarthCrack(caster.worldObj, caster, entity, this.damageProfile);
-            caster.worldObj.spawnEntityInWorld(crack);
+            EntityEarthCrack crack = new EntityEarthCrack(caster.level, caster, entity, this.damageProfile);
+            caster.level.addFreshEntity(crack);
             this.dispatchSoundAtEntity(crack, SoundTrigger.START);
          }
 
@@ -71,14 +71,14 @@ public class SpellEarthSwallow extends Spell {
    private void collectTargets(LivingEntity caster) {
       MovingObjectPosition mop = Raytrace.rayTrace(caster, this.range * this.rules[0].get(), 0, 1.0F);
       if (mop != null && mop.hitVec != null) {
-         double x = mop.hitVec.xCoord;
-         double y = mop.hitVec.yCoord;
-         double z = mop.hitVec.zCoord;
+         double x = mop.hitVec.x;
+         double y = mop.hitVec.y;
+         double z = mop.hitVec.z;
          float r = this.radius * this.rules[1].get();
          AABB aabb = AABB.getBoundingBox(x - r, y - r, z - r, x + r, y + r, z + r);
 
-         for (LivingEntity entity : caster.worldObj.getEntitiesWithinAABB(LivingEntity.class, aabb)) {
-            if (entity != caster && entity.isEntityAlive() && !entity.isOnSameTeam(caster) && this.canTarget(caster, entity)) {
+         for (LivingEntity entity : caster.level.getEntitiesOfClass(LivingEntity.class, aabb)) {
+            if (entity != caster && entity.isAlive() && !entity.isOnSameTeam(caster) && this.canTarget(caster, entity)) {
                this.targets.add(entity);
             }
          }

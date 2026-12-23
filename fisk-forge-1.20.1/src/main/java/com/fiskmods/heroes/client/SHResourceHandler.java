@@ -29,10 +29,10 @@ import com.fiskmods.heroes.pack.JSVarInterpreter;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Sets;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraftforge.fml.ProgressManager;
 import net.minecraftforge.fml.ProgressManager.ProgressBar;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.io.IOException;
@@ -122,11 +122,11 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       }
    }
 
-   public void onResourceManagerReload(IResourceManager manager) {
+   public void onResourceManagerReload(ResourceManager manager) {
       this.onResourceManagerReload(manager, false);
    }
 
-   public void onResourceManagerReload(IResourceManager manager, boolean packs) {
+   public void onResourceManagerReload(ResourceManager manager, boolean packs) {
       if (!this.freezeLoading) {
          if (!this.initialized) {
             this.initialized = true;
@@ -190,7 +190,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       }
    }
 
-   public void loadSounds(IResourceManager manager) {
+   public void loadSounds(ResourceManager manager) {
       ProgressBar bar = ProgressManager.push("Loading sound events", this.soundEvents.size(), false);
 
       for (Entry<String, Collection<Pair<ResourceLocation, Consumer<JsonSound>>>> e : this.soundEvents.asMap().entrySet()) {
@@ -211,7 +211,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       this.soundEvents.clear();
    }
 
-   public void loadV9Sounds(IResourceManager manager) {
+   public void loadV9Sounds(ResourceManager manager) {
       Map<String, Set<String>> map = new HashMap<>();
       map.put(SoundTrigger.MOVE.name(), Sets.newHashSet(new String[]{"fiskheroes:super_speed_move_loop_cw"}));
       map.put(SoundTrigger.SPRINT.name(), Sets.newHashSet(new String[]{"fiskheroes:super_speed_sprint_zoom"}));
@@ -219,7 +219,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       this.soundHandlerV9 = new V9SoundHandler(FiskHeroes.proxy.createSoundDispatcher(map));
    }
 
-   public void loadV9Trail(IResourceManager manager) {
+   public void loadV9Trail(ResourceManager manager) {
       ResourceLocation location = new ResourceLocation("fiskheroes", "velocity_nine");
       this.trailV9 = null;
 
@@ -241,7 +241,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       }
    }
 
-   public void loadSombreroModel(IResourceManager manager) {
+   public void loadSombreroModel(ResourceManager manager) {
       this.modelSombrero = null;
 
       try {
@@ -251,7 +251,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
       }
    }
 
-   public void loadBeam(IResourceManager manager, String name, Consumer<JsonBeam> c) {
+   public void loadBeam(ResourceManager manager, String name, Consumer<JsonBeam> c) {
       ResourceLocation location = new ResourceLocation("fiskheroes", name);
       c.accept(null);
 

@@ -55,14 +55,14 @@ public class HeroPackHeroLoader implements IHeroPackObjectLoader {
    @Override
    public void load(IHeroPack pack, ReloadContainer reload, ResourceLocation id, Callable<InputStream> input, AbstractHeroPackSerializer serializer) throws Exception {
       try {
-         HeroPackEngine.getNavigator().push(id.toString());
+         HeroPackEngine.getNavigation().push(id.toString());
          if (serializer != null) {
             serializer.putData(this.index(), id, FileHelper.readLines(new BufferedReader(new InputStreamReader(input.call()))));
          }
 
          this.load(pack, reload, id, JSScript.compile(new InputStreamReader(input.call())));
       } finally {
-         HeroPackEngine.getNavigator().back();
+         HeroPackEngine.getNavigation().back();
       }
    }
 
@@ -85,8 +85,8 @@ public class HeroPackHeroLoader implements IHeroPackObjectLoader {
 
       try {
          ResourceLocation location = new ResourceLocation(s);
-         if (location.getResourcePath().startsWith("external/")) {
-            location = new ResourceLocation(location.getResourceDomain(), location.getResourcePath().substring(9));
+         if (location.getPath().startsWith("external/")) {
+            location = new ResourceLocation(location.getNamespace(), location.getPath().substring(9));
             if (reload.externals.heroes().containsKey(location)) {
                return reload.externals.heroes().get(location).instantiate();
             }

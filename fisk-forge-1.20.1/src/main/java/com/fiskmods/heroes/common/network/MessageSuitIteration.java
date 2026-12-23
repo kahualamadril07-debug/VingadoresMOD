@@ -12,7 +12,7 @@ public class MessageSuitIteration extends AbstractMessage<MessageSuitIteration> 
    }
 
    public MessageSuitIteration(Player player, int iteration) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.iterationId = iteration;
    }
 

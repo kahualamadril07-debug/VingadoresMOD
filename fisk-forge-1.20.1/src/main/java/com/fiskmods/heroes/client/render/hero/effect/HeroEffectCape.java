@@ -84,17 +84,17 @@ public class HeroEffectCape extends HeroEffectJson {
             float scale = Vars.SCALE.interpolate(entity);
             double d3 = (
                   SHRenderHelper.interpolate(player.field_71094_bP, player.field_71091_bM)
-                     - SHRenderHelper.interpolate(player.posX, player.prevPosX)
+                     - SHRenderHelper.interpolate(player.posX, player.xo)
                )
                / scale;
             double d4 = (
                   SHRenderHelper.interpolate(player.field_71095_bQ, player.field_71096_bN)
-                     - SHRenderHelper.interpolate(player.posY, player.prevPosY)
+                     - SHRenderHelper.interpolate(player.posY, player.yo)
                )
                / scale;
             double d0 = (
                   SHRenderHelper.interpolate(player.field_71085_bR, player.field_71097_bO)
-                     - SHRenderHelper.interpolate(player.posZ, player.prevPosZ)
+                     - SHRenderHelper.interpolate(player.posZ, player.zo)
                )
                / scale;
             float bodyYaw = SHRenderHelper.interpolate(player.renderYawOffset, player.prevRenderYawOffset);
@@ -117,18 +117,18 @@ public class HeroEffectCape extends HeroEffectJson {
 
             float f10 = FiskMath.lerp(player.cameraYaw, player.prevCameraYaw, f7);
             f7 += Mth.sin(FiskMath.lerp(player.distanceWalkedModified, player.prevDistanceWalkedModified, f7) / scale * 6.0F) * 32.0F * f10;
-            f11 = Mth.clamp_float(f8 / 2.0F + f7, 0.0F, 110.0F);
+            f11 = Mth.clamp(f8 / 2.0F + f7, 0.0F, 110.0F);
             f12 = f11 / 100.0F;
             float f = this.data.get(player, 0.0F);
             float f1 = 1.0F - f * f * 0.8F;
             f2 = -0.261799F;
             float f3 = 1.0F;
             f4 = 1.0F - Math.min(f * 2.0F, 1.0F);
-            f5 = Mth.clamp_float((f - 0.5F) * 2.0F, 0.0F, 1.0F);
+            f5 = Mth.clamp((f - 0.5F) * 2.0F, 0.0F, 1.0F);
             Vec3 motion = Vectors.multiply(SHClientUtils.getMotion(player), 1.0F / scale);
-            if (motion.yCoord < 0.0) {
+            if (motion.y < 0.0) {
                motion = motion.normalize();
-               f3 = 1.0F - (float)Math.pow(-motion.yCoord, 1.5);
+               f3 = 1.0F - (float)Math.pow(-motion.y, 1.5);
             }
 
             f2 = f3 * -1.570796F + (1.0F - f3) * f2;

@@ -25,20 +25,20 @@ public class GuiScreenReloading extends GuiScreen {
       this.mc.displayGuiScreen(this.nextGui);
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.prevGui != null) {
-         this.prevGui.drawScreen(mouseX, mouseY, partialTicks);
-         this.drawGradientRect(0, 0, this.width, this.height, -1072689136, -804253680);
+         this.prevGui.render(mouseX, mouseY, partialTicks);
+         this.renderGradientBackground(0, 0, this.width, this.height, -1072689136, -804253680);
       } else {
-         this.drawDefaultBackground();
+         this.renderBackground();
       }
 
       this.drawCenteredString(
-         this.fontRendererObj, I18n.format("gui.reloading_packs", new Object[0]), this.width / 2, this.height / 2 - 50, 16777215
+         this.font, I18n.format("gui.reloading_packs", new Object[0]), this.width / 2, this.height / 2 - 50, 16777215
       );
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
    }
 }

@@ -50,7 +50,7 @@ public class JsonTextureStitcher implements IJsonObject<JsonTextureStitcher> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.dimensions == null) {
          this.dimensions = new int[]{64, 64};
       }

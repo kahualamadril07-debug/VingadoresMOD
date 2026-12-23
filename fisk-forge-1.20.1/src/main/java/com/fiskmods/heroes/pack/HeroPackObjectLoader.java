@@ -72,10 +72,10 @@ public class HeroPackObjectLoader<T> implements IHeroPackObjectLoader {
             serializer.putData(this.resourceIndex, id, FileHelper.readLines(new BufferedReader(new InputStreamReader(input.call()))));
          }
 
-         HeroPackEngine.getNavigator().push(id.toString());
+         HeroPackEngine.getNavigation().push(id.toString());
          this.resourceMap.apply(pack).put(id, (T)Preconditions.checkNotNull(this.gson.fromJson(new InputStreamReader(input.call()), this.typeClass)));
       } finally {
-         HeroPackEngine.getNavigator().back();
+         HeroPackEngine.getNavigation().back();
       }
    }
 }

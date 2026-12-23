@@ -38,10 +38,10 @@ public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplaySt
       this.width = 0.6F;
       this.height = 1.8F;
       this.yOffset = 0.0F;
-      this.capabilities.isFlying = true;
+      this.getAbilities.flying = true;
       this.rotationYawHead = 0.0F;
-      this.setLocationAndAngles(tile.xCoord + 0.5F, tile.yCoord, tile.zCoord + 0.5F, 0.0F, 0.0F);
-      this.setDead();
+      this.moveTo(tile.x + 0.5F, tile.y, tile.z + 0.5F, 0.0F, 0.0F);
+      this.discard();
    }
 
    @Override
@@ -54,7 +54,7 @@ public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplaySt
       return this.wornSuit;
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.prevMaskOpenAnim = this.maskOpenAnim;
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
       int max = this.wornSuit != null ? this.wornSuit.maskToggleTicks : 5;
@@ -76,7 +76,7 @@ public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplaySt
          }
       }
 
-      this.maskOpenAnim = Mth.clamp_float(this.maskOpenAnim, 0.0F, 1.0F);
+      this.maskOpenAnim = Mth.clamp(this.maskOpenAnim, 0.0F, 1.0F);
    }
 
    public boolean isInvisibleToPlayer(Player player) {

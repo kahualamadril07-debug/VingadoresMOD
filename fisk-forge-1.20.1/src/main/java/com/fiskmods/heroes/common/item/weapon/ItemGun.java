@@ -69,8 +69,8 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       float reload = Vars.RELOAD_TIMER.interpolate(entity);
@@ -177,7 +177,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       String s = (ammo > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED).toString() + ammo + EnumChatFormatting.GRAY;
       if (ammo > 0 && type != null) {
          ItemStack stack1 = type.create();
-         String s1 = stack1.getDisplayName() + EnumChatFormatting.GRAY;
+         String s1 = stack1.getHoverName() + EnumChatFormatting.GRAY;
          boolean flag1 = GuiScreen.isShiftKeyDown();
          list.add(I18n.format("tooltip.gun.ammo.full", new Object[]{s, this.getMaxAmmo(stack), EnumChatFormatting.RESET + s1}));
          if (flag1) {
@@ -232,16 +232,16 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       }
 
       float f = type.getPropellant().getRecoil();
-      if (!entity.worldObj.isRemote) {
-         type.shoot(entity.worldObj, this.createRay(stack, entity), this.damage, this.createBulletData(entity, stack, side));
+      if (!entity.level.isClientSide) {
+         type.shoot(entity.level, this.createRay(stack, entity), this.damage, this.createBulletData(entity, stack, side));
          this.consumeAmmo(stack);
       } else if (FiskHeroes.proxy.isClientPlayer(entity)) {
          GunEffectManager.shake(side.ordinal(), f);
       }
 
       float r = this.recoil.get(entity, iter);
-      entity.rotationPitch -= f * r;
-      SFXGunShoot.execute(entity.worldObj, entity, side, r * (1.0F + 0.5F * (f - 1.0F)));
+      entity.xRot -= f * r;
+      SFXGunShoot.execute(entity.level, entity, side, r * (1.0F + 0.5F * (f - 1.0F)));
       ICooldownWeapon.setRecoil(entity, stack, iter.hero);
    }
 
@@ -268,7 +268,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
          if (stack1 != null && stack1.getItem() == ModItems.bullet && (type == null || type.equals(Bullet.get(stack1)))) {
             type = Bullet.get(stack1);
             int toAdd = Math.min(stack1.stackSize, diff);
-            if (!player.capabilities.isCreativeMode) {
+            if (!player.getAbilities.instabuild) {
                if ((stack1.stackSize -= toAdd) <= 0) {
                   if (padding > 0) {
                      inventory.setInventorySlotContents(i, null);
@@ -298,7 +298,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
          }
       }
 
-      if (player.capabilities.isCreativeMode) {
+      if (player.getAbilities.instabuild) {
          ammo = max;
          if (type == null) {
             type = new Bullet();
@@ -329,7 +329,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
 
    @Override
    public boolean canReload(ItemStack stack, Player player, Hero hero) {
-      return IGun.super.canReload(stack, player, hero) && (player.capabilities.isCreativeMode || this.hasBullet(player, IGun.getPreferredBulletType(stack)));
+      return IGun.super.canReload(stack, player, hero) && (player.getAbilities.instabuild || this.hasBullet(player, IGun.getPreferredBulletType(stack)));
    }
 
    @Override

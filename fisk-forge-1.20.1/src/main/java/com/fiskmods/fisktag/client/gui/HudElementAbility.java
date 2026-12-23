@@ -167,7 +167,7 @@ public class HudElementAbility extends HudElement {
       GL11.glPopMatrix();
       TutorialElementKeybind.KeyType type = TutorialElementKeybind.KeyType.fromCode(ability.input.getKey().getKeyCode());
       String s = I18n.format(ability.input.getName(this.hero), new Object[0]);
-      this.drawString(this.mc.fontRendererObj, s, x - 20 - this.mc.fontRendererObj.getStringWidth(s), y - this.mc.fontRendererObj.FONT_HEIGHT / 2, textColor);
+      this.drawString(this.mc.font, s, x - 20 - this.mc.font.getStringWidth(s), y - this.mc.font.FONT_HEIGHT / 2, textColor);
       if (type != TutorialElementKeybind.KeyType.KEY) {
          if (ability.input instanceof HudElementAbility.SuitAbilityInput) {
             type = type.flip();
@@ -177,22 +177,22 @@ public class HudElementAbility extends HudElement {
          this.drawTexturedModalRect(x - 7, y - 7, 15 * type.ordinal(), 0, 15, 15);
       } else {
          s = HudElementKeybinds.getButtonName(ability.input.getKey().getKeyCode());
-         int sw = this.mc.fontRendererObj.getStringWidth(s);
+         int sw = this.mc.font.getStringWidth(s);
          if (sw > 20) {
             float scale = 20.0F / sw;
             GL11.glPushMatrix();
             GL11.glTranslatef(x, y, this.zLevel);
             GL11.glScalef(scale, scale, scale);
-            this.drawString(this.mc.fontRendererObj, s, -sw / 2, -this.mc.fontRendererObj.FONT_HEIGHT / 2, textColor);
+            this.drawString(this.mc.font, s, -sw / 2, -this.mc.font.FONT_HEIGHT / 2, textColor);
             GL11.glPopMatrix();
          } else {
-            this.drawString(this.mc.fontRendererObj, s, x - sw / 2, y - this.mc.fontRendererObj.FONT_HEIGHT / 2, textColor);
+            this.drawString(this.mc.font, s, x - sw / 2, y - this.mc.font.FONT_HEIGHT / 2, textColor);
          }
       }
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.prevHero = this.hero;
          this.hero = HeroTracker.get(this.mc.thePlayer);

@@ -39,7 +39,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
       }
    }
 
-   public void onUpdate(Entity entity) {
+   public void tick(Entity entity) {
       HeroPackLoader.loaded().ifPresent(() -> this.onUpdateUnsafe(entity));
    }
 
@@ -49,7 +49,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
          this.dirty.stream().filter(this.data::containsKey).filter(DataVar::isRegistered).forEach(t -> map.put(t, this.data.get(t)));
          this.dirty.clear();
          if (!map.isEmpty()) {
-            if (entity.worldObj.isRemote) {
+            if (entity.level.isClientSide) {
                SHNetworkManager.wrapper.sendToServer(new MessageData.Sync(entity, map));
             } else {
                SHNetworkManager.wrapper.sendToDimension(new MessageData.Sync(entity, map), entity.dimension);
@@ -78,7 +78,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
    }
 
    public boolean sync(Entity entity, DataVar data) {
-      if (data.hasPerms(entity.worldObj.isRemote ? Side.CLIENT : Side.SERVER) && data.legalUpdate(entity)) {
+      if (data.hasPerms(entity.level.isClientSide ? Side.CLIENT : Side.SERVER) && data.legalUpdate(entity)) {
          this.markDirty(data);
          return true;
       } else {
@@ -86,28 +86,28 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       CompoundTag array = new CompoundTag();
 
       for (Entry<DataVar, Object> e : this.data.entrySet()) {
          if (e.getKey().shouldSaveNBT()) {
-            Tag nbtbase = SaveHelper.writeToNBT(e.getValue());
+            Tag nbtbase = SaveHelper.save(e.getValue());
             if (nbtbase != null) {
-               array.setTag(e.getKey().toString(), nbtbase);
+               array.put(e.getKey().toString(), nbtbase);
             }
          }
       }
 
-      nbt.setTag("Array", array);
+      nbt.put("Array", array);
       return nbt;
    }
 
    public void readFromNBT(CompoundTag nbt) {
-      CompoundTag array = nbt.getCompoundTag("Array");
+      CompoundTag array = nbt.getCompound("Array");
 
       for (DataVar type : DataVar.REGISTRY) {
          if (type.shouldSaveNBT()) {
-            Tag tag = array.getTag(type.toString());
+            Tag tag = array.get(type.toString());
             if (tag != null) {
                this.put(type, SaveHelper.readFromNBT(tag, type.typeClass));
             }

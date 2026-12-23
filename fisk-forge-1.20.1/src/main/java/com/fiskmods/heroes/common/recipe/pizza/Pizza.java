@@ -57,7 +57,7 @@ public class Pizza {
             if ((this.flavor & e.getValue()) == e.getValue()) {
                int amplified = (this.amplifiers & e.getValue()) > 0 ? 1 : 0;
                String s = e.getKey().getDescription(amplified);
-               if (!StringUtils.isNullOrEmpty(s)) {
+               if (!StringUtil.isNullOrEmpty(s)) {
                   lists[e.getKey().isNegative() ? 1 : 0].add(s);
                }
             }
@@ -70,23 +70,23 @@ public class Pizza {
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      ListTag list = nbt.getTagList("Ingredients", 10);
+   public CompoundTag save(CompoundTag nbt) {
+      ListTag list = nbt.getList("Ingredients", 10);
 
       for (int i = 0; i < this.stacks.length; i++) {
-         list.appendTag(this.stacks[i].writeToNBT(new CompoundTag()));
+         list.add(this.stacks[i].save(new CompoundTag()));
       }
 
-      nbt.setTag("Ingredients", list);
+      nbt.put("Ingredients", list);
       return nbt;
    }
 
    public static Pizza readFromNBT(CompoundTag nbt) {
-      if (nbt.hasKey("Ingredients", 9)) {
-         ListTag list = nbt.getTagList("Ingredients", 10);
+      if (nbt.contains("Ingredients", 9)) {
+         ListTag list = nbt.getList("Ingredients", 10);
          List<ItemStack> stacks = new ArrayList<>();
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             ItemStack stack = ItemStack.loadItemStackFromNBT(list.getCompoundTagAt(i));
             if (stack != null) {
                stacks.add(stack);

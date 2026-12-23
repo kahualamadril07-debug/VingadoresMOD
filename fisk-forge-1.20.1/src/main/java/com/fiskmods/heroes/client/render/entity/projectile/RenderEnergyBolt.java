@@ -40,7 +40,7 @@ public class RenderEnergyBolt extends Render {
 
       for (int i = 0; i <= layers; i++) {
          if (i < layers) {
-            GL11.glColor4d(color.xCoord, color.yCoord, color.zCoord, 1.0F / layers / 2.0F);
+            GL11.glColor4d(color.x, color.y, color.z, 1.0F / layers / 2.0F);
             GL11.glDepthMask(false);
          } else {
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

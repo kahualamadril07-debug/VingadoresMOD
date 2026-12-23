@@ -20,7 +20,7 @@ public class ArrowTypeTriple<T extends EntityTrickArrow> extends ArrowType<T> {
 
    @Override
    public T shoot(Level world, LivingEntity shooter, IBlockSource source, ItemStack bow, ItemStack arrow, float f) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          return null;
       }
 

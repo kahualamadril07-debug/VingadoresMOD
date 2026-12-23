@@ -116,7 +116,7 @@ public class JsonHeroRenderer implements IJsonObject<JsonHeroRenderer> {
    }
 
    @Override
-   public void init(IResourceManager manager) {
+   public void init(ResourceManager manager) {
       this.functions = new HashSet<>();
       if (this.texture != null) {
          this.functions.addAll(this.texture.getFunctions(this.functions));
@@ -137,7 +137,7 @@ public class JsonHeroRenderer implements IJsonObject<JsonHeroRenderer> {
       }
    }
 
-   public void load(IResourceManager manager, TextureManager textureManager) throws IOException {
+   public void load(ResourceManager manager, TextureManager textureManager) throws IOException {
       if (this.resources != null) {
          this.resources.load(manager, textureManager);
       }

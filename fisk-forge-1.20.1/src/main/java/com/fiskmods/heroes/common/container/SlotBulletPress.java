@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -40,14 +40,14 @@ public class SlotBulletPress extends Slot {
    }
 
    protected void onCrafting(ItemStack stack) {
-      stack.onCrafting(this.thePlayer.worldObj, this.thePlayer, this.amountCrafted);
+      stack.onCrafting(this.thePlayer.level, this.thePlayer, this.amountCrafted);
       this.amountCrafted = 0;
    }
 
    public void onPickupFromSlot(Player player, ItemStack stack) {
       FMLCommonHandler.instance().firePlayerCraftingEvent(player, stack, this.craftMatrix);
       this.onCrafting(stack);
-      if (!this.thePlayer.worldObj.isRemote) {
+      if (!this.thePlayer.level.isClientSide) {
          this.tileentity.press();
       }
 

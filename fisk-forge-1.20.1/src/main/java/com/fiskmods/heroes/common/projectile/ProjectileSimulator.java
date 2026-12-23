@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 
 public class ProjectileSimulator {
    private final Map<Short, SimulatedProjectile> projectiles = new HashMap<>();
-   private WeakReference<Level> worldObj;
+   private WeakReference<Level> level;
    private short idCounter = -1;
    private final List<Runnable> queue = new ArrayList<>();
    private boolean enqueueProjectiles;
@@ -33,12 +33,12 @@ public class ProjectileSimulator {
       ProjectileSimulator simulator = SHMapData.get(world)
          .projectileSimulators
          .computeIfAbsent(world.provider.dimensionId, k -> new ProjectileSimulator());
-      simulator.worldObj = new WeakReference<>(world);
+      simulator.level = new WeakReference<>(world);
       return simulator;
    }
 
    public void tick(Level world) {
-      long time = world.getTotalWorldTime();
+      long time = world.getGameTime();
       this.enqueueProjectiles = true;
       Collection<SimulatedProjectile> discarded = this.projectiles
          .values()
@@ -77,7 +77,7 @@ public class ProjectileSimulator {
 
    public void execute(ProjectileRay ray, ProjectileBehavior behavior) {
       SimulatedProjectile projectile = new SimulatedProjectile((short)-1, ray, behavior, null);
-      projectile.execute(this.worldObj.get());
+      projectile.execute(this.level.get());
 
       for (ServerPlayer player : this.collectTrackingPlayers(ray)) {
          SHNetworkManager.wrapper.sendTo(new MessageProjectile.Execute(ray.getShooter(), ray.getOrigin(), ray.getTarget()), player);
@@ -94,13 +94,13 @@ public class ProjectileSimulator {
       Collection<ServerPlayer> trackingPlayers = new HashSet<>();
       Vec3 mid = Vectors.multiply(Vectors.add(ray.getOrigin(), ray.getTarget()), 0.5);
       double range = ray.getOrigin().distanceTo(ray.getTarget()) + 256.0;
-      Level world = this.worldObj.get();
+      Level world = this.level.get();
 
       for (ServerPlayer player : world.playerEntities) {
          if (player.dimension == world.provider.dimensionId) {
-            double d4 = mid.xCoord - player.posX;
-            double d5 = mid.yCoord - player.posY;
-            double d6 = mid.zCoord - player.posZ;
+            double d4 = mid.x - player.posX;
+            double d5 = mid.y - player.posY;
+            double d6 = mid.z - player.posZ;
             if (d4 * d4 + d5 * d5 + d6 * d6 < range * range) {
                trackingPlayers.add(player);
             }

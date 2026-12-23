@@ -25,8 +25,8 @@ public class RenderGrenade extends Render {
       float sy = SHRenderHelper.interpolate(entity.spinY, entity.prevSpinY);
       float f1 = 20.0F;
       GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw) + sy * f1, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch) + sx * f1, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.yRot, entity.yRotO) + sy * f1, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.xRot, entity.xRotO) + sx * f1, 0.0F, 0.0F, 1.0F);
       GL11.glTranslatef(0.0F, 2.8F, 0.0F);
       float scale = 2.0F;
       GL11.glScalef(scale, -scale, -scale);

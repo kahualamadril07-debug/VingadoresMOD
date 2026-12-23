@@ -28,7 +28,7 @@ public class HudElementGunCrosshair extends HudElement {
          && (!this.mc.gameSettings.showDebugInfo || this.mc.gameSettings.hideGUI)) {
          float zoom = SHRenderHelper.interpolate(this.offset, this.prevOffset);
          if (zoom > -3.0F) {
-            ItemStack stack = this.mc.thePlayer.getHeldItem();
+            ItemStack stack = this.mc.thePlayer.getMainHandItem();
             MovingObjectPosition rayTrace = null;
             if (stack != null && stack.getItem() instanceof IGun) {
                IGun stats = (IGun)stack.getItem();
@@ -74,8 +74,8 @@ public class HudElementGunCrosshair extends HudElement {
    }
 
    @Override
-   public void updateTick() {
-      ItemStack stack = this.mc.thePlayer.getHeldItem();
+   public void tick() {
+      ItemStack stack = this.mc.thePlayer.getMainHandItem();
       float target = -3.0F;
       if (stack != null && stack.getItem() instanceof IGun) {
          IGun stats = (IGun)stack.getItem();

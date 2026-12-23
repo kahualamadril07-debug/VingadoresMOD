@@ -54,7 +54,7 @@ public class RenderWebProjectile extends Render {
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y + entity.height / 2.0F, (float)z);
       this.rotateEntity(entity, dir, partialTicks);
-      GL11.glRotatef(entity.getEntityId() * 20, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(entity.getId() * 20, 0.0F, 0.0F, 1.0F);
       GL11.glTranslatef(0.0F, 0.0F, -0.05875F);
       SHRenderHelper.setupRenderHero(false);
       RenderHelper.enableStandardItemLighting();
@@ -107,8 +107,8 @@ public class RenderWebProjectile extends Render {
             GL11.glRotatef(90 * ROT_MATRIX[dir.ordinal()], 0.0F, 1.0F, 0.0F);
          }
       } else {
-         GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw) + 180.0F, 0.0F, 1.0F, 0.0F);
-         GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch), 1.0F, 0.0F, 0.0F);
+         GL11.glRotatef(SHRenderHelper.interpolate(entity.yRot, entity.yRotO) + 180.0F, 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef(SHRenderHelper.interpolate(entity.xRot, entity.xRotO), 1.0F, 0.0F, 0.0F);
       }
    }
 

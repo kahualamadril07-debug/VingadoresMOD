@@ -190,14 +190,14 @@ public class HeroRegistry extends RegistrySimple implements Iterable<Hero>, IRes
             v.setAugmentSet(augments);
          }
 
-         HeroPackEngine.INSTANCE.currentDomain = k.getResourceDomain();
+         HeroPackEngine.INSTANCE.currentDomain = k.getNamespace();
          v.register(k, reload.iterations.get(k));
          this.registryObjects.put(k.toString(), v);
          this.underlyingIntegerMap.put(v, ++this.nextId);
          if (v.getAliases() != null) {
             for (String s : v.getAliases()) {
                this.aliasMapLazy.put(s, k.toString());
-               this.aliasMap.put(k.getResourceDomain() + ":" + s, k.toString());
+               this.aliasMap.put(k.getNamespace() + ":" + s, k.toString());
             }
          }
 

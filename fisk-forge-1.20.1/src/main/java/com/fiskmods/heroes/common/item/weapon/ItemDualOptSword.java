@@ -30,8 +30,8 @@ public class ItemDualOptSword extends ItemSwordSH implements IDualOptionalItem, 
       return this.isDual(stack) ? Math.round(i * 1.5F) : i;
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      String s = super.getUnlocalizedName(stack);
+   public String getDescriptionId(ItemStack stack) {
+      String s = super.getDescriptionId(stack);
       return this.isDual(stack) ? s + ".dual" : s;
    }
 

@@ -11,7 +11,7 @@ public class PageCharacter extends Page {
    public PageCharacter(Hero hero, boolean stats) {
       this.hero = hero;
       this.stats = stats;
-      this.setPageId(hero.getUnlocalizedName());
+      this.setPageId(hero.getDescriptionId());
    }
 
    @Override

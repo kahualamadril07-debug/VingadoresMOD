@@ -25,9 +25,9 @@ public class EntitySmokeBombArrow extends EntityTrickArrow {
    @Override
    protected void onImpact(MovingObjectPosition mop) {
       if (mop.hitVec != null) {
-         double x = mop.hitVec.xCoord;
-         double y = mop.hitVec.yCoord;
-         double z = mop.hitVec.zCoord;
+         double x = mop.hitVec.x;
+         double y = mop.hitVec.y;
+         double z = mop.hitVec.z;
          this.trigger(x, y, z);
       }
 
@@ -46,9 +46,9 @@ public class EntitySmokeBombArrow extends EntityTrickArrow {
 
    public void trigger(double x, double y, double z) {
       if (this.getArrowId() > 0) {
-         if (!this.worldObj.isRemote) {
-            SmokeExplosion.execute(this.worldObj, x, y, z);
-            this.setDead();
+         if (!this.level.isClientSide) {
+            SmokeExplosion.execute(this.level, x, y, z);
+            this.discard();
          }
 
          this.setArrowId(0);

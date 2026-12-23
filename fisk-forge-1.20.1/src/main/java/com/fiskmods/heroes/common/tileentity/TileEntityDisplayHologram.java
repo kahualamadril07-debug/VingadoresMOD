@@ -52,13 +52,13 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
       if (this.fakePlayer != null) {
          if (this.interferenceTicks == 0 && this.isRedstonePowered()) {
             for (int i = 0; i < 5; i++) {
-               this.fakePlayer.setCurrentItemOrArmor(4 - i, null);
+               this.fakePlayer.setItemSlot(4 - i, null);
             }
          } else if (!this.isTransitioning) {
             this.transitionTimer = this.prevTransitionTimer = 0.0F;
 
             for (int i = 0; i < 5; i++) {
-               this.fakePlayer.setCurrentItemOrArmor(4 - i, this.getStackInSlot(i));
+               this.fakePlayer.setItemSlot(4 - i, this.getStackInSlot(i));
             }
          } else {
             if (this.transitionTimer < 1.0F) {
@@ -85,7 +85,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
       super.clientTick();
       this.hasInterference = false;
       this.playerBounds = AABB.getBoundingBox(
-         this.xCoord, this.yCoord, this.zCoord, this.xCoord, this.yCoord, this.zCoord
+         this.x, this.y, this.z, this.x, this.y, this.z
       );
       if (this.fakePlayer != null) {
          float scale = this.normalizeScale ? 1.0F : Vars.SCALE.get(this.fakePlayer);
@@ -94,8 +94,8 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
             .addCoord(0.0, scale * 1.8F, 0.0)
             .offset(0.5, 0.0625, 0.5);
          this.hasInterference = this.interferenceTicks > 0
-            || !this.worldObj.func_147461_a(this.playerBounds).isEmpty()
-            || !this.worldObj.getEntitiesWithinAABBExcludingEntity(this.fakePlayer, this.playerBounds).isEmpty();
+            || !this.level.func_147461_a(this.playerBounds).isEmpty()
+            || !this.level.getEntities(this.fakePlayer, this.playerBounds).isEmpty();
          ((EntityDisplayHologramClient)this.fakePlayer).updateEquippedItem(this.getStackInSlot(5));
       }
    }
@@ -131,9 +131,9 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    @Override
    public void writeCustomNBT(CompoundTag nbt) {
       super.writeCustomNBT(nbt);
-      nbt.setFloat("Rotation", this.rotation);
-      nbt.setBoolean("NormalizeScale", this.normalizeScale);
-      nbt.setBoolean("IdleAnimations", this.idleAnimations);
+      nbt.putFloat("Rotation", this.rotation);
+      nbt.putBoolean("NormalizeScale", this.normalizeScale);
+      nbt.putBoolean("IdleAnimations", this.idleAnimations);
    }
 
    @Override
@@ -141,24 +141,24 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
       CompoundTag nbt = new CompoundTag();
       this.writeCustomNBT(nbt);
       if (this.updateMarkers != 0) {
-         nbt.setByte("UpdateMarkers", (byte)this.updateMarkers);
+         nbt.putByte("UpdateMarkers", (byte)this.updateMarkers);
          if ((this.updateMarkers & 2) == 2) {
             ListTag list = new ListTag();
 
             for (int i = 0; i < this.transitionInventory.length; i++) {
                if (this.transitionInventory[i] != null) {
                   CompoundTag tag = new CompoundTag();
-                  tag.setByte("Slot", (byte)i);
-                  this.transitionInventory[i].writeToNBT(tag);
-                  list.appendTag(tag);
+                  tag.putByte("Slot", (byte)i);
+                  this.transitionInventory[i].save(tag);
+                  list.add(tag);
                }
             }
 
-            nbt.setTag("TransitionItems", list);
+            nbt.put("TransitionItems", list);
          }
       }
 
-      return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 1, nbt);
+      return new S35PacketUpdateTileEntity(this.x, this.y, this.z, 1, nbt);
    }
 
    @Override
@@ -168,7 +168,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
       System.arraycopy(this.inventory, 0, stacks, 0, this.inventory.length);
       super.onDataPacket(net, pkt);
       if (flag != this.isRedstonePowered()) {
-         this.markBlockForUpdate();
+         this.sendBlockUpdated();
       }
 
       int markers = pkt.getNbtCompound().getByte("UpdateMarkers");
@@ -178,10 +178,10 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
          this.transitionTimer = this.prevTransitionTimer = 0.0F;
       } else {
          if ((markers & 2) == 2) {
-            ListTag list = pkt.getNbtCompound().getTagList("TransitionItems", 10);
+            ListTag list = pkt.getNbtCompound().getList("TransitionItems", 10);
             Arrays.fill(this.transitionInventory, null);
 
-            for (int i = 0; i < list.tagCount(); i++) {
+            for (int i = 0; i < list.size(); i++) {
                CompoundTag tag = list.getCompoundTagAt(i);
                byte slot = tag.getByte("Slot");
                if (slot >= 0 && slot < this.transitionInventory.length) {

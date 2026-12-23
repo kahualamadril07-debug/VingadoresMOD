@@ -27,7 +27,7 @@ public class EntityTutridiumArrow extends EntityTrickArrow implements IPiercingP
    @Override
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       super.handlePostDamageEffects(entityHit);
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          StatusEffect.add(entityHit, StatEffect.TUTRIDIUM_POISON, Rule.TICKS_TUTRIDIUMARROW.getHero(this.getShooter()), 0);
       }
    }

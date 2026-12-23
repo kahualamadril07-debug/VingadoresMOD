@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileSimulator;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehaviorBullet;
 import com.fiskmods.heroes.common.world.sfx.SFXGunShoot;
-import net.minecraftforge.fml.eventhandler.Event.Result;
+import net.minecraftforge.eventbus.api.Event.Result;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobType;
@@ -40,30 +40,30 @@ public class EntityCreetle extends Monster {
    public EntityCreetle(Level world) {
       super(world);
       this.renderDistanceWeight = 2.0;
-      this.setSize(1);
-      this.getNavigator().setAvoidsWater(true);
-      this.getNavigator().setAvoidSun(true);
+      this.refreshDimensions(1);
+      this.getNavigation().setAvoidsWater(true);
+      this.getNavigation().setAvoidSun(true);
    }
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(16.0);
-      this.getEntityAttribute(Attributes.movementSpeed).setBaseValue(2.0);
-      this.getEntityAttribute(Attributes.attackDamage).setBaseValue(2.0);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(16.0);
+      this.getAttribute(Attributes.movementSpeed).setBaseValue(2.0);
+      this.getAttribute(Attributes.attackDamage).setBaseValue(2.0);
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(12, (byte)0);
       this.dataWatcher.addObject(13, (byte)1);
    }
 
-   public void setSize(int size) {
+   public void refreshDimensions(int size) {
       this.dataWatcher.updateObject(13, (byte)size);
-      this.setSize(0.7F * size, 0.3F * size);
-      this.setPosition(this.posX, this.posY, this.posZ);
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(16 + Math.max((size - 1) * 34, 0));
-      this.getEntityAttribute(Attributes.attackDamage).setBaseValue(2 * size);
+      this.refreshDimensions(0.7F * size, 0.3F * size);
+      this.setPos(this.posX, this.posY, this.posZ);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(16 + Math.max((size - 1) * 34, 0));
+      this.getAttribute(Attributes.attackDamage).setBaseValue(2 * size);
       this.setHealth(this.getMaxHealth());
       this.experienceValue = 10 * size;
    }
@@ -76,7 +76,7 @@ public class EntityCreetle extends Monster {
       return this.dataWatcher.getWatchableObjectByte(13);
    }
 
-   public boolean isFlying() {
+   public boolean flying() {
       return (this.dataWatcher.getWatchableObjectByte(12) & 1) == 1;
    }
 
@@ -108,11 +108,11 @@ public class EntityCreetle extends Monster {
    }
 
    protected Entity findPlayerToAttack() {
-      return this.worldObj.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
+      return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
    }
 
    protected boolean canDespawn() {
-      return this.worldObj.isDaytime() && !this.isFlying() && !this.isAngry();
+      return this.level.isDay() && !this.flying() && !this.isAngry();
    }
 
    protected void despawnEntity() {
@@ -120,7 +120,7 @@ public class EntityCreetle extends Monster {
       if (this.isNoDespawnRequired()) {
          this.entityAge = 0;
       } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
-         Player player = this.worldObj.getClosestPlayerToEntity(this, -1.0);
+         Player player = this.level.getNearestPlayer(this, -1.0);
          if (player != null) {
             double dx = player.posX - this.posX;
             double dy = player.posY - this.posY;
@@ -128,16 +128,16 @@ public class EntityCreetle extends Monster {
             double distSq = dx * dx + dy * dy + dz * dz;
             double d = 128.0;
             if (distSq > d * d) {
-               this.setDead();
+               this.discard();
                return;
             }
 
             d = 32.0;
             if (this.entityAge > 600 && this.rand.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
-               this.worldObj
-                  .playAuxSFX(2001, (int)this.posX, (int)this.posY, (int)this.posZ, Block.getIdFromBlock(Blocks.gravel));
-               this.worldObj.playAuxSFX(2006, (int)this.posX, (int)this.posY - 1, (int)this.posZ, 10);
-               this.setDead();
+               this.level
+                  .levelEvent(2001, (int)this.posX, (int)this.posY, (int)this.posZ, Block.getIdFromBlock(Blocks.gravel));
+               this.level.levelEvent(2006, (int)this.posX, (int)this.posY - 1, (int)this.posZ, 10);
+               this.discard();
             } else if (distSq < d * d) {
                this.entityAge = 0;
             }
@@ -145,7 +145,7 @@ public class EntityCreetle extends Monster {
       } else if (result == Result.DENY) {
          this.entityAge = 0;
       } else {
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -174,8 +174,8 @@ public class EntityCreetle extends Monster {
       this.playSound(this.getHurtSound(), this.getSoundVolume(), this.getSoundPitch());
    }
 
-   public boolean attackEntityFrom(DamageSource source, float amount) {
-      if (this.isEntityInvulnerable()) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (this.isInvulnerableTo()) {
          return false;
       }
 
@@ -183,7 +183,7 @@ public class EntityCreetle extends Monster {
          return false;
       }
 
-      if (super.attackEntityFrom(source, amount)) {
+      if (super.hurt(source, amount)) {
          Entity entity = source.getEntity();
          if (this.riddenByEntity != entity && this.ridingEntity != entity) {
             if (entity != this) {
@@ -204,10 +204,10 @@ public class EntityCreetle extends Monster {
          if (this.attackTime <= 0) {
             this.attackEntityWithGun();
             this.attackTime = Rule.COOLDOWN_DESERTEAGLE.get()
-               + Math.round((this.rand.nextFloat() - this.worldObj.difficultySetting.getDifficultyId() * 0.2F) * 10.0F);
+               + Math.round((this.rand.nextFloat() - this.level.difficultySetting.getDifficultyId() * 0.2F) * 10.0F);
          }
       } else if (this.attackTime <= 0
-         && dist < (this.isFlying() ? 2.0F : 1.2F)
+         && dist < (this.flying() ? 2.0F : 1.2F)
          && entity.boundingBox.maxY > this.boundingBox.minY
          && entity.boundingBox.minY < this.boundingBox.maxY) {
          this.attackTime = 10;
@@ -216,17 +216,17 @@ public class EntityCreetle extends Monster {
    }
 
    public void attackEntityWithGun() {
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          Bullet type = new Bullet();
          ProjectileBehavior behavior = new ProjectileBehaviorBullet(Rule.DMGMULT_DESERTEAGLE, type);
          float range = Rule.RANGE_DESERTEAGLE.get() * type.getRange();
          float spread = Rule.SPREAD_DESERTEAGLE.get() / type.getAccuracy();
          float speed = 25.0F * type.getSpeed();
          ProjectileRay ray = ProjectileRay.castFrom(this, range, speed, 0.0, spread).setTrailLength(2);
-         ProjectileSimulator.get(this.worldObj).add(ray, behavior, ProjectileRenderType.BULLET_GUN, new byte[]{1});
+         ProjectileSimulator.get(this.level).add(ray, behavior, ProjectileRenderType.BULLET_GUN, new byte[]{1});
          float r = Rule.RECOIL_DESERTEAGLE.get();
          float f = type.getPropellant().getRecoil();
-         SFXGunShoot.execute(this.worldObj, this, SplitShort.RIGHT, r * (1.0F + 0.5F * (f - 1.0F)));
+         SFXGunShoot.execute(this.level, this, SplitShort.RIGHT, r * (1.0F + 0.5F * (f - 1.0F)));
       }
 
       this.playSound(SHSounds.ITEM_GUN_DEAGLE_SHOOT.toString(), 4.0F, 1.0F / (this.getRNG().nextFloat() * 0.3F + 0.7F));
@@ -251,8 +251,8 @@ public class EntityCreetle extends Monster {
    }
 
    protected void addRandomArmor() {
-      if (this.getSize() == 1 && this.rand.nextFloat() < (this.worldObj.difficultySetting == EnumDifficulty.HARD ? 0.01F : 0.002F)) {
-         this.setCurrentItemOrArmor(0, new ItemStack(ModItems.desertEagle));
+      if (this.getSize() == 1 && this.rand.nextFloat() < (this.level.difficultySetting == EnumDifficulty.HARD ? 0.01F : 0.002F)) {
+         this.setItemSlot(0, new ItemStack(ModItems.desertEagle));
       }
    }
 
@@ -266,24 +266,24 @@ public class EntityCreetle extends Monster {
    }
 
    public boolean hasGun() {
-      return this.getHeldItem() != null && this.getHeldItem().getItem() == ModItems.desertEagle;
+      return this.getMainHandItem() != null && this.getMainHandItem().getItem() == ModItems.desertEagle;
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      if (this.isFlying()) {
-         nbt.setBoolean("Flying", true);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      if (this.flying()) {
+         nbt.putBoolean("Flying", true);
       }
 
       if (this.isBosnian() > 0) {
-         nbt.setBoolean("Bosnian", true);
+         nbt.putBoolean("Bosnian", true);
       }
 
-      nbt.setByte("Size", (byte)this.getSize());
+      nbt.putByte("Size", (byte)this.getSize());
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       if (nbt.getBoolean("Flying")) {
          this.setFlying(true);
       }
@@ -292,27 +292,27 @@ public class EntityCreetle extends Monster {
          this.setBosnian(true);
       }
 
-      if (nbt.hasKey("Size", 99)) {
-         this.setSize(nbt.getByte("Size"));
+      if (nbt.contains("Size", 99)) {
+         this.refreshDimensions(nbt.getByte("Size"));
       }
    }
 
-   public void onUpdate() {
-      this.renderYawOffset = this.rotationYaw;
-      super.onUpdate();
+   public void tick() {
+      this.renderYawOffset = this.yRot;
+      super.tick();
       this.prevRenderYawOffset = this.renderYawOffset;
       this.prevFlightTimer = this.flightTimer;
-      if (!this.worldObj.isRemote) {
-         if (!this.dead && this.getHeldItem() == null && this.getSize() == 1) {
-            for (ItemEntity entity : this.worldObj.getEntitiesWithinAABB(ItemEntity.class, this.boundingBox.expand(1.0, 0.0, 1.0))) {
+      if (!this.level.isClientSide) {
+         if (!this.dead && this.getMainHandItem() == null && this.getSize() == 1) {
+            for (ItemEntity entity : this.level.getEntitiesOfClass(ItemEntity.class, this.boundingBox.expand(1.0, 0.0, 1.0))) {
                if (!entity.isDead) {
                   ItemStack stack = entity.getEntityItem();
                   if (stack != null && stack.getItem() == ModItems.desertEagle) {
-                     this.setCurrentItemOrArmor(0, stack);
+                     this.setItemSlot(0, stack);
                      this.equipmentDropChances[0] = 2.0F;
                      this.enablePersistence();
                      this.onItemPickup(entity, 1);
-                     entity.setDead();
+                     entity.discard();
                   }
                }
             }
@@ -324,7 +324,7 @@ public class EntityCreetle extends Monster {
                float f = Math.max(24 * this.getSize(), 96);
                AABB aabb = this.boundingBox.expand(f, f, f);
 
-               for (EntityCreetle e : this.worldObj.getEntitiesWithinAABB(EntityCreetle.class, aabb)) {
+               for (EntityCreetle e : this.level.getEntitiesOfClass(EntityCreetle.class, aabb)) {
                   if (e != this && !e.isAngry()) {
                      e.setAngry(true);
                      e.entityToAttack = this.entityToAttack;
@@ -338,7 +338,7 @@ public class EntityCreetle extends Monster {
          }
 
          boolean shouldFly = false;
-         if (this.isEntityAlive()) {
+         if (this.isAlive()) {
             if (this.fallDistance > 1.0F) {
                shouldFly = true;
             } else if (this.entityToAttack == null
@@ -346,7 +346,7 @@ public class EntityCreetle extends Monster {
                   && this.hasPath()
                   && this.canEntityBeSeen(this.entityToAttack)
                   && !this.hasGun()) {
-               if (this.isFlying() && !this.onGround) {
+               if (this.flying() && !this.onGround) {
                   shouldFly = true;
                }
             } else {
@@ -354,7 +354,7 @@ public class EntityCreetle extends Monster {
             }
          }
 
-         if (this.isFlying()) {
+         if (this.flying()) {
             if (!shouldFly) {
                this.setFlying(false);
             } else if (this.entityToAttack != null) {
@@ -369,8 +369,8 @@ public class EntityCreetle extends Monster {
                double d3 = Mth.sqrt_double(d0 * d0 + d2 * d2);
                float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
                float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
-               this.rotationPitch = Mth.wrapAngleTo180_float(f1);
-               this.renderYawOffset = this.rotationYaw = Mth.wrapAngleTo180_float(f);
+               this.xRot = Mth.wrapDegrees(f1);
+               this.renderYawOffset = this.yRot = Mth.wrapDegrees(f);
                if (this.isCollidedHorizontally) {
                   this.motionY += 0.1;
                }
@@ -380,12 +380,12 @@ public class EntityCreetle extends Monster {
          } else if (shouldFly) {
             this.setFlying(true);
          }
-      } else if (!this.prevFlying && this.isFlying()) {
+      } else if (!this.prevFlying && this.flying()) {
          FiskHeroes.proxy.playSound(this, "creetle_fly", 1.5F, 1.0F, this.isBosnian());
          this.prevFlying = true;
       }
 
-      if (this.prevFlying = this.isFlying()) {
+      if (this.prevFlying = this.flying()) {
          if (this.flightTimer < 1.0F) {
             this.flightTimer += 0.125F;
          }
@@ -393,19 +393,19 @@ public class EntityCreetle extends Monster {
          this.flightTimer -= 0.125F;
       }
 
-      this.flightTimer = Mth.clamp_float(this.flightTimer, 0.0F, 1.0F);
-      if (this.worldObj.isRemote) {
+      this.flightTimer = Mth.clamp(this.flightTimer, 0.0F, 1.0F);
+      if (this.level.isClientSide) {
          int size = this.getSize();
-         this.setSize(0.7F * size, 0.3F * size);
-         this.setPosition(this.posX, this.posY, this.posZ);
+         this.refreshDimensions(0.7F * size, 0.3F * size);
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
    protected void updateEntityActionState() {
       super.updateEntityActionState();
-      if (this.isFlying()) {
+      if (this.flying()) {
          this.fallDistance = 0.0F;
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             if (this.entityToAttack != null) {
                double d = this.entityToAttack.boundingBox.minY + this.entityToAttack.height * 0.75 + this.rand.nextDouble() - 0.5;
                d += this.rand.nextGaussian() * Math.min(this.getDistanceToEntity(this.entityToAttack), 10.0F);
@@ -423,7 +423,7 @@ public class EntityCreetle extends Monster {
    }
 
    public boolean getCanSpawnHere() {
-      return Mth.floor_double(this.boundingBox.minY) >= 63 && super.getCanSpawnHere();
+      return Mth.floor(this.boundingBox.minY) >= 63 && super.getCanSpawnHere();
    }
 
    public MobType getCreatureAttribute() {
@@ -431,41 +431,41 @@ public class EntityCreetle extends Monster {
    }
 
    protected void fall(float distance) {
-      if (!this.isFlying()) {
+      if (!this.flying()) {
          super.fall(distance);
       }
    }
 
    protected void updateFallState(double distance, boolean onGround) {
-      if (!this.isFlying()) {
+      if (!this.flying()) {
          super.updateFallState(distance, onGround);
       }
    }
 
    public void moveEntityWithHeading(float strafe, float forward) {
-      if (!this.isFlying()) {
+      if (!this.flying()) {
          super.moveEntityWithHeading(strafe, forward);
       } else {
          if (this.isInWater()) {
             this.moveFlying(strafe, forward, 0.02F);
-            this.moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.move(this.motionX, this.motionY, this.motionZ);
             this.motionX *= 0.8;
             this.motionY *= 0.8;
             this.motionZ *= 0.8;
          } else if (this.handleLavaMovement()) {
             this.moveFlying(strafe, forward, 0.02F);
-            this.moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.move(this.motionX, this.motionY, this.motionZ);
             this.motionX *= 0.5;
             this.motionY *= 0.5;
             this.motionZ *= 0.5;
          } else {
             float f = 0.91F;
             if (this.onGround) {
-               f = this.worldObj
-                     .getBlock(
-                        Mth.floor_double(this.posX),
-                        Mth.floor_double(this.boundingBox.minY) - 1,
-                        Mth.floor_double(this.posZ)
+               f = this.level
+                     .getBlockState(
+                        Mth.floor(this.posX),
+                        Mth.floor(this.boundingBox.minY) - 1,
+                        Mth.floor(this.posZ)
                      )
                      .slipperiness
                   * 0.91F;
@@ -475,25 +475,25 @@ public class EntityCreetle extends Monster {
             this.moveFlying(strafe, forward, this.onGround ? 0.1F * f1 : 0.04F);
             f = 0.91F;
             if (this.onGround) {
-               f = this.worldObj
-                     .getBlock(
-                        Mth.floor_double(this.posX),
-                        Mth.floor_double(this.boundingBox.minY) - 1,
-                        Mth.floor_double(this.posZ)
+               f = this.level
+                     .getBlockState(
+                        Mth.floor(this.posX),
+                        Mth.floor(this.boundingBox.minY) - 1,
+                        Mth.floor(this.posZ)
                      )
                      .slipperiness
                   * 0.91F;
             }
 
-            this.moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.move(this.motionX, this.motionY, this.motionZ);
             this.motionX *= f;
             this.motionY *= f;
             this.motionZ *= f;
          }
 
          this.prevLimbSwingAmount = this.limbSwingAmount;
-         double dx = this.posX - this.prevPosX;
-         double dz = this.posZ - this.prevPosZ;
+         double dx = this.posX - this.xo;
+         double dz = this.posZ - this.zo;
          float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
@@ -505,6 +505,6 @@ public class EntityCreetle extends Monster {
    }
 
    public boolean isOnLadder() {
-      return !this.isFlying() && super.isOnLadder();
+      return !this.flying() && super.isOnLadder();
    }
 }

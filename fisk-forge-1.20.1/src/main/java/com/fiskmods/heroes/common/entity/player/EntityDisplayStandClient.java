@@ -23,8 +23,8 @@ public class EntityDisplayStandClient extends EntityDisplayStandBaseClient<TileE
       return DisplayEntity.Type.DISPLAY_STAND;
    }
 
-   public void setDead() {
-      super.setDead();
+   public void discard() {
+      super.discard();
       TrailHandler.lightningData.remove(this);
    }
 

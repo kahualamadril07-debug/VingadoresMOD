@@ -28,7 +28,7 @@ public abstract class GuiPickName extends GuiScreen {
       this.title = title;
    }
 
-   public void initGui() {
+   public void init() {
       this.buttonList.clear();
       this.buttonList
          .add(new GuiButton(0, this.width / 2 - 155, this.height / 2 + 25, 150, 20, I18n.format("gui.disguise.done", new Object[0])));
@@ -46,9 +46,9 @@ public abstract class GuiPickName extends GuiScreen {
       int id = button.id;
       if (id == 0) {
          this.select();
-         this.mc.thePlayer.closeScreen();
+         this.mc.thePlayer.closeContainer();
       } else if (id == 1) {
-         this.mc.thePlayer.closeScreen();
+         this.mc.thePlayer.closeContainer();
       } else if (id == 2) {
          recentlyUsed.clear();
       } else if (id == 3) {
@@ -62,10 +62,10 @@ public abstract class GuiPickName extends GuiScreen {
       this.onDone(this.name);
    }
 
-   protected void keyTyped(char character, int key) {
-      super.keyTyped(character, key);
+   protected void keyPressed(char character, int key) {
+      super.keyPressed(character, key);
       Keyboard.enableRepeatEvents(true);
-      if (ChatAllowedCharacters.isAllowedCharacter(character) && this.fontRendererObj.getStringWidth(this.name + character + "_") < 170) {
+      if (ChatAllowedCharacters.isAllowedCharacter(character) && this.font.getStringWidth(this.name + character + "_") < 170) {
          this.name = this.name + character;
       }
 
@@ -79,27 +79,27 @@ public abstract class GuiPickName extends GuiScreen {
 
       if (key == 28) {
          this.select();
-         this.mc.thePlayer.closeScreen();
+         this.mc.thePlayer.closeContainer();
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      this.drawDefaultBackground();
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      this.renderBackground();
       int x = this.width / 2 - 45;
       int y = this.height / 2 - 30;
       int additionalWidth = 40;
-      this.drawCenteredString(this.fontRendererObj, this.title, this.width / 2, y - 15, 16777215);
+      this.drawCenteredString(this.font, this.title, this.width / 2, y - 15, 16777215);
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       this.mc.renderEngine.bindTexture(new ResourceLocation("textures/gui/container/creative_inventory/tab_item_search.png"));
       this.drawTexturedModalRect(x, y, 80, 4, 90, 12);
       this.drawTexturedModalRect(x - additionalWidth, y, 80, 4, 89, 12);
       this.drawTexturedModalRect(x + additionalWidth, y, 81, 4, 89, 12);
       this.drawString(
-         this.fontRendererObj, this.name + (this.mc.thePlayer.ticksExisted % 20 >= 10 ? "" : "_"), x + 2 - additionalWidth, y + 2, 16777215
+         this.font, this.name + (this.mc.thePlayer.ticksExisted % 20 >= 10 ? "" : "_"), x + 2 - additionalWidth, y + 2, 16777215
       );
       int displayY = y + 20;
       GL11.glDisable(3553);
@@ -120,11 +120,11 @@ public abstract class GuiPickName extends GuiScreen {
             SHRenderHelper.setGlColor(65280);
             this.drawTexturedModalRect(displayX - 2, displayY - 2, 0, 0, 20, 20);
             GL11.glEnable(3553);
-            this.drawCenteredString(this.fontRendererObj, EnumChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
+            this.drawCenteredString(this.font, EnumChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             if (Mouse.isButtonDown(0)) {
                this.onDone(this.name = s);
-               this.mc.thePlayer.closeScreen();
+               this.mc.thePlayer.closeContainer();
             }
          }
 
@@ -147,6 +147,6 @@ public abstract class GuiPickName extends GuiScreen {
          GL11.glPopMatrix();
       }
 
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
    }
 }

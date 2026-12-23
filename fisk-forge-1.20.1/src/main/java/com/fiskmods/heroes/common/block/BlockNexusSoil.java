@@ -17,24 +17,24 @@ public class BlockNexusSoil extends BlockSH {
       this.setHarvestLevel("shovel", 2);
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockRandomized.RENDER_ID;
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       float f = 0.75F;
       return AABB.getBoundingBox(x, y, z, x + 1, y + 1 - f, z + 1);
    }
 
-   public void onEntityCollidedWithBlock(Level world, int x, int y, int z, Entity entity) {
+   public void entityInside(Level world, int x, int y, int z, Entity entity) {
       double d = 0.75;
       entity.motionX = entity.motionX + (world.rand.nextFloat() * 2.0F - 1.0F) * d;
       entity.motionZ = entity.motionZ + (world.rand.nextFloat() * 2.0F - 1.0F) * d;
       entity.motionY -= 100.0;
       entity.setInWeb();
-      if (!world.isRemote && world.isAirBlock(x, y + 1, z)) {
+      if (!world.isClientSide && world.isEmptyBlock(x, y + 1, z)) {
          world.setBlock(x, y + 1, z, Blocks.fire);
-         world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_NEXUSSOIL_IGNITE.toString(), 1.0F, 1.0F);
+         world.playSound(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_NEXUSSOIL_IGNITE.toString(), 1.0F, 1.0F);
       }
    }
 

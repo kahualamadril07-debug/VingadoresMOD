@@ -41,18 +41,18 @@ public class SHEntityData implements IExtendedEntityProperties {
       return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((SHEntityData)entity, "FiskHeroesEntity");
    }
 
-   public void onUpdate() {
+   public void tick() {
       Iterator<IArrowData> iter = this.arrowsInEntity.iterator();
 
       while (iter.hasNext()) {
          IArrowData data = iter.next();
-         EntityTrickArrow arrow = data.getEntity(this.living.worldObj);
+         EntityTrickArrow arrow = data.getEntity(this.living.level);
          if (arrow != null) {
-            arrow.posX = arrow.prevPosX = this.living.posX;
-            arrow.posY = arrow.prevPosY = this.living.boundingBox.minY + this.living.height / 2.0F;
-            arrow.posZ = arrow.prevPosZ = this.living.posZ;
+            arrow.posX = arrow.xo = this.living.posX;
+            arrow.posY = arrow.yo = this.living.boundingBox.minY + this.living.height / 2.0F;
+            arrow.posZ = arrow.zo = this.living.posZ;
             arrow.inEntityUpdate(this.living);
-            if (!arrow.isEntityAlive()) {
+            if (!arrow.isAlive()) {
                iter.remove();
             }
          }
@@ -62,7 +62,7 @@ public class SHEntityData implements IExtendedEntityProperties {
 
       for (int i = 0; i < this.activeEffects.size(); i++) {
          StatusEffect status = this.activeEffects.get(i);
-         status.effect.onUpdate(this.living, status);
+         status.effect.tick(this.living, status);
          if (!status.isMaxDuration() && --status.duration <= 0 || !status.effect.canRemain(this.living, status)) {
             this.expiredEffects.add(status);
             this.activeEffects.remove(i);
@@ -75,7 +75,7 @@ public class SHEntityData implements IExtendedEntityProperties {
       }
 
       TemperatureHelper.updateTemperature(this.living);
-      AttributeInstance speedAttribute = this.living.getEntityAttribute(Attributes.movementSpeed);
+      AttributeInstance speedAttribute = this.living.getAttribute(Attributes.movementSpeed);
       if (speedAttribute != null) {
          if (this.webSlowness > 0.0F) {
             double d = Math.max(1.0F / (1.0F + this.webSlowness), 0.0F) - 1.0F;
@@ -90,41 +90,41 @@ public class SHEntityData implements IExtendedEntityProperties {
 
    public void saveNBTData(CompoundTag nbt) {
       CompoundTag compound = new CompoundTag();
-      compound.setFloat("Temperature", this.temperature);
+      compound.putFloat("Temperature", this.temperature);
       if (!this.arrowsInEntity.isEmpty()) {
          ListTag list = new ListTag();
 
          for (IArrowData data : this.arrowsInEntity) {
             if (data != null) {
                CompoundTag tag = new CompoundTag();
-               tag.setShort("id", (short)ArrowType.getIdFromArrow(data.getType()));
-               data.writeToNBT(tag);
-               list.appendTag(tag);
+               tag.putShort("id", (short)ArrowType.getIdFromArrow(data.getType()));
+               data.save(tag);
+               list.add(tag);
             }
          }
 
-         compound.setTag("ArrowsInEntity", list);
+         compound.put("ArrowsInEntity", list);
       }
 
       if (!this.activeEffects.isEmpty()) {
          ListTag list = new ListTag();
 
          for (StatusEffect effect : this.activeEffects) {
-            list.appendTag(effect.writeToNBT());
+            list.add(effect.save());
          }
 
-         compound.setTag("Effects", list);
+         compound.put("Effects", list);
       }
 
-      nbt.setTag("FiskHeroesEntity", compound);
+      nbt.put("FiskHeroesEntity", compound);
    }
 
    public void loadNBTData(CompoundTag nbt) {
-      CompoundTag compound = nbt.getCompoundTag("FiskHeroesEntity");
-      if (compound.hasKey("ArrowsInEntity", 9)) {
-         ListTag list = compound.getTagList("ArrowsInEntity", 10);
+      CompoundTag compound = nbt.getCompound("FiskHeroesEntity");
+      if (compound.contains("ArrowsInEntity", 9)) {
+         ListTag list = compound.getList("ArrowsInEntity", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompoundTagAt(i);
             ArrowType<EntityTrickArrow> type = ArrowType.getArrowById(tag.getShort("id") & 65535);
             if (type != null) {
@@ -136,11 +136,11 @@ public class SHEntityData implements IExtendedEntityProperties {
          }
       }
 
-      if (compound.hasKey("Effects", 9)) {
-         ListTag nbttaglist = compound.getTagList("Effects", 10);
+      if (compound.contains("Effects", 9)) {
+         ListTag nbttaglist = compound.getList("Effects", 10);
          this.activeEffects.clear();
 
-         for (int i = 0; i < nbttaglist.tagCount(); i++) {
+         for (int i = 0; i < nbttaglist.size(); i++) {
             StatusEffect effect = StatusEffect.readFromNBT(nbttaglist.getCompoundTagAt(i));
             if (effect != null) {
                this.activeEffects.add(effect);
@@ -148,7 +148,7 @@ public class SHEntityData implements IExtendedEntityProperties {
          }
       }
 
-      if (compound.hasKey("Temperature")) {
+      if (compound.contains("Temperature")) {
          this.temperature = compound.getFloat("Temperature");
       }
    }

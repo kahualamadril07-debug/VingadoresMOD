@@ -54,7 +54,7 @@ public class ModelHelper {
    }
 
    public static void renderBipedPre(
-      ModelBiped model, Entity entity, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale
+      ModelBiped model, Entity entity, float limbSwing, float limbSwingAmount, float ticks, float yRot, float xRot, float scale
    ) {
       if (FiskHeroes.isBattlegearLoaded) {
          BattlegearRenderHelper.moveOffHandArm(entity, model, scale);
@@ -62,7 +62,7 @@ public class ModelHelper {
 
       if (entity != null) {
          float onGround = model.swingProgress;
-         boolean isChild = model.isChild;
+         boolean isBaby = model.isBaby;
          boolean isRiding = model.isRiding;
          boolean aimedBow = model.aimedBow;
          boolean isSneak = model.isSneak;
@@ -70,14 +70,14 @@ public class ModelHelper {
          int itemRight = model.heldItemRight;
          MODEL.put(entity.getUniqueID(), () -> {
             model.swingProgress = onGround;
-            model.isChild = isChild;
+            model.isBaby = isBaby;
             model.isRiding = isRiding;
             model.aimedBow = aimedBow;
             model.isSneak = isSneak;
             model.heldItemLeft = itemLeft;
             model.heldItemRight = itemRight;
             disableFirstPerson = true;
-            model.setRotationAngles(limbSwing, limbSwingAmount, ticks, rotationYaw, rotationPitch, scale, entity);
+            model.setRotationAngles(limbSwing, limbSwingAmount, ticks, yRot, xRot, scale, entity);
             disableFirstPerson = false;
             return model;
          });
@@ -85,11 +85,11 @@ public class ModelHelper {
    }
 
    public static void setRotationAnglesPre(
-      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity1
+      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float yRot, float xRot, float scale, Entity entity1
    ) {
       if (!(skipRender = disableFirstPerson && FiskHeroes.proxy.isClientPlayer(entity1) && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0)) {
          if (entity1 instanceof Player && ((Player)entity1).isUsingItem()) {
-            ItemStack heldItem = ((Player)entity1).getHeldItem();
+            ItemStack heldItem = ((Player)entity1).getMainHandItem();
             if (heldItem != null && heldItem.getItem() == ModItems.captainAmericasShield) {
                model.heldItemRight = 0;
             }
@@ -121,7 +121,7 @@ public class ModelHelper {
    }
 
    public static void setRotationAngles(
-      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity
+      ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float yRot, float xRot, float scale, Entity entity
    ) {
       if (HeroTracker.isTracking(entity)) {
          model.bipedHead.rotationPointX = 0.0F;
@@ -174,11 +174,11 @@ public class ModelHelper {
 
          if (entity instanceof LivingEntity) {
             LivingEntity living = (LivingEntity)entity;
-            ItemStack heldItem = living.getHeldItem();
+            ItemStack heldItem = living.getMainHandItem();
             float aiming = Vars.AIMING_TIMER.interpolate(living);
             float renderYawOffset = SHRenderHelper.interpolate(living.renderYawOffset, living.prevRenderYawOffset);
             Vec3 motion = SHClientUtils.getMotion(living);
-            Vec3 look = living.getLook(ClientRenderHandler.renderTick);
+            Vec3 look = living.getViewVector(ClientRenderHandler.renderTick);
             AnimationState state = null;
             if (iter == null || renderer.getDefaultAnimationPriority(DefaultAnimation.SWING) == null) {
                applyOffHandSwingAnimation(model, living);
@@ -189,7 +189,7 @@ public class ModelHelper {
                model.aimedBow = prevAiming;
                state = Vars.PLAYER_ANIMATION.get(living);
                renderer.applyAngles(
-                  living, motion, look, true, model, state, heldItem, aiming, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+                  living, motion, look, true, model, state, heldItem, aiming, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
                );
             }
 
@@ -197,7 +197,7 @@ public class ModelHelper {
                IAnimatedItem animatedItem = (IAnimatedItem)heldItem.getItem();
                if (iter == null || renderer.getDefaultAnimationPriority(animatedItem.getAnimationType(heldItem)) == null) {
                   animatedItem.applyItemAnimations(
-                     model, living, heldItem, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, aiming
+                     model, living, heldItem, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, aiming
                   );
                }
             }
@@ -209,23 +209,23 @@ public class ModelHelper {
                   float f = living.getSwingProgress(ClientRenderHandler.renderTick);
                   f = 1.0F - (f > 0.5F ? 1.0F - f : f) * 2.0F;
                   float f1 = 1.0F;
-                  if (motion.yCoord < 0.0) {
+                  if (motion.y < 0.0) {
                      Vec3 m = motion.normalize();
-                     f1 = 1.0F - (float)Math.pow(-m.yCoord, 1.5);
+                     f1 = 1.0F - (float)Math.pow(-m.y, 1.5);
                   }
 
                   model.bipedHead.rotateAngleX = model.bipedHeadwear.rotateAngleX = model.bipedHead.rotateAngleX * (1.0F - t)
                      - t * (float) (Math.PI / 4);
-                  boolean wingsuit = renderer.hasEffect(HeroEffectWingsuit.class)
-                     || renderer.hasEffect(com.fiskmods.heroes.client.render.hero.effect.js.HeroEffectWingsuit.class);
+                  boolean wingsuit = renderer.hasFoil(HeroEffectWingsuit.class)
+                     || renderer.hasFoil(com.fiskmods.heroes.client.render.hero.effect.js.HeroEffectWingsuit.class);
                   if (model.aimedBow) {
                      float f2 = SHPredicates.GLIDING_FLIGHT2.test(living, iter) ? t : 1.0F;
                      model.bipedRightArm.rotateAngleX = FiskMath.lerp(model.bipedRightArm.rotateAngleX, -t * (float) (Math.PI * 3.0 / 4.0), f2);
                      model.bipedLeftArm.rotateAngleX = FiskMath.lerp(model.bipedLeftArm.rotateAngleX, -t * (float) (Math.PI * 3.0 / 4.0), f2);
                   } else if (iter != null && (heldItem == null || heldItem.getItem() != ModItems.captainAmericasShield || wingsuit)) {
                      float f2 = f1 * -1.570796F - (1.0F - f1) * 0.261799F;
-                     if (!renderer.hasEffect(HeroEffectCape.class)
-                        && !renderer.hasEffect(com.fiskmods.heroes.client.render.hero.effect.js.HeroEffectCape.class)) {
+                     if (!renderer.hasFoil(HeroEffectCape.class)
+                        && !renderer.hasFoil(com.fiskmods.heroes.client.render.hero.effect.js.HeroEffectCape.class)) {
                         if (wingsuit) {
                            model.bipedRightArm.rotateAngleZ = (float)(model.bipedRightArm.rotateAngleZ - t * f2 * 0.8 * f);
                            model.bipedRightArm.rotateAngleX = (float)(model.bipedRightArm.rotateAngleX + t * 0.25 * f);
@@ -244,7 +244,7 @@ public class ModelHelper {
                            model.bipedLeftLeg.rotateAngleZ = (float)(model.bipedLeftLeg.rotateAngleZ + t * f2 * 0.1);
                            model.bipedLeftLeg.rotateAngleX = (float)(model.bipedLeftLeg.rotateAngleX + t * 0.15);
                         } else {
-                           float f3 = SHRenderHelper.interpolate(living.rotationYaw - living.renderYawOffset, living.prevRotationYaw - living.prevRenderYawOffset)
+                           float f3 = SHRenderHelper.interpolate(living.yRot - living.renderYawOffset, living.yRotO - living.prevRenderYawOffset)
                               / 180.0F;
                            if (model.heldItemRight == 0) {
                               model.bipedRightArm.rotateAngleZ = (float)(model.bipedRightArm.rotateAngleZ - t * f2 * 0.8 * f);
@@ -271,7 +271,7 @@ public class ModelHelper {
                }
 
                renderer.applyAngles(
-                  living, motion, look, false, model, state, heldItem, aiming, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+                  living, motion, look, false, model, state, heldItem, aiming, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
                );
             }
 
@@ -304,7 +304,7 @@ public class ModelHelper {
          }
 
          model.bipedBody.rotateAngleY = model.bipedBody.rotateAngleY
-            - Mth.sin(Mth.sqrt_float(t) * (float) Math.PI * 2.0F) * 0.2F;
+            - Mth.sin(Mth.sqrt(t) * (float) Math.PI * 2.0F) * 0.2F;
          model.bipedRightArm.rotationPointZ = model.bipedRightArm.rotationPointZ + Mth.sin(model.bipedBody.rotateAngleY) * 5.0F;
          model.bipedRightArm.rotationPointX = model.bipedRightArm.rotationPointX - (Mth.cos(model.bipedBody.rotateAngleY) * 5.0F - 5.0F);
          model.bipedLeftArm.rotationPointZ = model.bipedLeftArm.rotationPointZ - Mth.sin(model.bipedBody.rotateAngleY) * 5.0F;
@@ -324,7 +324,7 @@ public class ModelHelper {
    public static void applySwingAnimations(ModelBiped model, LivingEntity entity) {
       if (model.swingProgress > -9990.0F) {
          model.bipedBody.rotateAngleY = model.bipedBody.rotateAngleY
-            + Mth.sin(Mth.sqrt_float(model.swingProgress) * (float) Math.PI * 2.0F) * 0.2F;
+            + Mth.sin(Mth.sqrt(model.swingProgress) * (float) Math.PI * 2.0F) * 0.2F;
          model.bipedRightArm.rotationPointZ = model.bipedRightArm.rotationPointZ + Mth.sin(model.bipedBody.rotateAngleY) * 5.0F;
          model.bipedRightArm.rotationPointX = model.bipedRightArm.rotationPointX - (Mth.cos(model.bipedBody.rotateAngleY) * 5.0F - 5.0F);
          model.bipedLeftArm.rotationPointZ = model.bipedLeftArm.rotationPointZ - Mth.sin(model.bipedBody.rotateAngleY) * 5.0F;
@@ -364,15 +364,15 @@ public class ModelHelper {
       int id = Vars.WEB_ROPE_ID.get(player);
       Entity rope;
       float timer;
-      if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(player)) > 0.0F && (rope = player.worldObj.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = SHRenderHelper.interpolate(rope.posX, rope.prevPosX)
-            - SHRenderHelper.interpolate(player.posX, player.prevPosX);
-         double dy = SHRenderHelper.interpolate(rope.posY, rope.prevPosY)
+      if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(player)) > 0.0F && (rope = player.level.getEntityByID(id)) instanceof EntityWebRope) {
+         double dx = SHRenderHelper.interpolate(rope.posX, rope.xo)
+            - SHRenderHelper.interpolate(player.posX, player.xo);
+         double dy = SHRenderHelper.interpolate(rope.posY, rope.yo)
             + rope.height / 2.0F
-            - SHRenderHelper.interpolate(player.posY, player.prevPosY)
+            - SHRenderHelper.interpolate(player.posY, player.yo)
             - Vectors.getOffset(player);
-         double dz = SHRenderHelper.interpolate(rope.posZ, rope.prevPosZ)
-            - SHRenderHelper.interpolate(player.posZ, player.prevPosZ);
+         double dz = SHRenderHelper.interpolate(rope.posZ, rope.zo)
+            - SHRenderHelper.interpolate(player.posZ, player.zo);
          rotateWebSwing(player, motion, GLProxy.RENDER, dx, dy, dz, timer, partialTicks);
       }
 
@@ -389,7 +389,7 @@ public class ModelHelper {
             .applyRotations(
                entity,
                motion,
-               entity.getLook(partialTicks),
+               entity.getViewVector(partialTicks),
                gl,
                Vars.PLAYER_ANIMATION.get(entity),
                scale,
@@ -397,8 +397,8 @@ public class ModelHelper {
                limbSwingAmount,
                entity.ticksExisted + partialTicks,
                SHRenderHelper.interpolate(entity.renderYawOffset, entity.prevRenderYawOffset),
-               SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw),
-               SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch)
+               SHRenderHelper.interpolate(entity.yRot, entity.yRotO),
+               SHRenderHelper.interpolate(entity.xRot, entity.xRotO)
             );
       }
    }
@@ -408,37 +408,37 @@ public class ModelHelper {
       boolean flag = SHPredicates.GLIDING_FLIGHT2.test(entity);
       if (f > 0.0F || flag) {
          f = FiskMath.curve(f);
-         Vec3 look = entity.getLook(partialTicks);
-         double vel = motion.xCoord * motion.xCoord + motion.zCoord * motion.zCoord;
-         double dir = look.xCoord * look.xCoord + look.zCoord * look.zCoord;
+         Vec3 look = entity.getViewVector(partialTicks);
+         double vel = motion.x * motion.x + motion.z * motion.z;
+         double dir = look.x * look.x + look.z * look.z;
          float f1 = 0.0F;
          float f2;
          if (flag && (f2 = Vars.WING_ANIMATION_TIMER.interpolate(entity, partialTicks)) > 0.0F) {
-            f1 = Mth.sqrt_float(FiskMath.curve(Math.min(Mth.sqrt_double(vel) / 4.0F, 1.0F))) * f2;
+            f1 = Mth.sqrt(FiskMath.curve(Math.min(Mth.sqrt_double(vel) / 4.0F, 1.0F))) * f2;
          }
 
-         gl.rotate((f - (1.0F - f) * f1 * 0.4F) * -(entity.rotationPitch + 90.0F), 1.0, 0.0, 0.0);
+         gl.rotate((f - (1.0F - f) * f1 * 0.4F) * -(entity.xRot + 90.0F), 1.0, 0.0, 0.0);
          if (f > 0.0F && vel > 0.0 && dir > 0.0) {
-            double d = (motion.xCoord * look.xCoord + motion.zCoord * look.zCoord) / Math.sqrt(vel * dir);
-            double d1 = motion.xCoord * look.zCoord - motion.zCoord * look.xCoord;
+            double d = (motion.x * look.x + motion.z * look.z) / Math.sqrt(vel * dir);
+            double d1 = motion.x * look.z - motion.z * look.x;
             gl.rotate(Math.signum(d1) * Math.acos(d) * 180.0 / Math.PI, 0.0, 1.0, 0.0);
          }
       }
    }
 
    public static void rotateWebSwing(LivingEntity entity, Vec3 motion, GLProxy gl, double dx, double dy, double dz, float timer, float partialTicks) {
-      double yaw = Math.toRadians(SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw));
-      double l = motion.lengthVector();
-      Vec3 v = Vectors.rotateAroundY(Vec3.createVectorHelper(0.0, 0.0, 1.0), yaw);
-      motion = Vectors.add(motion.normalize(), entity.getLook(partialTicks));
+      double yaw = Math.toRadians(SHRenderHelper.interpolate(entity.yRot, entity.yRotO));
+      double l = motion.length();
+      Vec3 v = Vectors.yRot(Vec3.createVectorHelper(0.0, 0.0, 1.0), yaw);
+      motion = Vectors.add(motion.normalize(), entity.getViewVector(partialTicks));
       motion = Vectors.interpolate(motion, v, Math.min(l, 1.0));
-      double vert = Mth.sqrt_double(motion.xCoord * motion.xCoord + motion.zCoord * motion.zCoord);
+      double vert = Mth.sqrt_double(motion.x * motion.x + motion.z * motion.z);
       float yOffset = 1.62F * (gl == GLProxy.RENDER ? 1.0F : Vars.SCALE.interpolate(entity));
       timer = FiskMath.curve(timer);
       gl.translate(0.0, yOffset, 0.0);
-      gl.rotate(Math.toDegrees(Math.atan2(motion.yCoord, vert)) * timer, 1.0, 0.0, 0.0);
+      gl.rotate(Math.toDegrees(Math.atan2(motion.y, vert)) * timer, 1.0, 0.0, 0.0);
       gl.rotate(
-         Vectors.rotateAroundY(Vectors.multiply(Vec3.createVectorHelper(dx, 0.0, dz).normalize(), Mth.sqrt_double(dx * dx + dy * dy + dz * dz)), yaw).xCoord
+         Vectors.yRot(Vectors.multiply(Vec3.createVectorHelper(dx, 0.0, dz).normalize(), Mth.sqrt_double(dx * dx + dy * dy + dz * dz)), yaw).x
             * Math.min(l, 1.0)
             * timer,
          0.0,

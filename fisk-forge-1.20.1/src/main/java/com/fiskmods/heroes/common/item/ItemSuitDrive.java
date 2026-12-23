@@ -42,14 +42,14 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
       this.setHasSubtypes(true);
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      int i = Mth.clamp_int(stack.getMetadata(), 0, 15);
-      return super.getUnlocalizedName() + "." + ItemDye.dyeColorNames[i];
+   public String getDescriptionId(ItemStack stack) {
+      int i = Mth.clamp(stack.getMetadata(), 0, 15);
+      return super.getDescriptionId() + "." + ItemDye.dyeColorNames[i];
    }
 
    @Override
    public void receive(Player sender, ItemStack stack, ByteBuf buf) {
-      if (!sender.worldObj.isRemote) {
+      if (!sender.level.isClientSide) {
          List<String> list = new ArrayList<>();
          int i = buf.readByte() & 255;
 
@@ -83,7 +83,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
             list.add(I18n.format("tooltip.suitDrive.empty", new Object[0]));
             list.addAll(
                Minecraft.getMinecraft()
-                  .fontRendererObj
+                  .font
                   .listFormattedStringToWidth(
                      EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
                   )
@@ -114,13 +114,13 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconIndex(ItemStack stack) {
-      int i = Mth.clamp_int(stack.getMetadata(), 0, 15);
+      int i = Mth.clamp(stack.getMetadata(), 0, 15);
       return !get(stack).isEmpty() ? this.iconsActive[i] : this.icons[i];
    }
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconFromDamage(int damage) {
-      return this.icons[Mth.clamp_int(damage, 0, 15)];
+      return this.icons[Mth.clamp(damage, 0, 15)];
    }
 
    @SideOnly(Side.CLIENT)
@@ -142,11 +142,11 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    }
 
    public static List<String> get(ItemStack stack) {
-      if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Suits", 9)) {
+      if (stack.hasTagCompound() && stack.getTagCompound().contains("Suits", 9)) {
          List<String> list = new ArrayList<>();
-         ListTag tagList = stack.getTagCompound().getTagList("Suits", 8);
+         ListTag tagList = stack.getTagCompound().getList("Suits", 8);
 
-         for (int i = 0; i < tagList.tagCount(); i++) {
+         for (int i = 0; i < tagList.size(); i++) {
             list.add(tagList.getStringTagAt(i));
          }
 
@@ -166,8 +166,8 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
       }
 
       ListTag tagList = new ListTag();
-      list.forEach(t -> tagList.appendTag(new StringTag(t)));
-      stack.getTagCompound().setTag("Suits", tagList);
+      list.forEach(t -> tagList.add(new StringTag(t)));
+      stack.getTagCompound().put("Suits", tagList);
       return stack;
    }
 
@@ -180,7 +180,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setByte("SuitIndex", (byte)index);
+      stack.getTagCompound().putByte("SuitIndex", (byte)index);
       return stack;
    }
 }

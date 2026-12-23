@@ -22,7 +22,7 @@ public class WorldProviderQR extends WorldProvider {
    }
 
    public ChunkSource createChunkGenerator() {
-      return new ChunkProviderQR(this.worldObj, this.worldObj.getSeed());
+      return new ChunkProviderQR(this.level, this.level.getSeed());
    }
 
    @SideOnly(Side.CLIENT)
@@ -67,7 +67,7 @@ public class WorldProviderQR extends WorldProvider {
    }
 
    public boolean canCoordinateBeSpawn(int x, int z) {
-      return this.worldObj.getTopBlock(x, z).getMaterial().blocksMovement();
+      return this.level.getHeightmapPos(x, z).defaultBlockState().blocksMovement();
    }
 
    public int getAverageGroundLevel() {

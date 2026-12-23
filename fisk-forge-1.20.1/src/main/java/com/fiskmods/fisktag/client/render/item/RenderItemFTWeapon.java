@@ -72,7 +72,7 @@ public enum RenderItemFTWeapon implements IDualItemRenderer {
             float aiming = FiskMath.curve(Vars.AIMING_TIMER.interpolate(entity));
             float scale = 1.2F;
             if (weapon.holdingPose == HoldingPose.DOUBLE) {
-               float f = aiming * SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch) / 90.0F;
+               float f = aiming * SHRenderHelper.interpolate(entity.xRot, entity.xRotO) / 90.0F;
                boolean flag = entity instanceof EntityDisplayStandBaseClient;
                if (flag) {
                   f = 0.0F;

@@ -78,13 +78,13 @@ public class SpeedsterHelper {
          }
       }
 
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          SpeedsterSoundHandler.update(entity, iter);
       }
    }
 
    public static void updateTachyon(Player player, HeroIteration iter, ModifierEntry e) {
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          ItemStack tachyonDevice = getEquippedTachyonDevice(player);
          if (e != null && e.get(PowerProperty.CAN_USE_TACHYONS)) {
             Vars.TACHYON_DEVICE_ON.set(player, tachyonDevice != null && ItemTachyonDevice.getCharge(tachyonDevice) > 0).sync();
@@ -94,10 +94,10 @@ public class SpeedsterHelper {
                float f = getTachyonCharge(player, iter);
                if (f > 0.0F) {
                   for (int i = 1; i <= 4; i++) {
-                     ItemStack stack = player.getEquipmentInSlot(i);
+                     ItemStack stack = player.getItemBySlot(i);
                      int charge;
-                     if (stack != null && (charge = stack.getTagCompound().getInteger("TachyonCharge")) > 0) {
-                        stack.getTagCompound().setInteger("TachyonCharge", --charge);
+                     if (stack != null && (charge = stack.getTagCompound().getInt("TachyonCharge")) > 0) {
+                        stack.getTagCompound().putInt("TachyonCharge", --charge);
                      }
                   }
                } else if (Vars.TACHYON_DEVICE_ON.get(player) && Vars.TACHYON_CHARGE.get(player) >= 1.0F) {
@@ -131,7 +131,7 @@ public class SpeedsterHelper {
    }
 
    public static int getSuitBaseSpeed(LivingEntity entity, Hero hero) {
-      return Mth.floor_double(ArmorAttribute.BASE_SPEED_LEVELS.get(entity, hero, 0.0F));
+      return Mth.floor(ArmorAttribute.BASE_SPEED_LEVELS.get(entity, hero, 0.0F));
    }
 
    public static List<SpeedsterHelper.SpeedBar> getSpeedSettingList(LivingEntity entity) {
@@ -170,7 +170,7 @@ public class SpeedsterHelper {
 
       if (e != null) {
          if (hasTachyonDevice(entity)) {
-            int i = Mth.floor_double(4.0F * Vars.TACHYON_CHARGE.get(entity));
+            int i = Mth.floor(4.0F * Vars.TACHYON_CHARGE.get(entity));
 
             for (int j = 0; j < i; j++) {
                list.add(SpeedsterHelper.SpeedBar.TACHYON);
@@ -179,7 +179,7 @@ public class SpeedsterHelper {
 
          if (getTachyonCharge(entity, hero) > 0.0F && (e == null || e.get(PowerProperty.CAN_USE_TACHYONS))) {
             float f = Math.min(getTachyonCharge(entity, hero) * 2.0F, 1.0F);
-            int i = Mth.floor_double(f * 3.0F + 1.0F);
+            int i = Mth.floor(f * 3.0F + 1.0F);
 
             for (int j = 0; j < i; j++) {
                list.add(SpeedsterHelper.SpeedBar.TACHYON);
@@ -240,7 +240,7 @@ public class SpeedsterHelper {
 
    public static boolean areAllPlayersSlowMotion(Level world) {
       for (Player player : world.playerEntities) {
-         if (!player.isEntityAlive() || !Vars.SLOW_MOTION.get(player)) {
+         if (!player.isAlive() || !Vars.SLOW_MOTION.get(player)) {
             return false;
          }
       }
@@ -249,10 +249,10 @@ public class SpeedsterHelper {
    }
 
    public static TileEntityTreadmill getTreadmill(Player player) {
-      for (BlockEntity tileentity : player.worldObj.loadedTileEntityList) {
+      for (BlockEntity tileentity : player.level.loadedTileEntityList) {
          if (tileentity instanceof TileEntityTreadmill) {
             TileEntityTreadmill tile = (TileEntityTreadmill)tileentity;
-            if (tile.playerId == player.getEntityId()) {
+            if (tile.playerId == player.getId()) {
                return tile;
             }
          }
@@ -293,9 +293,9 @@ public class SpeedsterHelper {
       float f = 0.0F;
 
       for (int i = 1; i <= 4; i++) {
-         ItemStack stack = entity.getEquipmentInSlot(i);
+         ItemStack stack = entity.getItemBySlot(i);
          if (stack != null && stack.hasTagCompound()) {
-            f += stack.getTagCompound().getInteger("TachyonCharge");
+            f += stack.getTagCompound().getInt("TachyonCharge");
          }
       }
 
@@ -313,7 +313,7 @@ public class SpeedsterHelper {
 
    public static boolean hasTachyonDevice(LivingEntity entity) {
       return Vars.EQUIPPED_TACHYON_DEVICE_SLOT.get(entity) >= 0
-         && (entity.getHeldItem() == null || entity.getHeldItem().getItem() != ModItems.tachyonDevice);
+         && (entity.getMainHandItem() == null || entity.getMainHandItem().getItem() != ModItems.tachyonDevice);
    }
 
    public enum SpeedBar {

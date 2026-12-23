@@ -48,7 +48,7 @@ public class CommandHeroPacks extends CommandSH {
    private void processCommandUnsafe(ICommandSender sender, String[] args) {
       if (sender == MinecraftServer.getServer() && args.length == 2 && "license".equals(args[0])) {
          if (!"agree".equals(args[1]) && !"deny".equals(args[1])) {
-            sender.addChatMessage(new ChatComponentText("/heropacks license <agree|deny>"));
+            sender.sendSystemMessage(new ChatComponentText("/heropacks license <agree|deny>"));
          } else {
             ((ServerMarketplaceHandler)FiskHeroes.proxy.getMarketplaceHandler()).respond("agree".equals(args[1]));
          }
@@ -83,7 +83,7 @@ public class CommandHeroPacks extends CommandSH {
                         );
                      }
 
-                     sender.addChatMessage(c);
+                     sender.sendSystemMessage(c);
                   }
 
                   Collection<String> added = FiskHeroes.proxy.getMarketplaceHandler().tracker.additions();
@@ -91,7 +91,7 @@ public class CommandHeroPacks extends CommandSH {
                      feedback(sender, "commands.heropacks.list.reload", added.size());
 
                      for (String domain : added) {
-                        sender.addChatMessage(
+                        sender.sendSystemMessage(
                            style(
                               new ChatComponentTranslation("commands.heropacks.list.reload.entry", new Object[]{style(domain, EnumChatFormatting.GOLD)}),
                               t -> t.setColor(EnumChatFormatting.GRAY)
@@ -119,7 +119,7 @@ public class CommandHeroPacks extends CommandSH {
                               CFMod mod = pack.getMod();
                               IChatComponent domainx = style(pack.domain, EnumChatFormatting.GOLD);
                               IChatComponent namex = style(mod.name, EnumChatFormatting.WHITE);
-                              sender.addChatMessage(
+                              sender.sendSystemMessage(
                                  style(
                                     new ChatComponentTranslation("commands.heropacks.list.entry", new Object[]{domainx, namex}),
                                     t -> t.setColor(EnumChatFormatting.GRAY)
@@ -142,8 +142,8 @@ public class CommandHeroPacks extends CommandSH {
                            CFMod mod = pack.getMod();
                            CFFile file = mod.latestFile().getOrQueryNow();
                            IChatComponent separator = style("------------------------------------", EnumChatFormatting.GRAY);
-                           sender.addChatMessage(separator);
-                           sender.addChatMessage(
+                           sender.sendSystemMessage(separator);
+                           sender.sendSystemMessage(
                               style(
                                  new ChatComponentTranslation(
                                     "commands.heropacks.marketplace.query.domain.success.title",
@@ -155,7 +155,7 @@ public class CommandHeroPacks extends CommandSH {
                                  t -> t.setColor(EnumChatFormatting.GRAY)
                               )
                            );
-                           sender.addChatMessage(style(new ChatComponentText(mod.summary), t -> t.setItalic(true)));
+                           sender.sendSystemMessage(style(new ChatComponentText(mod.summary), t -> t.setItalic(true)));
                            List<Pair<String, String>> list = new ArrayList<>();
                            list.add(Pair.of("author", mod.authors[0].name));
                            list.add(Pair.of("downloads", SHFormatHelper.formatNumber(mod.downloadCount)));
@@ -164,7 +164,7 @@ public class CommandHeroPacks extends CommandSH {
                            list.add(Pair.of("size", SHFormatHelper.formatFileSize(file.fileLength)));
 
                            for (Pair<String, String> p : list) {
-                              sender.addChatMessage(
+                              sender.sendSystemMessage(
                                  style(
                                     new ChatComponentTranslation(
                                        "commands.heropacks.marketplace.query.domain.success." + p.getKey(),
@@ -175,7 +175,7 @@ public class CommandHeroPacks extends CommandSH {
                               );
                            }
 
-                           sender.addChatMessage(separator);
+                           sender.sendSystemMessage(separator);
                         }
                      );
                      return;
@@ -265,7 +265,7 @@ public class CommandHeroPacks extends CommandSH {
                                        }
 
                                        if (packs.isEmpty()) {
-                                          sender.addChatMessage(
+                                          sender.sendSystemMessage(
                                              style(
                                                 new ChatComponentTranslation("commands.heropacks.marketplace.update.check.noUpdates.all", new Object[0]),
                                                 t -> t.setColor(EnumChatFormatting.YELLOW)
@@ -277,7 +277,7 @@ public class CommandHeroPacks extends CommandSH {
                                           for (MarketplacePack pack : packs) {
                                              MarketplaceInstallation installationx = marketplace.getInstallation(pack.domain);
                                              CFFile file = pack.getMod().latestFile().getOrQueryNow();
-                                             sender.addChatMessage(
+                                             sender.sendSystemMessage(
                                                 style(
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.success.all.entry",
@@ -306,7 +306,7 @@ public class CommandHeroPacks extends CommandSH {
                                        pack -> {
                                           CFFile file = pack.getMod().latestFile().getOrQueryNow();
                                           if (installation.matches(file)) {
-                                             sender.addChatMessage(
+                                             sender.sendSystemMessage(
                                                 style(
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.noUpdates", new Object[]{pack.domain}
@@ -316,7 +316,7 @@ public class CommandHeroPacks extends CommandSH {
                                              );
                                           } else {
                                              feedback(sender, "commands.heropacks.marketplace.update.check.success", pack.domain);
-                                             sender.addChatMessage(
+                                             sender.sendSystemMessage(
                                                 style(
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.check.success.entry",
@@ -366,7 +366,7 @@ public class CommandHeroPacks extends CommandSH {
                                        }
 
                                        if (packs.isEmpty()) {
-                                          sender.addChatMessage(
+                                          sender.sendSystemMessage(
                                              style(
                                                 new ChatComponentTranslation("commands.heropacks.marketplace.update.download.noUpdates.all", new Object[0]),
                                                 t -> t.setColor(EnumChatFormatting.YELLOW)
@@ -424,7 +424,7 @@ public class CommandHeroPacks extends CommandSH {
                                        pack -> {
                                           CFFile file = pack.getMod().latestFile().getOrQueryNow();
                                           if (installation.matches(file)) {
-                                             sender.addChatMessage(
+                                             sender.sendSystemMessage(
                                                 style(
                                                    new ChatComponentTranslation(
                                                       "commands.heropacks.marketplace.update.download.noUpdates", new Object[]{pack.domain}

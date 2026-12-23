@@ -16,7 +16,7 @@ public class EquipmentThrowable extends Equipment {
 
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
-      return t -> this.constructor.apply(t.worldObj, t);
+      return t -> this.constructor.apply(t.level, t);
    }
 
    public static BiFunction<EquipmentType, EquipmentSet, Equipment> create(BiFunction<Level, LivingEntity, Entity> func) {

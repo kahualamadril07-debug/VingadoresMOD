@@ -40,7 +40,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       this.whipDamage = damage;
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
       this.dataWatcher.addObject(2, "");
    }
 
@@ -64,7 +64,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
 
       try {
          UUID uuid = UUID.fromString(this.getCasterUUID());
-         return this.casterEntity = uuid == null ? null : this.worldObj.getPlayerEntityByUUID(uuid);
+         return this.casterEntity = uuid == null ? null : this.level.getPlayerByUUID(uuid);
       } catch (IllegalArgumentException e) {
          return null;
       }
@@ -95,8 +95,8 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       this.targetContainer.set(entity);
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.prevStretch = this.stretch;
       this.prevWhipPull = this.whipPull;
       LivingEntity caster = this.getCaster();
@@ -120,7 +120,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
             hooked.motionZ += d2 / d3 * 2.0;
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             if (hooked != null) {
                if (this.ticksExisted % this.whipDamage.getBurnFrequency() == 0) {
                   hooked.hurtResistantTime = 0;
@@ -133,11 +133,11 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
             }
 
             if (caster.isDead
-               || !caster.isEntityAlive()
-               || this.getDistanceSqToEntity(caster) > 1024.0
-               || caster.getHeldItem() != null
+               || !caster.isAlive()
+               || this.distanceToSqr(caster) > 1024.0
+               || caster.getMainHandItem() != null
                || Vars.SHIELD_BLOCKING.get(caster)) {
-               this.setDead();
+               this.discard();
                return;
             }
          }
@@ -153,7 +153,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
             this.targetContainer.set(null);
          }
       } else {
-         super.setDead();
+         super.discard();
       }
    }
 
@@ -161,14 +161,14 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       return this.getCaster() instanceof Player && super.writeToNBTOptional(nbt);
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      nbt.setTag("Target", this.targetContainer.writeToNBT(new CompoundTag()));
-      if (nbt.hasKey("WhipDamage", 10)) {
-         this.whipDamage.readEntityFromNBT(nbt.getCompoundTag("WhipDamage"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      nbt.put("Target", this.targetContainer.save(new CompoundTag()));
+      if (nbt.contains("WhipDamage", 10)) {
+         this.whipDamage.readAdditionalSaveData(nbt.getCompound("WhipDamage"));
       }
 
-      if (nbt.hasKey("OwnerUUID", 8)) {
+      if (nbt.contains("OwnerUUID", 8)) {
          String s = nbt.getString("OwnerUUID");
          if (s.length() > 0) {
             this.setCasterUUID(s);
@@ -176,23 +176,23 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      this.targetContainer.readFromNBT(nbt.getCompoundTag("Target"));
-      nbt.setTag("WhipDamage", this.whipDamage.writeEntityToNBT(new CompoundTag()));
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      this.targetContainer.readFromNBT(nbt.getCompound("Target"));
+      nbt.put("WhipDamage", this.whipDamage.addAdditionalSaveData(new CompoundTag()));
       if (this.getCasterUUID() != null) {
-         nbt.setString("OwnerUUID", this.getCasterUUID());
+         nbt.putString("OwnerUUID", this.getCasterUUID());
       }
    }
 
    protected void onImpact(MovingObjectPosition mop) {
       if (this.targetContainer.get() == null) {
-         if (SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+         if (SHHelper.shouldIgnoreCollision(this.level, mop)) {
             return;
          }
 
          if (mop.entityHit != null) {
-            if (!this.worldObj.isRemote && mop.entityHit != this.casterEntity) {
+            if (!this.level.isClientSide && mop.entityHit != this.casterEntity) {
                if (mop.entityHit instanceof EntitySpellDuplicate) {
                   EntitySpellDuplicate entity = (EntitySpellDuplicate)mop.entityHit;
                   if (entity.isOwner(this.casterEntity)) {
@@ -211,21 +211,21 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
             }
          } else {
             this.motionX = this.motionY = this.motionZ = 0.0;
-            if (!this.worldObj.isRemote) {
-               this.setDead();
+            if (!this.level.isClientSide) {
+               this.discard();
             }
          }
       }
    }
 
-   public void setDead() {
+   public void discard() {
       if (this.whipPull == 0.0F) {
          this.whipPull += 0.25F;
       }
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.casterEntity = (LivingEntity)entity;
       }
@@ -234,7 +234,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.casterEntity != null ? this.casterEntity.getEntityId() : -1);
+      buf.writeInt(this.casterEntity != null ? this.casterEntity.getId() : -1);
       this.targetContainer.writeSpawnData(buf);
    }
 }

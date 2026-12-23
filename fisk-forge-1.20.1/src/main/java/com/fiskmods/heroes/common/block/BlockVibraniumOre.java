@@ -34,7 +34,7 @@ public class BlockVibraniumOre extends BlockOreBase {
       }
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockVibraniumOre.RENDER_ID;
    }
 

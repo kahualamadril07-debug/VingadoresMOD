@@ -32,10 +32,10 @@ public class TrailHandler {
             Vec3 pos = entity.getPosition(1.0F);
             Vec3 prev = lastPos.get(entity);
             if (prev != null && !Vectors.equal(pos, prev)) {
-               float dist = traveledBlocks.getOrDefault(entity, 0.0F) + (float)entity.getDistance(prev.xCoord, prev.yCoord, prev.zCoord);
+               float dist = traveledBlocks.getOrDefault(entity, 0.0F) + (float)entity.distanceTo(prev.x, prev.y, prev.z);
                if (dist >= entity.width + entity.width / 10.0F) {
                   LinkedList<EntitySpeedBlur> list = getTrail(entity);
-                  EntitySpeedBlur blur = new EntitySpeedBlur(entity.worldObj, entity);
+                  EntitySpeedBlur blur = new EntitySpeedBlur(entity.level, entity);
                   int fade = blur.trail.fade;
                   if (blur.trail.particles != null) {
                      fade = Math.max(fade, blur.trail.particles.getFade());
@@ -48,7 +48,7 @@ public class TrailHandler {
                   list.add(blur);
                   dist = 0.0F;
                   trailData.put(entity, list);
-                  entity.worldObj.spawnEntityInWorld(blur);
+                  entity.level.addFreshEntity(blur);
                }
 
                traveledBlocks.put(entity, dist);

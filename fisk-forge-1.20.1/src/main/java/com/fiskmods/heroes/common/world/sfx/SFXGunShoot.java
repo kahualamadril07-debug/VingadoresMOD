@@ -18,15 +18,15 @@ public class SFXGunShoot {
    }
 
    public static void execute(Level world, Entity entity, SplitShort side, float amount) {
-      if (world.isRemote) {
+      if (world.isClientSide) {
          executeClient(world, entity, side.ordinal(), amount);
       } else {
          float range = 128.0F;
 
          for (Player player : world.playerEntities) {
-            if (player != entity && player.getDistanceSqToEntity(entity) < range * range) {
+            if (player != entity && player.distanceToSqr(entity) < range * range) {
                ByteBuf buf = Unpooled.buffer();
-               buf.writeInt(entity.getEntityId());
+               buf.writeInt(entity.getId());
                buf.writeByte(side.ordinal());
                buf.writeFloat(amount);
                SHNetworkManager.wrapper.sendTo(new MessageSFX(SFXType.GUN_SHOOT, buf.array()), (ServerPlayer)player);

@@ -21,7 +21,7 @@ public class MCGameboiiSystem extends GameboiiSystem {
 
    @Override
    public void quit() {
-      this.mc.thePlayer.closeScreen();
+      this.mc.thePlayer.closeContainer();
    }
 
    @Override

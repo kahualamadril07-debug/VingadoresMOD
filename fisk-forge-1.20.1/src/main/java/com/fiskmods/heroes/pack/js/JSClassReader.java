@@ -29,13 +29,13 @@ public class JSClassReader<T extends JSClass<T>> {
       this.global.clear();
    }
 
-   public T read(IResourceManager manager, ResourceLocation location, String name) throws IOException, ScriptException, NoSuchMethodException {
+   public T read(ResourceManager manager, ResourceLocation location, String name) throws IOException, ScriptException, NoSuchMethodException {
       T t = this.readInternal(manager, location, null);
       t.init(name);
       return t;
    }
 
-   public T readInternal(IResourceManager manager, ResourceLocation location, T parent) throws IOException, ScriptException, NoSuchMethodException {
+   public T readInternal(ResourceManager manager, ResourceLocation location, T parent) throws IOException, ScriptException, NoSuchMethodException {
       String s;
       if (this.cache.containsKey(location)) {
          s = this.cache.get(location);
@@ -50,12 +50,12 @@ public class JSClassReader<T extends JSClass<T>> {
       return t;
    }
 
-   protected Reader getReader(IResourceManager manager, ResourceLocation location) throws IOException {
-      IResource iresource = manager.getResource(new ResourceLocation(location.getResourceDomain(), this.classDir + location.getResourcePath() + ".js"));
+   protected Reader getReader(ResourceManager manager, ResourceLocation location) throws IOException {
+      IResource iresource = manager.getResource(new ResourceLocation(location.getNamespace(), this.classDir + location.getPath() + ".js"));
       return new InputStreamReader(iresource.getInputStream());
    }
 
    public interface Constructor<T> {
-      T construct(IResourceManager var1, String var2, T var3) throws ScriptException, NoSuchMethodException, IOException;
+      T construct(ResourceManager var1, String var2, T var3) throws ScriptException, NoSuchMethodException, IOException;
    }
 }

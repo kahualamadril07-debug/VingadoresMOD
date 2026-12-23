@@ -45,7 +45,7 @@ public class Page implements Comparable<Page> {
       String[] astring = new String[this.header.length];
 
       for (int i = 0; i < astring.length; i++) {
-         if (!StringUtils.isNullOrEmpty(this.header[i])) {
+         if (!StringUtil.isNullOrEmpty(this.header[i])) {
             astring[i] = Language.translateToLocal(this.header[i]);
          }
       }

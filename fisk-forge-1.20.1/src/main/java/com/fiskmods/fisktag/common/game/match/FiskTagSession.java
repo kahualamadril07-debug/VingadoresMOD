@@ -30,24 +30,24 @@ public class FiskTagSession {
    }
 
    public FiskTagSession(FTMapData data, CompoundTag nbt) {
-      if (nbt.hasKey("Tournament", 10)) {
-         this.tournament = new Tournament(this, nbt.getCompoundTag("Tournament"));
+      if (nbt.contains("Tournament", 10)) {
+         this.tournament = new Tournament(this, nbt.getCompound("Tournament"));
       }
 
-      if (nbt.hasKey("Match", 10)) {
-         this.match = ServerFiskTagMatch.readFromNBT(this, data, nbt.getCompoundTag("Match"));
+      if (nbt.contains("Match", 10)) {
+         this.match = ServerFiskTagMatch.readFromNBT(this, data, nbt.getCompound("Match"));
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       if (this.tournament != null) {
-         nbt.setTag("Tournament", this.tournament.writeToNBT(new CompoundTag()));
+         nbt.put("Tournament", this.tournament.save(new CompoundTag()));
       }
 
       if (this.match != null) {
-         Tag tag = this.match.writeToNBT(new CompoundTag());
+         Tag tag = this.match.save(new CompoundTag());
          if (tag != null) {
-            nbt.setTag("Match", tag);
+            nbt.put("Match", tag);
          }
       }
 
@@ -171,7 +171,7 @@ public class FiskTagSession {
          this.match.getScore().add(entity, amount);
       }
 
-      FTMapData.get(entity.worldObj).markDirty();
+      FTMapData.get(entity.level).markDirty();
    }
 
    public void setMatchInfo(FiskTagMatch match) {

@@ -24,13 +24,13 @@ public class EliminationMap {
    }
 
    public EliminationMap(ListTag list) {
-      for (int i = 0; i < list.tagCount(); i++) {
+      for (int i = 0; i < list.size(); i++) {
          CompoundTag tag = list.getCompoundTagAt(i);
-         if (tag.hasKey("Targets", 8)) {
-            ListTag targets = tag.getTagList("Targets", 8);
+         if (tag.contains("Targets", 8)) {
+            ListTag targets = tag.getList("Targets", 8);
             String owner = tag.getString("Owner");
 
-            for (int j = 0; j < targets.tagCount(); j++) {
+            for (int j = 0; j < targets.size(); j++) {
                this.map.put(owner, new EliminationMap.Elimination(targets.getStringTagAt(j)));
             }
          }
@@ -83,27 +83,27 @@ public class EliminationMap {
    }
 
    public Collection<EliminationMap.Elimination> get(Entity entity) {
-      return this.get(entity.getCommandSenderName());
+      return this.get(entity.getName());
    }
 
    public void put(Entity owner, Entity target) {
-      this.put(owner.getCommandSenderName(), new EliminationMap.Elimination(target.getCommandSenderName()));
+      this.put(owner.getName(), new EliminationMap.Elimination(target.getName()));
    }
 
    public boolean isEliminated(Entity entity) {
-      return this.isEliminated(entity.getCommandSenderName());
+      return this.isEliminated(entity.getName());
    }
 
-   public ListTag writeToNBT() {
+   public ListTag save() {
       ListTag list = new ListTag();
 
       for (Entry<String, Collection<EliminationMap.Elimination>> e : this.map.asMap().entrySet()) {
          CompoundTag tag = new CompoundTag();
          ListTag targets = new ListTag();
-         e.getValue().forEach(t -> targets.appendTag(new StringTag(t.name)));
-         tag.setString("Owner", e.getKey());
-         tag.setTag("Targets", targets);
-         list.appendTag(tag);
+         e.getValue().forEach(t -> targets.add(new StringTag(t.name)));
+         tag.putString("Owner", e.getKey());
+         tag.put("Targets", targets);
+         list.add(tag);
       }
 
       return list;
@@ -138,7 +138,7 @@ public class EliminationMap {
 
       public Player get(Level world) {
          if (this.player == null) {
-            this.player = world.getPlayerEntityByName(this.name);
+            this.player = world.getPlayerByName(this.name);
          }
 
          return this.player;

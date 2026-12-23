@@ -28,7 +28,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
 
    public EntitySpeedBlur(Level world) {
       super(world);
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
       this.init();
    }
 
@@ -61,8 +61,8 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
          }
       }
 
-      this.setLocationAndAngles(entity.prevPosX, entity.prevPosY - entity.yOffset, entity.prevPosZ, entity.rotationYaw, entity.rotationPitch);
-      this.setSize(entity.width, entity.height);
+      this.moveTo(entity.xo, entity.yo - entity.yOffset, entity.zo, entity.yRot, entity.xRot);
+      this.refreshDimensions(entity.width, entity.height);
       this.init();
       this.ticksExisted = entity.ticksExisted;
       this.swingProgress = entity.swingProgress;
@@ -71,8 +71,8 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       this.renderYawOffset = entity.renderYawOffset;
       this.prevRotationYawHead = entity.rotationYawHead;
       this.rotationYawHead = entity.rotationYawHead;
-      this.prevRotationPitch = entity.rotationPitch;
-      this.rotationPitch = entity.rotationPitch;
+      this.xRotO = entity.xRot;
+      this.xRot = entity.xRot;
       this.limbSwingAmount = entity.limbSwingAmount;
       this.prevLimbSwingAmount = entity.limbSwingAmount;
       this.limbSwing = entity.limbSwing;
@@ -124,14 +124,14 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       return false;
    }
 
-   public void onUpdate() {
+   public void tick() {
       int fade = this.trail.fade;
       if (this.trail.particles != null) {
          fade = Math.max(fade, this.trail.particles.getFade());
       }
 
       if (++this.progress > fade) {
-         this.setDead();
+         this.discard();
          LinkedList<EntitySpeedBlur> list = TrailHandler.getTrail(this.anchorEntity);
          if (list.contains(this)) {
             list.remove(this);
@@ -162,7 +162,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       return false;
    }
 
-   public boolean isEntityAlive() {
+   public boolean isAlive() {
       return !this.isDead;
    }
 
@@ -173,21 +173,21 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       return false;
    }
 
-   public void readEntityFromNBT(CompoundTag nbttagcompound) {
+   public void readAdditionalSaveData(CompoundTag nbttagcompound) {
    }
 
-   public void writeEntityToNBT(CompoundTag nbttagcompound) {
+   public void addAdditionalSaveData(CompoundTag nbttagcompound) {
    }
 
-   public ItemStack getHeldItem() {
-      return this.anchorEntity.getHeldItem();
+   public ItemStack getMainHandItem() {
+      return this.anchorEntity.getMainHandItem();
    }
 
-   public ItemStack getEquipmentInSlot(int slot) {
-      return this.anchorEntity.getEquipmentInSlot(slot);
+   public ItemStack getItemBySlot(int slot) {
+      return this.anchorEntity.getItemBySlot(slot);
    }
 
-   public void setCurrentItemOrArmor(int slot, ItemStack stack) {
+   public void setItemSlot(int slot, ItemStack stack) {
    }
 
    public ItemStack[] getInventory() {

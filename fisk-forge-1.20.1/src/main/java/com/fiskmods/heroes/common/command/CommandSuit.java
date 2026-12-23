@@ -54,7 +54,7 @@ public class CommandSuit extends CommandSH {
                }
 
                compound = (CompoundTag)nbtbase;
-               if (!compound.hasKey("Id") && !compound.hasKey("Random", 10)) {
+               if (!compound.contains("Id") && !compound.contains("Random", 10)) {
                   notifyOperators(sender, this, "commands.suit.tagError", new Object[]{"Missing required tag 'Id'"});
                   return;
                }
@@ -63,28 +63,28 @@ public class CommandSuit extends CommandSH {
                return;
             }
          } else {
-            compound.setString("Id", args[0]);
+            compound.putString("Id", args[0]);
          }
 
          String s = compound.getString("Id");
          Random rand = new Random();
          boolean iterate = false;
-         if (compound.hasKey("Seed")) {
+         if (compound.contains("Seed")) {
             rand.setSeed(compound.getLong("Seed"));
          }
 
-         if (compound.hasKey("Iterate", 99)) {
+         if (compound.contains("Iterate", 99)) {
             iterate = compound.getBoolean("Iterate");
          }
 
-         if (compound.hasKey("Id", 9)) {
-            ListTag list = compound.getTagList("Id", 10);
+         if (compound.contains("Id", 9)) {
+            ListTag list = compound.getList("Id", 10);
             Map<String, Integer> map = new HashMap<>();
 
-            for (int i = 0; i < list.tagCount(); i++) {
+            for (int i = 0; i < list.size(); i++) {
                CompoundTag tag = list.getCompoundTagAt(i);
-               if (tag.hasKey("Id")) {
-                  map.put(tag.getString("Id"), Math.max(tag.getInteger("Weight"), 1));
+               if (tag.contains("Id")) {
+                  map.put(tag.getString("Id"), Math.max(tag.getInt("Weight"), 1));
                }
             }
 
@@ -93,14 +93,14 @@ public class CommandSuit extends CommandSH {
             }
          }
 
-         if (compound.hasKey("Random", 10)) {
-            CompoundTag randTag = compound.getCompoundTag("Random");
+         if (compound.contains("Random", 10)) {
+            CompoundTag randTag = compound.getCompound("Random");
             Iterator<Hero> iter = Hero.REGISTRY.getValues().stream().filter(HeroSelector.selector(randTag).and(t -> !t.isHidden())).iterator();
             if (!iter.hasNext()) {
                throw new NumberInvalidException("commands.suit.notFound.criteria", new Object[]{tagString});
             }
 
-            if (randTag.hasKey("TierBias", 99)) {
+            if (randTag.contains("TierBias", 99)) {
                Map<Hero, Float> map = new HashMap<>();
                float bias = randTag.getFloat("TierBias");
 
@@ -129,12 +129,12 @@ public class CommandSuit extends CommandSH {
             iter = (HeroIteration)Iterables.get(c, rand.nextInt(c.size()));
          }
 
-         CompoundTag tag = compound.getCompoundTag("NBT");
+         CompoundTag tag = compound.getCompound("NBT");
          boolean equip = compound.getBoolean("Equip");
          boolean force = compound.getBoolean("Force");
          float durability = 1.0F;
-         if (compound.hasKey("Durability")) {
-            durability = Mth.clamp_float(compound.getFloat("Durability"), 0.0F, 1.0F);
+         if (compound.contains("Durability")) {
+            durability = Mth.clamp(compound.getFloat("Durability"), 0.0F, 1.0F);
          }
 
          for (int i = 0; i < 4; i++) {
@@ -149,8 +149,8 @@ public class CommandSuit extends CommandSH {
 
             if (equip && (stack != null || force)) {
                int slot = 4 - i;
-               if (player.getEquipmentInSlot(slot) == null || force) {
-                  player.setCurrentItemOrArmor(slot, stack);
+               if (player.getItemBySlot(slot) == null || force) {
+                  player.setItemSlot(slot, stack);
                   continue;
                }
             }
@@ -159,7 +159,7 @@ public class CommandSuit extends CommandSH {
                ItemEntity entityitem = player.dropPlayerItemWithRandomChoice(stack, false);
                if (entityitem != null) {
                   entityitem.delayBeforeCanPickup = 0;
-                  entityitem.setOwner(player.getCommandSenderName());
+                  entityitem.setOwner(player.getName());
                }
             }
          }
@@ -178,21 +178,21 @@ public class CommandSuit extends CommandSH {
                ItemStack stack = stacks.get(slot);
                if (weapons.stream().anyMatch(t -> ItemStack.areItemStacksEqual(t, stack))) {
                   index--;
-               } else if (index != 0 || player.getEquipmentInSlot(0) != null && !force) {
+               } else if (index != 0 || player.getItemBySlot(0) != null && !force) {
                   ItemEntity entityitem = player.dropPlayerItemWithRandomChoice(stack.copy(), false);
                   if (entityitem != null) {
                      entityitem.delayBeforeCanPickup = 0;
-                     entityitem.setOwner(player.getCommandSenderName());
+                     entityitem.setOwner(player.getName());
                   }
                } else {
-                  player.setCurrentItemOrArmor(0, stack);
+                  player.setItemSlot(0, stack);
                }
 
                slot++;
             }
          }
 
-         notifyOperators(sender, this, "commands.suit.success", new Object[]{SHFormatHelper.formatHero(iter), player.getCommandSenderName()});
+         notifyOperators(sender, this, "commands.suit.success", new Object[]{SHFormatHelper.formatHero(iter), player.getName()});
       } else {
          throw new WrongUsageException("commands.suit.usage", new Object[0]);
       }

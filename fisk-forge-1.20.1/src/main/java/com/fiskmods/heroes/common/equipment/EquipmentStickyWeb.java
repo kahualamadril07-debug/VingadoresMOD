@@ -37,7 +37,7 @@ public class EquipmentStickyWeb extends Equipment implements IWebGadget {
 
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
-      return t -> this.constructor.apply(t.worldObj, t, Math.round(this.dissolveTime * this.dissolveTimeRule.get()), this.getShootSide(t));
+      return t -> this.constructor.apply(t.level, t, Math.round(this.dissolveTime * this.dissolveTimeRule.get()), this.getShootSide(t));
    }
 
    @Override

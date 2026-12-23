@@ -64,7 +64,7 @@ public class HeroRendererJS extends HeroRenderer {
    }
 
    @Override
-   public void loadTextures(IResourceManager manager) throws IOException {
+   public void loadTextures(ResourceManager manager) throws IOException {
       if (FiskHeroes.isAprilFirst) {
          this.chest = new HeroEffectChest();
          this.chest.setExtrude(2.5F);
@@ -257,7 +257,7 @@ public class HeroRendererJS extends HeroRenderer {
    }
 
    @Override
-   public boolean hasEffect(Class type) {
+   public boolean hasFoil(Class type) {
       return this.js.effects.stream().anyMatch(type::isInstance);
    }
 
@@ -329,16 +329,16 @@ public class HeroRendererJS extends HeroRenderer {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       if (!pre) {
          this.collectAnimations(
             entity,
             state,
-            (anim, data) -> anim.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data),
+            (anim, data) -> anim.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, motion, look, data),
             (entry, data) -> this.applyAnimation(
-               entity, entry, model, data, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+               entity, entry, model, data, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
             )
          );
          this.applyOptionalDefaultAnim(DefaultAnimation.SWING, () -> ModelHelper.applySwingAnimations(model, entity));
@@ -348,7 +348,7 @@ public class HeroRendererJS extends HeroRenderer {
             this.applyOptionalDefaultAnim(
                animatedItem.getAnimationType(heldItem),
                () -> animatedItem.applyItemAnimations(
-                  model, entity, heldItem, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, aiming
+                  model, entity, heldItem, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, aiming
                )
             );
          }
@@ -376,15 +376,15 @@ public class HeroRendererJS extends HeroRenderer {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
+      float yRot,
+      float xRot
    ) {
       this.collectAnimations(
          entity,
          state,
-         (anim, data) -> anim.apply(motion, look, gl, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, data),
+         (anim, data) -> anim.apply(motion, look, gl, scale, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, data),
          (entry, data) -> this.applyAnimation(
-            entity, entry, gl, scale, data, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch
+            entity, entry, gl, scale, data, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot
          )
       );
       ANIMATIONS.run();

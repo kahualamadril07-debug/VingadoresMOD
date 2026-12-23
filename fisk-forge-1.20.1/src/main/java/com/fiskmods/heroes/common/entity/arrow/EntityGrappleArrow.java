@@ -49,7 +49,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
       if (!this.getIsCableCut()) {
          if (heldItem == null || heldItem.getItem() != ModItems.compoundBow || player.swingProgress > 0.0F) {
             this.setIsCableCut(true);
-            player.worldObj.playSoundAtEntity(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+            player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
          }
 
          if (this.inGround && (!(this instanceof EntityVineArrow) || !((EntityVineArrow)this).getIsSnake())) {
@@ -61,10 +61,10 @@ public class EntityGrappleArrow extends EntityTrickArrow {
             double d = 0.9;
             double d1 = 0.35;
             v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
-            e.motionX = e.motionX * d + v.xCoord;
-            e.motionY = e.motionY * d + v.yCoord;
-            e.motionZ = e.motionZ * d + v.zCoord;
-            if (e.motionY >= 0.0 || v.yCoord >= 0.0) {
+            e.motionX = e.motionX * d + v.x;
+            e.motionY = e.motionY * d + v.y;
+            e.motionZ = e.motionZ * d + v.z;
+            if (e.motionY >= 0.0 || v.y >= 0.0) {
                e.fallDistance = 0.0F;
             }
          }
@@ -95,22 +95,22 @@ public class EntityGrappleArrow extends EntityTrickArrow {
 
          this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
          if (this.canTargetEntity(mop.entityHit)) {
-            this.setDead();
+            this.discard();
          }
       }
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
-      if (!this.getIsCableCut() && (this.getShooter() == null || !this.getShooter().isEntityAlive())) {
+   public void tick() {
+      super.tick();
+      if (!this.getIsCableCut() && (this.getShooter() == null || !this.getShooter().isAlive())) {
          this.setIsCableCut(true);
       }
 
       if (this.isBurning()) {
          if (this.fireSpread < 1.0F) {
             this.fireSpread += 0.025F;
-            this.fireSpread = Mth.clamp_float(this.fireSpread, 0.0F, 1.0F);
+            this.fireSpread = Mth.clamp(this.fireSpread, 0.0F, 1.0F);
          } else if (!this.getIsCableCut()) {
             this.setIsCableCut(true);
          }
@@ -132,12 +132,12 @@ public class EntityGrappleArrow extends EntityTrickArrow {
       if (this.getShooter() instanceof Player) {
          Player player = (Player)this.getShooter();
          if (!this.getIsCableCut()) {
-            if (player.getHeldItem() == null || player.getHeldItem().getItem() != ModItems.compoundBow || player.swingProgress > 0.0F) {
+            if (player.getMainHandItem() == null || player.getMainHandItem().getItem() != ModItems.compoundBow || player.swingProgress > 0.0F) {
                this.setIsCableCut(true);
-               player.worldObj.playSoundAtEntity(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+               player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
             }
 
-            if (this.prevPosX == this.posX && this.prevPosY == this.posY && this.prevPosZ == this.posZ) {
+            if (this.xo == this.posX && this.yo == this.posY && this.zo == this.posZ) {
                player.fallDistance = 0.0F;
                player.motionX = player.motionX + (this.posX - player.posX) / 60.0;
                player.motionY = player.motionY + (this.posY - player.posY) / 60.0;
@@ -150,18 +150,18 @@ public class EntityGrappleArrow extends EntityTrickArrow {
                }
             }
 
-            this.worldObj.spawnEntityInWorld(this.makeCable(living, player));
+            this.level.addFreshEntity(this.makeCable(living, player));
          }
       }
    }
 
    public EntityGrappleRope makeCable(LivingEntity living, Player player) {
-      return new EntityGrappleRope(this.worldObj, living, player);
+      return new EntityGrappleRope(this.level, living, player);
    }
 
    @Override
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(19, (byte)0);
    }
 
@@ -174,16 +174,16 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.setIsCableCut(nbt.getBoolean("IsCableCut"));
       this.fireSpread = nbt.getFloat("FireSpread");
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setBoolean("IsCableCut", this.getIsCableCut());
-      nbt.setFloat("FireSpread", this.fireSpread);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putBoolean("IsCableCut", this.getIsCableCut());
+      nbt.putFloat("FireSpread", this.fireSpread);
    }
 }

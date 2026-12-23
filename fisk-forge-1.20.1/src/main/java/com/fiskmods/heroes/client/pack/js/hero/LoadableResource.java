@@ -7,5 +7,5 @@ public abstract class LoadableResource {
    public LoadableResource() {
    }
 
-   protected abstract void load(IResourceManager var1) throws IOException;
+   protected abstract void load(ResourceManager var1) throws IOException;
 }

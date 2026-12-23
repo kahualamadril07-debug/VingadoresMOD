@@ -57,7 +57,7 @@ public enum RenderItemChronosRifle implements IItemRenderer {
          GL11.glTranslatef(0.0F, 0.0F, f2 * 0.3F);
       } else if (type == ItemRenderType.EQUIPPED) {
          float f = FiskMath.curve(Vars.AIMING_TIMER.interpolate(entity));
-         float f1 = f * SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch) / 90.0F;
+         float f1 = f * SHRenderHelper.interpolate(entity.xRot, entity.xRotO) / 90.0F;
          boolean flag = entity instanceof EntityDisplayStandBaseClient;
          float scale = 1.2F;
          if (flag) {

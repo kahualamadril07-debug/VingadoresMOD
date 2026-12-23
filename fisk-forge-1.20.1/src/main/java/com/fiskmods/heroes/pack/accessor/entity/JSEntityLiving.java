@@ -21,7 +21,7 @@ import com.fiskmods.heroes.pack.accessor.JSVector3;
 import com.fiskmods.heroes.pack.accessor.JSWorld;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;
@@ -64,17 +64,17 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public JSWorld world() {
-      return JSWorld.wrap(this.entity.worldObj);
+      return JSWorld.wrap(this.entity.level);
    }
 
    @Override
-   public JSItem getEquipmentInSlot(int slot) {
-      return JSItem.wrap(this.entity.getEquipmentInSlot(slot));
+   public JSItem getItemBySlot(int slot) {
+      return JSItem.wrap(this.entity.getItemBySlot(slot));
    }
 
    @Override
-   public JSItem getHeldItem() {
-      return JSItem.wrap(this.entity.getHeldItem());
+   public JSItem getMainHandItem() {
+      return JSItem.wrap(this.entity.getMainHandItem());
    }
 
    @Override
@@ -108,13 +108,13 @@ public class JSEntityLiving extends JSEntity {
    }
 
    @Override
-   public boolean isChild() {
-      return this.entity.isChild();
+   public boolean isBaby() {
+      return this.entity.isBaby();
    }
 
    @Override
-   public boolean isSneaking() {
-      return this.entity.isSneaking();
+   public boolean isShiftKeyDown() {
+      return this.entity.isShiftKeyDown();
    }
 
    @Override
@@ -134,12 +134,12 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public boolean isAlive() {
-      return this.entity.isEntityAlive();
+      return this.entity.isAlive();
    }
 
    @Override
    public boolean isInvulnerable() {
-      return this.entity.isEntityInvulnerable() || FTHelper.isFiskTagActive(this.entity.worldObj) && FTHelper.hasDamageCooldown(this.entity);
+      return this.entity.isInvulnerableTo() || FTHelper.isFiskTagActive(this.entity.level) && FTHelper.hasDamageCooldown(this.entity);
    }
 
    @Override
@@ -210,7 +210,7 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public String getName() {
-      return this.entity.getCommandSenderName();
+      return this.entity.getName();
    }
 
    @Override
@@ -260,17 +260,17 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public double motionX() {
-      return this.entity.posX - this.entity.prevPosX;
+      return this.entity.posX - this.entity.xo;
    }
 
    @Override
    public double motionY() {
-      return this.entity.posY - this.entity.prevPosY;
+      return this.entity.posY - this.entity.yo;
    }
 
    @Override
    public double motionZ() {
-      return this.entity.posZ - this.entity.prevPosZ;
+      return this.entity.posZ - this.entity.zo;
    }
 
    @Override
@@ -290,12 +290,12 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public double rotPitch() {
-      return this.entity.rotationPitch;
+      return this.entity.xRot;
    }
 
    @Override
    public double rotYaw() {
-      return this.entity.rotationYaw;
+      return this.entity.yRot;
    }
 
    @Override
@@ -326,17 +326,17 @@ public class JSEntityLiving extends JSEntity {
    @SideOnly(Side.CLIENT)
    private JSVector2 rotationInterpolatedClient() {
       return JSVector2.wrap(
-         SHRenderHelper.interpolate(this.entity.rotationYaw, this.entity.prevRotationYaw),
-         SHRenderHelper.interpolate(this.entity.rotationPitch, this.entity.prevRotationPitch)
+         SHRenderHelper.interpolate(this.entity.yRot, this.entity.yRotO),
+         SHRenderHelper.interpolate(this.entity.xRot, this.entity.xRotO)
       );
    }
 
    @Override
    public JSVector3 getLookVector() {
-      float f1 = Mth.cos(-this.entity.rotationYaw * (float) (Math.PI / 180.0) - (float) Math.PI);
-      float f2 = Mth.sin(-this.entity.rotationYaw * (float) (Math.PI / 180.0) - (float) Math.PI);
-      float f3 = -Mth.cos(-this.entity.rotationPitch * (float) (Math.PI / 180.0));
-      float f4 = Mth.sin(-this.entity.rotationPitch * (float) (Math.PI / 180.0));
+      float f1 = Mth.cos(-this.entity.yRot * (float) (Math.PI / 180.0) - (float) Math.PI);
+      float f2 = Mth.sin(-this.entity.yRot * (float) (Math.PI / 180.0) - (float) Math.PI);
+      float f3 = -Mth.cos(-this.entity.xRot * (float) (Math.PI / 180.0));
+      float f4 = Mth.sin(-this.entity.xRot * (float) (Math.PI / 180.0));
       return JSVector3.wrap(f2 * f3, f4, f1 * f3);
    }
 
@@ -393,7 +393,7 @@ public class JSEntityLiving extends JSEntity {
    @Override
    public void hurt(JSHero hero, String damageProfile, String deathMessage, float amount) {
       DamageProfile profile = HeroPackHeroLoader.getDamageProfile(hero, damageProfile);
-      if (profile != null && !this.entity.worldObj.isRemote) {
+      if (profile != null && !this.entity.level.isClientSide) {
          profile.apply(this.entity, null, new CustomDamageSourceSH(deathMessage), amount, false);
       }
    }
@@ -401,7 +401,7 @@ public class JSEntityLiving extends JSEntity {
    @Override
    public void hurtByAttacker(JSHero hero, String damageProfile, String deathMessage, float amount, JSEntity attacker) {
       DamageProfile profile = HeroPackHeroLoader.getDamageProfile(hero, damageProfile);
-      if (profile != null && !this.entity.worldObj.isRemote) {
+      if (profile != null && !this.entity.level.isClientSide) {
          Entity e = AccessorType.getEntity(attacker);
          profile.apply(this.entity, e, new CustomEntityDamageSourceSH(e, deathMessage), amount, false);
       }

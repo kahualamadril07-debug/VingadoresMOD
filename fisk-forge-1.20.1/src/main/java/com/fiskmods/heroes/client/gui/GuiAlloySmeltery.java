@@ -23,8 +23,8 @@ public class GuiAlloySmeltery extends GuiContainer {
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format(this.tileentity.getInventoryName(), new Object[0]);
-      this.fontRendererObj.drawString(s, this.xSize / 2 - this.fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, this.xSize / 2 - this.font.getStringWidth(s) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
    }
 
    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {

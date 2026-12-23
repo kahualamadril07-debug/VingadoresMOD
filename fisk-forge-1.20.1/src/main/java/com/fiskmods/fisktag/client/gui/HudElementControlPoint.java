@@ -67,7 +67,7 @@ public class HudElementControlPoint extends HudElement {
          tessellator.addVertex(x, y + h, this.zLevel);
          tessellator.setColorRGBA_F(0.0F, 0.0F, 0.0F, 0.0F);
          tessellator.addVertex(x + w, y + h, this.zLevel);
-         float y1 = y + this.mc.fontRendererObj.FONT_HEIGHT + 3 + 1;
+         float y1 = y + this.mc.font.FONT_HEIGHT + 3 + 1;
          float w1 = 100.0F;
          float h1 = h - y1 + y - 3.0F;
          float yAnim = (float)Math.pow(1.0F - FiskMath.curve(t), 2.0) * 10.0F;
@@ -153,7 +153,7 @@ public class HudElementControlPoint extends HudElement {
          if (transparency > 4) {
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, -yAnim * 0.75F, 0.0F);
-            this.drawCenteredString(this.mc.fontRendererObj, this.point.getLocalizedName(), x, y + 3, 16777215 | transparency << 24);
+            this.drawCenteredString(this.mc.font, this.point.getLocalizedName(), x, y + 3, 16777215 | transparency << 24);
             GL11.glPopMatrix();
          }
 
@@ -166,7 +166,7 @@ public class HudElementControlPoint extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.prevTimer = this.timer;
       this.prevProgress = this.progress;
       this.prevChangeRate = this.changeRate;

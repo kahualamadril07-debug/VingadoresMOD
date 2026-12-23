@@ -53,31 +53,31 @@ public class InteractionGroundSmash extends InteractionBase {
             DamageProfile profile = e.get(PowerProperty.DAMAGE_PROFILE);
             float radius = e.get(PowerProperty.RADIUS);
             if (GriefRules.GEOKINESIS.get() && e.get(PowerProperty.CAN_DO_GRIEFING)) {
-               int r = Mth.floor_float(radius);
+               int r = Mth.floor(radius);
 
                for (int x = -r; x <= r; x++) {
                   for (int z = -r; z <= r; z++) {
                      for (int y = -r / 2; y <= r; y++) {
-                        Block block = sender.worldObj.getBlock(info.x + x, info.y + y, info.z + z);
-                        int metadata = sender.worldObj.getBlockMetadata(info.x + x, info.y + y, info.z + z);
+                        Block block = sender.level.getBlockState(info.x + x, info.y + y, info.z + z);
+                        int metadata = sender.level.getBlockMetadata(info.x + x, info.y + y, info.z + z);
                         if (block != Blocks.air
                            && (x <= r - 2 && y <= r - 2 && z <= r - 2 || x >= -r + 2 && y >= -r + 2 && z >= -r + 2 || rand.nextInt(3) != 0)
                            && !block.hasTileEntity(metadata)
-                           && block.isBlockSolid(sender.worldObj, info.x + x, info.y + y, info.z + z, 0)
-                           && block.getBlockHardness(sender.worldObj, info.x + x, info.y + y, info.z + z) >= 0.0F) {
+                           && block.isBlockSolid(sender.level, info.x + x, info.y + y, info.z + z, 0)
+                           && block.defaultDestroyTime(sender.level, info.x + x, info.y + y, info.z + z) >= 0.0F) {
                            EntityFallingBlock entity = new EntityFallingBlock(
-                              sender.worldObj, info.x + x + 0.5F, info.y + y + 0.5F, info.z + z + 0.5F, block, metadata
+                              sender.level, info.x + x + 0.5F, info.y + y + 0.5F, info.z + z + 0.5F, block, metadata
                            );
                            entity.motionY += 0.5;
                            entity.fallTime = -100;
                            entity.shouldDropItem = false;
                            CompoundTag nbt = new CompoundTag();
-                           entity.writeToNBT(nbt);
-                           nbt.setFloat("FallHurtAmount", 100.0F);
-                           nbt.setInteger("FallHurtMax", 100);
+                           entity.save(nbt);
+                           nbt.putFloat("FallHurtAmount", 100.0F);
+                           nbt.putInt("FallHurtMax", 100);
                            entity.readFromNBT(nbt);
-                           sender.worldObj.spawnEntityInWorld(entity);
-                           sender.worldObj.setBlock(info.x + x, info.y + y, info.z + z, Blocks.air);
+                           sender.level.addFreshEntity(entity);
+                           sender.level.setBlock(info.x + x, info.y + y, info.z + z, Blocks.air);
                         }
                      }
                   }
@@ -85,7 +85,7 @@ public class InteractionGroundSmash extends InteractionBase {
             }
 
             List<LivingEntity> list1 = Vectors.getEntitiesNear(
-               LivingEntity.class, sender.worldObj, info.x + 0.5, info.y + 0.5, info.z + 0.5, radius
+               LivingEntity.class, sender.level, info.x + 0.5, info.y + 0.5, info.z + 0.5, radius
             );
             if (!list1.isEmpty()) {
                float knockback = e.get(PowerProperty.KNOCKBACK);
@@ -97,7 +97,7 @@ public class InteractionGroundSmash extends InteractionBase {
                }
             }
 
-            sender.worldObj.createExplosion(sender, info.x + 0.5, info.y + 0.5, info.z + 0.5, radius, false);
+            sender.level.explode(sender, info.x + 0.5, info.y + 0.5, info.z + 0.5, radius, false);
          }
       } else if (sender == clientPlayer) {
          sender.swingItem();

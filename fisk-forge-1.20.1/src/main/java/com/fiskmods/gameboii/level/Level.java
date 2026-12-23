@@ -34,13 +34,13 @@ public abstract class Level {
       this.newObjects.add(obj);
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.objects.removeIf(LevelObject::tick);
       this.objects.addAll(this.newObjects);
       this.newObjects.clear();
    }
 
-   public List<BoundingBox> getCollidingBoundingBoxes(LevelObject obj, BoundingBox box) {
+   public List<BoundingBox> getCollisions(LevelObject obj, BoundingBox box) {
       List<BoundingBox> list = new ArrayList<>();
       this.objects.stream().filter(t -> LevelObject.canObjectsCollide(t, obj)).forEach(t -> t.addCollisionBoxes(list, box));
       return list;
@@ -78,7 +78,7 @@ public abstract class Level {
 
          Point2f p = obj.boundingBox.calculateIntercept(src, obj.boundingBox.center());
          if (p != null) {
-            float f = src.squareDistanceTo(p);
+            float f = src.distanceToSqr(p);
             if (f < dist) {
                selected = obj;
                dist = f;

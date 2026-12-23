@@ -64,7 +64,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
       return this.negativeEffect;
    }
 
-   public void onUpdate(LivingEntity entity, StatusEffect status) {
+   public void tick(LivingEntity entity, StatusEffect status) {
    }
 
    public boolean canRemain(LivingEntity entity, StatusEffect status) {
@@ -77,12 +77,12 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
    public void onRemoved(LivingEntity entity, StatusEffect status, boolean expired) {
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "statusEffect." + this.delegate.name().replace(':', '.');
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    public String getFormattedString(StatusEffect effect) {
@@ -95,7 +95,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
    }
 
    public String getDurationString(StatusEffect effect) {
-      return effect.isMaxDuration() ? "**:**" : StringUtils.ticksToElapsedTime(effect.duration);
+      return effect.isMaxDuration() ? "**:**" : StringUtil.ticksToElapsedTime(effect.duration);
    }
 
    public static void register() {

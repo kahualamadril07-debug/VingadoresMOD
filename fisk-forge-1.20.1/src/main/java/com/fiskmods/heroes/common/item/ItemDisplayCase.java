@@ -29,12 +29,12 @@ public class ItemDisplayCase extends ItemUntextured {
    }
 
    private String format(List list, BlockStack stack, String s) {
-      if (stack != null && stack.block.getMaterial() != Material.air) {
+      if (stack != null && stack.block.defaultBlockState() != Material.air) {
          list.add(
             EnumChatFormatting.DARK_GRAY
                + Language.translateToLocalFormatted(
                   "tooltip.displayCase." + s,
-                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1, stack.metadata).getDisplayName() + EnumChatFormatting.DARK_GRAY}
+                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1, stack.metadata).getHoverName() + EnumChatFormatting.DARK_GRAY}
                )
          );
       }
@@ -46,7 +46,7 @@ public class ItemDisplayCase extends ItemUntextured {
       ItemDisplayCase.DisplayCase casing = new ItemDisplayCase.DisplayCase();
       if (stack != null) {
          if (isModified(stack)) {
-            CompoundTag nbttagcompound = stack.getTagCompound().getCompoundTag("Case");
+            CompoundTag nbttagcompound = stack.getTagCompound().getCompound("Case");
             casing.setTop(BlockStack.fromString(nbttagcompound.getString("Top")));
             casing.setBottom(BlockStack.fromString(nbttagcompound.getString("Bottom")));
             casing.setCorners(BlockStack.fromString(nbttagcompound.getString("Corners")));
@@ -70,16 +70,16 @@ public class ItemDisplayCase extends ItemUntextured {
       }
 
       CompoundTag compound = new CompoundTag();
-      compound.setString("Top", BlockStack.toStringSafe(casing.top));
-      compound.setString("Bottom", BlockStack.toStringSafe(casing.bottom));
-      compound.setString("Corners", BlockStack.toStringSafe(casing.corners));
-      compound.setString("Front", BlockStack.toStringSafe(casing.front));
-      compound.setString("Walls", BlockStack.toStringSafe(casing.walls));
-      stack.getTagCompound().setTag("Case", compound);
+      compound.putString("Top", BlockStack.toStringSafe(casing.top));
+      compound.putString("Bottom", BlockStack.toStringSafe(casing.bottom));
+      compound.putString("Corners", BlockStack.toStringSafe(casing.corners));
+      compound.putString("Front", BlockStack.toStringSafe(casing.front));
+      compound.putString("Walls", BlockStack.toStringSafe(casing.walls));
+      stack.getTagCompound().put("Case", compound);
    }
 
    public static boolean isModified(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().hasKey("Case", 10);
+      return stack.hasTagCompound() && stack.getTagCompound().contains("Case", 10);
    }
 
    public static class DisplayCase {

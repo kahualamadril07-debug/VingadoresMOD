@@ -64,7 +64,7 @@ public enum RenderItemDisplayCase implements IItemRenderer {
       for (int i = 0; i < 2; i++) {
          for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
             BlockStack stack = e.getValue();
-            if (stack != null && stack.block.getMaterial() != Material.air && stack.block.canRenderInPass(i)) {
+            if (stack != null && stack.block.defaultBlockState() != Material.air && stack.block.canRenderInPass(i)) {
                int color = stack.block.getRenderColor(stack.metadata);
                if (renderBlocks.useInventoryTint) {
                   tessellator.setColorOpaque_I(color);

@@ -24,7 +24,7 @@ public class KeyPressShapeShift extends KeyPressBase {
    @Override
    public void receive(Player sender, Player clientPlayer, InteractionInfo info, Side side) {
       if (side.isClient()) {
-         sender.openGui("fiskheroes", 1, sender.worldObj, 0, 0, 0);
+         sender.openGui("fiskheroes", 1, sender.level, 0, 0, 0);
       }
    }
 }

@@ -76,8 +76,8 @@ public class AnimationState implements Iterable<AnimationEntry>, SaveHelper.ISer
    }
 
    @Override
-   public Tag writeToNBT() {
-      return AnimationEntry.writeToNBT(this.getLast());
+   public Tag save() {
+      return AnimationEntry.save(this.getLast());
    }
 
    @Override

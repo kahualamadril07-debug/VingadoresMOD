@@ -47,17 +47,17 @@ public class GrenadeExplosion {
          z = event.z;
          size = event.radius;
          Map<Entity, Vec3> map = new HashMap<>();
-         int minX = Mth.floor_double(x - size - 1.0);
-         int maxX = Mth.floor_double(x + size + 1.0);
-         int minY = Mth.floor_double(y - size - 1.0);
-         int maxY = Mth.floor_double(y + size + 1.0);
-         int minZ = Mth.floor_double(z - size - 1.0);
-         int maxZ = Mth.floor_double(z + size + 1.0);
-         List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
+         int minX = Mth.floor(x - size - 1.0);
+         int maxX = Mth.floor(x + size + 1.0);
+         int minY = Mth.floor(y - size - 1.0);
+         int maxY = Mth.floor(y + size + 1.0);
+         int minZ = Mth.floor(z - size - 1.0);
+         int maxZ = Mth.floor(z + size + 1.0);
+         List<Entity> list = world.getEntities(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
          Vec3 vec3 = Vec3.createVectorHelper(x, y, z);
 
          for (Entity entity : list) {
-            double dist = entity.getDistance(x, y, z) / size;
+            double dist = entity.distanceTo(x, y, z) / size;
             if (dist <= 1.0) {
                double d5 = entity.posX - x;
                double d6 = entity.posY + entity.getEyeHeight() - y;
@@ -86,11 +86,11 @@ public class GrenadeExplosion {
             }
          }
 
-         world.playSoundEffect(x, y, z, "random.explode", 4.0F, (1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F);
+         world.playSound(x, y, z, "random.explode", 4.0F, (1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F);
          float range = 64.0F;
 
          for (Player player : world.playerEntities) {
-            if (player.getDistanceSq(x, y, z) < range * range) {
+            if (player.distanceToSqr(x, y, z) < range * range) {
                ByteBuf buf = Unpooled.buffer();
                Vec3 m = map.get(player);
                buf.writeFloat((float)x);
@@ -98,9 +98,9 @@ public class GrenadeExplosion {
                buf.writeFloat((float)z);
                buf.writeBoolean(size >= 4.0F);
                if (m != null) {
-                  buf.writeFloat((float)m.xCoord);
-                  buf.writeFloat((float)m.zCoord);
-                  buf.writeFloat((float)m.yCoord);
+                  buf.writeFloat((float)m.x);
+                  buf.writeFloat((float)m.z);
+                  buf.writeFloat((float)m.y);
                }
 
                SHNetworkManager.wrapper.sendTo(new MessageSFX(SFXType.GRENADE_EXPLODE, buf.array()), (ServerPlayer)player);

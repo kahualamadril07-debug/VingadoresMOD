@@ -32,7 +32,7 @@ public class MeshHolder extends ResourceHolder<IMesh> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = Mesh.read(manager, new ResourceLocation(this.key));
    }
 }

@@ -83,7 +83,7 @@ public class HudElementHotbar extends HudElement {
          int barWidth = Math.round(amount * 79.0F);
          int left = width / 2 - 91;
          int top = height - GuiIngameForge.left_height;
-         if (ForgeHooks.getTotalArmorValue(this.mc.thePlayer) == 0) {
+         if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
             top += 10;
          }
 
@@ -121,7 +121,7 @@ public class HudElementHotbar extends HudElement {
          if (flag) {
             int left = width / 2 - 91;
             int top = height - GuiIngameForge.left_height;
-            if (ForgeHooks.getTotalArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
                top += 14;
             }
 
@@ -142,7 +142,7 @@ public class HudElementHotbar extends HudElement {
       if (this.massWarningTimer > 0) {
          float f = this.massWarningTimer;
          f = f > 7.0F ? 15.0F - f : f;
-         float opacity = Mth.clamp_float(f / 15.0F * 1.75F, 0.0F, 1.0F);
+         float opacity = Mth.clamp(f / 15.0F * 1.75F, 0.0F, 1.0F);
          int color = 0xFF0000 | Math.round(255.0F * opacity) << 24;
          float x = width / 2;
          float y = height / 2 - 60;
@@ -150,7 +150,7 @@ public class HudElementHotbar extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(x, y, 0.0F);
          GL11.glScalef(scale, scale, scale);
-         this.drawCenteredString(this.mc.fontRendererObj, I18n.format("gui.shrink_warning.line1", new Object[0]), 0, 0, color);
+         this.drawCenteredString(this.mc.font, I18n.format("gui.shrink_warning.line1", new Object[0]), 0, 0, color);
          GL11.glTranslatef(-x, -y, 0.0F);
          GL11.glPopMatrix();
          x = width / 2;
@@ -159,7 +159,7 @@ public class HudElementHotbar extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(x, y, 0.0F);
          GL11.glScalef(scale, scale, scale);
-         this.drawCenteredString(this.mc.fontRendererObj, I18n.format("gui.shrink_warning.line2", new Object[0]), 0, 0, color);
+         this.drawCenteredString(this.mc.font, I18n.format("gui.shrink_warning.line2", new Object[0]), 0, 0, color);
          GL11.glTranslatef(-x, -y, 0.0F);
          GL11.glPopMatrix();
       }
@@ -176,7 +176,7 @@ public class HudElementHotbar extends HudElement {
          if (flag) {
             left -= 50;
             top -= 6;
-            if (ForgeHooks.getTotalArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
                top += 10;
             }
          }
@@ -196,7 +196,7 @@ public class HudElementHotbar extends HudElement {
          if (flag) {
             left -= 50;
             top -= 10;
-            if (ForgeHooks.getTotalArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
                top += 14;
             }
          }
@@ -220,7 +220,7 @@ public class HudElementHotbar extends HudElement {
          this.mc.getTextureManager().bindTexture(ICONS);
          int left = width / 2 - 91;
          int top = height - GuiIngameForge.left_height;
-         if (ForgeHooks.getTotalArmorValue(this.mc.thePlayer) == 0) {
+         if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
             top += 10;
          }
 
@@ -233,7 +233,7 @@ public class HudElementHotbar extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          if (this.massWarningTimer == 0
             && Modifier.SIZE_MANIPULATION.test(this.mc.thePlayer, this.iter)
@@ -243,7 +243,7 @@ public class HudElementHotbar extends HudElement {
          }
 
          if (this.iter != null) {
-            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.onUpdate(this.mc.thePlayer));
+            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.tick(this.mc.thePlayer));
          }
 
          if (this.massWarningTimer > 0) {

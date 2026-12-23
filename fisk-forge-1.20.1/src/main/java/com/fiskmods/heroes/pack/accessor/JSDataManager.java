@@ -79,7 +79,7 @@ public enum JSDataManager {
    public void setDataWithNotify(JSEntity entity, String key, Object value) {
       Entity e = AccessorType.getEntity(entity);
       DataVar.DataResult res = this.setDataInternal(e, key, value, false);
-      if (!e.worldObj.isRemote) {
+      if (!e.level.isClientSide) {
          res.sync();
       }
    }
@@ -116,55 +116,55 @@ public enum JSDataManager {
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setByte(JSNBT nbt, String key, Number value) {
-      nbt.tag.setByte(key, value.byteValue());
+   public void putByte(JSNBT nbt, String key, Number value) {
+      nbt.tag.putByte(key, value.byteValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setShort(JSNBT nbt, String key, Number value) {
-      nbt.tag.setShort(key, value.shortValue());
+   public void putShort(JSNBT nbt, String key, Number value) {
+      nbt.tag.putShort(key, value.shortValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setInteger(JSNBT nbt, String key, Number value) {
-      nbt.tag.setInteger(key, value.intValue());
+   public void putInt(JSNBT nbt, String key, Number value) {
+      nbt.tag.putInt(key, value.intValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setLong(JSNBT nbt, String key, Number value) {
-      nbt.tag.setLong(key, value.longValue());
+   public void putLong(JSNBT nbt, String key, Number value) {
+      nbt.tag.putLong(key, value.longValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setFloat(JSNBT nbt, String key, Number value) {
-      nbt.tag.setFloat(key, value.floatValue());
+   public void putFloat(JSNBT nbt, String key, Number value) {
+      nbt.tag.putFloat(key, value.floatValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setDouble(JSNBT nbt, String key, Number value) {
-      nbt.tag.setDouble(key, value.doubleValue());
+   public void putDouble(JSNBT nbt, String key, Number value) {
+      nbt.tag.putDouble(key, value.doubleValue());
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setString(JSNBT nbt, String key, String value) {
-      nbt.tag.setString(key, value);
+   public void putString(JSNBT nbt, String key, String value) {
+      nbt.tag.putString(key, value);
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setBoolean(JSNBT nbt, String key, boolean value) {
-      nbt.tag.setBoolean(key, value);
+   public void putBoolean(JSNBT nbt, String key, boolean value) {
+      nbt.tag.putBoolean(key, value);
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setByteArray(JSNBT nbt, String key, Object value) {
+   public void putByteArray(JSNBT nbt, String key, Object value) {
       Collection c = ((Map)this.gson.fromJson(this.gson.toJson(value), Map.class)).values();
       Number[] in = c.stream().filter(Number.class::isInstance).toArray(Number[]::new);
       byte[] array = new byte[in.length];
@@ -173,25 +173,25 @@ public enum JSDataManager {
          array[i] = in[i].byteValue();
       }
 
-      nbt.tag.setByteArray(key, array);
+      nbt.tag.putByteArray(key, array);
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void setIntArray(JSNBT nbt, String key, Object value) {
-      nbt.tag.setIntArray(key, this.parseIntArray(value));
+   public void putIntArray(JSNBT nbt, String key, Object value) {
+      nbt.tag.putIntArray(key, this.parseIntArray(value));
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
    public void setTagList(JSNBT nbt, String key, JSNBTList value) {
-      nbt.tag.setTag(key, value.list);
+      nbt.tag.put(key, value.list);
       nbt.updateRoot();
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
    public void setCompoundTag(JSNBT nbt, String key, JSNBT value) {
-      nbt.tag.setTag(key, value.tag);
+      nbt.tag.put(key, value.tag);
       nbt.updateRoot();
    }
 
@@ -211,28 +211,28 @@ public enum JSDataManager {
    }
 
    @Accessor.ParamNames({"list", "value"})
-   public void appendTag(JSNBTList list, JSNBT value) {
-      list.list.appendTag(value.tag);
+   public void add(JSNBTList list, JSNBT value) {
+      list.list.add(value.tag);
    }
 
    @Accessor.ParamNames({"list", "value"})
    public void appendString(JSNBTList list, String value) {
-      list.list.appendTag(new StringTag(value));
+      list.list.add(new StringTag(value));
    }
 
    @Accessor.ParamNames({"list", "value"})
    public void appendFloat(JSNBTList list, Number value) {
-      list.list.appendTag(new FloatTag(value.floatValue()));
+      list.list.add(new FloatTag(value.floatValue()));
    }
 
    @Accessor.ParamNames({"list", "value"})
    public void appendDouble(JSNBTList list, Number value) {
-      list.list.appendTag(new DoubleTag(value.doubleValue()));
+      list.list.add(new DoubleTag(value.doubleValue()));
    }
 
    @Accessor.ParamNames({"list", "value"})
    public void appendIntArray(JSNBTList list, Object value) {
-      list.list.appendTag(new IntArrayTag(this.parseIntArray(value)));
+      list.list.add(new IntArrayTag(this.parseIntArray(value)));
    }
 
    @Accessor.ParamNames({"list", "index"})

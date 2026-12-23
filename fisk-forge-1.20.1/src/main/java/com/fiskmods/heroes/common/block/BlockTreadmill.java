@@ -38,50 +38,50 @@ public class BlockTreadmill extends HorizontalDirectionalBlock implements Entity
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return -1;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
    @SideOnly(Side.CLIENT)
-   public AABB getSelectedBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getShape(Level world, int x, int y, int z) {
       this.setBlockBoundsBasedOnState(world, x, y, z);
-      return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+      return super.getShape(world, x, y, z);
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       this.setBlockBoundsBasedOnState(world, x, y, z);
-      return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+      return super.getCollisionShape(world, x, y, z);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
       this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.32F, 1.0F);
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       int metadata = world.getBlockMetadata(x, y, z);
       int direction = getDirection(metadata);
       if (isBlockFrontOfTreadmill(metadata)) {
-         if (world.getBlock(x - directions[direction][0], y, z - directions[direction][1]) != this) {
-            world.setBlockToAir(x, y, z);
+         if (world.getBlockState(x - directions[direction][0], y, z - directions[direction][1]) != this) {
+            world.removeBlock(x, y, z);
          }
-      } else if (world.getBlock(x + directions[direction][0], y, z + directions[direction][1]) != this) {
-         world.setBlockToAir(x, y, z);
-         if (!world.isRemote) {
-            this.dropBlockAsItem(world, x, y, z, metadata, 0);
+      } else if (world.getBlockState(x + directions[direction][0], y, z + directions[direction][1]) != this) {
+         world.removeBlock(x, y, z);
+         if (!world.isClientSide) {
+            this.destroy(world, x, y, z, metadata, 0);
          }
       }
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (world.getTileEntity(x, y, z) instanceof TileEntityTreadmill) {
-         TileEntityTreadmill tile = SHTileHelper.getTileBase((TileEntityTreadmill)world.getTileEntity(x, y, z));
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (world.getBlockEntity(x, y, z) instanceof TileEntityTreadmill) {
+         TileEntityTreadmill tile = SHTileHelper.getTileBase((TileEntityTreadmill)world.getBlockEntity(x, y, z));
          if (tile.playerId == -1 && SHPredicates.CAN_USE_TREADMILL.test(player)) {
             tile.sendToServer(buf -> {});
-            if (world.isRemote) {
+            if (world.isClientSide) {
                this.sendDismountMessageTo(player);
             }
 
@@ -101,17 +101,17 @@ public class BlockTreadmill extends HorizontalDirectionalBlock implements Entity
       }
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
-      return isBlockFrontOfTreadmill(metadata) ? Item.getItemById(0) : super.getItemDropped(metadata, rand, fortune);
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+      return isBlockFrontOfTreadmill(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, rand, fortune);
    }
 
    public static boolean isBlockFrontOfTreadmill(int metadata) {
       return (metadata & 8) != 0;
    }
 
-   public void dropBlockAsItemWithChance(Level world, int x, int y, int z, int metadata, float dropChance, int fortune) {
+   public void dropResources(Level world, int x, int y, int z, int metadata, float dropChance, int fortune) {
       if (!isBlockFrontOfTreadmill(metadata)) {
-         super.dropBlockAsItemWithChance(world, x, y, z, metadata, dropChance, 0);
+         super.dropResources(world, x, y, z, metadata, dropChance, 0);
       }
    }
 
@@ -120,12 +120,12 @@ public class BlockTreadmill extends HorizontalDirectionalBlock implements Entity
    }
 
    public void onBlockHarvested(Level world, int x, int y, int z, int metadata, Player player) {
-      if (player.capabilities.isCreativeMode && isBlockFrontOfTreadmill(metadata)) {
+      if (player.getAbilities.instabuild && isBlockFrontOfTreadmill(metadata)) {
          int dir = getDirection(metadata);
          x -= directions[dir][0];
          z -= directions[dir][1];
-         if (world.getBlock(x, y, z) == this) {
-            world.setBlockToAir(x, y, z);
+         if (world.getBlockState(x, y, z) == this) {
+            world.removeBlock(x, y, z);
          }
       }
    }

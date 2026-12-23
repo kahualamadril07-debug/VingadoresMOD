@@ -46,7 +46,7 @@ public enum RenderItemCompoundBow implements IItemRenderer {
          if (data[1] instanceof Player) {
             player = (Player)data[1];
             if (player.isUsingItem()) {
-               drawback = Math.min((player.getItemInUseDuration() + ClientRenderHandler.renderTick) / ArmorAttribute.BOW_DRAWBACK.get(player, 30.0F), 1.0F);
+               drawback = Math.min((player.getUseItemRemainingTicks() + ClientRenderHandler.renderTick) / ArmorAttribute.BOW_DRAWBACK.get(player, 30.0F), 1.0F);
             }
          }
 

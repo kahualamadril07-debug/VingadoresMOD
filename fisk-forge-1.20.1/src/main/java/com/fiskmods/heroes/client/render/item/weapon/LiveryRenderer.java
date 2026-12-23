@@ -41,13 +41,13 @@ public interface LiveryRenderer {
             HeroRenderer renderer = HeroRenderer.get(iter, entity);
             RenderPropLivery livery = get(renderer, entity, type);
             if (livery != null) {
-               TexturePair.from(renderer, entity, livery.texture).orElse(defTexture).render(render, stack != null && stack.hasEffect(0));
+               TexturePair.from(renderer, entity, livery.texture).orElse(defTexture).render(render, stack != null && stack.hasFoil(0));
                return;
             }
          }
       }
 
-      defTexture.render(render, stack != null && stack.hasEffect(0));
+      defTexture.render(render, stack != null && stack.hasFoil(0));
    }
 
    static void render(Entity entity, ItemStack stack, String type, Runnable render, ResourceLocation defTexture) {

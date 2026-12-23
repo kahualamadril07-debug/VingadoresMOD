@@ -22,7 +22,7 @@ public class ProjectileTracker {
    }
 
    public void tick(Level world) {
-      long time = world.getTotalWorldTime();
+      long time = world.getGameTime();
       this.projectiles.values().forEach(t -> t.simulate(world, time));
       this.trails.removeIf(ProjectileTrail::tick);
    }

@@ -14,7 +14,7 @@ public class MessageUpdateWornSuit extends AbstractMessage<MessageUpdateWornSuit
    }
 
    public MessageUpdateWornSuit(Player player, HeroIteration iter) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.wornSuit = iter;
    }
 

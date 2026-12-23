@@ -135,8 +135,8 @@ public class FskAnimation<T> implements IAnimation<T> {
       CACHE.clear();
    }
 
-   public static <T> IAnimation<T> read(IResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {
-      if (location.getResourcePath().endsWith(".anim.json")) {
+   public static <T> IAnimation<T> read(ResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {
+      if (location.getPath().endsWith(".anim.json")) {
          String s = location.toString();
          JsonAnimation<T> anim = JsonAnimation.getReader(type).read(manager, new ResourceLocation(s.substring(0, s.length() - 5)));
          anim.load(manager, type);
@@ -146,14 +146,14 @@ public class FskAnimation<T> implements IAnimation<T> {
       }
    }
 
-   public static <T> FskAnimation<T> readInternal(IResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {
+   public static <T> FskAnimation<T> readInternal(ResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {
       Map<ResourceLocation, FskAnimation> cache = CACHE.computeIfAbsent(type, k -> new HashMap<>());
       if (cache.containsKey(location)) {
          return cache.get(location).copy();
       }
 
       try {
-         IResource iresource = manager.getResource(new ResourceLocation(location.getResourceDomain(), "models/animations/" + location.getResourcePath() + ".fsk"));
+         IResource iresource = manager.getResource(new ResourceLocation(location.getNamespace(), "models/animations/" + location.getPath() + ".fsk"));
          BufferedReader reader = new BufferedReader(new InputStreamReader(iresource.getInputStream()));
          String s = FileHelper.readLines(reader);
          FskAnimation<T> value = read(s, type);

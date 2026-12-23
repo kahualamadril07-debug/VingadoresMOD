@@ -43,7 +43,7 @@ public class BulletComponentRegistry<T extends BulletComponentRegistry.BulletCom
       }
 
       public String getName() {
-         return this.getRegistryName().getResourcePath();
+         return this.getRegistryName().getPath();
       }
 
       public abstract String getLocalizedName();

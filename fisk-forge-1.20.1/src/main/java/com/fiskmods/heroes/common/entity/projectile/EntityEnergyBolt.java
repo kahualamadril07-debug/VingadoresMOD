@@ -49,27 +49,27 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
 
       f1 = 1.0F - f1;
       if (f1 < 1.0F) {
-         this.setLocationAndAngles(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, entity.rotationYaw, entity.rotationPitch);
-         this.posX = this.posX - Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F * f1;
+         this.moveTo(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, entity.yRot, entity.xRot);
+         this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
          this.posY -= 0.1;
-         this.posZ = this.posZ - Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F * f1;
-         this.setPosition(this.posX, this.posY, this.posZ);
+         this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
+         this.setPos(this.posX, this.posY, this.posZ);
          float f = 0.4F;
-         this.motionX = -Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI)
-            * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI)
+         this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
+            * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
             * f;
-         this.motionZ = Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI)
-            * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI)
+         this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
+            * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
             * f;
-         this.motionY = -Mth.sin((this.rotationPitch + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
+         this.motionY = -Mth.sin((this.xRot + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
          this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.func_70182_d(), f1);
       }
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 120) {
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -81,23 +81,23 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
       return 4.0F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
-         if (!this.worldObj.isRemote && mop.entityHit != null && this.getThrower() != null) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
+         if (!this.level.isClientSide && mop.entityHit != null && this.getThrower() != null) {
             mop.entityHit.hurtResistantTime = 0;
             this.damageProfile
                .apply(
@@ -114,27 +114,27 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
             float f = 0.05F;
 
             for (int i = 0; i < 8; i++) {
-               this.worldObj
+               this.level
                   .spawnParticle(
                      "smoke",
-                     v.xCoord,
-                     v.yCoord,
-                     v.zCoord,
+                     v.x,
+                     v.y,
+                     v.z,
                      (Math.random() * 2.0 - 1.0) * f,
                      (Math.random() * 2.0 - 1.0) * f,
                      (Math.random() * 2.0 - 1.0) * f
                   );
             }
-         } else if (!this.worldObj.isRemote) {
-            this.worldObj.createExplosion(this.getThrower(), this.posX, this.posY, this.posZ, 1.25F, false);
+         } else if (!this.level.isClientSide) {
+            this.level.explode(this.getThrower(), this.posX, this.posY, this.posZ, 1.25F, false);
          }
 
-         this.setDead();
+         this.discard();
       }
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(2, (byte)0);
    }
 
@@ -160,7 +160,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.thrower = (LivingEntity)entity;
       }
@@ -170,7 +170,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.thrower != null ? this.thrower.getEntityId() : -1);
+      buf.writeInt(this.thrower != null ? this.thrower.getId() : -1);
       ByteBufUtils.writeUTF8String(buf, this.shooterSuit != null ? this.shooterSuit.getName() : "");
    }
 }

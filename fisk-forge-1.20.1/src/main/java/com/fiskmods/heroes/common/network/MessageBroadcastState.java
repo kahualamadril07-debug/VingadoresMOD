@@ -18,7 +18,7 @@ public class MessageBroadcastState extends MessageSyncBase<MessageBroadcastState
 
    public MessageBroadcastState(Player player) {
       super(player);
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.fisktagData = new FTBroadcastData(player);
    }
 

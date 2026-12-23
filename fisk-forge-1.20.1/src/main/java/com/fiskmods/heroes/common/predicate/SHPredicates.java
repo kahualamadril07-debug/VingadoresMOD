@@ -19,8 +19,8 @@ import net.minecraft.world.item.Item;
 public class SHPredicates {
    public static final Map<Class, Map<String, Predicate>> METHODS = new HashMap<>();
    public static final String AND = " && ";
-   public static final Predicate<LivingEntity> EMPTY_HAND = t -> t.getHeldItem() == null;
-   public static final Predicate<Entity> IS_FLYING = t -> t instanceof Player && ((Player)t).capabilities.isFlying;
+   public static final Predicate<LivingEntity> EMPTY_HAND = t -> t.getMainHandItem() == null;
+   public static final Predicate<Entity> IS_FLYING = t -> t instanceof Player && ((Player)t).getAbilities.flying;
    public static final Predicate<Entity> IS_INTANGIBLE = t -> Vars.INTANGIBLE.get(t)
       && (!(t instanceof LivingEntity) || Modifier.INTANGIBILITY.isActive((LivingEntity)t));
    public static final DataPredicate ABSOLUTE_INTANGIBILITY = (e, h) -> h != null
@@ -41,13 +41,13 @@ public class SHPredicates {
    }
 
    public static Predicate<LivingEntity> isHolding(Item item) {
-      return t -> t.getHeldItem() != null && t.getHeldItem().getItem() == item;
+      return t -> t.getMainHandItem() != null && t.getMainHandItem().getItem() == item;
    }
 
    public static Predicate<Entity> isHolding(Class<?> c) {
       return t -> t instanceof LivingEntity
-         && ((LivingEntity)t).getHeldItem() != null
-         && c.isInstance(((LivingEntity)t).getHeldItem().getItem());
+         && ((LivingEntity)t).getMainHandItem() != null
+         && c.isInstance(((LivingEntity)t).getMainHandItem().getItem());
    }
 
    public static Predicate<Entity> entityPred(Predicate<LivingEntity> p) {

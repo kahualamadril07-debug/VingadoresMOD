@@ -35,7 +35,7 @@ public enum RenderBlockDisplayStand implements ISimpleBlockRenderingHandler {
 
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
          BlockStack stack = e.getValue();
-         if (stack != null && stack.block.getMaterial() != Material.air && stack.block.canRenderInPass(block.getRenderBlockPass())) {
+         if (stack != null && stack.block.defaultBlockState() != Material.air && stack.block.canRenderInPass(block.getRenderBlockPass())) {
             renderer.setOverrideBlockTexture(stack.block.getIcon(1, stack.metadata));
             BlockDisplayStand.renderingBlock = stack;
 

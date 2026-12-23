@@ -22,7 +22,7 @@ public enum RenderBlockHeartShapedHerb implements ISimpleBlockRenderingHandler {
    public boolean renderWorldBlock(BlockGetter world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
       Tessellator tessellator = Tessellator.instance;
       int metadata = world.getBlockMetadata(x, y, z);
-      float f = world.getBlock(x, y - 1, z) == Blocks.farmland ? 0.0625F : 0.0F;
+      float f = world.getBlockState(x, y - 1, z) == Blocks.farmland ? 0.0625F : 0.0F;
       long l = x * 3129871 ^ z * 116129781L ^ y;
       l = l * l * 42317861L + l * 11L;
       double x1 = x + ((float)(l >> 16 & 15L) / 15.0F - 0.5) * 0.5;

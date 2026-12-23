@@ -340,12 +340,12 @@ public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<
       return this.icon;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "modifier." + this.getName().replace(':', '.');
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName() + ".name");
+      return Language.translateToLocal(this.getDescriptionId() + ".name");
    }
 
    public String getName() {
@@ -356,7 +356,7 @@ public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<
       return true;
    }
 
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
    }
 
    public void onRemoved(LivingEntity entity, Hero hero, ModifierEntry entry) {

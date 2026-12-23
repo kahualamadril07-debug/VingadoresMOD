@@ -15,29 +15,29 @@ public abstract class EntitySHSmokeFX extends EntityFX {
       this.particleRed = this.particleGreen = this.particleBlue = this.rand.nextFloat() * 0.3F + 0.7F;
       this.particleScale = this.rand.nextFloat() * this.rand.nextFloat() * 6.0F + 1.0F;
       this.particleMaxAge = (int)(16.0 / (this.rand.nextFloat() * 0.8 + 0.2)) + 2;
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
    }
 
-   protected void setSize(float width, float height) {
+   protected void refreshDimensions(float width, float height) {
       double x = this.posX;
       double y = this.posY;
       double z = this.posZ;
-      super.setSize(width, height);
-      this.setPosition(x, y, z);
+      super.refreshDimensions(width, height);
+      this.setPos(x, y, z);
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
       this.motionY += 0.004;
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.9;
       this.motionX *= d;

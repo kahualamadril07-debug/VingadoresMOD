@@ -24,16 +24,16 @@ public class SpawnLocation {
    public SpawnLocation(FTMap map, CompoundTag nbt) {
       this.map = map;
       this.team = SpawnTeam.fromOrdinal(nbt.getByte("Team"));
-      this.spawnpoint = new ChunkPosition(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"));
+      this.spawnpoint = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
       this.direction = nbt.getByte("dir") & 3;
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setByte("Team", (byte)this.team.ordinal());
-      nbt.setInteger("x", this.spawnpoint.posX);
-      nbt.setInteger("y", this.spawnpoint.posY);
-      nbt.setInteger("z", this.spawnpoint.posZ);
-      nbt.setByte("dir", (byte)this.direction);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putByte("Team", (byte)this.team.ordinal());
+      nbt.putInt("x", this.spawnpoint.posX);
+      nbt.putInt("y", this.spawnpoint.posY);
+      nbt.putInt("z", this.spawnpoint.posZ);
+      nbt.putByte("dir", (byte)this.direction);
       return nbt;
    }
 
@@ -42,7 +42,7 @@ public class SpawnLocation {
    }
 
    public float distanceToSq(Entity entity) {
-      FTMapData data = FTMapData.get(entity.worldObj);
+      FTMapData data = FTMapData.get(entity.level);
       Schematic s = this.map.getSchematic();
       int x = this.spawnpoint.posX + data.mapCoords.posX - s.width / 2;
       int y = this.spawnpoint.posY + data.mapCoords.posY;
@@ -54,11 +54,11 @@ public class SpawnLocation {
    }
 
    public float distanceTo(Entity entity) {
-      return Mth.sqrt_float(this.distanceToSq(entity));
+      return Mth.sqrt(this.distanceToSq(entity));
    }
 
    public void setToLocation(ServerPlayer player) {
-      FTMapData data = FTMapData.get(player.worldObj);
+      FTMapData data = FTMapData.get(player.level);
       Schematic s = this.map.getSchematic();
       int x = this.spawnpoint.posX + data.mapCoords.posX - s.width / 2;
       int y = this.spawnpoint.posY + data.mapCoords.posY;

@@ -36,7 +36,7 @@ public class EntityFireChargeArrow extends EntityTrickArrow {
       float f = 0.1F;
 
       for (int i = 0; i < 2; i++) {
-         this.worldObj
+         this.level
             .spawnParticle(
                this.getParticleName(),
                this.posX,
@@ -73,11 +73,11 @@ public class EntityFireChargeArrow extends EntityTrickArrow {
          int y = mop.blockY + dir.offsetY;
          int z = mop.blockZ + dir.offsetZ;
          if (GriefRules.FIRECHARGEARROW.get()
-            && this.worldObj.isAirBlock(x, y, z)
+            && this.level.isEmptyBlock(x, y, z)
             && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
-            if (!this.worldObj.isRemote) {
-               this.worldObj.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "fire.ignite", 1.0F, this.rand.nextFloat() * 0.4F + 0.8F);
-               this.worldObj.setBlock(x, y, z, Blocks.fire);
+            if (!this.level.isClientSide) {
+               this.level.playSound(x + 0.5, y + 0.5, z + 0.5, "fire.ignite", 1.0F, this.rand.nextFloat() * 0.4F + 0.8F);
+               this.level.setBlock(x, y, z, Blocks.fire);
             }
 
             this.setArrowId(0);

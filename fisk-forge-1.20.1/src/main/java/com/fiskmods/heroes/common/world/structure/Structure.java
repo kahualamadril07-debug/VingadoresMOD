@@ -11,10 +11,10 @@ import com.fiskmods.heroes.common.compat.WeightedRandomChestContent;
 import net.minecraft.world.level.Level;
 
 public abstract class Structure {
-   protected final Level worldObj;
-   protected int xCoord;
-   protected int yCoord;
-   protected int zCoord;
+   protected final Level level;
+   protected int x;
+   protected int y;
+   protected int z;
    protected boolean simulate = false;
    protected boolean mirrorX;
    protected boolean mirrorZ;
@@ -22,11 +22,11 @@ public abstract class Structure {
    protected final List<StructurePoint> coverage = new ArrayList<>();
 
    public Structure(Level world) {
-      this.worldObj = world;
+      this.level = world;
    }
 
    public int getYGen(Random rand, int x, int z) {
-      return Math.max(this.worldObj.getTopSolidOrLiquidBlock(x, z), this.worldObj.provider.getAverageGroundLevel());
+      return Math.max(this.level.getTopSolidOrLiquidBlock(x, z), this.level.provider.getAverageGroundLevel());
    }
 
    public abstract void generate(Random var1);
@@ -38,37 +38,37 @@ public abstract class Structure {
    }
 
    public Structure setCenter(int x, int y, int z) {
-      this.xCoord = x;
-      this.yCoord = y;
-      this.zCoord = z;
+      this.x = x;
+      this.y = y;
+      this.z = z;
       return this;
    }
 
    public void setBlock(int x, int y, int z, Block block, int metadata) {
       if (this.mirrorX && this.mirrorZ) {
          if (x != 0 || z != 0) {
-            this.set(this.xCoord + z, this.yCoord + y, this.zCoord - x, block, StructureHelper.mirrorX(block, StructureHelper.rotate(block, metadata)));
-            this.set(this.xCoord - z, this.yCoord + y, this.zCoord + x, block, StructureHelper.mirrorZ(block, StructureHelper.rotate(block, metadata)));
-            this.set(this.xCoord - x, this.yCoord + y, this.zCoord - z, block, StructureHelper.mirrorXZ(block, metadata));
+            this.set(this.x + z, this.y + y, this.z - x, block, StructureHelper.mirrorX(block, StructureHelper.rotate(block, metadata)));
+            this.set(this.x - z, this.y + y, this.z + x, block, StructureHelper.mirrorZ(block, StructureHelper.rotate(block, metadata)));
+            this.set(this.x - x, this.y + y, this.z - z, block, StructureHelper.mirrorXZ(block, metadata));
          }
       } else {
          if (this.mirrorX && x != 0) {
-            this.set(this.xCoord - x, this.yCoord + y, this.zCoord + z, block, StructureHelper.mirrorX(block, metadata));
+            this.set(this.x - x, this.y + y, this.z + z, block, StructureHelper.mirrorX(block, metadata));
          }
 
          if (this.mirrorZ && z != 0) {
-            this.set(this.xCoord + x, this.yCoord + y, this.zCoord - z, block, StructureHelper.mirrorZ(block, metadata));
+            this.set(this.x + x, this.y + y, this.z - z, block, StructureHelper.mirrorZ(block, metadata));
          }
       }
 
-      this.set(this.xCoord + x, this.yCoord + y, this.zCoord + z, block, metadata);
+      this.set(this.x + x, this.y + y, this.z + z, block, metadata);
    }
 
    private void set(int x, int y, int z, Block block, int metadata) {
       Block block1 = null;
       if (this.simulate
-         || ((block1 = this.worldObj.getBlock(x, y, z)) != block || this.worldObj.getBlockMetadata(x, y, z) != metadata)
-            && block1.getBlockHardness(this.worldObj, x, y, z) != -1.0F) {
+         || ((block1 = this.level.getBlockState(x, y, z)) != block || this.level.getBlockMetadata(x, y, z) != metadata)
+            && block1.defaultDestroyTime(this.level, x, y, z) != -1.0F) {
          if (this.simulate) {
             this.maxY = Math.max(this.maxY, y);
             StructurePoint p = new StructurePoint(x, y, z);
@@ -84,16 +84,16 @@ public abstract class Structure {
    }
 
    public void placeBlock(int x, int y, int z, Block block, int metadata, int flags) {
-      this.worldObj.setBlock(x, y, z, block, metadata, flags);
+      this.level.setBlock(x, y, z, block, metadata, flags);
    }
 
    protected boolean generateStructureChestContents(Random random, int x, int y, int z, WeightedRandomChestContent[] chestContent, int itemsToGenerate) {
-      int i = this.xCoord + x;
-      int j = this.yCoord + y;
-      int k = this.zCoord + z;
-      if (this.worldObj.getBlock(i, j, k) != Blocks.chest) {
-         this.worldObj.setBlock(i, j, k, Blocks.chest, 0, 2);
-         TileEntityChest tile = (TileEntityChest)this.worldObj.getTileEntity(i, j, k);
+      int i = this.x + x;
+      int j = this.y + y;
+      int k = this.z + z;
+      if (this.level.getBlockState(i, j, k) != Blocks.chest) {
+         this.level.setBlock(i, j, k, Blocks.chest, 0, 2);
+         TileEntityChest tile = (TileEntityChest)this.level.getBlockEntity(i, j, k);
          if (tile != null) {
             WeightedRandomChestContent.generateChestContents(random, chestContent, tile, itemsToGenerate);
          }
@@ -105,11 +105,11 @@ public abstract class Structure {
    }
 
    protected boolean fillStructureInventory(Block block, Random random, int x, int y, int z, WeightedRandomChestContent[] chestContent, int itemsToGenerate) {
-      int i = this.xCoord + x;
-      int j = this.yCoord + y;
-      int k = this.zCoord + z;
-      if (this.worldObj.getBlock(i, j, k) == block) {
-         Container inventory = (Container)this.worldObj.getTileEntity(i, j, k);
+      int i = this.x + x;
+      int j = this.y + y;
+      int k = this.z + z;
+      if (this.level.getBlockState(i, j, k) == block) {
+         Container inventory = (Container)this.level.getBlockEntity(i, j, k);
          if (inventory != null) {
             WeightedRandomChestContent.generateChestContents(random, chestContent, inventory, itemsToGenerate);
          }

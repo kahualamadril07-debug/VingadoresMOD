@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import java.util.ArrayList;
@@ -19,7 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
@@ -51,9 +51,9 @@ public enum LaserImpactRenderer {
 
       for (LaserImpactRenderer.ImpactPoint impact : this.impacts) {
          float f = impact.progress();
-         float scale = f * Mth.sqrt_float(impact.radius / 10.0F);
+         float scale = f * Mth.sqrt(impact.radius / 10.0F);
          GL11.glPushMatrix();
-         GL11.glTranslated(impact.pos.xCoord, impact.pos.yCoord, impact.pos.zCoord);
+         GL11.glTranslated(impact.pos.x, impact.pos.y, impact.pos.z);
          SHRenderHelper.faceVec(impact.dir);
          GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
          this.drawCircle(impact.color(), Mth.sin((float)(Math.PI * (1.0 - Math.pow(1.0F - f, 2.0)))), scale);
@@ -133,7 +133,7 @@ public enum LaserImpactRenderer {
             return -1;
          }
 
-         ItemStack stack = ((LivingEntity)this.thrower).getHeldItem();
+         ItemStack stack = ((LivingEntity)this.thrower).getMainHandItem();
          WeaponRenderer renderer;
          return stack != null && stack.getItem() == FTItems.weapon && (renderer = WeaponRenderer.get(ItemFTWeapon.get(stack))) != null
             ? this.color = renderer.getBeamColor(this.thrower)

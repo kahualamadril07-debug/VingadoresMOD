@@ -15,12 +15,12 @@ public class ModifierPropelledFlight extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          if (enabled) {
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
                Player player = (Player)entity;
-               Vars.JETPACKING.set(entity, FiskHeroes.proxy.getMovementInput().jump() && !player.capabilities.isFlying).sync();
+               Vars.JETPACKING.set(entity, FiskHeroes.proxy.getMovementInput().jump() && !player.getAbilities.flying).sync();
             }
 
             if (this.applyMotion(entity) || entity.motionY >= 0.0) {
@@ -56,7 +56,7 @@ public class ModifierPropelledFlight extends Modifier {
             entity.motionY += 0.12F;
          }
 
-         entity.moveFlying(entity.moveStrafing, entity.moveForward, 0.15F);
+         entity.moveFlying(entity.xxa, entity.zza, 0.15F);
          return true;
       } else {
          return false;

@@ -19,8 +19,8 @@ public class BlockSuitAugmentor extends Block {
       super(Material.iron);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote && player.canPlayerEdit(x, y, z, side, player.getHeldItem())) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide && player.mayBuild(x, y, z, side, player.getMainHandItem())) {
          player.openGui("fiskheroes", 8, world, x, y, z);
       }
 

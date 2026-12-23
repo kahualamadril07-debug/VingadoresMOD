@@ -19,7 +19,7 @@ public class TutorialElementTimed extends TutorialElement {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       this.element.tick();
       if (++this.time > this.duration) {
          this.close();

@@ -10,8 +10,8 @@ public class DefaultShieldInfo implements ShieldInfo {
 
    @Override
    public void onShieldHit(LivingEntity entity, ItemStack stack, float damage, boolean wasDestroyed) {
-      entity.worldObj
-         .playSoundAtEntity(
+      entity.level
+         .playSound(
             entity,
             SHSounds.ITEM_SHIELD_HIT.toString(),
             0.6F,

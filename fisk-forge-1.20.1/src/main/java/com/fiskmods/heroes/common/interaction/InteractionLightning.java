@@ -31,7 +31,7 @@ public class InteractionLightning extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null && !player.isSneaking() && !Vars.AIMING.get(player);
+      return player.getMainHandItem() == null && !player.isShiftKeyDown() && !Vars.AIMING.get(player);
    }
 
    @Override
@@ -57,9 +57,9 @@ public class InteractionLightning extends InteractionBase {
                Entity prev = sender;
                float r = e.get(PowerProperty.CHAIN_RADIUS);
                AABB aabb = AABB.getBoundingBox(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-                  .offset(v.xCoord, v.yCoord, v.zCoord)
+                  .offset(v.x, v.y, v.z)
                   .expand(r, r, r);
-               List<Entity> list = sender.worldObj.getEntitiesWithinAABBExcludingEntity(sender, aabb);
+               List<Entity> list = sender.level.getEntities(sender, aabb);
                list.removeIf(t -> !(t instanceof LivingEntity));
                if (mop.entityHit != null) {
                   profile.apply(mop.entityHit, sender, ModDamageSources.LIGHTNING.apply(sender), false);
@@ -70,8 +70,8 @@ public class InteractionLightning extends InteractionBase {
                if (mop.entityHit == null && !list.isEmpty()) {
                   flag = true;
                } else {
-                  sender.worldObj
-                     .spawnEntityInWorld(new EntityLightningCast(sender.worldObj, sender, sender, v, mop.typeOfHit == MovingObjectType.MISS ? 2 : 3));
+                  sender.level
+                     .addFreshEntity(new EntityLightningCast(sender.level, sender, sender, v, mop.typeOfHit == MovingObjectType.MISS ? 2 : 3));
                }
 
                float dmg = profile.damage();
@@ -84,7 +84,7 @@ public class InteractionLightning extends InteractionBase {
                      }
 
                      entity.hurtResistantTime = 0;
-                     entity.worldObj.spawnEntityInWorld(new EntityLightningCast(sender.worldObj, sender, prev, Vectors.centerOf(entity), 3));
+                     entity.level.addFreshEntity(new EntityLightningCast(sender.level, sender, prev, Vectors.centerOf(entity), 3));
                      profile.apply(entity, sender, ModDamageSources.LIGHTNING.apply(sender), mult, false);
                      prev = entity;
                      flag = false;

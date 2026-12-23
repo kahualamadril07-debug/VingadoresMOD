@@ -71,68 +71,68 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       }
 
       Gamemode gamemode = Gamemode.get(nbt.getByte("GameType"));
-      int time = nbt.getInteger("Time");
+      int time = nbt.getInt("Time");
       EliminationMap eliminations;
-      if (nbt.hasKey("Eliminations", 9)) {
-         eliminations = new EliminationMap(nbt.getTagList("Eliminations", 10));
+      if (nbt.contains("Eliminations", 9)) {
+         eliminations = new EliminationMap(nbt.getList("Eliminations", 10));
       } else {
          eliminations = new EliminationMap();
       }
 
       ServerFiskTagMatch match = new ServerFiskTagMatch(session, map, gamemode, eliminations, time);
       match.nextShieldId = nbt.getByte("NextShieldId");
-      match.redPointTime = nbt.getInteger("RedControlTime");
-      match.bluePointTime = nbt.getInteger("BlueControlTime");
-      if (nbt.hasKey("ControlPoints", 9)) {
-         ListTag list = nbt.getTagList("ControlPoints", 10);
+      match.redPointTime = nbt.getInt("RedControlTime");
+      match.bluePointTime = nbt.getInt("BlueControlTime");
+      if (nbt.contains("ControlPoints", 9)) {
+         ListTag list = nbt.getList("ControlPoints", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             match.controlPoints.add(new ControlPoint(list.getCompoundTagAt(i), match.controlPoints.size()));
          }
       }
 
-      if (nbt.hasKey("Shields", 9)) {
-         ListTag list = nbt.getTagList("Shields", 10);
+      if (nbt.contains("Shields", 9)) {
+         ListTag list = nbt.getList("Shields", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             match.shields.add(new ShieldBarrier(list.getCompoundTagAt(i)));
          }
       }
 
-      match.score.readFromNBT(nbt.getTagList("Score", 10));
+      match.score.readFromNBT(nbt.getList("Score", 10));
       match.started.set(true);
       return match;
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setByte("GameType", (byte)this.gamemode.id);
-      nbt.setInteger("Time", this.timeRemaining);
-      nbt.setInteger("RedControlTime", this.redPointTime);
-      nbt.setInteger("BlueControlTime", this.bluePointTime);
-      nbt.setByte("NextShieldId", (byte)this.nextShieldId);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putByte("GameType", (byte)this.gamemode.id);
+      nbt.putInt("Time", this.timeRemaining);
+      nbt.putInt("RedControlTime", this.redPointTime);
+      nbt.putInt("BlueControlTime", this.bluePointTime);
+      nbt.putByte("NextShieldId", (byte)this.nextShieldId);
       if (!this.controlPoints.isEmpty()) {
          ListTag list = new ListTag();
 
          for (ControlPoint point : this.controlPoints) {
-            list.appendTag(point.writeToNBT(new CompoundTag()));
+            list.add(point.save(new CompoundTag()));
          }
 
-         nbt.setTag("ControlPoints", list);
+         nbt.put("ControlPoints", list);
       }
 
       if (!this.shields.isEmpty()) {
          ListTag list = new ListTag();
 
          for (ShieldBarrier shield : this.shields) {
-            list.appendTag(shield.writeToNBT(new CompoundTag()));
+            list.add(shield.save(new CompoundTag()));
          }
 
-         nbt.setTag("Shields", list);
+         nbt.put("Shields", list);
       }
 
-      nbt.setString("Map", this.map.identifier);
-      nbt.setTag("Score", this.score.writeToNBT());
-      nbt.setTag("Eliminations", this.eliminations.writeToNBT());
+      nbt.putString("Map", this.map.identifier);
+      nbt.put("Score", this.score.save());
+      nbt.put("Eliminations", this.eliminations.save());
       return nbt;
    }
 
@@ -173,7 +173,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
 
       int red = this.gamemode.winCondition.eval(world, this, ScoreTeam.RED);
       int blue = this.gamemode.winCondition.eval(world, this, ScoreTeam.BLUE);
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          this.eliminations.update(world);
          this.controlPoints.forEach(t -> t.tick(world, this));
          this.shields.removeIf(t -> t.tick(world));
@@ -296,7 +296,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       }
 
       if (winners != null) {
-         IChatComponent c = new ChatComponentTranslation(winners.getUnlocalizedName(), new Object[0]);
+         IChatComponent c = new ChatComponentTranslation(winners.getDescriptionId(), new Object[0]);
          c.getChatStyle().setColor(winners.formatting);
          message = new ChatComponentTranslation("fisktag.ingame.win", new Object[]{c});
       }
@@ -346,7 +346,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          Player player = players.get(i);
          boolean victory = i == 0;
          if (victory) {
-            IChatComponent c = new ChatComponentText(player.getCommandSenderName());
+            IChatComponent c = new ChatComponentText(player.getName());
             c = new ChatComponentTranslation("fisktag.ingame.win.player", new Object[]{c});
             c.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
             FTHelper.broadcastChatMessage(world, c);
@@ -384,7 +384,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          }
 
          this.resetPlayer(player, team);
-         player.closeScreen();
+         player.closeContainer();
          return FiskTagMatch.RespawnResult.RESPAWN;
       } else {
          return FiskTagMatch.RespawnResult.SPECTATE;
@@ -396,7 +396,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       FTPlayerData data = FTPlayerData.getData(player);
       Pair<HeroIteration, ItemStack> equipment = this.gamemode.getEquipment(this, player, team, data);
       if (data.ammoUsed > 0) {
-         ItemStack stack = player.getHeldItem();
+         ItemStack stack = player.getMainHandItem();
          FiskTagWeapon.get(stack)
             .filter(FiskTagWeapon::usesAmmo)
             .ifPresent(t -> IReloadableWeapon.setAmmo(stack, Math.max(IReloadableWeapon.getAmmo(stack) - data.ammoUsed, 0)));
@@ -410,7 +410,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       player.inventory.markDirty();
       if (equipment.getKey() != null) {
          for (int i = 0; i < 4; i++) {
-            player.setCurrentItemOrArmor(4 - i, equipment.getKey().createArmor(i));
+            player.setItemSlot(4 - i, equipment.getKey().createArmor(i));
          }
       }
 

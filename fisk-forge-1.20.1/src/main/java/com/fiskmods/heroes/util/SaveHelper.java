@@ -40,8 +40,8 @@ public class SaveHelper {
             CompoundTag compound = (CompoundTag)merging;
             CompoundTag merged = (CompoundTag)source.copy();
 
-            for (String key : compound.getKeySet()) {
-               merged.setTag(key, merge(((CompoundTag)source).getTag(key), compound.getTag(key)));
+            for (String key : compound.getAllKeys()) {
+               merged.put(key, merge(((CompoundTag)source).get(key), compound.get(key)));
             }
 
             return (T)merged;
@@ -53,9 +53,9 @@ public class SaveHelper {
       }
    }
 
-   public static Tag writeToNBT(Object obj) {
+   public static Tag save(Object obj) {
       if (obj instanceof SaveHelper.ISerializableObject) {
-         return ((SaveHelper.ISerializableObject)obj).writeToNBT();
+         return ((SaveHelper.ISerializableObject)obj).save();
       }
 
       if (obj instanceof Byte) {
@@ -101,9 +101,9 @@ public class SaveHelper {
             ListTag nbttaglist = new ListTag();
 
             for (Object element : list) {
-               Tag tag = writeToNBT(element);
+               Tag tag = save(element);
                if (tag != null) {
-                  nbttaglist.appendTag(tag);
+                  nbttaglist.add(tag);
                }
             }
 
@@ -111,7 +111,7 @@ public class SaveHelper {
          }
 
          if (obj instanceof ItemStack) {
-            return ((ItemStack)obj).writeToNBT(new CompoundTag());
+            return ((ItemStack)obj).save(new CompoundTag());
          }
       }
 
@@ -340,11 +340,11 @@ public class SaveHelper {
 
    public static <T> List<T> readNBTList(CompoundTag compound, String name, Function<String, T> getter) {
       List<T> list = null;
-      if (compound.hasKey(name, 9)) {
-         ListTag tagList = compound.getTagList(name, 8);
+      if (compound.contains(name, 9)) {
+         ListTag tagList = compound.getList(name, 8);
          list = new ArrayList<>();
 
-         for (int i = 0; i < tagList.tagCount(); i++) {
+         for (int i = 0; i < tagList.size(); i++) {
             T entry = getter.apply(tagList.getStringTagAt(i));
             if (entry != null) {
                list.add(entry);
@@ -370,7 +370,7 @@ public class SaveHelper {
 
    public static ListTag listFromJson(String s) {
       CompoundTag nbt = fromJson("{l:" + s + "}");
-      Tag tag = nbt.getTag("l");
+      Tag tag = nbt.get("l");
       return tag instanceof ListTag ? (ListTag)tag : new ListTag();
    }
 
@@ -417,7 +417,7 @@ public class SaveHelper {
    }
 
    public interface ISerializableObject<T extends SaveHelper.ISerializableObject<T>> {
-      Tag writeToNBT();
+      Tag save();
 
       void toBytes(ByteBuf var1);
    }

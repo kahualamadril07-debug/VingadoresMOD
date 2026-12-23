@@ -27,7 +27,7 @@ public abstract class GuiPane<T extends GuiScreen> extends Gui {
 
    protected abstract void draw(int var1, int var2, int var3, int var4, float var5);
 
-   public final void drawScreen(int x, int y, int mouseX, int mouseY, float partialTicks) {
+   public final void render(int x, int y, int mouseX, int mouseY, float partialTicks) {
       this.contentOffset = y;
       this.draw(x, y, mouseX, mouseY, partialTicks);
       this.contentOffset -= y;

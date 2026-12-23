@@ -14,7 +14,7 @@ public class MessageBounty extends AbstractMessage<MessageBounty> {
    }
 
    public MessageBounty(Player player, String bountyName) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.bountyName = bountyName;
    }
 

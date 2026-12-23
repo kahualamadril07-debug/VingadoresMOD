@@ -83,23 +83,23 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          this.canBePickedUp = 1;
       }
 
-      this.setSize(0.2F, 0.2F);
+      this.refreshDimensions(0.2F, 0.2F);
    }
 
    protected void shootFrom(Entity shooter, float velocity) {
-      this.setLocationAndAngles(
-         shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ, shooter.rotationYaw, shooter.rotationPitch
+      this.moveTo(
+         shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ, shooter.yRot, shooter.xRot
       );
-      this.posX = this.posX - Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
+      this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
       this.posY -= 0.1;
-      this.posZ = this.posZ - Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
-      this.setPosition(this.posX, this.posY, this.posZ);
+      this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+      this.setPos(this.posX, this.posY, this.posZ);
       this.yOffset = 0.0F;
-      this.motionX = -Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-      this.motionZ = Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI);
-      this.motionY = -Mth.sin(this.rotationPitch / 180.0F * (float) Math.PI);
+      this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+      this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
+      this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
       this.setThrowableHeading(
          this.motionX,
          this.motionY,
@@ -124,21 +124,21 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       this.motionY = y;
       this.motionZ = z;
       float f1 = Mth.sqrt_double(x * x + z * z);
-      this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
-      this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(y, f1) * 180.0 / Math.PI);
+      this.yRotO = this.yRot = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
+      this.xRotO = this.xRot = (float)(Math.atan2(y, f1) * 180.0 / Math.PI);
       this.ticksInGround = 0;
    }
 
    public Entity getShooter() {
       if (this.shootingEntity == null && this.shooterName != null) {
-         this.shootingEntity = this.worldObj.getPlayerEntityByName(this.shooterName);
+         this.shootingEntity = this.level.getPlayerByName(this.shooterName);
       }
 
       return this.shootingEntity;
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(17, "");
    }
 
@@ -187,8 +187,8 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       return this.noEntity;
    }
 
-   public void onUpdate() {
-      super.onEntityUpdate();
+   public void tick() {
+      super.baseTick();
       this.updateAngles();
       this.checkInGround();
       if (this.arrowShake > 0) {
@@ -204,7 +204,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    @SideOnly(Side.CLIENT)
    public void setVelocity(double x, double y, double z) {
-      if (this.prevRotationPitch == 0.0F && this.prevRotationYaw == 0.0F) {
+      if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
          this.ticksInGround = 0;
       }
 
@@ -212,8 +212,8 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    public void onCollideWithPlayer(Player player) {
-      if (!this.worldObj.isRemote && this.inGround && this.arrowShake <= 0) {
-         boolean flag = this.canBePickedUp == 1 || this.canBePickedUp == 2 && player.capabilities.isCreativeMode;
+      if (!this.level.isClientSide && this.inGround && this.arrowShake <= 0) {
+         boolean flag = this.canBePickedUp == 1 || this.canBePickedUp == 2 && player.getAbilities.instabuild;
          if (this.canBePickedUp == 1 && !player.inventory.addItemStackToInventory(this.arrowItem)) {
             flag = false;
          }
@@ -221,7 +221,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          if (flag) {
             this.playSound("random.pop", 0.2F, ((this.rand.nextFloat() - this.rand.nextFloat()) * 0.7F + 1.0F) * 2.0F);
             player.onItemPickup(this, 1);
-            this.setDead();
+            this.discard();
          }
       }
    }
@@ -243,10 +243,10 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    protected void updateAngles() {
-      if (this.prevRotationPitch == 0.0F && this.prevRotationYaw == 0.0F) {
+      if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
          float f = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
+         this.yRotO = this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRotO = this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
       }
 
       this.prevSpinTime = this.spinTime;
@@ -268,32 +268,32 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       this.posY = this.posY + this.motionY;
       this.posZ = this.posZ + this.motionZ;
       float f = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-      this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-      this.rotationPitch = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
+      this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+      this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
 
-      while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
-         this.prevRotationPitch -= 360.0F;
+      while (this.xRot - this.xRotO < -180.0F) {
+         this.xRotO -= 360.0F;
       }
 
-      while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
-         this.prevRotationPitch += 360.0F;
+      while (this.xRot - this.xRotO >= 180.0F) {
+         this.xRotO += 360.0F;
       }
 
-      while (this.rotationYaw - this.prevRotationYaw < -180.0F) {
-         this.prevRotationYaw -= 360.0F;
+      while (this.yRot - this.yRotO < -180.0F) {
+         this.yRotO -= 360.0F;
       }
 
-      while (this.rotationYaw - this.prevRotationYaw >= 180.0F) {
-         this.prevRotationYaw += 360.0F;
+      while (this.yRot - this.yRotO >= 180.0F) {
+         this.yRotO += 360.0F;
       }
 
-      this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
-      this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
+      this.xRot = this.xRotO + (this.xRot - this.xRotO) * 0.2F;
+      this.yRot = this.yRotO + (this.yRot - this.yRotO) * 0.2F;
       float motionFactor = 0.99F;
       if (this.isInWater()) {
          for (int i = 0; i < 4; i++) {
             float f3 = 0.25F;
-            this.worldObj
+            this.level
                .spawnParticle(
                   "bubble",
                   this.posX - this.motionX * f3,
@@ -309,7 +309,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       }
 
       this.updateMotion(motionFactor, this.getGravityVelocity() * (this.horizontal ? 1.5F : 1.0F));
-      this.setPosition(this.posX, this.posY, this.posZ);
+      this.setPos(this.posX, this.posY, this.posZ);
    }
 
    protected void updateMotion(float factor, float adjustY) {
@@ -320,10 +320,10 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    protected void checkInGround() {
-      Block block = this.worldObj.getBlock(this.xTile, this.yTile, this.zTile);
-      if (block.getMaterial() != Material.air) {
-         block.setBlockBoundsBasedOnState(this.worldObj, this.xTile, this.yTile, this.zTile);
-         AABB axisalignedbb = block.getCollisionBoundingBoxFromPool(this.worldObj, this.xTile, this.yTile, this.zTile);
+      Block block = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
+      if (block.defaultBlockState() != Material.air) {
+         block.setBlockBoundsBasedOnState(this.level, this.xTile, this.yTile, this.zTile);
+         AABB axisalignedbb = block.getCollisionShape(this.level, this.xTile, this.yTile, this.zTile);
          if (axisalignedbb != null && axisalignedbb.isVecInside(Vec3.createVectorHelper(this.posX, this.posY, this.posZ))) {
             this.inGround = true;
          }
@@ -331,12 +331,12 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    protected void updateInGround() {
-      Block block = this.worldObj.getBlock(this.xTile, this.yTile, this.zTile);
-      int k = this.worldObj.getBlockMetadata(this.xTile, this.yTile, this.zTile);
+      Block block = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
+      int k = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
       if (block == this.inTile && k == this.inData) {
          this.ticksInGround++;
          if (this.ticksInGround >= this.getLifespan()) {
-            this.setDead();
+            this.discard();
          }
       } else {
          this.inGround = false;
@@ -354,12 +354,12 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    protected void updateInAir() {
       this.ticksInAir++;
-      MovingObjectPosition mop = this.checkForImpact(this.worldObj, this, this.getShooter(), 0.3, this.ticksInAir >= 5);
+      MovingObjectPosition mop = this.checkForImpact(this.level, this, this.getShooter(), 0.3, this.ticksInAir >= 5);
       if (mop != null) {
          this.onImpact(mop);
       }
 
-      if (this.worldObj.isRemote) {
+      if (this.level.isClientSide) {
          this.spawnTrailingParticles();
       }
 
@@ -378,10 +378,10 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          entity.posX + entity.motionX, entity.posY + entity.motionY, entity.posZ + entity.motionZ
       );
       if (mop != null) {
-         vec31 = Vec3.createVectorHelper(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
+         vec31 = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
       }
 
-      List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(
+      List<Entity> list = world.getEntities(
          entity, entity.boundingBox.addCoord(entity.motionX, entity.motionY, entity.motionZ).expand(1.0, 1.0, 1.0)
       );
       Entity target = null;
@@ -416,7 +416,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    public boolean canImpactEntity(Entity entity) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (player.capabilities.disableDamage || this.getShooter() instanceof Player && !((Player)this.getShooter()).canAttackPlayer(player)) {
+         if (player.getAbilities.invulnerable || this.getShooter() instanceof Player && !((Player)this.getShooter()).canAttackPlayer(player)) {
             return false;
          }
       }
@@ -449,7 +449,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    protected void spawnTrailingParticles() {
       if (this.shouldSpawnParticles()) {
          for (int i = 0; i < 4; i++) {
-            this.worldObj
+            this.level
                .spawnParticle(
                   this.getParticleName(),
                   this.posX + this.motionX * i / 4.0,
@@ -481,7 +481,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
             }
 
             DamageSource source = this.getDamageSource(mop.entityHit);
-            if (source != null && mop.entityHit.attackEntityFrom(source, dmg)) {
+            if (source != null && mop.entityHit.hurt(source, dmg)) {
                if (mop.entityHit instanceof LivingEntity) {
                   this.handlePostDamageEffects((LivingEntity)mop.entityHit);
                   if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
@@ -491,14 +491,14 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
                this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
                if (this.canTargetEntity(mop.entityHit)) {
-                  this.setDead();
+                  this.discard();
                }
             } else {
                this.motionX *= -0.1F;
                this.motionY *= -0.1F;
                this.motionZ *= -0.1F;
-               this.rotationYaw += 180.0F;
-               this.prevRotationYaw += 180.0F;
+               this.yRot += 180.0F;
+               this.yRotO += 180.0F;
                this.ticksInAir = 0;
             }
          }
@@ -513,11 +513,11 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       this.xTile = mop.blockX;
       this.yTile = mop.blockY;
       this.zTile = mop.blockZ;
-      this.inTile = this.worldObj.getBlock(this.xTile, this.yTile, this.zTile);
-      this.inData = this.worldObj.getBlockMetadata(this.xTile, this.yTile, this.zTile);
-      this.motionX = (float)(mop.hitVec.xCoord - this.posX);
-      this.motionY = (float)(mop.hitVec.yCoord - this.posY);
-      this.motionZ = (float)(mop.hitVec.zCoord - this.posZ);
+      this.inTile = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
+      this.inData = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
+      this.motionX = (float)(mop.hitVec.x - this.posX);
+      this.motionY = (float)(mop.hitVec.y - this.posY);
+      this.motionZ = (float)(mop.hitVec.z - this.posZ);
       float velocity = Mth.sqrt_double(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
@@ -528,34 +528,34 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       this.inGround = true;
       this.arrowShake = 7;
       this.setIsCritical(false);
-      if (this.inTile.getMaterial() != Material.air) {
-         this.inTile.onEntityCollidedWithBlock(this.worldObj, this.xTile, this.yTile, this.zTile, this);
+      if (this.inTile.defaultBlockState() != Material.air) {
+         this.inTile.entityInside(this.level, this.xTile, this.yTile, this.zTile, this);
       }
 
       if (this.noEntity) {
-         this.setDead();
+         this.discard();
       }
    }
 
    protected void doBlockCollisions() {
-      int i = Mth.floor_double(this.boundingBox.minX + 0.001);
-      int j = Mth.floor_double(this.boundingBox.minY + 0.001);
-      int k = Mth.floor_double(this.boundingBox.minZ + 0.001);
-      int l = Mth.floor_double(this.boundingBox.maxX - 0.001);
-      int i1 = Mth.floor_double(this.boundingBox.maxY - 0.001);
-      int j1 = Mth.floor_double(this.boundingBox.maxZ - 0.001);
-      if (this.worldObj.checkChunksExist(i, j, k, l, i1, j1)) {
+      int i = Mth.floor(this.boundingBox.minX + 0.001);
+      int j = Mth.floor(this.boundingBox.minY + 0.001);
+      int k = Mth.floor(this.boundingBox.minZ + 0.001);
+      int l = Mth.floor(this.boundingBox.maxX - 0.001);
+      int i1 = Mth.floor(this.boundingBox.maxY - 0.001);
+      int j1 = Mth.floor(this.boundingBox.maxZ - 0.001);
+      if (this.level.checkChunksExist(i, j, k, l, i1, j1)) {
          for (int k1 = i; k1 <= l; k1++) {
             for (int l1 = j; l1 <= i1; l1++) {
                for (int i2 = k; i2 <= j1; i2++) {
-                  Block block = this.worldObj.getBlock(k1, l1, i2);
+                  Block block = this.level.getBlockState(k1, l1, i2);
 
                   try {
-                     block.onEntityCollidedWithBlock(this.worldObj, k1, l1, i2, this);
+                     block.entityInside(this.level, k1, l1, i2, this);
                   } catch (Throwable throwable) {
                      CrashReport crashreport = CrashReport.makeCrashReport(throwable, "Colliding entity with block");
                      CrashReportCategory crashreportcategory = crashreport.makeCategory("Block being collided with");
-                     CrashReportCategory.addBlockInfo(crashreportcategory, k1, l1, i2, block, this.worldObj.getBlockMetadata(k1, l1, i2));
+                     CrashReportCategory.addBlockInfo(crashreportcategory, k1, l1, i2, block, this.level.getBlockMetadata(k1, l1, i2));
                      throw new ReportedException(crashreport);
                   }
                }
@@ -570,7 +570,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       );
       float dmg = (float)(velocity * this.getDamage());
       if (this.getIsCritical()) {
-         dmg += this.rand.nextInt(Mth.ceiling_double_int(dmg) / 2 + 2);
+         dmg += this.rand.nextInt(Mth.ceil(dmg) / 2 + 2);
       }
 
       ArrowType type = ArrowType.getArrowById(this.getArrowId());
@@ -582,7 +582,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    protected void handlePostDamageEffects(LivingEntity entityHit) {
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          ArrowType<EntityTrickArrow> type = ArrowType.getArrowById(this.getArrowId());
          if (type != null) {
             DataManager.addArrowToEntity(entityHit, type, this);
@@ -594,7 +594,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          float f3 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
          if (f3 > 0.0F) {
             double knockback = k * 0.6F / f3;
-            entityHit.addVelocity(this.motionX * knockback, 0.1, this.motionZ * knockback);
+            entityHit.push(this.motionX * knockback, 0.1, this.motionZ * knockback);
          }
       }
 
@@ -608,53 +608,53 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       ItemStack arrowItem = ItemStack.copyItemStack(this.getArrowItem());
       if (arrowItem != null) {
          arrowItem.stackSize = 1;
-         entity.setCurrentItemOrArmor(0, arrowItem);
+         entity.setItemSlot(0, arrowItem);
       }
 
-      this.setDead();
+      this.discard();
       return true;
    }
 
-   public void writeEntityToNBT(CompoundTag compound) {
-      compound.setShort("xTile", (short)this.xTile);
-      compound.setShort("yTile", (short)this.yTile);
-      compound.setShort("zTile", (short)this.zTile);
-      compound.setShort("life", (short)this.ticksInGround);
-      compound.setInteger("inTile", Block.getIdFromBlock(this.inTile));
-      compound.setByte("inData", (byte)this.inData);
-      compound.setByte("shake", (byte)this.arrowShake);
-      compound.setByte("inGround", (byte)(this.inGround ? 1 : 0));
-      compound.setByte("pickup", (byte)this.canBePickedUp);
-      compound.setBoolean("horizontal", this.horizontal);
-      compound.setBoolean("noEntity", this.noEntity);
-      compound.setDouble("damage", this.getDamage());
-      compound.setString("hero", this.getHero());
+   public void addAdditionalSaveData(CompoundTag compound) {
+      compound.putShort("xTile", (short)this.xTile);
+      compound.putShort("yTile", (short)this.yTile);
+      compound.putShort("zTile", (short)this.zTile);
+      compound.putShort("life", (short)this.ticksInGround);
+      compound.putInt("inTile", Block.getIdFromBlock(this.inTile));
+      compound.putByte("inData", (byte)this.inData);
+      compound.putByte("shake", (byte)this.arrowShake);
+      compound.putByte("inGround", (byte)(this.inGround ? 1 : 0));
+      compound.putByte("pickup", (byte)this.canBePickedUp);
+      compound.putBoolean("horizontal", this.horizontal);
+      compound.putBoolean("noEntity", this.noEntity);
+      compound.putDouble("damage", this.getDamage());
+      compound.putString("hero", this.getHero());
       if ((this.shooterName == null || this.shooterName.length() == 0) && this.shootingEntity instanceof Player) {
-         this.shooterName = this.shootingEntity.getCommandSenderName();
+         this.shooterName = this.shootingEntity.getName();
       }
 
-      compound.setString("shooter", this.shooterName == null ? "" : this.shooterName);
-      compound.setInteger("arrowId", this.arrowId);
+      compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);
+      compound.putInt("arrowId", this.arrowId);
       CompoundTag nbttagcompound = new CompoundTag();
       if (this.arrowItem != null) {
-         this.arrowItem.writeToNBT(nbttagcompound);
+         this.arrowItem.save(nbttagcompound);
       }
 
-      compound.setTag("arrowItem", nbttagcompound);
+      compound.put("arrowItem", nbttagcompound);
    }
 
-   public void readEntityFromNBT(CompoundTag compound) {
+   public void readAdditionalSaveData(CompoundTag compound) {
       this.xTile = compound.getShort("xTile");
       this.yTile = compound.getShort("yTile");
       this.zTile = compound.getShort("zTile");
       this.ticksInGround = compound.getShort("life");
-      this.inTile = Block.getBlockById(compound.getInteger("inTile"));
+      this.inTile = Block.getBlockById(compound.getInt("inTile"));
       this.inData = compound.getByte("inData") & 255;
       this.arrowShake = compound.getByte("shake") & 255;
       this.inGround = compound.getByte("inGround") == 1;
       this.canBePickedUp = compound.getByte("pickup");
       this.shooterName = compound.getString("shooter");
-      this.arrowId = compound.getInteger("arrowId");
+      this.arrowId = compound.getInt("arrowId");
       this.horizontal = compound.getBoolean("horizontal");
       this.noEntity = compound.getBoolean("noEntity");
       this.setDamage(compound.getDouble("damage"));
@@ -663,20 +663,20 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          this.shooterName = null;
       }
 
-      ItemStack stack = ItemStack.loadItemStackFromNBT(compound.getCompoundTag("arrowItem"));
+      ItemStack stack = ItemStack.loadItemStackFromNBT(compound.getCompound("arrowItem"));
       if (stack != null) {
          this.arrowItem = stack;
       }
    }
 
    public void writeSpawnData(ByteBuf buffer) {
-      buffer.writeInt(this.shootingEntity != null ? this.shootingEntity.getEntityId() : -1);
+      buffer.writeInt(this.shootingEntity != null ? this.shootingEntity.getId() : -1);
       ByteBufUtils.writeItemStack(buffer, this.getArrowItem());
       buffer.writeInt(this.getArrowId());
    }
 
    public void readSpawnData(ByteBuf buffer) {
-      Entity shooter = this.worldObj.getEntityByID(buffer.readInt());
+      Entity shooter = this.level.getEntityByID(buffer.readInt());
       if (shooter instanceof LivingEntity) {
          this.shootingEntity = shooter;
       }
@@ -688,17 +688,17 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    public void inEntityUpdate(LivingEntity living) {
       this.ticksExisted++;
       if (++this.ticksInGround == 1200) {
-         this.setDead();
+         this.discard();
       }
    }
 
-   public String getCommandSenderName() {
+   public String getName() {
       if (this.getArrowItem() != null) {
-         return this.getArrowItem().hasDisplayName()
-            ? String.format("%s[%s]%s", EnumChatFormatting.AQUA, this.getArrowItem().getDisplayName(), EnumChatFormatting.RESET)
+         return this.getArrowItem().hasCustomHoverName()
+            ? String.format("%s[%s]%s", EnumChatFormatting.AQUA, this.getArrowItem().getHoverName(), EnumChatFormatting.RESET)
             : this.getArrowItem().getItem().getItemStackDisplayName(this.getArrowItem());
       } else {
-         return super.getCommandSenderName();
+         return super.getName();
       }
    }
 }

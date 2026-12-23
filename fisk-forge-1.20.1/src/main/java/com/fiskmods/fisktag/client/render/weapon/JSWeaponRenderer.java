@@ -29,12 +29,12 @@ public class JSWeaponRenderer extends JSRendererClass<JSWeaponRenderer> {
    final List<WeaponOverlay> overlays = new ArrayList<>();
    final List<AnimationHolder> playerAnimations = new ArrayList<>();
 
-   private JSWeaponRenderer(IResourceManager manager, String s, JSWeaponRenderer parent) throws ScriptException {
+   private JSWeaponRenderer(ResourceManager manager, String s, JSWeaponRenderer parent) throws ScriptException {
       super(manager, s, parent);
    }
 
    @Override
-   protected void load(IResourceManager manager, Minecraft mc) throws IOException {
+   protected void load(ResourceManager manager, Minecraft mc) throws IOException {
       super.load(manager, mc);
       HolderAccess.load(this.crosshair, manager);
    }

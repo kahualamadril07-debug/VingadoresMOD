@@ -21,8 +21,8 @@ public class RenderCactusSpike extends Render {
    public void renderSpike(EntityCactusSpike entity, double x, double y, double z, float f, float partialTicks) {
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y + entity.height / 2.0F, (float)z);
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationYaw, entity.prevRotationYaw) - 90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch) - 90.0F, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.yRot, entity.yRotO) - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.xRot, entity.xRotO) - 90.0F, 0.0F, 0.0F, 1.0F);
       GL11.glTranslatef(0.0F, -0.1F, 0.0F);
       GL11.glEnable(3042);
       GL11.glBlendFunc(770, 771);

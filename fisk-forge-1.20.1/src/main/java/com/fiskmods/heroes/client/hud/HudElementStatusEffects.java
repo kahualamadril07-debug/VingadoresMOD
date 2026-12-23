@@ -19,8 +19,8 @@ public class HudElementStatusEffects extends HudElement {
          return true;
       }
 
-      boolean flag = this.mc.fontRendererObj.getUnicodeFlag();
-      this.mc.fontRendererObj.setUnicodeFlag(true);
+      boolean flag = this.mc.font.getUnicodeFlag();
+      this.mc.font.setUnicodeFlag(true);
       this.setupAlpha();
 
       for (StatusEffect status : StatusEffect.get(this.mc.thePlayer)) {
@@ -43,12 +43,12 @@ public class HudElementStatusEffects extends HudElement {
 
                String s = e.getFormattedString(status);
                String s1 = e.getDurationString(status);
-               this.drawString(this.mc.fontRendererObj, s, left + (SHClientConfig.hudAlign.left ? 29 : -this.mc.fontRendererObj.getStringWidth(s) - 5), top + 3, -1);
+               this.drawString(this.mc.font, s, left + (SHClientConfig.hudAlign.left ? 29 : -this.mc.font.getStringWidth(s) - 5), top + 3, -1);
                this.drawString(
-                  this.mc.fontRendererObj,
+                  this.mc.font,
                   s1,
-                  left + (SHClientConfig.hudAlign.left ? 29 : -this.mc.fontRendererObj.getStringWidth(s1) - 5),
-                  top + this.mc.fontRendererObj.FONT_HEIGHT + 2,
+                  left + (SHClientConfig.hudAlign.left ? 29 : -this.mc.font.getStringWidth(s1) - 5),
+                  top + this.mc.font.FONT_HEIGHT + 2,
                   -1
                );
             }
@@ -57,7 +57,7 @@ public class HudElementStatusEffects extends HudElement {
          }
       }
 
-      this.mc.fontRendererObj.setUnicodeFlag(flag);
+      this.mc.font.setUnicodeFlag(flag);
       this.finishAlpha();
       return true;
    }

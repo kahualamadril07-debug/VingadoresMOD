@@ -21,15 +21,15 @@ public class BlockSCEternium extends Block {
       this.setLightLevel(1.0F);
    }
 
-   public boolean isBeaconBase(BlockGetter worldObj, int x, int y, int z, int beaconX, int beaconY, int beaconZ) {
+   public boolean isBeaconBase(BlockGetter level, int x, int y, int z, int beaconX, int beaconY, int beaconZ) {
       return true;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockSCEternium.RENDER_ID;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
@@ -37,7 +37,7 @@ public class BlockSCEternium extends Block {
       return false;
    }
 
-   public void randomDisplayTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random rand) {
       for (int i = 0; i < 10; i++) {
          SHParticleType.ETERNIUM_AURA
             .spawn(

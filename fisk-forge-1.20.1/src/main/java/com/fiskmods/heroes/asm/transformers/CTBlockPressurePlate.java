@@ -20,7 +20,7 @@ public class CTBlockPressurePlate extends SHClassTransformer {
       this.visit("net.minecraft.block.BlockPressurePlate");
       this.patchMethod("e", "func_150065_e", "(L" + varWorld + ";III)I", this::getPlateState);
       this.visit("net.minecraft.block.BlockBasePressurePlate");
-      this.patchMethod("a", "updateTick", "(L" + varWorld + ";IIILjava/util/Random;)V", this::updateTick);
+      this.patchMethod("a", "updateTick", "(L" + varWorld + ";IIILjava/util/Random;)V", this::tick);
       this.addMethod(this.addCollisionBoxesToList());
    }
 
@@ -69,7 +69,7 @@ public class CTBlockPressurePlate extends SHClassTransformer {
       return success >= 2;
    }
 
-   public boolean updateTick(InsnList in, InsnList out) {
+   public boolean tick(InsnList in, InsnList out) {
       boolean success = false;
 
       for (AbstractInsnNode node : in.toArray()) {

@@ -15,7 +15,7 @@ public class ItemSubatomicBattery extends Item implements IItemListEntry {
    }
 
    public void addInformation(ItemStack stack, Player player, List list, boolean b) {
-      list.add(Language.translateToLocalFormatted("tooltip.subatomicCharge", new Object[]{Mth.floor_float(getCharge(stack) * 100.0F)}));
+      list.add(Language.translateToLocalFormatted("tooltip.subatomicCharge", new Object[]{Mth.floor(getCharge(stack) * 100.0F)}));
    }
 
    public void getSubItems(Item item, CreativeModeTab tab, List list) {
@@ -34,6 +34,6 @@ public class ItemSubatomicBattery extends Item implements IItemListEntry {
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return stack.getUnlocalizedName();
+      return stack.getDescriptionId();
    }
 }

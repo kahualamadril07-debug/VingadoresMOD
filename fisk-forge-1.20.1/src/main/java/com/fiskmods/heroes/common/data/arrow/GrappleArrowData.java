@@ -33,8 +33,8 @@ public class GrappleArrowData extends DefaultArrowData {
    }
 
    @Override
-   public void writeToNBT(CompoundTag nbt) {
-      nbt.setBoolean("IsCableCut", this.isCableCut);
+   public void save(CompoundTag nbt) {
+      nbt.putBoolean("IsCableCut", this.isCableCut);
    }
 
    @Override

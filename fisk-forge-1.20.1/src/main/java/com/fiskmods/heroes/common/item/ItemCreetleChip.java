@@ -14,7 +14,7 @@ public class ItemCreetleChip extends ItemFood {
    }
 
    protected void onFoodEaten(ItemStack stack, Level world, Player player) {
-      if (!world.isRemote && world.rand.nextFloat() < 0.4F) {
+      if (!world.isClientSide && world.rand.nextFloat() < 0.4F) {
          StatEffect effect = (StatEffect)Iterables.get(StatEffect.REGISTRY.getValues(), world.rand.nextInt(StatEffect.REGISTRY.getValues().size()));
          StatusEffect.add(player, effect, (int)(140.0F + 160.0F * world.rand.nextFloat()), 0);
       }

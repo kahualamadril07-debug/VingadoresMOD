@@ -40,7 +40,7 @@ public class EntitySHChainFX extends EntitySHCloudSmokeFX {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       Vec3 v = null;
       if (Vars.TELEKINESIS.get(this.caster)) {
          Vec3 dest = Vectors.centerOf(this.grabbed);
@@ -48,12 +48,12 @@ public class EntitySHChainFX extends EntitySHCloudSmokeFX {
          v = Vectors.bez(this.srcVec, mid, dest, this.progress);
       }
 
-      super.onUpdate();
+      super.tick();
       this.setParticleTextureIndex(10 - this.particleAge);
       if (v != null) {
-         this.posX = this.lastTickPosX = v.xCoord;
-         this.posY = this.lastTickPosY = v.yCoord;
-         this.posZ = this.lastTickPosZ = v.zCoord;
+         this.posX = this.lastTickPosX = v.x;
+         this.posY = this.lastTickPosY = v.y;
+         this.posZ = this.lastTickPosZ = v.z;
       } else {
          this.posX = this.lastTickPosX;
          this.posY = this.lastTickPosY;

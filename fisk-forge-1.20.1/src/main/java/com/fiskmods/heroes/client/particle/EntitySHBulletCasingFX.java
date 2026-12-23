@@ -15,20 +15,20 @@ import com.fiskmods.heroes.client.compat.GL11;
 @SideOnly(Side.CLIENT)
 public class EntitySHBulletCasingFX extends EntityFX {
    private static final ModelBulletCasing MODEL = new ModelBulletCasing();
-   public float rotationYaw;
-   public float prevRotationYaw;
-   public float rotationPitch;
-   public float prevRotationPitch;
+   public float yRot;
+   public float yRotO;
+   public float xRot;
+   public float xRotO;
    public float rotYaw;
    public float rotPitch;
    public final ResourceLocation textureLocation;
 
    public EntitySHBulletCasingFX(
-      Entity entity, ResourceLocation location, double xCoord, double yCoord, double zCoord, double xSpeed, double ySpeed, double zSpeed
+      Entity entity, ResourceLocation location, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed
    ) {
-      super(entity.worldObj, xCoord, yCoord, zCoord, xSpeed, ySpeed, zSpeed);
-      this.prevRotationYaw = this.rotationYaw = entity.rotationYaw;
-      this.prevRotationPitch = this.rotationPitch = entity.rotationPitch;
+      super(entity.level, x, y, z, xSpeed, ySpeed, zSpeed);
+      this.yRotO = this.yRot = entity.yRot;
+      this.xRotO = this.xRot = entity.xRot;
       this.textureLocation = location;
       this.particleScale = 0.75F;
       this.particleMaxAge = 40;
@@ -49,17 +49,17 @@ public class EntitySHBulletCasingFX extends EntityFX {
       EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
       EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
       EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
-      float x = (float)(SHRenderHelper.interpolate(this.posX, this.prevPosX) - interpPosX);
-      float y = (float)(SHRenderHelper.interpolate(this.posY, this.prevPosY) - interpPosY);
-      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.prevPosZ) - interpPosZ);
+      float x = (float)(SHRenderHelper.interpolate(this.posX, this.xo) - interpPosX);
+      float y = (float)(SHRenderHelper.interpolate(this.posY, this.yo) - interpPosY);
+      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.zo) - interpPosZ);
       RenderHelper.enableStandardItemLighting();
       SHRenderHelper.setLighting(this.getBrightnessForRender(partialTicks));
       GL11.glEnable(32826);
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       GL11.glPushMatrix();
       GL11.glTranslatef(x, y - 0.08F, z);
-      GL11.glRotatef(this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * partialTicks, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(this.yRotO + (this.yRot - this.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(this.xRotO + (this.xRot - this.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
       GL11.glScalef(this.particleScale, this.particleScale, this.particleScale);
       Minecraft.getMinecraft().getTextureManager().bindTexture(this.textureLocation);
       MODEL.render(0.0625F);
@@ -69,21 +69,21 @@ public class EntitySHBulletCasingFX extends EntityFX {
       GL11.glPopMatrix();
    }
 
-   public void onUpdate() {
-      super.onUpdate();
-      this.prevRotationYaw = this.rotationYaw;
-      this.prevRotationPitch = this.rotationPitch;
+   public void tick() {
+      super.tick();
+      this.yRotO = this.yRot;
+      this.xRotO = this.xRot;
       if (this.onGround) {
          double d = 0.6;
          this.motionX *= d;
          this.motionZ *= d;
       } else {
          float f = 40.0F;
-         this.rotationYaw = this.rotationYaw + this.rotYaw * f;
-         this.rotationPitch = this.rotationPitch + this.rotPitch * f;
+         this.yRot = this.yRot + this.rotYaw * f;
+         this.xRot = this.xRot + this.rotPitch * f;
          f = 0.9F;
-         this.rotationYaw *= f;
-         this.rotationPitch *= f;
+         this.yRot *= f;
+         this.xRot *= f;
       }
    }
 }

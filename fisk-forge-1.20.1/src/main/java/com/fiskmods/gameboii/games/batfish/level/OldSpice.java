@@ -19,10 +19,10 @@ public class OldSpice extends MovingLevelObject {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.prevPosX = this.posX;
-         this.prevPosY = this.posY;
+         this.xo = this.posX;
+         this.yo = this.posY;
       } else {
          if (this.posX > Batfish.INSTANCE.player.posX) {
             this.motionX = (float)(this.motionX - 0.05);
@@ -30,7 +30,7 @@ public class OldSpice extends MovingLevelObject {
 
          this.motionX = (float)(this.motionX * 0.95);
          this.motionY = (float)(this.motionY * 0.98);
-         super.onUpdate();
+         super.tick();
       }
    }
 

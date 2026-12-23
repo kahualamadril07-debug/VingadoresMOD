@@ -20,17 +20,17 @@ public class ModifierChargedPunch extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.PUNCHMODE.get(entity);
-         boolean flag1 = enabled && entity.isSneaking();
+         boolean flag1 = enabled && entity.isShiftKeyDown();
          SHHelper.incr(Vars.PUNCHMODE_TIMER, entity, 5.0F, flag);
          SHHelper.incr(Vars.PUNCH_CHARGE, entity, entry.get(PowerProperty.CHARGE_TIME).intValue(), flag && (flag1 || Vars.PUNCH_CHARGED.get(entity)));
          if (flag1 && Vars.PUNCH_CHARGE.get(entity) >= 1.0F) {
             Vars.PUNCH_CHARGED.set(entity, true);
          }
 
-         if (enabled && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (enabled && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             Vars.PUNCHMODE.set(entity, hero.isKeyPressed(entity, "CHARGED_PUNCH")).sync();
          }
       }
@@ -40,7 +40,7 @@ public class ModifierChargedPunch extends Modifier {
    public float damageDealt(
       LivingEntity entity, LivingEntity target, Hero hero, ModifierEntry entry, DamageSource source, float amount, float originalAmount
    ) {
-      if (!entity.worldObj.isRemote && Vars.PUNCH_CHARGED.get(entity)) {
+      if (!entity.level.isClientSide && Vars.PUNCH_CHARGED.get(entity)) {
          Vars.PUNCH_CHARGED.set(entity, false).sync();
          entry.dispatchSoundAtEntity(entity, SoundTrigger.PUNCH);
       }

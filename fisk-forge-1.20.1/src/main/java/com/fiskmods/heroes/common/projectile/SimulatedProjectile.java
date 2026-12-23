@@ -30,7 +30,7 @@ public class SimulatedProjectile extends Projectile {
 
    @Override
    public boolean handleEntityCollision(Entity entity, Vec3 hitVec, Vec3 direction, int sideHit) {
-      boolean flag = this.impacts.add(entity.getEntityId()) && this.behavior.handleEntityCollision(this, entity, hitVec, direction, sideHit);
+      boolean flag = this.impacts.add(entity.getId()) && this.behavior.handleEntityCollision(this, entity, hitVec, direction, sideHit);
       return flag && !this.ray.isPiercing();
    }
 

@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.client.gui;
 
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
@@ -55,7 +55,7 @@ public class GuiOverlayFT extends Gui {
          && this.mc.thePlayer != null
          && !this.mc.isGamePaused()
          && this.mc.currentScreen != GuiSelectWeapon.INSTANCE) {
-         GuiSelectWeapon.INSTANCE.updateScreen();
+         GuiSelectWeapon.INSTANCE.tick();
       }
    }
 
@@ -76,7 +76,7 @@ public class GuiOverlayFT extends Gui {
          }
 
          if (this.mc.currentScreen != GuiSelectWeapon.INSTANCE) {
-            GuiSelectWeapon.INSTANCE.drawScreen(event.mouseX, event.mouseY, event.partialTicks);
+            GuiSelectWeapon.INSTANCE.render(event.mouseX, event.mouseY, event.partialTicks);
          }
       }
    }

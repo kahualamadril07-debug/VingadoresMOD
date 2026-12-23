@@ -12,7 +12,7 @@ public class DataRequest<T> {
    DataRequest(String name, Class<T> type) {
       this.name = name;
       this.type = type;
-      this.source = HeroPackEngine.getNavigator().path();
+      this.source = HeroPackEngine.getNavigation().path();
    }
 
    void process() {

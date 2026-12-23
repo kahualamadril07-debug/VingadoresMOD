@@ -31,7 +31,7 @@ public class HudElementWeaponOverlay extends HudElement {
 
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      ItemStack stack = this.mc.thePlayer.getHeldItem();
+      ItemStack stack = this.mc.thePlayer.getMainHandItem();
       if ((type == ElementType.ALL || type == ElementType.HELMET || type == ElementType.CROSSHAIRS)
          && stack != null
          && stack.getItem() instanceof ItemFTWeapon) {
@@ -127,9 +127,9 @@ public class HudElementWeaponOverlay extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getHeldItem();
+         ItemStack stack = this.mc.thePlayer.getMainHandItem();
          float target = 0.0F;
          WeaponRenderer renderer;
          FiskTagWeapon weapon;

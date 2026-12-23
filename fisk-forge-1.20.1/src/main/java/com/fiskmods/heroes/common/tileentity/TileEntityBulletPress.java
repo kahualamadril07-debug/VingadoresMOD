@@ -24,52 +24,52 @@ public class TileEntityBulletPress extends TileEntitySH {
    public void updateEntity() {
       this.prevPressAmount = this.pressAmount;
       if (this.pressing) {
-         this.worldObj
-            .playSoundEffect(
-               this.xCoord + 0.5,
-               this.yCoord + 0.5,
-               this.zCoord + 0.5,
+         this.level
+            .playSound(
+               this.x + 0.5,
+               this.y + 0.5,
+               this.z + 0.5,
                SHSounds.BLOCK_BULLETPRESS_PRESS.toString(),
                0.5F,
-               this.worldObj.rand.nextFloat() * 0.1F + 0.9F
+               this.level.rand.nextFloat() * 0.1F + 0.9F
             );
          this.pressAmount = 1.0F;
          this.pressing = false;
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             float f = 0.0625F;
             AABB aabb = AABB.getBoundingBox(
-                  this.xCoord,
-                  this.yCoord + f * 20.0F,
-                  this.zCoord,
-                  this.xCoord + 1,
-                  this.yCoord + f * 24.0F,
-                  this.zCoord + 1
+                  this.x,
+                  this.y + f * 20.0F,
+                  this.z,
+                  this.x + 1,
+                  this.y + f * 24.0F,
+                  this.z + 1
                )
                .contract(f * 3.0F, 0.0, f * 3.0F);
 
-            for (LivingEntity entity : this.worldObj.getEntitiesWithinAABB(LivingEntity.class, aabb)) {
+            for (LivingEntity entity : this.level.getEntitiesOfClass(LivingEntity.class, aabb)) {
                if (entity.boundingBox.minY >= aabb.minY && entity.boundingBox.maxY <= aabb.maxY) {
-                  entity.attackEntityFrom(ModDamageSources.BULLET_PRESS, 1.0F + entity.getHealth() + entity.getAbsorptionAmount());
+                  entity.hurt(ModDamageSources.BULLET_PRESS, 1.0F + entity.getHealth() + entity.getAbsorptionAmount());
                }
             }
          } else {
             int[] rot = new int[]{0, 3, 2, 1};
             int dir = HorizontalDirectionalBlock.getDirection(this.getBlockMetadata());
             Vec3 v = Vec3.createVectorHelper(0.0, 1.26F, -0.125);
-            v = Vectors.rotateAroundY(v, (Math.PI / 2) * rot[dir]);
+            v = Vectors.yRot(v, (Math.PI / 2) * rot[dir]);
             String s = "blockcrack_" + Block.getIdFromBlock(Blocks.anvil) + "_0";
             float f = 0.4F;
 
             for (int i = 0; i < 3; i++) {
-               this.worldObj
+               this.level
                   .spawnParticle(
                      s,
-                     this.xCoord + 0.5 + v.xCoord,
-                     this.yCoord + v.yCoord,
-                     this.zCoord + 0.5 + v.zCoord,
-                     (this.worldObj.rand.nextFloat() * 2.0F - 1.0F) * f,
+                     this.x + 0.5 + v.x,
+                     this.y + v.y,
+                     this.z + 0.5 + v.z,
+                     (this.level.rand.nextFloat() * 2.0F - 1.0F) * f,
                      0.0,
-                     (this.worldObj.rand.nextFloat() * 2.0F - 1.0F) * f
+                     (this.level.rand.nextFloat() * 2.0F - 1.0F) * f
                   );
             }
          }
@@ -80,7 +80,7 @@ public class TileEntityBulletPress extends TileEntitySH {
 
    public AABB getRenderBoundingBox() {
       return AABB.getBoundingBox(
-         this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1, this.yCoord + 2, this.zCoord + 1
+         this.x, this.y, this.z, this.x + 1, this.y + 2, this.z + 1
       );
    }
 
@@ -104,8 +104,8 @@ public class TileEntityBulletPress extends TileEntitySH {
    public void press() {
       this.pressing = true;
       if (this.getBlockType() instanceof BlockBulletPress) {
-         this.worldObj.addBlockEvent(this.xCoord, this.yCoord, this.zCoord, this.getBlockType(), 1, 54);
-         this.worldObj.notifyBlocksOfNeighborChange(this.xCoord, this.yCoord, this.zCoord, this.getBlockType());
+         this.level.addBlockEvent(this.x, this.y, this.z, this.getBlockType(), 1, 54);
+         this.level.updateNeighborsAt(this.x, this.y, this.z, this.getBlockType());
       }
    }
 }

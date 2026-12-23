@@ -35,12 +35,12 @@ public class EntityExplosiveArrow extends EntityTrickArrow {
    }
 
    public void trigger() {
-      if (!this.worldObj.isRemote) {
-         this.worldObj
-            .createExplosion(
+      if (!this.level.isClientSide) {
+         this.level
+            .explode(
                this.getShooter(), this.posX, this.posY, this.posZ, Rule.RADIUS_EXPLOSIVEARROW.getHero(this.getShooter()), false
             );
-         this.setDead();
+         this.discard();
       }
    }
 }

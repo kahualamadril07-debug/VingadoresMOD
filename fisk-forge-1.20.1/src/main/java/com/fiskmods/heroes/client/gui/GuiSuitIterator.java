@@ -42,8 +42,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
       this.ySize = 188;
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       if (this.iterationList == null) {
          this.iterations.clear();
       }
@@ -54,8 +54,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
       this.inventorySlots.onCraftGuiOpened(this);
    }
 
-   public void onGuiClosed() {
-      super.onGuiClosed();
+   public void removed() {
+      super.removed();
       this.inventorySlots.removeCraftingFromCrafters(this);
    }
 
@@ -107,8 +107,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format("gui.suit_iterator", new Object[0]);
-      this.fontRendererObj.drawString(s, this.xSize / 2 - this.fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, this.xSize / 2 - this.font.getStringWidth(s) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
    }
 
    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
@@ -145,11 +145,11 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
       }
 
-      this.iterationList.drawScreen(mouseX, mouseY, partialTicks);
+      this.iterationList.render(mouseX, mouseY, partialTicks);
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      super.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      super.render(mouseX, mouseY, partialTicks);
       if (this.iterationList.hoveredIndex >= 0 && this.iterationList.hoveredIndex < this.iterations.size()) {
          HeroIteration iter = this.iterations.get(this.iterationList.hoveredIndex);
          if (iter != null && this.isUnlocked(iter)) {
@@ -161,7 +161,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
                ),
                mouseX,
                mouseY,
-               this.fontRendererObj
+               this.font
             );
          }
       }

@@ -40,15 +40,15 @@ public class KeyPressEquipWeapon extends KeyPressBase {
          if (hero.getWeaponStacks().size() == 1) {
             if (side.isServer()) {
                ItemStack weapon = Optional.ofNullable(ItemHeroArmor.getWeapons(stack)).map(t -> (ItemStack)t[0]).orElse(null);
-               ItemStack held = sender.getHeldItem();
+               ItemStack held = sender.getMainHandItem();
                if (weapon != null && held == null) {
                   ItemHeroArmor.setWeapons(stack, null);
-                  sender.setCurrentItemOrArmor(0, weapon.copy());
+                  sender.setItemSlot(0, weapon.copy());
                   hero.dispatchSoundAtEntity(sender, SoundTrigger.WEAPON_EQUIP);
                } else if (weapon == null && held != null && hero.isValidWeapon(held)) {
                   ItemHeroArmor.setWeapons(stack, new ItemStack[]{held});
                   hero.dispatchSoundAtEntity(sender, SoundTrigger.WEAPON_UNEQUIP);
-                  sender.setCurrentItemOrArmor(0, null);
+                  sender.setItemSlot(0, null);
                }
             }
          } else if (side.isClient()) {

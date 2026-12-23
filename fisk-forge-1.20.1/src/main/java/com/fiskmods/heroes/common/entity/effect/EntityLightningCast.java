@@ -18,11 +18,11 @@ public class EntityLightningCast extends AbstractEntityBlastEffect {
       this.doExplosion = explode;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.doExplosion > 0) {
-         if (this.worldObj.isRemote) {
+         if (this.level.isClientSide) {
             if ((this.doExplosion & 1) == 1) {
-               this.worldObj.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+               this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
             }
          } else if ((this.doExplosion & 2) == 2) {
             this.playSound("random.explode", 6.0F, 0.6F + this.rand.nextFloat() * 0.2F);
@@ -32,7 +32,7 @@ public class EntityLightningCast extends AbstractEntityBlastEffect {
       }
 
       if (this.ticksExisted > 7) {
-         this.setDead();
+         this.discard();
       }
    }
 

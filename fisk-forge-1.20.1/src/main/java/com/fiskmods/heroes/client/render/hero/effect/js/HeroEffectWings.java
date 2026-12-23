@@ -58,7 +58,7 @@ public class HeroEffectWings extends HeroEffectJS {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.modelWings = new ModelFalconWings(this.yOffset);
       if (this.animation != null) {
          HolderAccess.load(this.animation, manager);

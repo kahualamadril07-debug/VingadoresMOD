@@ -20,7 +20,7 @@ public class ControlPointInfo {
       this.unlocalizedName = name != null && name.isEmpty() ? null : name;
       this.range = range;
       this.height = height;
-      this.edges = Mth.clamp_int(edges, 0, 255);
+      this.edges = Mth.clamp(edges, 0, 255);
    }
 
    public ControlPointInfo(String unlocalizedName) {
@@ -29,7 +29,7 @@ public class ControlPointInfo {
 
    public ControlPointInfo(CompoundTag nbt) {
       this(
-         nbt.hasKey("Name", 8) ? nbt.getString("Name") : null, nbt.getFloat("Range"), nbt.getFloat("Height"), nbt.getByte("Edges") & 255
+         nbt.contains("Name", 8) ? nbt.getString("Name") : null, nbt.getFloat("Range"), nbt.getFloat("Height"), nbt.getByte("Edges") & 255
       );
    }
 
@@ -37,14 +37,14 @@ public class ControlPointInfo {
       this(ByteBufUtils.readUTF8String(buf), buf.readFloat(), buf.readFloat(), buf.readByte() & 255);
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       if (this.unlocalizedName != null) {
-         nbt.setString("Name", this.unlocalizedName);
+         nbt.putString("Name", this.unlocalizedName);
       }
 
-      nbt.setFloat("Range", this.range);
-      nbt.setFloat("Height", this.height);
-      nbt.setByte("Edges", (byte)this.edges);
+      nbt.putFloat("Range", this.range);
+      nbt.putFloat("Height", this.height);
+      nbt.putByte("Edges", (byte)this.edges);
       return nbt;
    }
 
@@ -55,12 +55,12 @@ public class ControlPointInfo {
       buf.writeByte(this.edges);
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return this.unlocalizedName;
    }
 
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    public float getRange() {

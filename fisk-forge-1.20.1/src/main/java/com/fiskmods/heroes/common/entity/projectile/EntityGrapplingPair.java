@@ -46,10 +46,10 @@ public class EntityGrapplingPair extends AbstractEntityGrapplingHook {
          double d = 0.9;
          double d1 = 0.35;
          v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(e) / 4.0F, 1.0F) * d1);
-         e.motionX = e.motionX * d + v.xCoord;
-         e.motionY = e.motionY * d + v.yCoord;
-         e.motionZ = e.motionZ * d + v.zCoord;
-         if (e.motionY >= 0.0 || v.yCoord >= 0.0) {
+         e.motionX = e.motionX * d + v.x;
+         e.motionY = e.motionY * d + v.y;
+         e.motionZ = e.motionZ * d + v.z;
+         if (e.motionY >= 0.0 || v.y >= 0.0) {
             e.fallDistance = 0.0F;
          }
       }
@@ -58,7 +58,7 @@ public class EntityGrapplingPair extends AbstractEntityGrapplingHook {
    @Override
    public void onUpdateInternal() {
       if (this.hookedEntity != null) {
-         if (!this.hookedEntity.isEntityAlive()) {
+         if (!this.hookedEntity.isAlive()) {
             this.hookedEntity = null;
          } else if (!(this.hookedEntity instanceof Player)) {
             this.update(this.hookedEntity);

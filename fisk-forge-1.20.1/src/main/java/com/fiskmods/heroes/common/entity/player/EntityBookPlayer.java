@@ -21,9 +21,9 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
       this.width = 0.6F;
       this.height = 1.8F;
       this.yOffset = 0.0F;
-      this.capabilities.isFlying = true;
+      this.getAbilities.flying = true;
       this.rotationYawHead = 0.0F;
-      this.setDead();
+      this.discard();
    }
 
    @Override
@@ -36,9 +36,9 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
       return DisplayEntity.Type.BOOK_PREVIEW;
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.ticksExisted++;
-      DataVar.onUpdate(this);
+      DataVar.tick(this);
       if (this.wornSuit != null) {
          int max = this.wornSuit.maskToggleTicks;
          byte maskOpenTimer = Vars.MASK_OPEN_TIMER.get(this);

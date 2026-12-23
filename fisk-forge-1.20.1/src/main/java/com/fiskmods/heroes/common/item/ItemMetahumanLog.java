@@ -33,7 +33,7 @@ public class ItemMetahumanLog extends Item implements MessageItemTrigger.IItemDa
    }
 
    public static Book getBook(ItemStack stack) {
-      if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Book", 8)) {
+      if (stack.hasTagCompound() && stack.getTagCompound().contains("Book", 8)) {
          String key = stack.getTagCompound().getString("Book");
 
          for (Entry<String, BookContainer> e : BookHandler.INSTANCE.books.entrySet()) {
@@ -69,6 +69,6 @@ public class ItemMetahumanLog extends Item implements MessageItemTrigger.IItemDa
    }
 
    public static void clearCache(String domain) {
-      CACHE.entrySet().removeIf(e -> domain.equals(e.getKey().getResourceDomain()));
+      CACHE.entrySet().removeIf(e -> domain.equals(e.getKey().getNamespace()));
    }
 }

@@ -34,7 +34,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
 
    public EntityCactus(Level world) {
       super(world);
-      this.getNavigator().setCanSwim(true);
+      this.getNavigation().setCanSwim(true);
       this.tasks.addTask(1, new EntityAIAttackOnCollide(this, 1.0, true));
       this.tasks.addTask(2, new EntityAIMoveTowardsTarget(this, 0.9, 32.0F));
       this.tasks.addTask(4, new EntityAIMoveTowardsRestriction(this, 1.0));
@@ -46,24 +46,24 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       this.setCactusSize(1 + this.rand.nextInt(3));
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(16, 0);
       this.dataWatcher.addObject(17, (byte)0);
    }
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getEntityAttribute(Attributes.movementSpeed).setBaseValue(0.35);
-      this.getEntityAttribute(Attributes.knockbackResistance).setBaseValue(1.0);
+      this.getAttribute(Attributes.movementSpeed).setBaseValue(0.35);
+      this.getAttribute(Attributes.knockbackResistance).setBaseValue(1.0);
    }
 
    public boolean isEntityApplicable(Entity entity) {
       if (!(entity instanceof LivingEntity)) {
          return false;
-      } else if (entity instanceof EntityCactus || entity.isEntityInvulnerable()) {
+      } else if (entity instanceof EntityCactus || entity.isInvulnerableTo()) {
          return false;
-      } else if (entity instanceof Player && ((Player)entity).capabilities.isCreativeMode) {
+      } else if (entity instanceof Player && ((Player)entity).getAbilities.instabuild) {
          return false;
       } else {
          return Modifier.CACTUS_RECRUITMENT.test((LivingEntity)entity)
@@ -82,7 +82,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
 
    protected void collideWithEntity(Entity entity) {
       if (entity instanceof LivingEntity && this.isEntityApplicable(entity) && this.rand.nextInt(20) == 0) {
-         this.setAttackTarget((LivingEntity)entity);
+         this.setTarget((LivingEntity)entity);
       }
 
       super.collideWithEntity(entity);
@@ -108,29 +108,29 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       return Math.min(this.getCactusSize(), 3) * 2;
    }
 
-   public void onLivingUpdate() {
-      super.onLivingUpdate();
-      this.setSize(1.0F, this.getCactusSize());
-      if (!this.worldObj.isRemote) {
+   public void aiStep() {
+      super.aiStep();
+      this.refreshDimensions(1.0F, this.getCactusSize());
+      if (!this.level.isClientSide) {
          if (this.isWet() && this.getHealth() < this.getMaxHealth() && this.ticksExisted % Rule.TICKS_CACTUSHEALRATE.get() == 0) {
             this.heal(1.0F);
          }
 
-         for (LivingEntity entity : this.worldObj.selectEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().expand(0.3, 0.3, 0.3), this)) {
-            entity.attackEntityFrom(ModDamageSources.SPIKE.apply(this), this.getAttackStrength());
+         for (LivingEntity entity : this.level.selectEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().expand(0.3, 0.3, 0.3), this)) {
+            entity.hurt(ModDamageSources.SPIKE.apply(this), this.getAttackStrength());
          }
 
          if (this.getEntityToAttack() == null) {
-            if (++this.idlingTick > Rule.TICKS_CACTUSLIFESPAN.get() && !this.worldObj.isRemote) {
-               int x = Mth.floor_double(this.posX);
-               int y = Mth.floor_double(this.posY);
-               int z = Mth.floor_double(this.posZ);
-               if (Blocks.cactus.canBlockStay(this.worldObj, x, y, z)) {
+            if (++this.idlingTick > Rule.TICKS_CACTUSLIFESPAN.get() && !this.level.isClientSide) {
+               int x = Mth.floor(this.posX);
+               int y = Mth.floor(this.posY);
+               int z = Mth.floor(this.posZ);
+               if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
                   for (int i = 0; i < this.getCactusSize(); i++) {
-                     this.worldObj.setBlock(x, y + i, z, Blocks.cactus);
+                     this.level.setBlock(x, y + i, z, Blocks.cactus);
                   }
 
-                  this.setDead();
+                  this.discard();
                } else {
                   this.setHealth(0.0F);
                }
@@ -141,14 +141,14 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       }
 
       if (this.motionX * this.motionX + this.motionZ * this.motionZ > 2.5E-7 && this.rand.nextInt(5) == 0) {
-         int i = Mth.floor_double(this.posX);
-         int j = Mth.floor_double(this.posY - 0.2 - this.yOffset);
-         int k = Mth.floor_double(this.posZ);
-         Block block = this.worldObj.getBlock(i, j, k);
-         if (block.getMaterial() != Material.air) {
-            this.worldObj
+         int i = Mth.floor(this.posX);
+         int j = Mth.floor(this.posY - 0.2 - this.yOffset);
+         int k = Mth.floor(this.posZ);
+         Block block = this.level.getBlockState(i, j, k);
+         if (block.defaultBlockState() != Material.air) {
+            this.level
                .spawnParticle(
-                  "blockcrack_" + Block.getIdFromBlock(block) + "_" + this.worldObj.getBlockMetadata(i, j, k),
+                  "blockcrack_" + Block.getIdFromBlock(block) + "_" + this.level.getBlockMetadata(i, j, k),
                   this.posX + (this.rand.nextFloat() - 0.5) * this.width,
                   this.boundingBox.minY + 0.1,
                   this.posZ + (this.rand.nextFloat() - 0.5) * this.width,
@@ -160,18 +160,18 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbttagcompound) {
-      super.writeEntityToNBT(nbttagcompound);
-      nbttagcompound.setInteger("Size", this.getCactusSize());
-      nbttagcompound.setBoolean("Donator", this.isDonatorSummoned());
-      nbttagcompound.setInteger("Idle", this.idlingTick);
+   public void addAdditionalSaveData(CompoundTag nbttagcompound) {
+      super.addAdditionalSaveData(nbttagcompound);
+      nbttagcompound.putInt("Size", this.getCactusSize());
+      nbttagcompound.putBoolean("Donator", this.isDonatorSummoned());
+      nbttagcompound.putInt("Idle", this.idlingTick);
    }
 
-   public void readEntityFromNBT(CompoundTag nbttagcompound) {
-      super.readEntityFromNBT(nbttagcompound);
-      this.setCactusSize(nbttagcompound.getInteger("Size"));
+   public void readAdditionalSaveData(CompoundTag nbttagcompound) {
+      super.readAdditionalSaveData(nbttagcompound);
+      this.setCactusSize(nbttagcompound.getInt("Size"));
       this.setDonatorSummoned(nbttagcompound.getBoolean("Donator"));
-      this.idlingTick = nbttagcompound.getInteger("Idle");
+      this.idlingTick = nbttagcompound.getInt("Idle");
    }
 
    protected String getLivingSound() {
@@ -198,21 +198,21 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
       }
    }
 
-   public void setDead() {
+   public void discard() {
       int i = this.getCactusSize();
-      if (!this.worldObj.isRemote && i > 1 && this.getHealth() <= 0.0F) {
+      if (!this.level.isClientSide && i > 1 && this.getHealth() <= 0.0F) {
          for (int j = 0; j < Math.min(i, 3); j++) {
             float f = j % 2 - 0.5F;
             float f1 = j / 2 - 0.5F;
-            EntityCactus entity = new EntityCactus(this.worldObj);
+            EntityCactus entity = new EntityCactus(this.level);
             entity.setCactusSize(1);
             entity.setDonatorSummoned(this.isDonatorSummoned());
-            entity.setLocationAndAngles(this.posX + f, this.posY + 0.5, this.posZ + f1, this.rand.nextFloat() * 360.0F, 0.0F);
-            this.worldObj.spawnEntityInWorld(entity);
+            entity.moveTo(this.posX + f, this.posY + 0.5, this.posZ + f1, this.rand.nextFloat() * 360.0F, 0.0F);
+            this.level.addFreshEntity(entity);
          }
       }
 
-      super.setDead();
+      super.discard();
    }
 
    public boolean getCanSpawnHere() {
@@ -225,9 +225,9 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
 
    public void setCactusSize(int size) {
       this.dataWatcher.updateObject(16, size);
-      this.setSize(1.0F, size);
-      this.setPosition(this.posX, this.posY, this.posZ);
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(Math.min(size, 3) * 5);
+      this.refreshDimensions(1.0F, size);
+      this.setPos(this.posX, this.posY, this.posZ);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(Math.min(size, 3) * 5);
       this.setHealth(this.getMaxHealth());
       this.experienceValue = Math.min(size, 3);
    }

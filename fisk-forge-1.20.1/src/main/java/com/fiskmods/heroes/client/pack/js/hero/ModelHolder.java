@@ -125,7 +125,7 @@ public class ModelHolder extends ResourceHolder<ITblModel> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = JsonModel.read(manager, new ResourceLocation(this.key));
       if (this.value != null) {
          this.model = this.value.create();

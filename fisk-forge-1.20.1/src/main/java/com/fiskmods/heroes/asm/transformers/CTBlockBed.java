@@ -10,10 +10,10 @@ public class CTBlockBed extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.block.BlockBed");
-      this.addMethod(this.getCollisionBoundingBoxFromPool());
+      this.addMethod(this.getCollisionShape());
    }
 
-   private MethodNode getCollisionBoundingBoxFromPool() {
+   private MethodNode getCollisionShape() {
       String varBed = map("ajh", "net/minecraft/block/BlockBed");
       MethodNode mn = new MethodNode(1, map("a", "getCollisionBoundingBoxFromPool"), "(L" + varWorld + ";III)L" + varAABB + ";", null, null);
       mn.visitCode();

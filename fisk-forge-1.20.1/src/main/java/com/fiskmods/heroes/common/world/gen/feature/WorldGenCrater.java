@@ -6,8 +6,8 @@ import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenBase;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenCrater extends Feature {
    private Block blockToGenerate;
@@ -20,7 +20,7 @@ public class WorldGenCrater extends Feature {
       x -= 8;
       z -= 8;
 
-      while (y > 5 && world.isAirBlock(x, y, z)) {
+      while (y > 5 && world.isEmptyBlock(x, y, z)) {
          y--;
       }
 
@@ -68,12 +68,12 @@ public class WorldGenCrater extends Feature {
                         || j1 > 0 && aboolean[(var35 * 16 + j2) * 8 + j1 - 1]
                   );
                if (flag) {
-                  Material material = world.getBlock(x + var35, y + j1, z + j2).getMaterial();
+                  Material material = world.getBlockState(x + var35, y + j1, z + j2).defaultBlockState();
                   if (j1 >= 4 && material.isLiquid()) {
                      return false;
                   }
 
-                  if (j1 < 4 && !material.isSolid() && world.getBlock(x + var35, y + j1, z + j2) != this.blockToGenerate) {
+                  if (j1 < 4 && !material.isSolid() && world.getBlockState(x + var35, y + j1, z + j2) != this.blockToGenerate) {
                      return false;
                   }
                }
@@ -95,9 +95,9 @@ public class WorldGenCrater extends Feature {
          for (int j2 = 0; j2 < 16; j2++) {
             for (int j1 = 4; j1 < 8; j1++) {
                if (aboolean[(var37 * 16 + j2) * 8 + j1]
-                  && world.getBlock(x + var37, y + j1 - 1, z + j2) == Blocks.dirt
+                  && world.getBlockState(x + var37, y + j1 - 1, z + j2) == Blocks.dirt
                   && world.getSavedLightValue(EnumSkyBlock.Sky, x + var37, y + j1, z + j2) > 0) {
-                  Biome biomegenbase = world.getBiomeGenForCoords(x + var37, z + j2);
+                  Biome biomegenbase = world.getBiome(x + var37, z + j2);
                   if (biomegenbase.topBlock == Blocks.mycelium) {
                      world.setBlock(x + var37, y + j1 - 1, z + j2, Blocks.mycelium, 0, 2);
                   } else {
@@ -108,7 +108,7 @@ public class WorldGenCrater extends Feature {
          }
       }
 
-      if (this.blockToGenerate.getMaterial() == Material.lava) {
+      if (this.blockToGenerate.defaultBlockState() == Material.lava) {
          for (int var38 = 0; var38 < 16; var38++) {
             for (int j2 = 0; j2 < 16; j2++) {
                for (int j1 = 0; j1 < 8; j1++) {
@@ -121,7 +121,7 @@ public class WorldGenCrater extends Feature {
                            || j1 < 7 && aboolean[(var38 * 16 + j2) * 8 + j1 + 1]
                            || j1 > 0 && aboolean[(var38 * 16 + j2) * 8 + j1 - 1]
                      );
-                  if (flag && (j1 < 4 || rand.nextInt(2) != 0) && world.getBlock(x + var38, y + j1, z + j2).getMaterial().isSolid()) {
+                  if (flag && (j1 < 4 || rand.nextInt(2) != 0) && world.getBlockState(x + var38, y + j1, z + j2).defaultBlockState().isSolid()) {
                      world.setBlock(x + var38, y + j1, z + j2, Blocks.stone, 0, 2);
                   }
                }
@@ -129,7 +129,7 @@ public class WorldGenCrater extends Feature {
          }
       }
 
-      if (this.blockToGenerate.getMaterial() == Material.water) {
+      if (this.blockToGenerate.defaultBlockState() == Material.water) {
          for (int var39 = 0; var39 < 16; var39++) {
             for (int j2 = 0; j2 < 16; j2++) {
                byte b0 = 4;

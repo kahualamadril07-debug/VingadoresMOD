@@ -92,7 +92,7 @@ public class TextureHelper {
       return copy;
    }
 
-   public static BufferedImage readImage(IResourceManager manager, ResourceLocation location) throws IOException {
+   public static BufferedImage readImage(ResourceManager manager, ResourceLocation location) throws IOException {
       try (InputStream stream = manager.getResource(location).getInputStream()) {
          return ImageIO.read(stream);
       }

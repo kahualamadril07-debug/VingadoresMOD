@@ -59,13 +59,13 @@ public class KeyPressTentacles extends KeyPressBase {
                for (int i = 0; i < tentacles.positions.length; i++) {
                   entities.add(
                      new EntityTentacle(
-                        sender.worldObj, sender, e, tentacles.positions[i], i, climbing, jabProfile, strike.getProfile(), chargeTime, range, grief
+                        sender.level, sender, e, tentacles.positions[i], i, climbing, jabProfile, strike.getProfile(), chargeTime, range, grief
                      )
                   );
                }
 
-               entities.forEach(sender.worldObj::spawnEntityInWorld);
-               Vars.TENTACLES.set(sender, entities.stream().<Integer>map(Entity::getEntityId).collect(Collectors.toList())).sync();
+               entities.forEach(sender.level::addFreshEntity);
+               Vars.TENTACLES.set(sender, entities.stream().<Integer>map(Entity::getId).collect(Collectors.toList())).sync();
                Vars.TENTACLES_RETRACTING.set(sender, false).sync();
             } else {
                Vars.TENTACLES_RETRACTING.set(sender, true).sync();

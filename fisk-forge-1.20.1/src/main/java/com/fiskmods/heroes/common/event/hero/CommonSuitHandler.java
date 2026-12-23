@@ -36,8 +36,8 @@ import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -63,7 +63,7 @@ public enum CommonSuitHandler {
       if (phase == Phase.END) {
          SHEntityData data = SHEntityData.getData(entity);
          Hero hero = iter != null ? iter.hero : null;
-         ItemStack heldItem = entity.getHeldItem();
+         ItemStack heldItem = entity.getMainHandItem();
          short shieldCooldown = Vars.SHIELD_COOLDOWN.get(entity);
          if (shieldCooldown > 0) {
             Vars.SHIELD_COOLDOWN.set(entity, --shieldCooldown);
@@ -103,7 +103,7 @@ public enum CommonSuitHandler {
             double h = entity.height / scale * defScale;
             w = (w - entity.width) / 2.0;
             AABB aabb = entity.boundingBox.copy().expand(w, 0.0, w).addCoord(0.0, Math.max(h - entity.height, 0.0), 0.0);
-            if (WorldHelper.getCollidingBoundingBoxes(entity, aabb).isEmpty()) {
+            if (WorldHelper.getCollisions(entity, aabb).isEmpty()) {
                scale = defScale;
                Vars.SCALE.set(entity, defScale);
             } else {
@@ -140,14 +140,14 @@ public enum CommonSuitHandler {
                boolean aiming = Vars.AIMING.get(entity);
                float f = Vars.AIMING_TIMER.get(entity);
                Vars.AIMING_TIMER.set(entity, f + ((aiming ? 1 : 0) - f) / (aiming ? 3.0F : 4.0F));
-            } else if (!FTHelper.isFiskTagActive(entity.worldObj) || hero != null && hero.getFuncBoolean(entity, "canAim", false)) {
+            } else if (!FTHelper.isFiskTagActive(entity.level) || hero != null && hero.getFuncBoolean(entity, "canAim", false)) {
                SHHelper.incr(Vars.AIMING_TIMER, entity, 4.0F, Vars.AIMING.get(entity));
             } else {
                Vars.AIMING_TIMER.set(entity, 0.0F);
                Vars.AIMING_TIMER.getPrevData().set(entity, 0.0F);
             }
 
-            hero.onUpdate(entity, phase);
+            hero.tick(entity, phase);
          }
 
          SpeedsterHelper.updateEntity(entity, iter);
@@ -156,7 +156,7 @@ public enum CommonSuitHandler {
             if (data.prevHero != null) {
                data.prevHero.onRemoved(entity);
                DataVar.onRemoveSuit(entity);
-            } else if (!entity.worldObj.isRemote) {
+            } else if (!entity.level.isClientSide) {
                SHNetworkManager.wrapper.sendToDimension(new MessageOnGround(entity), entity.dimension);
             }
 
@@ -167,17 +167,17 @@ public enum CommonSuitHandler {
             entity.setHealth(entity.getMaxHealth());
          }
       } else {
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             SHAttributes.applyModifiers(entity);
          }
 
          if (iter != null) {
-            iter.hero.onUpdate(entity, phase);
+            iter.hero.tick(entity, phase);
          }
 
          boolean onGround = Vars.PREV_ON_GROUND.get(entity);
          Vars.PREV_ON_GROUND.set(entity, entity.onGround);
-         if (!entity.worldObj.isRemote && onGround != entity.onGround && iter != null) {
+         if (!entity.level.isClientSide && onGround != entity.onGround && iter != null) {
             SHNetworkManager.wrapper.sendToDimension(new MessageOnGround(entity), entity.dimension);
          }
       }
@@ -249,7 +249,7 @@ public enum CommonSuitHandler {
                   }
                }
 
-               for (Entity entity : attacker.worldObj.loadedEntityList) {
+               for (Entity entity : attacker.level.loadedEntityList) {
                   if (entity instanceof EntityGrapplingHook) {
                      EntityGrapplingHook hook = (EntityGrapplingHook)entity;
                      if (hook.hookedEntity == target && hook.getShooter() == attacker) {
@@ -266,10 +266,10 @@ public enum CommonSuitHandler {
             event.ammount = heroA.damageDealt(attacker, target, event.source, event.ammount, originalAmount);
             if (flag) {
                if (knockback != 0.0F) {
-                  target.addVelocity(
-                     -Mth.sin(attacker.rotationYaw * (float) Math.PI / 180.0F) * knockback * 0.5,
+                  target.push(
+                     -Mth.sin(attacker.yRot * (float) Math.PI / 180.0F) * knockback * 0.5,
                      0.0,
-                     Mth.cos(attacker.rotationYaw * (float) Math.PI / 180.0F) * knockback * 0.5
+                     Mth.cos(attacker.yRot * (float) Math.PI / 180.0F) * knockback * 0.5
                   );
                }
 
@@ -286,7 +286,7 @@ public enum CommonSuitHandler {
                   event.ammount *= 1.5F;
                }
 
-               if (!attacker.worldObj.isRemote) {
+               if (!attacker.level.isClientSide) {
                   heroA.dispatchSoundAtEntity(attacker, SoundTrigger.PUNCH);
                }
             }
@@ -298,7 +298,7 @@ public enum CommonSuitHandler {
          float mult = SHHelper.getDamageMult(target, event.source);
          if (heroT != null) {
             event.ammount = heroT.damageTaken(target, attacker, event.source, event.ammount, originalAmount);
-            if (!target.worldObj.isRemote) {
+            if (!target.level.isClientSide) {
                heroT.dispatchSoundAtEntity(target, SoundTrigger.HURT);
             }
          }
@@ -330,9 +330,9 @@ public enum CommonSuitHandler {
             ModifierEntry e;
             if (entity.isSprinting() && (e = iter.hero.getEnabledModifier(entity, Modifier.LEAPING)) != null) {
                Leaping leaping = e.get(PowerProperty.LEAP_AMOUNT);
-               entity.moveFlying(entity.moveStrafing, entity.moveForward, leaping.getForward() * scale);
+               entity.moveFlying(entity.xxa, entity.zza, leaping.getForward() * scale);
                entity.motionY = entity.motionY + leaping.getUp() * scale;
-               if (!entity.worldObj.isRemote) {
+               if (!entity.level.isClientSide) {
                   e.dispatchSoundAtEntity(entity, SoundTrigger.LEAP);
                }
             }
@@ -347,14 +347,14 @@ public enum CommonSuitHandler {
             Entity ent;
             if (id <= -1
                || !(Vars.WEB_SWINGING_TIMER.get(entity) > 0.0F)
-               || !((ent = entity.worldObj.getEntityByID(id)) instanceof EntityWebRope)
+               || !((ent = entity.level.getEntityByID(id)) instanceof EntityWebRope)
                || ((EntityWebRope)ent).isDetached()) {
                entry = new AnimationEntry(Animation.SWING_LEAP, 17, new AnimationEntry(Animation.SWING_DIVE, 5));
                Vars.PLAYER_ANIMATION.get(entity).add(entry);
             }
 
             DataVar.DataResult res = Vars.TICKS_SINCE_SWINGING.set(entity, (short)5);
-            if (!entity.worldObj.isRemote) {
+            if (!entity.level.isClientSide) {
                if (entry != null) {
                   if (entry.anim.behavior.persist) {
                      SHNetworkManager.wrapper.sendToDimension(new MessagePlayAnimation(entity, entry), entity.dimension);
@@ -371,7 +371,7 @@ public enum CommonSuitHandler {
             }
          }
 
-         if (iter != null && !entity.worldObj.isRemote) {
+         if (iter != null && !entity.level.isClientSide) {
             iter.hero.dispatchSoundAtEntity(entity, SoundTrigger.JUMP);
          }
       }
@@ -393,7 +393,7 @@ public enum CommonSuitHandler {
             event.distance /= scale;
          }
 
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             if (event.distance > 0.0F && entity instanceof Player && hero == Heroes.deadpool_xmen) {
                Vars.SUPERHERO_LANDING.set(entity, true);
             }

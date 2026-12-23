@@ -35,17 +35,17 @@ public class SpodermenObject extends LivingLevelObject {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.prevPosX = this.posX;
-         this.prevPosY = this.posY;
+         this.xo = this.posX;
+         this.yo = this.posY;
       } else {
-         super.onUpdate();
+         super.tick();
       }
    }
 
    @Override
-   public void onLivingUpdate() {
+   public void aiStep() {
    }
 
    public void unmask() {

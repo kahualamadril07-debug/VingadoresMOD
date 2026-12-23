@@ -20,9 +20,9 @@ public class EntitySHFlameFX extends EntityFX {
       this.particleMaxAge = (int)(8.0 / (Math.random() * 0.8 + 0.2)) + 4;
       this.noClip = false;
       this.setParticleTextureIndex(48);
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float f, float f1, float f2, float f3, float f4) {
@@ -44,15 +44,15 @@ public class EntitySHFlameFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (this.particleAge++ >= this.particleMaxAge) {
-         this.setDead();
+         this.discard();
       }
 
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.move(this.motionX, this.motionY, this.motionZ);
       this.motionX *= 0.96F;
       this.motionY *= 0.96F;
       this.motionZ *= 0.96F;

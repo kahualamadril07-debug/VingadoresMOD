@@ -53,12 +53,12 @@ public class MapGenMoonCrater extends MapGenBase {
             && startZ >= centerZ - 16.0 - width * 2.0
             && startX <= centerX + 16.0 + width * 2.0
             && startZ <= centerZ + 16.0 + width * 2.0) {
-            int minX = Math.max(Mth.floor_double(startX - width) - chunkX * 16 - 1, 0);
-            int maxX = Math.min(Mth.floor_double(startX + width) - chunkX * 16 + 1, 16);
-            int minY = Math.max(Mth.floor_double(startY - height) - 1, 1);
-            int maxY = Math.min(Mth.floor_double(startY + height) + 1, 248);
-            int minZ = Math.max(Mth.floor_double(startZ - width) - chunkZ * 16 - 1, 0);
-            int maxZ = Math.min(Mth.floor_double(startZ + width) - chunkZ * 16 + 1, 16);
+            int minX = Math.max(Mth.floor(startX - width) - chunkX * 16 - 1, 0);
+            int maxX = Math.min(Mth.floor(startX + width) - chunkX * 16 + 1, 16);
+            int minY = Math.max(Mth.floor(startY - height) - 1, 1);
+            int maxY = Math.min(Mth.floor(startY + height) + 1, 248);
+            int minZ = Math.max(Mth.floor(startZ - width) - chunkZ * 16 - 1, 0);
+            int maxZ = Math.min(Mth.floor(startZ + width) - chunkZ * 16 + 1, 16);
 
             for (int x = minX; x < maxX; x++) {
                double dx = (x + chunkX * 16 + 0.5 - startX) / width;

@@ -44,19 +44,19 @@ public class BeamRendererLaser implements IBeamRenderer {
       float partialTicks
    ) {
       Tessellator tessellator = Tessellator.instance;
-      float t = Mth.floor_float(time * 0.1F) - time * 0.2F;
+      float t = Mth.floor(time * 0.1F) - time * 0.2F;
       float alpha = 1.0F;
       float bScale = 1.0F;
       int layers = 6 + MC.gameSettings.ambientOcclusion * 10;
       GL11.glPushMatrix();
-      GL11.glTranslated(src.xCoord, src.yCoord, src.zCoord);
+      GL11.glTranslated(src.x, src.y, src.z);
       SHRenderHelper.faceVec(src, dst);
       if (this.spin != 0.0F) {
          GL11.glRotatef(time * this.spin, 0.0F, 0.0F, 1.0F);
       }
 
       if (this.bloom != null) {
-         layers = Math.max(Mth.floor_double(layers * this.bloom.getQuality()), 2);
+         layers = Math.max(Mth.floor(layers * this.bloom.getQuality()), 2);
          alpha = 1.0F / layers * this.bloom.getStrength();
          if (this.bloom.scaleToSize()) {
             bScale = Math.min(width, height);
@@ -90,7 +90,7 @@ public class BeamRendererLaser implements IBeamRenderer {
          float maxV = (float)(length / Math.min(w, h) / 2.0) + minV;
          tessellator.startDrawingQuads();
          if (layer < layers && this.pulse != null) {
-            float segments = Mth.ceiling_double_int(length / Math.max(this.pulse.getLength(), 0.5) * 2.0);
+            float segments = Mth.ceil(length / Math.max(this.pulse.getLength(), 0.5) * 2.0);
             Function<Integer, Double> func = seg -> this.get(seg, segments, scale, length, time) * FiskMath.lerp(scale0, scale1, seg.intValue() / segments);
 
             for (int seg = 0; seg < segments; seg++) {
@@ -104,39 +104,39 @@ public class BeamRendererLaser implements IBeamRenderer {
                double h1 = h * d1;
                float alpha0 = alpha * FiskMath.lerp(opacity0, opacity1, seg / segments);
                float alpha1 = alpha * FiskMath.lerp(opacity0, opacity1, (seg + 1.0F) / segments);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                tessellator.addVertexWithUV(w0, h0, l0, 1.0, minV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha1);
                tessellator.addVertexWithUV(w1, h1, l1, 1.0, maxV);
                tessellator.addVertexWithUV(-w1, h1, l1, 0.0, maxV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                tessellator.addVertexWithUV(-w0, h0, l0, 0.0, minV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha1);
                tessellator.addVertexWithUV(-w1, -h1, l1, 0.0, maxV);
                tessellator.addVertexWithUV(w1, -h1, l1, 1.0, maxV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                tessellator.addVertexWithUV(w0, -h0, l0, 1.0, minV);
                tessellator.addVertexWithUV(-w0, -h0, l0, 0.0, minV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha1);
                tessellator.addVertexWithUV(-w1, h1, l1, 1.0, maxV);
                tessellator.addVertexWithUV(-w1, -h1, l1, 0.0, maxV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                tessellator.addVertexWithUV(-w0, -h0, l0, 0.0, minV);
                tessellator.addVertexWithUV(-w0, h0, l0, 1.0, minV);
                tessellator.addVertexWithUV(w0, -h0, l0, 0.0, minV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha1);
                tessellator.addVertexWithUV(w1, -h1, l1, 0.0, maxV);
                tessellator.addVertexWithUV(w1, h1, l1, 1.0, maxV);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                tessellator.addVertexWithUV(w0, h0, l0, 1.0, minV);
                if (seg == 0) {
-                  tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha0);
+                  tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha0);
                   tessellator.addVertexWithUV(w0, -h0, 0.0, 0.0, 0.0);
                   tessellator.addVertexWithUV(w0, h0, 0.0, 0.0, 0.0);
                   tessellator.addVertexWithUV(-w0, h0, 0.0, 0.0, 0.0);
                   tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, 0.0);
                } else if (seg == segments - 1.0F) {
-                  tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha1);
+                  tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha1);
                   tessellator.addVertexWithUV(-w1, h1, length, 0.0, 0.0);
                   tessellator.addVertexWithUV(w1, h1, length, 0.0, 0.0);
                   tessellator.addVertexWithUV(w1, -h1, length, 0.0, 0.0);
@@ -152,73 +152,73 @@ public class BeamRendererLaser implements IBeamRenderer {
             double w1 = w * scale1;
             double h0 = h * scale0;
             double h1 = h * scale1;
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(-w1, h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(w1, h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(w1, -h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, 0.0);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(w0, h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, 0.0);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, h0, 0.0, 1.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(w1, h1, length, 1.0, maxV);
             tessellator.addVertexWithUV(-w1, h1, length, 0.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 0.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, maxV);
             tessellator.addVertexWithUV(w1, -h1, length, 1.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 1.0, minV);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(-w1, h1, length, 1.0, maxV);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, minV);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 1.0, minV);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 0.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(w1, -h1, length, 0.0, maxV);
             tessellator.addVertexWithUV(w1, h1, length, 1.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, h0, 0.0, 1.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(w1, -h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(w1, h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(-w1, h1, length, 0.0, 0.0);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, 0.0);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(w0, h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 0.0, 0.0);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, 0.0);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(-w1, h1, length, 0.0, maxV);
             tessellator.addVertexWithUV(w1, h1, length, 1.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, h0, 0.0, 1.0, minV);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 0.0, minV);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 1.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(w1, -h1, length, 1.0, maxV);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, minV);
             tessellator.addVertexWithUV(-w0, -h0, 0.0, 0.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(-w1, -h1, length, 0.0, maxV);
             tessellator.addVertexWithUV(-w1, h1, length, 1.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(-w0, h0, 0.0, 1.0, minV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity1);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity1);
             tessellator.addVertexWithUV(w1, h1, length, 1.0, maxV);
             tessellator.addVertexWithUV(w1, -h1, length, 0.0, maxV);
-            tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, alpha * opacity0);
+            tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, alpha * opacity0);
             tessellator.addVertexWithUV(w0, -h0, 0.0, 0.0, minV);
             tessellator.addVertexWithUV(w0, h0, 0.0, 1.0, minV);
          }

@@ -32,7 +32,7 @@ public class EntityPulseArrow extends EntityTrickArrow {
    protected void spawnTrailingParticles() {
       if (this.rand.nextFloat() < 0.5) {
          float f = 0.05F;
-         this.worldObj
+         this.level
             .spawnParticle(
                this.getParticleName(),
                this.posX + (this.rand.nextDouble() * 2.0 - 1.0) * f,
@@ -52,11 +52,11 @@ public class EntityPulseArrow extends EntityTrickArrow {
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
       super.onImpactBlock(mop);
-      if (!this.worldObj.isRemote) {
-         Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
-         SHMapData.get(this.worldObj).power(this.worldObj, mop.blockX, mop.blockY, mop.blockZ, mop.sideHit);
-         this.worldObj.notifyBlockOfNeighborChange(mop.blockX, mop.blockY, mop.blockZ, block);
-         this.worldObj.markAndNotifyBlock(mop.blockX, mop.blockY, mop.blockZ, null, block, block, 3);
+      if (!this.level.isClientSide) {
+         Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
+         SHMapData.get(this.level).power(this.level, mop.blockX, mop.blockY, mop.blockZ, mop.sideHit);
+         this.level.notifyBlockOfNeighborChange(mop.blockX, mop.blockY, mop.blockZ, block);
+         this.level.markAndNotifyBlock(mop.blockX, mop.blockY, mop.blockZ, null, block, block, 3);
       }
    }
 }

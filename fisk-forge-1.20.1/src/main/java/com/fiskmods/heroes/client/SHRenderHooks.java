@@ -141,22 +141,22 @@ public class SHRenderHooks {
          float yaw = SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw);
          float progress = SHRenderHelper.interpolate(offhandRender.getEquippedProgressSH(), offhandRender.getPrevEquippedProgressSH());
          int brightness = mc.theWorld
-            .getLightBrightnessForSkyBlocks(
-               Mth.floor_double(player.posX), Mth.floor_double(player.posY), Mth.floor_double(player.posZ), 0
+            .getBrightness(
+               Mth.floor(player.posX), Mth.floor(player.posY), Mth.floor(player.posZ), 0
             );
          GL11.glPushMatrix();
-         GL11.glRotatef(SHRenderHelper.interpolate(player.rotationPitch, player.prevRotationPitch), 1.0F, 0.0F, 0.0F);
-         GL11.glRotatef(SHRenderHelper.interpolate(player.rotationYaw, player.prevRotationYaw), 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef(SHRenderHelper.interpolate(player.xRot, player.xRotO), 1.0F, 0.0F, 0.0F);
+         GL11.glRotatef(SHRenderHelper.interpolate(player.yRot, player.yRotO), 0.0F, 1.0F, 0.0F);
          RenderHelper.enableStandardItemLighting();
          GL11.glPopMatrix();
          OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, brightness % 65536, brightness / 65536);
          if (stack != null) {
             float f = getSwingProgress(player, partialTicks);
-            float f1 = Mth.sin(Mth.sqrt_float(f) * (float) Math.PI);
+            float f1 = Mth.sin(Mth.sqrt(f) * (float) Math.PI);
             float f2 = 0.8F;
             float f3 = Mth.sin(f * (float) Math.PI);
             GL11.glPushMatrix();
-            GL11.glTranslatef(f1 * 0.4F, Mth.sin(Mth.sqrt_float(f) * (float) Math.PI * 2.0F) * 0.2F, -f3 * 0.2F);
+            GL11.glTranslatef(f1 * 0.4F, Mth.sin(Mth.sqrt(f) * (float) Math.PI * 2.0F) * 0.2F, -f3 * 0.2F);
             GL11.glTranslatef(-0.7F * f2, -0.65F * f2 - (1.0F - progress) * 0.6F, -0.9F * f2);
             GL11.glRotatef(-45.0F, 0.0F, 1.0F, 0.0F);
             GL11.glEnable(32826);
@@ -180,7 +180,7 @@ public class SHRenderHooks {
    }
 
    public static void renderItemIn3rdPerson(Player player, ModelBiped model, float partialTicks) {
-      ItemStack stack = player.getHeldItem();
+      ItemStack stack = player.getMainHandItem();
       if (IDualItem.test(stack)) {
          if (DisplayEntity.isInanimate(player)) {
             model.bipedLeftArm.rotationPointY = 2.0F;
@@ -289,7 +289,7 @@ public class SHRenderHooks {
       if (stack != null) {
          Font font = stack.getItem().getFontRenderer(stack);
          if (font == null) {
-            font = mc.fontRendererObj;
+            font = mc.font;
          }
 
          renderItem.renderItemAndEffectIntoGUI(font, mc.getTextureManager(), stack, x, y);
@@ -409,10 +409,10 @@ public class SHRenderHooks {
             if (lineWidth > 0.0F) {
                GL11.glLineWidth(lineWidth);
                tessellator.startDrawing(3);
-               tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alphaStart);
-               tessellator.addVertex(start.xCoord, start.yCoord, start.zCoord);
-               tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alphaEnd);
-               tessellator.addVertex(end.xCoord, end.yCoord, end.zCoord);
+               tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alphaStart);
+               tessellator.addVertex(start.x, start.y, start.z);
+               tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alphaEnd);
+               tessellator.addVertex(end.x, end.y, end.z);
                tessellator.draw();
             }
 
@@ -420,20 +420,20 @@ public class SHRenderHooks {
                GL11.glLineWidth(innerLineWidth);
                tessellator.startDrawing(3);
                tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, Math.max(alphaStart - 0.2F, 0.0F));
-               tessellator.addVertex(start.xCoord, start.yCoord, start.zCoord);
+               tessellator.addVertex(start.x, start.y, start.z);
                tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, Math.max(alphaEnd - 0.2F, 0.0F));
-               tessellator.addVertex(end.xCoord, end.yCoord, end.zCoord);
+               tessellator.addVertex(end.x, end.y, end.z);
                tessellator.draw();
             }
 
             GL11.glLineWidth(prevWidth);
          } else {
-            float[] afloat = new float[]{(float)color.xCoord, (float)color.yCoord, (float)color.zCoord};
+            float[] afloat = new float[]{(float)color.x, (float)color.y, (float)color.z};
             double length = start.distanceTo(end);
             int ao = mc.gameSettings.ambientOcclusion;
             int layers = 6 + ao * 3;
             GL11.glPushMatrix();
-            GL11.glTranslated(start.xCoord, start.yCoord, start.zCoord);
+            GL11.glTranslated(start.x, start.y, start.z);
             SHRenderHelper.faceVec(start, end);
 
             for (int layer = 0; layer <= layers; layer++) {
@@ -501,7 +501,7 @@ public class SHRenderHooks {
       Tessellator tessellator = Tessellator.instance;
       bounds /= 16.0F;
       GL11.glPushMatrix();
-      GL11.glTranslated(-src.xCoord, -src.yCoord, -src.zCoord);
+      GL11.glTranslated(-src.x, -src.y, -src.z);
       SHRenderHelper.faceVec(dst, src);
       GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
       double length = src.distanceTo(dst);
@@ -512,16 +512,16 @@ public class SHRenderHooks {
          dst = Vec3.createVectorHelper(0.0, (i + 1) * length / segments, 0.0);
          if (i < segments - 1) {
             float angle = (float)Math.toRadians(90.0 * intensity) * (1.0F - f);
-            dst.rotateAroundX(rand.next() * angle);
-            dst.rotateAroundY(rand.next() * angle);
+            dst.xRot(rand.next() * angle);
+            dst.yRot(rand.next() * angle);
             dst.rotateAroundZ(rand.next() * angle);
          } else {
             dst = Vec3.createVectorHelper(0.0, length, 0.0);
          }
 
-         dst.xCoord = Mth.clamp_double(dst.xCoord, -bounds, bounds);
-         dst.zCoord = Mth.clamp_double(dst.zCoord, -bounds, bounds);
-         dst.yCoord = Mth.clamp_double(dst.yCoord, 0.0, length);
+         dst.x = Mth.clamp_double(dst.x, -bounds, bounds);
+         dst.z = Mth.clamp_double(dst.z, -bounds, bounds);
+         dst.y = Mth.clamp_double(dst.y, 0.0, length);
          drawLightningLine(src, dst, width, innerWidth, color, 1.0F, alpha, alpha, true);
          src = dst;
       }
@@ -632,7 +632,7 @@ public class SHRenderHooks {
       GL11.glEnable(3008);
       GL11.glEnable(3553);
       float f = (float)(System.currentTimeMillis() / 1600.0 % 1.0);
-      float w = Mth.clamp_float(Math.min(width, height) / 6.0F, 1.0F, 8.0F);
+      float w = Mth.clamp(Math.min(width, height) / 6.0F, 1.0F, 8.0F);
       float s = w * 1.5F;
       float x1 = x + width / 2.0F;
       float y1 = y + height / 2.0F;
@@ -640,8 +640,8 @@ public class SHRenderHooks {
 
       for (int i = 0; i < 2; f = (f + 2.0F) % 4.0F) {
          drawUntexturedRect(
-            x1 - (w + s) / 2.0F + s * FiskMath.curve(Math.min(f, 1.0F) - Mth.clamp_float(f - 2.0F, 0.0F, 1.0F)),
-            y1 - (w + s) / 2.0F + s * FiskMath.curve(Mth.clamp_float(f - 1.0F, 0.0F, 1.0F) - Mth.clamp_float(f - 3.0F, 0.0F, 1.0F)),
+            x1 - (w + s) / 2.0F + s * FiskMath.curve(Math.min(f, 1.0F) - Mth.clamp(f - 2.0F, 0.0F, 1.0F)),
+            y1 - (w + s) / 2.0F + s * FiskMath.curve(Mth.clamp(f - 1.0F, 0.0F, 1.0F) - Mth.clamp(f - 3.0F, 0.0F, 1.0F)),
             w,
             w,
             zLevel,
@@ -652,11 +652,11 @@ public class SHRenderHooks {
    }
 
    public static void drawOutlinedString(String text, int x, int y, int color, int outlineColor) {
-      mc.fontRendererObj.drawString(text, x + 1, y, outlineColor);
-      mc.fontRendererObj.drawString(text, x - 1, y, outlineColor);
-      mc.fontRendererObj.drawString(text, x, y + 1, outlineColor);
-      mc.fontRendererObj.drawString(text, x, y - 1, outlineColor);
-      mc.fontRendererObj.drawString(text, x, y, color);
+      mc.font.drawString(text, x + 1, y, outlineColor);
+      mc.font.drawString(text, x - 1, y, outlineColor);
+      mc.font.drawString(text, x, y + 1, outlineColor);
+      mc.font.drawString(text, x, y - 1, outlineColor);
+      mc.font.drawString(text, x, y, color);
    }
 
    public static void drawTexturedModalRect(float x, float y, float zLevel, int u, int v, int w, int h) {

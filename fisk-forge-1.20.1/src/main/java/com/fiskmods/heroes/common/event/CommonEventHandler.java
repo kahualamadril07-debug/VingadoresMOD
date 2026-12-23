@@ -36,10 +36,10 @@ import com.fiskmods.heroes.pack.accessor.entity.JSPlayer;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.FMLCommonHandler;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.eventhandler.Event.Result;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.Event.Result;
 import net.minecraftforge.event.PlayerEvent.ItemCraftedEvent;
 import net.minecraftforge.event.PlayerEvent.ItemPickupEvent;
 import net.minecraftforge.event.PlayerEvent.ItemSmeltedEvent;
@@ -132,7 +132,7 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onStartTracking(StartTracking event) {
-      if (event.entityPlayer != null && !event.entityPlayer.worldObj.isRemote) {
+      if (event.entityPlayer != null && !event.entityPlayer.level.isClientSide) {
          if (event.target instanceof ServerPlayer) {
             this.playersToTrack.put((ServerPlayer)event.entityPlayer, (ServerPlayer)event.target);
          } else if (event.target instanceof EntityTentacle && ((EntityTentacle)event.target).getCaster() != event.entityPlayer) {
@@ -143,32 +143,32 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onPlayerLoggedOut(PlayerLoggedOutEvent event) {
-      if (!event.player.worldObj.isRemote) {
+      if (!event.player.level.isClientSide) {
          Vars.TENTACLES.set(event.player, null);
       }
    }
 
    @SubscribeEvent
    public void onPlayerSwitchedDimensions(PlayerChangedDimensionEvent event) {
-      if (!event.player.worldObj.isRemote) {
+      if (!event.player.level.isClientSide) {
          Vars.TENTACLES.set(event.player, null).sync();
       }
    }
 
    @SubscribeEvent
    public void onChunkDataLoad(Load event) {
-      CompoundTag compound = event.getData().getCompoundTag("Level");
-      ListTag list = compound.getTagList("TileEntities", 10);
+      CompoundTag compound = event.getData().getCompound("Level");
+      ListTag list = compound.getList("TileEntities", 10);
       if (list != null) {
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompoundTagAt(i);
             String id = tag.getString("id");
             if (id.equals("Suit Fabricator") || id.equals("cosmic_suit_fabricator")) {
                ItemStack[] inventory = new ItemStack[6];
-               if (!tag.hasKey("LoadInventory", 1) || tag.getBoolean("LoadInventory")) {
-                  ListTag list1 = tag.getTagList("Items", 10);
+               if (!tag.contains("LoadInventory", 1) || tag.getBoolean("LoadInventory")) {
+                  ListTag list1 = tag.getList("Items", 10);
 
-                  for (int j = 0; j < list1.tagCount(); j++) {
+                  for (int j = 0; j < list1.size(); j++) {
                      CompoundTag tag1 = list1.getCompoundTagAt(j);
                      byte slot = tag1.getByte("Slot");
                      if (slot >= 0 && slot < inventory.length) {
@@ -177,13 +177,13 @@ public enum CommonEventHandler {
                   }
                }
 
-               int x = tag.getInteger("x") - event.getChunk().xPosition * 16;
-               int y = tag.getInteger("y");
-               int z = tag.getInteger("z") - event.getChunk().zPosition * 16;
+               int x = tag.getInt("x") - event.getChunk().xPosition * 16;
+               int y = tag.getInt("y");
+               int z = tag.getInt("z") - event.getChunk().zPosition * 16;
                ExtendedBlockStorage ext = event.getChunk().getBlockStorageArray()[y >> 4];
                if (ext == null) {
                   ext = event.getChunk().getBlockStorageArray()[y >> 4] = new ExtendedBlockStorage(
-                     y >> 4 << 4, !event.getChunk().worldObj.provider.hasNoSky
+                     y >> 4 << 4, !event.getChunk().level.provider.hasNoSky
                   );
                }
 
@@ -227,7 +227,7 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onChunkLoad(net.minecraftforge.event.level.ChunkEvent.Load event) {
-      LevelData info = event.world.getWorldInfo();
+      LevelData info = event.world.getLevelData();
       if (event.world.provider.isSurfaceWorld() && info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled()) {
          ChunkCoordIntPair chunk = event.getChunk().getChunkCoordIntPair();
          SHMapData data = SHMapData.get(event.world);
@@ -249,7 +249,7 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onWorldLoad(net.minecraftforge.event.level.WorldEvent.Load event) {
-      if (!event.world.isRemote && !event.world.getGameRules().hasRule("doWeatherCycle")) {
+      if (!event.world.isClientSide && !event.world.getGameRules().hasRule("doWeatherCycle")) {
          event.world.getGameRules().addGameRule("doWeatherCycle", "true");
       }
    }
@@ -258,7 +258,7 @@ public enum CommonEventHandler {
    public void onWorldTick(WorldTickEvent event) {
       Level world = event.world;
       if (event.phase == Phase.START) {
-         SHMapData.get(world).onUpdate(world);
+         SHMapData.get(world).tick(world);
       } else if (event.side.isServer()) {
          if (!this.playersToTrack.isEmpty()) {
             for (Entry<ServerPlayer, Collection<ServerPlayer>> e : new HashSet(this.playersToTrack.asMap().entrySet())) {
@@ -295,8 +295,8 @@ public enum CommonEventHandler {
    @SubscribeEvent
    public void onBlockBreak(BreakEvent event) {
       Player player = event.getPlayer();
-      ItemStack stack = player.getHeldItem();
-      if (player.capabilities.isCreativeMode) {
+      ItemStack stack = player.getMainHandItem();
+      if (player.getAbilities.instabuild) {
          if (SHHelper.shouldDisableCreativeModeBlockBreaking(player)) {
             event.setCanceled(true);
             return;
@@ -311,23 +311,23 @@ public enum CommonEventHandler {
             double dy = y - player.boundingBox.minY;
             double dz = z - player.posZ;
             double d = -Mth.sqrt_double(dx * dx + dy * dy + dz * dz);
-            d *= player.getDistance(x, y, z) / 2.0;
+            d *= player.distanceTo(x, y, z) / 2.0;
             SHNetworkManager.wrapper.sendTo(new MessageApplyMotion(dx / d, dy / d, dz / d), (ServerPlayer)player);
          }
 
          if (!(player instanceof ServerPlayer) || ((ServerPlayer)player).playerNetServerHandler != null) {
-            player.addChatMessage(
+            player.sendSystemMessage(
                new ChatComponentTranslation("message.eternium.needTutridium." + (1 + player.getRNG().nextInt(4)), new Object[0])
                   .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
             );
          }
 
-         event.world.createExplosion(null, x, y, z, 2.0F, false);
+         event.world.explode(null, x, y, z, 2.0F, false);
          event.setCanceled(true);
          return;
       }
 
-      if (!event.world.isRemote) {
+      if (!event.world.isClientSide) {
          FabricatorCriteria.block_broken.trigger(event.getPlayer(), JSPlayer.wrap(event.getPlayer()), JSBlock.wrap(event.world, event.x, event.y, event.z));
       }
    }
@@ -339,14 +339,14 @@ public enum CommonEventHandler {
             .setBlock(event.x, event.y, event.z, Blocks.pumpkin, event.world.getBlockMetadata(event.x, event.y, event.z), event.blockSnapshot.flag);
       }
 
-      if (!event.world.isRemote) {
+      if (!event.world.isClientSide) {
          FabricatorCriteria.block_placed.trigger(event.player, JSPlayer.wrap(event.player), JSBlock.wrap(event.world, event.x, event.y, event.z));
       }
    }
 
    @SubscribeEvent
    public void onAchievement(AchievementEvent event) {
-      if (!event.entity.worldObj.isRemote && event.entityPlayer instanceof ServerPlayer) {
+      if (!event.entity.level.isClientSide && event.entityPlayer instanceof ServerPlayer) {
          ServerPlayer player = (ServerPlayer)event.entityPlayer;
          if (!player.getStatFile().hasAchievementUnlocked(event.achievement) && player.getStatFile().canUnlockAchievement(event.achievement)) {
             FabricatorCriteria.achievement.trigger(player, JSPlayer.wrap(player), event.achievement.statId);
@@ -377,12 +377,12 @@ public enum CommonEventHandler {
          int x = pos.chunkPosX;
          int y = pos.chunkPosY;
          int z = pos.chunkPosZ;
-         if (world.getBlock(x, y, z) == ModBlocks.iceLayer) {
+         if (world.getBlockState(x, y, z) == ModBlocks.iceLayer) {
             ForgeDirection dir = ForgeDirection.getOrientation(world.getBlockMetadata(x, y, z)).getOpposite();
             x += dir.offsetX;
             y += dir.offsetY;
             z += dir.offsetZ;
-            if (!world.isAirBlock(x, y, z) && world.getBlock(x, y, z).getBlockHardness(world, x, y, z) >= 0.0F) {
+            if (!world.isEmptyBlock(x, y, z) && world.getBlockState(x, y, z).defaultDestroyTime(world, x, y, z) >= 0.0F) {
                blocks.add(new ChunkPosition(x, y, z));
             }
          }
@@ -456,29 +456,29 @@ public enum CommonEventHandler {
          }
       }
 
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          FabricatorCriteria.item_crafted.trigger(player, JSPlayer.wrap(player), JSItem.wrap(stack));
       }
    }
 
    @SubscribeEvent
    public void onItemSmelted(ItemSmeltedEvent event) {
-      if (!event.player.worldObj.isRemote) {
+      if (!event.player.level.isClientSide) {
          FabricatorCriteria.item_smelted.trigger(event.player, JSPlayer.wrap(event.player), JSItem.wrap(event.smelting));
       }
    }
 
    @SubscribeEvent
    public void onItemToss(ItemTossEvent event) {
-      if (!event.player.worldObj.isRemote) {
+      if (!event.player.level.isClientSide) {
          FabricatorCriteria.item_dropped.trigger(event.player, JSPlayer.wrap(event.player), JSItem.wrap(event.entityItem.getEntityItem()));
       }
    }
 
    @SubscribeEvent
    public void onItemPickup(ItemPickupEvent event) {
-      if (!event.player.worldObj.isRemote) {
-         Player tosser = event.pickedUp.getThrower() == null ? null : event.player.worldObj.getPlayerEntityByName(event.pickedUp.getThrower());
+      if (!event.player.level.isClientSide) {
+         Player tosser = event.pickedUp.getThrower() == null ? null : event.player.level.getPlayerByName(event.pickedUp.getThrower());
          FabricatorCriteria.item_picked_up
             .trigger(event.player, JSPlayer.wrap(event.player), JSItem.wrap(event.pickedUp.getEntityItem()), JSPlayer.wrap(tosser));
       }
@@ -486,21 +486,21 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onPlayerDestroyItem(PlayerDestroyItemEvent event) {
-      if (!event.entity.worldObj.isRemote) {
+      if (!event.entity.level.isClientSide) {
          FabricatorCriteria.item_destroyed.trigger(event.entityPlayer, JSPlayer.wrap(event.entityPlayer), JSItem.wrap(event.original));
       }
    }
 
    @SubscribeEvent
    public void onPlayerUsingItem(Tick event) {
-      if (!event.entity.worldObj.isRemote) {
+      if (!event.entity.level.isClientSide) {
          FabricatorCriteria.item_used.trigger(event.entityPlayer, JSPlayer.wrap(event.entityPlayer), JSItem.wrap(event.item));
       }
    }
 
    @SubscribeEvent
    public void onPlayerFinishUsingItem(Finish event) {
-      if (!event.entity.worldObj.isRemote && (!ItemStack.areItemStacksEqual(event.item, event.result) || event.item.getItem() instanceof ItemFood)) {
+      if (!event.entity.level.isClientSide && (!ItemStack.areItemStacksEqual(event.item, event.result) || event.item.getItem() instanceof ItemFood)) {
          FabricatorCriteria.item_consumed.trigger(event.entityPlayer, JSPlayer.wrap(event.entityPlayer), JSItem.wrap(event.item));
       }
    }
@@ -518,11 +518,11 @@ public enum CommonEventHandler {
       if (SHHelper.isEarthCrackTarget(event.entityLiving)) {
          event.setCanceled(true);
       } else {
-         if (!event.entity.worldObj.isRemote) {
+         if (!event.entity.level.isClientSide) {
             if (DataVar.isTracking(event.entity)) {
                int id = Vars.GRABBED_BY.get(event.entity);
                Entity grabber;
-               if (id > -1 && (grabber = event.entity.worldObj.getEntityByID(id)) != null) {
+               if (id > -1 && (grabber = event.entity.level.getEntityByID(id)) != null) {
                   Vars.GRAB_ID.set(grabber, -1).sync();
                   Vars.GRABBED_BY.set(event.entity, -1).sync();
                }
@@ -530,15 +530,15 @@ public enum CommonEventHandler {
                float r = 32.0F;
                AABB aabb = event.entity.boundingBox.expand(r, r, r);
 
-               for (Entity entity : event.entity.worldObj.getEntitiesWithinAABBExcludingEntity(event.entity, aabb)) {
-                  if (Vars.GRAB_ID.get(entity) == event.entity.getEntityId()) {
+               for (Entity entity : event.entity.level.getEntities(event.entity, aabb)) {
+                  if (Vars.GRAB_ID.get(entity) == event.entity.getId()) {
                      Vars.GRAB_ID.set(entity, -1).sync();
                   }
                }
             }
          }
 
-         if (!event.entity.worldObj.isRemote && event.entity instanceof Player) {
+         if (!event.entity.level.isClientSide && event.entity instanceof Player) {
             Player player = (Player)event.entity;
             FabricatorCriteria.ender_teleport.trigger(player, JSPlayer.wrap(player), JSVector3.wrap(event.targetX, event.targetY, event.targetZ));
          }
@@ -547,7 +547,7 @@ public enum CommonEventHandler {
 
    @SubscribeEvent
    public void onEntityStruckByLightning(EntityStruckByLightningEvent event) {
-      if (!event.entity.worldObj.isRemote && event.entity instanceof Player) {
+      if (!event.entity.level.isClientSide && event.entity instanceof Player) {
          Player player = (Player)event.entity;
          FabricatorCriteria.struck_by_lightning.trigger(player, JSPlayer.wrap(player));
       }
@@ -573,7 +573,7 @@ public enum CommonEventHandler {
             && (
                event.item.getOwner() == null
                   || event.item.lifespan - event.item.age <= 200
-                  || event.item.getOwner().equals(player.getCommandSenderName())
+                  || event.item.getOwner().equals(player.getName())
             )
             && (event.getResult() == Result.ALLOW || i <= 0 || this.pickupItem(player.inventory, stack, hero))) {
             if (stack.getItem() == Item.getItemFromBlock(Blocks.log)) {
@@ -597,7 +597,7 @@ public enum CommonEventHandler {
             }
 
             if (stack.getItem() == Items.diamond && event.item.getThrower() != null) {
-               Player thrower = event.item.worldObj.getPlayerEntityByName(event.item.getThrower());
+               Player thrower = event.item.level.getPlayerByName(event.item.getThrower());
                if (thrower != null && thrower != player) {
                   thrower.triggerAchievement(AchievementList.field_150966_x);
                }
@@ -605,11 +605,11 @@ public enum CommonEventHandler {
 
             FMLCommonHandler.instance().firePlayerItemPickupEvent(player, event.item);
             event.item
-               .worldObj
-               .playSoundAtEntity(player, "random.pop", 0.2F, ((player.getRNG().nextFloat() - player.getRNG().nextFloat()) * 0.7F + 1.0F) * 2.0F);
+               .level
+               .playSound(player, "random.pop", 0.2F, ((player.getRNG().nextFloat() - player.getRNG().nextFloat()) * 0.7F + 1.0F) * 2.0F);
             player.onItemPickup(event.item, i);
             if (stack.stackSize <= 0) {
-               event.item.setDead();
+               event.item.discard();
             }
          }
       }
@@ -618,14 +618,14 @@ public enum CommonEventHandler {
    private boolean pickupItem(InventoryPlayer inventory, ItemStack pickup, Hero hero) {
       if (pickup != null && pickup.stackSize != 0 && pickup.getItem() != null) {
          try {
-            if (pickup.isItemDamaged()) {
+            if (pickup.isDamaged()) {
                int slot = this.getFirstEmptyStack(inventory, null);
                if (slot >= 0) {
                   inventory.mainInventory[slot] = ItemStack.copyItemStack(pickup);
                   inventory.mainInventory[slot].animationsToGo = 5;
                   pickup.stackSize = 0;
                   return true;
-               } else if (inventory.player.capabilities.isCreativeMode) {
+               } else if (inventory.player.getAbilities.instabuild) {
                   pickup.stackSize = 0;
                   return true;
                } else {
@@ -638,7 +638,7 @@ public enum CommonEventHandler {
                   pickup.stackSize = this.storePartialItemStack(inventory, pickup);
                } while (pickup.stackSize > 0 && pickup.stackSize < count);
 
-               if (pickup.stackSize == count && inventory.player.capabilities.isCreativeMode) {
+               if (pickup.stackSize == count && inventory.player.getAbilities.instabuild) {
                   pickup.stackSize = 0;
                   return true;
                } else {
@@ -650,7 +650,7 @@ public enum CommonEventHandler {
             CrashReportCategory category = report.makeCategory("Item being added");
             category.addCrashSection("Item ID", Item.getIdFromItem(pickup.getItem()));
             category.addCrashSection("Item data", pickup.getMetadata());
-            category.addCrashSectionCallable("Item name", () -> pickup.getDisplayName());
+            category.addCrashSectionCallable("Item name", () -> pickup.getHoverName());
             throw new ReportedException(report);
          }
       } else {

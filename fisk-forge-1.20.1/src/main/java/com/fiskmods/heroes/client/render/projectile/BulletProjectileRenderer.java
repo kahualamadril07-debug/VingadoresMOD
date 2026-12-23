@@ -54,7 +54,7 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
          float fade = (float)projectile.getTrailFade();
          float[] afloat = (float[])projectile.clientData;
          GL11.glPushMatrix();
-         GL11.glTranslated(head.xCoord - viewX, head.yCoord - viewY, head.zCoord - viewZ);
+         GL11.glTranslated(head.x - viewX, head.y - viewY, head.z - viewZ);
          SHRenderHelper.faceVec(head, tail);
          tessellator.startDrawing(6);
 
@@ -94,8 +94,8 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
       boolean isFirstPerson,
       boolean isClientPlayer
    ) {
-      if (projectile.getRenderType() != ProjectileRenderType.BULLET_SUIT) {
-         ItemStack stack = entity.getHeldItem();
+      if (projectile.getRenderShape() != ProjectileRenderType.BULLET_SUIT) {
+         ItemStack stack = entity.getMainHandItem();
          if (stack != null && stack.getItem() instanceof IProjectileWeapon) {
             Pair<BodyPart, Vec3> p = ((IProjectileWeapon)stack.getItem()).getProjectileOffset(projectile, entity, stack, isFirstPerson);
             Vec3 offsets = Vectors.multiply(p.getValue(), scale / 16.0F);
@@ -111,14 +111,14 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
 
             Vec3 v;
             if (isFirstPerson) {
-               v = Vec3.createVectorHelper(offsets.xCoord, -offsets.yCoord, -offsets.zCoord);
-               v.rotateAroundX(-((float)Math.toRadians(pitch)));
-               v.rotateAroundY(-((float)Math.toRadians(yaw)));
-               v.yCoord += 0.21F * scale;
-               Vec3 v1 = Vec3.createVectorHelper(offsets.xCoord, -offsets.yCoord + 0.2F * scale, -offsets.zCoord - 0.2F * scale);
-               v1.rotateAroundX(-((float)Math.toRadians(pitch)));
-               v1.rotateAroundY(-((float)Math.toRadians(yaw)));
-               v1.yCoord += 0.21F * scale;
+               v = Vec3.createVectorHelper(offsets.x, -offsets.y, -offsets.z);
+               v.xRot(-((float)Math.toRadians(pitch)));
+               v.yRot(-((float)Math.toRadians(yaw)));
+               v.y += 0.21F * scale;
+               Vec3 v1 = Vec3.createVectorHelper(offsets.x, -offsets.y + 0.2F * scale, -offsets.z - 0.2F * scale);
+               v1.xRot(-((float)Math.toRadians(pitch)));
+               v1.yRot(-((float)Math.toRadians(yaw)));
+               v1.y += 0.21F * scale;
                this.spawnCasing(entity, casing, Vectors.add(v1, pos), scale);
             } else {
                v = RenderPropParticles.orient(entity, biped, p.getKey(), offsets, m, yawOffset, scale, isClientPlayer).addVector(0.0, -yOffset, 0.0);
@@ -131,9 +131,9 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
             v = Vectors.add(v, pos);
             projectile.clientData = SHRenderHelper.hexToRGB(tip.getColor());
             projectile.ray.setClientOffset(v);
-            Vec3 look = Vectors.multiply(entity.getLook(1.0F), 0.05F);
+            Vec3 look = Vectors.multiply(entity.getViewVector(1.0F), 0.05F);
             EntityFX particle = new EntitySHGunSmokeFX(
-               entity.worldObj, v.xCoord, v.yCoord, v.zCoord, look.xCoord, look.yCoord, look.zCoord
+               entity.level, v.x, v.y, v.z, look.x, look.y, look.z
             );
             SHParticlesClient.spawnParticleClient(particle.multiplyVelocity(scale).multipleParticleScaleBy(scale));
          }
@@ -141,12 +141,12 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
    }
 
    public void spawnCasing(LivingEntity entity, BulletCasing casing, Vec3 v, float scale) {
-      Random r = entity.worldObj.rand;
+      Random r = entity.level.rand;
       double mx = r.nextDouble() * 2.0 - 1.0;
       double my = r.nextDouble();
       double mz = r.nextDouble() * 2.0 - 1.0;
       EntitySHBulletCasingFX particle = new EntitySHBulletCasingFX(
-         entity, casing.getTextureLocation(), v.xCoord, v.yCoord, v.zCoord, mx, my, mz
+         entity, casing.getTextureLocation(), v.x, v.y, v.z, mx, my, mz
       );
       particle.multiplyVelocity(scale).multipleParticleScaleBy(scale);
       Minecraft.getMinecraft().effectRenderer.addEffect(particle);

@@ -37,8 +37,8 @@ public class ImpactReflect extends ImpactNormal {
          behavior.data = 0;
       }
 
-      if (!world.isRemote && (Integer)behavior.data <= this.maxBounces) {
-         if (world.getBlock(target.blockPos.x, target.blockPos.y, target.blockPos.z) == FTBlocks.barrier) {
+      if (!world.isClientSide && (Integer)behavior.data <= this.maxBounces) {
+         if (world.getBlockState(target.blockPos.x, target.blockPos.y, target.blockPos.z) == FTBlocks.barrier) {
             return;
          }
 
@@ -47,12 +47,12 @@ public class ImpactReflect extends ImpactNormal {
          Vec3 dir = Vectors.copy(direction);
          ForgeDirection side = ForgeDirection.getOrientation(target.sideHit);
          float f = 0.01F;
-         src.xCoord = src.xCoord + side.offsetX * f;
-         src.yCoord = src.yCoord + side.offsetY * f;
-         src.zCoord = src.zCoord + side.offsetZ * f;
-         dir.xCoord = dir.xCoord * (Math.abs(side.offsetX) * 2 - 1);
-         dir.yCoord = dir.yCoord * (Math.abs(side.offsetY) * 2 - 1);
-         dir.zCoord = dir.zCoord * (Math.abs(side.offsetZ) * 2 - 1);
+         src.x = src.x + side.offsetX * f;
+         src.y = src.y + side.offsetY * f;
+         src.z = src.z + side.offsetZ * f;
+         dir.x = dir.x * (Math.abs(side.offsetX) * 2 - 1);
+         dir.y = dir.y * (Math.abs(side.offsetY) * 2 - 1);
+         dir.z = dir.z * (Math.abs(side.offsetZ) * 2 - 1);
          behavior.data = (Integer)behavior.data + 1;
          ((FTProjectileBeamType)e.projectile).shoot(projectile.ray.getShooter(), weapon, e, src, dir, behavior);
       }

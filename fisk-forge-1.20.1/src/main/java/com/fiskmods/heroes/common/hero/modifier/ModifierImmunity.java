@@ -25,7 +25,7 @@ public class ModifierImmunity extends Modifier {
       }
 
       float f = Math.min(type.get(source), 1.0F);
-      if (f > 0.0F && !entity.worldObj.isRemote) {
+      if (f > 0.0F && !entity.level.isClientSide) {
          entry.dispatchSoundAtEntity(entity, SoundTrigger.APPLY);
       }
 
@@ -40,7 +40,7 @@ public class ModifierImmunity extends Modifier {
       }
 
       boolean flag = type.get(source) < 1.0F;
-      if (!flag && !entity.worldObj.isRemote) {
+      if (!flag && !entity.level.isClientSide) {
          entry.dispatchSoundAtEntity(entity, SoundTrigger.APPLY);
       }
 

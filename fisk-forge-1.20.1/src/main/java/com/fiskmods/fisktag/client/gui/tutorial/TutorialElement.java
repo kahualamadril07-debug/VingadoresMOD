@@ -27,7 +27,7 @@ public abstract class TutorialElement {
       }
 
       this.timer = this.timer + ((this.closed ? 0 : 1) - this.timer) / 5.0F;
-      this.onUpdate();
+      this.tick();
       return false;
    }
 
@@ -35,7 +35,7 @@ public abstract class TutorialElement {
       return true;
    }
 
-   public void onUpdate() {
+   public void tick() {
    }
 
    protected int alpha(float opacity) {

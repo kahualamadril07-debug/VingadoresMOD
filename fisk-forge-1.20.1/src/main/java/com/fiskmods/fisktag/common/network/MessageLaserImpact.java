@@ -17,14 +17,14 @@ public class MessageLaserImpact extends AbstractMessage<MessageLaserImpact> {
    }
 
    public MessageLaserImpact(Entity entity, Vec3 pos, Vec3 dir, int size) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.pos = pos;
       this.dir = dir;
       this.size = size;
    }
 
    public MessageLaserImpact(Entity entity, Vec3 pos, int side, int size) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.pos = pos;
       this.side = side;
       this.size = size;
@@ -44,13 +44,13 @@ public class MessageLaserImpact extends AbstractMessage<MessageLaserImpact> {
       buf.writeInt(this.id);
       buf.writeByte(this.side);
       buf.writeByte(this.size);
-      buf.writeFloat((float)this.pos.xCoord);
-      buf.writeFloat((float)this.pos.yCoord);
-      buf.writeFloat((float)this.pos.zCoord);
+      buf.writeFloat((float)this.pos.x);
+      buf.writeFloat((float)this.pos.y);
+      buf.writeFloat((float)this.pos.z);
       if (this.dir != null) {
-         buf.writeFloat((float)this.dir.xCoord);
-         buf.writeFloat((float)this.dir.yCoord);
-         buf.writeFloat((float)this.dir.zCoord);
+         buf.writeFloat((float)this.dir.x);
+         buf.writeFloat((float)this.dir.y);
+         buf.writeFloat((float)this.dir.z);
       }
    }
 

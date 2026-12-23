@@ -20,7 +20,7 @@ public class InteractionColdBall extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null && !player.isSneaking() && !Vars.AIMING.get(player);
+      return player.getMainHandItem() == null && !player.isShiftKeyDown() && !Vars.AIMING.get(player);
    }
 
    @Override
@@ -34,8 +34,8 @@ public class InteractionColdBall extends InteractionBase {
          Hero hero = HeroTracker.get(sender);
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.CRYOBALL)) != null) {
-            sender.worldObj
-               .spawnEntityInWorld(new EntityColdBall(sender.worldObj, sender, e.get(PowerProperty.DAMAGE_PROFILE), e.get(PowerProperty.RADIUS)));
+            sender.level
+               .addFreshEntity(new EntityColdBall(sender.level, sender, e.get(PowerProperty.DAMAGE_PROFILE), e.get(PowerProperty.RADIUS)));
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
          }
       } else if (sender == clientPlayer) {

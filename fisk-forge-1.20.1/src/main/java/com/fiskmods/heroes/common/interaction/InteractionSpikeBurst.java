@@ -21,9 +21,9 @@ public class InteractionSpikeBurst extends InteractionBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null
-         && !player.isSneaking()
-         && (player.capabilities.isCreativeMode || player.getFoodStats().getFoodLevel() >= 12)
+      return player.getMainHandItem() == null
+         && !player.isShiftKeyDown()
+         && (player.getAbilities.instabuild || player.getFoodData().getFoodLevel() >= 12)
          && !Vars.AIMING.get(player);
    }
 
@@ -40,19 +40,19 @@ public class InteractionSpikeBurst extends InteractionBase {
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.SPIKE_BURST)) != null) {
             DamageProfile profile = e.get(PowerProperty.DAMAGE_PROFILE);
             float spread = 0.9F;
-            if (!sender.capabilities.isCreativeMode) {
+            if (!sender.getAbilities.instabuild) {
                sender.addExhaustion(1.0F);
             }
 
             for (int i = 0; i <= 10; i++) {
-               EntityCactusSpike entity = new EntityCactusSpike(sender.worldObj, sender, profile);
+               EntityCactusSpike entity = new EntityCactusSpike(sender.level, sender, profile);
                if (i > 0) {
                   entity.motionX = entity.motionX + (Math.random() - 0.5) * spread;
                   entity.motionY = entity.motionY + (Math.random() - 0.5) * spread;
                   entity.motionZ = entity.motionZ + (Math.random() - 0.5) * spread;
                }
 
-               sender.worldObj.spawnEntityInWorld(entity);
+               sender.level.addFreshEntity(entity);
             }
 
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);

@@ -15,7 +15,7 @@ public class MessageKeyFuncPress extends AbstractMessage<MessageKeyFuncPress> {
    }
 
    public MessageKeyFuncPress(Player player, String key) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.key = key;
    }
 

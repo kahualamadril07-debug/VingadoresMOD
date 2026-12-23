@@ -50,7 +50,7 @@ public class JsonShape implements IJsonObject<JsonShape> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.shapes == null) {
          throw new IOException("Shape can't have no component shape data!");
       }

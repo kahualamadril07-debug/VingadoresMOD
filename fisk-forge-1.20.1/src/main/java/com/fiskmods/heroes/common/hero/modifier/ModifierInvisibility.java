@@ -17,16 +17,16 @@ public class ModifierInvisibility extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.INVISIBLE.get(entity);
          if (enabled) {
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                Vars.INVISIBLE.set(entity, hero.isKeyPressed(entity, "INVISIBILITY")).sync();
             }
 
             if (flag) {
-               if (entity.worldObj.isRemote && !FiskHeroes.proxy.isClientPlayer(entity)) {
+               if (entity.level.isClientSide && !FiskHeroes.proxy.isClientPlayer(entity)) {
                   entity.setInvisible(!SHHelper.canPlayerSeeMartianInvis(FiskHeroes.proxy.getPlayer()));
                } else {
                   entity.setInvisible(true);

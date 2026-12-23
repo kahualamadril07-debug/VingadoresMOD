@@ -65,7 +65,7 @@ public class RenderPropForcefield extends AbstractRenderPropColor {
 
    @Override
    void onClientTick(LivingEntity entity, HeroIteration iter, int slot, Phase phase) {
-      if (phase == Phase.END && entity.worldObj.isRemote && (slot < 0 || slot == iter.hero.getCorePieceOfSet()) && this.shouldRender(entity)) {
+      if (phase == Phase.END && entity.level.isClientSide && (slot < 0 || slot == iter.hero.getCorePieceOfSet()) && this.shouldRender(entity)) {
          EffectRenderHandler.addPersistent(entity, EffectForcefield.INSTANCE);
       }
    }

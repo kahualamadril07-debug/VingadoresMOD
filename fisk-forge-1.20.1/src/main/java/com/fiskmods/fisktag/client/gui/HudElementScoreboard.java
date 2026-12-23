@@ -56,7 +56,7 @@ public class HudElementScoreboard extends HudElement {
             }
 
             this.setupAlpha();
-            this.drawGradientRect(0, 0, width, height, (int)(32.0F * f) << 24, (int)(190.0F * f) << 24);
+            this.renderGradientBackground(0, 0, width, height, (int)(32.0F * f) << 24, (int)(190.0F * f) << 24);
             GL11.glPushMatrix();
             if (this.scoreboard.getGamemode().isTeamBased()) {
                Optional<FiskTagConfig> opt = FTMapData.get(this.mc.theWorld).config();
@@ -75,7 +75,7 @@ public class HudElementScoreboard extends HudElement {
                String redTeam = opt.map(ScoreTeam.RED::fromConfig).map(FTTeam::getLocalizedName).orElse("Red");
                String blueTeam = opt.map(ScoreTeam.BLUE::fromConfig).map(FTTeam::getLocalizedName).orElse("Blue");
                String vs = I18n.format("fisktag.ingame.scoreboard.vs", new Object[0]);
-               int headerGap = this.mc.fontRendererObj.getStringWidth(vs) / 2 - 1;
+               int headerGap = this.mc.font.getStringWidth(vs) / 2 - 1;
                int headerH = 20;
                int teamSpacing = 10;
                int minRows = Math.min(4, maxRows);
@@ -84,19 +84,19 @@ public class HudElementScoreboard extends HudElement {
                int sizeX = (headerW + 6) * 2 + 10;
                int sizeY = 38 + 16 * (maxRows + 1);
                GL11.glTranslatef((width - sizeX) / 2, (height - sizeY) / 2.5F + offset, this.zLevel + 300.0F);
-               this.drawGradientRect(0, 0, sizeX, sizeY, 1342177280, 0);
+               this.renderGradientBackground(0, 0, sizeX, sizeY, 1342177280, 0);
                GL11.glTranslatef(6.0F, 6.0F, 0.0F);
-               this.drawCenteredString(this.mc.fontRendererObj, vs, headerW + 5, (20 - this.mc.fontRendererObj.FONT_HEIGHT) / 2 + 2, -1);
-               float headerBorder = (20.0F - (this.mc.fontRendererObj.FONT_HEIGHT - 1) * 1.5F) / 2.0F;
+               this.drawCenteredString(this.mc.font, vs, headerW + 5, (20 - this.mc.font.FONT_HEIGHT) / 2 + 2, -1);
+               float headerBorder = (20.0F - (this.mc.font.FONT_HEIGHT - 1) * 1.5F) / 2.0F;
                GL11.glPushMatrix();
                GL11.glTranslatef((headerW - headerGap) / 2.0F, headerBorder, 100.0F);
                GL11.glScalef(1.5F, 1.5F, 1.5F);
-               this.mc.fontRendererObj.drawString(redTeam, -this.mc.fontRendererObj.getStringWidth(redTeam) / 2, 0, -1862270977);
+               this.mc.font.drawString(redTeam, -this.mc.font.getStringWidth(redTeam) / 2, 0, -1862270977);
                GL11.glPopMatrix();
                GL11.glPushMatrix();
                GL11.glTranslatef(sizeX - 12 - (headerW - headerGap) / 2.0F, headerBorder, 100.0F);
                GL11.glScalef(1.5F, 1.5F, 1.5F);
-               this.mc.fontRendererObj.drawString(blueTeam, -this.mc.fontRendererObj.getStringWidth(blueTeam) / 2, 0, -1862270977);
+               this.mc.font.drawString(blueTeam, -this.mc.font.getStringWidth(blueTeam) / 2, 0, -1862270977);
                GL11.glPopMatrix();
                METRIC_W[1] = 100;
 
@@ -104,8 +104,8 @@ public class HudElementScoreboard extends HudElement {
                   ScoreTeam team = ScoreTeam.values()[teamIndex];
                   int c = opt.map(team::fromConfig).map(FTTeam::getUIColor).orElse(-1);
                   int i = teamIndex * 2 - 1;
-                  this.drawGradientRect(headerGap * Math.max(i, 0), 0, headerW + headerGap * Math.min(i, 0), 20, -2147483648 | c, 268435456 | c);
-                  this.drawGradientRect(headerGap * Math.max(i, 0) + 1, 1, headerW + headerGap * Math.min(i, 0) - 1, 19, -939524096 | c, 0);
+                  this.renderGradientBackground(headerGap * Math.max(i, 0), 0, headerW + headerGap * Math.min(i, 0), 20, -2147483648 | c, 268435456 | c);
+                  this.renderGradientBackground(headerGap * Math.max(i, 0) + 1, 1, headerW + headerGap * Math.min(i, 0) - 1, 19, -939524096 | c, 0);
                   this.drawScoreboard(teamEntries[teamIndex], rows, minRows, maxRows, 29, partialTicks);
                   GL11.glTranslatef(headerW + 10, 0.0F, 0.0F);
                }
@@ -119,13 +119,13 @@ public class HudElementScoreboard extends HudElement {
                int sizeX = headerW + 12;
                int sizeY = 32 + 16 * (maxRows + 1);
                GL11.glTranslatef((width - sizeX) / 2, (height - sizeY) / 2.5F + offset, this.zLevel + 300.0F);
-               this.drawGradientRect(0, 0, sizeX, sizeY, 1342177280, 0);
+               this.renderGradientBackground(0, 0, sizeX, sizeY, 1342177280, 0);
                GL11.glTranslatef(6.0F, 6.0F, 0.0F);
-               float headerBorder = (14.0F - (this.mc.fontRendererObj.FONT_HEIGHT - 1) * 1.5F) / 2.0F;
+               float headerBorder = (14.0F - (this.mc.font.FONT_HEIGHT - 1) * 1.5F) / 2.0F;
                GL11.glPushMatrix();
                GL11.glTranslatef(headerW / 2.0F, headerBorder, 100.0F);
                GL11.glScalef(1.5F, 1.5F, 1.5F);
-               this.mc.fontRendererObj.drawString(text, -this.mc.fontRendererObj.getStringWidth(text) / 2, 0, -1862270977);
+               this.mc.font.drawString(text, -this.mc.font.getStringWidth(text) / 2, 0, -1862270977);
                GL11.glPopMatrix();
                METRIC_W[1] = 140;
                this.drawScoreboard(entries, rows, minRows, maxRows, 23, partialTicks);
@@ -147,11 +147,11 @@ public class HudElementScoreboard extends HudElement {
          String s = I18n.format("fisktag.ingame.scoreboard." + METRICS[i], new Object[0]);
          if (i == 1) {
             GL11.glTranslatef(3.0F / scale, 0.0F, 0.0F);
-            this.mc.fontRendererObj.drawString(s, 0, -this.mc.fontRendererObj.FONT_HEIGHT, -2136956768);
+            this.mc.font.drawString(s, 0, -this.mc.font.FONT_HEIGHT, -2136956768);
             GL11.glTranslatef((METRIC_W[i] + 1 - 3) / scale, 0.0F, 0.0F);
          } else {
             GL11.glTranslatef(METRIC_W[i] / 2.0F / scale, 0.0F, 0.0F);
-            this.mc.fontRendererObj.drawString(s, -this.mc.fontRendererObj.getStringWidth(METRICS[i]) / 2 * 1, -this.mc.fontRendererObj.FONT_HEIGHT, -2136956768);
+            this.mc.font.drawString(s, -this.mc.font.getStringWidth(METRICS[i]) / 2 * 1, -this.mc.font.FONT_HEIGHT, -2136956768);
             GL11.glTranslatef((METRIC_W[i] / 2.0F + 1.0F) / scale, 0.0F, 0.0F);
          }
       }
@@ -164,7 +164,7 @@ public class HudElementScoreboard extends HudElement {
          boolean focusOnPlayer = true;
 
          for (int row = 0; row < entries.size(); row++) {
-            if (entries.get(row).name.equals(this.mc.thePlayer.getCommandSenderName())) {
+            if (entries.get(row).name.equals(this.mc.thePlayer.getName())) {
                focusOnPlayer = !entries.get(row).isEliminated();
                playerRow = row;
                break;
@@ -180,11 +180,11 @@ public class HudElementScoreboard extends HudElement {
       for (int row = min; row <= max; row++) {
          int left = 0;
          FTScoreboard.Entry e = row < entries.size() && row < max ? entries.get(row) : null;
-         boolean highlight = e != null && e.name.equals(this.mc.thePlayer.getCommandSenderName());
+         boolean highlight = e != null && e.name.equals(this.mc.thePlayer.getName());
 
          for (int col = 0; col < METRICS.length; col++) {
             int w = METRIC_W[col];
-            this.drawGradientRect(left, top, left + w, top + 13, 553648127, 150994943);
+            this.renderGradientBackground(left, top, left + w, top + 13, 553648127, 150994943);
             if (highlight) {
                int hlColor = 16774182;
                float f1 = 1.0F + 0.25F * (float)Math.sin((this.mc.thePlayer.ticksExisted + partialTicks) / 14.0F * Math.PI);
@@ -193,14 +193,14 @@ public class HudElementScoreboard extends HudElement {
                }
 
                GL11.glBlendFunc(770, 32772);
-               this.drawGradientRect(left, top, left + w, top + 13, Math.round(f1 * 128.0F) << 24 | hlColor, Math.round(f1 * 32.0F) << 24 | hlColor);
+               this.renderGradientBackground(left, top, left + w, top + 13, Math.round(f1 * 128.0F) << 24 | hlColor, Math.round(f1 * 32.0F) << 24 | hlColor);
                GL11.glBlendFunc(770, 771);
             }
 
             if (e != null || row == max && col == 1 && row < entries.size()) {
                String s = e != null ? String.valueOf(col == 0 ? row + 1 : e.format(col - 1)) : "...";
                int color = e != null ? (e.isEliminated() ? -11513776 : (col == 0 ? (highlight ? -13619152 : -2136956768) : -2039584)) : -2136956768;
-               int x = left + (col == 1 ? 3 : -(this.mc.fontRendererObj.getStringWidth(s) - w) / 2);
+               int x = left + (col == 1 ? 3 : -(this.mc.font.getStringWidth(s) - w) / 2);
                int y = top + 3;
                if (e != null && col == 1) {
                   scale = 0.6666667F;
@@ -212,7 +212,7 @@ public class HudElementScoreboard extends HudElement {
                   x += 14;
                }
 
-               this.mc.fontRendererObj.drawString(s, x, y, color);
+               this.mc.font.drawString(s, x, y, color);
             }
 
             left += w + 1;
@@ -227,7 +227,7 @@ public class HudElementScoreboard extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          if (FTMapData.get(this.mc.theWorld).getActiveSession() == null) {
             FTPlayerData.getData(this.mc.thePlayer).setViewingScoreboard(false);

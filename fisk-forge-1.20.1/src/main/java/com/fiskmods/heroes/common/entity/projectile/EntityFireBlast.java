@@ -44,47 +44,47 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
       return 1.5F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.blastRadius = nbt.getFloat("BlastRadius");
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setFloat("BlastRadius", this.blastRadius);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putFloat("BlastRadius", this.blastRadius);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 1200) {
-         this.setDead();
+         this.discard();
       }
 
-      if (this.worldObj.isRemote) {
+      if (this.level.isClientSide) {
          float f = 0.1F;
          float spread = 0.2F;
 
          for (int i = 0; i < 2; i++) {
             SHParticleType.FLAME_BALL
                .spawn(
-                  this.prevPosX + (this.rand.nextFloat() - 0.5F) * f,
-                  this.prevPosY + (this.rand.nextFloat() - 0.5F) * f,
-                  this.prevPosZ + (this.rand.nextFloat() - 0.5F) * f,
+                  this.xo + (this.rand.nextFloat() - 0.5F) * f,
+                  this.yo + (this.rand.nextFloat() - 0.5F) * f,
+                  this.zo + (this.rand.nextFloat() - 0.5F) * f,
                   (this.rand.nextFloat() - 0.5F) * spread,
                   (this.rand.nextFloat() - 0.5F) * spread,
                   (this.rand.nextFloat() - 0.5F) * spread
                );
             SHParticleType.BIG_SMOKE
                .spawn(
-                  this.prevPosX + (this.rand.nextFloat() - 0.5F) * f,
-                  this.prevPosY + (this.rand.nextFloat() - 0.5F) * f,
-                  this.prevPosZ + (this.rand.nextFloat() - 0.5F) * f,
+                  this.xo + (this.rand.nextFloat() - 0.5F) * f,
+                  this.yo + (this.rand.nextFloat() - 0.5F) * f,
+                  this.zo + (this.rand.nextFloat() - 0.5F) * f,
                   (this.rand.nextFloat() - 0.5F) * spread,
                   (this.rand.nextFloat() - 0.5F) * spread,
                   (this.rand.nextFloat() - 0.5F) * spread
@@ -94,37 +94,37 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
          Vec3 v = mop.hitVec;
          if (v == null) {
             v = Vectors.centerOf(this);
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             float dmg = this.damageProfile.damage();
             if (mop.entityHit != null) {
                this.damageProfile.apply(mop.entityHit, this.getThrower(), ModDamageSources.causeFireballDamage(this, this.getThrower()), false);
             }
 
-            int r = Mth.ceiling_double_int(this.blastRadius);
-            int x = Mth.floor_double(v.xCoord);
-            int y = Mth.floor_double(v.yCoord);
-            int z = Mth.floor_double(v.zCoord);
+            int r = Mth.ceil(this.blastRadius);
+            int x = Mth.floor(v.x);
+            int y = Mth.floor(v.y);
+            int z = Mth.floor(v.z);
 
             for (int x1 = -r; x1 <= r; x1++) {
                for (int y1 = -r; y1 <= r; y1++) {
                   for (int z1 = -r; z1 <= r; z1++) {
-                     if (v.squareDistanceTo(x + x1 + 0.5, y + y1 + 0.5, z + z1 + 0.5) < this.blastRadius * this.blastRadius) {
-                        Block block = this.worldObj.getBlock(x + x1, y + y1, z + z1);
+                     if (v.distanceToSqr(x + x1 + 0.5, y + y1 + 0.5, z + z1 + 0.5) < this.blastRadius * this.blastRadius) {
+                        Block block = this.level.getBlockState(x + x1, y + y1, z + z1);
                         if (block == ModBlocks.iceLayer) {
-                           this.worldObj.setBlockToAir(x + x1, y + y1, z + z1);
+                           this.level.removeBlock(x + x1, y + y1, z + z1);
                         }
                      }
                   }
                }
             }
 
-            for (Entity entity : Vectors.getEntitiesNear(Entity.class, this.worldObj, v.xCoord, v.yCoord, v.zCoord, this.blastRadius)) {
+            for (Entity entity : Vectors.getEntitiesNear(Entity.class, this.level, v.x, v.y, v.z, this.blastRadius)) {
                if (entity != this.getThrower() && entity != mop.entityHit) {
                   float f = FiskMath.getScaledDistance(v, Vectors.centerOf(entity), this.blastRadius);
                   this.damageProfile
@@ -133,14 +133,14 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
             }
 
             if (mop.typeOfHit == MovingObjectType.ENTITY) {
-               this.worldObj.setEntityState(this, (byte)17);
+               this.level.setEntityState(this, (byte)17);
             }
 
-            this.setDead();
+            this.discard();
          } else {
-            this.posX = v.xCoord;
-            this.posY = v.yCoord;
-            this.posZ = v.zCoord;
+            this.posX = v.x;
+            this.posY = v.y;
+            this.posZ = v.z;
             this.handleHealthUpdate((byte)17);
          }
 
@@ -150,7 +150,7 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
 
    @SideOnly(Side.CLIENT)
    public void handleHealthUpdate(byte b) {
-      if (b == 17 && this.worldObj.isRemote) {
+      if (b == 17 && this.level.isClientSide) {
          float spread = 1.5F;
          float spread1 = 0.5F;
 
@@ -166,7 +166,7 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
                );
          }
 
-         this.worldObj.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+         this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
 
       super.handleHealthUpdate(b);

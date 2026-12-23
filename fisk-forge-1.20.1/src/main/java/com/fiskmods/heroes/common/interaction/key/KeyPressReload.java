@@ -25,12 +25,12 @@ public class KeyPressReload extends KeyPressBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      ItemStack stack = player.getHeldItem();
+      ItemStack stack = player.getMainHandItem();
       return stack != null
          && stack.getItem() instanceof IReloadableWeapon
          && (
             !Vars.AIMING.get(player)
-               || stack.getItem() instanceof ItemFTWeapon && FTHelper.isGameInProgress(player.worldObj) && !Vars.SCOPING.get(player)
+               || stack.getItem() instanceof ItemFTWeapon && FTHelper.isGameInProgress(player.level) && !Vars.SCOPING.get(player)
          )
          && Vars.RELOAD_TIMER.get(player) % 1.0F == 0.0F
          && ((IReloadableWeapon)stack.getItem()).canReload(stack, player, hero);
@@ -45,17 +45,17 @@ public class KeyPressReload extends KeyPressBase {
    @Override
    public void receive(Player sender, Player clientPlayer, InteractionInfo info, Side side) {
       if (side.isServer()) {
-         ItemStack stack = sender.getHeldItem();
+         ItemStack stack = sender.getMainHandItem();
          FiskTagWeapon weapon;
          if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null) {
             weapon.dispatchSoundAtEntity(sender, SoundTrigger.RELOAD);
          } else {
-            sender.worldObj
-               .playSoundAtEntity(
+            sender.level
+               .playSound(
                   sender,
-                  (IDualOptionalItem.getIsDual(sender.getHeldItem()) ? SHSounds.ITEM_GUN_RELOAD_DUAL : SHSounds.ITEM_GUN_RELOAD).toString(),
+                  (IDualOptionalItem.getIsDual(sender.getMainHandItem()) ? SHSounds.ITEM_GUN_RELOAD_DUAL : SHSounds.ITEM_GUN_RELOAD).toString(),
                   1.0F,
-                  1.0F / (sender.worldObj.rand.nextFloat() * 0.1F + 0.9F)
+                  1.0F / (sender.level.rand.nextFloat() * 0.1F + 0.9F)
                );
          }
 

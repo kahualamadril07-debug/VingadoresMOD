@@ -29,13 +29,13 @@ public class JsonModel {
       CACHE.clear();
    }
 
-   public static ITblModel read(IResourceManager manager, ResourceLocation location) throws IOException {
+   public static ITblModel read(ResourceManager manager, ResourceLocation location) throws IOException {
       if (CACHE.containsKey(location)) {
          return CACHE.get(location);
       }
 
       try {
-         IResource iresource = manager.getResource(new ResourceLocation(location.getResourceDomain(), "models/tabula/" + location.getResourcePath() + ".tbl"));
+         IResource iresource = manager.getResource(new ResourceLocation(location.getNamespace(), "models/tabula/" + location.getPath() + ".tbl"));
          BufferedReader reader = new BufferedReader(new InputStreamReader(getModelJsonStream(location, iresource.getInputStream())));
          String s = FileHelper.readLines(reader);
          Matcher m = VERSION.matcher(s);
@@ -67,6 +67,6 @@ public class JsonModel {
          }
       }
 
-      throw new RuntimeException("No model.json present in " + location.getResourcePath() + ".tbl");
+      throw new RuntimeException("No model.json present in " + location.getPath() + ".tbl");
    }
 }

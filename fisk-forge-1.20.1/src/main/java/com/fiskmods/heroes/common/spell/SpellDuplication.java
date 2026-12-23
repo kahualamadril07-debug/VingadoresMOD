@@ -29,15 +29,15 @@ public class SpellDuplication extends SpellTargeted {
 
    @Override
    public void cast(LivingEntity caster, LivingEntity target) {
-      int j = Mth.ceiling_float_int(this.quantity * this.quantityRule.get());
-      caster.worldObj
+      int j = Mth.ceil(this.quantity * this.quantityRule.get());
+      caster.level
          .loadedEntityList
          .stream()
          .filter(t -> t instanceof EntitySpellDuplicate && ((EntitySpellDuplicate)t).isOwner(caster))
          .forEach(t -> ((LivingEntity)t).setHealth(0.0F));
 
       for (int i = 1; i < j; i++) {
-         caster.worldObj.spawnEntityInWorld(new EntitySpellDuplicate(caster, target, 360.0F / j * i));
+         caster.level.addFreshEntity(new EntitySpellDuplicate(caster, target, 360.0F / j * i));
       }
    }
 

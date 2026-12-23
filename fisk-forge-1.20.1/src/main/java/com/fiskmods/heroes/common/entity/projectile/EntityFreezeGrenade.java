@@ -30,43 +30,43 @@ public class EntityFreezeGrenade extends ThrowableProjectile {
       return 1.25F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 1200) {
-         this.setDead();
+         this.discard();
       }
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!this.worldObj.isRemote) {
-         if (SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+      if (!this.level.isClientSide) {
+         if (SHHelper.shouldIgnoreCollision(this.level, mop)) {
             return;
          }
 
          if (mop.entityHit != null && mop.hitVec != null) {
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
          }
 
          FreezeExplosion.create(
-            this.worldObj, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, 3.0F, true, true
+            this.level, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, 3.0F, true, true
          );
-         this.setDead();
+         this.discard();
       }
    }
 }

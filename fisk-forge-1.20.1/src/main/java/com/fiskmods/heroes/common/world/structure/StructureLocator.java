@@ -92,7 +92,7 @@ public class StructureLocator extends Thread {
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
             message.getChatStyle().setColor(EnumChatFormatting.RED);
-            this.sender.addChatMessage(message);
+            this.sender.sendSystemMessage(message);
          } else {
             structures.sort(c);
             ChunkCoordIntPair chunk = structures.get(0);
@@ -114,7 +114,7 @@ public class StructureLocator extends Thread {
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
             message.getChatStyle().setColor(EnumChatFormatting.RED);
-            this.sender.addChatMessage(message);
+            this.sender.sendSystemMessage(message);
          } else {
             ChunkCoordIntPair chunk = structures.get(0);
             CommandBase.notifyOperators(

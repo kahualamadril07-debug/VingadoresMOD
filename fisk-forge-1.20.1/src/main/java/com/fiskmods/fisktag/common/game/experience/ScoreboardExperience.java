@@ -61,7 +61,7 @@ public class ScoreboardExperience implements Experience {
 
    @Override
    public void setTotal(int total) {
-      if (!this.entity.worldObj.isRemote) {
+      if (!this.entity.level.isClientSide) {
          if (total > 0 && this.getLevel() >= 85) {
             total = 0;
          }
@@ -72,7 +72,7 @@ public class ScoreboardExperience implements Experience {
 
    @Override
    public void setLevel(int level) {
-      if (!this.entity.worldObj.isRemote) {
+      if (!this.entity.level.isClientSide) {
          if (level > 85) {
             level = 85;
             this.setTotal(0);

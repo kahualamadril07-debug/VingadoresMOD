@@ -28,16 +28,16 @@ public class RenderDensityAnomaly extends TileEntitySpecialRenderer {
    public void render(TileEntityDensityAnomaly tile, double x, double y, double z, float partialTicks) {
       Tessellator tessellator = Tessellator.instance;
       BlockDensityAnomaly.CoreType type = BlockDensityAnomaly.CoreType.get(tile.getBlockMetadata());
-      float f = type == BlockDensityAnomaly.CoreType.WHITE ? Mth.clamp_float(tile.gravity / 2.0F, 0.0F, 1.0F) * 5.0F / 16.0F : 0.0F;
+      float f = type == BlockDensityAnomaly.CoreType.WHITE ? Mth.clamp(tile.gravity / 2.0F, 0.0F, 1.0F) * 5.0F / 16.0F : 0.0F;
       tessellator.startDrawingQuads();
-      tessellator.setTranslation(x - tile.xCoord, y - tile.yCoord, z - tile.zCoord);
+      tessellator.setTranslation(x - tile.x, y - tile.y, z - tile.z);
       tessellator.setColorOpaque_F(1.0F, 1.0F, 1.0F);
       this.renderBlocks.setRenderAllFaces(f > 0.0F);
       this.renderBlocks.setRenderBounds(f, f, f, 1.0F - f, 1.0F - f, 1.0F - f);
       BlockDensityAnomaly.renderPass = 1;
-      this.renderBlocks.renderStandardBlock(tile.getBlockType(), tile.xCoord, tile.yCoord, tile.zCoord);
+      this.renderBlocks.renderStandardBlock(tile.getBlockType(), tile.x, tile.y, tile.z);
       BlockDensityAnomaly.renderPass = 0;
-      this.renderBlocks.renderStandardBlock(tile.getBlockType(), tile.xCoord, tile.yCoord, tile.zCoord);
+      this.renderBlocks.renderStandardBlock(tile.getBlockType(), tile.x, tile.y, tile.z);
       RenderHelper.disableStandardItemLighting();
       GL11.glBlendFunc(770, 771);
       GL11.glEnable(3042);

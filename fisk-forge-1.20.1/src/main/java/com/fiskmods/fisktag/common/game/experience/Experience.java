@@ -113,6 +113,6 @@ public interface Experience {
    }
 
    static int xpBarCap(int level) {
-      return Mth.floor_double(2000.0 * Math.exp(0.025F * level));
+      return Mth.floor(2000.0 * Math.exp(0.025F * level));
    }
 }

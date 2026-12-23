@@ -11,19 +11,19 @@ import net.minecraft.world.level.Level;
 public class EntityThrowingStar extends EntityBatarang {
    public EntityThrowingStar(Level world) {
       super(world);
-      this.setSize(0.15F, 0.15F);
+      this.refreshDimensions(0.15F, 0.15F);
       this.damageProfile = DamageProfiles.THROWING_STARS;
    }
 
    public EntityThrowingStar(Level world, double x, double y, double z) {
       super(world, x, y, z);
-      this.setSize(0.15F, 0.15F);
+      this.refreshDimensions(0.15F, 0.15F);
       this.damageProfile = DamageProfiles.THROWING_STARS;
    }
 
    public EntityThrowingStar(Level world, LivingEntity shooter, DamageProfile profile) {
       super(world, shooter, profile);
-      this.setSize(0.15F, 0.15F);
+      this.refreshDimensions(0.15F, 0.15F);
    }
 
    @Override

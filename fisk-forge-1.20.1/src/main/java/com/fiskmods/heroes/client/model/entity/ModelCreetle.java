@@ -173,7 +173,7 @@ public class ModelCreetle extends ModelBase {
       this.wingL2.rotationPointX = 1.0F + t;
       this.setRotateAngle(this.wingR1, 0.08726646F + f9, -f10, -0.08726646F - f11);
       this.setRotateAngle(this.wingL1, 0.08726646F + f9, f10, 0.08726646F + f11);
-      if (entity.getHeldItem() != null) {
+      if (entity.getMainHandItem() != null) {
          this.setRotateAngle(this.legR3, -0.5F - this.head.rotateAngleX * 0.7F, -1.6F + this.head.rotateAngleX, -1.1F + this.head.rotateAngleX / 2.0F);
       }
    }

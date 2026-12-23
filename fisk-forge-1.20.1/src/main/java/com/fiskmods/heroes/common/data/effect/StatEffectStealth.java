@@ -12,17 +12,17 @@ public class StatEffectStealth extends StatEffect {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, StatusEffect status) {
+   public void tick(LivingEntity entity, StatusEffect status) {
       entity.setInvisible(true);
    }
 
    @Override
    public void onApplied(LivingEntity entity, StatusEffect status) {
-      for (Entity e : entity.worldObj.loadedEntityList) {
+      for (Entity e : entity.level.loadedEntityList) {
          if (e instanceof Mob) {
             Mob living = (Mob)e;
-            if (living.getAttackTarget() == entity) {
-               living.setAttackTarget(null);
+            if (living.getTarget() == entity) {
+               living.setTarget(null);
             }
          }
 

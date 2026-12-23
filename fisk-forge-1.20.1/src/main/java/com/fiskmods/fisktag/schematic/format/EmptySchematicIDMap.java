@@ -17,6 +17,6 @@ public class EmptySchematicIDMap implements SchematicIDMap {
    }
 
    @Override
-   public void writeToNBT(CompoundTag nbt) {
+   public void save(CompoundTag nbt) {
    }
 }

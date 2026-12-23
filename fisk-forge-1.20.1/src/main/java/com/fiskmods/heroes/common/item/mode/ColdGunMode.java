@@ -12,12 +12,12 @@ public enum ColdGunMode {
    ColdGunMode() {
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "tooltip.cold_gun.mode." + this.name().toLowerCase(Locale.ROOT);
    }
 
    @Override
    public String toString() {
-      return this.getUnlocalizedName();
+      return this.getDescriptionId();
    }
 }

@@ -19,10 +19,10 @@ public class PagePower extends Page {
    private final List<Page> pages;
 
    private PagePower(Power power, List<Page> pages) {
-      super("", power.getUnlocalizedName());
+      super("", power.getDescriptionId());
       this.power = power;
       this.pages = pages;
-      this.setPageId(power.getUnlocalizedName());
+      this.setPageId(power.getDescriptionId());
    }
 
    @Override
@@ -44,7 +44,7 @@ public class PagePower extends Page {
                j.add(
                   "\t"
                      + EnumChatFormatting.DARK_AQUA
-                     + String.format("* <link=%s?c=%s>%s</link>", e.modifier.getUnlocalizedName(), "DARK_AQUA", e.modifier.getLocalizedName())
+                     + String.format("* <link=%s?c=%s>%s</link>", e.modifier.getDescriptionId(), "DARK_AQUA", e.modifier.getLocalizedName())
                );
                String sx = e.modifier.format(e, "   ");
                if (sx != null) {
@@ -61,7 +61,7 @@ public class PagePower extends Page {
             sx = String.format("%s (%s)", sx, I18n.format(hero.getVersion(), new Object[0]));
          }
 
-         j1.add(String.format("* <link=%s?c=BLACK>%s</link>", hero.getUnlocalizedName(), sx));
+         j1.add(String.format("* <link=%s?c=BLACK>%s</link>", hero.getDescriptionId(), sx));
       });
       String s = j1.toString();
       if (pages.getLast().text.split("\n").length + s.split("\n").length + 2 <= (pages.size() == 1 ? 12 : 14)) {

@@ -21,12 +21,12 @@ public abstract class AbstractEntityBlastEffect extends AbstractEntityCastEffect
    @Override
    public void writeSpawnData(ByteBuf buf) {
       super.writeSpawnData(buf);
-      buf.writeInt(this.anchorEntity != null ? this.anchorEntity.getEntityId() : -1);
+      buf.writeInt(this.anchorEntity != null ? this.anchorEntity.getId() : -1);
    }
 
    @Override
    public void readSpawnData(ByteBuf buf) {
       super.readSpawnData(buf);
-      this.anchorEntity = this.worldObj.getEntityByID(buf.readInt());
+      this.anchorEntity = this.level.getEntityByID(buf.readInt());
    }
 }

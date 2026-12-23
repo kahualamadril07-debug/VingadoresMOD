@@ -29,7 +29,7 @@ public class SpellSet extends ArrayList<Spell> implements IPowerProperty<SpellSe
       this.modifierEntry = entry;
       this.forEach(t -> {
          ResourceLocation name = t.spellType.getRegistryName();
-         t.init(entry, key.restart(name.getResourceDomain() + ":spells").add(name.getResourcePath()), getter);
+         t.init(entry, key.restart(name.getNamespace() + ":spells").add(name.getPath()), getter);
       });
       return this;
    }
@@ -63,7 +63,7 @@ public class SpellSet extends ArrayList<Spell> implements IPowerProperty<SpellSe
             if (type == null) {
                HeroPackEngine.warnWithPath("Unknown SpellType '{}'", name);
             } else if (in.peek() == JsonToken.BEGIN_OBJECT) {
-               HeroPackEngine.getNavigator().push(name);
+               HeroPackEngine.getNavigation().push(name);
                Spell spell = type.constructor.apply(set);
                in.beginObject();
 
@@ -78,7 +78,7 @@ public class SpellSet extends ArrayList<Spell> implements IPowerProperty<SpellSe
 
                in.endObject();
                set.add(spell);
-               HeroPackEngine.getNavigator().back();
+               HeroPackEngine.getNavigation().back();
                continue;
             }
          }
@@ -99,7 +99,7 @@ public class SpellSet extends ArrayList<Spell> implements IPowerProperty<SpellSe
       public void onRegister(Modifier modifier, PathJoiner key) {
          for (SpellType type : SpellType.REGISTRY) {
             ResourceLocation name = type.getRegistryName();
-            type.registerRules(modifier, key.restart(name.getResourceDomain() + ":spells").add(name.getResourcePath()), this::registerRule);
+            type.registerRules(modifier, key.restart(name.getNamespace() + ":spells").add(name.getPath()), this::registerRule);
          }
       }
    }

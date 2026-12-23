@@ -18,7 +18,7 @@ public abstract class GuiHeroPackList extends GuiListExtended {
       this.mc = mc;
       this.list = list;
       this.field_148163_i = false;
-      this.setHasListHeader(true, (int)(mc.fontRendererObj.FONT_HEIGHT * 1.5F));
+      this.setHasListHeader(true, (int)(mc.font.FONT_HEIGHT * 1.5F));
    }
 
    protected void drawSlot(int index, int x, int y, int slotHeight, Tessellator tessellator, int mouseX, int mouseY) {
@@ -29,8 +29,8 @@ public abstract class GuiHeroPackList extends GuiListExtended {
    protected void drawListHeader(int x, int y, Tessellator tessellator) {
       String s = EnumChatFormatting.UNDERLINE.toString() + EnumChatFormatting.BOLD + this.getHeader();
       this.mc
-         .fontRendererObj
-         .drawString(s, x + this.width / 2 - this.mc.fontRendererObj.getStringWidth(s) / 2, Math.min(this.top + 3, y), 16777215);
+         .font
+         .drawString(s, x + this.width / 2 - this.mc.font.getStringWidth(s) / 2, Math.min(this.top + 3, y), 16777215);
    }
 
    public boolean func_148179_a(int mouseX, int mouseY, int button) {
@@ -39,9 +39,9 @@ public abstract class GuiHeroPackList extends GuiListExtended {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       synchronized (this.list) {
-         super.drawScreen(mouseX, mouseY, partialTicks);
+         super.render(mouseX, mouseY, partialTicks);
       }
    }
 

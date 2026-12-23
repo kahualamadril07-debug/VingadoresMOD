@@ -51,7 +51,7 @@ public class RenderPropEquippedItem extends HeroRenderProp {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       if (this.itemsRaw != null) {
          JsonReader in = new JsonReader(new StringReader(this.itemsRaw));
          Throwable var3 = null;

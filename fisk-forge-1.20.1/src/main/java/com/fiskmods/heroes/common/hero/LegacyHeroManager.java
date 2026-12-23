@@ -213,31 +213,31 @@ public enum LegacyHeroManager {
          this.idMap.clear();
       }
 
-      if (nbt.hasKey("LegacyMappings", 9)) {
-         ListTag list = nbt.getTagList("LegacyMappings", 10);
+      if (nbt.contains("LegacyMappings", 9)) {
+         ListTag list = nbt.getList("LegacyMappings", 10);
 
-         for (int i = 0; i < list.tagCount(); i++) {
+         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompoundTagAt(i);
-            this.idMap.put(tag.getInteger("K"), Pair.of(tag.getString("V"), Integer.valueOf(tag.getByte("i"))));
+            this.idMap.put(tag.getInt("K"), Pair.of(tag.getString("V"), Integer.valueOf(tag.getByte("i"))));
          }
       }
 
       this.dirty = false;
    }
 
-   public void writeToNBT(CompoundTag nbt) {
+   public void save(CompoundTag nbt) {
       if (!this.idMap.isEmpty()) {
          ListTag list = new ListTag();
 
          for (Entry<Integer, Pair<String, Integer>> e : this.idMap.entrySet()) {
             CompoundTag tag = new CompoundTag();
-            tag.setByte("i", e.getValue().getValue().byteValue());
-            tag.setString("V", e.getValue().getKey());
-            tag.setInteger("K", e.getKey());
-            list.appendTag(tag);
+            tag.putByte("i", e.getValue().getValue().byteValue());
+            tag.putString("V", e.getValue().getKey());
+            tag.putInt("K", e.getKey());
+            list.add(tag);
          }
 
-         nbt.setTag("LegacyMappings", list);
+         nbt.put("LegacyMappings", list);
       }
    }
 

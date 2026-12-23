@@ -79,19 +79,19 @@ public enum RuleHandler {
    public void readFromNBT(CompoundTag nbt) {
       this.prevDef = new RuleSet();
       this.ruleSet = new RuleSet();
-      if (nbt.hasKey("DefaultRules", 10)) {
-         this.prevDef.readFromNBT(nbt.getCompoundTag("DefaultRules"));
+      if (nbt.contains("DefaultRules", 10)) {
+         this.prevDef.readFromNBT(nbt.getCompound("DefaultRules"));
       }
 
-      if (nbt.hasKey("RuleSet", 10)) {
-         this.updateDefaults(this.ruleSet.readFromNBT(nbt.getCompoundTag("RuleSet")));
+      if (nbt.contains("RuleSet", 10)) {
+         this.updateDefaults(this.ruleSet.readFromNBT(nbt.getCompound("RuleSet")));
       }
    }
 
-   public void writeToNBT(CompoundTag nbt) {
-      nbt.setTag("DefaultRules", new RuleSet().writeToNBT(new CompoundTag()));
+   public void save(CompoundTag nbt) {
+      nbt.put("DefaultRules", new RuleSet().save(new CompoundTag()));
       if (this.ruleSet != null) {
-         nbt.setTag("RuleSet", this.ruleSet.writeToNBT(new CompoundTag()));
+         nbt.put("RuleSet", this.ruleSet.save(new CompoundTag()));
       }
    }
 

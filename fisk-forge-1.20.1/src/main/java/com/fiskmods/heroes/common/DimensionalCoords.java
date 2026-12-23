@@ -24,7 +24,7 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
    }
 
    public DimensionalCoords(CompoundTag nbt) {
-      this(nbt.getInteger("x"), nbt.getInteger("y"), nbt.getInteger("z"), nbt.getInteger("dim"));
+      this(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"), nbt.getInt("dim"));
    }
 
    public DimensionalCoords(ByteBuf buf) {
@@ -53,7 +53,7 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
 
    public DimensionalCoords set(BlockEntity tile) {
       return tile.getWorld() != null
-         ? this.set(tile.xCoord, tile.yCoord, tile.zCoord, tile.getWorld().provider.dimensionId)
+         ? this.set(tile.x, tile.y, tile.z, tile.getWorld().provider.dimensionId)
          : this;
    }
 
@@ -122,12 +122,12 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
          : this.dimension - coords.dimension;
    }
 
-   public CompoundTag writeToNBT() {
+   public CompoundTag save() {
       CompoundTag nbt = new CompoundTag();
-      nbt.setInteger("x", this.posX);
-      nbt.setInteger("y", this.posY);
-      nbt.setInteger("z", this.posZ);
-      nbt.setInteger("dim", this.dimension);
+      nbt.putInt("x", this.posX);
+      nbt.putInt("y", this.posY);
+      nbt.putInt("z", this.posZ);
+      nbt.putInt("dim", this.dimension);
       return nbt;
    }
 

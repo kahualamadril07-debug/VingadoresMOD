@@ -16,23 +16,23 @@ public class TileEntityIceLayer extends TileEntitySH {
    }
 
    public void updateEntity() {
-      float temp = TemperatureHelper.getCurrentBiomeTemperature(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
+      float temp = TemperatureHelper.getCurrentBiomeTemperature(this.level, this.x, this.y, this.z);
       this.ticks++;
-      if (temp > 0.0F || this.worldObj.getSavedLightValue(EnumSkyBlock.Block, this.xCoord, this.yCoord, this.zCoord) > 11) {
+      if (temp > 0.0F || this.level.getSavedLightValue(EnumSkyBlock.Block, this.x, this.y, this.z) > 11) {
          int metadata = this.getBlockMetadata();
          ForgeDirection dir = ForgeDirection.getOrientation(metadata);
          if ((
                this.thickness < 60
-                  || this.worldObj.getBlock(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ)
+                  || this.level.getBlockState(this.x + dir.offsetX, this.y + dir.offsetY, this.z + dir.offsetZ)
                      != ModBlocks.iceLayer
-                  || this.worldObj.getBlockMetadata(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ)
+                  || this.level.getBlockMetadata(this.x + dir.offsetX, this.y + dir.offsetY, this.z + dir.offsetZ)
                      != metadata
             )
             && --this.thawTicks <= 0) {
             if (this.thickness > 1) {
                this.setThickness(--this.thickness);
             } else {
-               this.worldObj.setBlockToAir(this.xCoord, this.yCoord, this.zCoord);
+               this.level.removeBlock(this.x, this.y, this.z);
             }
 
             this.thawTicks = Math.max(20 + new Random(this.ticks * 100).nextInt(60) - Math.round(temp), 10);
@@ -42,18 +42,18 @@ public class TileEntityIceLayer extends TileEntitySH {
 
    public void setThickness(int thickness) {
       this.thickness = Math.min(thickness, 64);
-      this.markBlockForUpdate();
+      this.sendBlockUpdated();
    }
 
    @Override
    public void readCustomNBT(CompoundTag nbt) {
-      this.thickness = nbt.getInteger("Thickness");
-      this.thawTicks = nbt.getInteger("ThawTicks");
+      this.thickness = nbt.getInt("Thickness");
+      this.thawTicks = nbt.getInt("ThawTicks");
    }
 
    @Override
    public void writeCustomNBT(CompoundTag nbt) {
-      nbt.setInteger("Thickness", this.thickness);
-      nbt.setInteger("ThawTicks", this.thawTicks);
+      nbt.putInt("Thickness", this.thickness);
+      nbt.putInt("ThawTicks", this.thawTicks);
    }
 }

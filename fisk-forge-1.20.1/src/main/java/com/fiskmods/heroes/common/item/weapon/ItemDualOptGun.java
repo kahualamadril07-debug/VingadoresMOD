@@ -58,12 +58,12 @@ public abstract class ItemDualOptGun extends ItemGun implements IDualOptionalIte
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       if (!IDualItem.test(stack)) {
-         super.applyItemAnimations(model, entity, stack, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, aiming);
+         super.applyItemAnimations(model, entity, stack, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot, aiming);
       } else {
          float reload = Vars.RELOAD_TIMER.interpolate(entity);
          if (reload > 0.0F) {
@@ -164,8 +164,8 @@ public abstract class ItemDualOptGun extends ItemGun implements IDualOptionalIte
       return !this.isDual(stack);
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      String s = super.getUnlocalizedName(stack);
+   public String getDescriptionId(ItemStack stack) {
+      String s = super.getDescriptionId(stack);
       return this.isDual(stack) ? s + ".dual" : s;
    }
 

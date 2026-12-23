@@ -153,14 +153,14 @@ public class MovingSoundEvent extends MovingSound implements IDistantSound {
          }
 
          if (this.isBeam) {
-            Vec3 look = this.theEntity.getLookVec();
+            Vec3 look = this.theEntity.getLookAngle();
             if (look != null) {
                Vec3 src = Vectors.getPosition(this.theEntity, 1.0F);
                Vec3 dst = Vectors.add(src, Vectors.multiply(look, Vars.HEAT_VISION_LENGTH.get(this.theEntity)));
                Vec3 v = Vectors.nearestPointOnLine(src, dst, Minecraft.getMinecraft().thePlayer.getPosition(1.0F));
-               this.xPosF = (float)v.xCoord;
-               this.yPosF = (float)v.yCoord;
-               this.zPosF = (float)v.zCoord;
+               this.xPosF = (float)v.x;
+               this.yPosF = (float)v.y;
+               this.zPosF = (float)v.z;
                return;
             }
          }

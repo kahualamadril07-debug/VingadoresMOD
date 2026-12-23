@@ -17,7 +17,7 @@ public class PizzaDamageEffect implements PizzaEffect {
 
    @Override
    public void execute(LivingEntity entity, Nutrition nutrition, int amplified) {
-      entity.attackEntityFrom(this.source, this.damage * (1 + amplified));
+      entity.hurt(this.source, this.damage * (1 + amplified));
    }
 
    @Override

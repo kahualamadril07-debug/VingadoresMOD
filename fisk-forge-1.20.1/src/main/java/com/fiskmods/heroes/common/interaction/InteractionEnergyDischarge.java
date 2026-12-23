@@ -51,7 +51,7 @@ public class InteractionEnergyDischarge extends InteractionBase {
                   profile.apply(mop.entityHit, sender, ModDamageSources.PLASMA, false);
                }
 
-               sender.worldObj.spawnEntityInWorld(new EntityEnergyDischarge(sender.worldObj, sender, sender, mop.hitVec, 3));
+               sender.level.addFreshEntity(new EntityEnergyDischarge(sender.level, sender, sender, mop.hitVec, 3));
                Vars.ENERGY_CHARGE.set(sender, 0.0F).sync();
                e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
             }

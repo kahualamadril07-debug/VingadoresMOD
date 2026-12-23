@@ -11,7 +11,7 @@ public class MessageUpdateStepHeight extends AbstractMessage<MessageUpdateStepHe
    }
 
    public MessageUpdateStepHeight(Entity entity, float height) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.stepHeight = height;
    }
 

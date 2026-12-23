@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.network.MessageData;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.WorldTickEvent;
 import java.util.Collection;
@@ -28,7 +28,7 @@ public enum DataEventHandler {
 
    @SubscribeEvent
    public void onStartTracking(StartTracking event) {
-      if (event.entityPlayer != null && !event.entityPlayer.worldObj.isRemote && event.target instanceof IDataHolder) {
+      if (event.entityPlayer != null && !event.entityPlayer.level.isClientSide && event.target instanceof IDataHolder) {
          this.tracking.put((ServerPlayer)event.entityPlayer, event.target);
       }
    }
@@ -51,9 +51,9 @@ public enum DataEventHandler {
    }
 
    @SubscribeEvent
-   public void onLivingUpdate(LivingUpdateEvent event) {
+   public void aiStep(LivingUpdateEvent event) {
       if (DataVar.isTracking(event.entity) && !(event.entity instanceof Player)) {
-         DataVar.onUpdate(event.entity);
+         DataVar.tick(event.entity);
       }
    }
 }

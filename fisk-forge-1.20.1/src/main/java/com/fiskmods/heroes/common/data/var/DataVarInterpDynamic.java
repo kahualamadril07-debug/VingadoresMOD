@@ -22,7 +22,7 @@ public class DataVarInterpDynamic<T> extends DataVarInterp<T> implements IDynami
    @Override
    public void init(ClassType<T> type, ResourceLocation name) {
       this.typeClass = type;
-      this.prevData.init(type, new ResourceLocation(name.getResourceDomain(), "dyn/prev_" + name.getResourcePath().substring(4)));
+      this.prevData.init(type, new ResourceLocation(name.getNamespace(), "dyn/prev_" + name.getPath().substring(4)));
    }
 
    @Override

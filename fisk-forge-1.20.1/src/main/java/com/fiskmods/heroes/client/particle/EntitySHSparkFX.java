@@ -16,7 +16,7 @@ public class EntitySHSparkFX extends EntityFX {
       this.particleGreen = 0.1F + this.rand.nextFloat() * 0.5F;
       this.particleBlue = 0.0F;
       this.setParticleTextureIndex(this.rand.nextInt(3));
-      this.setSize(0.02F, 0.02F);
+      this.refreshDimensions(0.02F, 0.02F);
       this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.5F + 1.0F);
    }
 
@@ -28,8 +28,8 @@ public class EntitySHSparkFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.motionY -= 0.05;
    }
 }

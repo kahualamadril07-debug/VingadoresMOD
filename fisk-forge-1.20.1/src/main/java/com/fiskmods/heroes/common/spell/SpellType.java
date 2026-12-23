@@ -51,13 +51,13 @@ public class SpellType extends FiskRegistryEntry<SpellType> {
       factory.apply(key.add("cooldown"), true);
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "spell." + this.getName().replace(':', '.');
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName() + ".name");
+      return Language.translateToLocal(this.getDescriptionId() + ".name");
    }
 
    public String getName() {

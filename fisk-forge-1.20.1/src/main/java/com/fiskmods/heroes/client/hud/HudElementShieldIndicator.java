@@ -19,7 +19,7 @@ public class HudElementShieldIndicator extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.prevFade = this.fade;
       int cooldown = Vars.SHIELD_COOLDOWN.get(this.mc.thePlayer);
       if (cooldown > 0 && ShieldHelper.hasShieldOut(this.mc.thePlayer)) {
@@ -55,7 +55,7 @@ public class HudElementShieldIndicator extends HudElement {
             this.drawTexturedModalRect(x, y, 0, 0, 2, 18);
             ShieldInfo shieldInfo = ShieldHelper.getShieldInfo(this.mc.thePlayer);
             if (shieldInfo != null) {
-               int i = Mth.ceiling_float_int((1.0F - Vars.SHIELD_DAMAGE.get(this.mc.thePlayer) / shieldInfo.getShield().health) * 17.0F);
+               int i = Mth.ceil((1.0F - Vars.SHIELD_DAMAGE.get(this.mc.thePlayer) / shieldInfo.getShield().health) * 17.0F);
                if (i > 0) {
                   GL11.glColor4f(1.0F, 1.0F, 1.0F, f);
                   this.drawTexturedModalRect(x, y + 17 - i, 0, 0, 1, i);

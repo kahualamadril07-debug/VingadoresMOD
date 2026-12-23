@@ -45,8 +45,8 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       this.tileentity = tile;
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       int x = 15;
       int y = 15;
       this.buttonList.add(new GuiHeroTree.Button(0, x, y));
@@ -63,7 +63,7 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       Keyboard.enableRepeatEvents(true);
       if (this.searchBox == null) {
          x += 30;
-         this.searchBox = new TextBox(this.fontRendererObj, x, y, 160, 14);
+         this.searchBox = new TextBox(this.font, x, y, 160, 14);
          this.searchBox.setMaxStringLength(64);
          this.searchBox.setChangeListener(this::updateSearch);
       }
@@ -100,7 +100,7 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       }
    }
 
-   public void updateScreen() {
+   public void tick() {
       this.prevUnlockTimer = this.unlockTimer;
       if (this.unlocking) {
          if (this.unlockAmount > -6) {
@@ -175,7 +175,7 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       }
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
       if (!this.searchBox.textboxKeyTyped(c, key) && (key == 1 || key == this.mc.gameSettings.keyBindInventory.getKeyCode())) {
          this.mc.displayGuiScreen(null);
          this.mc.setIngameFocus();
@@ -195,11 +195,11 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       lastOpenedNode = this.tree.focused() != null ? this.tree.focused().entry.getName() : null;
       lastSearch = this.searchBox.getText();
       lastOverview = this.tree.getOverview();
@@ -210,9 +210,9 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       Keyboard.enableRepeatEvents(false);
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.mc != null) {
-         this.drawDefaultBackground();
+         this.renderBackground();
       }
 
       if (!this.loadingStats) {
@@ -224,15 +224,15 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
             Mouse.getDWheel();
          }
 
-         this.tree.drawTree(mouseX, mouseY, this.zLevel, partialTicks, itemRender, this.mc, this.fontRendererObj);
+         this.tree.drawTree(mouseX, mouseY, this.zLevel, partialTicks, itemRender, this.mc, this.font);
          GL11.glPushMatrix();
          GL11.glTranslatef(0.0F, 0.0F, this.zLevel + 700.0F);
          this.searchBox.drawTextBox(mx, my, partialTicks, this.mc);
-         this.sidebar.drawSidebar(mouseX, mouseY, partialTicks, this.mc, this.fontRendererObj);
-         super.drawScreen(mx, my, partialTicks);
+         this.sidebar.drawSidebar(mouseX, mouseY, partialTicks, this.mc, this.font);
+         super.render(mx, my, partialTicks);
          List<String> text = this.sidebar.getHoverText(this.mc.thePlayer);
          if (!text.isEmpty()) {
-            this.drawHoveringText(text, mx, my, this.fontRendererObj);
+            this.drawHoveringText(text, mx, my, this.font);
          }
 
          GL11.glPopMatrix();

@@ -33,25 +33,25 @@ public class GuiSHBook extends GuiScreen {
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       Rectangle bounds = new Rectangle((this.width - 278) / 2, (this.height - 180) / 2, 139, 180);
       GL11.glDisable(3553);
       GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);
       this.drawTexturedModalRect(bounds.x, bounds.y, 0, 0, bounds.width, bounds.height);
       GL11.glEnable(3553);
-      boolean unicode = this.fontRendererObj.getUnicodeFlag();
-      this.fontRendererObj.setUnicodeFlag(true);
+      boolean unicode = this.font.getUnicodeFlag();
+      this.font.setUnicodeFlag(true);
       if (!this.pages.isEmpty()) {
          List<Rectangle> takenSpace = new ArrayList<>();
          Page page = this.pages.get(0);
 
          for (IPageComponent c : page.getComponents()) {
             List<Runnable> renderList = new ArrayList<>();
-            Rectangle rect = c.draw(this, this.fontRendererObj, bounds, renderList);
+            Rectangle rect = c.draw(this, this.font, bounds, renderList);
             if (rect != null) {
                Rectangle r;
                while ((r = takenSpace.stream().filter(t -> t.intersects(rect)).findFirst().orElse(null)) != null) {
@@ -74,7 +74,7 @@ public class GuiSHBook extends GuiScreen {
          }
       }
 
-      this.fontRendererObj.setUnicodeFlag(unicode);
+      this.font.setUnicodeFlag(unicode);
    }
 
    public void drawTexturedModalRect(int x, int y, int u, int v, int width, int height, int texWidth, int texHeight) {

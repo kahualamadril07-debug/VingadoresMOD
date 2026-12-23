@@ -13,7 +13,7 @@ public class DataVarWebSwingTimer extends DataVarInterp<Float> {
    }
 
    private static void onValueChanged(Entity entity, Float prev, Float value) {
-      if (value == 1.0F && prev < 1.0F && entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (value == 1.0F && prev < 1.0F && entity.level.isClientSide && entity instanceof LivingEntity) {
          SHHelper.dispatchSound((LivingEntity)entity, SoundTrigger.SWING, Modifier.WEB_SWINGING);
       }
    }

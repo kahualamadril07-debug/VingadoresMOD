@@ -78,7 +78,7 @@ public class BoundingBox {
    }
 
    public boolean isPointInside(Point2f p) {
-      return p.xCoord > this.minX && p.xCoord < this.maxX && p.yCoord > this.minY && p.yCoord < this.maxY;
+      return p.x > this.minX && p.x < this.maxX && p.y > this.minY && p.y < this.maxY;
    }
 
    public float getAverageEdgeLength() {
@@ -168,19 +168,19 @@ public class BoundingBox {
       }
 
       Point2f result = null;
-      if (x0 != null && (result == null || a.squareDistanceTo(x0) < a.squareDistanceTo(result))) {
+      if (x0 != null && (result == null || a.distanceToSqr(x0) < a.distanceToSqr(result))) {
          result = x0;
       }
 
-      if (x1 != null && (result == null || a.squareDistanceTo(x1) < a.squareDistanceTo(result))) {
+      if (x1 != null && (result == null || a.distanceToSqr(x1) < a.distanceToSqr(result))) {
          result = x1;
       }
 
-      if (y0 != null && (result == null || a.squareDistanceTo(y0) < a.squareDistanceTo(result))) {
+      if (y0 != null && (result == null || a.distanceToSqr(y0) < a.distanceToSqr(result))) {
          result = y0;
       }
 
-      if (y1 != null && (result == null || a.squareDistanceTo(y1) < a.squareDistanceTo(result))) {
+      if (y1 != null && (result == null || a.distanceToSqr(y1) < a.distanceToSqr(result))) {
          result = y1;
       }
 
@@ -188,11 +188,11 @@ public class BoundingBox {
    }
 
    private boolean isPointInY(Point2f p) {
-      return p != null && p.yCoord >= this.minY && p.yCoord <= this.maxY;
+      return p != null && p.y >= this.minY && p.y <= this.maxY;
    }
 
    private boolean isPointInX(Point2f p) {
-      return p != null && p.xCoord >= this.minX && p.xCoord <= this.maxX;
+      return p != null && p.x >= this.minX && p.x <= this.maxX;
    }
 
    public Point2f center() {

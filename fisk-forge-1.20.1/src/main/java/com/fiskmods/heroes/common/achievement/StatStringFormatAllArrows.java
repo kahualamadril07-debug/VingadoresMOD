@@ -22,7 +22,7 @@ public enum StatStringFormatAllArrows implements IStatStringFormat {
       if (this.mc.thePlayer != null) {
          int amount = DataManager.getArrowsCollected(this.mc.thePlayer);
          int total = SHPlayerData.getData(this.mc.thePlayer).arrowCollection.values().stream().reduce(0, Integer::sum);
-         int progress = Mth.floor_float((float)total / (DataManager.serverArrows * 32) * 100.0F);
+         int progress = Mth.floor((float)total / (DataManager.serverArrows * 32) * 100.0F);
          s = s
             + "\n\n"
             + Language.translateToLocalFormatted(SHAchievements.ALL_ARROWS.statId + ".progress", new Object[]{progress, amount, DataManager.serverArrows});

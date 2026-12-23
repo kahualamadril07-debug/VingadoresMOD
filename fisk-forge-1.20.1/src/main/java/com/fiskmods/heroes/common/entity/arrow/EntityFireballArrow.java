@@ -76,15 +76,15 @@ public class EntityFireballArrow extends EntityTrickArrow {
             v = Vectors.centerOf(this);
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             Hero hero = HeroTracker.get(this.getShooter());
             float radius = Rule.RADIUS_FIREBALLARROW.get(this.getShooter(), hero);
             float dmg = Rule.DMG_FIREBALLARROW.get(this.getShooter(), hero);
 
-            for (Entity entity : Vectors.getEntitiesNear(Entity.class, this.worldObj, v.xCoord, v.yCoord, v.zCoord, radius)) {
+            for (Entity entity : Vectors.getEntitiesNear(Entity.class, this.level, v.x, v.y, v.z, radius)) {
                if (entity != this.getShooter() && entity != mop.entityHit) {
                   float f = FiskMath.getScaledDistance(v, Vectors.centerOf(entity), radius);
-                  if (entity.attackEntityFrom(ModDamageSources.causeFireballDamage(this, this.getShooter()), Math.max(dmg * f, 1.0F))) {
+                  if (entity.hurt(ModDamageSources.causeFireballDamage(this, this.getShooter()), Math.max(dmg * f, 1.0F))) {
                      SHHelper.ignite(entity, 3);
                   }
                }
@@ -96,16 +96,16 @@ public class EntityFireballArrow extends EntityTrickArrow {
             for (int i = 0; i < 100; i++) {
                SHParticleType.SHORT_FLAME
                   .spawn(
-                     v.xCoord + (this.rand.nextFloat() - 0.5F) * spread,
-                     v.yCoord + (this.rand.nextFloat() - 0.5F) * spread,
-                     v.zCoord + (this.rand.nextFloat() - 0.5F) * spread,
+                     v.x + (this.rand.nextFloat() - 0.5F) * spread,
+                     v.y + (this.rand.nextFloat() - 0.5F) * spread,
+                     v.z + (this.rand.nextFloat() - 0.5F) * spread,
                      (this.rand.nextFloat() - 0.5F) * spread1,
                      (this.rand.nextFloat() - 0.5F) * spread1,
                      (this.rand.nextFloat() - 0.5F) * spread1
                   );
             }
 
-            this.worldObj.spawnParticle("largeexplode", v.xCoord, v.yCoord, v.zCoord, 0.0, 0.0, 0.0);
+            this.level.spawnParticle("largeexplode", v.x, v.y, v.z, 0.0, 0.0, 0.0);
          }
 
          this.playSound(SHSounds.ENTITY_FIREBALL_EXPLODE.toString(), 1.5F, 0.9F);

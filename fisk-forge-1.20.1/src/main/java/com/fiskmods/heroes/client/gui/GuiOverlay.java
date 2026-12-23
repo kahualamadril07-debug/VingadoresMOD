@@ -19,8 +19,8 @@ import com.fiskmods.heroes.client.hud.HudElementStatusEffects;
 import com.fiskmods.heroes.client.hud.HudElementTreadmill;
 import com.fiskmods.heroes.client.hud.HudElementUtilityBelt;
 import com.fiskmods.heroes.client.hud.HudLayout;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
@@ -55,7 +55,7 @@ public class GuiOverlay extends HudLayout {
    public void onRenderGameOverlayPost(Post event) {
       super.onRenderGameOverlayPost(event);
       if (event.type == ElementType.ALL && this.mc.currentScreen != GuiEquipmentMenu.INSTANCE) {
-         GuiEquipmentMenu.INSTANCE.drawScreen(event.mouseX, event.mouseY, event.partialTicks);
+         GuiEquipmentMenu.INSTANCE.render(event.mouseX, event.mouseY, event.partialTicks);
       }
    }
 
@@ -68,7 +68,7 @@ public class GuiOverlay extends HudLayout {
          && this.mc.thePlayer != null
          && !this.mc.isGamePaused()
          && this.mc.currentScreen != GuiEquipmentMenu.INSTANCE) {
-         GuiEquipmentMenu.INSTANCE.updateScreen();
+         GuiEquipmentMenu.INSTANCE.tick();
       }
    }
 }

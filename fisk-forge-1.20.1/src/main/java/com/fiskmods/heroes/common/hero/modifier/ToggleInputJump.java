@@ -16,12 +16,12 @@ public class ToggleInputJump {
          this.flyToggleTimer--;
       }
 
-      if (!shouldDisable || disableFlying && this.flyToggleTimer != 0 && player.capabilities.isFlying) {
+      if (!shouldDisable || disableFlying && this.flyToggleTimer != 0 && player.getAbilities.flying) {
          if (FiskHeroes.proxy.getMovementInput().jump() && !this.prevJumping) {
             if (this.flyToggleTimer > 0) {
                c.accept(true);
-               if (disableFlying && player.capabilities.isFlying) {
-                  player.capabilities.isFlying = false;
+               if (disableFlying && player.getAbilities.flying) {
+                  player.getAbilities.flying = false;
                   player.sendPlayerAbilities();
                }
             }

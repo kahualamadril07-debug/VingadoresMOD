@@ -51,7 +51,7 @@ public class HudElementObjective extends HudElement implements FabricatorColors 
          int x = this.screenWidth - (int)((1.0 - d1) * 165.0);
          int y = 0;
          int maxWidth = 113;
-         int h = Math.max(35, 24 + this.mc.fontRendererObj.splitStringWidth(this.criteriaDesc, maxWidth)) + 6;
+         int h = Math.max(35, 24 + this.mc.font.splitStringWidth(this.criteriaDesc, maxWidth)) + 6;
          int g1 = Integer.MIN_VALUE;
          int b1 = -1442840576;
          int x1 = x + 35;
@@ -63,11 +63,11 @@ public class HudElementObjective extends HudElement implements FabricatorColors 
          GL11.glAlphaFunc(516, 0.003921569F);
          OpenGlHelper.glBlendFunc(770, 771, 1, 0);
          GL11.glShadeModel(7425);
-         this.drawGradientRect(x + 2, 0, this.screenWidth, h, 4615027 | g1, 2107434);
-         this.drawGradientRect(x, 0, this.screenWidth, h, 4615027 | b1, 2107434);
+         this.renderGradientBackground(x + 2, 0, this.screenWidth, h, 4615027 | g1, 2107434);
+         this.renderGradientBackground(x, 0, this.screenWidth, h, 4615027 | b1, 2107434);
          GL11.glEnable(3553);
-         this.mc.fontRendererObj.drawString(this.currNode.getLocalizedName(), x + 35, y + 7, 11400191);
-         this.mc.fontRendererObj.drawSplitString(this.criteriaDesc, x1 + 13, y1, maxWidth, 3270730);
+         this.mc.font.drawString(this.currNode.getLocalizedName(), x + 35, y + 7, 11400191);
+         this.mc.font.drawSplitString(this.criteriaDesc, x1 + 13, y1, maxWidth, 3270730);
          this.mc.getTextureManager().bindTexture(HudElement.WIDGETS);
          SHRenderHelper.setGlColor(3270730);
          this.drawTexturedModalRect(x1, y1 - 1, 36, 24, 9, 9);
@@ -78,7 +78,7 @@ public class HudElementObjective extends HudElement implements FabricatorColors 
          GL11.glShadeModel(7424);
          GL11.glEnable(3553);
          GL11.glDisable(3042);
-         Node.drawForeground(this, this.renderItem, this.currNode, true, 0.0F, this.mc, this.mc.fontRendererObj);
+         Node.drawForeground(this, this.renderItem, this.currNode, true, 0.0F, this.mc, this.mc.font);
          GL11.glAlphaFunc(516, 0.1F);
          GL11.glPopMatrix();
          GL11.glDepthMask(true);

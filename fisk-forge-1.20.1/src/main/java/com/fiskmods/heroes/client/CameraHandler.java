@@ -25,7 +25,7 @@ public class CameraHandler {
 
          for (RenderPropCameraShake shake : renderer.getProps(RenderPropCameraShake.class, mc.thePlayer)) {
             if (shake.factor > 0.0F) {
-               double vel = SHClientUtils.getMotion(mc.thePlayer).lengthVector();
+               double vel = SHClientUtils.getMotion(mc.thePlayer).length();
                float f = (float)(shake.factor * Math.pow(vel, shake.intensity));
                RandFunc.INSTANCE.set(mc.thePlayer.ticksExisted);
                gl.rotate((1.0F - RandFunc.INSTANCE.next() * 2.0F) * f, 0.0, 0.0, 1.0);

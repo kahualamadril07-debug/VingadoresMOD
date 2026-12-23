@@ -12,14 +12,14 @@ public abstract class LevelObject {
    public int height;
    public float posX;
    public float posY;
-   public float prevPosX;
-   public float prevPosY;
+   public float xo;
+   public float yo;
    public boolean isDead;
 
    public LevelObject(float x, float y, int width, int height) {
-      this.posX = this.prevPosX = x;
-      this.posY = this.prevPosY = y;
-      this.setSize(width, height);
+      this.posX = this.xo = x;
+      this.posY = this.yo = y;
+      this.refreshDimensions(width, height);
    }
 
    public abstract void draw(Graphics2D var1, Screen var2, int var3, int var4, int var5, int var6, int var7);
@@ -29,13 +29,13 @@ public abstract class LevelObject {
          return true;
       }
 
-      this.onUpdate();
+      this.tick();
       return false;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
    }
 
    public void onCollideWith(LevelObject obj) {
@@ -67,7 +67,7 @@ public abstract class LevelObject {
       this.isDead = true;
    }
 
-   public void setSize(int w, int h) {
+   public void refreshDimensions(int w, int h) {
       this.boundingBox = BoundingBox.getBoundingBox(-w / 2, -h, w / 2, 0.0F);
       this.boundingBox.offset(this.posX, this.posY);
       this.width = w;

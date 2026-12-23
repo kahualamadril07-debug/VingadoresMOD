@@ -17,14 +17,14 @@ public class TileEntityPizzaBox extends TileEntityPizza {
    public void updateEntity() {
       this.prevLidOpenTimer = this.lidOpenTimer;
       if (this.isOpen && this.lidOpenTimer == 0.0F) {
-         this.worldObj
-            .playSoundEffect(
-               this.xCoord + 0.5,
-               this.yCoord + 0.5,
-               this.zCoord + 0.5,
+         this.level
+            .playSound(
+               this.x + 0.5,
+               this.y + 0.5,
+               this.z + 0.5,
                SHSounds.BLOCK_PIZZABOX_OPEN.toString(),
                0.5F,
-               this.worldObj.rand.nextFloat() * 0.1F + 0.9F
+               this.level.rand.nextFloat() * 0.1F + 0.9F
             );
       }
 
@@ -36,14 +36,14 @@ public class TileEntityPizzaBox extends TileEntityPizza {
          }
 
          if (this.prevLidOpenTimer >= 1.0F && this.lidOpenTimer < 1.0F) {
-            this.worldObj
-               .playSoundEffect(
-                  this.xCoord + 0.5,
-                  this.yCoord + 0.5,
-                  this.zCoord + 0.5,
+            this.level
+               .playSound(
+                  this.x + 0.5,
+                  this.y + 0.5,
+                  this.z + 0.5,
                   SHSounds.BLOCK_PIZZABOX_CLOSE.toString(),
                   0.5F,
-                  this.worldObj.rand.nextFloat() * 0.1F + 0.9F
+                  this.level.rand.nextFloat() * 0.1F + 0.9F
                );
          }
       }
@@ -52,7 +52,7 @@ public class TileEntityPizzaBox extends TileEntityPizza {
    public AABB getRenderBoundingBox() {
       float r = 0.5F;
       return AABB.getBoundingBox(
-            this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1, this.yCoord + 1.5, this.zCoord + 1
+            this.x, this.y, this.z, this.x + 1, this.y + 1.5, this.z + 1
          )
          .expand(r, r, r);
    }
@@ -68,8 +68,8 @@ public class TileEntityPizzaBox extends TileEntityPizza {
    @Override
    protected void writeCustomNBT(CompoundTag nbt) {
       super.writeCustomNBT(nbt);
-      nbt.setByte("Rotation", (byte)this.rotation);
-      nbt.setBoolean("IsOpen", this.isOpen);
+      nbt.putByte("Rotation", (byte)this.rotation);
+      nbt.putBoolean("IsOpen", this.isOpen);
    }
 
    public boolean receiveClientEvent(int key, int value) {
@@ -93,8 +93,8 @@ public class TileEntityPizzaBox extends TileEntityPizza {
    public void setOpen(boolean open) {
       this.isOpen = open;
       if (this.getBlockType() instanceof BlockPizzaBox) {
-         this.worldObj.addBlockEvent(this.xCoord, this.yCoord, this.zCoord, this.getBlockType(), 1, open ? 1 : 0);
-         this.worldObj.notifyBlocksOfNeighborChange(this.xCoord, this.yCoord, this.zCoord, this.getBlockType());
+         this.level.addBlockEvent(this.x, this.y, this.z, this.getBlockType(), 1, open ? 1 : 0);
+         this.level.updateNeighborsAt(this.x, this.y, this.z, this.getBlockType());
       }
    }
 }

@@ -99,7 +99,7 @@ public class FabricatorNode implements Comparable<FabricatorNode> {
       return this.suit;
    }
 
-   public IChatComponent getDisplayName() {
+   public IChatComponent getHoverName() {
       return this.displayName;
    }
 
@@ -108,7 +108,7 @@ public class FabricatorNode implements Comparable<FabricatorNode> {
    }
 
    public String getLocalizedName() {
-      return this.suit != null ? SHFormatHelper.formatHero(this.suit.getDefault()) : this.getDisplayName().getFormattedText();
+      return this.suit != null ? SHFormatHelper.formatHero(this.suit.getDefault()) : this.getHoverName().getFormattedText();
    }
 
    public List<Condition> getConditions() {

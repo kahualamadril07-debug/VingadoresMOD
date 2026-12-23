@@ -43,7 +43,7 @@ public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> 
 
    public void onContainerClosed(Player player) {
       super.onContainerClosed(player);
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          for (int i = 0; i < this.craftMatrix.getSizeInventory(); i++) {
             ItemStack stack = this.craftMatrix.getStackInSlotOnClosing(i);
             if (stack != null) {

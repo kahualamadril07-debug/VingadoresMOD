@@ -80,7 +80,7 @@ public class GuiSelectWeapon extends GuiScreen {
       }
    }
 
-   public void initGui() {
+   public void init() {
       this.slots.clear();
       this.initialized = true;
       this.isRestricted = this.shouldBeRestricted();
@@ -134,7 +134,7 @@ public class GuiSelectWeapon extends GuiScreen {
          == Gamemode.LUCKOFTHEDRAW;
    }
 
-   public void updateScreen() {
+   public void tick() {
       if (this.initialized && this.mc != null) {
          if (this.mc.currentScreen == this) {
             if (!GameSettings.isKeyDown(this.mc.gameSettings.keyBindInventory)) {
@@ -189,11 +189,11 @@ public class GuiSelectWeapon extends GuiScreen {
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.initialized && !(this.open <= 0.0F) && !(this.prevOpen <= 0.0F) && this.mc != null) {
          GuiSelectWeapon.AbstractSlot prevHovered = this.hovered;
          this.levelViewHovered = mouseX < 60 && mouseY > this.height - 60;
@@ -202,7 +202,7 @@ public class GuiSelectWeapon extends GuiScreen {
          float f1 = this.getLevelViewTimer();
          int a1 = (int)(32.0F * f) << 24;
          int a2 = (int)(190.0F * f) << 24;
-         this.drawGradientRect(0, 0, this.width, this.height, a1, a2);
+         this.renderGradientBackground(0, 0, this.width, this.height, a1, a2);
          float offset = this.height * (1.0F - f);
          GL11.glPushMatrix();
          GL11.glTranslatef(0.0F, offset, this.zLevel + 300.0F);
@@ -218,7 +218,7 @@ public class GuiSelectWeapon extends GuiScreen {
                String desc = ((GuiSelectWeapon.ClassSlot)this.hovered).clazz.getDescription();
                if (desc != null) {
                   Rectangle b = this.hovered.bounds;
-                  this.drawHoveringText(Arrays.asList(desc.split("\\\\n")), b.x + b.width * 3 / 4, b.y + b.height / 3, this.mc.fontRendererObj);
+                  this.drawHoveringText(Arrays.asList(desc.split("\\\\n")), b.x + b.width * 3 / 4, b.y + b.height / 3, this.mc.font);
                }
             }
          }
@@ -341,7 +341,7 @@ public class GuiSelectWeapon extends GuiScreen {
                GL11.glDisable(3008);
                GL11.glAlphaFunc(516, 0.003921569F);
                OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-               mc.fontRendererObj.drawString(s, this.bounds.x + (40 - mc.fontRendererObj.getStringWidth(s)) / 2, this.bounds.y + 30 + 3, c);
+               mc.font.drawString(s, this.bounds.x + (40 - mc.font.getStringWidth(s)) / 2, this.bounds.y + 30 + 3, c);
             }
          }
 
@@ -372,7 +372,7 @@ public class GuiSelectWeapon extends GuiScreen {
             GL11.glScalef(1.5F, 1.5F, 1.5F);
             GL11.glEnable(32826);
             RenderHelper.enableGUIStandardItemLighting();
-            renderItem.renderItemAndEffectIntoGUI(mc.fontRendererObj, mc.getTextureManager(), this.getStack(), -8, -8);
+            renderItem.renderItemAndEffectIntoGUI(mc.font, mc.getTextureManager(), this.getStack(), -8, -8);
             RenderHelper.disableStandardItemLighting();
             GL11.glDisable(32826);
             GL11.glPopMatrix();
@@ -442,7 +442,7 @@ public class GuiSelectWeapon extends GuiScreen {
 
             int wheel = Mouse.getDWheel();
             if (wheel != 0) {
-               wheel = Mth.clamp_int(wheel, -1, 1);
+               wheel = Mth.clamp(wheel, -1, 1);
                int i = (this.altIndex + wheel) % n;
 
                while (i < 0) {
@@ -464,7 +464,7 @@ public class GuiSelectWeapon extends GuiScreen {
                int c = SHRenderHelper.blend(6710886, 9489663, t) | a << 24;
                int x = this.bounds.x + this.bounds.width / 2;
                int y = this.bounds.y + 30 + 3;
-               float f = mc.fontRendererObj.getStringWidth(this.getName()) / 2 + 10
+               float f = mc.font.getStringWidth(this.getName()) / 2 + 10
                   + Mth.sin((float)((mc.thePlayer.ticksExisted + partialTicks) / Math.PI));
                GL11.glPushMatrix();
                GL11.glEnable(3042);
@@ -472,9 +472,9 @@ public class GuiSelectWeapon extends GuiScreen {
                GL11.glAlphaFunc(516, 0.003921569F);
                OpenGlHelper.glBlendFunc(770, 771, 1, 0);
                GL11.glTranslatef(-f, 0.0F, 0.0F);
-               GuiSelectWeapon.this.drawCenteredString(mc.fontRendererObj, "<", x, y, c);
+               GuiSelectWeapon.this.drawCenteredString(mc.font, "<", x, y, c);
                GL11.glTranslatef(f * 2.0F, 0.0F, 0.0F);
-               GuiSelectWeapon.this.drawCenteredString(mc.fontRendererObj, ">", x, y, c);
+               GuiSelectWeapon.this.drawCenteredString(mc.font, ">", x, y, c);
                GL11.glAlphaFunc(516, 0.1F);
                GL11.glEnable(3008);
                GL11.glDisable(3042);

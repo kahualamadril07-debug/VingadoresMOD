@@ -81,11 +81,11 @@ public class InventoryItemFactory<T extends InventoryItem> {
    }
 
    public void openGui(Player player) {
-      ItemStack stack = player.inventory.getCurrentItem();
+      ItemStack stack = player.inventory.getMainHandItem();
       if (stack != null && !stack.hasTagCompound()) {
          stack.setTagCompound(new CompoundTag());
       }
 
-      player.openGui("fiskheroes", 0, player.worldObj, this.id, player.inventory.currentItem, 0);
+      player.openGui("fiskheroes", 0, player.level, this.id, player.inventory.currentItem, 0);
    }
 }

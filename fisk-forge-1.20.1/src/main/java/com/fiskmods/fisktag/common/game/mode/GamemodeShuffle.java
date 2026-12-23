@@ -68,7 +68,7 @@ public class GamemodeShuffle extends Gamemode {
       }
 
       public SwapEntry(Player target, Player dest) {
-         this(target, dest.posX, dest.posY, dest.posZ, dest.rotationYaw, dest.rotationPitch);
+         this(target, dest.posX, dest.posY, dest.posZ, dest.yRot, dest.xRot);
       }
 
       public void teleport() {

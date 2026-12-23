@@ -55,8 +55,8 @@ public class ItemChronosRifle extends ItemUntextured implements ICooldownWeapon,
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       float f = 0.25F;
@@ -75,8 +75,8 @@ public class ItemChronosRifle extends ItemUntextured implements ICooldownWeapon,
       model.bipedLeftArm.rotateAngleY += 0.4F;
       model.bipedLeftArm.rotateAngleZ -= 0.2F;
       if (aiming > 0.0F) {
-         float headX = Math.min(Mth.wrapAngleTo180_float(rotationPitch) / (180.0F / (float)Math.PI), 0.6F);
-         float headY = Mth.wrapAngleTo180_float(rotationYaw) / (180.0F / (float)Math.PI);
+         float headX = Math.min(Mth.wrapDegrees(xRot) / (180.0F / (float)Math.PI), 0.6F);
+         float headY = Mth.wrapDegrees(yRot) / (180.0F / (float)Math.PI);
          float deg = Math.abs(headY) / (float) (Math.PI / 2);
          aiming = FiskMath.curve(aiming);
          model.bipedRightArm.rotationPointX += aiming * 1.0F;
@@ -99,10 +99,10 @@ public class ItemChronosRifle extends ItemUntextured implements ICooldownWeapon,
          && Vars.RECOIL.get(player) == 0.0F
          && (iter = HeroTracker.iter(player)) != null
          && iter.hero.hasPermission(player, "USE_CHRONOS_RIFLE")) {
-         if (!player.worldObj.isRemote) {
-            EntityEnergyBolt entity = new EntityEnergyBolt(player.worldObj, player, DamageProfiles.LASER_BOLT_RIFLE, iter, true);
+         if (!player.level.isClientSide) {
+            EntityEnergyBolt entity = new EntityEnergyBolt(player.level, player, DamageProfiles.LASER_BOLT_RIFLE, iter, true);
             entity.setExplosive(true);
-            player.worldObj.spawnEntityInWorld(entity);
+            player.level.addFreshEntity(entity);
          }
 
          player.playSound(SHSounds.ITEM_CHRONOSRIFLE_SHOOT.toString(), 1.0F, 1.0F / (itemRand.nextFloat() * 0.3F + 0.7F));

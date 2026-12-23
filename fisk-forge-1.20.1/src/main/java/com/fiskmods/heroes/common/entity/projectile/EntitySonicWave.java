@@ -30,23 +30,23 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
 
    public EntitySonicWave(Level world, LivingEntity entity, DamageProfile profile, float knockback, boolean breakGlass) {
       super(world, entity);
-      this.setSize(0.25F, 0.25F);
-      this.setLocationAndAngles(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, entity.rotationYaw, entity.rotationPitch);
+      this.refreshDimensions(0.25F, 0.25F);
+      this.moveTo(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, entity.yRot, entity.xRot);
       this.knockback = knockback;
       this.breakGlass = breakGlass;
       this.damageProfile = profile;
       this.posY -= 0.2;
       this.ignoreFrustumCheck = true;
-      this.setPosition(this.posX, this.posY, this.posZ);
+      this.setPos(this.posX, this.posY, this.posZ);
       this.yOffset = 0.0F;
       float f = 0.4F;
-      this.motionX = -Mth.sin(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI)
+      this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
          * f;
-      this.motionZ = Mth.cos(this.rotationYaw / 180.0F * (float) Math.PI)
-         * Mth.cos(this.rotationPitch / 180.0F * (float) Math.PI)
+      this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
+         * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
          * f;
-      this.motionY = -Mth.sin((this.rotationPitch + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
+      this.motionY = -Mth.sin((this.xRot + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
       this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.func_70182_d(), 1.0F);
    }
 
@@ -66,48 +66,48 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
       return 1.0F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.knockback = nbt.getFloat("Knockback");
       this.breakGlass = nbt.getBoolean("CanBreakGlass");
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setFloat("Knockback", this.knockback);
-      nbt.setBoolean("CanBreakGlass", this.breakGlass);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putFloat("Knockback", this.knockback);
+      nbt.putBoolean("CanBreakGlass", this.breakGlass);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       float radius = this.getRadius(0.0F);
       if (this.ticksExisted < this.getMaxTicksExisted() - 4) {
          AABB aabb = this.boundingBox.expand(radius, radius, radius);
-         List<Entity> list = this.worldObj.getEntitiesWithinAABBExcludingEntity(this.getThrower(), aabb);
-         if (!this.worldObj.isRemote) {
-            int minX = Mth.floor_double(aabb.minX);
-            int maxX = Mth.floor_double(aabb.maxX + 1.0);
-            int minY = Mth.floor_double(aabb.minY);
-            int maxY = Mth.floor_double(aabb.maxY + 1.0);
-            int minZ = Mth.floor_double(aabb.minZ);
-            int maxZ = Mth.floor_double(aabb.maxZ + 1.0);
-            if (this.worldObj.checkChunksExist(minX, minY, minZ, maxX, maxY, maxZ)) {
+         List<Entity> list = this.level.getEntities(this.getThrower(), aabb);
+         if (!this.level.isClientSide) {
+            int minX = Mth.floor(aabb.minX);
+            int maxX = Mth.floor(aabb.maxX + 1.0);
+            int minY = Mth.floor(aabb.minY);
+            int maxY = Mth.floor(aabb.maxY + 1.0);
+            int minZ = Mth.floor(aabb.minZ);
+            int maxZ = Mth.floor(aabb.maxZ + 1.0);
+            if (this.level.checkChunksExist(minX, minY, minZ, maxX, maxY, maxZ)) {
                for (int x = minX; x < maxX; x++) {
                   for (int y = minY; y < maxY; y++) {
                      for (int z = minZ; z < maxZ; z++) {
-                        Block block = this.worldObj.getBlock(x, y, z);
-                        if (block.getMaterial() == Material.glass
+                        Block block = this.level.getBlockState(x, y, z);
+                        if (block.defaultBlockState() == Material.glass
                            && this.breakGlass
-                           && (!(this.getThrower() instanceof Player) || ((Player)this.getThrower()).canPlayerEdit(x, y, z, 0, null))
+                           && (!(this.getThrower() instanceof Player) || ((Player)this.getThrower()).mayBuild(x, y, z, 0, null))
                            && GriefRules.CANARYCRY.get()
-                           && this.rand.nextInt(10 * Mth.ceiling_double_int(this.getDistance(x + 0.5, y + 0.5, z + 0.5))) == 0) {
-                           this.worldObj.breakBlock(x, y, z, true);
+                           && this.rand.nextInt(10 * Mth.ceil(this.distanceTo(x + 0.5, y + 0.5, z + 0.5))) == 0) {
+                           this.level.onRemove(x, y, z, true);
                         }
                      }
                   }
@@ -119,14 +119,14 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
             for (Entity entity : list) {
                if (entity instanceof EntityThrownShield) {
                   EntityThrownShield shield = (EntityThrownShield)entity;
-                  if (!this.worldObj.isRemote) {
-                     ItemEntity entityitem = new ItemEntity(this.worldObj);
-                     entityitem.setLocationAndAngles(shield.posX, shield.posY, shield.posZ, 0.0F, 0.0F);
+                  if (!this.level.isClientSide) {
+                     ItemEntity entityitem = new ItemEntity(this.level);
+                     entityitem.moveTo(shield.posX, shield.posY, shield.posZ, 0.0F, 0.0F);
                      entityitem.setEntityItemStack(shield.getShieldItem());
-                     this.worldObj.spawnEntityInWorld(entityitem);
+                     this.level.addFreshEntity(entityitem);
                   }
 
-                  shield.setDead();
+                  shield.discard();
                }
 
                if (entity instanceof EntityIcicle) {
@@ -134,7 +134,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
                }
             }
 
-            if (!this.worldObj.isRemote) {
+            if (!this.level.isClientSide) {
                for (Entity entity : list) {
                   if (!(entity instanceof EntitySonicWave)) {
                      boolean flag = false;
@@ -150,10 +150,10 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
 
                      if (flag) {
                         float mass = entity.width * entity.width * entity.height;
-                        float f = this.knockback / Mth.sqrt_float(mass) * (1.0F - (float)this.ticksExisted / this.getMaxTicksExisted());
-                        entity.motionX = entity.motionX + (this.posX - this.prevPosX) * f;
-                        entity.motionY = entity.motionY + (this.posY - this.prevPosY) * f;
-                        entity.motionZ = entity.motionZ + (this.posZ - this.prevPosZ) * f;
+                        float f = this.knockback / Mth.sqrt(mass) * (1.0F - (float)this.ticksExisted / this.getMaxTicksExisted());
+                        entity.motionX = entity.motionX + (this.posX - this.xo) * f;
+                        entity.motionY = entity.motionY + (this.posY - this.yo) * f;
+                        entity.motionZ = entity.motionZ + (this.posZ - this.zo) * f;
                      }
                   }
                }
@@ -162,7 +162,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
       }
 
       if (this.ticksExisted >= this.getMaxTicksExisted()) {
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -182,9 +182,9 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
          if (mop.entityHit == null) {
-            this.setDead();
+            this.discard();
          }
       }
    }

@@ -18,15 +18,15 @@ public class EntityGrappleRope extends Entity {
       this.renderDistanceWeight = 10.0;
       this.ignoreFrustumCheck = true;
       this.preventEntitySpawning = false;
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
    }
 
    public EntityGrappleRope(Level world, LivingEntity entity, Player player) {
       this(world);
       this.entity = entity;
       this.player = player;
-      this.setLocationAndAngles(
-         entity.posX, entity.posY + entity.height / 2.0F, entity.posZ, entity.rotationYaw, entity.rotationPitch
+      this.moveTo(
+         entity.posX, entity.posY + entity.height / 2.0F, entity.posZ, entity.yRot, entity.xRot
       );
    }
 
@@ -36,18 +36,18 @@ public class EntityGrappleRope extends Entity {
       return this;
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.ticksExisted > 1) {
-         this.setDead();
+         this.discard();
       }
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
+   public void readAdditionalSaveData(CompoundTag nbt) {
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
+   public void addAdditionalSaveData(CompoundTag nbt) {
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
    }
 }

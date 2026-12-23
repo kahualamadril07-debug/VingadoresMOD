@@ -18,15 +18,15 @@ public interface Griefing {
    int ALL = 15;
 
    static void melt(Level world, int x, int y, int z, int flags) {
-      if (!world.isRemote) {
-         Block block = world.getBlock(x, y, z);
+      if (!world.isClientSide) {
+         Block block = world.getBlockState(x, y, z);
          if ((flags & 1) != 0 && block == ModBlocks.iceLayer) {
-            world.setBlockToAir(x, y, z);
+            world.removeBlock(x, y, z);
          } else if ((flags & 2) != 0 && block == ModBlocks.frostedIce) {
-            block.updateTick(world, x, y, z, world.rand);
+            block.tick(world, x, y, z, world.rand);
          } else if ((flags & 4) != 0 && block == Blocks.ice) {
             if (world.provider.isHellWorld) {
-               world.setBlockToAir(x, y, z);
+               world.removeBlock(x, y, z);
             } else {
                world.setBlock(x, y, z, Blocks.water);
             }

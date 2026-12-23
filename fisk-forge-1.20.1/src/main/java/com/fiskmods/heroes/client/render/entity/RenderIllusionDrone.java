@@ -74,7 +74,7 @@ public class RenderIllusionDrone extends RenderLiving {
    }
 
    protected void preRenderCallback(EntityIllusionDrone entity, float partialTicks) {
-      GL11.glRotatef(SHRenderHelper.interpolate(entity.rotationPitch, entity.prevRotationPitch), 1.0F, 0.0F, 0.0F);
+      GL11.glRotatef(SHRenderHelper.interpolate(entity.xRot, entity.xRotO), 1.0F, 0.0F, 0.0F);
       GL11.glTranslatef(0.0F, 1.0F, 0.0F);
    }
 

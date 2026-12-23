@@ -122,11 +122,11 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
 
    public T clamp(T value, T min, T max) {
       if (this.ofType(Integer.class)) {
-         return (T)Mth.clamp_int((Integer)value, (Integer)min, (Integer)max);
+         return (T)Mth.clamp((Integer)value, (Integer)min, (Integer)max);
       } else if (this.ofType(Double.class)) {
          return (T)Mth.clamp_double((Double)value, (Double)min, (Double)max);
       } else if (this.ofType(Float.class)) {
-         return (T)Mth.clamp_float((Float)value, (Float)min, (Float)max);
+         return (T)Mth.clamp((Float)value, (Float)min, (Float)max);
       } else {
          throw new ClassCastException();
       }

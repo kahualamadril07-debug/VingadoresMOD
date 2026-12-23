@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.gui.nodes.Node;
 import com.fiskmods.heroes.client.texture.TextureHelper;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
@@ -16,7 +16,7 @@ import com.fiskmods.heroes.client.compat.RenderManager;
 import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ControlPointRenderer {
@@ -71,13 +71,13 @@ public enum ControlPointRenderer {
             if (point != null) {
                Tessellator tessellator = Tessellator.instance;
                String text = point.type.getLocalizedIcon();
-               float dist = this.getDistance(point, this.mc.renderViewEntity, event.partialTicks);
+               float dist = this.distanceTo(point, this.mc.renderViewEntity, event.partialTicks);
                float fov = FiskMath.lerp(
                   SHReflection.fovModifierHandPrevField.get(this.mc.entityRenderer),
                   SHReflection.fovModifierHandField.get(this.mc.entityRenderer),
                   event.partialTicks
                );
-               float scale = Mth.sqrt_float(dist * 8.0F) / 150.0F * (1.0F + (fov - 1.0F) / 2.0F);
+               float scale = Mth.sqrt(dist * 8.0F) / 150.0F * (1.0F + (fov - 1.0F) / 2.0F);
                GL11.glPushMatrix();
                GL11.glTranslated(point.coords.posX + 0.5, point.coords.posY + 1.5, point.coords.posZ + 0.5);
                GL11.glNormal3f(0.0F, 1.0F, 0.0F);
@@ -90,11 +90,11 @@ public enum ControlPointRenderer {
                Node.drawHexagon(0.6F, 0.0F, c, c, 80, 80);
                Node.drawHexagon(0.5F, -0.1F, 0, 0, 40, 40);
                GL11.glPushMatrix();
-               GL11.glTranslatef(-this.mc.fontRendererObj.getStringWidth(text) / 2.0F + 0.5F, -this.mc.fontRendererObj.FONT_HEIGHT / 2 + 0.5F, 0.0F);
+               GL11.glTranslatef(-this.mc.font.getStringWidth(text) / 2.0F + 0.5F, -this.mc.font.FONT_HEIGHT / 2 + 0.5F, 0.0F);
                GL11.glEnable(3553);
-               this.mc.fontRendererObj.drawString(text, 0, 0, -2130706433);
+               this.mc.font.drawString(text, 0, 0, -2130706433);
                GL11.glEnable(2929);
-               this.mc.fontRendererObj.drawString(text, 0, 0, -1);
+               this.mc.font.drawString(text, 0, 0, -1);
                GL11.glPopMatrix();
                GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
                GL11.glPopMatrix();
@@ -111,11 +111,11 @@ public enum ControlPointRenderer {
       }
    }
 
-   private float getDistance(ControlPoint point, Entity entity, float partialTicks) {
-      float dx = (float)(point.coords.posX + 0.5 - FiskMath.lerp(entity.prevPosX, entity.posX, partialTicks));
-      float dy = (float)(point.coords.posY + 1.5 - FiskMath.lerp(entity.prevPosY, entity.posY, partialTicks) - entity.getEyeHeight());
-      float dz = (float)(point.coords.posZ + 0.5 - FiskMath.lerp(entity.prevPosZ, entity.posZ, partialTicks));
-      return Mth.sqrt_float(dx * dx + dy * dy + dz * dz);
+   private float distanceTo(ControlPoint point, Entity entity, float partialTicks) {
+      float dx = (float)(point.coords.posX + 0.5 - FiskMath.lerp(entity.xo, entity.posX, partialTicks));
+      float dy = (float)(point.coords.posY + 1.5 - FiskMath.lerp(entity.yo, entity.posY, partialTicks) - entity.getEyeHeight());
+      float dz = (float)(point.coords.posZ + 0.5 - FiskMath.lerp(entity.zo, entity.posZ, partialTicks));
+      return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 
    private void drawCircle(

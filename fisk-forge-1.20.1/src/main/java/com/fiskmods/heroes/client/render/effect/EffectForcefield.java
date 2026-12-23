@@ -51,7 +51,7 @@ public enum EffectForcefield implements Effect {
    }
 
    @Override
-   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
+   public void tick(Effect.Entry e, LivingEntity anchor) {
       HeroIteration iter = HeroTracker.iter(anchor);
       HeroRenderer renderer;
       if (iter == null

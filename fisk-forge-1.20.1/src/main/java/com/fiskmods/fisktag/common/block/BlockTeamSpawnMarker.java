@@ -31,8 +31,8 @@ public class BlockTeamSpawnMarker extends HorizontalDirectionalBlock implements 
       this.disableStats();
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!world.isRemote) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!world.isClientSide) {
          int metadata = world.getBlockMetadata(x, y, z);
          SpawnTeam team = getTeam(metadata).swap();
          world.setBlockMetadataWithNotify(x, y, z, getDirection(metadata) | team.ordinal() << 3 & 8 | 4, 2);
@@ -42,15 +42,15 @@ public class BlockTeamSpawnMarker extends HorizontalDirectionalBlock implements 
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      int rotation = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+      int rotation = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
       world.setBlock(x, y, z, this, rotation, 2);
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       return null;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockTeamSpawnMarker.RENDER_ID;
    }
 

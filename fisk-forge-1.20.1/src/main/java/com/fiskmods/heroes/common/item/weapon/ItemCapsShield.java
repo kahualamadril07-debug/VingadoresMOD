@@ -78,8 +78,8 @@ public class ItemCapsShield
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float aiming
    ) {
       if (entity instanceof Player && ((Player)entity).isUsingItem()) {
@@ -107,7 +107,7 @@ public class ItemCapsShield
    }
 
    public boolean onBlockStartBreak(ItemStack itemstack, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode;
+      return player.getAbilities.instabuild;
    }
 
    @Override
@@ -138,7 +138,7 @@ public class ItemCapsShield
    public boolean onEntitySwing(LivingEntity entity, ItemStack stack) {
       Hero hero;
       ModifierEntry e;
-      if (entity.worldObj.isRemote
+      if (entity.level.isClientSide
          && FiskHeroes.proxy.isClientPlayer(entity)
          && CooldownContainer.Cooldown.SHIELD_THROW.available(entity)
          && (hero = HeroTracker.get(entity)) != null
@@ -156,12 +156,12 @@ public class ItemCapsShield
    public void receive(Player sender, ItemStack stack, ByteBuf buf) {
       HeroIteration iter;
       ModifierEntry e;
-      if (!sender.worldObj.isRemote
+      if (!sender.level.isClientSide
          && (iter = HeroTracker.iter(sender)) != null
          && (e = iter.hero.getEnabledModifier(sender, Modifier.SHIELD_THROWING)) != null) {
-         sender.worldObj
-            .spawnEntityInWorld(new EntityThrownShield(sender.worldObj, sender, iter, stack.copy(), e.get(PowerProperty.CAN_DO_GRIEFING)));
-         sender.setCurrentItemOrArmor(0, null);
+         sender.level
+            .addFreshEntity(new EntityThrownShield(sender.level, sender, iter, stack.copy(), e.get(PowerProperty.CAN_DO_GRIEFING)));
+         sender.setItemSlot(0, null);
       }
    }
 
@@ -169,7 +169,7 @@ public class ItemCapsShield
       return true;
    }
 
-   public int getItemEnchantability() {
+   public int getEnchantmentValue() {
       return 10;
    }
 
@@ -183,7 +183,7 @@ public class ItemCapsShield
    }
 
    public boolean onBlockDestroyed(ItemStack stack, Level world, Block block, int x, int y, int z, LivingEntity entity) {
-      if (block.getBlockHardness(world, x, y, z) != 0.0) {
+      if (block.defaultDestroyTime(world, x, y, z) != 0.0) {
          stack.damageItem(2, entity);
       }
 
@@ -205,7 +205,7 @@ public class ItemCapsShield
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setBoolean("Electromagnetic", electromagnetic);
+      stack.getTagCompound().putBoolean("Electromagnetic", electromagnetic);
       return stack;
    }
 }

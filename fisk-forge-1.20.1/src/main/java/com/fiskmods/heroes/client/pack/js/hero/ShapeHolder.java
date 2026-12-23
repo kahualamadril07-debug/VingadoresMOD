@@ -40,7 +40,7 @@ public class ShapeHolder extends ResourceHolder<JsonShape> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = this.key == null ? null : JsonShape.READER.read(manager, new ResourceLocation(this.key));
 
       for (ShapeHolder.Line line : this.lines) {

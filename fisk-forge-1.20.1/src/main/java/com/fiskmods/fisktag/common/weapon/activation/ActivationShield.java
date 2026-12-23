@@ -40,7 +40,7 @@ public class ActivationShield extends ActivationSlowed implements ShieldInfo {
 
    @Override
    public void onShieldHit(LivingEntity entity, ItemStack stack, float damage, boolean wasDestroyed) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          FiskTagWeapon.get(stack).ifPresent(t -> t.dispatchSoundAtEntity(entity, wasDestroyed ? SoundTrigger.DISARM : SoundTrigger.DEFLECT));
       }
    }

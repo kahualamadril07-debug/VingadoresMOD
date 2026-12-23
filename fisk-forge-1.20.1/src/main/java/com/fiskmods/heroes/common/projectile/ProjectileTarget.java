@@ -15,7 +15,7 @@ public class ProjectileTarget extends Vec3 {
    }
 
    public ProjectileTarget(Vec3 vec, BlockPos pos, int side) {
-      this(vec.xCoord, vec.yCoord, vec.zCoord, pos, side);
+      this(vec.x, vec.y, vec.z, pos, side);
    }
 
    public ProjectileTarget(MovingObjectPosition mop) {

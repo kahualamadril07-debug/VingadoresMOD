@@ -79,7 +79,7 @@ public class RenderPropTentacles extends HeroRenderProp {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       if (this.tentaclesRaw != null) {
          JsonReader in = new JsonReader(new StringReader(this.tentaclesRaw));
          Throwable var3 = null;
@@ -212,7 +212,7 @@ public class RenderPropTentacles extends HeroRenderProp {
       }
 
       @Override
-      public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+      public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
          super.load(json, manager, textureManager);
          if (this.prop.segment != null) {
             HolderAccess.load(this.prop.segment, manager);

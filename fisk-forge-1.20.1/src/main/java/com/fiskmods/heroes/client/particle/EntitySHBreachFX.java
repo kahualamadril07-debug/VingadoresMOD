@@ -23,9 +23,9 @@ public class EntitySHBreachFX extends EntityFX {
       this.particleMaxAge = 12;
       this.noClip = true;
       this.origin = vec;
-      this.prevPosX = this.origin.getX();
-      this.prevPosY = this.origin.getY();
-      this.prevPosZ = this.origin.getZ();
+      this.xo = this.origin.getX();
+      this.yo = this.origin.getY();
+      this.zo = this.origin.getZ();
       this.destX = dx + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
       this.destY = dy + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
       this.destZ = dz + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
@@ -41,10 +41,10 @@ public class EntitySHBreachFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
+   public void tick() {
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       float f = (float)this.particleAge / this.particleMaxAge;
       f = FiskMath.curveCrests(f * 2.0F);
       this.posX = this.origin.getX() + this.destX * f;
@@ -56,7 +56,7 @@ public class EntitySHBreachFX extends EntityFX {
       this.particleBlue = this.colors.blue(f);
       this.setParticleTextureIndex(Math.round(4.0F + 3.0F * f));
       if (++this.particleAge > this.particleMaxAge + 1) {
-         this.setDead();
+         this.discard();
       }
    }
 }

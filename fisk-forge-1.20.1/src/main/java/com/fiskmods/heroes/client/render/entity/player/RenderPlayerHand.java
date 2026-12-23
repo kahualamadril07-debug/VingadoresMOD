@@ -39,7 +39,7 @@ public class RenderPlayerHand {
       ModelHelper.disableFirstPerson = true;
 
       for (int slot = 0; slot < 4; slot++) {
-         ItemStack stack = player.getEquipmentInSlot(4 - slot);
+         ItemStack stack = player.getItemBySlot(4 - slot);
          HeroIteration iter = HeroTracker.getHeroIterFromArmor(stack);
          if (iter != null) {
             HeroRenderer renderer = HeroRenderer.get(iter, player);
@@ -52,7 +52,7 @@ public class RenderPlayerHand {
                   renderer.applyFirstPerson(
                      player,
                      SHClientUtils.getMotion(player),
-                     player.getLook(ClientRenderHandler.renderTick),
+                     player.getViewVector(ClientRenderHandler.renderTick),
                      Vars.PLAYER_ANIMATION.get(player),
                      stack,
                      player.ticksExisted + ClientRenderHandler.renderTick
@@ -112,7 +112,7 @@ public class RenderPlayerHand {
 
          SHRenderHelper.finishRenderHero(true);
          GL11.glEnable(2884);
-         if (e.stack != null && e.stack.isItemEnchanted() && e.renderer.preRenderArm(player, e.stack, e.iter, e.slot, 2)) {
+         if (e.stack != null && e.stack.isEnchanted() && e.renderer.preRenderArm(player, e.stack, e.iter, e.slot, 2)) {
             SHRenderHooks.renderEnchanted(() -> {
                e.renderer.model.renderArm(player, 2, 0.0625F);
                e.renderer.postRenderArm(player, e.stack, e.iter, e.slot, 2, null);

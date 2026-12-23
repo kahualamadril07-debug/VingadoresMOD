@@ -12,7 +12,7 @@ public class Nutrition {
    }
 
    public void apply(Player player) {
-      player.getFoodStats().addStats(Math.max(this.hunger, 0), this.saturation);
+      player.getFoodData().addStats(Math.max(this.hunger, 0), this.saturation);
    }
 
    @Override

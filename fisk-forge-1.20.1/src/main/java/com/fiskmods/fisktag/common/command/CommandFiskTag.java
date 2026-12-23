@@ -42,8 +42,8 @@ public class CommandFiskTag extends CommandBase {
       return 3;
    }
 
-   public boolean canCommandSenderUseCommand(ICommandSender sender) {
-      return FTMapData.get(sender.getEntityWorld()).isEnabled() ? super.canCommandSenderUseCommand(sender) : sender.canCommandSenderUseCommand(4, this.getCommandName());
+   public boolean hasPermission(ICommandSender sender) {
+      return FTMapData.get(sender.getEntityWorld()).isEnabled() ? super.hasPermission(sender) : sender.hasPermission(4, this.getCommandName());
    }
 
    public String getCommandUsage(ICommandSender sender) {
@@ -77,7 +77,7 @@ public class CommandFiskTag extends CommandBase {
                   .setChatStyle(new ChatStyle().setColor(data.isActive() ? EnumChatFormatting.GREEN : EnumChatFormatting.RED));
                IChatComponent message = new ChatComponentTranslation("commands.fisktag.setup.status.query", new Object[]{result})
                   .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD));
-               sender.addChatMessage(message);
+               sender.sendSystemMessage(message);
                return;
             }
 
@@ -302,7 +302,7 @@ public class CommandFiskTag extends CommandBase {
 
                      FTPlayerData.getData(player).setState(FTPlayerData.PlayerState.PLAYING);
                      session.respawn(player, FiskTagMatch.MatchState.UNKNOWN);
-                     notifyOperators(sender, this, "commands.fisktag.join.success", new Object[]{sender.getCommandSenderName()});
+                     notifyOperators(sender, this, "commands.fisktag.join.success", new Object[]{sender.getName()});
                      return;
                   }
 
@@ -360,10 +360,10 @@ public class CommandFiskTag extends CommandBase {
                         if (data.maps.size() > 0) {
                            ChatComponentTranslation message = new ChatComponentTranslation("commands.fisktag.maps.list.count", new Object[]{data.maps.size()});
                            message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
-                           sender.addChatMessage(message);
+                           sender.sendSystemMessage(message);
 
                            for (Entry<String, FTMap> e : data.maps.entrySet()) {
-                              sender.addChatMessage(new ChatComponentTranslation("commands.fisktag.maps.list.entry", new Object[]{e.getKey()}));
+                              sender.sendSystemMessage(new ChatComponentTranslation("commands.fisktag.maps.list.entry", new Object[]{e.getKey()}));
                            }
 
                            return;

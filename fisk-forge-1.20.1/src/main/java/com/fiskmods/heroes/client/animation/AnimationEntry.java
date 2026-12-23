@@ -97,9 +97,9 @@ public class AnimationEntry {
    }
 
    public static AnimationEntry readFromNBT(CompoundTag nbt) {
-      Animation anim = Animation.values()[nbt.getInteger("Animation") % Animation.values().length];
-      AnimationEntry next = nbt.hasKey("Next", 10) ? readFromNBT(nbt.getCompoundTag("Next")) : null;
-      AnimationEntry e = new AnimationEntry(anim, nbt.getInteger("MaxTicks"), next);
+      Animation anim = Animation.values()[nbt.getInt("Animation") % Animation.values().length];
+      AnimationEntry next = nbt.contains("Next", 10) ? readFromNBT(nbt.getCompound("Next")) : null;
+      AnimationEntry e = new AnimationEntry(anim, nbt.getInt("MaxTicks"), next);
       if (anim.behavior.persist) {
          e.ticks = e.maxTicks;
          e.timer = e.prevTimer = 1.0F;
@@ -113,16 +113,16 @@ public class AnimationEntry {
       return e;
    }
 
-   public static CompoundTag writeToNBT(AnimationEntry e) {
+   public static CompoundTag save(AnimationEntry e) {
       if (e != null) {
          CompoundTag nbt = new CompoundTag();
-         nbt.setInteger("MaxTicks", e.maxTicks);
+         nbt.putInt("MaxTicks", e.maxTicks);
          if (e.anim != null) {
-            nbt.setInteger("Animation", e.anim.ordinal());
+            nbt.putInt("Animation", e.anim.ordinal());
          }
 
          if (e.next != null) {
-            nbt.setTag("Next", writeToNBT(e.next));
+            nbt.put("Next", save(e.next));
          }
 
          return nbt;

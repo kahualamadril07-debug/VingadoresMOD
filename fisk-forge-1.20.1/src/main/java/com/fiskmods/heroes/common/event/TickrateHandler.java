@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterHelper;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.ServerTickEvent;
@@ -29,8 +29,8 @@ public enum TickrateHandler {
       this.forceSlow = nbt.getFloat("ForceSlow");
    }
 
-   public void writeToNBT(CompoundTag nbt) {
-      nbt.setFloat("ForceSlow", this.forceSlow);
+   public void save(CompoundTag nbt) {
+      nbt.putFloat("ForceSlow", this.forceSlow);
    }
 
    @SubscribeEvent

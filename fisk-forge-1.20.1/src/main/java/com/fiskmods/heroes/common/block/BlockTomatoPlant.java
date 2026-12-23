@@ -30,17 +30,17 @@ public class BlockTomatoPlant extends BlockCropsSH {
       return metadata & 7;
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (isBottom(metadata)) {
          if (this.getStage(metadata) >= 7) {
-            this.dropBlockAsItem(world, x, y, z, metadata, 0);
+            this.destroy(world, x, y, z, metadata, 0);
             world.setBlockMetadataWithNotify(x, y, z, 3, 2);
             world.setBlockMetadataWithNotify(x, y + 1, z, 11, 2);
             return true;
          }
-      } else if (world.getBlock(x, y - 1, z) == this) {
-         return this.onBlockActivated(world, x, y - 1, z, player, side, hitX, hitY, hitZ);
+      } else if (world.getBlockState(x, y - 1, z) == this) {
+         return this.use(world, x, y - 1, z, player, side, hitX, hitY, hitZ);
       }
 
       return false;
@@ -62,9 +62,9 @@ public class BlockTomatoPlant extends BlockCropsSH {
       }
 
       if (stage > 2) {
-         if (world.getBlock(x, y + 1, z) == this) {
+         if (world.getBlockState(x, y + 1, z) == this) {
             world.setBlockMetadataWithNotify(x, y + 1, z, stage | 8, 2);
-         } else if (world.isAirBlock(x, y + 1, z)) {
+         } else if (world.isEmptyBlock(x, y + 1, z)) {
             world.setBlock(x, y + 1, z, this, stage | 8, 2);
          } else {
             stage = 2;
@@ -93,7 +93,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
          }
 
          this.grow(world, x, y, z, stage, rand);
-      } else if (world.getBlock(x, y - 1, z) == this) {
+      } else if (world.getBlockState(x, y - 1, z) == this) {
          this.fertilize(world, rand, x, y - 1, z);
       }
    }
@@ -109,7 +109,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
       return ModItems.tomato;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return 1;
    }
 
@@ -123,9 +123,9 @@ public class BlockTomatoPlant extends BlockCropsSH {
    }
 
    protected void checkAndDropBlock(Level world, int x, int y, int z) {
-      if (!this.canBlockStay(world, x, y, z)) {
+      if (!this.canSurvive(world, x, y, z)) {
          int metadata = world.getBlockMetadata(x, y, z);
-         if (isBottom(metadata) && world.getBlock(x, y + 1, z) == this) {
+         if (isBottom(metadata) && world.getBlockState(x, y + 1, z) == this) {
             world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
          }
 
@@ -133,18 +133,18 @@ public class BlockTomatoPlant extends BlockCropsSH {
       }
    }
 
-   public boolean canBlockStay(Level world, int x, int y, int z) {
-      if (world.getBlock(x, y, z) != this) {
-         return super.canBlockStay(world, x, y, z);
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      if (world.getBlockState(x, y, z) != this) {
+         return super.canSurvive(world, x, y, z);
       }
 
       int metadata = world.getBlockMetadata(x, y, z);
       return isBottom(metadata)
-         ? (world.getBlock(x, y + 1, z) == this || this.getStage(metadata) < 3) && super.canBlockStay(world, x, y, z)
-         : world.getBlock(x, y - 1, z) == this;
+         ? (world.getBlockState(x, y + 1, z) == this || this.getStage(metadata) < 3) && super.canSurvive(world, x, y, z)
+         : world.getBlockState(x, y - 1, z) == this;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return this.getStage(metadata) >= 7 ? this.getCrop() : this.getSeed();
    }
 
@@ -154,10 +154,10 @@ public class BlockTomatoPlant extends BlockCropsSH {
 
    public void onBlockHarvested(Level world, int x, int y, int z, int metadata, Player player) {
       if (isBottom(metadata)) {
-         if (world.getBlock(x, y + 1, z) == this) {
+         if (world.getBlockState(x, y + 1, z) == this) {
             world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
          }
-      } else if (player.capabilities.isCreativeMode && world.getBlock(x, y - 1, z) == this) {
+      } else if (player.getAbilities.instabuild && world.getBlockState(x, y - 1, z) == this) {
          world.setBlock(x, y - 1, z, Blocks.air, 0, 2);
       }
 

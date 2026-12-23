@@ -108,16 +108,16 @@ public class ServerMarketplaceHandler extends MarketplaceHandler {
 
                MinecraftServer server = MinecraftServer.getServer();
                if (server != null) {
-                  server.addChatMessage(new ChatComponentText("To install " + t.fileName + ", you must first agree to its license as follows:"));
-                  server.addChatMessage(new ChatComponentText(""));
+                  server.sendSystemMessage(new ChatComponentText("To install " + t.fileName + ", you must first agree to its license as follows:"));
+                  server.sendSystemMessage(new ChatComponentText(""));
 
                   for (String line : t.text.split("\n")) {
-                     server.addChatMessage(new ChatComponentText("    " + line));
+                     server.sendSystemMessage(new ChatComponentText("    " + line));
                   }
 
-                  server.addChatMessage(new ChatComponentText(""));
-                  server.addChatMessage(new ChatComponentText("To agree to or deny these terms, please use:"));
-                  server.addChatMessage(new ChatComponentText("/heropacks license <agree|deny>"));
+                  server.sendSystemMessage(new ChatComponentText(""));
+                  server.sendSystemMessage(new ChatComponentText("To agree to or deny these terms, please use:"));
+                  server.sendSystemMessage(new ChatComponentText("/heropacks license <agree|deny>"));
                }
             });
          } finally {

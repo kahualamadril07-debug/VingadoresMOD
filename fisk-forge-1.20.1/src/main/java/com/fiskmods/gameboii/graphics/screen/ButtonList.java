@@ -59,7 +59,7 @@ public class ButtonList {
       }
    }
 
-   public void keyTyped(int keyCode) {
+   public void keyPressed(int keyCode) {
       if (!this.list.isEmpty()) {
          if (keyCode == 40 || keyCode == 83) {
             this.cycle(1);

@@ -12,7 +12,7 @@ public class MessageSuitUpgrade extends AbstractMessage<MessageSuitUpgrade> {
    }
 
    public MessageSuitUpgrade(Player player, int buttonIndex) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.index = buttonIndex;
    }
 

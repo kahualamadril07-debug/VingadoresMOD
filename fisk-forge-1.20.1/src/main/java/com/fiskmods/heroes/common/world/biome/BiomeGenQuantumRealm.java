@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 public class BiomeGenQuantumRealm extends Biome {
    public BiomeGenQuantumRealm(int id) {

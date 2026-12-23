@@ -93,7 +93,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    private boolean addItemStackToInventoryTemp(ItemStack stack) {
       if (stack != null && stack.stackSize != 0 && stack.getItem() != null) {
          try {
-            if (stack.isItemDamaged()) {
+            if (stack.isDamaged()) {
                int slot = this.getFirstEmptyStack();
                if (slot >= 0) {
                   this.stacks[slot] = ItemStack.copyItemStack(stack);
@@ -117,7 +117,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
             CrashReportCategory category = crash.makeCategory("Item being added");
             category.addCrashSection("Item ID", Item.getIdFromItem(stack.getItem()));
             category.addCrashSection("Item data", stack.getMetadata());
-            category.addCrashSectionCallable("Item name", () -> stack.getDisplayName());
+            category.addCrashSectionCallable("Item name", () -> stack.getHoverName());
             throw new ReportedException(crash);
          }
       } else {
@@ -202,26 +202,26 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    }
 
    public void readFromNBT(CompoundTag nbt) {
-      ListTag slots = nbt.getTagList("Slots", 10);
+      ListTag slots = nbt.getList("Slots", 10);
 
-      for (int i = 0; i < Math.min(slots.tagCount(), this.getSizeInventory()); i++) {
+      for (int i = 0; i < Math.min(slots.size(), this.getSizeInventory()); i++) {
          CompoundTag tag = slots.getCompoundTagAt(i);
          this.stacks[tag.getByte("Slot")] = ItemStack.loadItemStackFromNBT(tag);
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       ListTag slots = new ListTag();
 
       for (int i = 0; i < this.getSizeInventory(); i++) {
          if (this.stacks[i] != null) {
-            CompoundTag tag = this.stacks[i].writeToNBT(new CompoundTag());
-            tag.setByte("Slot", (byte)i);
-            slots.appendTag(tag);
+            CompoundTag tag = this.stacks[i].save(new CompoundTag());
+            tag.putByte("Slot", (byte)i);
+            slots.add(tag);
          }
       }
 
-      nbt.setTag("Slots", slots);
+      nbt.put("Slots", slots);
       return nbt;
    }
 
@@ -264,8 +264,8 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
 
    public void markDirty() {
       ItemStack stack = this.getContainerItem();
-      if (stack != null && !this.thePlayer.worldObj.isRemote) {
-         this.writeToNBT(stack.getTagCompound());
+      if (stack != null && !this.thePlayer.level.isClientSide) {
+         this.save(stack.getTagCompound());
       }
    }
 

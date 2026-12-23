@@ -16,7 +16,7 @@ public class MessageInteraction extends AbstractMessage<MessageInteraction> {
    }
 
    public MessageInteraction(Player player, Interaction interaction, InteractionInfo info) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.interaction = interaction;
       this.info = info;
    }

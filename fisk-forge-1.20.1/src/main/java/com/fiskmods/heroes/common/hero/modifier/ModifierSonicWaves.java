@@ -17,14 +17,14 @@ public class ModifierSonicWaves extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          if (Vars.SONIC_WAVES.get(entity)) {
-            if (!entity.worldObj.isRemote) {
-               entity.worldObj
-                  .spawnEntityInWorld(
+            if (!entity.level.isClientSide) {
+               entity.level
+                  .addFreshEntity(
                      new EntitySonicWave(
-                        entity.worldObj,
+                        entity.level,
                         entity,
                         entry.get(PowerProperty.DAMAGE_PROFILE),
                         entry.get(PowerProperty.KNOCKBACK),
@@ -33,14 +33,14 @@ public class ModifierSonicWaves extends Modifier {
                   );
             }
 
-            if (!(entity instanceof Player) || !((Player)entity).capabilities.isFlying) {
-               float f = Math.max(entity.rotationPitch - 45.0F, 0.0F) / 45.0F;
+            if (!(entity instanceof Player) || !((Player)entity).getAbilities.flying) {
+               float f = Math.max(entity.xRot - 45.0F, 0.0F) / 45.0F;
                entity.fallDistance = Math.max(entity.fallDistance - 0.4F * f, 0.0F);
                entity.motionY += 0.05 * f;
             }
          }
 
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             Vars.SONIC_WAVES.set(entity, hero.isKeyPressed(entity, "SONIC_WAVES")).sync();
          }
       }

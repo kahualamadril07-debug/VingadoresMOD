@@ -36,16 +36,16 @@ public class EntityVialArrow extends EntityTrickArrow {
             shooter = (LivingEntity)this.getShooter();
          }
 
-         if (!this.worldObj.isRemote) {
+         if (!this.level.isClientSide) {
             ItemStack potionDamage = ItemTrickArrow.getItem(this.getArrowItem());
             if (potionDamage != null) {
                List list = Items.potionitem.getEffects(potionDamage);
                if (list != null && !list.isEmpty()) {
                   AABB aabb = this.boundingBox.expand(4.0, 2.0, 4.0);
-                  List list1 = this.worldObj.getEntitiesWithinAABB(LivingEntity.class, aabb);
+                  List list1 = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
                   if (list1 != null && !list1.isEmpty()) {
                      for (LivingEntity entity : list1) {
-                        double dist = this.getDistanceSqToEntity(entity);
+                        double dist = this.distanceToSqr(entity);
                         if (dist < 16.0) {
                            double amount = 1.0 - Math.sqrt(dist) / 4.0;
                            if (entity == mop.entityHit) {
@@ -55,7 +55,7 @@ public class EntityVialArrow extends EntityTrickArrow {
                            for (MobEffectInstance effect : list) {
                               int id = effect.getPotionID();
                               if (MobEffect.potionTypes[id].isInstant()) {
-                                 MobEffect.potionTypes[id].affectEntity(shooter, entity, effect.getAmplifier(), amount);
+                                 MobEffect.potionTypes[id].applyInstantenousEffect(shooter, entity, effect.getAmplifier(), amount);
                               } else {
                                  int duration = (int)(amount * effect.getDuration() + 0.5);
                                  if (duration > 20) {
@@ -68,8 +68,8 @@ public class EntityVialArrow extends EntityTrickArrow {
                   }
                }
 
-               this.worldObj
-                  .playAuxSFX(
+               this.level
+                  .levelEvent(
                      2002,
                      (int)Math.round(this.posX),
                      (int)Math.round(this.posY),

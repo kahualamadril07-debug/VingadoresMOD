@@ -38,7 +38,7 @@ public class RenderDisplayHologram extends TileEntitySpecialRenderer {
          if (tile.fakePlayer != null
             && (tile.interferenceTicks > 0 || !tile.isRedstonePowered())
             && (f > 0.0F || FiskServerUtils.nonNull(tile.getItemStacks()) != null)) {
-            float yaw = SHRenderHelper.interpolate(tile.fakePlayer.rotationYaw, tile.fakePlayer.prevRotationYaw);
+            float yaw = SHRenderHelper.interpolate(tile.fakePlayer.yRot, tile.fakePlayer.yRotO);
             GL11.glPushMatrix();
             GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
             GL11.glTranslatef(0.0F, -1.5F, 0.0F);

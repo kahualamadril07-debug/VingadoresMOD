@@ -28,7 +28,7 @@ public abstract class MessageSoundDispatch<T extends MessageSoundDispatch<T>> ex
 
       public AtEntity(Entity entity, SoundDispatchData data) {
          super(data);
-         this.id = entity.getEntityId();
+         this.id = entity.getId();
       }
 
       public AtEntity(Entity entity, SoundTrigger trigger, IDispatchTarget target, boolean includeSender) {

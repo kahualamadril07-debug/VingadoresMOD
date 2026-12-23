@@ -19,9 +19,9 @@ public class EntitySHQuantumParticleFX extends EntityFX {
       this.particleAlpha = 0.5F;
       this.noClip = true;
       this.setParticleTextureIndex(this.rand.nextInt(2));
-      this.prevPosX = x;
-      this.prevPosY = y;
-      this.prevPosZ = z;
+      this.xo = x;
+      this.yo = y;
+      this.zo = z;
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float f, float f1, float f2, float f3, float f4) {

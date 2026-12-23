@@ -33,7 +33,7 @@ public interface IAssetSnooper {
 
    default void storeData(ResourceLocation location, byte[] bytes) throws IOException {
       this.getAssets().put(location, () -> new BufferedInputStream(new ByteArrayInputStream(bytes)));
-      this.getResourceDomains().add(location.getResourceDomain());
+      this.getResourceDomains().add(location.getNamespace());
       HeroPackEngine.LOGGER.debug("Detecting HeroPack assets: {}", new Object[]{location});
    }
 

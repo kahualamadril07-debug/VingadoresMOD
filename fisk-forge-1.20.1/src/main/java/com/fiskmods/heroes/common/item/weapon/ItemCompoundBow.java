@@ -50,7 +50,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
    public boolean hasScrollAction(Player player, ItemStack stack) {
       Hero hero;
       return (
-            player.isSneaking()
+            player.isShiftKeyDown()
                || (hero = HeroTracker.get(player)) != null && hero.hasEnabledModifier(player, Modifier.ARCHERY) && hero.isKeyPressed(player, "QUIVER_CYCLE")
          )
          && QuiverHelper.getEquippedQuiver(player) != null;
@@ -74,7 +74,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
    }
 
    public boolean onBlockStartBreak(ItemStack itemstack, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode;
+      return player.getAbilities.instabuild;
    }
 
    @Override
@@ -99,15 +99,15 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
          float f = duration / ArmorAttribute.BOW_DRAWBACK.get(player, 30.0F);
          f = Math.min((f * f + f * 2.0F) / 3.0F, 1.0F);
          if (f >= 0.1) {
-            world.playSoundAtEntity(player, "random.bow", 1.0F, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
+            world.playSound(player, "random.bow", 1.0F, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
             if (f > 0.5F) {
-               world.playSoundAtEntity(player, SHSounds.ITEM_BOW_SHOOT.toString(), f, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
+               world.playSound(player, SHSounds.ITEM_BOW_SHOOT.toString(), f, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
             }
 
             EntityTrickArrow entity;
             if ((entity = ItemTrickArrow.getType(arrow).shoot(world, player, null, stack, arrow, f)) != null) {
                stack.damageItem(1, player);
-               if (!player.capabilities.isCreativeMode) {
+               if (!player.getAbilities.instabuild) {
                   ItemStack quiverStack = QuiverHelper.getEquippedQuiver(player);
                   if (quiverStack != null) {
                      int i = EnchantmentHelper.getEnchantmentLevel(SHEnchantments.infinity.effectId, quiverStack);
@@ -133,7 +133,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
       return stack;
    }
 
-   public int getItemEnchantability() {
+   public int getEnchantmentValue() {
       return 10;
    }
 
@@ -147,7 +147,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
    }
 
    public boolean onBlockDestroyed(ItemStack stack, Level world, Block block, int x, int y, int z, LivingEntity entity) {
-      if (block.getBlockHardness(world, x, y, z) != 0.0F) {
+      if (block.defaultDestroyTime(world, x, y, z) != 0.0F) {
          stack.damageItem(2, entity);
       }
 
@@ -174,7 +174,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setBoolean("Broken", broken);
+      stack.getTagCompound().putBoolean("Broken", broken);
       return stack;
    }
 

@@ -13,7 +13,7 @@ public class DataVarSuitOpenTimer extends DataVar<Byte> {
    }
 
    private static void onValueChanged(Entity entity, Byte prev, Byte value) {
-      if (entity.worldObj.isRemote && (prev == 0 && value > 0 && value <= 5 || prev == 5 && value < 5) && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && (prev == 0 && value > 0 && value <= 5 || prev == 5 && value < 5) && entity instanceof LivingEntity) {
          SHHelper.dispatchSound((LivingEntity)entity, prev == 0 ? SoundTrigger.OPEN : SoundTrigger.CLOSE, Modifier.SENTRY_MODE);
       }
    }

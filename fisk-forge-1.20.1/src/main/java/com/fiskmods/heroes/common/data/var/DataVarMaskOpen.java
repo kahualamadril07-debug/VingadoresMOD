@@ -13,7 +13,7 @@ public class DataVarMaskOpen extends DataVar<Boolean> {
    }
 
    private static void onValueChanged(Entity entity, Boolean prev, Boolean value) {
-      if (entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && entity instanceof LivingEntity) {
          Hero hero = HeroTracker.get(entity);
          if (hero != null) {
             hero.dispatchSoundAtEntity(entity, value ? SoundTrigger.MASK_OPEN : SoundTrigger.MASK_CLOSE);

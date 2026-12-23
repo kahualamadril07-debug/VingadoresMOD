@@ -11,10 +11,10 @@ public class CTInventoryPlayer extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.entity.player.InventoryPlayer");
-      this.rerouteReturn("h", "getCurrentItem", "()L" + varItemStack + ";", 176, this::getCurrentItem);
+      this.rerouteReturn("h", "getCurrentItem", "()L" + varItemStack + ";", 176, this::getMainHandItem);
    }
 
-   public void getCurrentItem(InsnList out) {
+   public void getMainHandItem(InsnList out) {
       out.add(new VarInsnNode(25, 0));
       out.add(
          new MethodInsnNode(

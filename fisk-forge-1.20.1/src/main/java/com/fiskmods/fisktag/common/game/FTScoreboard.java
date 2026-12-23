@@ -66,7 +66,7 @@ public class FTScoreboard {
    }
 
    private void updatePlayer(Player player, FiskTagMatch match, ScoreTeam team) {
-      String name = player.getCommandSenderName();
+      String name = player.getName();
       FTScoreboard.Entry e = this.entries.get(name);
       int kills = FTScoreObjective.KILLS.points(player);
       int deaths = FTScoreObjective.DEATHS.points(player);

@@ -39,13 +39,13 @@ public enum ScoreTeam {
       this.formatting = formatting;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "fisktag.team." + this.name().toLowerCase(Locale.ROOT);
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return Language.translateToLocal(this.getUnlocalizedName());
+      return Language.translateToLocal(this.getDescriptionId());
    }
 
    public PlayerTeam get(Level world) {
@@ -71,9 +71,9 @@ public enum ScoreTeam {
    }
 
    public boolean join(LivingEntity entity) {
-      PlayerTeam team = this.get(entity.worldObj);
+      PlayerTeam team = this.get(entity.level);
       return team != null && !team.isSameTeam(entity.getTeam())
-         ? entity.worldObj.getScoreboard().func_151392_a(entity.getCommandSenderName(), this.key)
+         ? entity.level.getScoreboard().func_151392_a(entity.getName(), this.key)
          : false;
    }
 
@@ -82,7 +82,7 @@ public enum ScoreTeam {
    }
 
    public boolean isMember(LivingEntity entity) {
-      PlayerTeam team = this.get(entity.worldObj);
+      PlayerTeam team = this.get(entity.level);
       return team != null && entity.isOnTeam(team);
    }
 
@@ -91,7 +91,7 @@ public enum ScoreTeam {
       PlayerTeam team = this.get(world);
       if (team != null) {
          for (String name : team.getMembershipCollection()) {
-            Player player = world.getPlayerEntityByName(name);
+            Player player = world.getPlayerByName(name);
             if (player != null) {
                list.add(player);
             }
@@ -104,7 +104,7 @@ public enum ScoreTeam {
    public Stream<Player> getMembers2(Level world) {
       return Optional.ofNullable(this.get(world))
          .<Collection>map(PlayerTeam::getMembershipCollection)
-         .map(t -> t.stream().<Player>map(world::getPlayerEntityByName).filter(Objects::nonNull))
+         .map(t -> t.stream().<Player>map(world::getPlayerByName).filter(Objects::nonNull))
          .orElseGet(Stream::empty);
    }
 
@@ -182,7 +182,7 @@ public enum ScoreTeam {
 
          @Override
          public FTTeam team() {
-            return FTMapData.get(entity.worldObj).config().map(t -> t.getTeam(team)).orElse(null);
+            return FTMapData.get(entity.level).config().map(t -> t.getTeam(team)).orElse(null);
          }
 
          @Override

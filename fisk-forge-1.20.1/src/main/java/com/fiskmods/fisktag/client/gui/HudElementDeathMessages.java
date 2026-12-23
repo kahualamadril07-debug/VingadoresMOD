@@ -67,7 +67,7 @@ public class HudElementDeathMessages extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          for (int i = 0; i < this.messages.size(); i++) {
             HudElementDeathMessages.DeathMessage message = this.messages.get(i);
@@ -136,12 +136,12 @@ public class HudElementDeathMessages extends HudElement {
 
       private void render(ElementType type, int mouseX, int mouseY, float partialTicks) {
          Tessellator tessellator = Tessellator.instance;
-         String s = this.target.getCommandSenderName();
-         int x = -HudElementDeathMessages.this.mc.fontRendererObj.getStringWidth(s);
+         String s = this.target.getName();
+         int x = -HudElementDeathMessages.this.mc.font.getStringWidth(s);
          float f = this.getTimer();
          int transparency = Math.round(255.0F * f) & 0xFF;
          if (transparency > 4) {
-            HudElementDeathMessages.this.drawString(HudElementDeathMessages.this.mc.fontRendererObj, s, x, 0, this.getColor(this.target) | transparency << 24);
+            HudElementDeathMessages.this.drawString(HudElementDeathMessages.this.mc.font, s, x, 0, this.getColor(this.target) | transparency << 24);
          }
 
          int gap = 7;
@@ -171,7 +171,7 @@ public class HudElementDeathMessages extends HudElement {
             float outlineThickness = 0.5F;
             float u0 = this.damageType.ordinal() / 3.0F;
             float u1 = u0 + 0.33333334F;
-            float y = HudElementDeathMessages.this.mc.fontRendererObj.FONT_HEIGHT / 2.0F;
+            float y = HudElementDeathMessages.this.mc.font.FONT_HEIGHT / 2.0F;
             float w = gap / 2.0F;
             x -= gap;
             HudElementDeathMessages.this.mc.getTextureManager().bindTexture(HudElementDeathMessages.TYPE_ICONS);
@@ -197,9 +197,9 @@ public class HudElementDeathMessages extends HudElement {
             tessellator.draw();
          }
 
-         x -= gap + HudElementDeathMessages.this.mc.fontRendererObj.getStringWidth(s = this.attacker.getCommandSenderName());
+         x -= gap + HudElementDeathMessages.this.mc.font.getStringWidth(s = this.attacker.getName());
          if (transparency > 4) {
-            HudElementDeathMessages.this.drawString(HudElementDeathMessages.this.mc.fontRendererObj, s, x, 0, this.getColor(this.attacker) | transparency << 24);
+            HudElementDeathMessages.this.drawString(HudElementDeathMessages.this.mc.font, s, x, 0, this.getColor(this.attacker) | transparency << 24);
          }
 
          int y = -1;

@@ -32,7 +32,7 @@ public class JsonMesh implements IJsonObject<JsonMesh> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.layers.isEmpty()) {
          throw new IOException("Compound mesh can't have no layers!");
       }

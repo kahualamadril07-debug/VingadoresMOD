@@ -23,21 +23,21 @@ public class TileEntityTreadmill extends TileEntitySH implements IMultiTile, Mes
       if (player != null) {
          float yaw = direction * 90 % 360;
          double yOffset = player.yOffset + 0.32F;
-         player.setPosition(
-            this.xCoord + 0.5F + BlockTreadmill.directions[direction][0] * 0.3F,
-            this.yCoord + yOffset,
-            this.zCoord + 0.5F + BlockTreadmill.directions[direction][1] * 0.3F
+         player.setPos(
+            this.x + 0.5F + BlockTreadmill.directions[direction][0] * 0.3F,
+            this.y + yOffset,
+            this.z + 0.5F + BlockTreadmill.directions[direction][1] * 0.3F
          );
          player.fallDistance = 0.0F;
          player.renderYawOffset = yaw;
-         player.rotationYaw = Mth.clamp_float(player.rotationYaw, yaw - 30.0F, yaw + 30.0F);
+         player.yRot = Mth.clamp(player.yRot, yaw - 30.0F, yaw + 30.0F);
          player.setSprinting(false);
-         if (player.isSneaking() || !SHPredicates.CAN_USE_TREADMILL.test(player)) {
+         if (player.isShiftKeyDown() || !SHPredicates.CAN_USE_TREADMILL.test(player)) {
             this.setPlayer(null);
-            player.setPosition(
-               this.xCoord + 0.5F - BlockTreadmill.directions[direction][0],
-               this.yCoord + yOffset,
-               this.zCoord + 0.5F - BlockTreadmill.directions[direction][1]
+            player.setPos(
+               this.x + 0.5F - BlockTreadmill.directions[direction][0],
+               this.y + yOffset,
+               this.z + 0.5F - BlockTreadmill.directions[direction][1]
             );
          }
       }
@@ -46,22 +46,22 @@ public class TileEntityTreadmill extends TileEntitySH implements IMultiTile, Mes
    public void setPlayer(Player player) {
       if (player == null) {
          this.playerId = -1;
-         this.markBlockForUpdate();
-      } else if (this.playerId != player.getEntityId()) {
-         this.playerId = player.getEntityId();
-         this.markBlockForUpdate();
+         this.sendBlockUpdated();
+      } else if (this.playerId != player.getId()) {
+         this.playerId = player.getId();
+         this.sendBlockUpdated();
       }
    }
 
    public Player getPlayer() {
-      return this.playerId >= 0 && this.worldObj.getEntityByID(this.playerId) instanceof Player
-         ? (Player)this.worldObj.getEntityByID(this.playerId)
+      return this.playerId >= 0 && this.level.getEntityByID(this.playerId) instanceof Player
+         ? (Player)this.level.getEntityByID(this.playerId)
          : null;
    }
 
    public AABB getRenderBoundingBox() {
       return AABB.getBoundingBox(
-            this.xCoord, this.yCoord, this.zCoord, this.xCoord + 1, this.yCoord + 1, this.zCoord + 1
+            this.x, this.y, this.z, this.x + 1, this.y + 1, this.z + 1
          )
          .expand(1.0, 0.0, 1.0);
    }

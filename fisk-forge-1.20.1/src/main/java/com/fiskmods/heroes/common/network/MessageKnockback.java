@@ -14,8 +14,8 @@ public class MessageKnockback extends AbstractMessage<MessageKnockback> {
    }
 
    public MessageKnockback(LivingEntity entity, Entity attacker, float f) {
-      this.id = entity.getEntityId();
-      this.attackerId = attacker.getEntityId();
+      this.id = entity.getId();
+      this.attackerId = attacker.getId();
       this.amount = f;
    }
 

@@ -62,14 +62,14 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile imple
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.getShooter() != null) {
-         if (this.getShooter().isEntityAlive()) {
+         if (this.getShooter().isAlive()) {
             this.onUpdateInternal();
          } else {
-            this.setDead();
+            this.discard();
          }
       }
    }
@@ -77,27 +77,27 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile imple
    public abstract void onUpdateInternal();
 
    public float getBrightness(float f) {
-      int x = Mth.floor_double(this.posX);
-      int y = Mth.floor_double(this.boundingBox.minY);
-      int z = Mth.floor_double(this.posZ);
+      int x = Mth.floor(this.posX);
+      int y = Mth.floor(this.boundingBox.minY);
+      int z = Mth.floor(this.posZ);
       if (this.getShooter() != null) {
-         x = Mth.floor_double(this.getShooter().posX);
-         y = Mth.floor_double(this.getShooter().boundingBox.minY);
-         z = Mth.floor_double(this.getShooter().posZ);
+         x = Mth.floor(this.getShooter().posX);
+         y = Mth.floor(this.getShooter().boundingBox.minY);
+         z = Mth.floor(this.getShooter().posZ);
       }
 
-      return this.worldObj.blockExists(x, 0, z) ? this.worldObj.getLightBrightness(x, y, z) : 0.0F;
+      return this.level.hasChunkAt(x, 0, z) ? this.level.getLightBrightness(x, y, z) : 0.0F;
    }
 
    @Override
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.shootingEntity != null ? this.shootingEntity.getEntityId() : -1);
-      buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getEntityId() : -1);
+      buf.writeInt(this.shootingEntity != null ? this.shootingEntity.getId() : -1);
+      buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getId() : -1);
    }
 
    @Override
    public void readSpawnData(ByteBuf buf) {
-      this.shootingEntity = this.worldObj.getEntityByID(buf.readInt());
-      this.hookedEntity = this.worldObj.getEntityByID(buf.readInt());
+      this.shootingEntity = this.level.getEntityByID(buf.readInt());
+      this.hookedEntity = this.level.getEntityByID(buf.readInt());
    }
 }

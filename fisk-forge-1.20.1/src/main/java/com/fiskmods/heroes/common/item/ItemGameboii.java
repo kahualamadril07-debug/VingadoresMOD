@@ -34,12 +34,12 @@ public class ItemGameboii extends ItemUntextured {
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          Cartridge cartridge = get(stack);
          if (cartridge != null) {
             SHNetworkManager.wrapper.sendTo(new MessageGameboii.Open(cartridge), (ServerPlayer)player);
          } else {
-            player.addChatMessage(
+            player.sendSystemMessage(
                new ChatComponentTranslation("message.gameboii.noCartridge", new Object[0]).setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
             );
          }
@@ -65,13 +65,13 @@ public class ItemGameboii extends ItemUntextured {
 
    public static Cartridge get(ItemStack stack) {
       if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().hasKey("Cartridge", 8)) {
+         if (stack.getTagCompound().contains("Cartridge", 8)) {
             return Cartridge.get(stack.getTagCompound().getString("Cartridge"));
          }
 
-         if (stack.getTagCompound().hasKey("Cartridge", 99)) {
+         if (stack.getTagCompound().contains("Cartridge", 99)) {
             stack.getTagCompound().removeTag("Cartridge");
-            stack.getTagCompound().setString("Cartridge", BatfishCartridge.INSTANCE.id);
+            stack.getTagCompound().putString("Cartridge", BatfishCartridge.INSTANCE.id);
             return BatfishCartridge.INSTANCE;
          }
       }
@@ -89,7 +89,7 @@ public class ItemGameboii extends ItemUntextured {
       }
 
       if (cartridge != null) {
-         stack.getTagCompound().setString("Cartridge", cartridge.id);
+         stack.getTagCompound().putString("Cartridge", cartridge.id);
       } else {
          stack.getTagCompound().removeTag("Cartridge");
       }

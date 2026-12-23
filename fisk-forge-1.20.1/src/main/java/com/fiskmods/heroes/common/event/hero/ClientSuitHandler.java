@@ -21,8 +21,8 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
 import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Render;
@@ -55,7 +55,7 @@ public enum ClientSuitHandler {
          }
       } else {
          for (int i = 0; i < 4; i++) {
-            ItemStack stack = entity.getEquipmentInSlot(4 - i);
+            ItemStack stack = entity.getItemBySlot(4 - i);
             if ((iter = HeroTracker.getHeroIterFromArmor(stack)) != null) {
                HeroRenderer.get(iter, entity).onClientTick(entity, iter, i, phase);
             }
@@ -85,7 +85,7 @@ public enum ClientSuitHandler {
       HeroEffectPipeline.State state = HeroEffectPipeline.push();
 
       for (int i = 0; i < 4; i++) {
-         ItemStack stack = event.entity.getEquipmentInSlot(4 - i);
+         ItemStack stack = event.entity.getItemBySlot(4 - i);
          HeroIteration iter;
          if ((iter = HeroTracker.getHeroIterFromArmor(stack)) != null) {
             state.initialize(event.entity, HeroRenderer.get(iter, event.entity), i, false);
@@ -123,8 +123,8 @@ public enum ClientSuitHandler {
                   && player.riddenByEntity == null
                   && !player.isInvisibleToPlayer(this.mc.thePlayer)
                   && SHClientUtils.getInvisibility(player, this.mc.thePlayer, HeroTracker.iter(player)) > 0.2F) {
-                  double dist = player.getDistanceSqToEntity(this.mc.thePlayer);
-                  float range = player.isSneaking() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
+                  double dist = player.distanceToSqr(this.mc.thePlayer);
+                  float range = player.isShiftKeyDown() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
                   if (dist < range * range) {
                      boolean flag = SHHelper.canPlayerSeeMartianInvis(this.mc.thePlayer);
                      double yOffset = player == this.mc.thePlayer ? -1.62F * (player.height / 1.8F - 1.0F) : 0.0;

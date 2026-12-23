@@ -83,7 +83,7 @@ public class ThreadCachedImage extends CachedImage {
          ThreadCachedImage.this.loaded = true;
       }
 
-      public void loadTexture(IResourceManager manager) throws IOException {
+      public void loadTexture(ResourceManager manager) throws IOException {
          if (this.bufferedImage == null && this.textureLocation != null) {
             super.loadTexture(manager);
          }

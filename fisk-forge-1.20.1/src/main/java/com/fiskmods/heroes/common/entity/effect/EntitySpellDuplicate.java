@@ -55,18 +55,18 @@ public class EntitySpellDuplicate
    }
 
    public EntitySpellDuplicate(LivingEntity owner, LivingEntity target, float offset) {
-      this(owner.worldObj);
+      this(owner.level);
       this.setOwner(owner.getUniqueID().toString());
       this.setTarget(target);
-      this.setSize(owner.width, owner.height);
-      this.setPositionAndRotation(owner.posX, owner.posY, owner.posZ, owner.rotationYaw, owner.rotationPitch);
+      this.refreshDimensions(owner.width, owner.height);
+      this.setPositionAndRotation(owner.posX, owner.posY, owner.posZ, owner.yRot, owner.xRot);
       this.setRotationOffset(offset);
    }
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getAttributeMap().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(20.0);
+      this.getAttributes().registerAttribute(Attributes.attackDamage).setBaseValue(1.0);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(20.0);
    }
 
    public boolean isAIEnabled() {
@@ -102,9 +102,9 @@ public class EntitySpellDuplicate
       return "game.player.die";
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.newPosRotationIncrements = 0;
-      super.onUpdate();
+      super.tick();
       float rotation = Math.abs(this.getRotationOffset());
       this.prevSpreadTimer = this.spreadTimer;
       if (this.spreadTimer < rotation) {
@@ -122,26 +122,26 @@ public class EntitySpellDuplicate
          double cz = this.rotationCenter.getZ();
          double d0 = (owner.posX - cx) * f1 + (owner.posZ - cz) * f2 + cx;
          double d2 = (owner.posZ - cz) * f1 - (owner.posX - cx) * f2 + cz;
-         this.rotationPitch = owner.rotationPitch;
-         this.rotationYaw = owner.rotationYaw - offset;
+         this.xRot = owner.xRot;
+         this.yRot = owner.yRot - offset;
          this.rotationYawHead = owner.rotationYawHead - offset;
          this.renderYawOffset = owner.renderYawOffset - offset;
          this.isSwingInProgress = owner.isSwingInProgress;
          this.swingProgress = owner.swingProgress;
-         this.setSneaking(owner.isSneaking());
+         this.setShiftKeyDown(owner.isShiftKeyDown());
          this.setSprinting(owner.isSprinting());
-         this.setPosition(d0, owner.boundingBox.minY, d2);
+         this.setPos(d0, owner.boundingBox.minY, d2);
          if (this.target == null) {
-            this.setDead();
+            this.discard();
          } else if (this.target.isDead || owner.isDead || this.getDistanceToEntity(this.target) > 32.0F || !Modifier.SPELLCASTING.test(owner)) {
             this.setHealth(0.0F);
          }
       }
 
-      this.spreadTimer = Mth.clamp_float(this.spreadTimer, 0.0F, rotation);
+      this.spreadTimer = Mth.clamp(this.spreadTimer, 0.0F, rotation);
    }
 
-   public boolean attackEntityFrom(DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
       if (source != DamageSource.starve
          && source != DamageSource.drown
          && source != DamageSource.inWall
@@ -149,7 +149,7 @@ public class EntitySpellDuplicate
          && source != DamageSource.cactus
          && source != DamageSource.inFire
          && source != DamageSource.fall
-         && super.attackEntityFrom(source, amount)) {
+         && super.hurt(source, amount)) {
          this.setHealth(0.0F);
          return true;
       } else {
@@ -157,15 +157,15 @@ public class EntitySpellDuplicate
       }
    }
 
-   protected void onDeathUpdate() {
+   protected void tickDeath() {
       if (++this.deathTime == 4) {
-         this.setDead();
+         this.discard();
       }
    }
 
-   public String getCommandSenderName() {
+   public String getName() {
       LivingEntity owner = this.getOwner();
-      return owner != null ? owner.getCommandSenderName() : super.getCommandSenderName();
+      return owner != null ? owner.getName() : super.getName();
    }
 
    public AABB getCollisionBox(Entity entity) {
@@ -200,8 +200,8 @@ public class EntitySpellDuplicate
       return owner != null ? data.get(owner) : data.getDefault();
    }
 
-   public void entityInit() {
-      super.entityInit();
+   public void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(16, "");
       this.dataWatcher.addObject(17, 0.0F);
    }
@@ -219,7 +219,7 @@ public class EntitySpellDuplicate
    }
 
    public void setRotationOffset(float offset) {
-      this.dataWatcher.updateObject(17, Mth.wrapAngleTo180_float(offset));
+      this.dataWatcher.updateObject(17, Mth.wrapDegrees(offset));
    }
 
    public float getMirroredRotation(float partialTicks) {
@@ -237,11 +237,11 @@ public class EntitySpellDuplicate
       this.target = entity;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.setRotationOffset(nbt.getFloat("RotationOffset"));
       String s = "";
-      if (nbt.hasKey("OwnerUUID", 8)) {
+      if (nbt.contains("OwnerUUID", 8)) {
          s = nbt.getString("OwnerUUID");
       } else {
          s = PreYggdrasilConverter.func_152719_a(nbt.getString("Owner"));
@@ -252,16 +252,16 @@ public class EntitySpellDuplicate
       }
 
       this.setTarget(null);
-      this.setDead();
+      this.discard();
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setFloat("RotationOffset", this.getRotationOffset());
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putFloat("RotationOffset", this.getRotationOffset());
       if (this.func_152113_b() == null) {
-         nbt.setString("OwnerUUID", "");
+         nbt.putString("OwnerUUID", "");
       } else {
-         nbt.setString("OwnerUUID", this.func_152113_b());
+         nbt.putString("OwnerUUID", this.func_152113_b());
       }
    }
 
@@ -272,7 +272,7 @@ public class EntitySpellDuplicate
 
       try {
          UUID uuid = UUID.fromString(this.func_152113_b());
-         return this.ownerEntity = uuid == null ? null : this.worldObj.getPlayerEntityByUUID(uuid);
+         return this.ownerEntity = uuid == null ? null : this.level.getPlayerByUUID(uuid);
       } catch (IllegalArgumentException e) {
          return null;
       }
@@ -296,17 +296,17 @@ public class EntitySpellDuplicate
       }
    }
 
-   public ItemStack getHeldItem() {
+   public ItemStack getMainHandItem() {
       LivingEntity owner = this.getOwner();
-      return owner != null ? owner.getHeldItem() : null;
+      return owner != null ? owner.getMainHandItem() : null;
    }
 
-   public ItemStack getEquipmentInSlot(int slot) {
+   public ItemStack getItemBySlot(int slot) {
       LivingEntity owner = this.getOwner();
-      return owner != null ? owner.getEquipmentInSlot(slot) : null;
+      return owner != null ? owner.getItemBySlot(slot) : null;
    }
 
-   public void setCurrentItemOrArmor(int slot, ItemStack stack) {
+   public void setItemSlot(int slot, ItemStack stack) {
    }
 
    public ItemStack[] getInventory() {
@@ -354,13 +354,13 @@ public class EntitySpellDuplicate
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.setTarget((LivingEntity)entity);
       }
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.target != null ? this.target.getEntityId() : -1);
+      buf.writeInt(this.target != null ? this.target.getId() : -1);
    }
 }

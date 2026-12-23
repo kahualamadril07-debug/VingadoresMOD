@@ -67,9 +67,9 @@ public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {
             int w = 8 + GuiDraw.getStringWidth(pair.flavors);
             int x = 8;
             int y = 5;
-            GuiDraw.drawGradientRect(5, 3, 18, 18, c1, 0);
-            GuiDraw.drawRect(23, y - 2, w - 1, 12, c1);
-            GuiDraw.drawRect(23, y - 1, w, 10, c2);
+            GuiDraw.renderGradientBackground(5, 3, 18, 18, c1, 0);
+            GuiDraw.fill(23, y - 2, w - 1, 12, c1);
+            GuiDraw.fill(23, y - 1, w, 10, c2);
             if (pair.ingredient.mask > 0) {
                y += 25;
             }
@@ -89,9 +89,9 @@ public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {
                w += 7;
                x -= 4;
                y += 24;
-               GuiDraw.drawRect(x + 1, y, w - 2, h, c1);
-               GuiDraw.drawRect(x, y + 1, w, h - 2, c1);
-               GuiDraw.drawRect(x + 1, y + 1, w - 2, h - 2, c2);
+               GuiDraw.fill(x + 1, y, w - 2, h, c1);
+               GuiDraw.fill(x, y + 1, w, h - 2, c1);
+               GuiDraw.fill(x + 1, y + 1, w - 2, h - 2, c2);
             }
          }
       }
@@ -154,7 +154,7 @@ public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {
          for (Entry<PizzaEffect, Integer> e : ingred.effects.entrySet()) {
             int amplified = (ingred.amplifier & e.getValue()) > 0 ? 1 : 0;
             String s = e.getKey().getDescription(amplified);
-            if (!StringUtils.isNullOrEmpty(s)) {
+            if (!StringUtil.isNullOrEmpty(s)) {
                this.effects
                   .add(
                      s

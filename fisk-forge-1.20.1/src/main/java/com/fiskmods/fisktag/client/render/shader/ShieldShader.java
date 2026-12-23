@@ -28,7 +28,7 @@ public class ShieldShader extends ShaderProgram {
       this.setUniform("ar", (float)ar);
    }
 
-   public void setSize(float size) {
+   public void refreshDimensions(float size) {
       this.setUniform("size", (float)size);
    }
 }

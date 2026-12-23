@@ -34,13 +34,13 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
    public EntityIllusionDrone(Level world) {
       super(world);
-      this.setSize(1.0F, 0.75F);
+      this.refreshDimensions(1.0F, 0.75F);
       this.entityCollisionReduction = 0.8F;
       this.isImmuneToFire = true;
    }
 
    public EntityIllusionDrone(LivingEntity owner, LivingEntity target, DamageProfile profile) {
-      this(owner.worldObj);
+      this(owner.level);
       this.setOwner(owner.getUniqueID().toString());
       this.targetContainer.set(target);
       this.damageProfile = profile;
@@ -48,11 +48,11 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
    protected void applyEntityAttributes() {
       super.applyEntityAttributes();
-      this.getEntityAttribute(Attributes.maxHealth).setBaseValue(15.0);
+      this.getAttribute(Attributes.maxHealth).setBaseValue(15.0);
    }
 
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(16, "");
       this.dataWatcher.addObject(17, (byte)0);
    }
@@ -68,7 +68,7 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
       try {
          UUID uuid = UUID.fromString(this.func_152113_b());
-         return this.ownerEntity = uuid == null ? null : this.worldObj.getPlayerEntityByUUID(uuid);
+         return this.ownerEntity = uuid == null ? null : this.level.getPlayerByUUID(uuid);
       } catch (IllegalArgumentException e) {
          return null;
       }
@@ -94,30 +94,30 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
       this.dataWatcher.updateObject(17, (byte)(this.dataWatcher.getWatchableObjectByte(17) & -3 | (flag ? 2 : 0)));
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      this.targetContainer.readFromNBT(nbt.getCompoundTag("Target"));
-      if (nbt.hasKey("OwnerUUID", 8)) {
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      this.targetContainer.readFromNBT(nbt.getCompound("Target"));
+      if (nbt.contains("OwnerUUID", 8)) {
          String s = nbt.getString("OwnerUUID");
          if (s.length() > 0) {
             this.setOwner(s);
          }
       }
 
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setTag("Target", this.targetContainer.writeToNBT(new CompoundTag()));
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.put("Target", this.targetContainer.save(new CompoundTag()));
       if (this.func_152113_b() != null) {
-         nbt.setString("OwnerUUID", this.func_152113_b());
+         nbt.putString("OwnerUUID", this.func_152113_b());
       }
 
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
@@ -133,11 +133,11 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
       return true;
    }
 
-   public void onLivingUpdate() {
+   public void aiStep() {
       this.prevShootingTimer = this.shootingTimer;
       if (this.isTargetless()) {
          if (++this.cloakTimer > 10) {
-            this.setDead();
+            this.discard();
          }
       } else {
          if (this.cloakTimer > 0) {
@@ -151,8 +151,8 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
          }
 
          LivingEntity target = (LivingEntity)this.targetContainer.get();
-         if (!this.worldObj.isRemote) {
-            if (target == null || !target.isEntityAlive()) {
+         if (!this.level.isClientSide) {
+            if (target == null || !target.isAlive()) {
                this.setTargetless(true);
                this.setShooting(false);
                return;
@@ -160,28 +160,28 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
             double dist = 144.0;
             if (this.shootCooldown == 0
-               && this.isEntityAlive()
+               && this.isAlive()
                && !this.isShooting()
                && !target.isInvisible()
                && this.canEntityBeSeen(target)
-               && this.getDistanceSqToEntity(target) < dist) {
+               && this.distanceToSqr(target) < dist) {
                this.shootCooldown = 10 + this.rand.nextInt(30);
                this.shootTimer = 40;
                this.setShooting(true);
             }
 
-            if (this.shootTimer == 0 || !this.isEntityAlive() || target.isInvisible() || !this.canEntityBeSeen(target) || this.getDistanceSqToEntity(target) > dist) {
+            if (this.shootTimer == 0 || !this.isAlive() || target.isInvisible() || !this.canEntityBeSeen(target) || this.distanceToSqr(target) > dist) {
                this.setShooting(false);
             }
 
-            int x = Mth.floor_double(this.posX);
-            int y = Mth.floor_double(this.posY);
-            int z = Mth.floor_double(this.posZ);
+            int x = Mth.floor(this.posX);
+            int y = Mth.floor(this.posY);
+            int z = Mth.floor(this.posZ);
             Block block = Blocks.air;
             double d = 0.0;
 
             while (y > 0) {
-               if ((block = this.worldObj.getBlock(x, --y, z)) != Blocks.air) {
+               if ((block = this.level.getBlockState(x, --y, z)) != Blocks.air) {
                   break;
                }
             }
@@ -206,9 +206,9 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
                if (mop != null && mop.entityHit != null && !(mop.entityHit instanceof EntityIllusionDrone) && mop.entityHit.hurtResistantTime < 15) {
                   mop.entityHit.hurtResistantTime = 0;
                   if (!this.damageProfile.apply(mop.entityHit, this.getOwner(), ModDamageSources.causeBulletDamage(this, this.getOwner()), false)) {
-                     SFXBulletImpact.executeEntity(this.worldObj, mop.hitVec, mop.hitVec.subtract(Vectors.centerOf(this)).normalize());
-                     this.worldObj
-                        .playSoundAtEntity(this, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - this.worldObj.rand.nextFloat() * 0.3F);
+                     SFXBulletImpact.executeEntity(this.level, mop.hitVec, mop.hitVec.subtract(Vectors.centerOf(this)).normalize());
+                     this.level
+                        .playSound(this, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - this.level.rand.nextFloat() * 0.3F);
                   }
                }
 
@@ -216,7 +216,7 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
             }
          }
 
-         super.onLivingUpdate();
+         super.aiStep();
          if (target != null && !target.isInvisible()) {
             double d = 4.0;
             double d0 = target.posX - target.motionX * d - this.posX;
@@ -225,8 +225,8 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
             double d3 = Mth.sqrt_double(d0 * d0 + d2 * d2);
             float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
             float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
-            this.rotationPitch = Mth.wrapAngleTo180_float(f1);
-            this.renderYawOffset = this.rotationYaw = Mth.wrapAngleTo180_float(f);
+            this.xRot = Mth.wrapDegrees(f1);
+            this.renderYawOffset = this.yRot = Mth.wrapDegrees(f);
             if (this.isCollidedHorizontally) {
                this.motionY += 0.1;
             }

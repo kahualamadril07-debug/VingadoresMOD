@@ -27,7 +27,7 @@ public class JsonTrail implements IJsonObject<JsonTrail> {
    public JsonTrail() {
    }
 
-   public static JsonTrail read(IResourceManager manager, String key) throws IOException {
+   public static JsonTrail read(ResourceManager manager, String key) throws IOException {
       if (key.startsWith("builtin/lightning_rgb_")) {
          int step = 1;
          key = key.substring("builtin/lightning_rgb_".length());
@@ -97,7 +97,7 @@ public class JsonTrail implements IJsonObject<JsonTrail> {
    }
 
    @Override
-   public void init(IResourceManager manager) throws IOException {
+   public void init(ResourceManager manager) throws IOException {
       if (this.lightning == null && this.flicker == null && this.particles == null && this.blur == null) {
          throw new IOException(String.format("Trail can't have no aspects!"));
       }
@@ -108,7 +108,7 @@ public class JsonTrail implements IJsonObject<JsonTrail> {
    }
 
    @Override
-   public void postInit(IResourceManager manager) throws IOException {
+   public void postInit(ResourceManager manager) throws IOException {
       if (this.lightning != null) {
          this.lightning.get().postInit(this);
       }

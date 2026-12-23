@@ -82,16 +82,16 @@ public class GuiStringList<T> extends GuiScrollingList {
    protected void drawSlot(int listIndex, int var2, int y, int var4, Tessellator tessellator) {
       T entry = this.entries.get(listIndex);
       if (entry != null) {
-         boolean unicode = this.mc.fontRendererObj.getUnicodeFlag();
-         this.mc.fontRendererObj.setUnicodeFlag(true);
+         boolean unicode = this.mc.font.getUnicodeFlag();
+         this.mc.font.setUnicodeFlag(true);
          String s = this.stringFormat.apply(entry);
-         String s1 = this.mc.fontRendererObj.trimStringToWidth(s, this.listWidth - 10 - this.mc.fontRendererObj.getStringWidth("..."));
-         if (this.mc.fontRendererObj.getStringWidth(s) > this.mc.fontRendererObj.getStringWidth(s1)) {
+         String s1 = this.mc.font.trimStringToWidth(s, this.listWidth - 10 - this.mc.font.getStringWidth("..."));
+         if (this.mc.font.getStringWidth(s) > this.mc.font.getStringWidth(s1)) {
             s1 = s1 + "...";
          }
 
-         this.mc.fontRendererObj.drawString(s1, this.left + 3, y - 1, this.stringColor.apply(entry));
-         this.mc.fontRendererObj.setUnicodeFlag(unicode);
+         this.mc.font.drawString(s1, this.left + 3, y - 1, this.stringColor.apply(entry));
+         this.mc.font.setUnicodeFlag(unicode);
       }
    }
 
@@ -137,7 +137,7 @@ public class GuiStringList<T> extends GuiScrollingList {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       SHRenderHelper.startGlScissor(this.left, this.top, this.listWidth, this.bottom - this.top);
       this.drawBackground();
       this.mouseX = mouseX;
@@ -230,7 +230,7 @@ public class GuiStringList<T> extends GuiScrollingList {
       this.applyScrollLimits();
       Tessellator tessellator = Tessellator.instance;
       if (this.mc.theWorld != null) {
-         this.drawGradientRect(this.left, this.top, this.right, this.bottom, -1072689136, -804253680);
+         this.renderGradientBackground(this.left, this.top, this.right, this.bottom, -1072689136, -804253680);
       } else {
          GL11.glDisable(2896);
          GL11.glDisable(2912);

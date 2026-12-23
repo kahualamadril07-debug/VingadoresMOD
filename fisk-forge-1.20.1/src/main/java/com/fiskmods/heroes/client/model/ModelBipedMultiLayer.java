@@ -211,7 +211,7 @@ public class ModelBipedMultiLayer extends ModelBiped {
    }
 
    public ItemStack getArmorStack(Entity entity) {
-      return entity instanceof LivingEntity ? ((LivingEntity)entity).getEquipmentInSlot(4 - this.armorSlot) : null;
+      return entity instanceof LivingEntity ? ((LivingEntity)entity).getItemBySlot(4 - this.armorSlot) : null;
    }
 
    public void reset() {
@@ -221,7 +221,7 @@ public class ModelBipedMultiLayer extends ModelBiped {
 
    public static void reset(ModelBiped model) {
       model.aimedBow = false;
-      model.isChild = false;
+      model.isBaby = false;
       model.isRiding = false;
       model.isSneak = false;
       model.swingProgress = 0.0F;

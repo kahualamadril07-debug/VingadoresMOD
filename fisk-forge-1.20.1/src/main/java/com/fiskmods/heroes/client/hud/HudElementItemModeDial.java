@@ -27,7 +27,7 @@ public class HudElementItemModeDial extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       this.prevScroll = this.scroll;
       this.prevFadeTimer = this.fadeTimer;
 
@@ -41,8 +41,8 @@ public class HudElementItemModeDial extends HudElement {
       }
 
       this.scroll = this.scroll - (this.scroll - this.selectedSlot) / 4.0F;
-      if (this.state.test(this.mc.thePlayer, this.mc.thePlayer.getHeldItem())) {
-         this.selectedSlot = this.state.getIndex(this.mc.thePlayer.getHeldItem());
+      if (this.state.test(this.mc.thePlayer, this.mc.thePlayer.getMainHandItem())) {
+         this.selectedSlot = this.state.getIndex(this.mc.thePlayer.getMainHandItem());
          if (this.fadeTimer < 1.0F) {
             this.fadeTimer = Math.min(this.fadeTimer + 0.5F, 1.0F);
          }
@@ -68,7 +68,7 @@ public class HudElementItemModeDial extends HudElement {
          }
 
          int size = this.state.size();
-         int size2 = Mth.ceiling_float_int(size * 1.5F);
+         int size2 = Mth.ceil(size * 1.5F);
          float angleIncr = 360.0F / size2;
          float offset = angleIncr * -(0.5F + SHRenderHelper.interpolate(this.scroll, this.prevScroll));
          float radius = 60.0F * fade;
@@ -117,7 +117,7 @@ public class HudElementItemModeDial extends HudElement {
             GL11.glTranslatef(-hl * 16.0F, 0.0F, 300.0F);
             if (opacity > 3) {
                String s = I18n.format(this.state.get(i).toString(), new Object[0]);
-               this.drawString(this.mc.fontRendererObj, s, 8 - this.mc.fontRendererObj.getStringWidth(s), 19, 16777215 | opacity << 24);
+               this.drawString(this.mc.font, s, 8 - this.mc.font.getStringWidth(s), 19, 16777215 | opacity << 24);
             }
 
             GL11.glScalef(scale, scale, scale);

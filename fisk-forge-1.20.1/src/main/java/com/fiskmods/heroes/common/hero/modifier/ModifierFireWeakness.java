@@ -19,15 +19,15 @@ public class ModifierFireWeakness extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
-      if (phase == Phase.END && enabled && !entity.worldObj.isRemote) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+      if (phase == Phase.END && enabled && !entity.level.isClientSide) {
          boolean flag = entity.isBurning();
          float radius;
          if (!flag && (radius = entry.get(PowerProperty.RADIUS)) > 0.0F) {
             AABB aabb = entity.boundingBox.expand(radius, radius, radius);
-            flag = entity.worldObj.func_147470_e(aabb);
+            flag = entity.level.func_147470_e(aabb);
             if (!flag) {
-               for (Entity target : entity.worldObj.selectEntitiesWithinAABB(Entity.class, aabb, IEntitySelector.selectAnything)) {
+               for (Entity target : entity.level.selectEntitiesWithinAABB(Entity.class, aabb, IEntitySelector.selectAnything)) {
                   if (target.isBurning() && !(target instanceof HangingEntity)) {
                      flag = true;
                      break;

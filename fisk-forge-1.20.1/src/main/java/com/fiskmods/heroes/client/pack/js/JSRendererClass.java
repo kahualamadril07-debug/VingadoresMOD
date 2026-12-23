@@ -25,11 +25,11 @@ public abstract class JSRendererClass<T extends JSRendererClass<T>> extends JSCl
    protected List<LoadableResource> loadQueue = new ArrayList<>();
    protected List<TickableResource> tickables = new ArrayList<>();
 
-   protected JSRendererClass(IResourceManager manager, String s, T parent) throws ScriptException {
+   protected JSRendererClass(ResourceManager manager, String s, T parent) throws ScriptException {
       super(manager, s, parent);
    }
 
-   protected void load(IResourceManager manager, Minecraft mc) throws IOException {
+   protected void load(ResourceManager manager, Minecraft mc) throws IOException {
       this.resources.load(manager, mc.getTextureManager());
 
       for (LoadableResource loadable : this.loadQueue) {
@@ -47,7 +47,7 @@ public abstract class JSRendererClass<T extends JSRendererClass<T>> extends JSCl
       this.initQueue = null;
    }
 
-   protected void bindFunctions(IResourceManager manager, String s, T root) {
+   protected void bindFunctions(ResourceManager manager, String s, T root) {
       super.bindFunctions(manager, s, root);
       this.script.bind("loadTextures", root::loadTextures);
       this.script.bind("extend", (Consumer<String>)path -> this.extend(manager, path, root));
@@ -62,7 +62,7 @@ public abstract class JSRendererClass<T extends JSRendererClass<T>> extends JSCl
    private void extend(String path) {
    }
 
-   private void extend(IResourceManager manager, String path, T root) {
+   private void extend(ResourceManager manager, String path, T root) {
       this.assertEval("extend");
       this.assertPreInit("extend");
 

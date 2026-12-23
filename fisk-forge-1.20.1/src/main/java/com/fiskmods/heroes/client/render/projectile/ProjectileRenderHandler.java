@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileTracker;
 import com.fiskmods.heroes.common.projectile.ProjectileTrail;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -28,7 +28,7 @@ import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ProjectileRenderHandler {
@@ -44,10 +44,10 @@ public enum ProjectileRenderHandler {
    public void onRenderWorldLast(RenderWorldLastEvent event) {
       ProjectileTracker tracker = ProjectileTracker.get(this.mc.theWorld);
       this.camera
-         .setPosition(TileEntityRendererDispatcher.staticPlayerX, TileEntityRendererDispatcher.staticPlayerY, TileEntityRendererDispatcher.staticPlayerZ);
+         .setPos(TileEntityRendererDispatcher.staticPlayerX, TileEntityRendererDispatcher.staticPlayerY, TileEntityRendererDispatcher.staticPlayerZ);
       Map<ProjectileRenderLayer, List<TrackingProjectile>> map = tracker.getProjectiles()
          .stream()
-         .collect(Collectors.groupingBy(t -> t.getRenderType().getRenderer().getRenderLayer()));
+         .collect(Collectors.groupingBy(t -> t.getRenderShape().getRenderer().getRenderLayer()));
 
       for (Entry<ProjectileRenderLayer, List<TrackingProjectile>> e : map.entrySet()) {
          e.getKey().setupRenderLayer();
@@ -71,7 +71,7 @@ public enum ProjectileRenderHandler {
 
    private void renderProjectile(TrackingProjectile projectile) {
       if (this.camera.isBoundingBoxInFrustum(projectile.computeRenderBounds())) {
-         ProjectileRenderer renderer = projectile.getRenderType().getRenderer();
+         ProjectileRenderer renderer = projectile.getRenderShape().getRenderer();
          renderer.getRenderLayer().setup(this.mc.theWorld, projectile);
          renderer.render(
             projectile,
@@ -92,9 +92,9 @@ public enum ProjectileRenderHandler {
          OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, i % 65536, i / 65536.0F);
          tessellator.startDrawingQuads();
          tessellator.setTranslation(
-            trail.origin.xCoord - TileEntityRendererDispatcher.staticPlayerX,
-            trail.origin.yCoord - TileEntityRendererDispatcher.staticPlayerY,
-            trail.origin.zCoord - TileEntityRendererDispatcher.staticPlayerZ
+            trail.origin.x - TileEntityRendererDispatcher.staticPlayerX,
+            trail.origin.y - TileEntityRendererDispatcher.staticPlayerY,
+            trail.origin.z - TileEntityRendererDispatcher.staticPlayerZ
          );
          tessellator.setColorRGBA_F(gs, gs, gs, a);
 
@@ -121,14 +121,14 @@ public enum ProjectileRenderHandler {
          float yaw = 0.0F;
          double yOffset = Vectors.getOffset((LivingEntity)entity);
          double var17;
-         pos.yCoord = pos.yCoord + (var17 = yOffset - 0.21F * entity.height / 1.8F);
+         pos.y = pos.y + (var17 = yOffset - 0.21F * entity.height / 1.8F);
          ModelBiped biped;
          Matrix m;
          float yawOffset;
          if (isFirstPerson) {
             LocalPlayer player = (LocalPlayer)entity;
-            pitch = entity.rotationPitch;
-            yaw = entity.rotationYaw;
+            pitch = entity.xRot;
+            yaw = entity.yRot;
             pitch -= (pitch - player.renderArmPitch) * 0.1F;
             yaw -= (yaw - player.renderArmYaw) * 0.1F;
             yawOffset = 0.0F;
@@ -141,7 +141,7 @@ public enum ProjectileRenderHandler {
          }
 
          event.projectile
-            .getRenderType()
+            .getRenderShape()
             .getRenderer()
             .offset(event.projectile, (LivingEntity)entity, m, biped, pos, var17, yaw, yawOffset, pitch, scale, isFirstPerson, isClientPlayer);
       }

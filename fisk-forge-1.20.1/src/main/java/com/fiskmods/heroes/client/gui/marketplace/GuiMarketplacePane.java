@@ -66,7 +66,7 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
    public void draw(int x, int y, int mouseX, int mouseY, float partialTicks) {
       if (this.parent.selectedPack != null) {
          CFMod mod = this.parent.selectedPack.getMod();
-         this.parent.drawCenteredString(this.mc.fontRendererObj, mod.name, x + this.width / 2, y + 6, 16777215);
+         this.parent.drawCenteredString(this.mc.font, mod.name, x + this.width / 2, y + 6, 16777215);
          this.contentOffset += 26;
          this.imageW = Math.min(this.width, this.parent.width / 2);
          this.padding = (this.width - this.imageW) / 2;
@@ -90,11 +90,11 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
    }
 
    public void drawParagraph(String text, boolean centered) {
-      for (String s : this.mc.fontRendererObj.listFormattedStringToWidth(text, this.imageW)) {
+      for (String s : this.mc.font.listFormattedStringToWidth(text, this.imageW)) {
          this.mc
-            .fontRendererObj
-            .drawString(s, centered ? this.left + (this.imageW - this.mc.fontRendererObj.getStringWidth(s)) / 2 : this.left, this.contentOffset, 12303291);
-         this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT;
+            .font
+            .drawString(s, centered ? this.left + (this.imageW - this.mc.font.getStringWidth(s)) / 2 : this.left, this.contentOffset, 12303291);
+         this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT;
       }
    }
 
@@ -112,7 +112,7 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
    public void drawDescription(CFMod mod, int x, int y, int mouseX, int mouseY) {
       if (!mod.summary.isEmpty()) {
          this.drawParagraph(mod.summary, true);
-         this.contentOffset = (int)(this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT * 1.5F);
+         this.contentOffset = (int)(this.contentOffset + this.mc.font.FONT_HEIGHT * 1.5F);
       }
 
       CFFileIndex index = mod.latestFile();
@@ -132,37 +132,37 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
       for (int i = 0; i < rows.size(); i++) {
          Pair<String, String> p = rows.get(i);
          String value = p.getValue();
-         int w = Math.max(this.mc.fontRendererObj.getStringWidth(p.getKey()), this.mc.fontRendererObj.getStringWidth(value));
+         int w = Math.max(this.mc.font.getStringWidth(p.getKey()), this.mc.font.getStringWidth(value));
          if (i > 0 && xoff + w <= x + this.width - this.padding) {
-            this.contentOffset = this.contentOffset - this.mc.fontRendererObj.FONT_HEIGHT * 2;
+            this.contentOffset = this.contentOffset - this.mc.font.FONT_HEIGHT * 2;
          } else {
             if (i > 0) {
                xoff = this.left;
-               this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT / 2;
+               this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT / 2;
             }
 
-            if (xoff + this.mc.fontRendererObj.getStringWidth(value) > x + this.width) {
-               value = this.mc.fontRendererObj.trimStringToWidth(value, x + this.width - xoff - 6).trim() + "...";
+            if (xoff + this.mc.font.getStringWidth(value) > x + this.width) {
+               value = this.mc.font.trimStringToWidth(value, x + this.width - xoff - 6).trim() + "...";
             }
          }
 
-         this.mc.fontRendererObj.drawString(p.getKey(), xoff, this.contentOffset, 12303291);
-         this.mc.fontRendererObj.drawString(value, xoff, this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT, -1);
-         this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT;
+         this.mc.font.drawString(p.getKey(), xoff, this.contentOffset, 12303291);
+         this.mc.font.drawString(value, xoff, this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT, -1);
+         this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT;
          xoff += w + 14;
       }
 
       String s = I18n.format("gui.heropacks.marketplace.info.openPage", new Object[0]);
-      int w = this.mc.fontRendererObj.getStringWidth(s);
-      this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT;
-      this.linkButton.bounds.setRect(this.left - 1, this.contentOffset - 1, w + 10, this.mc.fontRendererObj.FONT_HEIGHT + 2);
+      int w = this.mc.font.getStringWidth(s);
+      this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT;
+      this.linkButton.bounds.setRect(this.left - 1, this.contentOffset - 1, w + 10, this.mc.font.FONT_HEIGHT + 2);
       this.linkButton.checkHoverState(mouseX, mouseY);
       int color = this.linkButton.isHovering() ? 16762424 : 7039999;
-      this.mc.fontRendererObj.drawString(s, this.left, this.contentOffset, color);
+      this.mc.font.drawString(s, this.left, this.contentOffset, color);
       this.mc.getTextureManager().bindTexture(HudElement.WIDGETS);
       this.parent.drawTexturedModalRect(this.left + w + 1, this.contentOffset, 53, 0, 8, 9);
-      this.parent.drawUntexturedRect(this.left - 1, this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT - 1, w + 9, 1.0F, color);
-      this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT;
+      this.parent.drawUntexturedRect(this.left - 1, this.contentOffset + this.mc.font.FONT_HEIGHT - 1, w + 9, 1.0F, color);
+      this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT;
    }
 
    public void drawImages(CFMod mod, int x, int y, int mouseX, int mouseY) {
@@ -177,13 +177,13 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
          int imageH = this.imageW * 9 / 16;
          this.parent.drawLoadingImage(image, this.left, this.contentOffset, new Dimension(this.imageW, imageH), true);
          this.contentOffset += imageH + 3;
-         this.parent.drawCenteredString(this.mc.fontRendererObj, screenshot.title, x + this.width / 2, this.contentOffset, 16777215);
-         this.contentOffset = this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT + 4;
+         this.parent.drawCenteredString(this.mc.font, screenshot.title, x + this.width / 2, this.contentOffset, 16777215);
+         this.contentOffset = this.contentOffset + this.mc.font.FONT_HEIGHT + 4;
          int left = x;
          int sx = 40;
          int sy = 22;
          int pad = 2;
-         int columns = Mth.clamp_int(Mth.floor_float((float)(this.width + pad - 1) / (sx + pad)), 1, mod.screenshots.length);
+         int columns = Mth.clamp(Mth.floor((float)(this.width + pad - 1) / (sx + pad)), 1, mod.screenshots.length);
          left = (int)(left + (this.width + pad - columns * (sx + pad)) / 2.0F);
          int xoff = left;
 
@@ -270,8 +270,8 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
                ? Math.round(f * 100.0F) + "%"
                : I18n.format("gui.heropacks.marketplace.download.completed", new Object[0]);
             this.mc
-               .fontRendererObj
-               .drawString(s, this.left + (this.width - this.padding * 2 - this.mc.fontRendererObj.getStringWidth(s)) / 2, this.contentOffset + 1, -1);
+               .font
+               .drawString(s, this.left + (this.width - this.padding * 2 - this.mc.font.getStringWidth(s)) / 2, this.contentOffset + 1, -1);
             this.contentOffset += 10;
          }
       }
@@ -281,8 +281,8 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
       MarketplaceButton button, FileInfo fileInfo, int x, int w, int h, String text, boolean icon, int[] buttonColor, int mouseX, int mouseY
    ) {
       button.draw(this.parent, this.left, this.contentOffset, w, h, buttonColor, mouseX, mouseY);
-      int textWidth = this.mc.fontRendererObj.getStringWidth(text);
-      int y1 = this.contentOffset + 1 + (h - this.mc.fontRendererObj.FONT_HEIGHT) / 2;
+      int textWidth = this.mc.font.getStringWidth(text);
+      int y1 = this.contentOffset + 1 + (h - this.mc.font.FONT_HEIGHT) / 2;
       int color = -1;
       if (icon) {
          textWidth += 10;
@@ -298,25 +298,25 @@ public class GuiMarketplacePane extends GuiPane<GuiScreenMarketplace> {
       }
 
       int x1 = this.left + w + 8;
-      List<String> list = this.mc.fontRendererObj.listFormattedStringToWidth(fileInfo.displayName(), x + this.width - this.padding - x1);
-      this.mc.fontRendererObj.drawStringWithShadow(text, this.left + (w - textWidth) / 2, y1, color);
+      List<String> list = this.mc.font.listFormattedStringToWidth(fileInfo.displayName(), x + this.width - this.padding - x1);
+      this.mc.font.drawStringWithShadow(text, this.left + (w - textWidth) / 2, y1, color);
 
       for (int i = 0; i < list.size(); i++) {
-         this.mc.fontRendererObj.drawStringWithShadow(list.get(i), x1, y1 + this.mc.fontRendererObj.FONT_HEIGHT * i, -1);
+         this.mc.font.drawStringWithShadow(list.get(i), x1, y1 + this.mc.font.FONT_HEIGHT * i, -1);
       }
 
       String s1 = "(" + SHFormatHelper.formatFileSize(fileInfo.size()) + ")";
       int lines = list.size();
-      w = this.mc.fontRendererObj.getStringWidth(list.get(list.size() - 1));
-      if (w + this.mc.fontRendererObj.getStringWidth(" " + s1) <= x + this.width - this.padding - x1) {
-         this.mc.fontRendererObj.drawStringWithShadow(" " + s1, x1 + w, y1 + this.mc.fontRendererObj.FONT_HEIGHT * (lines - 1), 12303291);
+      w = this.mc.font.getStringWidth(list.get(list.size() - 1));
+      if (w + this.mc.font.getStringWidth(" " + s1) <= x + this.width - this.padding - x1) {
+         this.mc.font.drawStringWithShadow(" " + s1, x1 + w, y1 + this.mc.font.FONT_HEIGHT * (lines - 1), 12303291);
       } else {
-         this.mc.fontRendererObj.drawStringWithShadow(s1, x1, y1 + this.mc.fontRendererObj.FONT_HEIGHT * lines, 12303291);
+         this.mc.font.drawStringWithShadow(s1, x1, y1 + this.mc.font.FONT_HEIGHT * lines, 12303291);
          lines++;
       }
 
       if (lines > 1) {
-         this.contentOffset = (int)(this.contentOffset + this.mc.fontRendererObj.FONT_HEIGHT * (lines - 1.5F));
+         this.contentOffset = (int)(this.contentOffset + this.mc.font.FONT_HEIGHT * (lines - 1.5F));
       }
 
       this.contentOffset += h;

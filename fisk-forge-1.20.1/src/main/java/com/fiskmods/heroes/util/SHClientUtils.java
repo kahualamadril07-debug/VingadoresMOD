@@ -48,11 +48,11 @@ public class SHClientUtils {
    public static double getVelocity(LivingEntity entity) {
       if (entity instanceof Player) {
          Vec3 v = getMotion((Player)entity);
-         return Math.sqrt(v.xCoord * v.xCoord + v.zCoord * v.zCoord);
+         return Math.sqrt(v.x * v.x + v.z * v.z);
       } else {
          return Math.sqrt(
-            (entity.prevPosX - entity.posX) * (entity.prevPosX - entity.posX)
-               + (entity.prevPosZ - entity.posZ) * (entity.prevPosZ - entity.posZ)
+            (entity.xo - entity.posX) * (entity.xo - entity.posX)
+               + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
          );
       }
    }
@@ -80,7 +80,7 @@ public class SHClientUtils {
    }
 
    public static double getDefaultEyeHeight(LivingEntity entity, float scale) {
-      if (entity instanceof Player && entity.worldObj.isRemote && !FiskHeroes.proxy.isClientPlayer(entity)) {
+      if (entity instanceof Player && entity.level.isClientSide && !FiskHeroes.proxy.isClientPlayer(entity)) {
          scale++;
       }
 
@@ -91,14 +91,14 @@ public class SHClientUtils {
       PREV_MOTION.put(
          player,
          Vec3.createVectorHelper(
-            player.posX - player.prevPosX, player.posY - player.prevPosY, player.posZ - player.prevPosZ
+            player.posX - player.xo, player.posY - player.yo, player.posZ - player.zo
          )
       );
    }
 
    public static Vec3 getCurrMotion(Entity entity) {
       return Vec3.createVectorHelper(
-         entity.posX - entity.prevPosX, entity.posY - entity.prevPosY, entity.posZ - entity.prevPosZ
+         entity.posX - entity.xo, entity.posY - entity.yo, entity.posZ - entity.zo
       );
    }
 
@@ -107,9 +107,9 @@ public class SHClientUtils {
       if (entity instanceof Player) {
          Vec3 prev = PREV_MOTION.getOrDefault(entity, curr);
          return Vec3.createVectorHelper(
-            SHRenderHelper.interpolate(curr.xCoord, prev.xCoord),
-            SHRenderHelper.interpolate(curr.yCoord, prev.yCoord),
-            SHRenderHelper.interpolate(curr.zCoord, prev.zCoord)
+            SHRenderHelper.interpolate(curr.x, prev.x),
+            SHRenderHelper.interpolate(curr.y, prev.y),
+            SHRenderHelper.interpolate(curr.z, prev.z)
          );
       } else {
          return curr;
@@ -120,9 +120,9 @@ public class SHClientUtils {
       Vec3 curr = getCurrMotion(player);
       Vec3 prev = PREV_MOTION.getOrDefault(player, curr);
       return Vec3.createVectorHelper(
-         SHRenderHelper.interpolate(curr.xCoord, prev.xCoord),
-         SHRenderHelper.interpolate(curr.yCoord, prev.yCoord),
-         SHRenderHelper.interpolate(curr.zCoord, prev.zCoord)
+         SHRenderHelper.interpolate(curr.x, prev.x),
+         SHRenderHelper.interpolate(curr.y, prev.y),
+         SHRenderHelper.interpolate(curr.z, prev.z)
       );
    }
 
@@ -137,7 +137,7 @@ public class SHClientUtils {
             return f > 0.0F ? 0.0F : 1.0F;
          }
 
-         invis = Mth.clamp_float((float)getMotion(entity).lengthVector() / 20.0F, 0.0F, 0.1F);
+         invis = Mth.clamp((float)getMotion(entity).length() / 20.0F, 0.0F, 0.1F);
       }
 
       return FiskMath.lerp(1.0F, invis, f);

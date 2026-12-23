@@ -41,12 +41,12 @@ public class JSHeroRenderer extends JSRendererClass<JSHeroRenderer> {
    final Map<String, AnimationHolder> customAnimations = new HashMap<>();
    final Map<DefaultAnimation, Float> defaultAnimPriorities = new EnumMap<>(DefaultAnimation.class);
 
-   private JSHeroRenderer(IResourceManager manager, String s, JSHeroRenderer parent) throws ScriptException {
+   private JSHeroRenderer(ResourceManager manager, String s, JSHeroRenderer parent) throws ScriptException {
       super(manager, s, parent);
    }
 
    @Override
-   protected void load(IResourceManager manager, Minecraft mc) throws IOException {
+   protected void load(ResourceManager manager, Minecraft mc) throws IOException {
       super.load(manager, mc);
    }
 

@@ -30,11 +30,11 @@ public class ModifierHeatVision extends Modifier implements IBeamModifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.HEAT_VISION.get(entity);
          if (enabled) {
-            if (entity.worldObj.isRemote && Vars.HEAT_VISION_TIMER.get(entity) > 0.0F) {
+            if (entity.level.isClientSide && Vars.HEAT_VISION_TIMER.get(entity) > 0.0F) {
                EffectRenderHandler.addPersistent(entity, EffectBeam.HEAT_VISION);
             }
 
@@ -42,7 +42,7 @@ public class ModifierHeatVision extends Modifier implements IBeamModifier {
                this.shoot(entity, hero, entry, 1.0F);
             }
 
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                Vars.HEAT_VISION.set(entity, hero.isKeyPressed(entity, "HEAT_VISION")).sync();
             }
          }
@@ -60,11 +60,11 @@ public class ModifierHeatVision extends Modifier implements IBeamModifier {
       }
 
       if (mop != null
-         && !entity.worldObj.isRemote
+         && !entity.level.isClientSide
          && mop.typeOfHit == MovingObjectType.BLOCK
          && FiskServerUtils.canEntityEdit(entity, mop, null)
          && entry.get(PowerProperty.CAN_DO_GRIEFING)) {
-         Griefing.melt(entity.worldObj, mop, GriefRules.HEATVISION, 15, 3);
+         Griefing.melt(entity.level, mop, GriefRules.HEATVISION, 15, 3);
       }
    }
 

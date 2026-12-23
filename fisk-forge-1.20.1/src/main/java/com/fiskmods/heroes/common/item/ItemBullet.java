@@ -29,8 +29,8 @@ public class ItemBullet extends Item implements IItemListEntry {
       this.setHasSubtypes(true);
    }
 
-   public String getUnlocalizedName(ItemStack stack) {
-      return super.getUnlocalizedName() + "." + Bullet.get(stack).getTip().getName();
+   public String getDescriptionId(ItemStack stack) {
+      return super.getDescriptionId() + "." + Bullet.get(stack).getTip().getName();
    }
 
    @SideOnly(Side.CLIENT)
@@ -47,7 +47,7 @@ public class ItemBullet extends Item implements IItemListEntry {
          for (BulletModifier modifier : modifiers) {
             list.add(modifier.color.toString() + EnumChatFormatting.ITALIC + modifier.getLocalizedName());
             if (flag1) {
-               List<String> list1 = Minecraft.getMinecraft().fontRendererObj.listFormattedStringToWidth(modifier.getLocalizedDesc(), 160);
+               List<String> list1 = Minecraft.getMinecraft().font.listFormattedStringToWidth(modifier.getLocalizedDesc(), 160);
 
                for (int i = 0; i < list1.size(); i++) {
                   list.add(EnumChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list1.get(i));
@@ -163,6 +163,6 @@ public class ItemBullet extends Item implements IItemListEntry {
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return stack.getUnlocalizedName();
+      return stack.getDescriptionId();
    }
 }

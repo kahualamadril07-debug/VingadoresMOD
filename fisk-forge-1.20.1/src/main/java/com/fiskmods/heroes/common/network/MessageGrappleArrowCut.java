@@ -17,8 +17,8 @@ public class MessageGrappleArrowCut extends AbstractMessage<MessageGrappleArrowC
    }
 
    public MessageGrappleArrowCut(LivingEntity entity, EntityGrappleArrow arrow) {
-      this.id = entity.getEntityId();
-      this.arrowId = arrow.getEntityId();
+      this.id = entity.getId();
+      this.arrowId = arrow.getId();
    }
 
    public void fromBytes(ByteBuf buf) {
@@ -39,8 +39,8 @@ public class MessageGrappleArrowCut extends AbstractMessage<MessageGrappleArrowC
 
          for (IArrowData data = null; iter.hasNext(); data = iter.next()) {
             if (data instanceof GrappleArrowData) {
-               EntityTrickArrow arrow = data.getEntity(entity.worldObj);
-               if (arrow != null && arrow.getEntityId() == this.arrowId) {
+               EntityTrickArrow arrow = data.getEntity(entity.level);
+               if (arrow != null && arrow.getId() == this.arrowId) {
                   ((GrappleArrowData)data).setIsCableCut(true);
                }
             }

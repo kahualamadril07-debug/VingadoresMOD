@@ -136,7 +136,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    }
 
    public T shoot(Level world, LivingEntity shooter, IBlockSource source, ItemStack bow, ItemStack arrow, float f) {
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          T entity = null;
          if (shooter != null) {
             entity = this.newInstance(world, shooter, f * Rule.VELMULT_ARROW.getHero(shooter), Vars.HORIZONTAL_BOW.get(shooter));
@@ -168,7 +168,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
          HeroIteration iter = HeroTracker.iter(shooter);
          entity.setHero(iter != null ? iter.getName() : null);
          entity.setDamage(ArmorAttribute.ARROW_DAMAGE.get(shooter, entity.getDamage() * Rule.DMGMULT_ARROW.get(shooter, iter).floatValue()));
-         if (shooter instanceof Player && ((Player)shooter).capabilities.isCreativeMode) {
+         if (shooter instanceof Player && ((Player)shooter).getAbilities.instabuild) {
             entity.canBePickedUp = 2;
          }
       } else if (source != null) {
@@ -198,12 +198,12 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
          entity.setFire(100);
       }
 
-      entity.worldObj.spawnEntityInWorld(entity);
+      entity.level.addFreshEntity(entity);
    }
 
    public T getDummyEntity(LivingEntity shooter) {
       if (this.dummyEntity == null) {
-         this.dummyEntity = this.newInstance(shooter.worldObj, 0.0, 0.0, 0.0);
+         this.dummyEntity = this.newInstance(shooter.level, 0.0, 0.0, 0.0);
          this.dummyEntity.setArrowId(getIdFromArrow(this));
          this.dummyEntity.setArrowItem(this.makeItem());
       }
@@ -211,7 +211,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
       HeroIteration iter = HeroTracker.iter(shooter);
       this.dummyEntity.setHero(iter != null ? iter.getName() : null);
       this.dummyEntity.ticksExisted = shooter.ticksExisted;
-      this.dummyEntity.worldObj = shooter.worldObj;
+      this.dummyEntity.level = shooter.level;
       return this.dummyEntity;
    }
 
@@ -236,7 +236,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    }
 
    public String getTextureName() {
-      return this.getDomain() + ":arrows/" + this.getRegistryName().getResourcePath() + "_arrow";
+      return this.getDomain() + ":arrows/" + this.getRegistryName().getPath() + "_arrow";
    }
 
    public ItemStack[] onEaten(ItemStack stack, Level world, Player player) {
@@ -272,7 +272,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean hasEffect(ItemStack stack, int pass) {
+   public boolean hasFoil(ItemStack stack, int pass) {
       return false;
    }
 
@@ -303,6 +303,6 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return stack.getUnlocalizedName();
+      return stack.getDescriptionId();
    }
 }

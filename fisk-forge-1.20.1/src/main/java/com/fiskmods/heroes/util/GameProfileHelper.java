@@ -58,7 +58,7 @@ public class GameProfileHelper {
       }
 
       private void lookup() {
-         if ((this.profile == null || !StringUtils.isNullOrEmpty(this.profile.getName()))
+         if ((this.profile == null || !StringUtil.isNullOrEmpty(this.profile.getName()))
             && (!this.profile.isComplete() || !this.profile.getProperties().containsKey("textures"))) {
             GameProfile newProfile = MinecraftServer.getServer().getPlayerProfileCache().getGameProfileForUsername(this.profile.getName());
             if (newProfile != null) {

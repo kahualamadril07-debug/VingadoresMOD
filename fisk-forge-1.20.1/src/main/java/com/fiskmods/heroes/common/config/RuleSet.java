@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.config;
 import com.fiskmods.heroes.common.network.MessageSyncRules;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SaveHelper;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -60,9 +60,9 @@ public class RuleSet {
       return (T)this.backingMap.get(rule);
    }
 
-   public CompoundTag writeToNBT(CompoundTag compound) {
+   public CompoundTag save(CompoundTag compound) {
       for (Entry<Rule, Object> e : this.backingMap.entrySet()) {
-         compound.setTag(Rule.getNameFor(e.getKey()), SaveHelper.writeToNBT(e.getValue()));
+         compound.put(Rule.getNameFor(e.getKey()), SaveHelper.save(e.getValue()));
       }
 
       return compound;
@@ -70,7 +70,7 @@ public class RuleSet {
 
    public RuleSet readFromNBT(CompoundTag compound) {
       for (Entry<Rule, Object> e : this.backingMap.entrySet()) {
-         Tag nbt = compound.getTag(Rule.getNameFor(e.getKey()));
+         Tag nbt = compound.get(Rule.getNameFor(e.getKey()));
          if (nbt != null) {
             Object value = SaveHelper.readFromNBT(nbt, e.getKey().getType());
             e.setValue(value != null ? value : null);
@@ -81,7 +81,7 @@ public class RuleSet {
    }
 
    public void save(File file) throws IOException {
-      CompressedStreamTools.writeCompressed(this.writeToNBT(new CompoundTag()), new FileOutputStream(file));
+      CompressedStreamTools.writeCompressed(this.save(new CompoundTag()), new FileOutputStream(file));
    }
 
    public boolean load(File file) {

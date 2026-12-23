@@ -17,8 +17,8 @@ import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum RenderItemHighlighted implements IItemRenderer {
-   QUIVER(3407667, (p, t) -> p.getHeldItem() != null && p.getHeldItem().getItem() == ModItems.compoundBow && t == QuiverHelper.getEquippedQuiver(p)),
-   AMMO_BAG(7500543, (p, t) -> p.getHeldItem() != null && p.getHeldItem().getItem() instanceof IGun && t == InventoryAmmoBag.getEquipped(p));
+   QUIVER(3407667, (p, t) -> p.getMainHandItem() != null && p.getMainHandItem().getItem() == ModItems.compoundBow && t == QuiverHelper.getEquippedQuiver(p)),
+   AMMO_BAG(7500543, (p, t) -> p.getMainHandItem() != null && p.getMainHandItem().getItem() instanceof IGun && t == InventoryAmmoBag.getEquipped(p));
 
    private static final Minecraft MC = Minecraft.getMinecraft();
    private final BiPredicate<Player, ItemStack> predicate;
@@ -54,6 +54,6 @@ public enum RenderItemHighlighted implements IItemRenderer {
       GL11.glEnable(3553);
       GL11.glEnable(2896);
       GL11.glDisable(3042);
-      renderItem.renderItemIntoGUI(MC.fontRendererObj, MC.getTextureManager(), item, 0, 0, true);
+      renderItem.renderItemIntoGUI(MC.font, MC.getTextureManager(), item, 0, 0, true);
    }
 }

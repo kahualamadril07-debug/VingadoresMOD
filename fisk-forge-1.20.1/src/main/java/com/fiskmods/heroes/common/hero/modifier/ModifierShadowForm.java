@@ -22,11 +22,11 @@ public class ModifierShadowForm extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.SHADOWFORM.get(entity);
          if (enabled) {
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                boolean flag1 = hero.isKeyPressed(entity, "SHADOWFORM");
                Vars.SHADOWFORM.set(entity, flag1).sync();
                if (flag != flag1) {
@@ -36,7 +36,7 @@ public class ModifierShadowForm extends Modifier {
 
             if (flag) {
                entity.extinguish();
-               if (entity.worldObj.isRemote && !FiskHeroes.proxy.isClientPlayer(entity)) {
+               if (entity.level.isClientSide && !FiskHeroes.proxy.isClientPlayer(entity)) {
                   entity.setInvisible(!SHHelper.canPlayerSeeMartianInvis(FiskHeroes.proxy.getPlayer()));
                } else {
                   entity.setInvisible(true);

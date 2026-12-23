@@ -20,14 +20,14 @@ public class GuiDebugBook extends GuiSuperheroesBook {
    public GuiDebugBook(Player player, ItemStack stack) {
       super(player, stack, new Book(null).addPage(new Page("\\n\\n\\n\\n\\n       #c#lInvalid book")));
       String path = "";
-      if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Path", 8)) {
+      if (stack.hasTagCompound() && stack.getTagCompound().contains("Path", 8)) {
          path = stack.getTagCompound().getString("Path");
       }
 
       this.bookFile = new File(path);
    }
 
-   public void updateScreen() {
+   public void tick() {
       if (this.validFile(this.bookFile)) {
          boolean flag = this.lastEdited.isEmpty();
 
@@ -58,13 +58,13 @@ public class GuiDebugBook extends GuiSuperheroesBook {
                this.book = new Book(null);
                String s = e.getMessage();
                if (s.contains(": ")) {
-                  boolean unicode = this.fontRendererObj.getUnicodeFlag();
-                  this.fontRendererObj.setUnicodeFlag(true);
+                  boolean unicode = this.font.getUnicodeFlag();
+                  this.font.setUnicodeFlag(true);
                   String s1 = s.substring(0, s.indexOf(": "));
                   String s2 = "";
 
-                  for (int i = this.fontRendererObj.getStringWidth(EnumChatFormatting.BOLD + s1);
-                     (119 - i + this.fontRendererObj.getStringWidth(s2)) / 2 < 0;
+                  for (int i = this.font.getStringWidth(EnumChatFormatting.BOLD + s1);
+                     (119 - i + this.font.getStringWidth(s2)) / 2 < 0;
                      s2 = s2 + " "
                   ) {
                      if (s2.isEmpty()) {
@@ -72,14 +72,14 @@ public class GuiDebugBook extends GuiSuperheroesBook {
                      }
                   }
 
-                  this.fontRendererObj.setUnicodeFlag(unicode);
+                  this.font.setUnicodeFlag(unicode);
                   this.book.addPage(new Page("in " + e.fileName + ":\n\n" + s.substring(s.indexOf(": ") + 2), s2 + s1));
                }
             } catch (JsonParseException e) {
                e.printStackTrace();
             }
 
-            this.currPage = Mth.clamp_int(this.currPage, 0, this.book.getTotalPagePairs());
+            this.currPage = Mth.clamp(this.currPage, 0, this.book.getTotalPagePairs());
             this.updateButtons();
          }
       }

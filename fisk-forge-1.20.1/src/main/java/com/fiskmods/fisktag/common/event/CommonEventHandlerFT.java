@@ -18,8 +18,8 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.event.GrenadeExplodeEvent;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import net.minecraftforge.fml.eventhandler.EventPriority;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.PlayerEvent.PlayerChangedDimensionEvent;
 import net.minecraftforge.event.PlayerEvent.PlayerLoggedInEvent;
 import net.minecraftforge.event.PlayerEvent.PlayerLoggedOutEvent;
@@ -64,7 +64,7 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onWorldLoad(Load event) {
-      if (!event.world.isRemote && FTHelper.isFiskTagActive(event.world)) {
+      if (!event.world.isClientSide && FTHelper.isFiskTagActive(event.world)) {
          updateScoreboard(event.world);
       }
    }
@@ -76,8 +76,8 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onPlayerLoggedIn(PlayerLoggedInEvent event) {
-      if (!event.player.worldObj.isRemote) {
-         FiskTagSession session = FTMapData.get(event.player.worldObj).getActiveSession();
+      if (!event.player.level.isClientSide) {
+         FiskTagSession session = FTMapData.get(event.player.level).getActiveSession();
          FiskTagMatch match;
          if (session != null && (match = session.getMatch()) != null) {
             match.getGamemode().onPlayerLoggedIn(session, match, event.player);
@@ -87,8 +87,8 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onPlayerLoggedOut(PlayerLoggedOutEvent event) {
-      if (!event.player.worldObj.isRemote) {
-         FiskTagSession session = FTMapData.get(event.player.worldObj).getActiveSession();
+      if (!event.player.level.isClientSide) {
+         FiskTagSession session = FTMapData.get(event.player.level).getActiveSession();
          FiskTagMatch match;
          if (session != null && (match = session.getMatch()) != null) {
             match.getGamemode().onPlayerLoggedOut(session, match, event.player);
@@ -100,8 +100,8 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onPlayerChangedDimension(PlayerChangedDimensionEvent event) {
-      if (!event.player.worldObj.isRemote) {
-         FiskTagSession session = FTMapData.get(event.player.worldObj).getSession();
+      if (!event.player.level.isClientSide) {
+         FiskTagSession session = FTMapData.get(event.player.level).getSession();
          FiskTagMatch match;
          if (session != null && (match = session.getMatch()) != null) {
             if (event.fromDim == 0) {
@@ -130,7 +130,7 @@ public enum CommonEventHandlerFT {
    public void onEntityJoinWorld(EntityJoinWorldEvent event) {
       if (event.entity instanceof Player && FTHelper.isFiskTagActive(event.world)) {
          Player player = (Player)event.entity;
-         if (!player.worldObj.isRemote) {
+         if (!player.level.isClientSide) {
             this.respawns.add(new WeakReference<>(player));
          }
       }
@@ -140,12 +140,12 @@ public enum CommonEventHandlerFT {
    public void onPlayerTick(PlayerTickEvent event) {
       if (event.phase != Phase.END) {
          Player player = event.player;
-         ItemStack stack = player.getHeldItem();
-         if (player.worldObj.isRemote && stack != null && stack.getItem() instanceof ItemFTWeapon) {
-            FiskTagWeapon.get(stack).ifPresent(t -> t.onUpdate(player, stack, true));
+         ItemStack stack = player.getMainHandItem();
+         if (player.level.isClientSide && stack != null && stack.getItem() instanceof ItemFTWeapon) {
+            FiskTagWeapon.get(stack).ifPresent(t -> t.tick(player, stack, true));
          }
 
-         if (FTHelper.isFiskTagActive(player.worldObj)) {
+         if (FTHelper.isFiskTagActive(player.level)) {
             if (FTHelper.hasNewWeaponControls(player, stack)) {
                Optional<FiskTagWeapon> weapon = FiskTagWeapon.get(stack);
                byte b = Vars.AIM_SPRINT_COOLDOWN.get(player);
@@ -154,9 +154,9 @@ public enum CommonEventHandlerFT {
                } else if (b < 0) {
                   if (b + 1 == 0) {
                      Vars.AIM_SPRINT_COOLDOWN.set(player, (byte)1);
-                     if (!player.isUsingItem() && player.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(player)) {
-                        boolean result = !ForgeEventFactory.onPlayerInteract(player, Action.RIGHT_CLICK_AIR, 0, 0, 0, -1, player.worldObj).isCanceled();
-                        if (result && stack != null && Minecraft.getMinecraft().playerController.sendUseItem(player, player.worldObj, stack)) {
+                     if (!player.isUsingItem() && player.level.isClientSide && FiskHeroes.proxy.isClientPlayer(player)) {
+                        boolean result = !ForgeEventFactory.onPlayerInteract(player, Action.RIGHT_CLICK_AIR, 0, 0, 0, -1, player.level).isCanceled();
+                        if (result && stack != null && Minecraft.getMinecraft().playerController.sendUseItem(player, player.level, stack)) {
                            Minecraft.getMinecraft().entityRenderer.itemRenderer.resetEquippedProgress2();
                         }
                      }
@@ -176,14 +176,14 @@ public enum CommonEventHandlerFT {
                }
             }
 
-            if (player.getFoodStats().needFood()) {
-               player.getFoodStats().addStats(20, 5.0F);
+            if (player.getFoodData().needFood()) {
+               player.getFoodData().addStats(20, 5.0F);
             }
 
-            FTPlayerData.getData(player).onUpdate();
+            FTPlayerData.getData(player).tick();
             FTMap map;
-            if (FTHelper.isGameInProgress(player.worldObj)
-               && (map = FTHelper.getMap(player.worldObj)) != null
+            if (FTHelper.isGameInProgress(player.level)
+               && (map = FTHelper.getMap(player.level)) != null
                && map.isWaterDeadly()
                && player.isInWater()) {
                player.setHealth(0.0F);
@@ -213,7 +213,7 @@ public enum CommonEventHandlerFT {
                if (p == null) {
                   iter.remove();
                } else if (p.ticksExisted > 1) {
-                  if (!world.isRemote) {
+                  if (!world.isClientSide) {
                      if (session != null) {
                         session.respawn(p, FiskTagMatch.MatchState.UNKNOWN);
                      } else {
@@ -225,8 +225,8 @@ public enum CommonEventHandlerFT {
                }
             }
 
-            if (world.getWorldInfo().isRaining()) {
-               world.getWorldInfo().setRaining(false);
+            if (world.getLevelData().isRaining()) {
+               world.getLevelData().setRaining(false);
             }
 
             FTMapData.get(world).update();
@@ -257,14 +257,14 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onItemTossed(ItemTossEvent event) {
-      if (FTHelper.isGameInProgress(event.entity.worldObj)) {
+      if (FTHelper.isGameInProgress(event.entity.level)) {
          ItemStack stack = event.entityItem.getEntityItem();
          if (stack.getItem() instanceof ArmorItem) {
-            event.player.setCurrentItemOrArmor(4 - ((ArmorItem)stack.getItem()).armorType, stack);
+            event.player.setItemSlot(4 - ((ArmorItem)stack.getItem()).armorType, stack);
          } else if (event.player instanceof Player) {
             event.player.inventory.setInventorySlotContents(0, stack);
          } else {
-            event.player.setCurrentItemOrArmor(0, stack);
+            event.player.setItemSlot(0, stack);
          }
 
          event.setCanceled(true);
@@ -273,10 +273,10 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onLivingHurt(LivingHurtEvent event) {
-      if (FTHelper.isFiskTagActive(event.entity.worldObj)) {
+      if (FTHelper.isFiskTagActive(event.entity.level)) {
          if (event.entity instanceof Player) {
             Player player = (Player)event.entity;
-            if (player.isEntityInvulnerable() || event.source.canHarmInCreative() || FTHelper.hasDamageCooldown(player)) {
+            if (player.isInvulnerableTo() || event.source.canHarmInCreative() || FTHelper.hasDamageCooldown(player)) {
                return;
             }
 
@@ -288,7 +288,7 @@ public enum CommonEventHandlerFT {
                amount = (int)event.ammount;
             }
 
-            if (!player.capabilities.disableDamage) {
+            if (!player.getAbilities.invulnerable) {
                FTPlayerData.getData(player).damage(attacker, damageType, null, amount);
             }
 
@@ -299,21 +299,21 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onLivingAttack(LivingAttackEvent event) {
-      if (event.ammount > 0.0F && !event.source.canHarmInCreative() && FTHelper.isFiskTagActive(event.entity.worldObj)) {
+      if (event.ammount > 0.0F && !event.source.canHarmInCreative() && FTHelper.isFiskTagActive(event.entity.level)) {
          event.entity.extinguish();
          if (event.entity instanceof Player && !FTPlayerData.PlayerState.get((Player)event.entity).isPlaying()) {
             event.setCanceled(true);
             return;
          }
 
-         if (FTHelper.isGameInProgress(event.entity.worldObj)) {
+         if (FTHelper.isGameInProgress(event.entity.level)) {
             if (event.source.getEntity() instanceof Player) {
                Player player = (Player)event.source.getEntity();
                if (FTHelper.hasDamageCooldown(event.entity) && event.entity instanceof Player) {
                   event.setCanceled(true);
                } else if (FiskServerUtils.isMeleeDamage(event.source)
                   && Vars.BLADE_TIMER.get(player) < 1.0F
-                  && !FiskTagWeapon.get(player.getHeldItem()).map(FiskTagWeapon::getMelee).isPresent()) {
+                  && !FiskTagWeapon.get(player.getMainHandItem()).map(FiskTagWeapon::getMelee).isPresent()) {
                   event.setCanceled(true);
                }
             }
@@ -326,7 +326,7 @@ public enum CommonEventHandlerFT {
    @SubscribeEvent
    public void onLivingDeath(LivingDeathEvent event) {
       if (event.entity instanceof Player) {
-         FiskTagSession session = FTMapData.get(event.entity.worldObj).getActiveSession();
+         FiskTagSession session = FTMapData.get(event.entity.level).getActiveSession();
          FiskTagMatch match;
          if (session == null || (match = session.getMatch()) == null) {
             return;
@@ -334,7 +334,7 @@ public enum CommonEventHandlerFT {
 
          match.getGamemode()
             .onPlayerDeath(session, match, (Player)event.entity, FiskServerUtils.getAttacker(event.source), FTPlayerData.FTDamageType.GENERIC, null);
-         ((Player)event.entity).closeScreen();
+         ((Player)event.entity).closeContainer();
       }
    }
 

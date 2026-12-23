@@ -18,7 +18,7 @@ public class TutorialElementLoadout extends TutorialElementKeybind {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (GameSettings.isKeyDown(MC.gameSettings.keyBindInventory)) {
          this.duration++;
       } else {

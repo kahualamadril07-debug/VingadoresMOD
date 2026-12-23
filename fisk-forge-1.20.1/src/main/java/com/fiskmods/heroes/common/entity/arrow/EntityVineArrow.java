@@ -31,16 +31,16 @@ public class EntityVineArrow extends EntityGrappleArrow {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.update();
       if (this.getIsSnake()) {
-         for (Entity entity : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox)) {
+         for (Entity entity : this.level.getEntities(this, this.boundingBox)) {
             if (entity instanceof LivingEntity) {
                AABB aabb = entity.boundingBox.copy();
                aabb.maxY = aabb.minY + this.height;
                if (aabb.intersectsWith(this.boundingBox)) {
-                  entity.attackEntityFrom(ModDamageSources.SNAKE, Rule.DMG_SNAKE.get());
+                  entity.hurt(ModDamageSources.SNAKE, Rule.DMG_SNAKE.get());
                }
             }
          }
@@ -59,19 +59,19 @@ public class EntityVineArrow extends EntityGrappleArrow {
       } else {
          this.ticksExisted++;
          if (++this.ticksInGround == 1200) {
-            this.setDead();
+            this.discard();
          }
       }
    }
 
    protected void update() {
-      if (!this.worldObj.isRemote
+      if (!this.level.isClientSide
          && this.ticksInGround > 0
          && !this.getIsSnake()
          && !this.getIsCableCut()
          && this.rand.nextInt(Math.max(100 - this.ticksInGround, 10)) == 0) {
          this.setIsCableCut(true);
-         this.worldObj.playSoundAtEntity(this.getShooter(), SHSounds.ENTITY_ARROW_VINE_SNAP.toString(), 1.0F, 0.8F);
+         this.level.playSound(this.getShooter(), SHSounds.ENTITY_ARROW_VINE_SNAP.toString(), 1.0F, 0.8F);
       }
    }
 
@@ -81,20 +81,20 @@ public class EntityVineArrow extends EntityGrappleArrow {
    }
 
    @Override
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
       this.setIsSnake(nbt.getBoolean("Snake"));
    }
 
    @Override
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
-      nbt.setBoolean("Snake", this.getIsSnake());
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
+      nbt.putBoolean("Snake", this.getIsSnake());
    }
 
    @Override
-   protected void entityInit() {
-      super.entityInit();
+   protected void defineSynchedData() {
+      super.defineSynchedData();
       this.dataWatcher.addObject(20, (byte)0);
    }
 

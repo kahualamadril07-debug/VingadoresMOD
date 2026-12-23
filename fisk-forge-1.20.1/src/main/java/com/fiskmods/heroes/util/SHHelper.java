@@ -79,7 +79,7 @@ public class SHHelper {
    }
 
    public static ItemStack[] getEquipment(LivingEntity entity) {
-      return new ItemStack[]{entity.getEquipmentInSlot(4), entity.getEquipmentInSlot(3), entity.getEquipmentInSlot(2), entity.getEquipmentInSlot(1)};
+      return new ItemStack[]{entity.getItemBySlot(4), entity.getItemBySlot(3), entity.getItemBySlot(2), entity.getItemBySlot(1)};
    }
 
    public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
@@ -129,7 +129,7 @@ public class SHHelper {
             d1 = (Math.random() - Math.random()) * 0.01;
          }
 
-         entity.attackedAtYaw = (float)(Math.atan2(d0, d1) * 180.0 / Math.PI) - entity.rotationYaw;
+         entity.attackedAtYaw = (float)(Math.atan2(d0, d1) * 180.0 / Math.PI) - entity.yRot;
          entity.knockBack(attacker, 0.0F, d1 * amount, d0 * amount);
          entity.motionX *= amount;
          entity.motionZ *= amount;
@@ -137,7 +137,7 @@ public class SHHelper {
    }
 
    public static void knockback(LivingEntity entity, Entity attacker, float amount) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          SHNetworkManager.wrapper.sendToDimension(new MessageKnockback(entity, attacker, amount), entity.dimension);
       }
 
@@ -152,15 +152,15 @@ public class SHHelper {
             String disguise = Vars.DISGUISE.get(entity);
             String from = Vars.SHAPE_SHIFTING_FROM.get(entity);
             String to = Vars.SHAPE_SHIFTING_TO.get(entity);
-            if (StringUtils.isNullOrEmpty(from) && StringUtils.isNullOrEmpty(to) && StringUtils.isNullOrEmpty(disguise)) {
+            if (StringUtil.isNullOrEmpty(from) && StringUtil.isNullOrEmpty(to) && StringUtil.isNullOrEmpty(disguise)) {
                return defScale;
             }
 
-            if (!StringUtils.isNullOrEmpty(from) && !StringUtils.isNullOrEmpty(to)) {
+            if (!StringUtil.isNullOrEmpty(from) && !StringUtil.isNullOrEmpty(to)) {
                return 1.0F;
             }
 
-            if (!StringUtils.isNullOrEmpty(from) && StringUtils.isNullOrEmpty(to)) {
+            if (!StringUtil.isNullOrEmpty(from) && StringUtil.isNullOrEmpty(to)) {
                f = 1.0F - f;
             }
 
@@ -209,7 +209,7 @@ public class SHHelper {
    }
 
    public static void swingOffhandItem(Player player) {
-      ItemStack stack = player.getHeldItem();
+      ItemStack stack = player.getMainHandItem();
       if (stack != null && stack.getItem() != null) {
          Item item = stack.getItem();
          if (item instanceof IDualItem && ((IDualItem)item).isDual(stack) && ((IDualItem)item).onEntitySwingOffHand(player, stack)) {
@@ -226,16 +226,16 @@ public class SHHelper {
    }
 
    public static void setInQuantumRealm(Player player) {
-      if (player instanceof ServerPlayer && !player.worldObj.isRemote) {
+      if (player instanceof ServerPlayer && !player.level.isClientSide) {
          ServerPlayer playerMP = (ServerPlayer)player;
          DimensionalCoords coords = Vars.QR_ORIGIN.get(player);
          Vars.QR_ORIGIN
             .set(
                player,
                new DimensionalCoords(
-                  Mth.floor_double(player.posX),
-                  Mth.floor_double(player.boundingBox.minY),
-                  Mth.floor_double(player.posZ),
+                  Mth.floor(player.posX),
+                  Mth.floor(player.boundingBox.minY),
+                  Mth.floor(player.posZ),
                   player.dimension
                )
             )
@@ -259,11 +259,11 @@ public class SHHelper {
                );
             playerMP.playerNetServerHandler
                .setPlayerLocation(
-                  coords.posX + v.xCoord * f,
-                  coords.posY + v.yCoord * f,
-                  coords.posZ + v.zCoord * f,
-                  player.rotationYaw,
-                  player.rotationPitch
+                  coords.posX + v.x * f,
+                  coords.posY + v.y * f,
+                  coords.posZ + v.z * f,
+                  player.yRot,
+                  player.xRot
                );
             player.triggerAchievement(SHAchievements.QUANTUM_REALM);
          } else {
@@ -272,7 +272,7 @@ public class SHHelper {
                   .getConfigurationManager()
                   .transferPlayerToDimension(playerMP, coords.dimension, new TeleporterQR(playerMP.mcServer.worldServerForDimension(coords.dimension)));
                playerMP.playerNetServerHandler
-                  .setPlayerLocation(coords.posX, coords.posY, coords.posZ, player.rotationYaw, player.rotationPitch);
+                  .setPlayerLocation(coords.posX, coords.posY, coords.posZ, player.yRot, player.xRot);
             } else {
                player.travelToDimension(0);
             }
@@ -360,7 +360,7 @@ public class SHHelper {
    }
 
    public static boolean isEarthCrackTarget(LivingEntity entity) {
-      return entity.worldObj.loadedEntityList.stream().anyMatch(t -> t instanceof EntityEarthCrack && ((EntityEarthCrack)t).target == entity);
+      return entity.level.loadedEntityList.stream().anyMatch(t -> t instanceof EntityEarthCrack && ((EntityEarthCrack)t).target == entity);
    }
 
    public static LivingEntity filterDuplicate(LivingEntity entity) {
@@ -376,7 +376,7 @@ public class SHHelper {
    }
 
    public static void dispatchSound(LivingEntity entity, SoundTrigger trigger, Modifier... modifiers) {
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          Hero hero = HeroTracker.get(entity);
          if (hero != null) {
             if (modifiers.length == 1) {
@@ -390,7 +390,7 @@ public class SHHelper {
 
    public static float calculateItemDamage(LivingEntity attacker, Hero hero, Entity target) {
       return calculateItemDamage(
-         attacker, hero, target, attacker.getHeldItem(), (float)attacker.getEntityAttribute(Attributes.attackDamage).getAttributeValue(), false
+         attacker, hero, target, attacker.getMainHandItem(), (float)attacker.getAttribute(Attributes.attackDamage).getAttributeValue(), false
       );
    }
 
@@ -435,9 +435,9 @@ public class SHHelper {
    }
 
    public static boolean isLookingAtMoon(LivingEntity entity, float partialTicks, boolean goThroughTransparentBlocks) {
-      if (entity.dimension != -1 && entity.dimension != 1 && entity.worldObj.provider.isSurfaceWorld()) {
+      if (entity.dimension != -1 && entity.dimension != 1 && entity.level.provider.isSurfaceWorld()) {
          double de = 2.71828183;
-         float f = entity.worldObj.getCelestialAngle(1.0F);
+         float f = entity.level.getCelestialAngle(1.0F);
          if (!(f < 0.26) && !(f > 0.74)) {
             if (f > 0.5F) {
                float f2 = f - 0.5F;
@@ -445,8 +445,8 @@ public class SHHelper {
                float f2 = 0.5F - f;
             }
 
-            float f3 = entity.rotationYaw > 0.0F ? 270.0F : -90.0F;
-            f3 = f > 0.5F ? (entity.rotationYaw > 0.0F ? 90.0F : -270.0F) : f3;
+            float f3 = entity.yRot > 0.0F ? 270.0F : -90.0F;
+            f3 = f > 0.5F ? (entity.yRot > 0.0F ? 90.0F : -270.0F) : f3;
             f = f > 0.5F ? 1.0F - f : f;
             if (f <= 0.475) {
                de = 2.71828183;
@@ -460,13 +460,13 @@ public class SHHelper {
                de = 9.8;
             }
 
-            boolean yawCheck = entity.rotationYaw % 360.0F <= Math.pow(de, 4.92574 * entity.worldObj.getCelestialAngle(1.0F)) + f3
-               && entity.rotationYaw % 360.0F >= -Math.pow(de, 4.92574 * entity.worldObj.getCelestialAngle(1.0F)) + f3;
-            float ff = entity.worldObj.getCelestialAngle(1.0F);
+            boolean yawCheck = entity.yRot % 360.0F <= Math.pow(de, 4.92574 * entity.level.getCelestialAngle(1.0F)) + f3
+               && entity.yRot % 360.0F >= -Math.pow(de, 4.92574 * entity.level.getCelestialAngle(1.0F)) + f3;
+            float ff = entity.level.getCelestialAngle(1.0F);
             ff = ff > 0.5F ? 1.0F - ff : ff;
             ff -= 0.26F;
             ff = ff / 0.26F * -94.0F - 4.0F;
-            boolean pitchCheck = entity.rotationPitch <= ff + 2.5F && entity.rotationPitch >= ff - 2.5F;
+            boolean pitchCheck = entity.xRot <= ff + 2.5F && entity.xRot >= ff - 2.5F;
             return yawCheck && pitchCheck;
          } else {
             return false;
@@ -481,8 +481,8 @@ public class SHHelper {
          int x = mop.blockX;
          int y = mop.blockY;
          int z = mop.blockZ;
-         Block block = world.getBlock(x, y, z);
-         if (block.getCollisionBoundingBoxFromPool(world, x, y, z) == null) {
+         Block block = world.getBlockState(x, y, z);
+         if (block.getCollisionShape(world, x, y, z) == null) {
             return true;
          }
       }
@@ -514,7 +514,7 @@ public class SHHelper {
    public static boolean canEquipWeapon(LivingEntity entity, Hero hero) {
       ItemStack[] weapons = getEquippedWeapons(entity, hero);
       if (weapons != null && weapons.length > 0 && !hero.getWeaponStacks().isEmpty()) {
-         ItemStack held = entity.getHeldItem();
+         ItemStack held = entity.getMainHandItem();
          if (hero.getWeaponStacks().size() == 1) {
             return weapons[0] != null ? held == null : held != null && hero.getWeaponStacks().isValid(0, held);
          } else {
@@ -547,7 +547,7 @@ public class SHHelper {
    }
 
    public static void doFlightCollision(LivingEntity entity, Hero hero, ModifierEntry e, DataVar<Boolean> var, double vel) {
-      if (!entity.worldObj.isRemote && !entity.noClip) {
+      if (!entity.level.isClientSide && !entity.noClip) {
          Collision c = PowerProperty.COLLISION.getOr(e, Collision.GLIDING);
          if (c.any()) {
             double newVel = Math.sqrt(
@@ -560,7 +560,7 @@ public class SHHelper {
                if (f > 0.0F) {
                   if (c.blocksDamage) {
                      entity.playSound(f > 4.0F ? "game.player.hurt.fall.big" : "game.player.hurt.fall.small", 1.0F, 1.0F);
-                     entity.attackEntityFrom(ModDamageSources.FLY_INTO_WALL, f);
+                     entity.hurt(ModDamageSources.FLY_INTO_WALL, f);
                   }
 
                   if (c.blocksStop) {
@@ -577,13 +577,13 @@ public class SHHelper {
             float damage;
             if (flag && c.entitiesDamage && (damage = (float)newVel * 5.0F - 2.0F) > 0.0F) {
                AABB aabb = entity.boundingBox.copy().expand(entity.width, 0.0, entity.width);
-               List<LivingEntity> list = entity.worldObj.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything);
+               List<LivingEntity> list = entity.level.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything);
                damage = ArmorAttribute.IMPACT_DAMAGE.get(entity, hero, damage);
                float knockback = PowerProperty.KNOCKBACK.getOr(e, 0.75F);
                flag = false;
 
                for (LivingEntity target : list) {
-                  if (target != entity && target.attackEntityFrom(ModDamageSources.COLLISION.apply(entity), damage)) {
+                  if (target != entity && target.hurt(ModDamageSources.COLLISION.apply(entity), damage)) {
                      if (knockback > 0.0F) {
                         target.motionX = target.motionX + entity.motionX * knockback;
                         target.motionY = target.motionY + (entity.motionY * knockback + 0.1);
@@ -624,7 +624,7 @@ public class SHHelper {
    }
 
    public static boolean shouldDisableCreativeModeBlockBreaking(LivingEntity entity) {
-      ItemStack stack = entity.getHeldItem();
+      ItemStack stack = entity.getMainHandItem();
       return stack != null && stack.getItem() instanceof IPunchWeapon && ((IPunchWeapon)stack.getItem()).isPunchWeapon(stack)
          || Vars.SHIELD.get(entity)
          || Vars.BLADE.get(entity)
@@ -637,7 +637,7 @@ public class SHHelper {
          return true;
       }
 
-      if (entity instanceof Player && ((Player)entity).capabilities.isFlying) {
+      if (entity instanceof Player && ((Player)entity).getAbilities.flying) {
          return true;
       }
 

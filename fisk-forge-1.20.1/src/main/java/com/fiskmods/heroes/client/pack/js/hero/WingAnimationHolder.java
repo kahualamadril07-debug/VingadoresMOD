@@ -43,7 +43,7 @@ public class WingAnimationHolder extends ResourceHolder<WingAnimation> {
    }
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
       this.value = new WingAnimation(FskAnimation.read(manager, new ResourceLocation(this.key), AnimationType.WING));
    }
 }

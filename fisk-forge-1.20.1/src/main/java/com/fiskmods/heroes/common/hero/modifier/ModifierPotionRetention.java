@@ -21,7 +21,7 @@ public class ModifierPotionRetention extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.START && enabled && entity.ticksExisted % 2 > 0) {
          Integer[] var6 = entry.get(PowerProperty.POTION_EFFECTS);
          int var7 = var6.length;

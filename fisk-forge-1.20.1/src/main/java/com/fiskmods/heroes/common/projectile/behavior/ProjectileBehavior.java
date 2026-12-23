@@ -35,7 +35,7 @@ public interface ProjectileBehavior {
       @Override
       public boolean handleEntityCollision(SimulatedProjectile projectile, Entity entity, Vec3 hitVec, Vec3 direction, int sideHit) {
          double[] motion = null;
-         if (!entity.worldObj.isRemote && (entity instanceof LivingEntity || entity instanceof EntityDragonPart)) {
+         if (!entity.level.isClientSide && (entity instanceof LivingEntity || entity instanceof EntityDragonPart)) {
             motion = new double[]{entity.motionX, entity.motionY, entity.motionZ};
          }
 
@@ -45,7 +45,7 @@ public interface ProjectileBehavior {
             ((Entity)((EntityDragonPart)entity).entityDragonObj).hurtResistantTime = 0;
          }
 
-         if (entity.attackEntityFrom(this.source, this.damage) && motion != null) {
+         if (entity.hurt(this.source, this.damage) && motion != null) {
             entity.motionX = motion[0];
             entity.motionZ = motion[2];
             entity.motionY = motion[1];

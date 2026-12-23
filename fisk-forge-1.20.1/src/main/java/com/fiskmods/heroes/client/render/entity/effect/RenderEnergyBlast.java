@@ -57,8 +57,8 @@ public class RenderEnergyBlast extends Render {
          Matrix m;
          if (isFirstPerson) {
             LocalPlayer player = (LocalPlayer)caster;
-            pitch = SHRenderHelper.interpolate(caster.rotationPitch, caster.prevRotationPitch);
-            yaw = SHRenderHelper.interpolate(caster.rotationYaw, caster.prevRotationYaw);
+            pitch = SHRenderHelper.interpolate(caster.xRot, caster.xRotO);
+            yaw = SHRenderHelper.interpolate(caster.yRot, caster.yRotO);
             pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
             yaw -= (yaw - SHRenderHelper.interpolate(player.renderArmYaw, player.prevRenderArmYaw)) * 0.1F;
             yawOffset = 0.0F;
@@ -90,8 +90,8 @@ public class RenderEnergyBlast extends Render {
                      Vec3 src1 = entity.computeClientOffset(isFirstPerson, HolderAccess.getOffset(beam, isFirstPerson), offset -> {
                         if (isFirstPerson) {
                            Vec3 v = Vec3.createVectorHelper(offset.x * scalef, -offset.y * scalef, -offset.z * scalef);
-                           v.rotateAroundX(-((float)Math.toRadians(pitchf)));
-                           v.rotateAroundY(-((float)Math.toRadians(yawf)));
+                           v.xRot(-((float)Math.toRadians(pitchf)));
+                           v.yRot(-((float)Math.toRadians(yawf)));
                            return Vectors.add(src, v);
                         } else {
                            BodyPart part = HolderAccess.getAnchor(beam);

@@ -38,7 +38,7 @@ public class ActivationAuto extends ActivationSlowed {
 
       count = this.maxDuration - count;
       int offset = (int)Math.max(this.rate + this.windup - count / 10.0F, this.rate);
-      if (count == 0 && player.worldObj.isRemote) {
+      if (count == 0 && player.level.isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.START);
       }
 
@@ -65,7 +65,7 @@ public class ActivationAuto extends ActivationSlowed {
    @Override
    public void onPlayerStoppedUsing(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
       ICooldownWeapon.setRecoil(player, stack);
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.STOP);
          if (weapon.usesAmmo()) {
             FTPlayerData data = FTPlayerData.getData(player);
@@ -78,7 +78,7 @@ public class ActivationAuto extends ActivationSlowed {
    }
 
    @Override
-   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld) {
          float f = Vars.WEAPON_ANIMATION_TIMER.get(entity);
          Vars.WEAPON_ANIMATION_TIMER.set(entity, this.spinAnimation ? f * 0.9F : f / 2.0F);

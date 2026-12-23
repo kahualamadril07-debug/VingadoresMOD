@@ -36,7 +36,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       this.renderDistanceWeight = 64.0;
       this.ignoreFrustumCheck = true;
       this.preventEntitySpawning = false;
-      this.setSize(1.0F, 1.0F);
+      this.refreshDimensions(1.0F, 1.0F);
    }
 
    public EntityShadowDome(Level world, LivingEntity entity, ModifierEntry entry) {
@@ -45,7 +45,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       this.modifierEntry = entry;
       this.radius = entry.get(PowerProperty.RADIUS);
       this.duration = entry.get(PowerProperty.DURATION);
-      this.setLocationAndAngles(entity.posX, entity.boundingBox.minY, entity.posZ, entity.rotationYaw, entity.rotationPitch);
+      this.moveTo(entity.posX, entity.boundingBox.minY, entity.posZ, entity.yRot, entity.xRot);
    }
 
    @SideOnly(Side.CLIENT)
@@ -64,14 +64,14 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
 
    @SideOnly(Side.CLIENT)
    public int getBrightnessForRender(float partialTicks) {
-      int x = Mth.floor_double(this.posX);
-      int z = Mth.floor_double(this.posZ);
-      if (this.worldObj.blockExists(x, 0, z)) {
+      int x = Mth.floor(this.posX);
+      int z = Mth.floor(this.posZ);
+      if (this.level.hasChunkAt(x, 0, z)) {
          ASMHooksClient.preserveLightValues = true;
-         int y = Mth.floor_double(this.boundingBox.minY);
-         int i = this.worldObj.getSkyBlockTypeBrightness(EnumSkyBlock.Sky, x, y, z);
+         int y = Mth.floor(this.boundingBox.minY);
+         int i = this.level.getSkyBlockTypeBrightness(EnumSkyBlock.Sky, x, y, z);
          ASMHooksClient.preserveLightValues = false;
-         return Mth.ceiling_float_int(FiskMath.lerp(i, Math.min(i, 2), Math.min(this.getCastTimer(partialTicks) * 2.0F, 1.0F))) << 20;
+         return Mth.ceil(FiskMath.lerp(i, Math.min(i, 2), Math.min(this.getCastTimer(partialTicks) * 2.0F, 1.0F))) << 20;
       } else {
          return 0;
       }
@@ -82,7 +82,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       return FiskMath.lerp(f, Math.min(f, 0.133F), Math.min(this.getCastTimer(partialTicks) * 2.0F, 1.0F));
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
       this.dataWatcher.addObject(2, 0.0F);
       this.dataWatcher.addObject(3, (byte)0);
       this.dataWatcher.addObject(4, "");
@@ -103,7 +103,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
 
       try {
          UUID uuid = UUID.fromString(this.getCasterUUID());
-         return this.casterEntity = uuid == null ? null : this.worldObj.getPlayerEntityByUUID(uuid);
+         return this.casterEntity = uuid == null ? null : this.level.getPlayerByUUID(uuid);
       } catch (IllegalArgumentException e) {
          return null;
       }
@@ -120,7 +120,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
    public void setDissolving(boolean flag) {
       boolean flag1 = flag && !this.isDissolving();
       this.dataWatcher.updateObject(3, (byte)(flag ? 1 : 0));
-      if (flag1 && !this.worldObj.isRemote && this.modifierEntry != null) {
+      if (flag1 && !this.level.isClientSide && this.modifierEntry != null) {
          this.modifierEntry.dispatchSoundAtEntity(this, SoundTrigger.DISSOLVE);
       }
    }
@@ -141,12 +141,12 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       return this.duration;
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.prevCastTimer = this.getCastTimer();
       if (this.isDissolving()) {
          if (this.prevCastTimer == 0.0F) {
-            this.setDead();
+            this.discard();
             return;
          }
 
@@ -159,9 +159,9 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
          this.setCastTimer(Math.min(this.prevCastTimer + f, 1.0F));
       }
 
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          LivingEntity caster = this.getCaster();
-         if (this.ticksExisted > this.duration || caster == null || !caster.isEntityAlive() || !Modifier.SHADOWDOME.test(caster)) {
+         if (this.ticksExisted > this.duration || caster == null || !caster.isAlive() || !Modifier.SHADOWDOME.test(caster)) {
             this.setDissolving(true);
          }
       } else if (this.radius > 0.0F) {
@@ -172,23 +172,23 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
          float f = Math.min(this.getCastTimer() * 2.0F, 1.0F);
          float f1 = f * (this.radius + 1.0F);
          if (this.dome.radius != f1 || this.dome.lightLevel != f) {
-            ClientEventHandler.INSTANCE.removeShadow(this.worldObj, this.dome);
+            ClientEventHandler.INSTANCE.removeShadow(this.level, this.dome);
          }
 
          this.dome.radius = f1;
          this.dome.lightLevel = f;
-         ClientEventHandler.INSTANCE.addShadow(this.worldObj, this.dome);
+         ClientEventHandler.INSTANCE.addShadow(this.level, this.dome);
       }
    }
 
-   public void setDead() {
-      super.setDead();
-      if (!this.worldObj.isRemote) {
+   public void discard() {
+      super.discard();
+      if (!this.level.isClientSide) {
          if (this.getCaster() != null) {
             Vars.LIGHTSOUT_ID.set(this.getCaster(), -1).sync();
          }
       } else if (this.dome != null) {
-         ClientEventHandler.INSTANCE.removeShadow(this.worldObj, this.dome);
+         ClientEventHandler.INSTANCE.removeShadow(this.level, this.dome);
       }
    }
 
@@ -196,18 +196,18 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       return this.getCaster() instanceof Player && super.writeToNBTOptional(nbt);
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
+   public void readAdditionalSaveData(CompoundTag nbt) {
       this.setCastTimer(nbt.getFloat("CastTimer"));
       this.setDissolving(nbt.getBoolean("Dissolving"));
-      if (nbt.hasKey("OwnerUUID", 8)) {
+      if (nbt.contains("OwnerUUID", 8)) {
          String s = nbt.getString("OwnerUUID");
          if (s.length() > 0) {
             this.setCaster(s);
          }
       }
 
-      if (nbt.hasKey("ModifierEntry", 10)) {
-         this.modifierEntry = ModifierEntry.readFromNBT(nbt.getCompoundTag("ModifierEntry"));
+      if (nbt.contains("ModifierEntry", 10)) {
+         this.modifierEntry = ModifierEntry.readFromNBT(nbt.getCompound("ModifierEntry"));
          if (this.modifierEntry != null) {
             this.radius = this.modifierEntry.get(PowerProperty.RADIUS);
             this.duration = this.modifierEntry.get(PowerProperty.DURATION);
@@ -215,20 +215,20 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      nbt.setFloat("CastTimer", this.getCastTimer());
-      nbt.setBoolean("Dissolving", this.isDissolving());
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      nbt.putFloat("CastTimer", this.getCastTimer());
+      nbt.putBoolean("Dissolving", this.isDissolving());
       if (this.getCasterUUID() != null) {
-         nbt.setString("OwnerUUID", this.getCasterUUID());
+         nbt.putString("OwnerUUID", this.getCasterUUID());
       }
 
       if (this.modifierEntry != null) {
-         nbt.setTag("ModifierEntry", this.modifierEntry.writeToNBT(new CompoundTag()));
+         nbt.put("ModifierEntry", this.modifierEntry.save(new CompoundTag()));
       }
    }
 
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.casterEntity != null ? this.casterEntity.getEntityId() : -1);
+      buf.writeInt(this.casterEntity != null ? this.casterEntity.getId() : -1);
       if (this.modifierEntry != null) {
          buf.writeBoolean(true);
          this.modifierEntry.toBytes(buf);
@@ -241,7 +241,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
    }
 
    public void readSpawnData(ByteBuf buf) {
-      Entity entity = this.worldObj.getEntityByID(buf.readInt());
+      Entity entity = this.level.getEntityByID(buf.readInt());
       if (entity instanceof LivingEntity) {
          this.casterEntity = (LivingEntity)entity;
       }

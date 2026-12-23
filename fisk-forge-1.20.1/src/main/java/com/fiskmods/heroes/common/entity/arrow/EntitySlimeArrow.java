@@ -41,7 +41,7 @@ public class EntitySlimeArrow extends EntityTrickArrow {
          < Mth.sqrt_double(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ)
          )
        {
-         this.worldObj
+         this.level
             .spawnParticle(
                this.getParticleName(),
                this.posX,
@@ -70,13 +70,13 @@ public class EntitySlimeArrow extends EntityTrickArrow {
       boolean flag = true;
       if (velocity > 0.25F) {
          ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-         Block block = this.worldObj.getBlock(mop.blockX, mop.blockY, mop.blockZ);
-         if (block.getMaterial() != Material.air) {
-            block.onEntityCollidedWithBlock(this.worldObj, mop.blockX, mop.blockY, mop.blockZ, this);
+         Block block = this.level.getBlockState(mop.blockX, mop.blockY, mop.blockZ);
+         if (block.defaultBlockState() != Material.air) {
+            block.entityInside(this.level, mop.blockX, mop.blockY, mop.blockZ, this);
          }
 
-         if (block.getCollisionBoundingBoxFromPool(this.worldObj, mop.blockX, mop.blockY, mop.blockZ) != null
-            && this.worldObj.isAirBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
+         if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
+            && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
             float f = 0.6F;
             this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
             this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
@@ -87,12 +87,12 @@ public class EntitySlimeArrow extends EntityTrickArrow {
             float f2 = velocity * 0.1F;
 
             for (int i = 0; i < 20; i++) {
-               this.worldObj
+               this.level
                   .spawnParticle(
                      this.getParticleName(),
-                     mop.hitVec.xCoord + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.yCoord + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.zCoord + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.x + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.y + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.z + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
                      (this.rand.nextDouble() * 2.0 - 1.0) * f2,
                      (this.rand.nextDouble() * 2.0 - 1.0) * f2,
                      (this.rand.nextDouble() * 2.0 - 1.0) * f2

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.item.ItemPizza;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizzaBox;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
@@ -27,9 +27,9 @@ public class BlockPizzaBox extends BlockPizza {
    @Override
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
       super.onBlockPlacedBy(world, x, y, z, entity, stack);
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityPizzaBox) {
-         int rot = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+         int rot = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
          ((TileEntityPizzaBox)tile).rotation = rot == 1 ? 3 : (rot == 3 ? 1 : rot);
       }
 
@@ -37,29 +37,29 @@ public class BlockPizzaBox extends BlockPizza {
    }
 
    @Override
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      TileEntityPizzaBox tile = (TileEntityPizzaBox)world.getTileEntity(x, y, z);
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      TileEntityPizzaBox tile = (TileEntityPizzaBox)world.getBlockEntity(x, y, z);
       if (tile != null) {
          int metadata = world.getBlockMetadata(x, y, z);
          if (tile.isOpen()) {
             if (metadata > 7) {
-               ItemStack stack = player.getHeldItem();
+               ItemStack stack = player.getMainHandItem();
                if (stack != null && stack.getItem() == Item.getItemFromBlock(ModBlocks.pizza)) {
                   tile.pizza = ItemPizza.get(stack);
                   world.setBlockMetadataWithNotify(x, y, z, stack.getMetadata(), 2);
-                  world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_PIZZA_STEP.toString(), 1.0F, 0.5F);
-                  if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
-                     player.setCurrentItemOrArmor(0, null);
+                  world.playSound(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_PIZZA_STEP.toString(), 1.0F, 0.5F);
+                  if (!player.getAbilities.instabuild && --stack.stackSize <= 0) {
+                     player.setItemSlot(0, null);
                   }
 
                   return true;
                }
-            } else if (!player.isSneaking()) {
-               return super.onBlockActivated(world, x, y, z, player, side, hitX, hitY, hitZ);
+            } else if (!player.isShiftKeyDown()) {
+               return super.use(world, x, y, z, player, side, hitX, hitY, hitZ);
             }
          }
 
-         if (!world.isRemote) {
+         if (!world.isClientSide) {
             tile.setOpen(!tile.isOpen());
          }
 
@@ -71,14 +71,14 @@ public class BlockPizzaBox extends BlockPizza {
 
    @SubscribeEvent
    public boolean onBlockEventReceived(Level world, int x, int y, int z, int key, int value) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       return tile != null ? tile.receiveClientEvent(key, value) : false;
    }
 
-   public boolean removedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
-      if (!world.isRemote && (player == null || !player.capabilities.isCreativeMode)) {
+   public boolean onDestroyedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
+      if (!world.isClientSide && (player == null || !player.getAbilities.instabuild)) {
          ItemStack stack = new ItemStack(this, 1, world.getBlockMetadata(x, y, z));
-         TileEntityPizza tile = (TileEntityPizza)world.getTileEntity(x, y, z);
+         TileEntityPizza tile = (TileEntityPizza)world.getBlockEntity(x, y, z);
          if (tile != null && tile.pizza != null && stack.getMetadata() < 8) {
             ItemPizza.set(stack, tile.pizza);
          }
@@ -89,10 +89,10 @@ public class BlockPizzaBox extends BlockPizza {
          double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
-         world.spawnEntityInWorld(entityitem);
+         world.addFreshEntity(entityitem);
       }
 
-      return super.removedByPlayer(world, player, x, y, z, willHarvest);
+      return super.onDestroyedByPlayer(world, player, x, y, z, willHarvest);
    }
 
    public int getDamageValue(Level world, int x, int y, int z) {

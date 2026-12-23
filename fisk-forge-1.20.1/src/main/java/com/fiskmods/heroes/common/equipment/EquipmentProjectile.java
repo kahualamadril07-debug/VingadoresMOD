@@ -33,7 +33,7 @@ public class EquipmentProjectile extends Equipment {
 
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
-      return t -> this.constructor.apply(t.worldObj, t, this.damageProfile);
+      return t -> this.constructor.apply(t.level, t, this.damageProfile);
    }
 
    @Override

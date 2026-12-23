@@ -25,7 +25,7 @@ public class EffectContainer {
    }
 
    public void apply(LivingEntity entity) {
-      if (!entity.worldObj.isRemote && Math.random() < this.chance) {
+      if (!entity.level.isClientSide && Math.random() < this.chance) {
          if (this.potionEffect != null) {
             entity.addPotionEffect(new MobEffectInstance(this.potionEffect));
          } else if (this.statusEffect != null) {
@@ -34,18 +34,18 @@ public class EffectContainer {
       }
    }
 
-   public CompoundTag writeToNBT() {
+   public CompoundTag save() {
       if (this.potionEffect != null) {
          CompoundTag compound = new CompoundTag();
-         compound.setByte("Type", (byte)0);
-         compound.setFloat("Chance", this.chance);
-         compound.setTag("Data", this.potionEffect.writeCustomPotionEffectToNBT(new CompoundTag()));
+         compound.putByte("Type", (byte)0);
+         compound.putFloat("Chance", this.chance);
+         compound.put("Data", this.potionEffect.writeCustomPotionEffectToNBT(new CompoundTag()));
          return compound;
       } else if (this.statusEffect != null) {
          CompoundTag compound = new CompoundTag();
-         compound.setByte("Type", (byte)1);
-         compound.setFloat("Chance", this.chance);
-         compound.setTag("Data", this.statusEffect.writeToNBT());
+         compound.putByte("Type", (byte)1);
+         compound.putFloat("Chance", this.chance);
+         compound.put("Data", this.statusEffect.save());
          return compound;
       } else {
          return null;
@@ -54,7 +54,7 @@ public class EffectContainer {
 
    public static ListTag writeListToNBT(List<EffectContainer> list) {
       ListTag tagList = new ListTag();
-      list.forEach(t -> tagList.appendTag(t.writeToNBT()));
+      list.forEach(t -> tagList.add(t.save()));
       return tagList;
    }
 
@@ -63,7 +63,7 @@ public class EffectContainer {
          ListTag tagList = (ListTag)tag;
          List<EffectContainer> list = new ArrayList<>();
 
-         for (int i = 0; i < tagList.tagCount(); i++) {
+         for (int i = 0; i < tagList.size(); i++) {
             EffectContainer c = readFromNBT(tagList.getCompoundTagAt(i));
             if (c != null) {
                list.add(c);
@@ -79,7 +79,7 @@ public class EffectContainer {
    public static EffectContainer readFromNBT(Tag tag) {
       if (tag instanceof CompoundTag) {
          CompoundTag compound = (CompoundTag)tag;
-         CompoundTag data = compound.getCompoundTag("Data");
+         CompoundTag data = compound.getCompound("Data");
          int type = compound.getByte("Type");
          float f = compound.getFloat("Chance");
          switch (type) {

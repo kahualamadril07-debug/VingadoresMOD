@@ -11,7 +11,7 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.compat.AngelicaCompat;
 import com.fiskmods.heroes.util.FiskMath;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum EliminationTagRenderer {
@@ -49,9 +49,9 @@ public enum EliminationTagRenderer {
             if (!list.isEmpty()) {
                int maxRed = list.stream().filter(t -> ScoreTeam.RED.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
                int maxBlue = list.stream().filter(t -> ScoreTeam.BLUE.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
-               double d0 = FiskMath.lerp(this.mc.renderViewEntity.prevPosX, this.mc.renderViewEntity.posX, event.partialTicks);
-               double d1 = FiskMath.lerp(this.mc.renderViewEntity.prevPosY, this.mc.renderViewEntity.posY, event.partialTicks);
-               double d2 = FiskMath.lerp(this.mc.renderViewEntity.prevPosZ, this.mc.renderViewEntity.posZ, event.partialTicks);
+               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.posX, event.partialTicks);
+               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.posY, event.partialTicks);
+               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.posZ, event.partialTicks);
                float zLevel = -0.1F;
                GL11.glPushMatrix();
                GL11.glEnable(3042);
@@ -70,16 +70,16 @@ public enum EliminationTagRenderer {
                      && e.entity.isInRangeToRender3d(d0, d1, d2)
                      && (team = ScoreTeam.get(e.entity)) != null) {
                      Tessellator tessellator = Tessellator.instance;
-                     double x = FiskMath.lerp(e.entity.prevPosX, e.entity.posX, event.partialTicks);
-                     double y = FiskMath.lerp(e.entity.prevPosY, e.entity.posY, event.partialTicks) + e.entity.height + 0.3F;
-                     double z = FiskMath.lerp(e.entity.prevPosZ, e.entity.posZ, event.partialTicks);
-                     float dist = this.getDistance(x, y, z, this.mc.renderViewEntity, event.partialTicks);
+                     double x = FiskMath.lerp(e.entity.xo, e.entity.posX, event.partialTicks);
+                     double y = FiskMath.lerp(e.entity.yo, e.entity.posY, event.partialTicks) + e.entity.height + 0.3F;
+                     double z = FiskMath.lerp(e.entity.zo, e.entity.posZ, event.partialTicks);
+                     float dist = this.distanceTo(x, y, z, this.mc.renderViewEntity, event.partialTicks);
                      float fov = FiskMath.lerp(
                         SHReflection.fovModifierHandPrevField.get(this.mc.entityRenderer),
                         SHReflection.fovModifierHandField.get(this.mc.entityRenderer),
                         event.partialTicks
                      );
-                     float scale = Mth.sqrt_float(dist * 32.0F) / 500.0F * (1.0F + (fov - 1.0F) / 2.0F);
+                     float scale = Mth.sqrt(dist * 32.0F) / 500.0F * (1.0F + (fov - 1.0F) / 2.0F);
                      int color = config.map(team::fromConfig).map(FTTeam::getGameColor).orElse(-1);
                      boolean mvp = e.eliminations.size() == (ScoreTeam.get(e.entity) == ScoreTeam.RED ? maxRed : maxBlue);
                      boolean highlight = mvp && team.getMembers2(this.mc.theWorld).count() > 1L;
@@ -102,11 +102,11 @@ public enum EliminationTagRenderer {
                      GL11.glScalef(-scale, -scale, scale);
                      if (mvp) {
                         String s = I18n.format("fisktag.ingame.gamemode.resurgence.mvp", new Object[0]);
-                        int j = this.mc.fontRendererObj.getStringWidth(s);
-                        this.mc.fontRendererObj.drawStringWithShadow(s, -j / 2, -4 - (int)head - this.mc.fontRendererObj.FONT_HEIGHT, -1);
+                        int j = this.mc.font.getStringWidth(s);
+                        this.mc.font.drawStringWithShadow(s, -j / 2, -4 - (int)head - this.mc.font.FONT_HEIGHT, -1);
                         if (highlight) {
                            GL11.glDisable(2929);
-                           this.mc.fontRendererObj.drawStringWithShadow(s, -j / 2, -4 - (int)head - this.mc.fontRendererObj.FONT_HEIGHT, -2130706433);
+                           this.mc.font.drawStringWithShadow(s, -j / 2, -4 - (int)head - this.mc.font.FONT_HEIGHT, -2130706433);
                         }
                      }
 
@@ -217,11 +217,11 @@ public enum EliminationTagRenderer {
       }
    }
 
-   private float getDistance(double x, double y, double z, Entity entity2, float partialTicks) {
-      float dx = (float)(x - FiskMath.lerp(entity2.prevPosX, entity2.posX, partialTicks));
-      float dy = (float)(y - FiskMath.lerp(entity2.prevPosY, entity2.posY, partialTicks) - entity2.getEyeHeight());
-      float dz = (float)(z - FiskMath.lerp(entity2.prevPosZ, entity2.posZ, partialTicks));
-      return Mth.sqrt_float(dx * dx + dy * dy + dz * dz);
+   private float distanceTo(double x, double y, double z, Entity entity2, float partialTicks) {
+      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.posX, partialTicks));
+      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.posY, partialTicks) - entity2.getEyeHeight());
+      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.posZ, partialTicks));
+      return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 
    private static class PlayerEntry {

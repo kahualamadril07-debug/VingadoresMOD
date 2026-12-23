@@ -97,7 +97,7 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
          }
       }
 
-      boolean flag = target.attackEntityFrom(source, dmg);
+      boolean flag = target.hurt(source, dmg);
       this.sortedProps.forEach(ex -> ((DamageProperty)ex.getKey()).post(target, attacker, ex.getValue(), source, flag, hasNotify, buf));
       return flag;
    }
@@ -142,54 +142,54 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
       return (T)this.properties.get(property);
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
+   public CompoundTag save(CompoundTag nbt) {
       CompoundTag typesTag = new CompoundTag();
       CompoundTag propertiesTag = new CompoundTag();
 
       for (Entry<DamageType, Float> e : this.types.entrySet()) {
-         typesTag.setFloat(e.getKey().key, e.getValue());
+         typesTag.putFloat(e.getKey().key, e.getValue());
       }
 
       for (Entry<DamageProperty, Object> e : this.properties.entrySet()) {
          Tag tag;
          if (e.getValue() != null && (tag = e.getKey().write(e.getValue())) != null) {
-            propertiesTag.setTag(e.getKey().getName(), tag);
+            propertiesTag.put(e.getKey().getName(), tag);
          }
       }
 
       if (this.damageRule != null) {
-         nbt.setString("DamageRule", this.damageRule.toString());
+         nbt.putString("DamageRule", this.damageRule.toString());
       }
 
-      nbt.setFloat("Damage", this.damage);
-      nbt.setTag("Types", typesTag);
-      nbt.setTag("Properties", propertiesTag);
+      nbt.putFloat("Damage", this.damage);
+      nbt.put("Types", typesTag);
+      nbt.put("Properties", propertiesTag);
       return nbt;
    }
 
    public static DamageProfile readFromNBT(CompoundTag nbt) {
       DamageProfile profile = new DamageProfile(nbt.getFloat("Damage"));
-      CompoundTag types = nbt.getCompoundTag("Types");
-      CompoundTag properties = nbt.getCompoundTag("Properties");
-      if (nbt.hasKey("DamageRule", 8)) {
+      CompoundTag types = nbt.getCompound("Types");
+      CompoundTag properties = nbt.getCompound("Properties");
+      if (nbt.contains("DamageRule", 8)) {
          Rule<?> rule = Rule.REGISTRY.getObject(nbt.getString("DamageRule"));
          if (rule.ofType(Float.class)) {
             profile.damageRule = (Rule<Float>)rule;
          }
       }
 
-      for (String s : types.getKeySet()) {
+      for (String s : types.getAllKeys()) {
          DamageType type = DamageTypeRegistry.get(s);
          if (type != null) {
             profile.put(type, types.getFloat(s));
          }
       }
 
-      for (String s : properties.getKeySet()) {
+      for (String s : properties.getAllKeys()) {
          DamageProperty property = DamageProperty.get(s);
          Tag tag = null;
          Object obj = null;
-         if (property != null && (tag = properties.getTag(s)) != null && (obj = property.read(tag)) != null) {
+         if (property != null && (tag = properties.get(s)) != null && (obj = property.read(tag)) != null) {
             profile.put(property, obj);
          }
       }
@@ -224,7 +224,7 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
                      if (type == null) {
                         HeroPackEngine.warnWithPath("Unknown DamageType '{}'", name);
                      } else if (in.peek() == JsonToken.NUMBER) {
-                        types.put(type, Mth.clamp_float((float)in.nextDouble(), 0.0F, 1.0F));
+                        types.put(type, Mth.clamp((float)in.nextDouble(), 0.0F, 1.0F));
                         continue;
                      }
                   }

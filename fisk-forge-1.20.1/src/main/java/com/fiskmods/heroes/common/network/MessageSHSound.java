@@ -13,7 +13,7 @@ public class MessageSHSound extends AbstractMessage<MessageSHSound> {
    }
 
    public MessageSHSound(LivingEntity entity, String s) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.sound = s;
    }
 

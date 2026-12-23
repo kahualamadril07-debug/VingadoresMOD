@@ -48,17 +48,17 @@ public class HudElementTreadmill extends HudElement {
 
          if (Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer) > 0) {
             String s = Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer) + "";
-            int x1 = x - (this.mc.fontRendererObj.getStringWidth(s) + 8) / 2;
+            int x1 = x - (this.mc.font.getStringWidth(s) + 8) / 2;
             int y1 = y - 1;
-            this.mc.fontRendererObj.drawString(s, x1 + 1, y1, 0);
-            this.mc.fontRendererObj.drawString(s, x1 - 1, y1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1 + 1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1 - 1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1, 16566021);
+            this.mc.font.drawString(s, x1 + 1, y1, 0);
+            this.mc.font.drawString(s, x1 - 1, y1, 0);
+            this.mc.font.drawString(s, x1, y1 + 1, 0);
+            this.mc.font.drawString(s, x1, y1 - 1, 0);
+            this.mc.font.drawString(s, x1, y1, 16566021);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.mc.getTextureManager().bindTexture(ICONS);
             this.drawTexturedModalRect(
-               x - 5 + (this.mc.fontRendererObj.getStringWidth(s) - 8) / 2,
+               x - 5 + (this.mc.font.getStringWidth(s) - 8) / 2,
                y - 6,
                0 + Modifier.SUPER_SPEED.getIcon().x * 18,
                29 + Modifier.SUPER_SPEED.getIcon().y * 18,
@@ -73,32 +73,32 @@ public class HudElementTreadmill extends HudElement {
          this.drawTexturedModalRect(left, y + 12, 0, 24, (int)(SHRenderHelper.interpolate(this.timer, this.prevTimer) * 91.0F), 5);
          if (this.nextKey != null) {
             String s = GameSettings.getKeyDisplayString(this.nextKey.getKeyCode());
-            int x1 = x - 48 - this.mc.fontRendererObj.getStringWidth(s);
+            int x1 = x - 48 - this.mc.font.getStringWidth(s);
             int y1 = y + 11;
-            this.mc.fontRendererObj.drawString(s, x1 + 1, y1, 0);
-            this.mc.fontRendererObj.drawString(s, x1 - 1, y1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1 + 1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1 - 1, 0);
-            this.mc.fontRendererObj.drawString(s, x1, y1, -1);
+            this.mc.font.drawString(s, x1 + 1, y1, 0);
+            this.mc.font.drawString(s, x1 - 1, y1, 0);
+            this.mc.font.drawString(s, x1, y1 + 1, 0);
+            this.mc.font.drawString(s, x1, y1 - 1, 0);
+            this.mc.font.drawString(s, x1, y1, -1);
          }
 
          String s = I18n.format(
             "gui.treadmill.streak",
-            new Object[]{this.successCount, 2 + (int)(2.0F * Mth.sqrt_float(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))}
+            new Object[]{this.successCount, 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))}
          );
          int x1 = x + 50;
          int y1 = y + 11;
-         this.mc.fontRendererObj.drawString(s, x1 + 1, y1, 0);
-         this.mc.fontRendererObj.drawString(s, x1 - 1, y1, 0);
-         this.mc.fontRendererObj.drawString(s, x1, y1 + 1, 0);
-         this.mc.fontRendererObj.drawString(s, x1, y1 - 1, 0);
-         this.mc.fontRendererObj.drawString(s, x1, y1, -1);
+         this.mc.font.drawString(s, x1 + 1, y1, 0);
+         this.mc.font.drawString(s, x1 - 1, y1, 0);
+         this.mc.font.drawString(s, x1, y1 + 1, 0);
+         this.mc.font.drawString(s, x1, y1 - 1, 0);
+         this.mc.font.drawString(s, x1, y1, -1);
          GL11.glDisable(3042);
       }
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.prevTimer = this.timer;
          if (this.nextKey == null) {
@@ -122,7 +122,7 @@ public class HudElementTreadmill extends HudElement {
                this.increase = true;
             }
 
-            this.timer = Mth.clamp_float(this.timer, 0.0F, 1.0F);
+            this.timer = Mth.clamp(this.timer, 0.0F, 1.0F);
             if (this.timer == 0.0F) {
                this.success = false;
             }
@@ -134,7 +134,7 @@ public class HudElementTreadmill extends HudElement {
 
             boolean flag = this.successCount == 0;
             if (this.timer == 0.0F
-               && this.successCount >= 2 + (int)(2.0F * Mth.sqrt_float(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))) {
+               && this.successCount >= 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))) {
                this.successCount = 0;
                DataManager.addSpeedExperience(this.mc.thePlayer, 1);
             }

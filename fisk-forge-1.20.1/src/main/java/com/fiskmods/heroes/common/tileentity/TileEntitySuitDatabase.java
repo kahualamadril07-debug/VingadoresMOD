@@ -27,19 +27,19 @@ public class TileEntitySuitDatabase extends TileEntitySH implements MessageTileT
          this.openTimer += 0.2F;
       }
 
-      this.openTimer = Mth.clamp_float(this.openTimer, 0.0F, 1.0F);
+      this.openTimer = Mth.clamp(this.openTimer, 0.0F, 1.0F);
       this.playersUsing = Math.max(this.playersUsing, 0);
    }
 
    @SideOnly(Side.CLIENT)
    public AABB getRenderBoundingBox() {
       return AABB.getBoundingBox(
-         this.xCoord - 0.5,
-         this.yCoord + 1,
-         this.zCoord - 0.5,
-         this.xCoord + 1.5,
-         this.yCoord + 2,
-         this.zCoord + 1.5
+         this.x - 0.5,
+         this.y + 1,
+         this.z - 0.5,
+         this.x + 1.5,
+         this.y + 2,
+         this.z + 1.5
       );
    }
 

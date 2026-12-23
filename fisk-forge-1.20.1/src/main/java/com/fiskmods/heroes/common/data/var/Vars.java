@@ -29,9 +29,9 @@ public interface Vars {
    DataVar<Integer> SPEED_LEVEL_UP_COOLDOWN = new DataVar<>(0).save(2);
    DataVar<Boolean> TREADMILL_DECREASING = new DataVar<>(true).save(2);
    DataVar<Boolean> SPEEDING = new DataVarSoundBool(false, Modifier.SUPER_SPEED).pred(SpeedsterHelper::hasSuperSpeed).saveAll().reset(5);
-   DataVar<Boolean> SLOW_MOTION = new DataVarSoundBool(false, Modifier.SLOW_MOTION).pred2(Modifier.SLOW_MOTION.and(Entity::isEntityAlive)).saveAll().reset(7);
-   DataVar<Boolean> INTANGIBLE = new DataVarIntangible(false).pred2(Modifier.INTANGIBILITY.and(Entity::isEntityAlive)).saveAll().reset(7);
-   DataVar<Boolean> INVISIBLE = new DataVarInvisible(false).pred2(Modifier.INVISIBILITY.and(Entity::isEntityAlive)).saveAll().reset(7);
+   DataVar<Boolean> SLOW_MOTION = new DataVarSoundBool(false, Modifier.SLOW_MOTION).pred2(Modifier.SLOW_MOTION.and(Entity::isAlive)).saveAll().reset(7);
+   DataVar<Boolean> INTANGIBLE = new DataVarIntangible(false).pred2(Modifier.INTANGIBILITY.and(Entity::isAlive)).saveAll().reset(7);
+   DataVar<Boolean> INVISIBLE = new DataVarInvisible(false).pred2(Modifier.INVISIBILITY.and(Entity::isAlive)).saveAll().reset(7);
    DataVar<Boolean> HOVERING = new DataVarSoundBool(false, Modifier.HOVER)
       .pred2(Modifier.HOVER.and(SHPredicates.IS_FLYING.negate().and(t -> !t.onGround)))
       .saveAll()
@@ -42,20 +42,20 @@ public interface Vars {
       .pred2(Modifier.CHARGED_PUNCH.and(SHPredicates.EMPTY_HAND))
       .saveAll()
       .reset(7);
-   DataVar<Boolean> SHADOWFORM = new DataVarShadowform(false).pred2(Modifier.SHADOWFORM.and(Entity::isEntityAlive)).saveAll().reset(7);
+   DataVar<Boolean> SHADOWFORM = new DataVarShadowform(false).pred2(Modifier.SHADOWFORM.and(Entity::isAlive)).saveAll().reset(7);
    DataVar<Boolean> MASK_OPEN = new DataVarMaskOpen(false).pred2(SHHelper::hasMaskToggle).saveAll().reset(7);
    DataVar<Boolean> SUIT_OPEN = new DataVar<>(false).pred2(Modifier.SENTRY_MODE).saveAll().reset(7);
    DataVar<Boolean> GLIDING = new DataVarSoundBool(false, Modifier.GLIDING).pred2(Modifier.GLIDING).saveAll().reset(7);
    DataVar<Boolean> TENTACLE_LIFT = new DataVar<>(false).pred2(SHPredicates.TENTACLES_CLIMBING.and(TENTACLES.isValue(null).negate())).save(2).reset(7);
    DataVar<Boolean> WEB_SWINGING = new DataVarSoundBool(false, Modifier.WEB_SWINGING).pred2(Modifier.WEB_SWINGING).saveAll().reset(7);
    DataVar<Boolean> FLYING = new DataVarSoundBool(false, Modifier.CONTROLLED_FLIGHT).pred2(Modifier.CONTROLLED_FLIGHT).saveAll().reset(7);
-   DataVar<Boolean> AIMING = new DataVarAiming(false, SoundTrigger.AIMING).pred(Entity::isEntityAlive).save(2).reset(7);
+   DataVar<Boolean> AIMING = new DataVarAiming(false, SoundTrigger.AIMING).pred(Entity::isAlive).save(2).reset(7);
    DataVar<Boolean> HORIZONTAL_BOW = new DataVarSoundBool(false, Modifier.ARCHERY).pred2(Modifier.ARCHERY).save(2).reset(7);
    DataVar<Boolean> SHIELD_BLOCKING = new DataVarSoundBool(false, SoundTrigger.BLOCK, Modifier.SHIELD)
       .pred(SHIELD.isValue(true).and(SHIELD_COOLDOWN.isValue((short)0)))
       .save(2)
       .reset(7);
-   DataVar<Boolean> LIGHTSOUT = new DataVarLightsOut(false).pred2(Modifier.SHADOWDOME.and(Entity::isEntityAlive)).save(2).reset(7);
+   DataVar<Boolean> LIGHTSOUT = new DataVarLightsOut(false).pred2(Modifier.SHADOWDOME.and(Entity::isAlive)).save(2).reset(7);
    DataVar<Boolean> CRYO_CHARGING = new DataVarSoundBool(false, new SoundTrigger[]{SoundTrigger.CHARGE, null}, Modifier.CRYO_CHARGE)
       .pred2(Modifier.CRYO_CHARGE)
       .save(2)
@@ -69,21 +69,21 @@ public interface Vars {
    DataVar<Boolean> GLIDE_FLYING = new DataVar<>(false).pred2(SHPredicates.GLIDING_FLIGHT2.and(GLIDING.isValue(true))).save(2).reset(7);
    DataVar<Boolean> TELEKINESIS = new DataVar<>(false).pred2(Modifier.TELEKINESIS).save(2).reset(7);
    DataVar<Boolean> SONIC_WAVES = new DataVarSoundBool(false, SoundTrigger.SHOOTS, Modifier.SONIC_WAVES)
-      .pred2(Modifier.SONIC_WAVES.and(Entity::isEntityAlive))
+      .pred2(Modifier.SONIC_WAVES.and(Entity::isAlive))
       .save(2)
       .reset(7);
    DataVar<Boolean> HEAT_VISION = new DataVar<>(false)
       .setListener(BeamChangeListener.asBool(Modifier.HEAT_VISION))
-      .pred2(Modifier.HEAT_VISION.and(Entity::isEntityAlive))
+      .pred2(Modifier.HEAT_VISION.and(Entity::isAlive))
       .save(2)
       .reset(7);
    DataVar<Boolean> ENERGY_PROJECTION = new DataVar<>(false)
       .setListener(BeamChangeListener.asBool(Modifier.ENERGY_PROJECTION))
-      .pred2(Modifier.ENERGY_PROJECTION.and(Entity::isEntityAlive))
+      .pred2(Modifier.ENERGY_PROJECTION.and(Entity::isAlive))
       .save(2)
       .reset(7);
    DataVar<Boolean> GRAVITY_MANIP = new DataVarSoundBool(false, Modifier.GRAVITY_MANIPULATION)
-      .pred2(Modifier.GRAVITY_MANIPULATION.and(Entity::isEntityAlive))
+      .pred2(Modifier.GRAVITY_MANIPULATION.and(Entity::isAlive))
       .save(2)
       .reset(7);
    DataVar<String> DISGUISE = new DataVar().pred2(Modifier.SHAPE_SHIFTING).saveAll().reset(7);
@@ -142,12 +142,12 @@ public interface Vars {
    DataVar<WallCrawling> WALL_CRAWLING = new DataVarWallCrawling().pred2(Modifier.WALL_CRAWLING).saveAll().reset(7);
    DataVar<Boolean> MOVING = new DataVar<>(false).save(2).reset(1);
    DataVar<Boolean> FLIGHT_DIVING = new DataVar<>(false)
-      .pred2(Modifier.CONTROLLED_FLIGHT.and(FLYING.isValue(false).and(t -> !t.onGround && !t.isSneaking())))
+      .pred2(Modifier.CONTROLLED_FLIGHT.and(FLYING.isValue(false).and(t -> !t.onGround && !t.isShiftKeyDown())))
       .save(2)
       .reset(7);
    DataVar<Boolean> SPEED_SPRINTING = new DataVar<>(false).pred(SPEEDING.isValue(true).and(MOVING.isValue(true))).save(2).reset(7);
    DataVar<Byte> AIM_SPRINT_COOLDOWN = new DataVar<>((byte)0).save(2).reset(7);
-   DataVar<Boolean> SCOPING = new DataVar<>(false).pred(SHPredicates.entityPred(t -> IScopeWeapon.hasScope(t.getHeldItem()))).save(2).reset(7);
+   DataVar<Boolean> SCOPING = new DataVar<>(false).pred(SHPredicates.entityPred(t -> IScopeWeapon.hasScope(t.getMainHandItem()))).save(2).reset(7);
    DataVar<Quiver> EQUIPPED_QUIVER = new DataVar().save(2);
    DataVar<Byte> EQUIPPED_QUIVER_SLOT = new DataVar<>((byte)-1).save(2);
    DataVar<Byte> EQUIPPED_TACHYON_DEVICE_SLOT = new DataVar<>((byte)-1).save(2);

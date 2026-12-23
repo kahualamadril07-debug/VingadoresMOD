@@ -54,32 +54,32 @@ public class JSEntity {
    @Accessor.ParamNames("slot")
    @Accessor.ParamDescs("The slot to check. 0=held item, 1-4=armor")
    @Accessor.Desc("Gets the item currently equipped in the given slot.")
-   public JSItem getEquipmentInSlot(int slot) {
+   public JSItem getItemBySlot(int slot) {
       return JSItem.EMPTY;
    }
 
    @Accessor.Desc("Equivalent to getEquipmentInSlot(4)")
    public final JSItem getWornHelmet() {
-      return this.getEquipmentInSlot(4);
+      return this.getItemBySlot(4);
    }
 
    @Accessor.Desc("Equivalent to getEquipmentInSlot(3)")
    public final JSItem getWornChestplate() {
-      return this.getEquipmentInSlot(3);
+      return this.getItemBySlot(3);
    }
 
    @Accessor.Desc("Equivalent to getEquipmentInSlot(2)")
    public final JSItem getWornLeggings() {
-      return this.getEquipmentInSlot(2);
+      return this.getItemBySlot(2);
    }
 
    @Accessor.Desc("Equivalent to getEquipmentInSlot(1)")
    public final JSItem getWornBoots() {
-      return this.getEquipmentInSlot(1);
+      return this.getItemBySlot(1);
    }
 
    @Accessor.Desc("Gets the item currently held in this entity's hand.")
-   public JSItem getHeldItem() {
+   public JSItem getMainHandItem() {
       return JSItem.EMPTY;
    }
 
@@ -118,12 +118,12 @@ public class JSEntity {
    }
 
    @Accessor.Desc("Checks if this entity is a child.")
-   public boolean isChild() {
+   public boolean isBaby() {
       return false;
    }
 
    @Accessor.Desc("Checks if this entity is currently crouching.")
-   public boolean isSneaking() {
+   public boolean isShiftKeyDown() {
       return false;
    }
 

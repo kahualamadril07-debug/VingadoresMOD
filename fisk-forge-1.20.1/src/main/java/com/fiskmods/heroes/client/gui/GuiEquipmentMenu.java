@@ -61,8 +61,8 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
       }
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       this.initialized = true;
    }
 
@@ -72,10 +72,10 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
    }
 
    @Override
-   public void updateScreen() {
+   public void tick() {
       if (this.initialized && this.mc != null) {
          if (this.mc.currentScreen == this) {
-            super.updateScreen();
+            super.tick();
          }
 
          this.prevOpen = this.open;
@@ -96,15 +96,15 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
    }
 
    @Override
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.initialized && !(this.open <= 0.0F) && !(this.prevOpen <= 0.0F) && this.mc != null) {
          this.progress = SHRenderHelper.interpolate(this.open, this.prevOpen);
          this.alpha = this.progress * 0.4F;
          int a1 = (int)(8.0F * this.progress) << 24;
          int a2 = (int)(64.0F * this.progress) << 24;
          int c = 0;
-         this.drawGradientRect(0, 0, this.width, this.height, c | a1, c | a2);
-         super.drawScreen(mouseX, mouseY, partialTicks);
+         this.renderGradientBackground(0, 0, this.width, this.height, c | a1, c | a2);
+         super.render(mouseX, mouseY, partialTicks);
       }
    }
 
@@ -129,13 +129,13 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
 
       if (stack != null) {
          if (selected) {
-            String s = stack.getDisplayName();
+            String s = stack.getHoverName();
             int opacity = Math.round(255.0F * this.progress);
             float x1 = xPos;
             float y1 = yPos;
-            float f = Mth.clamp_float(((float)Math.toDegrees(angle) - 70.0F) / 40.0F, 0.0F, 1.0F);
-            x1 -= f * this.fontRendererObj.getStringWidth(s) - Mth.cos(angle) * 5.0F;
-            y1 -= this.mc.fontRendererObj.FONT_HEIGHT / 2 - Mth.sin(angle) * 5.0F;
+            float f = Mth.clamp(((float)Math.toDegrees(angle) - 70.0F) / 40.0F, 0.0F, 1.0F);
+            x1 -= f * this.font.getStringWidth(s) - Mth.cos(angle) * 5.0F;
+            y1 -= this.mc.font.FONT_HEIGHT / 2 - Mth.sin(angle) * 5.0F;
             if (index >= this.available.length || !this.available[index]) {
                s = EnumChatFormatting.GRAY + EnumChatFormatting.ITALIC.toString() + s;
             }
@@ -143,7 +143,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
             GL11.glPushMatrix();
             GL11.glEnable(3042);
             GL11.glTranslatef(x1, y1, 0.0F);
-            this.drawString(this.fontRendererObj, s, 0, 0, 16777215 | opacity << 24);
+            this.drawString(this.font, s, 0, 0, 16777215 | opacity << 24);
             GL11.glDisable(3042);
             GL11.glPopMatrix();
          }
@@ -157,7 +157,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
          GL11.glColor4f(gs, gs, gs, this.progress * gs);
          SHRenderHelper.setupRenderItemIntoGUI();
          itemRender.renderWithColor = false;
-         itemRender.renderItemAndEffectIntoGUI(this.fontRendererObj, this.mc.getTextureManager(), stack, -8, -8);
+         itemRender.renderItemAndEffectIntoGUI(this.font, this.mc.getTextureManager(), stack, -8, -8);
          itemRender.renderWithColor = true;
          SHRenderHelper.finishRenderItemIntoGUI();
          GL11.glPopMatrix();

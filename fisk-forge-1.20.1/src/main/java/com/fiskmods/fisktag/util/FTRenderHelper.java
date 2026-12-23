@@ -18,12 +18,12 @@ public class FTRenderHelper {
       GL11.glPushMatrix();
       GL11.glTranslatef(x, y, 0.0F);
       GL11.glScalef(scale, scale, scale);
-      mc.fontRendererObj.drawStringWithShadow(s, 0, 0, color);
+      mc.font.drawStringWithShadow(s, 0, 0, color);
       GL11.glPopMatrix();
    }
 
    public static void drawScaledCenteredString(String s, int x, int y, int color, float scale) {
-      drawScaledString(s, x - (int)(mc.fontRendererObj.getStringWidth(s) * scale / 2.0F), y, color, scale);
+      drawScaledString(s, x - (int)(mc.font.getStringWidth(s) * scale / 2.0F), y, color, scale);
    }
 
    public static void drawTexturedModalRect(int x, int y, int u, int v, int width, int height) {
@@ -38,7 +38,7 @@ public class FTRenderHelper {
       tessellator.draw();
    }
 
-   public static void drawRect(int x, int y, int width, int height) {
+   public static void fill(int x, int y, int width, int height) {
       GL11.glDisable(3553);
       GL11.glEnable(3042);
       GL11.glBlendFunc(770, 771);

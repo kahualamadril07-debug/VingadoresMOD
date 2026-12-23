@@ -44,15 +44,15 @@ public class HeroPackListEntryMarketplace extends HeroPackListEntry {
 
       String s = I18n.format("gui.heropacks.marketplace.icon", new Object[0]);
       this.mc
-         .fontRendererObj
+         .font
          .drawStringWithShadow(
-            s, x + 30 - this.mc.fontRendererObj.getStringWidth(s) / 2, y + 35 - this.mc.fontRendererObj.FONT_HEIGHT, this.isDisabled() ? 16733525 : 16777045
+            s, x + 30 - this.mc.font.getStringWidth(s) / 2, y + 35 - this.mc.font.FONT_HEIGHT, this.isDisabled() ? 16733525 : 16777045
          );
    }
 
    @Override
    protected String getName() {
-      return this.isDisabled() ? EnumChatFormatting.DARK_GRAY + StringUtils.stripControlCodes(super.getName()) : super.getName();
+      return this.isDisabled() ? EnumChatFormatting.DARK_GRAY + StringUtil.stripControlCodes(super.getName()) : super.getName();
    }
 
    @Override

@@ -18,7 +18,7 @@ public class ModifierSentryMode extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          byte suitOpenTimer = Vars.SUIT_OPEN_TIMER.get(entity);
          boolean isSuitOpen = Vars.SUIT_OPEN.get(entity);
@@ -40,25 +40,25 @@ public class ModifierSentryMode extends Modifier {
             && (
                !(entity instanceof Player)
                   || ((Player)entity)
-                     .canPlayerEdit(
-                        Mth.floor_double(entity.posX),
-                        Mth.floor_double(entity.posY),
-                        Mth.floor_double(entity.posZ),
+                     .mayBuild(
+                        Mth.floor(entity.posX),
+                        Mth.floor(entity.posY),
+                        Mth.floor(entity.posZ),
                         0,
-                        entity.getHeldItem()
+                        entity.getMainHandItem()
                      )
             )) {
-            if (entity.worldObj.isRemote) {
+            if (entity.level.isClientSide) {
                for (int i = 1; i <= 4; i++) {
-                  entity.setCurrentItemOrArmor(i, null);
+                  entity.setItemSlot(i, null);
                }
             } else {
                entry.dispatchSoundAtEntity(entity, SoundTrigger.EXIT);
-               EntityIronMan sentry = new EntityIronMan(entity.worldObj);
-               sentry.setLocationAndAngles(entity.posX, entity.posY, entity.posZ, entity.rotationYaw, entity.rotationPitch);
+               EntityIronMan sentry = new EntityIronMan(entity.level);
+               sentry.moveTo(entity.posX, entity.posY, entity.posZ, entity.yRot, entity.xRot);
                sentry.renderYawOffset = sentry.prevRenderYawOffset = entity.renderYawOffset;
                sentry.rotationYawHead = sentry.prevRotationYawHead = entity.rotationYawHead;
-               sentry.rotationYaw = sentry.prevRotationYaw = entity.rotationYaw;
+               sentry.yRot = sentry.yRotO = entity.yRot;
                sentry.motionX = entity.motionX;
                sentry.motionY = entity.motionY;
                sentry.motionZ = entity.motionZ;
@@ -66,21 +66,21 @@ public class ModifierSentryMode extends Modifier {
                sentry.exitTimer = 4;
 
                for (int i = 1; i <= 4; i++) {
-                  sentry.setCurrentItemOrArmor(i, entity.getEquipmentInSlot(i));
-                  entity.setCurrentItemOrArmor(i, null);
+                  sentry.setItemSlot(i, entity.getItemBySlot(i));
+                  entity.setItemSlot(i, null);
                }
 
                sentry.updateWornSuit();
                sentry.setOwner(entity.getUniqueID().toString());
                Vars.FLYING.set(sentry, Vars.FLYING.get(entity) || !entity.onGround);
-               entity.worldObj.spawnEntityInWorld(sentry);
+               entity.level.addFreshEntity(sentry);
                sentry.onSpawnWithEgg(null);
             }
 
             Vec3 vec3 = Vectors.getFrontCoordsRenderYawOffset(entity, 0.25, false);
-            entity.motionX = entity.posX - vec3.xCoord;
-            entity.motionY = entity.posY - vec3.yCoord;
-            entity.motionZ = entity.posZ - vec3.zCoord;
+            entity.motionX = entity.posX - vec3.x;
+            entity.motionY = entity.posY - vec3.y;
+            entity.motionZ = entity.posZ - vec3.z;
          }
       }
    }

@@ -26,11 +26,11 @@ public class ModifierGravityManipulation extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.GRAVITY_MANIP.get(entity);
          if (enabled) {
-            if (!entity.worldObj.isRemote && flag && entity.ticksExisted % 8 == 0) {
+            if (!entity.level.isClientSide && flag && entity.ticksExisted % 8 == 0) {
                float radius = entry.get(PowerProperty.RADIUS);
                if (radius > 0.0F) {
                   float range = entry.get(PowerProperty.RANGE);
@@ -53,25 +53,25 @@ public class ModifierGravityManipulation extends Modifier {
                   }
 
                   if (mop.entityHit != null) {
-                     mop.hitVec.yCoord = mop.entityHit.boundingBox.minY;
+                     mop.hitVec.y = mop.entityHit.boundingBox.minY;
                   } else if (mop.sideHit > 1 || mop.sideHit == 0) {
                      ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
-                     mop.hitVec.xCoord = mop.hitVec.xCoord + dir.offsetX * 0.1;
-                     mop.hitVec.yCoord = mop.hitVec.yCoord + dir.offsetY * 0.1;
-                     mop.hitVec.zCoord = mop.hitVec.zCoord + dir.offsetZ * 0.1;
+                     mop.hitVec.x = mop.hitVec.x + dir.offsetX * 0.1;
+                     mop.hitVec.y = mop.hitVec.y + dir.offsetY * 0.1;
+                     mop.hitVec.z = mop.hitVec.z + dir.offsetZ * 0.1;
                   }
 
                   EntityGravityWave wave = new EntityGravityWave(
-                     entity.worldObj, entity, mop.hitVec, mop.sideHit, radius, amount, entry.get(PowerProperty.AFFECTS_USER)
+                     entity.level, entity, mop.hitVec, mop.sideHit, radius, amount, entry.get(PowerProperty.AFFECTS_USER)
                   );
-                  entity.worldObj.spawnEntityInWorld(wave);
+                  entity.level.addFreshEntity(wave);
                   entry.dispatchData(SoundTrigger.WAVE)
                      .contextualize(new EntityContext(entity))
-                     .dispatch(entity.worldObj, mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
+                     .dispatch(entity.level, mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
                }
             }
 
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                Vars.GRAVITY_MANIP.set(entity, hero.isKeyPressed(entity, "GRAVITY_MANIPULATION")).sync();
             }
          }
@@ -85,7 +85,7 @@ public class ModifierGravityManipulation extends Modifier {
 
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
       float f = Vars.GRAVITY_AMOUNT.get(player);
-      Vars.GRAVITY_AMOUNT.set(player, Mth.clamp_float(f + scroll / 3.0F, -1.0F, 1.0F)).sync();
+      Vars.GRAVITY_AMOUNT.set(player, Mth.clamp(f + scroll / 3.0F, -1.0F, 1.0F)).sync();
       entry.dispatchSoundAtEntity(player, SoundTrigger.SWITCH);
    }
 }

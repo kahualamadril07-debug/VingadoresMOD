@@ -38,7 +38,7 @@ public class PizzaIngredient {
          if ((flavorProfile & e.getValue()) == e.getValue()) {
             int amplified = (amplifiers & e.getValue()) > 0 ? 1 : 0;
             String s = e.getKey().getDescription(amplified);
-            if (!StringUtils.isNullOrEmpty(s)) {
+            if (!StringUtil.isNullOrEmpty(s)) {
                list.add(s);
             }
          }

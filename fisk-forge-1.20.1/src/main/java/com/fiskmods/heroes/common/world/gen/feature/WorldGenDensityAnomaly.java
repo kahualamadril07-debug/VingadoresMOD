@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenDensityAnomaly extends Feature {
    public final boolean isNegative;
@@ -21,7 +21,7 @@ public class WorldGenDensityAnomaly extends Feature {
    public boolean generate(Level world, Random rand, int x, int y, int z) {
       try {
          int radius = Mth.getRandomIntegerInRange(rand, 8, 12);
-         y = Mth.clamp_int(y, radius + 2, world.getHeight() - radius - 2);
+         y = Mth.clamp(y, radius + 2, world.getHeight() - radius - 2);
          Vec3 center = Vec3.createVectorHelper(x + 0.5, y + 0.5, z + 0.5);
 
          for (int i = -radius; i <= radius; i++) {
@@ -41,13 +41,13 @@ public class WorldGenDensityAnomaly extends Feature {
             for (int j = 0; j < radius * 2; j++) {
                float f = 20.0F;
                Vec3 v = prev.normalize();
-               v.rotateAroundX((float)Math.toRadians(rand.nextDouble() * 2.0 - 1.0) * f);
-               v.rotateAroundY((float)Math.toRadians(rand.nextDouble() * 2.0 - 1.0) * f);
+               v.xRot((float)Math.toRadians(rand.nextDouble() * 2.0 - 1.0) * f);
+               v.yRot((float)Math.toRadians(rand.nextDouble() * 2.0 - 1.0) * f);
                v.rotateAroundZ((float)Math.toRadians(rand.nextDouble() * 2.0 - 1.0) * f);
-               int x1 = x + Mth.floor_double(prev.xCoord + 0.5);
-               int y1 = y + Mth.floor_double(prev.yCoord + 0.5);
-               int z1 = z + Mth.floor_double(prev.zCoord + 0.5);
-               if (world.getBlock(x1, y1, z1) == ModBlocks.quantumMatter) {
+               int x1 = x + Mth.floor(prev.x + 0.5);
+               int y1 = y + Mth.floor(prev.y + 0.5);
+               int z1 = z + Mth.floor(prev.z + 0.5);
+               if (world.getBlockState(x1, y1, z1) == ModBlocks.quantumMatter) {
                   break;
                }
 
@@ -63,8 +63,8 @@ public class WorldGenDensityAnomaly extends Feature {
             flag = world.setBlock(x, y, z, ModBlocks.densityAnomaly, 0, 2);
          }
 
-         if (flag && world.getTileEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
-            TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getTileEntity(x, y, z);
+         if (flag && world.getBlockEntity(x, y, z) instanceof TileEntityDensityAnomaly) {
+            TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getBlockEntity(x, y, z);
             tile.setGravity(this.isNegative ? -0.5F : 1.0F);
             tile.setRange(radius);
          }

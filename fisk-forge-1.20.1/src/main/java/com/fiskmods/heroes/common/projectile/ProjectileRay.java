@@ -41,9 +41,9 @@ public class ProjectileRay {
    }
 
    public static ProjectileRay castTowards(Entity shooter, Vec3 origin, Vec3 target, double speed, double drop, double radius) {
-      ProjectileTarget hitTarget = computeHitTarget(shooter.worldObj, origin, target);
+      ProjectileTarget hitTarget = computeHitTarget(shooter.level, origin, target);
       double distance = origin.distanceTo(hitTarget);
-      double startTime = shooter.worldObj.getTotalWorldTime();
+      double startTime = shooter.level.getGameTime();
       double duration = distance / speed;
       return new ProjectileRay(shooter, origin, hitTarget, startTime, duration, drop, radius);
    }
@@ -54,7 +54,7 @@ public class ProjectileRay {
 
    public static ProjectileRay castFrom(LivingEntity shooter, double maxDistance, double speed, double drop, double radius, float stray) {
       Vec3 origin = Vectors.getPosition(shooter, 1.0F).addVector(0.0, shooter.getEyeHeight(), 0.0);
-      Vec3 target = Vectors.add(origin, Vectors.multiply(getLookVec(shooter, stray), maxDistance));
+      Vec3 target = Vectors.add(origin, Vectors.multiply(getLookAngle(shooter, stray), maxDistance));
       return castTowards(shooter, origin, target, speed, drop, radius);
    }
 
@@ -62,13 +62,13 @@ public class ProjectileRay {
       return castFrom(shooter, maxDistance, speed, 0.0, radius, stray);
    }
 
-   private static Vec3 getLookVec(Entity entity, float stray) {
+   private static Vec3 getLookAngle(Entity entity, float stray) {
       if (stray == 0.0F) {
-         return entity.getLookVec();
+         return entity.getLookAngle();
       }
 
-      float yaw = (float)(entity.rotationYaw + stray * (Math.random() * 2.0 - 1.0));
-      float pitch = (float)(entity.rotationPitch + stray * (Math.random() * 2.0 - 1.0));
+      float yaw = (float)(entity.yRot + stray * (Math.random() * 2.0 - 1.0));
+      float pitch = (float)(entity.xRot + stray * (Math.random() * 2.0 - 1.0));
       return Vectors.fromPitchYaw(pitch, yaw);
    }
 
@@ -163,9 +163,9 @@ public class ProjectileRay {
 
       double t = Mth.clamp_double(p + offset, 0.0, max);
       double d = t / this.duration;
-      double x = origin.xCoord + (this.target.xCoord - origin.xCoord) * d;
-      double y = origin.yCoord + (this.target.yCoord - origin.yCoord) * d;
-      double z = origin.zCoord + (this.target.zCoord - origin.zCoord) * d;
+      double x = origin.x + (this.target.x - origin.x) * d;
+      double y = origin.y + (this.target.y - origin.y) * d;
+      double z = origin.z + (this.target.z - origin.z) * d;
       if (this.drop != 0.0) {
          y -= this.drop * t * t / 2.0;
       }

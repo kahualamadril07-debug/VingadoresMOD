@@ -83,6 +83,6 @@ public class DataVarInterp<T> extends DataVar<T> {
    @Override
    protected void init(ClassType<T> type, ResourceLocation name) {
       super.init(type, name);
-      this.prevData.init(type, new ResourceLocation(name.getResourceDomain(), "prev_" + name.getResourcePath()));
+      this.prevData.init(type, new ResourceLocation(name.getNamespace(), "prev_" + name.getPath()));
    }
 }

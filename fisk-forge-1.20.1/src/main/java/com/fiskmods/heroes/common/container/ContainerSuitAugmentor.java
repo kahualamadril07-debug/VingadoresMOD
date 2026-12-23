@@ -90,7 +90,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
 
    public void onContainerClosed(Player player) {
       super.onContainerClosed(player);
-      if (!this.worldObj.isRemote) {
+      if (!this.level.isClientSide) {
          for (int i = 0; i < this.input.getSizeInventory(); i++) {
             ItemStack stack = this.input.getStackInSlotOnClosing(i);
             if (stack != null) {
@@ -102,8 +102,8 @@ public class ContainerSuitAugmentor extends ContainerBasic {
 
    @Override
    public boolean canInteractWith(Player player) {
-      return this.worldObj.getBlock(this.posX, this.posY, this.posZ) == ModBlocks.suitAugmentor
-         && player.getDistanceSq(this.posX + 0.5, this.posY + 0.5, this.posZ + 0.5) <= 64.0;
+      return this.level.getBlockState(this.posX, this.posY, this.posZ) == ModBlocks.suitAugmentor
+         && player.distanceToSqr(this.posX + 0.5, this.posY + 0.5, this.posZ + 0.5) <= 64.0;
    }
 
    public ItemStack transferStackInSlot(Player player, int slotId) {

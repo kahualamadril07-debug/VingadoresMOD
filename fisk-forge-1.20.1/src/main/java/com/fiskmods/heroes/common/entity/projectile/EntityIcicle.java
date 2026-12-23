@@ -30,10 +30,10 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
       this.damageProfile = profile;
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 200) {
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -45,25 +45,25 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
       return 4.0F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
-         if (!this.worldObj.isRemote) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
+         if (!this.level.isClientSide) {
             if (mop.typeOfHit == MovingObjectType.ENTITY) {
-               this.worldObj.setEntityState(this, (byte)17);
+               this.level.setEntityState(this, (byte)17);
                if (this.rand.nextBoolean()) {
                   mop.entityHit.hurtResistantTime = 0;
                }
@@ -71,11 +71,11 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
                this.damageProfile.apply(mop.entityHit, this.getThrower(), ModDamageSources.causeIcicleDamage(this, this.getThrower()), false);
             }
 
-            this.setDead();
+            this.discard();
          } else if (mop.typeOfHit == MovingObjectType.BLOCK) {
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
             this.handleHealthUpdate((byte)17);
          }
 
@@ -85,18 +85,18 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
 
    public void shatter() {
       this.playSound(SHSounds.ENTITY_ICICLE_IMPACT.toString(), 1.0F, 0.9F + this.rand.nextFloat() * 0.1F);
-      if (!this.worldObj.isRemote) {
-         this.worldObj.setEntityState(this, (byte)17);
-         this.setDead();
+      if (!this.level.isClientSide) {
+         this.level.setEntityState(this, (byte)17);
+         this.discard();
       }
    }
 
    @SideOnly(Side.CLIENT)
    public void handleHealthUpdate(byte b) {
-      if (b == 17 && this.worldObj.isRemote) {
+      if (b == 17 && this.level.isClientSide) {
          for (int i = 0; i < 8; i++) {
             EntityFX fx = new EntityDiggingFX(
-               this.worldObj, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.ice, 0, 0
+               this.level, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.ice, 0, 0
             );
             fx.setRBGColorF(1.0F, 1.0F, 1.0F);
             SHParticlesClient.spawnParticleClient(fx, 16.0);

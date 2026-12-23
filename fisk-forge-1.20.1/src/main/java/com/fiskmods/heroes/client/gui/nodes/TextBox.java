@@ -39,8 +39,8 @@ public class TextBox extends Gui implements FabricatorColors {
    private int disabledColor = 7368816;
    private Consumer<String> changeListener;
 
-   public TextBox(Font fontRendererObj, int x, int y, int w, int h) {
-      this.fontRenderer = fontRendererObj;
+   public TextBox(Font font, int x, int y, int w, int h) {
+      this.fontRenderer = font;
       this.xPosition = x;
       this.yPosition = y;
       this.width = w;
@@ -180,14 +180,14 @@ public class TextBox extends Gui implements FabricatorColors {
          int enabledAlpha = 255;
          if (f1 > 0.0F) {
             int a = Math.max(Math.round(f1 * 127.0F), 3);
-            drawRect(xs, ys, xs + this.width - offset, ys + this.height, 13684944 | a << 24);
+            fill(xs, ys, xs + this.width - offset, ys + this.height, 13684944 | a << 24);
          }
 
          if (f1 < 0.0F) {
             enabledAlpha = Math.max(Math.round(255.0F + f1 * 127.0F), 3);
          }
 
-         drawRect(xs + 1, ys + 1, xs + this.width - offset - 1, ys + this.height - 1, enabledAlpha << 24);
+         fill(xs + 1, ys + 1, xs + this.width - offset - 1, ys + this.height - 1, enabledAlpha << 24);
          SHRenderHelper.startGlScissor(xs + 2, ys + 1, this.width - offset - 4, this.height - 2);
          GL11.glPushMatrix();
          GL11.glTranslatef(-f, 0.0F, 0.0F);
@@ -197,11 +197,11 @@ public class TextBox extends Gui implements FabricatorColors {
          }
 
          if (this.isFocused) {
-            int a = Mth.clamp_int(
+            int a = Mth.clamp(
                127 + Math.round(255.0F * Mth.sin((float)((this.lastTyped + ClientRenderHandler.renderTick) / 10.0F * Math.PI))), 3, 255
             );
             GL11.glTranslatef(SHRenderHelper.interpolate(this.cursorPos, this.prevCursorPos), 0.0F, 0.0F);
-            Gui.drawRect(x, y - 1, x + 1, y + this.fontRenderer.FONT_HEIGHT, 13684944 | a << 24);
+            Gui.fill(x, y - 1, x + 1, y + this.fontRenderer.FONT_HEIGHT, 13684944 | a << 24);
          }
 
          GL11.glPopMatrix();

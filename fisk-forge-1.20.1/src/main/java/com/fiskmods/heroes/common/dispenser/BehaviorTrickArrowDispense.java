@@ -21,7 +21,7 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    }
 
    protected void spawnDispenseParticles(IBlockSource source, Direction facing) {
-      source.getWorld().playAuxSFX(2000, source.getXInt(), source.getYInt(), source.getZInt(), this.func_82488_a(facing));
+      source.getWorld().levelEvent(2000, source.getXInt(), source.getYInt(), source.getZInt(), this.func_82488_a(facing));
    }
 
    private int func_82488_a(Direction facing) {
@@ -44,9 +44,9 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    protected void playDispenseSound(IBlockSource source, ItemStack stack) {
       ArrowType type = ArrowType.getArrowById(stack.getMetadata());
       if (type.canDispense(source, stack)) {
-         source.getWorld().playAuxSFX(1002, source.getXInt(), source.getYInt(), source.getZInt(), 0);
+         source.getWorld().levelEvent(1002, source.getXInt(), source.getYInt(), source.getZInt(), 0);
       } else {
-         source.getWorld().playAuxSFX(1000, source.getXInt(), source.getYInt(), source.getZInt(), 0);
+         source.getWorld().levelEvent(1000, source.getXInt(), source.getYInt(), source.getZInt(), 0);
       }
    }
 }

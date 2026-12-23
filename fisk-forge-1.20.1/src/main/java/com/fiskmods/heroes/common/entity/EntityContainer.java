@@ -21,24 +21,24 @@ public class EntityContainer<T extends Entity> implements IEntityAdditionalSpawn
          return this.entity;
       }
 
-      Entity e = this.parent.worldObj.getEntityByID(this.entityId);
+      Entity e = this.parent.level.getEntityByID(this.entityId);
       return this.type.isInstance(e) ? (this.entity = this.type.cast(e)) : null;
    }
 
    public void set(T value) {
       this.entity = value;
-      this.entityId = value != null ? value.getEntityId() : -1;
+      this.entityId = value != null ? value.getId() : -1;
    }
 
    public void readFromNBT(CompoundTag nbt) {
-      if (this.parent.getEntityId() == nbt.getInteger("ParentId")) {
-         this.entityId = nbt.getInteger("Id");
+      if (this.parent.getId() == nbt.getInt("ParentId")) {
+         this.entityId = nbt.getInt("Id");
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setInteger("Id", this.entityId);
-      nbt.setInteger("ParentId", this.parent.getEntityId());
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putInt("Id", this.entityId);
+      nbt.putInt("ParentId", this.parent.getId());
       return nbt;
    }
 

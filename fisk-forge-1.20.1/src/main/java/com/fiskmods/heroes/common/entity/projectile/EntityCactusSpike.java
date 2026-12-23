@@ -16,19 +16,19 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
 
    public EntityCactusSpike(Level world) {
       super(world);
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
    }
 
    public EntityCactusSpike(Level world, LivingEntity entity, DamageProfile profile) {
       super(world, entity);
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
       this.damageProfile = profile;
    }
 
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.ticksExisted > 200) {
-         this.setDead();
+         this.discard();
       }
    }
 
@@ -40,22 +40,22 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
       return 4.5F;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
-      super.readEntityFromNBT(nbt);
-      if (nbt.hasKey("DamageProfile", 10)) {
-         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompoundTag("DamageProfile"));
+   public void readAdditionalSaveData(CompoundTag nbt) {
+      super.readAdditionalSaveData(nbt);
+      if (nbt.contains("DamageProfile", 10)) {
+         this.damageProfile = DamageProfile.readFromNBT(nbt.getCompound("DamageProfile"));
       }
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
-      super.writeEntityToNBT(nbt);
+   public void addAdditionalSaveData(CompoundTag nbt) {
+      super.addAdditionalSaveData(nbt);
       if (this.damageProfile != null) {
-         nbt.setTag("DamageProfile", this.damageProfile.writeToNBT(new CompoundTag()));
+         nbt.put("DamageProfile", this.damageProfile.save(new CompoundTag()));
       }
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
          Entity entity = mop.entityHit;
          if (entity != null) {
             if (this.rand.nextBoolean()) {
@@ -67,7 +67,7 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
             }
          }
 
-         this.setDead();
+         this.discard();
       }
    }
 

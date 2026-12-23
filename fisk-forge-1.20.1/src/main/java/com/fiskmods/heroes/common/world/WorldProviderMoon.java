@@ -22,13 +22,13 @@ public class WorldProviderMoon extends WorldProvider {
       this.worldChunkMgr = new WorldChunkManagerDim(ModBiomes.MOON);
       this.dimensionId = ModDimensions.MOON_ID;
       this.hasNoSky = false;
-      if (this.worldObj.isRemote) {
+      if (this.level.isClientSide) {
          this.setSkyRenderer(new SkyRendererMoon());
       }
    }
 
    public ChunkSource createChunkGenerator() {
-      return new ChunkProviderMoon(this.worldObj, this.worldObj.getSeed());
+      return new ChunkProviderMoon(this.level, this.level.getSeed());
    }
 
    public static float cycle(long time, float partialTicks) {
@@ -40,8 +40,8 @@ public class WorldProviderMoon extends WorldProvider {
    }
 
    public float getSunBrightnessFactor(float partialTicks) {
-      float angle = 1.0F - this.calculateCelestialAngle(this.worldObj.getWorldTime(), partialTicks);
-      return Mth.clamp_float(1.0F - (Mth.cos((angle + 0.5F) * (float) Math.PI * 2.0F) * 1.5F + 1.0F), 0.0F, 1.0F);
+      float angle = 1.0F - this.calculateCelestialAngle(this.level.getDayTime(), partialTicks);
+      return Mth.clamp(1.0F - (Mth.cos((angle + 0.5F) * (float) Math.PI * 2.0F) * 1.5F + 1.0F), 0.0F, 1.0F);
    }
 
    @SideOnly(Side.CLIENT)
@@ -103,7 +103,7 @@ public class WorldProviderMoon extends WorldProvider {
    }
 
    public boolean canCoordinateBeSpawn(int x, int z) {
-      return this.worldObj.getTopBlock(x, z).getMaterial().blocksMovement();
+      return this.level.getHeightmapPos(x, z).defaultBlockState().blocksMovement();
    }
 
    public int getAverageGroundLevel() {

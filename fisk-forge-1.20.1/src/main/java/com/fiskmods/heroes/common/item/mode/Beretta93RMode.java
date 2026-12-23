@@ -14,12 +14,12 @@ public enum Beretta93RMode {
       this.cooldown = cooldown;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "tooltip.beretta_93r.mode." + this.name().toLowerCase(Locale.ROOT);
    }
 
    @Override
    public String toString() {
-      return this.getUnlocalizedName();
+      return this.getDescriptionId();
    }
 }

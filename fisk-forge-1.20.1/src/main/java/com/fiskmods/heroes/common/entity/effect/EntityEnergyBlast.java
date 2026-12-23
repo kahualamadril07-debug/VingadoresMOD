@@ -23,9 +23,9 @@ public class EntityEnergyBlast extends AbstractEntityCastEffect {
       return this.clientOffsets[isFirstPerson ? 0 : 1].computeIfAbsent(p, func);
    }
 
-   public void onUpdate() {
+   public void tick() {
       if (this.ticksExisted > 3) {
-         this.setDead();
+         this.discard();
       }
    }
 }

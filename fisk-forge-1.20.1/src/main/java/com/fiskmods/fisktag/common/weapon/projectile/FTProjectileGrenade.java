@@ -21,13 +21,13 @@ public class FTProjectileGrenade implements FTProjectile {
 
    @Override
    public void shoot(LivingEntity entity, FiskTagWeapon weapon, ProjectileEntry e, Vec3 src, Vec3 dir, float charge) {
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          EntityGrenade grenade = new EntityGrenade(
-            entity.worldObj, entity, weapon.damageProfile, this.isInstant, this.affectsUser, this.fuseTime, this.radius
+            entity.level, entity, weapon.damageProfile, this.isInstant, this.affectsUser, this.fuseTime, this.radius
          );
-         grenade.setThrowableHeading(dir.xCoord, dir.yCoord, dir.zCoord, this.speed, 0.0F);
+         grenade.setThrowableHeading(dir.x, dir.y, dir.z, this.speed, 0.0F);
          grenade.tempServerData = weapon;
-         entity.worldObj.spawnEntityInWorld(grenade);
+         entity.level.addFreshEntity(grenade);
       }
    }
 

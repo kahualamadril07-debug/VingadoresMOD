@@ -38,8 +38,8 @@ public class JSNBT {
    @Accessor.ParamNames("key")
    @Accessor.ParamDescs("The key of the sub-tag")
    @Accessor.Desc("Checks if this NBT tag contains a sub-tag with the specified key.")
-   public boolean hasKey(String key) {
-      return this.tag.hasKey(key);
+   public boolean contains(String key) {
+      return this.tag.contains(key);
    }
 
    @Accessor.ParamNames("key")
@@ -59,8 +59,8 @@ public class JSNBT {
    @Accessor.ParamNames("key")
    @Accessor.ParamDescs("The key of the sub-tag")
    @Accessor.Desc("Gets the (Integer) value of the sub-tag with the specified key, or 0 if no such key is stored.")
-   public int getInteger(String key) {
-      return this.tag.getInteger(key);
+   public int getInt(String key) {
+      return this.tag.getInt(key);
    }
 
    @Accessor.ParamNames("key")
@@ -115,19 +115,19 @@ public class JSNBT {
    @Accessor.ParamNames("key")
    @Accessor.ParamDescs("The key of the sub-tag")
    @Accessor.Desc("Gets the (JSNBT) value of the sub-tag with the specified key, or a new empty NBT tag if no such key is stored.")
-   public JSNBT getCompoundTag(String key) {
-      return wrap(this.tag.getCompoundTag(key));
+   public JSNBT getCompound(String key) {
+      return wrap(this.tag.getCompound(key));
    }
 
-   private JSNBTList getTagList(String key, int type) {
-      return JSNBTList.wrap(this.tag.getTagList(key, type));
+   private JSNBTList getList(String key, int type) {
+      return JSNBTList.wrap(this.tag.getList(key, type));
    }
 
    @Accessor.ParamNames("key")
    @Accessor.ParamDescs("The key of the sub-tag")
    @Accessor.Desc("Gets the (JSNBTList) value of the sub-tag with the specified key, or a new empty NBT list if no such key is stored.")
-   public JSNBTList getTagList(String key) {
-      return this.getTagList(key, 10);
+   public JSNBTList getList(String key) {
+      return this.getList(key, 10);
    }
 
    @Accessor.ParamNames("key")
@@ -136,7 +136,7 @@ public class JSNBT {
       "Gets the (JSNBTList) value of the sub-tag with the specified key, or a new empty NBT list if no such key is stored. Validates that the tag type stored within is String."
    )
    public JSNBTList getStringList(String key) {
-      return this.getTagList(key, 8);
+      return this.getList(key, 8);
    }
 
    @Accessor.ParamNames("key")
@@ -145,7 +145,7 @@ public class JSNBT {
       "Gets the (JSNBTList) value of the sub-tag with the specified key, or a new empty NBT list if no such key is stored. Validates that the tag type stored within is Array (Integer)."
    )
    public JSNBTList getIntArrayList(String key) {
-      return this.getTagList(key, 11);
+      return this.getList(key, 11);
    }
 
    @Accessor.ParamNames("key")
@@ -154,7 +154,7 @@ public class JSNBT {
       "Gets the (JSNBTList) value of the sub-tag with the specified key, or a new empty NBT list if no such key is stored. Validates that the tag type stored within is Double."
    )
    public JSNBTList getDoubleList(String key) {
-      return this.getTagList(key, 6);
+      return this.getList(key, 6);
    }
 
    @Accessor.ParamNames("key")
@@ -163,7 +163,7 @@ public class JSNBT {
       "Gets the (JSNBTList) value of the sub-tag with the specified key, or a new empty NBT list if no such key is stored. Validates that the tag type stored within is Float."
    )
    public JSNBTList getFloatList(String key) {
-      return this.getTagList(key, 5);
+      return this.getList(key, 5);
    }
 
    @Override

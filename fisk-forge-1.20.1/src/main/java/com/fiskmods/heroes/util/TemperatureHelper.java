@@ -16,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 
 public class TemperatureHelper {
    public static final float DEFAULT_BODY_TEMPERATURE = 36.0F;
@@ -26,15 +26,15 @@ public class TemperatureHelper {
 
    public static float getCurrentBiomeTemperature(LivingEntity entity) {
       return getCurrentBiomeTemperature(
-         entity.worldObj,
-         Mth.floor_double(entity.posX),
-         Mth.floor_double(entity.boundingBox.minY),
-         Mth.floor_double(entity.posZ)
+         entity.level,
+         Mth.floor(entity.posX),
+         Mth.floor(entity.boundingBox.minY),
+         Mth.floor(entity.posZ)
       );
    }
 
    public static float getCurrentBiomeTemperature(Level world, int x, int y, int z) {
-      Biome biome = world.getBiomeGenForCoords(x, z);
+      Biome biome = world.getBiome(x, z);
       float f = biome.getFloatTemperature(x, y, z);
       return f * 70.0F / 2.0F - 10.0F;
    }
@@ -54,7 +54,7 @@ public class TemperatureHelper {
             amount *= -1;
          }
 
-         return Mth.clamp_int(amount, -7, 7);
+         return Mth.clamp(amount, -7, 7);
       } else {
          return 0;
       }
@@ -96,7 +96,7 @@ public class TemperatureHelper {
 
    public static void setTemperature(LivingEntity entity, float temperature) {
       if (getTemperature(entity) != temperature) {
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             SHNetworkManager.wrapper.sendToDimension(new MessageSetTemperature(entity, temperature), entity.dimension);
          }
 

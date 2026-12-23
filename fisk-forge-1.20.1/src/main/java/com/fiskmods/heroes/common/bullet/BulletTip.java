@@ -119,27 +119,27 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
    }
 
    public void handleBlockCollision(SimulatedProjectile projectile, Level world, ProjectileTarget target, Vec3 direction) {
-      Block block = world.getBlock(target.blockPos.x, target.blockPos.y, target.blockPos.z);
+      Block block = world.getBlockState(target.blockPos.x, target.blockPos.y, target.blockPos.z);
       boolean flag = false;
       if ((
-            block.getMaterial() == Material.glass
-               || block.getMaterial() == Material.ice
-               || block.getMaterial() == Material.packedIce
+            block.defaultBlockState() == Material.glass
+               || block.defaultBlockState() == Material.ice
+               || block.defaultBlockState() == Material.packedIce
          )
          && GriefRules.BULLET.get()) {
-         float hardness = block.getBlockHardness(world, target.blockPos.x, target.blockPos.y, target.blockPos.z);
+         float hardness = block.defaultDestroyTime(world, target.blockPos.x, target.blockPos.y, target.blockPos.z);
          if (hardness >= 0.0F) {
             if (block instanceof IronBarsBlock) {
                hardness /= 4.0F;
             }
 
-            if (block.getMaterial() == Material.ice) {
+            if (block.defaultBlockState() == Material.ice) {
                hardness *= 0.75F;
             }
 
             float threshold = 0.1F;
             if (hardness < threshold || 2.0F * threshold / (hardness + threshold) >= world.rand.nextFloat()) {
-               flag = world.breakBlock(target.blockPos.x, target.blockPos.y, target.blockPos.z, true);
+               flag = world.onRemove(target.blockPos.x, target.blockPos.y, target.blockPos.z, true);
             }
          }
       }
@@ -165,12 +165,12 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
       boolean flag = profile.apply(entity, shooter, ModDamageSources.causeBulletDamage(projectile, shooter), damageFunc, false);
 
       for (BulletModifier modifier : this.modifiers) {
-         modifier.onImpact(entity.worldObj, projectile.ray.getShooter(), entity, hitVec, direction, null, sideHit, flag);
+         modifier.onImpact(entity.level, projectile.ray.getShooter(), entity, hitVec, direction, null, sideHit, flag);
       }
 
       if (!flag) {
-         SFXBulletImpact.executeEntity(entity.worldObj, hitVec, direction);
-         entity.worldObj.playSoundAtEntity(entity, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - entity.worldObj.rand.nextFloat() * 0.3F);
+         SFXBulletImpact.executeEntity(entity.level, hitVec, direction);
+         entity.level.playSound(entity, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - entity.level.rand.nextFloat() * 0.3F);
       }
 
       return flag;

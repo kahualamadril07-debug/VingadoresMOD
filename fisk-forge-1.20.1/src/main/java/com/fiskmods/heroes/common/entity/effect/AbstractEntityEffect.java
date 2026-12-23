@@ -14,7 +14,7 @@ public abstract class AbstractEntityEffect extends Entity implements IEntityAddi
       this.renderDistanceWeight = 64.0;
       this.ignoreFrustumCheck = true;
       this.preventEntitySpawning = false;
-      this.setSize(0.1F, 0.1F);
+      this.refreshDimensions(0.1F, 0.1F);
    }
 
    @SideOnly(Side.CLIENT)
@@ -30,12 +30,12 @@ public abstract class AbstractEntityEffect extends Entity implements IEntityAddi
       return false;
    }
 
-   public void readEntityFromNBT(CompoundTag nbt) {
+   public void readAdditionalSaveData(CompoundTag nbt) {
    }
 
-   public void writeEntityToNBT(CompoundTag nbt) {
+   public void addAdditionalSaveData(CompoundTag nbt) {
    }
 
-   protected void entityInit() {
+   protected void defineSynchedData() {
    }
 }

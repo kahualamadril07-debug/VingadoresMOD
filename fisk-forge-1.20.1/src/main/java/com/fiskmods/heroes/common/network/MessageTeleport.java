@@ -29,7 +29,7 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
    }
 
    public MessageTeleport(LivingEntity entity, DimensionalCoords coords) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.dest = coords;
    }
 
@@ -74,17 +74,17 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
       float scale = Vars.SCALE.get(user);
 
       for (int i = 0; i < pitch; i++) {
-         offset.rotateAroundX((float)Math.toRadians(180.0F / pitch));
+         offset.xRot((float)Math.toRadians(180.0F / pitch));
          Vec3 off = Vectors.copy(offset);
 
          for (int j = 0; j < yaw; j++) {
-            off.rotateAroundY((float)Math.toRadians(360.0F / yaw));
+            off.yRot((float)Math.toRadians(360.0F / yaw));
             Vec3 v = Vec3.createVectorHelper(
-               off.xCoord * user.width, off.yCoord * user.height / 2.0, off.zCoord * user.width
+               off.x * user.width, off.y * user.height / 2.0, off.z * user.width
             );
             Minecraft.getMinecraft()
                .effectRenderer
-               .addEffect(new EntitySHBreachFX(user.worldObj, pos, color, v.xCoord, v.yCoord, v.zCoord, scale));
+               .addEffect(new EntitySHBreachFX(user.level, pos, color, v.x, v.y, v.z, scale));
          }
       }
    }

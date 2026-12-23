@@ -21,12 +21,12 @@ public class ModifierShadowDome extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = Vars.LIGHTSOUT.get(entity);
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             int id = Vars.LIGHTSOUT_ID.get(entity);
-            if (id > -1 && !(entity.worldObj.getEntityByID(id) instanceof EntityShadowDome)) {
+            if (id > -1 && !(entity.level.getEntityByID(id) instanceof EntityShadowDome)) {
                Vars.LIGHTSOUT_ID.set(entity, -1).sync();
             }
          } else {
@@ -47,9 +47,9 @@ public class ModifierShadowDome extends Modifier {
                      Vec3 vec3 = Vectors.interpolateD(dest, src, p);
                      SHParticleType.SHADOW_SMOKE
                         .spawn(
-                           vec3.xCoord + (Math.random() - 0.5) * s,
-                           vec3.yCoord + (Math.random() - 0.5) * s,
-                           vec3.zCoord + (Math.random() - 0.5) * s,
+                           vec3.x + (Math.random() - 0.5) * s,
+                           vec3.y + (Math.random() - 0.5) * s,
+                           vec3.z + (Math.random() - 0.5) * s,
                            0.0,
                            0.1F,
                            0.0
@@ -63,11 +63,11 @@ public class ModifierShadowDome extends Modifier {
          if (!flag || Vars.LIGHTSOUT_TIMER.get(entity) >= 1.0F) {
             Vars.LIGHTSOUT_TIMER.set(entity, 0.0F);
             Vars.LIGHTSOUT_TIMER.getPrevData().set(entity, 0.0F);
-            if (flag && !entity.worldObj.isRemote) {
-               EntityShadowDome dome = new EntityShadowDome(entity.worldObj, entity, entry);
-               Vars.LIGHTSOUT_ID.set(entity, dome.getEntityId()).sync();
+            if (flag && !entity.level.isClientSide) {
+               EntityShadowDome dome = new EntityShadowDome(entity.level, entity, entry);
+               Vars.LIGHTSOUT_ID.set(entity, dome.getId()).sync();
                Vars.LIGHTSOUT.set(entity, false).sync();
-               entity.worldObj.spawnEntityInWorld(dome);
+               entity.level.addFreshEntity(dome);
             }
          }
       }

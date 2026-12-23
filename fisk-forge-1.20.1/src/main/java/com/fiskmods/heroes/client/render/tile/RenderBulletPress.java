@@ -32,8 +32,8 @@ public class RenderBulletPress extends TileEntitySpecialRenderer {
       MODEL.render(f, 0.0625F);
       if (tile.getWorld() != null) {
          int progress = SHClientUtils.getBlockDestroyProgress(
-            t -> t.apply(tile.xCoord, tile.yCoord, tile.zCoord)
-               .or(t.apply(tile.xCoord, tile.yCoord + 1, tile.zCoord))
+            t -> t.apply(tile.x, tile.y, tile.z)
+               .or(t.apply(tile.x, tile.y + 1, tile.z))
          );
          if (progress >= 0) {
             OpenGlHelper.glBlendFunc(774, 768, 1, 0);

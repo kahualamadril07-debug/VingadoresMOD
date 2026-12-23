@@ -13,7 +13,7 @@ public class DataVarBarrelRoll extends DataVarInterp<Float> {
    }
 
    private void onValueChanged(Entity entity, Float prev, Float value) {
-      if (entity.worldObj.isRemote && prev == 0.0F && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && prev == 0.0F && entity instanceof LivingEntity) {
          SHHelper.dispatchSound((LivingEntity)entity, SoundTrigger.ROLL, Modifier.CONTROLLED_FLIGHT);
       }
    }

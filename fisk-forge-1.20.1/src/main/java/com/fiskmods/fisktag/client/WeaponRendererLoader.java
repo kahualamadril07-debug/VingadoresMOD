@@ -20,14 +20,14 @@ public class WeaponRendererLoader {
    public WeaponRendererLoader() {
    }
 
-   public static void load(IResourceManager manager) {
+   public static void load(ResourceManager manager) {
       WeaponRenderer.REGISTRY.clear();
       ProgressBar bar = ProgressManager.push("Loading FiskTag Weapon models", FiskTagWeaponRegistry.size() + 1, true);
       bar.step("Default Model");
 
       for (FiskTagWeapon weapon : FiskTagWeaponRegistry.weapons()) {
          String name = weapon.getName();
-         Thread loader = new Thread(() -> loadWeaponRenderer(manager, new ResourceLocation(name).getResourceDomain(), name), "FiskTag Weapon Model Loader");
+         Thread loader = new Thread(() -> loadWeaponRenderer(manager, new ResourceLocation(name).getNamespace(), name), "FiskTag Weapon Model Loader");
          loader.setDaemon(true);
          bar.step(name);
          loader.start();
@@ -50,7 +50,7 @@ public class WeaponRendererLoader {
       ProgressManager.pop(bar);
    }
 
-   public static void loadTextures(IResourceManager manager) {
+   public static void loadTextures(ResourceManager manager) {
       ProgressBar bar = ProgressManager.push("Loading FiskTag Weapon textures", WeaponRenderer.REGISTRY.size(), true);
 
       for (Entry<String, WeaponRenderer> e : new HashSet<>(WeaponRenderer.REGISTRY.entrySet())) {
@@ -68,7 +68,7 @@ public class WeaponRendererLoader {
       ProgressManager.pop(bar);
    }
 
-   public static boolean loadWeaponRenderer(IResourceManager manager, String domain, String name) {
+   public static boolean loadWeaponRenderer(ResourceManager manager, String domain, String name) {
       try {
          JSWeaponRenderer js = JSWeaponRenderer.READER.read(manager, new ResourceLocation(name), name);
          WeaponRenderer.register(name, new WeaponRenderer(domain, js));

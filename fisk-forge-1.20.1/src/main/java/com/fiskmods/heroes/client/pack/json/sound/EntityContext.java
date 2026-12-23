@@ -25,7 +25,7 @@ public class EntityContext implements IDispatchContext {
 
    @Override
    public void serializeContext(ByteBuf buf) {
-      buf.writeInt(this.entity.getEntityId());
+      buf.writeInt(this.entity.getId());
    }
 
    public static Function<Level, ?> fromBytes(ByteBuf buf) {

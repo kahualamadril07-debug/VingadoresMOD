@@ -57,9 +57,9 @@ public interface HeroPackDomainFilter {
 
          @Override
          public void log(IHeroPackObjectLoader loader, ResourceLocation id) {
-            HeroPackEngine.getNavigator().push(id.toString());
+            HeroPackEngine.getNavigation().push(id.toString());
             HeroPackEngine.warnWithPath("Ignored cross-domain registration by {}: {}", domain, id);
-            HeroPackEngine.getNavigator().back();
+            HeroPackEngine.getNavigation().back();
          }
       };
    }

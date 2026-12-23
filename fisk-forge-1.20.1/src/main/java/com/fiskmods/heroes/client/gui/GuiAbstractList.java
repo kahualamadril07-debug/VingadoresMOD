@@ -114,7 +114,7 @@ public abstract class GuiAbstractList<T> extends GuiScrollingList {
    }
 
    protected void drawGradientBackground() {
-      this.drawGradientRect(this.left, this.top, this.right, this.bottom, -1072689136, -804253680);
+      this.renderGradientBackground(this.left, this.top, this.right, this.bottom, -1072689136, -804253680);
    }
 
    protected void drawDirtBackground(float scroll) {
@@ -133,7 +133,7 @@ public abstract class GuiAbstractList<T> extends GuiScrollingList {
       tessellator.draw();
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       SHRenderHelper.startGlScissor(this.left, this.top, this.listWidth, this.bottom - this.top);
       this.drawBackground();
       this.mouseX = mouseX;

@@ -32,13 +32,13 @@ public enum WinCondition {
       this(name, func, ScoreFormat.of(String::valueOf));
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "fisktag.ingame.score." + this.name;
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return I18n.format(this.getUnlocalizedName(), new Object[0]);
+      return I18n.format(this.getDescriptionId(), new Object[0]);
    }
 
    public int eval(Player player, ServerFiskTagMatch match) {

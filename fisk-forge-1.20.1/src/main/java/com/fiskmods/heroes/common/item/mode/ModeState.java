@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.function.BiPredicate;
@@ -65,7 +65,7 @@ public class ModeState<T extends Enum<T>> {
    }
 
    public int clamp(int index) {
-      return Mth.clamp_int(index, 0, this.values.length - 1);
+      return Mth.clamp(index, 0, this.values.length - 1);
    }
 
    public int getIndex(ItemStack stack) {
@@ -86,7 +86,7 @@ public class ModeState<T extends Enum<T>> {
       }
 
       int var3;
-      stack.getTagCompound().setByte("Mode", (byte)(var3 = this.clamp(index)));
+      stack.getTagCompound().putByte("Mode", (byte)(var3 = this.clamp(index)));
       return var3;
    }
 
@@ -98,7 +98,7 @@ public class ModeState<T extends Enum<T>> {
       Hero hero;
       return stack != null
          && stack.getItem() == item
-         && player.isSneaking()
+         && player.isShiftKeyDown()
          && !Vars.AIMING.get(player)
          && Vars.RECOIL.get(player) == 0.0F
          && (hero = HeroTracker.get(player)) != null

@@ -102,7 +102,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
       HeroIteration iter = get(stack);
       if (iter != null) {
          String s = iter.getArmorOverride(this.armorType);
-         return !StringUtils.isNullOrEmpty(s) ? s : this.registry.getOrDefault(Hero.getNameForHero(iter.hero), "Unknown");
+         return !StringUtil.isNullOrEmpty(s) ? s : this.registry.getOrDefault(Hero.getNameForHero(iter.hero), "Unknown");
       } else {
          return "Unknown";
       }
@@ -166,7 +166,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    }
 
    public void damageArmor(LivingEntity entity, ItemStack stack, DamageSource source, int damage, int slot) {
-      if (!entity.worldObj.isRemote && SHHelper.canArmorBlock(entity, source)) {
+      if (!entity.level.isClientSide && SHHelper.canArmorBlock(entity, source)) {
          HeroIteration iter = get(stack, entity);
          AttributeWrapper wrapper;
          if (iter != null
@@ -194,7 +194,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    public void addInformation(ItemStack stack, Player player, List list, boolean advanced) {
       HeroIteration iter = get(stack);
       if (iter != null) {
-         PackReference pack = HeroPackLoader.INSTANCE.getPack(iter.getRegistryName().getResourceDomain());
+         PackReference pack = HeroPackLoader.INSTANCE.getPack(iter.getRegistryName().getNamespace());
          String s = iter.hero.getLocalizedName();
          int i = s.indexOf("/");
          if (i != -1) {
@@ -222,7 +222,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
             }
 
-            if (stack.isItemEnchanted()) {
+            if (stack.isEnchanted()) {
                list.add("");
             }
          } else if (isCore) {
@@ -232,7 +232,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
 
                for (ItemStack weapon : weapons) {
                   if (weapon != null) {
-                     list.add(EnumChatFormatting.DARK_GREEN + StringUtils.stripControlCodes(weapon.getDisplayName()));
+                     list.add(EnumChatFormatting.DARK_GREEN + StringUtil.stripControlCodes(weapon.getHoverName()));
                   }
                }
             }
@@ -322,7 +322,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                   }
                }
 
-               if (stack.isItemEnchanted()) {
+               if (stack.isEnchanted()) {
                   list.add("");
                }
             } else {
@@ -372,7 +372,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
 
    @Override
    public String getPageLink(ItemStack stack) {
-      return get(stack).hero.getUnlocalizedName();
+      return get(stack).hero.getDescriptionId();
    }
 
    @SideOnly(Side.CLIENT)
@@ -383,15 +383,15 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
       model.renderer = renderer;
       renderer.setupRenderLayers(model, slot);
       if (entity != null) {
-         ItemStack heldItem = entity.getHeldItem();
-         model.isSneak = entity.isSneaking();
+         ItemStack heldItem = entity.getMainHandItem();
+         model.isSneak = entity.isShiftKeyDown();
          model.isRiding = entity.isRiding();
-         model.isChild = entity.isChild();
+         model.isBaby = entity.isBaby();
          model.heldItemRight = heldItem != null ? 1 : 0;
          model.heldItemLeft = IDualItem.test(heldItem) ? 1 : 0;
          if (entity instanceof Player) {
             Player player = (Player)entity;
-            boolean usingItem = heldItem != null && player.getItemInUseDuration() > 0;
+            boolean usingItem = heldItem != null && player.getUseItemRemainingTicks() > 0;
             model.aimedBow = usingItem && heldItem.getItemUseAction() == UseAnim.bow;
             model.heldItemRight = usingItem && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemRight;
             model.heldItemLeft = usingItem && IDualItem.test(heldItem) && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemLeft;
@@ -399,7 +399,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                ItemStack offhand = ((InventoryPlayerBattle)player.inventory).getCurrentOffhandWeapon();
                if (offhand != null) {
                   model.heldItemLeft = 1;
-                  if (player.getItemInUseCount() > 0 && player.getItemInUse() == offhand) {
+                  if (player.getItemInUseCount() > 0 && player.getUseItem() == offhand) {
                      UseAnim action = offhand.getItemUseAction();
                      if (action == UseAnim.block) {
                         model.heldItemLeft = 3;
@@ -407,7 +407,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                         model.aimedBow = true;
                      }
 
-                     heldItem = player.inventory.getCurrentItem();
+                     heldItem = player.inventory.getMainHandItem();
                      model.heldItemRight = heldItem != null ? 1 : 0;
                   } else if (((IBattlePlayer)player).isBlockingWithShield()) {
                      model.heldItemLeft = 3;
@@ -454,7 +454,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                String s = renderer.getItemIcons()[this.armorType];
                if (s != null) {
                   ResourceLocation name = iter.getRegistryName();
-                  this.icons.put(iter.getName(), iconRegister.registerIcon(name.getResourceDomain() + ":" + String.format(s, name.getResourcePath())));
+                  this.icons.put(iter.getName(), iconRegister.registerIcon(name.getNamespace() + ":" + String.format(s, name.getPath())));
                }
             }
          }
@@ -479,14 +479,14 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
 
    public static HeroIteration get(ItemStack stack) {
       return !stack.hasTagCompound() ? null : HeroPackLoader.loaded().get(() -> {
-         if (stack.getTagCompound().hasKey("Temp", 99)) {
-            String s = HeroIteration.getName(stack.getTagCompound().getInteger("Temp"));
+         if (stack.getTagCompound().contains("Temp", 99)) {
+            String s = HeroIteration.getName(stack.getTagCompound().getInt("Temp"));
             stack.getTagCompound().removeTag("Temp");
-            if (!StringUtils.isNullOrEmpty(s)) {
-               stack.getTagCompound().setString("HeroType", s);
+            if (!StringUtil.isNullOrEmpty(s)) {
+               stack.getTagCompound().putString("HeroType", s);
                return HeroIteration.lookup(s);
             }
-         } else if (stack.getTagCompound().hasKey("HeroType", 8)) {
+         } else if (stack.getTagCompound().contains("HeroType", 8)) {
             return HeroIteration.lookup(stack.getTagCompound().getString("HeroType"));
          }
 
@@ -496,7 +496,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
 
    public static HeroIteration get(ItemStack stack, Entity entity) {
       HeroIteration iter = get(stack);
-      if (entity.worldObj.isRemote && DisplayEntity.isInanimate(entity)) {
+      if (entity.level.isClientSide && DisplayEntity.isInanimate(entity)) {
          return iter;
       } else if (iter != null && isSurvival(stack) && entity instanceof Player) {
          return FabricatorData.get((Player)entity).isUnlocked(iter.hero) ? iter : null;
@@ -511,17 +511,17 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
       }
 
       if (creative) {
-         stack.getTagCompound().setInteger("Temp", HeroIteration.indexOf(iter.getName()));
+         stack.getTagCompound().putInt("Temp", HeroIteration.indexOf(iter.getName()));
       } else {
-         stack.getTagCompound().setString("HeroType", iter.getName());
+         stack.getTagCompound().putString("HeroType", iter.getName());
       }
 
       return stack;
    }
 
    public static AugmentContainer getUpgrades(ItemStack stack) {
-      return stack != null && stack.hasTagCompound() && stack.getTagCompound().hasKey("Upgrades", 3)
-         ? new AugmentContainer(stack.getTagCompound().getInteger("Upgrades"))
+      return stack != null && stack.hasTagCompound() && stack.getTagCompound().contains("Upgrades", 3)
+         ? new AugmentContainer(stack.getTagCompound().getInt("Upgrades"))
          : AugmentContainer.EMPTY;
    }
 
@@ -530,7 +530,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setInteger("Upgrades", upgrades.hashCode());
+      stack.getTagCompound().putInt("Upgrades", upgrades.hashCode());
       return stack;
    }
 
@@ -538,21 +538,21 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
       HeroIteration iter;
       if (stack != null && (iter = get(stack)) != null) {
          if (stack.hasTagCompound()) {
-            if (stack.getTagCompound().hasKey("Equipment", 10)) {
+            if (stack.getTagCompound().contains("Equipment", 10)) {
                ItemStack[] weapons = new ItemStack[iter.hero.getWeaponStacks().size()];
-               weapons[0] = ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompoundTag("Equipment"));
+               weapons[0] = ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompound("Equipment"));
                return weapons;
             }
 
-            if (stack.getTagCompound().hasKey("Equipment", 9)) {
-               ListTag list = stack.getTagCompound().getTagList("Equipment", 10);
+            if (stack.getTagCompound().contains("Equipment", 9)) {
+               ListTag list = stack.getTagCompound().getList("Equipment", 10);
                ItemStack[] weapons = new ItemStack[iter.hero.getWeaponStacks().size()];
 
-               for (int i = 0; i < list.tagCount(); i++) {
+               for (int i = 0; i < list.size(); i++) {
                   CompoundTag tag = list.getCompoundTagAt(i);
                   int index = tag.getByte("Index") & 255;
                   if (index >= 0 && index < weapons.length) {
-                     weapons[index] = ItemStack.loadItemStackFromNBT(tag.getCompoundTag("Item"));
+                     weapons[index] = ItemStack.loadItemStackFromNBT(tag.getCompound("Item"));
                   }
                }
 
@@ -578,14 +578,14 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
          for (int i = 0; i < weapons.length; i++) {
             if (weapons[i] != null) {
                CompoundTag tag = new CompoundTag();
-               tag.setByte("Index", (byte)i);
-               tag.setTag("Item", weapons[i].writeToNBT(new CompoundTag()));
-               list.appendTag(tag);
+               tag.putByte("Index", (byte)i);
+               tag.put("Item", weapons[i].save(new CompoundTag()));
+               list.add(tag);
             }
          }
       }
 
-      stack.getTagCompound().setTag("Equipment", list);
+      stack.getTagCompound().put("Equipment", list);
       return stack;
    }
 
@@ -598,7 +598,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
          stack.setTagCompound(new CompoundTag());
       }
 
-      stack.getTagCompound().setBoolean("NeedsUnlock", survival);
+      stack.getTagCompound().putBoolean("NeedsUnlock", survival);
       return stack;
    }
 }

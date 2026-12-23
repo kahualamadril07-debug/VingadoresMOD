@@ -13,9 +13,9 @@ public class DefaultArrowData implements IArrowData {
    public DefaultArrowData(ArrowType type, EntityTrickArrow arrow) {
       this.arrowType = type;
       if (arrow != null) {
-         this.arrowEntity = type.newInstance(arrow.worldObj, arrow.posX, arrow.posY, arrow.posZ);
+         this.arrowEntity = type.newInstance(arrow.level, arrow.posX, arrow.posY, arrow.posZ);
          if (this.arrowEntity != null) {
-            this.arrowEntity.setEntityId(arrow.getEntityId());
+            this.arrowEntity.setEntityId(arrow.getId());
             this.arrowEntity.setArrowItem(arrow.getArrowItem());
             this.arrowEntity.setArrowId(arrow.getArrowId());
             this.arrowEntity.setHero(arrow.getHero());
@@ -41,7 +41,7 @@ public class DefaultArrowData implements IArrowData {
    }
 
    @Override
-   public void writeToNBT(CompoundTag nbt) {
+   public void save(CompoundTag nbt) {
    }
 
    @Override

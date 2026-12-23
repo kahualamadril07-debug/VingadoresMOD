@@ -28,24 +28,24 @@ public class ModifierWebSwinging extends Modifier {
    }
 
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
-      Entity e = player.worldObj.getEntityByID(Vars.WEB_ROPE_ID.get(player));
+      Entity e = player.level.getEntityByID(Vars.WEB_ROPE_ID.get(player));
       if (e instanceof EntityWebRope && ((EntityWebRope)e).rappel(scroll)) {
-         SHNetworkManager.wrapper.sendToServer(new MessageWebRappel(e.getEntityId(), scroll));
+         SHNetworkManager.wrapper.sendToServer(new MessageWebRappel(e.getId(), scroll));
       }
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          int id = Vars.WEB_ROPE_ID.get(entity);
          boolean attached = false;
          boolean swinging = false;
          boolean rappelling = false;
          Entity e;
-         if (!entity.onGround && id > -1 && (e = entity.worldObj.getEntityByID(id)) instanceof EntityWebRope) {
+         if (!entity.onGround && id > -1 && (e = entity.level.getEntityByID(id)) instanceof EntityWebRope) {
             EntityWebRope rope = (EntityWebRope)e;
             attached = !rope.isDisconnected() && rope.hookedEntity == null;
-            if ((swinging = attached && rope.inGround && !rope.isPullWeb) && entity.isSneaking()) {
+            if ((swinging = attached && rope.inGround && !rope.isPullWeb) && entity.isShiftKeyDown()) {
                rappelling = Vars.WEB_RAPPEL_TIMER.get(entity) > 0.0F || rope.getShooterVelocity() < 0.05;
             }
          }
@@ -58,7 +58,7 @@ public class ModifierWebSwinging extends Modifier {
 
          SHHelper.incr(Vars.WEB_SWINGING_TIMER, entity, 6.0F, swinging);
          SHHelper.incr(Vars.WEB_RAPPEL_TIMER, entity, 8.0F, rappelling);
-         if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+         if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
             Vars.WEB_SWINGING.set(entity, hero.isKeyPressed(entity, "WEB_SWINGING")).sync();
          }
       }

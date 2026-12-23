@@ -89,7 +89,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
       this.discovery.start();
    }
 
-   public void initGui() {
+   public void init() {
       this.buttonList
          .add(
             new GuiButton(2, this.width / 2 - 154, this.height - 48, 150, 20, I18n.format("gui.heropacks.folder.open", new Object[0]))
@@ -108,7 +108,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
       }
    }
 
-   public void updateScreen() {
+   public void tick() {
       this.marketplaceButton.enabled = this.marketplace != null && this.marketplaceException == null;
       this.doneButton.enabled = this.selectedDomains.getDuplicates().isEmpty();
    }
@@ -195,11 +195,11 @@ public class GuiScreenHeroPacks extends GuiScreen {
          int i = HeroPackEngine.INSTANCE.reloadClient(HeroPackEngine.ResourceReloadScope.ALL, false);
          if (mc.thePlayer != null) {
             if (HeroPackEngine.getWarnings().isEmpty()) {
-               mc.thePlayer.addChatMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success", new Object[]{i}));
+               mc.thePlayer.sendSystemMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success", new Object[]{i}));
             } else {
                mc.thePlayer
-                  .addChatMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success.error", new Object[]{i, HeroPackEngine.getWarnings().size()}));
-               HeroPackEngine.logWarnings(mc.thePlayer::addChatMessage, false, false);
+                  .sendSystemMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success.error", new Object[]{i, HeroPackEngine.getWarnings().size()}));
+               HeroPackEngine.logWarnings(mc.thePlayer::sendSystemMessage, false, false);
             }
          } else if (!HeroPackEngine.getWarnings().isEmpty()) {
             IChatComponent line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error.startup", new Object[]{HeroPackEngine.getWarnings().size()});
@@ -209,17 +209,17 @@ public class GuiScreenHeroPacks extends GuiScreen {
             ClientEventHandler.INSTANCE.addMessage(line2);
          }
       } catch (HeroPackException e) {
-         e.logError(mc.thePlayer != null ? mc.thePlayer::addChatMessage : ClientEventHandler.INSTANCE::addMessage);
+         e.logError(mc.thePlayer != null ? mc.thePlayer::sendSystemMessage : ClientEventHandler.INSTANCE::addMessage);
          e.printStackTrace();
          mc.displayGuiScreen(parent);
       }
    }
 
-   protected void keyTyped(char c, int key) {
-      super.keyTyped(c, key);
+   protected void keyPressed(char c, int key) {
+      super.keyPressed(c, key);
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       if (this.exitState == GuiScreenHeroPacks.ExitState.EXIT) {
          EXECUTOR.submit(this::reset);
       } else {
@@ -264,7 +264,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.loading.get() > 0) {
          mouseY = Integer.MIN_VALUE;
          mouseX = Integer.MIN_VALUE;
@@ -273,13 +273,13 @@ public class GuiScreenHeroPacks extends GuiScreen {
       this.drawBackground(0);
       this.hoveredDomain = null;
       this.marketplaceInfo = false;
-      this.availablePacks.drawScreen(mouseX, mouseY, partialTicks);
-      this.selectedPacks.drawScreen(mouseX, mouseY, partialTicks);
-      this.drawCenteredString(this.fontRendererObj, I18n.format("gui.heropacks.title", new Object[0]), this.width / 2, 16, 16777215);
+      this.availablePacks.render(mouseX, mouseY, partialTicks);
+      this.selectedPacks.render(mouseX, mouseY, partialTicks);
+      this.drawCenteredString(this.font, I18n.format("gui.heropacks.title", new Object[0]), this.width / 2, 16, 16777215);
       this.drawCenteredString(
-         this.fontRendererObj, I18n.format("gui.heropacks.folder.info", new Object[0]), this.width / 2 - 77, this.height - 26, 8421504
+         this.font, I18n.format("gui.heropacks.folder.info", new Object[0]), this.width / 2 - 77, this.height - 26, 8421504
       );
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
       if (this.loading.get() > 0) {
          SHRenderHooks.drawLoadingSquares(0.0F, 0.0F, this.width, this.height, this.zLevel);
       } else if (this.marketplaceButton.isMouseOver()) {
@@ -289,12 +289,12 @@ public class GuiScreenHeroPacks extends GuiScreen {
             list.add(EnumChatFormatting.GRAY + I18n.format("gui.heropacks.marketplace.error.button.line2", new Object[0]));
             list.add("");
             if (this.marketplaceException != null) {
-               list.addAll(this.fontRendererObj.listFormattedStringToWidth(this.marketplaceException.getMessage(), 300));
+               list.addAll(this.font.listFormattedStringToWidth(this.marketplaceException.getMessage(), 300));
             } else {
                list.add("null");
             }
 
-            this.drawHoveringText(list, mouseX, mouseY, this.fontRendererObj);
+            this.drawHoveringText(list, mouseX, mouseY, this.font);
          } else if (this.marketplaceButton.enabled) {
             this.drawHoveringText(
                Arrays.asList(
@@ -304,7 +304,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
                ),
                mouseX,
                mouseY,
-               this.fontRendererObj
+               this.font
             );
          }
       } else if (this.doneButton.isMouseOver() && !this.doneButton.enabled) {
@@ -312,7 +312,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
             Collections.singletonList(EnumChatFormatting.RED + I18n.format("gui.heropacks.duplicates", new Object[0])),
             mouseX,
             mouseY,
-            this.fontRendererObj
+            this.font
          );
       }
 
@@ -321,14 +321,14 @@ public class GuiScreenHeroPacks extends GuiScreen {
             Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.heropacks.duplicates.hover", new Object[0]), this.hoveredDomain),
             mouseX,
             mouseY,
-            this.fontRendererObj
+            this.font
          );
       } else if (this.marketplaceInfo) {
          this.drawHoveringText(
             Collections.singletonList(EnumChatFormatting.YELLOW + I18n.format("gui.heropacks.marketplace.info", new Object[0])),
             mouseX,
             mouseY,
-            this.fontRendererObj
+            this.font
          );
       }
    }

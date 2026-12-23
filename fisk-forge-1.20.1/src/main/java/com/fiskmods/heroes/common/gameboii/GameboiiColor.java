@@ -17,7 +17,7 @@ public enum GameboiiColor {
    }
 
    public static GameboiiColor get(int damage) {
-      return values()[Mth.clamp_int(damage, 0, values().length - 1)];
+      return values()[Mth.clamp(damage, 0, values().length - 1)];
    }
 
    public static GameboiiColor get(ItemStack stack) {

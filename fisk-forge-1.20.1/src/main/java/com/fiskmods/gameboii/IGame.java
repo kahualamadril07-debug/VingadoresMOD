@@ -13,7 +13,7 @@ public interface IGame {
 
    byte[] writeSaveData() throws Exception;
 
-   void keyTyped(char var1, int var2);
+   void keyPressed(char var1, int var2);
 
    void draw(float var1);
 

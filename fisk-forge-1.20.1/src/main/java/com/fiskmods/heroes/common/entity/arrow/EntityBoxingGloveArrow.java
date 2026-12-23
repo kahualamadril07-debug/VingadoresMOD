@@ -55,7 +55,7 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
             );
             if (velocity > 0.0F) {
                double knockback = k * 0.6F / velocity;
-               entityHit.addVelocity(this.motionX * knockback, this.motionY * knockback, this.motionZ * knockback);
+               entityHit.push(this.motionX * knockback, this.motionY * knockback, this.motionZ * knockback);
             }
          }
       }
@@ -74,7 +74,7 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
                   SHHelper.ignite(mop.entityHit, 5);
                }
 
-               if (mop.entityHit.attackEntityFrom(this.getDamageSource(mop.entityHit), dmg)) {
+               if (mop.entityHit.hurt(this.getDamageSource(mop.entityHit), dmg)) {
                   if (mop.entityHit instanceof LivingEntity) {
                      this.handlePostDamageEffects((LivingEntity)mop.entityHit);
                      if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
@@ -90,8 +90,8 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
          this.motionX *= -0.1F;
          this.motionY *= -0.1F;
          this.motionZ *= -0.1F;
-         this.rotationYaw += 180.0F;
-         this.prevRotationYaw += 180.0F;
+         this.yRot += 180.0F;
+         this.yRotO += 180.0F;
          this.ticksInAir = 0;
          this.setArrowId(0);
          this.setDamage(0.0);

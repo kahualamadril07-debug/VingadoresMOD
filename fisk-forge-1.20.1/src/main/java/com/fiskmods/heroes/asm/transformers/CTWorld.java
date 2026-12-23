@@ -21,7 +21,7 @@ public class CTWorld extends SHClassTransformer {
       this.patchMethod("d", "setBlock", "(IIIL" + varBlock + ";II)Z", this::setBlock);
       this.patchMethod("b", "getClosestVulnerablePlayerToEntity", "(L" + varEntity + ";D)L" + varPlayer + ";", this::getClosestVulnerablePlayerToEntity);
       this.rerouteReturn("g", "getIndirectPowerLevelTo", "(IIII)I", 172, this::getIndirectPowerLevelTo);
-      this.rerouteReturn("v", "isBlockIndirectlyGettingPowered", "(III)Z", 172, this::isBlockIndirectlyGettingPowered);
+      this.rerouteReturn("v", "isBlockIndirectlyGettingPowered", "(III)Z", 172, this::hasNeighborSignal);
       this.rerouteReturn("e", "removeEntity", "(L" + varEntity + ";)V", 177, this::removeEntity);
       this.sideOnly(Side.CLIENT);
       this.rerouteReturn("a", "getSkyBlockTypeBrightness", "(L" + varSkyBlock + ";III)I", 172, this::getSkyBlockTypeBrightness);
@@ -117,7 +117,7 @@ public class CTWorld extends SHClassTransformer {
       out.add(new MethodInsnNode(184, "com/fiskmods/heroes/asm/ASMHooks", "getIndirectPowerLevelTo", "(IL" + varWorld + ";L" + varBlock + ";III)I", false));
    }
 
-   public void isBlockIndirectlyGettingPowered(InsnList out) {
+   public void hasNeighborSignal(InsnList out) {
       out.add(new VarInsnNode(25, 0));
       out.add(new VarInsnNode(21, 1));
       out.add(new VarInsnNode(21, 2));

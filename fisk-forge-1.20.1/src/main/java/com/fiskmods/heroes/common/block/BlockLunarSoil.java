@@ -10,7 +10,7 @@ public class BlockLunarSoil extends FallingBlock {
       this.setHarvestLevel("shovel", 0);
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockRandomized.RENDER_ID;
    }
 }

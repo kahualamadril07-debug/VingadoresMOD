@@ -66,7 +66,7 @@ public class HudElementHealth extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.renderer.update(FTPlayerData.getData(this.mc.thePlayer));
       }

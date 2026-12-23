@@ -45,19 +45,19 @@ public class BlockDisplayHologram extends BaseEntityBlock {
       return false;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (!player.canPlayerEdit(x, y, z, side, player.getHeldItem())) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (!player.mayBuild(x, y, z, side, player.getMainHandItem())) {
          return false;
       }
 
       BlockEntity tileentity;
-      if ((tileentity = world.getTileEntity(x, y, z)) instanceof TileEntityDisplayHologram) {
+      if ((tileentity = world.getBlockEntity(x, y, z)) instanceof TileEntityDisplayHologram) {
          TileEntityDisplayHologram tile = (TileEntityDisplayHologram)tileentity;
-         if (!player.isSneaking()) {
+         if (!player.isShiftKeyDown()) {
             player.openGui("fiskheroes", 12, world, x, y, z);
          } else {
             tile.swapArmor(player);
@@ -67,14 +67,14 @@ public class BlockDisplayHologram extends BaseEntityBlock {
       return true;
    }
 
-   public void onBlockClicked(Level world, int x, int y, int z, Player player) {
-      super.onBlockClicked(world, x, y, z, player);
+   public void attack(Level world, int x, int y, int z, Player player) {
+      super.attack(world, x, y, z, player);
       BlockEntity tileentity;
-      if (!world.isRemote && player.isSneaking() && (tileentity = world.getTileEntity(x, y, z)) instanceof TileEntityDisplayHologram) {
+      if (!world.isClientSide && player.isShiftKeyDown() && (tileentity = world.getBlockEntity(x, y, z)) instanceof TileEntityDisplayHologram) {
          TileEntityDisplayHologram tile = (TileEntityDisplayHologram)tileentity;
-         if (player.canPlayerEdit(x, y, z, 0, player.getHeldItem())) {
+         if (player.mayBuild(x, y, z, 0, player.getMainHandItem())) {
             if (!tile.isOwner(player)) {
-               player.addChatMessage(
+               player.sendSystemMessage(
                   new ChatComponentTranslation("message.displayStand.notOwner", new Object[0])
                      .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
                );
@@ -86,23 +86,23 @@ public class BlockDisplayHologram extends BaseEntityBlock {
       }
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       FiskServerUtils.dropItems(world, x, y, z);
       world.updateNeighborsAboutBlockChange(x, y, z, block);
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       this.onReceiveUpdate(world, x, y, z);
    }
 
-   public void onBlockAdded(Level world, int x, int y, int z) {
-      super.onBlockAdded(world, x, y, z);
+   public void onPlace(Level world, int x, int y, int z) {
+      super.onPlace(world, x, y, z);
       this.onReceiveUpdate(world, x, y, z);
    }
 
    public void onReceiveUpdate(Level world, int x, int y, int z) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityDisplayHologram) {
          TileEntityDisplayHologram hologram = (TileEntityDisplayHologram)tile;
          hologram.updateMarkers |= 1;
@@ -111,21 +111,21 @@ public class BlockDisplayHologram extends BaseEntityBlock {
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityDisplayHologram) {
          TileEntityDisplayHologram hologram = (TileEntityDisplayHologram)tile;
          hologram.setOwner(entity);
-         if (entity.isSneaking()) {
-            hologram.setRotation(180.0F + entity.rotationYaw);
+         if (entity.isShiftKeyDown()) {
+            hologram.setRotation(180.0F + entity.yRot);
          } else {
-            int rot = Mth.floor_double(entity.rotationYaw * 4.0F / 360.0F + 0.5) & 3;
+            int rot = Mth.floor(entity.yRot * 4.0F / 360.0F + 0.5) & 3;
             hologram.setRotation(180 + rot * 90);
          }
       }
    }
 
    public ItemStack getPickBlock(MovingObjectPosition target, Level world, int x, int y, int z, Player player) {
-      return player.capabilities.isCreativeMode && player.isSneaking() ? null : super.getPickBlock(target, world, x, y, z, player);
+      return player.getAbilities.instabuild && player.isShiftKeyDown() ? null : super.getPickBlock(target, world, x, y, z, player);
    }
 
    public BlockEntity createNewTileEntity(Level world, int metadata) {
@@ -134,7 +134,7 @@ public class BlockDisplayHologram extends BaseEntityBlock {
 
    @SideOnly(Side.CLIENT)
    public IIcon getIcon(BlockGetter world, int x, int y, int z, int side) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityDisplayHologram) {
          TileEntityDisplayHologram hologram = (TileEntityDisplayHologram)tile;
          return side == 0 ? this.iconBottom : (hologram.isRedstonePowered() ? this.iconPowered : this.blockIcon);

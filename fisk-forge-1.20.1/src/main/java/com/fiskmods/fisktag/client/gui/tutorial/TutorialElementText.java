@@ -29,7 +29,7 @@ public class TutorialElementText extends TutorialElement {
       int x = width / 2;
       int y = height / 2 + 40;
       String[] lines = this.text.get().getFormattedText().split("\\\\n");
-      this.maxW = Stream.of(lines).mapToInt(MC.fontRendererObj::getStringWidth).max().orElse(0);
+      this.maxW = Stream.of(lines).mapToInt(MC.font::getStringWidth).max().orElse(0);
       x -= this.maxW / 4;
       if (this.isClosed()) {
          GL11.glPushMatrix();
@@ -40,7 +40,7 @@ public class TutorialElementText extends TutorialElement {
       this.render(gui, x, y, width, height, partialTicks, t, f, a);
       x += (prevMaxW - this.maxW) / 2;
       float w = this.maxW / 2.0F;
-      float h = lines.length * MC.fontRendererObj.FONT_HEIGHT;
+      float h = lines.length * MC.font.FONT_HEIGHT;
       float zLevel = -10.0F;
       int a1 = 80;
       x = (int)(x + w);
@@ -86,7 +86,7 @@ public class TutorialElementText extends TutorialElement {
       if (alpha != 0) {
          for (int i = 0; i < lines.length; i++) {
             String s = lines[i];
-            gui.drawString(MC.fontRendererObj, s, x, y + i * MC.fontRendererObj.FONT_HEIGHT, 16777215 | alpha);
+            gui.drawString(MC.font, s, x, y + i * MC.font.FONT_HEIGHT, 16777215 | alpha);
          }
       }
    }

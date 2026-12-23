@@ -99,7 +99,7 @@ public class ResourceVarTx implements IResourceVar, IJsonObject<ResourceVarTx> {
       while (var4.hasNext()) {
          ResourceVarTx.Getter getter = (ResourceVarTx.Getter)var4.next();
          int i = this.indexOf(getter.name) - 1;
-         args[Mth.clamp_int(i, 0, args.length - 1)] = getter.get(entity, stack);
+         args[Mth.clamp(i, 0, args.length - 1)] = getter.get(entity, stack);
       }
 
       return new ResourceLocation(this.path.formatPath(args));
@@ -153,7 +153,7 @@ public class ResourceVarTx implements IResourceVar, IJsonObject<ResourceVarTx> {
             } else if (name.equals("texture")) {
                if (next == JsonToken.STRING) {
                   String s = in.nextString();
-                  if (!StringUtils.isNullOrEmpty(s)) {
+                  if (!StringUtil.isNullOrEmpty(s)) {
                      texture = tx -> new TexturePath(tx, s);
                      continue;
                   }
@@ -170,7 +170,7 @@ public class ResourceVarTx implements IResourceVar, IJsonObject<ResourceVarTx> {
                while (in.hasNext()) {
                   if (in.peek() == JsonToken.NAME) {
                      String getterName = in.nextName();
-                     if (!StringUtils.isNullOrEmpty(getterName) && in.peek() == JsonToken.BEGIN_OBJECT) {
+                     if (!StringUtil.isNullOrEmpty(getterName) && in.peek() == JsonToken.BEGIN_OBJECT) {
                         String key = null;
                         List<String> values = null;
                         in.beginObject();
@@ -242,7 +242,7 @@ public class ResourceVarTx implements IResourceVar, IJsonObject<ResourceVarTx> {
                            in.skipValue();
                         }
 
-                        if (!StringUtils.isNullOrEmpty(key) && values != null && !values.isEmpty()) {
+                        if (!StringUtil.isNullOrEmpty(key) && values != null && !values.isEmpty()) {
                            getters.put(getterName, new ResourceVarTx.Getter(getterName, key, values));
                         }
 

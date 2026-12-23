@@ -47,12 +47,12 @@ public class RenderStickyWeb extends RenderWebProjectile {
       if (target != null) {
          Vec3 src = Vectors.getPosition(target, partialTicks);
          if (target instanceof Player) {
-            src.yCoord = src.yCoord + (Vectors.getOffset(target) - Vars.SCALE.get(target) * 1.62F);
+            src.y = src.y + (Vectors.getOffset(target) - Vars.SCALE.get(target) * 1.62F);
          }
 
-         x = src.xCoord - RenderManager.renderPosX;
-         y = src.yCoord - RenderManager.renderPosY;
-         z = src.zCoord - RenderManager.renderPosZ;
+         x = src.x - RenderManager.renderPosX;
+         y = src.y - RenderManager.renderPosY;
+         z = src.z - RenderManager.renderPosZ;
       }
 
       super.doRender(entity, x, y, z, f, partialTicks);
@@ -67,7 +67,7 @@ public class RenderStickyWeb extends RenderWebProjectile {
          boolean isFirstPerson = FiskHeroes.proxy.isClientPlayer(web.hitEntity) && this.renderManager.options.thirdPersonView == 0;
          float yawOffset;
          if (isFirstPerson) {
-            yawOffset = SHRenderHelper.interpolate(web.hitEntity.rotationYaw, web.hitEntity.prevRotationYaw);
+            yawOffset = SHRenderHelper.interpolate(web.hitEntity.yRot, web.hitEntity.yRotO);
          } else {
             yawOffset = SHRenderHelper.interpolate(web.hitEntity.renderYawOffset, web.hitEntity.prevRenderYawOffset) - 180.0F;
          }
@@ -121,10 +121,10 @@ public class RenderStickyWeb extends RenderWebProjectile {
                GL11.glScalef(-1.0F, 1.0F, -1.0F);
             }
 
-            GL11.glTranslated(v.xCoord * side, v.yCoord, v.zCoord * front);
+            GL11.glTranslated(v.x * side, v.y, v.z * front);
          }
 
-         GL11.glRotatef(web.yawOffset + entity.rotationYaw + 180.0F, 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef(web.yawOffset + entity.yRot + 180.0F, 0.0F, 1.0F, 0.0F);
       }
    }
 }

@@ -19,7 +19,7 @@ public class FTJoinData {
 
    public FTJoinData(Player player) {
       FTPlayerData data = FTPlayerData.getData(player);
-      FTMapData mapData = FTMapData.get(player.worldObj);
+      FTMapData mapData = FTMapData.get(player.level);
       this.enabled = mapData.isActive();
       this.configKey = mapData.getConfigKey();
       this.weaponKey = data.weapon.getKey();
@@ -65,7 +65,7 @@ public class FTJoinData {
 
    public void accept(Player player) {
       FTPlayerData data = FTPlayerData.getData(player);
-      FTMapData mapData = FTMapData.get(player.worldObj);
+      FTMapData mapData = FTMapData.get(player.level);
       mapData.setEnabled(this.enabled);
       mapData.setConfig(this.configKey);
       data.weapon.set(this.weaponKey);

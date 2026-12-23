@@ -37,7 +37,7 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
       float f = 0.1F;
 
       for (int i = 0; i < 5; i++) {
-         this.worldObj
+         this.level
             .spawnParticle(
                this.getParticleName(),
                this.posX,
@@ -53,9 +53,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
    @Override
    protected void onImpact(MovingObjectPosition mop) {
       if (this.getArrowId() > 0) {
-         if (this.worldObj.isRemote) {
+         if (this.level.isClientSide) {
             for (int i = 0; i < 32; i++) {
-               this.worldObj
+               this.level
                   .spawnParticle(
                      "portal",
                      this.posX,
@@ -68,14 +68,14 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
             }
          } else if (this.getShooter() instanceof ServerPlayer) {
             ServerPlayer player = (ServerPlayer)this.getShooter();
-            if (player.playerNetServerHandler.getNetworkManager().isChannelOpen() && player.worldObj == this.worldObj) {
+            if (player.playerNetServerHandler.getNetworkManager().isChannelOpen() && player.level == this.level) {
                double x = this.posX;
                double y = this.posY;
                double z = this.posZ;
                if (mop.hitVec != null) {
-                  x = mop.hitVec.xCoord;
-                  y = mop.hitVec.yCoord;
-                  z = mop.hitVec.zCoord;
+                  x = mop.hitVec.x;
+                  y = mop.hitVec.y;
+                  z = mop.hitVec.z;
                }
 
                if (mop.typeOfHit == MovingObjectType.BLOCK) {
@@ -93,9 +93,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
                      player.mountEntity(null);
                   }
 
-                  player.setPositionAndUpdate(event.targetX, event.targetY, event.targetZ);
+                  player.teleportTo(event.targetX, event.targetY, event.targetZ);
                   player.fallDistance = 0.0F;
-                  player.attackEntityFrom(DamageSource.fall, event.attackDamage);
+                  player.hurt(DamageSource.fall, event.attackDamage);
                }
             }
          }

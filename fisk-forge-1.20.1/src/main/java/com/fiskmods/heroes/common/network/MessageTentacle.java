@@ -18,7 +18,7 @@ public class MessageTentacle {
       }
 
       public Anchor(EntityTentacle entity, Vec3 vec3, int side) {
-         this.id = entity.getEntityId();
+         this.id = entity.getId();
          this.anchorPoint = vec3;
          this.anchorSide = side;
       }
@@ -36,9 +36,9 @@ public class MessageTentacle {
          buf.writeInt(this.id & 1073741823 | (this.anchorPoint != null ? 1 : 0) << 31);
          buf.writeByte(this.anchorSide);
          if (this.anchorPoint != null) {
-            buf.writeFloat((float)this.anchorPoint.xCoord);
-            buf.writeFloat((float)this.anchorPoint.yCoord);
-            buf.writeFloat((float)this.anchorPoint.zCoord);
+            buf.writeFloat((float)this.anchorPoint.x);
+            buf.writeFloat((float)this.anchorPoint.y);
+            buf.writeFloat((float)this.anchorPoint.z);
          }
       }
 
@@ -59,7 +59,7 @@ public class MessageTentacle {
       }
 
       public Sync(EntityTentacle entity) {
-         this.id = entity.getEntityId();
+         this.id = entity.getId();
          ByteBuf buf = Unpooled.buffer();
          entity.writeSyncData(buf);
          this.data = buf.array();

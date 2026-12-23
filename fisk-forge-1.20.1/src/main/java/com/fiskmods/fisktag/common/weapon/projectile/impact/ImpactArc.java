@@ -49,10 +49,10 @@ public class ImpactArc extends ImpactNormal {
       }
 
       if (((ImpactArc.ArcData)behavior.data).tryHit(entity)) {
-         this.handle(projectile, entity.worldObj, hitVec, direction, weapon, e, behavior, entity, null);
+         this.handle(projectile, entity.level, hitVec, direction, weapon, e, behavior, entity, null);
          return super.handleEntityCollision(projectile, weapon, e, behavior, entity, hitVec, direction, sideHit);
       } else {
-         this.handle(projectile, entity.worldObj, hitVec, direction, weapon, e, behavior, entity, null);
+         this.handle(projectile, entity.level, hitVec, direction, weapon, e, behavior, entity, null);
          return false;
       }
    }
@@ -83,7 +83,7 @@ public class ImpactArc extends ImpactNormal {
       Integer sideHit
    ) {
       ImpactArc.ArcData data;
-      if (!world.isRemote && ((data = (ImpactArc.ArcData)behavior.data) == null || data.bounces <= this.maxArcs)) {
+      if (!world.isClientSide && ((data = (ImpactArc.ArcData)behavior.data) == null || data.bounces <= this.maxArcs)) {
          if (data == null) {
             data = new ImpactArc.ArcData(entityHit != null);
          }
@@ -95,9 +95,9 @@ public class ImpactArc extends ImpactNormal {
             src = Vectors.copy(target);
             ForgeDirection side = ForgeDirection.getOrientation(sideHit);
             float f = 0.1F;
-            src.xCoord = src.xCoord + side.offsetX * f;
-            src.yCoord = src.yCoord + side.offsetY * f;
-            src.zCoord = src.zCoord + side.offsetZ * f;
+            src.x = src.x + side.offsetX * f;
+            src.y = src.y + side.offsetY * f;
+            src.z = src.z + side.offsetZ * f;
          }
 
          if (projectile.ray.getShooter() instanceof LivingEntity) {
@@ -105,9 +105,9 @@ public class ImpactArc extends ImpactNormal {
          }
 
          AABB aabb = AABB.getBoundingBox(
-            target.xCoord, target.yCoord, target.zCoord, target.xCoord, target.yCoord, target.zCoord
+            target.x, target.y, target.z, target.x, target.y, target.z
          );
-         List<LivingEntity> list = world.getEntitiesWithinAABB(LivingEntity.class, aabb.expand(r, r, r));
+         List<LivingEntity> list = world.getEntitiesOfClass(LivingEntity.class, aabb.expand(r, r, r));
          LivingEntity closest = null;
          double d = -1.0;
 
@@ -167,7 +167,7 @@ public class ImpactArc extends ImpactNormal {
       public ImpactArc.ArcData next(Entity targeted) {
          ImpactArc.ArcData data = new ImpactArc.ArcData(this.firstShotHitEntity);
          data.targetedIds = new ArrayList<>();
-         data.targetedIds.add(targeted.getEntityId());
+         data.targetedIds.add(targeted.getId());
          data.bounces = this.bounces + 1;
          if (this.targetedIds != null) {
             data.targetedIds.addAll(this.targetedIds);
@@ -181,16 +181,16 @@ public class ImpactArc extends ImpactNormal {
       }
 
       public boolean canTarget(Entity entity) {
-         return this.targetedIds == null || !this.targetedIds.contains(entity.getEntityId());
+         return this.targetedIds == null || !this.targetedIds.contains(entity.getId());
       }
 
       public boolean tryHit(Entity entity) {
          if (this.hitIds == null) {
             this.hitIds = new ArrayList<>();
-            this.hitIds.add(entity.getEntityId());
+            this.hitIds.add(entity.getId());
             return true;
-         } else if (!this.hitIds.contains(entity.getEntityId())) {
-            this.hitIds.add(entity.getEntityId());
+         } else if (!this.hitIds.contains(entity.getId())) {
+            this.hitIds.add(entity.getId());
             return true;
          } else {
             return false;

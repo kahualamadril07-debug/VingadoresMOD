@@ -6,7 +6,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenHeartShapedHerb extends Feature {
    public WorldGenHeartShapedHerb() {
@@ -20,8 +20,8 @@ public class WorldGenHeartShapedHerb extends Feature {
          int y1 = y + rand.nextInt(4) - rand.nextInt(4);
          int z1 = z + rand.nextInt(8) - rand.nextInt(8);
          Block block;
-         if ((world.isAirBlock(x1, y1, z1) || (block = world.getBlock(x1, y1, z1)).isReplaceable(world, x1, y1, z1) || block == Blocks.tallgrass)
-            && ((block = world.getBlock(x1, y1 - 1, z1)) == Blocks.grass || block == Blocks.dirt)) {
+         if ((world.isEmptyBlock(x1, y1, z1) || (block = world.getBlockState(x1, y1, z1)).canBeReplaced(world, x1, y1, z1) || block == Blocks.tallgrass)
+            && ((block = world.getBlockState(x1, y1 - 1, z1)) == Blocks.grass || block == Blocks.dirt)) {
             this.setBlockAndNotifyAdequately(world, x1, y1, z1, ModBlocks.heartShapedHerb, 6);
             flag = true;
          }

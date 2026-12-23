@@ -55,13 +55,13 @@ public class GuiSuitFabricator extends GuiContainer {
       this(new ContainerSuitFabricator(inventoryPlayer, tileentity), tileentity);
    }
 
-   public void initGui() {
-      super.initGui();
+   public void init() {
+      super.init();
       this.buttonList.add(this.printButton = new GuiSuitFabricator.PrintButton(0, this.guiLeft + 92, this.guiTop + 73));
    }
 
-   public void updateScreen() {
-      super.updateScreen();
+   public void tick() {
+      super.tick();
       if (this.printButton != null) {
          this.printButton.enabled = !this.tile.isPrinting && this.tile.canPrint();
       }
@@ -86,8 +86,8 @@ public class GuiSuitFabricator extends GuiContainer {
 
    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
       String s = I18n.format(this.tile.getInventoryName(), new Object[0]);
-      this.fontRendererObj.drawString(s, this.xSize / 2 - this.fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
-      this.fontRendererObj.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
+      this.font.drawString(s, this.xSize / 2 - this.font.getStringWidth(s) / 2, 6, 4210752);
+      this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
       HeroIteration iter = this.tile.getResult();
       if (iter != null) {
          if (this.tile.isPrinting || !new Rectangle(this.guiLeft + 30, this.guiTop + 65, 18, 18).contains(mouseX, mouseY)) {
@@ -95,7 +95,7 @@ public class GuiSuitFabricator extends GuiContainer {
             itemRender.renderWithColor = false;
          }
 
-         itemRender.renderItemIntoGUI(this.fontRendererObj, this.mc.getTextureManager(), iter.createArmor(iter.hero.getCorePieceOfSet()), 31, 66);
+         itemRender.renderItemIntoGUI(this.font, this.mc.getTextureManager(), iter.createArmor(iter.hero.getCorePieceOfSet()), 31, 66);
          if (iter.hero.getRecipe() != null) {
             Map<FabricatorRecipe.RecipeStack, Integer> map = new HashMap<>(iter.hero.getRecipe().items);
 
@@ -160,17 +160,17 @@ public class GuiSuitFabricator extends GuiContainer {
       GL11.glDisable(2896);
       GL11.glDisable(2929);
       GL11.glColorMask(true, true, true, false);
-      this.drawGradientRect(x, y, x + 16, y + 16, c, c);
+      this.renderGradientBackground(x, y, x + 16, y + 16, c, c);
       GL11.glColorMask(true, true, true, true);
       GL11.glEnable(2896);
       GL11.glEnable(2929);
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.6F);
       itemRender.renderWithColor = stack.getItem().requiresMultipleRenderPasses();
-      itemRender.renderItemAndEffectIntoGUI(this.fontRendererObj, this.mc.getTextureManager(), stack, x, y);
+      itemRender.renderItemAndEffectIntoGUI(this.font, this.mc.getTextureManager(), stack, x, y);
       GL11.glDisable(2896);
       GL11.glDisable(2929);
       GL11.glDisable(3042);
-      this.fontRendererObj.drawStringWithShadow(s1, x + 19 - 2 - this.fontRendererObj.getStringWidth(s1), y + 6 + 3, 16777215);
+      this.font.drawStringWithShadow(s1, x + 19 - 2 - this.font.getStringWidth(s1), y + 6 + 3, 16777215);
       GL11.glEnable(2896);
       GL11.glEnable(2929);
       if (new Rectangle(x - 1, y - 1, 18, 18).contains(mouseX - this.guiLeft, mouseY - this.guiTop)) {
@@ -227,16 +227,16 @@ public class GuiSuitFabricator extends GuiContainer {
       }
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       this.hoveredMissingStack = null;
-      super.drawScreen(mouseX, mouseY, partialTicks);
+      super.render(mouseX, mouseY, partialTicks);
       ItemStack stack = this.tile.getStackInSlot(10);
       if (this.hoveredMissingStack != null) {
          this.drawHoveringText(
-            Arrays.asList(this.hoveredMissingStack.getDisplayName(), EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
+            Arrays.asList(this.hoveredMissingStack.getHoverName(), EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
             mouseX,
             mouseY,
-            this.fontRendererObj
+            this.font
          );
       } else {
          boolean flag = stack == null;
@@ -251,26 +251,26 @@ public class GuiSuitFabricator extends GuiContainer {
                   Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.no_drive", new Object[0])),
                   mouseX,
                   mouseY,
-                  this.fontRendererObj
+                  this.font
                );
             } else {
                this.drawHoveringText(
-                  this.fontRendererObj.listFormattedStringToWidth(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
+                  this.font.listFormattedStringToWidth(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
                   mouseX,
                   mouseY,
-                  this.fontRendererObj
+                  this.font
                );
             }
          } else if ((this.tile.isPrinting || this.tile.hasFinishedOutput())
             && new Rectangle(this.guiLeft + 52, this.guiTop + 59, 112, 8).contains(mouseX, mouseY)) {
-            int i = this.tile.isPrinting ? Mth.floor_float(Math.min(100.0F, this.tile.printTime * 100.0F / 1200.0F)) : 100;
+            int i = this.tile.isPrinting ? Mth.floor(Math.min(100.0F, this.tile.printTime * 100.0F / 1200.0F)) : 100;
             this.drawHoveringText(
                Arrays.asList(
                   I18n.format("gui.suit_fabricator." + (this.tile.isPrinting ? "printing" : "printed"), new Object[0]), String.format("%s%%", i)
                ),
                mouseX,
                mouseY,
-               this.fontRendererObj
+               this.font
             );
          } else if (!this.tile.isPrinting) {
             HeroIteration iter = this.tile.getResult();
@@ -289,7 +289,7 @@ public class GuiSuitFabricator extends GuiContainer {
                            )
                         )
                      );
-                  this.drawHoveringText(list, mouseX, mouseY, this.fontRendererObj);
+                  this.drawHoveringText(list, mouseX, mouseY, this.font);
                } else if (new Rectangle(this.guiLeft + 30, this.guiTop + 65, 18, 18).contains(mouseX, mouseY)) {
                   int i = Math.abs(ItemSuitDrive.getIndex(stack)) + 1;
                   this.drawHoveringText(
@@ -302,7 +302,7 @@ public class GuiSuitFabricator extends GuiContainer {
                      ),
                      mouseX,
                      mouseY,
-                     this.fontRendererObj
+                     this.font
                   );
                }
             }
@@ -337,10 +337,10 @@ public class GuiSuitFabricator extends GuiContainer {
                color = 16777120;
             }
 
-            mc.fontRendererObj
+            mc.font
                .drawString(
                   this.displayString,
-                  this.xPosition + (this.width - mc.fontRendererObj.getStringWidth(this.displayString)) / 2,
+                  this.xPosition + (this.width - mc.font.getStringWidth(this.displayString)) / 2,
                   this.yPosition + 4,
                   color
                );

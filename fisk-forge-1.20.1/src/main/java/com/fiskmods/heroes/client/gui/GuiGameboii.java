@@ -23,7 +23,7 @@ public class GuiGameboii extends GuiScreen {
       this.game = Engine.get(this.cartridge);
    }
 
-   public void initGui() {
+   public void init() {
       Engine.start(this.cartridge, 576, 432);
       this.mc.gameSettings.thirdPersonView = 0;
    }
@@ -32,7 +32,7 @@ public class GuiGameboii extends GuiScreen {
       char c = Keyboard.getEventCharacter();
       int key = Keyboard.getEventKey();
       if (Keyboard.getEventKeyState()) {
-         this.keyTyped(c, key);
+         this.keyPressed(c, key);
          InputKey.KEYS.stream().filter(in -> IntStream.of(in.keys).anyMatch(k -> k == this.convertKeyCodes(key, c))).forEach(in -> in.setPressed(true));
       } else {
          InputKey.KEYS.stream().filter(in -> IntStream.of(in.keys).anyMatch(k -> k == this.convertKeyCodes(key, c))).forEach(in -> in.setPressed(false));
@@ -41,12 +41,12 @@ public class GuiGameboii extends GuiScreen {
       this.mc.dispatchKeypresses();
    }
 
-   protected void keyTyped(char c, int key) {
+   protected void keyPressed(char c, int key) {
       if (isShiftKeyDown()) {
-         super.keyTyped(c, key);
+         super.keyPressed(c, key);
       }
 
-      this.game.keyTyped(c, this.convertKeyCodes(key, c));
+      this.game.keyPressed(c, this.convertKeyCodes(key, c));
    }
 
    private int convertKeyCodes(int key, char c) {
@@ -88,28 +88,28 @@ public class GuiGameboii extends GuiScreen {
       }
    }
 
-   public void updateScreen() {
+   public void tick() {
       if (this.mc.thePlayer.isDead) {
-         this.mc.thePlayer.closeScreen();
+         this.mc.thePlayer.closeContainer();
       } else {
          try {
             this.game.tick();
          } catch (Exception e) {
             e.printStackTrace();
-            this.mc.thePlayer.closeScreen();
+            this.mc.thePlayer.closeContainer();
          }
       }
    }
 
-   public void onGuiClosed() {
+   public void removed() {
       Engine.exit();
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+   public void render(int mouseX, int mouseY, float partialTicks) {
       if (this.fullscreen) {
          float scale = this.height * 4 / 3.0F;
          GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);

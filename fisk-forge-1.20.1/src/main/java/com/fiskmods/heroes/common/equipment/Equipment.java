@@ -89,7 +89,7 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Spe
       return null;
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.prevCooldown = this.cooldown;
       if (this.cooldown > 0) {
          int uses = this.getMaxUses();
@@ -111,10 +111,10 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Spe
    }
 
    public void onUsed(LivingEntity entity) {
-      if (!entity.worldObj.isRemote && this.projectileFactory() != null) {
+      if (!entity.level.isClientSide && this.projectileFactory() != null) {
          Entity e = this.projectileFactory().apply(entity);
          if (e != null) {
-            entity.worldObj.spawnEntityInWorld(e);
+            entity.level.addFreshEntity(e);
          }
       }
    }

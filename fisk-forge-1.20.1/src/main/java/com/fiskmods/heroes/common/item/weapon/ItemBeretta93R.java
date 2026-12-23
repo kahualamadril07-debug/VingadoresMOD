@@ -47,7 +47,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
    }
 
    public void onChangeMode(Player player, ItemStack stack, Beretta93RMode from, Beretta93RMode to) {
-      player.worldObj.playSoundAtEntity(player, SHSounds.ITEM_GUN_BERETTA_SWITCH.toString(), 1.0F, 0.9F - to.ordinal() * 0.1F);
+      player.level.playSound(player, SHSounds.ITEM_GUN_BERETTA_SWITCH.toString(), 1.0F, 0.9F - to.ordinal() * 0.1F);
    }
 
    @SideOnly(Side.CLIENT)
@@ -76,7 +76,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
    public void addTooltip(ItemStack stack, Player player, List list, boolean flag) {
       list.add(
          I18n.format(
-            "tooltip.mode", new Object[]{EnumChatFormatting.YELLOW + I18n.format(Beretta93RMode.STATE.get(stack).getUnlocalizedName(), new Object[0])}
+            "tooltip.mode", new Object[]{EnumChatFormatting.YELLOW + I18n.format(Beretta93RMode.STATE.get(stack).getDescriptionId(), new Object[0])}
          )
       );
       list.add("");
@@ -105,11 +105,11 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
             if (Math.min(l, r) >= r / 2) {
                if (r >= cooldown && (burst & 15) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(l, 0).shortValue());
-                  stack.getTagCompound().setByte("Burst", (byte)(burst & 240 | 6));
+                  stack.getTagCompound().putByte("Burst", (byte)(burst & 240 | 6));
                   this.shoot(entity, iter, stack, SplitShort.RIGHT);
                } else if (dual && l >= cooldown && (burst & 240) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(0, r).shortValue());
-                  stack.getTagCompound().setByte("Burst", (byte)(burst & 15 | 96));
+                  stack.getTagCompound().putByte("Burst", (byte)(burst & 15 | 96));
                   this.shoot(entity, iter, stack, SplitShort.LEFT);
                }
             }
@@ -132,7 +132,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
       return Math.round(this.cooldown.get(entity, hero).intValue() * (this.isDual(stack) ? 1.2F : 1.0F) * Beretta93RMode.STATE.get(stack).cooldown);
    }
 
-   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean held) {
+   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean held) {
       if (stack.hasTagCompound() && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
          int burst = stack.getTagCompound().getByte("Burst");
@@ -145,7 +145,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
                burst = 0;
             }
 
-            stack.getTagCompound().setByte("Burst", (byte)burst);
+            stack.getTagCompound().putByte("Burst", (byte)burst);
          }
       }
    }

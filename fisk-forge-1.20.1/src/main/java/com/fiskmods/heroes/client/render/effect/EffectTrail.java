@@ -90,7 +90,7 @@ public enum EffectTrail implements Effect {
                      for (LightningData data : list) {
                         float progress = 1.0F - (data.progress + partialTicks) / 4.0F;
                         GL11.glPushMatrix();
-                        GL11.glTranslated(data.pos.xCoord, data.pos.yCoord - 0.21F * scale, data.pos.zCoord);
+                        GL11.glTranslated(data.pos.x, data.pos.y - 0.21F * scale, data.pos.z);
                         SHRenderHooks.renderLightning(data.lightning, progress * opacity);
                         GL11.glPopMatrix();
                      }
@@ -118,7 +118,7 @@ public enum EffectTrail implements Effect {
                            Vec3 v = playerPos.subtract(entity.getParticlePosVector(i)).addVector(0.0, yOffset + entity.particleFactor[i] * differ, 0.0);
                            float progress = 1.0F - (entity.progress + partialTicks) / Math.max(entity.trail.fade, trail.particles.getFade());
                            GL11.glPushMatrix();
-                           GL11.glTranslated(v.xCoord, v.yCoord, v.zCoord);
+                           GL11.glTranslated(v.x, v.y, v.z);
                            GL11.glRotatef(180.0F - RenderManager.instance.playerViewY, 0.0F, 1.0F, 0.0F);
                            GL11.glRotatef(-RenderManager.instance.playerViewX, 1.0F, 0.0F, 0.0F);
                            GL11.glColor4f(1.0F, 1.0F, 1.0F, progress * trail.particles.getOpacity());
@@ -147,7 +147,7 @@ public enum EffectTrail implements Effect {
    }
 
    @Override
-   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
+   public void tick(Effect.Entry e, LivingEntity anchor) {
       if (anchor instanceof Player) {
          Player player = (Player)anchor;
          if (TrailHandler.getTrail(player).isEmpty() && TrailHandler.getLightningData(player).isEmpty()) {

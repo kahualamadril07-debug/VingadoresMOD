@@ -48,20 +48,20 @@ public class Tournament {
    public Tournament(FiskTagSession session, CompoundTag nbt) {
       this.session = session;
       this.isInfinite = nbt.getBoolean("IsInfinite");
-      this.roundsRemaining = nbt.getInteger("RoundsRemaining");
+      this.roundsRemaining = nbt.getInt("RoundsRemaining");
       if (this.isInfinite) {
          this.score = ScoreTally.EMPTY;
       } else {
          this.score = new TrackedScoreTally();
-         this.score.readFromNBT(nbt.getTagList("Score", 10));
+         this.score.readFromNBT(nbt.getList("Score", 10));
       }
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setBoolean("IsInfinite", this.isInfinite);
-      nbt.setInteger("RoundsRemaining", this.roundsRemaining);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putBoolean("IsInfinite", this.isInfinite);
+      nbt.putInt("RoundsRemaining", this.roundsRemaining);
       if (!this.isInfinite) {
-         nbt.setTag("Score", this.score.writeToNBT());
+         nbt.put("Score", this.score.save());
       }
 
       return nbt;
@@ -202,7 +202,7 @@ public class Tournament {
          }
       }
 
-      int time = Mth.ceiling_float_int(20 * data.config().map(t -> t.roundLength).orElse(300) * map.getRoundLength());
+      int time = Mth.ceil(20 * data.config().map(t -> t.roundLength).orElse(300) * map.getRoundLength());
       this.session.startGame(world, map, gamemode, time);
    }
 
@@ -227,7 +227,7 @@ public class Tournament {
 
             IChatComponent points = new ChatComponentText(p);
             IChatComponent line = new ChatComponentText(s);
-            IChatComponent name = new ChatComponentText(player.getCommandSenderName());
+            IChatComponent name = new ChatComponentText(player.getName());
             IChatComponent c = new ChatComponentTranslation("#%s - %s%s - %s", new Object[]{i + 1, line, points, name});
             points.getChatStyle().setColor(EnumChatFormatting.YELLOW);
             line.getChatStyle().setColor(EnumChatFormatting.DARK_GRAY);

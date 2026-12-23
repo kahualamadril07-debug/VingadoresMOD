@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 public interface Activation {
    Predicate<Entity> HAS_ANIM = SHPredicates.entityPred(
-      t -> Optional.ofNullable(t.getHeldItem()).flatMap(FiskTagWeapon::get).map(u -> u.activation.hasAnimation()).orElse(true)
+      t -> Optional.ofNullable(t.getMainHandItem()).flatMap(FiskTagWeapon::get).map(u -> u.activation.hasAnimation()).orElse(true)
    );
 
    void onItemRightClick(LivingEntity var1, ItemStack var2, FiskTagWeapon var3);
@@ -27,7 +27,7 @@ public interface Activation {
    default void onPlayerStoppedUsing(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
    }
 
-   default void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   default void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
    }
 
    default int getMaxItemUseDuration(ItemStack stack, FiskTagWeapon weapon) {

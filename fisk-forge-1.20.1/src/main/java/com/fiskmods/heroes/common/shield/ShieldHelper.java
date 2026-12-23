@@ -22,19 +22,19 @@ public class ShieldHelper {
    }
 
    public static boolean hasShieldOut(LivingEntity entity) {
-      return isShieldItem(entity.getHeldItem()) || Vars.SHIELD.get(entity);
+      return isShieldItem(entity.getMainHandItem()) || Vars.SHIELD.get(entity);
    }
 
    @Nullable
    public static ShieldInfo getShieldInfo(LivingEntity entity) {
-      return Vars.SHIELD_BLOCKING.get(entity) ? ShieldInfo.from(entity, HeroTracker.get(entity)) : ShieldInfo.from(entity.getHeldItem());
+      return Vars.SHIELD_BLOCKING.get(entity) ? ShieldInfo.from(entity, HeroTracker.get(entity)) : ShieldInfo.from(entity.getMainHandItem());
    }
 
    public static boolean canShieldBlock(LivingEntity entity, ShieldHelper.DamageSourceInfo source, ShieldInfo info) {
       if (info != null
          && Vars.SHIELD_COOLDOWN.get(entity) <= 0
          && (info.getShieldType() != ShieldInfo.ShieldType.ITEM || entity instanceof Player && ((Player)entity).isUsingItem())) {
-         if (info.getShieldType() != ShieldInfo.ShieldType.ITEM || (!source.isFallDamage() || !(entity.rotationPitch > 60.0F)) && !source.isFlightDamage()) {
+         if (info.getShieldType() != ShieldInfo.ShieldType.ITEM || (!source.isFallDamage() || !(entity.xRot > 60.0F)) && !source.isFlightDamage()) {
             Entity src = source.getSourceOfDamage();
             if (src != null && source.canBeBlocked()) {
                Coverage coverage = info.getCoverage();
@@ -43,11 +43,11 @@ public class ShieldHelper {
                   src.boundingBox.minY + src.height / 2.0F - (entity.posY + Vectors.getOffset(entity)),
                   src.posZ - entity.posZ
                );
-               double diff = Math.sqrt(d.xCoord * d.xCoord + d.zCoord * d.zCoord);
-               float yaw = (float)(Math.atan2(d.zCoord, d.xCoord) * 180.0 / Math.PI) - 90.0F;
-               float pitch = -((float)(Math.atan2(d.yCoord, diff) * 180.0 / Math.PI));
-               float dyaw = Math.abs(Mth.wrapAngleTo180_float(yaw - entity.rotationYaw + coverage.offset[0]));
-               float dpitch = Math.abs(Mth.wrapAngleTo180_float(pitch - entity.rotationPitch + coverage.offset[1]));
+               double diff = Math.sqrt(d.x * d.x + d.z * d.z);
+               float yaw = (float)(Math.atan2(d.z, d.x) * 180.0 / Math.PI) - 90.0F;
+               float pitch = -((float)(Math.atan2(d.y, diff) * 180.0 / Math.PI));
+               float dyaw = Math.abs(Mth.wrapDegrees(yaw - entity.yRot + coverage.offset[0]));
+               float dpitch = Math.abs(Mth.wrapDegrees(pitch - entity.xRot + coverage.offset[1]));
                return dyaw < coverage.radius[0] && dpitch < coverage.radius[1];
             } else {
                return false;

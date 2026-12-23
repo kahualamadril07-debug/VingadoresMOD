@@ -45,14 +45,14 @@ public class RenderGravityWave extends Render {
          float f = i * angleIncr;
          Vec3 v1 = Vec3.createVectorHelper(0.0, 0.0, r1);
          Vec3 v0 = Vec3.createVectorHelper(0.0, 0.0, r0);
-         v1.rotateAroundY(-f * (float) Math.PI / 180.0F);
-         v0.rotateAroundY(-f * (float) Math.PI / 180.0F);
-         tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alpha);
-         tessellator.addVertex(prevV1.xCoord, 0.0, prevV1.zCoord);
-         tessellator.addVertex(v1.xCoord, 0.0, v1.zCoord);
-         tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, 0.0F);
-         tessellator.addVertex(v0.xCoord, 0.0, v0.zCoord);
-         tessellator.addVertex(prevV0.xCoord, 0.0, prevV0.zCoord);
+         v1.yRot(-f * (float) Math.PI / 180.0F);
+         v0.yRot(-f * (float) Math.PI / 180.0F);
+         tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alpha);
+         tessellator.addVertex(prevV1.x, 0.0, prevV1.z);
+         tessellator.addVertex(v1.x, 0.0, v1.z);
+         tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, 0.0F);
+         tessellator.addVertex(v0.x, 0.0, v0.z);
+         tessellator.addVertex(prevV0.x, 0.0, prevV0.z);
          prevV1 = Vectors.copy(v1);
          prevV0 = Vectors.copy(v0);
       }

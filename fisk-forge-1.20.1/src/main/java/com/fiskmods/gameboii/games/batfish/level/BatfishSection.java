@@ -16,15 +16,15 @@ public class BatfishSection {
    private boolean generator;
    private boolean prepareBoss;
    public final Random random;
-   public final int yCoord;
+   public final int y;
 
    public BatfishSection(Random rand, int index, boolean flag) {
       int x = Engine.getWidth() / 3 / 2 - 10;
       int y = index * 160;
-      this.yCoord = y;
+      this.y = y;
       this.random = rand;
       this.generator = flag;
-      this.prepareBoss = this.yCoord >= 72000.0F && (!flag || rand.nextInt(1) == 0);
+      this.prepareBoss = this.y >= 72000.0F && (!flag || rand.nextInt(1) == 0);
       this.objects.add(new SupportBeam(-x, y));
       this.objects.add(new SupportBeam(x, y));
       if (index > 0) {
@@ -89,12 +89,12 @@ public class BatfishSection {
       }
    }
 
-   public void onUpdate() {
+   public void tick() {
       BatfishPlayer p = Batfish.INSTANCE.player;
       int h = Engine.getHeight();
-      int minY = ScreenIngame.getScreenPosY(h, p.posY, this.yCoord);
+      int minY = ScreenIngame.getScreenPosY(h, p.posY, this.y);
       if (minY >= 0 && this.generator) {
-         new BatfishSection(this.random, this.yCoord / 160 + 1, !this.prepareBoss).addTo((BatfishLevel)p.level);
+         new BatfishSection(this.random, this.y / 160 + 1, !this.prepareBoss).addTo((BatfishLevel)p.level);
          this.generator = false;
       }
 

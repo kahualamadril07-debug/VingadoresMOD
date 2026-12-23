@@ -16,7 +16,7 @@ public class ModifierDamageBonus extends Modifier {
    public float damageDealt(
       LivingEntity entity, LivingEntity target, Hero hero, ModifierEntry entry, DamageSource source, float amount, float originalAmount
    ) {
-      if (!entity.worldObj.isRemote && FiskServerUtils.isMeleeDamage(source)) {
+      if (!entity.level.isClientSide && FiskServerUtils.isMeleeDamage(source)) {
          DamageBonus bonus = entry.get(PowerProperty.DAMAGE_BONUS);
          float f;
          if (bonus.data.hasResult() && (f = bonus.data.get(entity)) > 0.0F) {

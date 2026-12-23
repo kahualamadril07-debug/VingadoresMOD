@@ -71,7 +71,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
       }
    }
 
-   public void onUpdate() {
+   public void tick() {
       HeroPackLoader.loaded().ifPresent(this::onUpdateUnsafe);
    }
 
@@ -80,7 +80,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
          Vars.SCALE.set(this.player, 1.0F);
       }
 
-      if (!this.player.worldObj.isRemote) {
+      if (!this.player.level.isClientSide) {
          this.updateWornSuit();
          if (this.arrowsNeedUpdate) {
             SHNetworkManager.wrapper.sendTo(new MessageUpdateArrows(this.player), (ServerPlayer)this.player);
@@ -117,7 +117,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
                .trigger(
                   this.player,
                   JSPlayer.wrap(this.player),
-                  JSLocation.wrap(this.player.worldObj, (int)this.player.posX, (int)this.player.posY, (int)this.player.posZ)
+                  JSLocation.wrap(this.player.level, (int)this.player.posX, (int)this.player.posY, (int)this.player.posZ)
                );
          }
       }
@@ -134,51 +134,51 @@ public class SHPlayerData implements IExtendedEntityProperties {
          }
       }
 
-      this.dataContainer.onUpdate(this.player);
-      this.fabricator.onUpdate(this.player);
+      this.dataContainer.tick(this.player);
+      this.fabricator.tick(this.player);
    }
 
    public void saveNBTData(CompoundTag nbt) {
       CompoundTag compound = new CompoundTag();
       CompoundTag arrows = new CompoundTag();
-      compound.setBoolean("Saved", true);
+      compound.putBoolean("Saved", true);
 
       for (Entry<ArrowType, Integer> e : this.arrowCollection.entrySet()) {
-         arrows.setByte(ArrowType.getNameForArrow(e.getKey()), e.getValue().byteValue());
+         arrows.putByte(ArrowType.getNameForArrow(e.getKey()), e.getValue().byteValue());
       }
 
       if (this.wornSuit != null) {
-         compound.setString("CurrentSuit", this.wornSuit.getName());
+         compound.putString("CurrentSuit", this.wornSuit.getName());
       }
 
-      compound.setTag("Data", this.dataContainer.writeToNBT(new CompoundTag()));
-      compound.setTag("Fabricator", this.fabricator.writeToNBT(new CompoundTag()));
-      compound.setTag("ArrowCollection", arrows);
-      nbt.setTag("FiskHeroesPlayer", compound);
+      compound.put("Data", this.dataContainer.save(new CompoundTag()));
+      compound.put("Fabricator", this.fabricator.save(new CompoundTag()));
+      compound.put("ArrowCollection", arrows);
+      nbt.put("FiskHeroesPlayer", compound);
    }
 
    public void loadNBTData(CompoundTag nbt) {
-      CompoundTag compound = nbt.getCompoundTag("FiskHeroesPlayer");
+      CompoundTag compound = nbt.getCompound("FiskHeroesPlayer");
       if (compound.getBoolean("Saved")) {
          this.dataContainer = new DataContainer(DataSyncer.PLAYER);
-         if (compound.hasKey("DataArray", 10)) {
+         if (compound.contains("DataArray", 10)) {
             CompoundTag tag = new CompoundTag();
-            tag.setTag("Array", compound.getCompoundTag("DataArray"));
+            tag.put("Array", compound.getCompound("DataArray"));
             this.dataContainer.readFromNBT(tag);
          } else {
-            this.dataContainer.readFromNBT(compound.getCompoundTag("Data"));
+            this.dataContainer.readFromNBT(compound.getCompound("Data"));
          }
 
          this.fabricator = new FabricatorData();
-         this.fabricator.readFromNBT(compound.getCompoundTag("Fabricator"));
-         if (compound.hasKey("CurrentSuit", 8)) {
+         this.fabricator.readFromNBT(compound.getCompound("Fabricator"));
+         if (compound.contains("CurrentSuit", 8)) {
             this.wornSuit = HeroIteration.get(compound.getString("CurrentSuit"));
          }
 
-         if (compound.hasKey("ArrowCollection", 10)) {
-            CompoundTag tag = compound.getCompoundTag("ArrowCollection");
+         if (compound.contains("ArrowCollection", 10)) {
+            CompoundTag tag = compound.getCompound("ArrowCollection");
 
-            for (String s : tag.getKeySet()) {
+            for (String s : tag.getAllKeys()) {
                ArrowType arrow = ArrowType.getArrowFromName(s);
                if (arrow != null) {
                   this.arrowCollection.put(arrow, Integer.valueOf(tag.getByte(s)));
@@ -191,8 +191,8 @@ public class SHPlayerData implements IExtendedEntityProperties {
    public void init(Entity entity, Level world) {
       if (entity instanceof Player) {
          this.player = (Player)entity;
-         if (this.player.getAttributeMap().getAttributeInstanceByName(ArmorAttribute.STEP_HEIGHT.getAttributeUnlocalizedName()) == null) {
-            this.player.getAttributeMap().registerAttribute(ArmorAttribute.STEP_HEIGHT);
+         if (this.player.getAttributes().getAttributeInstanceByName(ArmorAttribute.STEP_HEIGHT.getAttributeUnlocalizedName()) == null) {
+            this.player.getAttributes().registerAttribute(ArmorAttribute.STEP_HEIGHT);
          }
 
          this.needsInit = true;

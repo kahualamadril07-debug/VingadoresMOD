@@ -52,15 +52,15 @@ public class HeroPackListEntry implements IGuiListEntry, Comparable<HeroPackList
             }
          }
 
-         Gui.drawRect(x - 1, y - 1, x + width + 1, y + height + 1, c1);
-         Gui.drawRect(x, y, x + width, y + height, c2);
+         Gui.fill(x - 1, y - 1, x + width + 1, y + height + 1, c1);
+         Gui.fill(x, y, x + width, y + height, c2);
       }
 
       this.bindIcon();
       Gui.drawModalRectWithCustomSizedTexture(x, y, 0.0F, 0.0F, 32, 32, 32.0F, 32.0F);
       if ((this.mc.gameSettings.touchscreen || hovered) && this.isMoveable()) {
          this.mc.getTextureManager().bindTexture(TEXTURE);
-         Gui.drawRect(x, y, x + 32, y + 32, -1601138544);
+         Gui.fill(x, y, x + 32, y + 32, -1601138544);
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          int dx = mouseX - x;
          if (this.isSelectable()) {
@@ -70,11 +70,11 @@ public class HeroPackListEntry implements IGuiListEntry, Comparable<HeroPackList
          }
       }
 
-      this.mc.fontRendererObj.drawStringWithShadow(SHRenderHelper.shortenStringToLength(this.mc.fontRendererObj, this.getName(), 157), x + 32 + 2, y + 1, 16777215);
-      List list = this.mc.fontRendererObj.listFormattedStringToWidth(this.getDescription(), 157);
+      this.mc.font.drawStringWithShadow(SHRenderHelper.shortenStringToLength(this.mc.font, this.getName(), 157), x + 32 + 2, y + 1, 16777215);
+      List list = this.mc.font.listFormattedStringToWidth(this.getDescription(), 157);
 
       for (int i = 0; i < 2 && i < list.size(); i++) {
-         this.mc.fontRendererObj.drawStringWithShadow((String)list.get(i), x + 32 + 2, y + 12 + 10 * i, 8421504);
+         this.mc.font.drawStringWithShadow((String)list.get(i), x + 32 + 2, y + 12 + 10 * i, 8421504);
       }
    }
 

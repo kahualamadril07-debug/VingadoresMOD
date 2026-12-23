@@ -21,7 +21,7 @@ public class PlayerSize {
       this.width = this.height = this.eyeHeight = scale;
    }
 
-   public void updateTick(Player player, float scale) {
+   public void tick(Player player, float scale) {
       this.prevWidth = this.width;
       this.prevHeight = this.height;
       this.prevEyeHeight = this.eyeHeight;
@@ -46,26 +46,26 @@ public class PlayerSize {
       float h0 = player.height;
       double x0 = player.posX;
       double z0 = player.posZ;
-      SHReflection.setSize(player, 0.6F * this.width, 1.8F * this.height);
+      SHReflection.refreshDimensions(player, 0.6F * this.width, 1.8F * this.height);
       float dh = player.height - h0;
-      player.setPosition(x0, player.posY - dh / 2.0F, z0);
+      player.setPos(x0, player.posY - dh / 2.0F, z0);
       if (player.onGround) {
-         player.moveEntity(0.0, dh / 2.0F, 0.0);
+         player.move(0.0, dh / 2.0F, 0.0);
       } else {
          AABB aabb = player.boundingBox.copy();
          aabb.maxY -= dh / 2.0F;
-         if (!WorldHelper.getCollidingBoundingBoxes(player, aabb).isEmpty()) {
-            player.moveEntity(0.0, dh / 2.0F, 0.0);
+         if (!WorldHelper.getCollisions(player, aabb).isEmpty()) {
+            player.move(0.0, dh / 2.0F, 0.0);
          }
 
          aabb = player.boundingBox.copy();
          aabb.minY -= dh / 2.0F;
-         if (!WorldHelper.getCollidingBoundingBoxes(player, aabb).isEmpty()) {
-            player.moveEntity(0.0, -dh / 2.0F, 0.0);
+         if (!WorldHelper.getCollisions(player, aabb).isEmpty()) {
+            player.move(0.0, -dh / 2.0F, 0.0);
          }
       }
 
-      if (!player.worldObj.isRemote) {
+      if (!player.level.isClientSide) {
          SHNetworkManager.wrapper.sendToDimension(new MessageOnGround(player), player.dimension);
       }
 

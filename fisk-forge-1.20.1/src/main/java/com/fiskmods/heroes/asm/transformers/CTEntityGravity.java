@@ -26,11 +26,11 @@ public abstract class CTEntityGravity extends SHClassTransformer {
    public void setupMappings() {
       for (String path : this.classPaths) {
          this.visit(path);
-         this.patchMethod("h", "onUpdate", "()V", this::onUpdate);
+         this.patchMethod("h", "onUpdate", "()V", this::tick);
       }
    }
 
-   public boolean onUpdate(InsnList in, InsnList out) {
+   public boolean tick(InsnList in, InsnList out) {
       boolean success = false;
 
       for (AbstractInsnNode node : in.toArray()) {

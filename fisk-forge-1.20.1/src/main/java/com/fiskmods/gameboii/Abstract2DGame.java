@@ -65,9 +65,9 @@ public abstract class Abstract2DGame implements IGame, ISaveObject {
    }
 
    @Override
-   public void keyTyped(char character, int keyCode) {
+   public void keyPressed(char character, int keyCode) {
       if (this.currentScreen != null) {
-         this.currentScreen.keyTyped(character, keyCode);
+         this.currentScreen.keyPressed(character, keyCode);
       }
    }
 

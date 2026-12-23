@@ -41,7 +41,7 @@ public class BeamChangeListener {
    }
 
    public static <T> void listen(Entity entity, boolean result, SoundTrigger[] triggers, Modifier[] modifiers) {
-      if (entity.worldObj.isRemote && entity instanceof LivingEntity) {
+      if (entity.level.isClientSide && entity instanceof LivingEntity) {
          Hero hero = HeroTracker.get(entity);
          if (hero != null) {
             SoundTrigger trigger = triggers[result ? 0 : 1];

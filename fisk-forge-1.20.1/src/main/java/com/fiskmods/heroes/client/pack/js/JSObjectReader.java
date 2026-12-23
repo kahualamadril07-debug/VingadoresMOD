@@ -21,7 +21,7 @@ public class JSObjectReader<T extends JSObject<T, ?>> extends HPObjectReader<T> 
       return "js";
    }
 
-   protected T constructObj(IResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
+   protected T constructObj(ResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
       return this.constructor.apply(FileHelper.readLines(new BufferedReader(reader)));
    }
 }

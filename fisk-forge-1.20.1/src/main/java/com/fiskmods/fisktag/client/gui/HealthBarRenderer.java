@@ -43,8 +43,8 @@ public class HealthBarRenderer {
       float total = SHRenderHelper.interpolate(this.totalAmount, this.prevTotalAmount);
       int c2 = SHRenderHelper.getHalfShadowColor(color);
       int ch = h - 8;
-      float cw = Mth.clamp_float((total - 3.0F) * -10.0F / 17.0F + 16.0F, 6.0F, 16.0F);
-      float cs = Mth.clamp_float((total - 3.0F) * -4.0F / 17.0F + 6.0F, 2.0F, 6.0F);
+      float cw = Mth.clamp((total - 3.0F) * -10.0F / 17.0F + 16.0F, 6.0F, 16.0F);
+      float cs = Mth.clamp((total - 3.0F) * -4.0F / 17.0F + 6.0F, 2.0F, 6.0F);
       float cx = x - total * (cw + cs) / 2.0F + cs / 2.0F;
       float cy = y + 4.0F;
       float w = x - cx + 60.0F;

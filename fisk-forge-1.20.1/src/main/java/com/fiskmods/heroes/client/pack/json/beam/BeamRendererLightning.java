@@ -54,11 +54,11 @@ public class BeamRendererLightning implements IBeamRenderer {
       int segs = this.segments.apply(dist, scale * 16.0F);
       int layers = 3 + MC.gameSettings.ambientOcclusion * 4;
       GL11.glPushMatrix();
-      GL11.glTranslated(-src.xCoord, -src.yCoord, -src.zCoord);
+      GL11.glTranslated(-src.x, -src.y, -src.z);
       SHRenderHelper.faceVec(dst, src);
       GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
       if (this.bloom != null) {
-         layers = Math.max(Mth.floor_double(layers * this.bloom.getQuality()), 2);
+         layers = Math.max(Mth.floor(layers * this.bloom.getQuality()), 2);
          alpha = 1.0F / layers * this.bloom.getStrength();
          if (this.bloom.scaleToSize()) {
             bScale = Math.min(width, height);
@@ -77,7 +77,7 @@ public class BeamRendererLightning implements IBeamRenderer {
             if (seg < segs - 1) {
                float f = (float)((Math.PI / 2) * this.intensity * (1.0 - (double)seg / segs) / dist);
                segDst = Vec3.createVectorHelper(0.0, (seg + 1) * dist / segs, 0.0);
-               segDst.rotateAroundX(this.rand.next() * f);
+               segDst.xRot(this.rand.next() * f);
                segDst.rotateAroundZ(this.rand.next() * f);
             } else {
                segDst = Vec3.createVectorHelper(0.0, dist, 0.0);
@@ -85,16 +85,16 @@ public class BeamRendererLightning implements IBeamRenderer {
 
             if (this.bounds != null) {
                float w = (width / beamScale + height / beamScale) / 2.0F * scale;
-               segDst.xCoord = Mth.clamp_double(segDst.xCoord, -this.bounds[0] * w, this.bounds[0] * w);
-               segDst.zCoord = Mth.clamp_double(segDst.zCoord, -this.bounds[1] * w, this.bounds[1] * w);
+               segDst.x = Mth.clamp_double(segDst.x, -this.bounds[0] * w, this.bounds[0] * w);
+               segDst.z = Mth.clamp_double(segDst.z, -this.bounds[1] * w, this.bounds[1] * w);
             }
 
-            segDst.yCoord = Mth.clamp_double(segDst.yCoord, 0.0, dist);
+            segDst.y = Mth.clamp_double(segDst.y, 0.0, dist);
             double segLength = segSrc.distanceTo(segDst);
             double d0 = FiskMath.lerp(scale0, scale1, (double)seg / segs);
             double d1 = FiskMath.lerp(scale0, scale1, (seg + 1.0) / segs);
             GL11.glPushMatrix();
-            GL11.glTranslated(segSrc.xCoord, segSrc.yCoord, segSrc.zCoord);
+            GL11.glTranslated(segSrc.x, segSrc.y, segSrc.z);
             SHRenderHelper.faceVec(segSrc, segDst);
 
             for (int layer = 1; layer <= layers; layer++) {
@@ -127,30 +127,30 @@ public class BeamRendererLightning implements IBeamRenderer {
                double h0 = h * d0;
                double h1 = h * d1;
                tessellator.startDrawingQuads();
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                tessellator.addVertex(w0, h0, 0.0);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                tessellator.addVertex(w, h, length);
                tessellator.addVertex(-w, h, length);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                tessellator.addVertex(-w0, h0, 0.0);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                tessellator.addVertex(-w, -h, length);
                tessellator.addVertex(w, -h, length);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                tessellator.addVertex(w0, -h0, 0.0);
                tessellator.addVertex(-w0, -h0, 0.0);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                tessellator.addVertex(-w, h, length);
                tessellator.addVertex(-w, -h, length);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                tessellator.addVertex(-w0, -h0, 0.0);
                tessellator.addVertex(-w0, h0, 0.0);
                tessellator.addVertex(w0, -h0, 0.0);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                tessellator.addVertex(w, -h, length);
                tessellator.addVertex(w, h, length);
-               tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+               tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                tessellator.addVertex(w0, h0, 0.0);
                if (layer >= layers || seg == 0) {
                   tessellator.addVertex(w0, -h0, 0.0);
@@ -160,7 +160,7 @@ public class BeamRendererLightning implements IBeamRenderer {
                }
 
                if (layer >= layers || seg == segs - 1) {
-                  tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+                  tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                   tessellator.addVertex(-w, h, length);
                   tessellator.addVertex(w, h, length);
                   tessellator.addVertex(w, -h, length);
@@ -168,12 +168,12 @@ public class BeamRendererLightning implements IBeamRenderer {
                }
 
                if (layer >= layers) {
-                  tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity0);
+                  tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity0);
                   tessellator.addVertex(-w, h, 0.0);
                   tessellator.addVertex(w, h, 0.0);
                   tessellator.addVertex(w, -h, 0.0);
                   tessellator.addVertex(-w, -h, 0.0);
-                  tessellator.setColorRGBA_F((float)c.xCoord, (float)c.yCoord, (float)c.zCoord, a * opacity1);
+                  tessellator.setColorRGBA_F((float)c.x, (float)c.y, (float)c.z, a * opacity1);
                   tessellator.addVertex(w, -h, length);
                   tessellator.addVertex(w, h, length);
                   tessellator.addVertex(-w, h, length);
@@ -258,7 +258,7 @@ public class BeamRendererLightning implements IBeamRenderer {
             in.endObject();
             int i = min;
             double d = spacing;
-            this.segments = (dist, scale) -> Math.max(Mth.floor_double(dist / d / scale.floatValue()), i);
+            this.segments = (dist, scale) -> Math.max(Mth.floor(dist / d / scale.floatValue()), i);
          } else {
             in.skipValue();
          }

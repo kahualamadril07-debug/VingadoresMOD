@@ -50,7 +50,7 @@ public enum RenderItemGameboii implements IItemRenderer {
       if (type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
          RenderPlayer render = (RenderPlayer)RenderManager.instance.getEntityRenderObject(mc.thePlayer);
          float partialTicks = ClientRenderHandler.renderTick;
-         float pitch = mc.thePlayer.prevRotationPitch + (mc.thePlayer.rotationPitch - mc.thePlayer.prevRotationPitch) * partialTicks;
+         float pitch = mc.thePlayer.xRotO + (mc.thePlayer.xRot - mc.thePlayer.xRotO) * partialTicks;
          float swing = mc.thePlayer.getSwingProgress(partialTicks);
          float f = 1.6F;
          GL11.glPopMatrix();
@@ -59,8 +59,8 @@ public enum RenderItemGameboii implements IItemRenderer {
          GL11.glRotatef(-45.0F, 0.0F, 1.0F, 0.0F);
          GL11.glScalef(4.0F, 4.0F, 4.0F);
          GL11.glTranslatef(
-            -Mth.sin(Mth.sqrt_float(swing) * (float) Math.PI) * 0.4F,
-            Mth.sin(Mth.sqrt_float(swing) * (float) Math.PI * 2.0F) * 0.2F,
+            -Mth.sin(Mth.sqrt(swing) * (float) Math.PI) * 0.4F,
+            Mth.sin(Mth.sqrt(swing) * (float) Math.PI * 2.0F) * 0.2F,
             -Mth.sin(swing * (float) Math.PI) * 0.2F
          );
          swing = 1.0F - pitch / 45.0F + 0.1F;
@@ -125,25 +125,25 @@ public enum RenderItemGameboii implements IItemRenderer {
             float max = 0.2F / scale;
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, -max * GameboiiButtons.z());
-            mc.fontRendererObj.drawString("Z", 0, 0, -1);
+            mc.font.drawString("Z", 0, 0, -1);
             GL11.glPopMatrix();
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, -max * GameboiiButtons.x());
-            mc.fontRendererObj.drawString("X", 15, 15, -1);
+            mc.font.drawString("X", 15, 15, -1);
             GL11.glPopMatrix();
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, -max * GameboiiButtons.c());
-            mc.fontRendererObj.drawString("C", 15, -15, -1);
+            mc.font.drawString("C", 15, -15, -1);
             GL11.glPopMatrix();
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, -max * GameboiiButtons.v());
-            mc.fontRendererObj.drawString("V", 30, 0, -1);
+            mc.font.drawString("V", 30, 0, -1);
             GL11.glPopMatrix();
          } else {
-            mc.fontRendererObj.drawString("Z", 0, 0, -1);
-            mc.fontRendererObj.drawString("X", 15, 15, -1);
-            mc.fontRendererObj.drawString("C", 15, -15, -1);
-            mc.fontRendererObj.drawString("V", 30, 0, -1);
+            mc.font.drawString("Z", 0, 0, -1);
+            mc.font.drawString("X", 15, 15, -1);
+            mc.font.drawString("C", 15, -15, -1);
+            mc.font.drawString("V", 30, 0, -1);
          }
 
          GL11.glPopMatrix();

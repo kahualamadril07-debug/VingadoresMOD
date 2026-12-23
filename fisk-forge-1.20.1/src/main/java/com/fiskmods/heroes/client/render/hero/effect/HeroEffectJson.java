@@ -80,7 +80,7 @@ public abstract class HeroEffectJson implements HeroRenderer.Pass {
       this.conditionals.init(json);
    }
 
-   public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+   public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
    }
 
    public void pushTexture() {
@@ -117,7 +117,7 @@ public abstract class HeroEffectJson implements HeroRenderer.Pass {
 
    public void bindTexture(Entity entity, int slot, String key, int pass) {
       if (entity instanceof LivingEntity) {
-         this.bindTexture(entity, ((LivingEntity)entity).getEquipmentInSlot(4 - slot), key, pass);
+         this.bindTexture(entity, ((LivingEntity)entity).getItemBySlot(4 - slot), key, pass);
       } else {
          this.bindTexture(entity, null, key, pass);
       }

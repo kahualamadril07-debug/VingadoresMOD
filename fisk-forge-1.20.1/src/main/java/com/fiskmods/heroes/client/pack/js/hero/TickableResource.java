@@ -13,6 +13,6 @@ public abstract class TickableResource extends InitializableResource {
    protected abstract void tick(LivingEntity var1, HeroIteration var2, int var3, Phase var4);
 
    @Override
-   protected void load(IResourceManager manager) throws IOException {
+   protected void load(ResourceManager manager) throws IOException {
    }
 }

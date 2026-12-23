@@ -38,7 +38,7 @@ public interface IBeamModifier {
       MovingObjectPosition mop = Raytrace.rayTrace(entity, targets, radius, range);
       this.onShoot(entity, hero, entry, mop, targets, radius, range, progress);
       Vars.HEAT_VISION_LENGTH.set(entity, mop != null && mop.hitInfo instanceof Double ? (Double)mop.hitInfo : range);
-      if (entity.worldObj.isRemote) {
+      if (entity.level.isClientSide) {
          this.doParticles(entity, mop, scale);
       }
    }
@@ -49,14 +49,14 @@ public interface IBeamModifier {
          List<BeamRenderData> list = AbstractRenderPropBeam.getAll(HeroTracker.iter(entity), entity, this.getRenderProp(), EffectBeam.DEFAULT_DATA);
          if (!list.isEmpty()) {
             JSEntity e = JSEntityLiving.wrap(entity);
-            Vec3 look = Vectors.multiply(entity.getLookVec(), -1.0);
+            Vec3 look = Vectors.multiply(entity.getLookAngle(), -1.0);
 
             for (BeamRenderData data : list) {
                try {
                   JsonParticles particles = data.getParticles();
                   if (particles != null) {
-                     float yaw = (float)Math.toRadians(entity.rotationYaw);
-                     float pitch = (float)Math.toRadians(entity.rotationPitch);
+                     float yaw = (float)Math.toRadians(entity.yRot);
+                     float pitch = (float)Math.toRadians(entity.xRot);
 
                      for (ParticleEmitter emitter : particles.emitters) {
                         if (emitter.condition.get(e, false)) {
@@ -73,34 +73,34 @@ public interface IBeamModifier {
                                  (Math.random() * 2.0 - 1.0) * randOff[0], (Math.random() * 2.0 - 1.0) * randOff[1], (Math.random() * 2.0 - 1.0) * randOff[2]
                               );
                               Vec3 m = motion;
-                              p.rotateAroundX(pitch);
-                              p.rotateAroundY(-yaw);
-                              p.xCoord = p.xCoord * scale + mop.hitVec.xCoord;
-                              p.yCoord = p.yCoord * scale + mop.hitVec.yCoord;
-                              p.zCoord = p.zCoord * scale + mop.hitVec.zCoord;
+                              p.xRot(pitch);
+                              p.yRot(-yaw);
+                              p.x = p.x * scale + mop.hitVec.x;
+                              p.y = p.y * scale + mop.hitVec.y;
+                              p.z = p.z * scale + mop.hitVec.z;
                               if (!emitter.isRGB) {
                                  m = motion.addVector(
                                     (Math.random() * 2.0 - 1.0) * randMot[0],
                                     (Math.random() * 2.0 - 1.0) * randMot[1],
                                     (Math.random() * 2.0 - 1.0) * randMot[2]
                                  );
-                                 m.rotateAroundX(pitch);
-                                 m.rotateAroundY(-yaw);
-                                 m.xCoord *= scale;
-                                 m.yCoord *= scale;
-                                 m.zCoord *= scale;
+                                 m.xRot(pitch);
+                                 m.yRot(-yaw);
+                                 m.x *= scale;
+                                 m.y *= scale;
+                                 m.z *= scale;
                               }
 
                               RenderPropParticles.scale(
                                  emitter.constructor
                                     .instantiate(
-                                       entity.worldObj,
-                                       p.xCoord,
-                                       p.yCoord,
-                                       p.zCoord,
-                                       m.xCoord,
-                                       m.yCoord,
-                                       m.zCoord
+                                       entity.level,
+                                       p.x,
+                                       p.y,
+                                       p.z,
+                                       m.x,
+                                       m.y,
+                                       m.z
                                     ),
                                  scale
                               );

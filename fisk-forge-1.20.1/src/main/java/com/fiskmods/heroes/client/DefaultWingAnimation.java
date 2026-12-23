@@ -17,29 +17,29 @@ public class DefaultWingAnimation {
 
    public static void apply(LivingEntity entity, WingPair pair, float timer) {
       Vec3 motion = SHClientUtils.getMotion(entity);
-      float differential = SHRenderHelper.interpolate(entity.rotationYaw - entity.renderYawOffset, entity.prevRotationYaw - entity.prevRenderYawOffset) / 180.0F;
+      float differential = SHRenderHelper.interpolate(entity.yRot - entity.renderYawOffset, entity.yRotO - entity.prevRenderYawOffset) / 180.0F;
       float boost = 1.0F;
       float dive = 1.0F;
       float descent = 0.0F;
       float drag = 0.0F;
       if (SHPredicates.GLIDING_FLIGHT2.test(entity)) {
          boost = Math.max(1.0F - timer, FiskMath.curve(Vars.GLIDING_TIMER.interpolate(entity)));
-         drag = Mth.sqrt_double(motion.xCoord * motion.xCoord + motion.zCoord * motion.zCoord);
-         drag = Mth.sqrt_float(FiskMath.curve(Math.min(drag / 2.0F, 1.0F)));
-         int i = motion.yCoord < 0.0 ? -1 : 1;
-         descent = Math.min(i * (float)motion.yCoord / 2.0F, 1.0F);
-         descent = Mth.sqrt_float(FiskMath.curve(descent)) / 3.0F * i;
+         drag = Mth.sqrt_double(motion.x * motion.x + motion.z * motion.z);
+         drag = Mth.sqrt(FiskMath.curve(Math.min(drag / 2.0F, 1.0F)));
+         int i = motion.y < 0.0 ? -1 : 1;
+         descent = Math.min(i * (float)motion.y / 2.0F, 1.0F);
+         descent = Mth.sqrt(FiskMath.curve(descent)) / 3.0F * i;
       }
 
-      if (motion.yCoord < 0.0) {
+      if (motion.y < 0.0) {
          motion = motion.normalize();
-         dive -= (float)Math.pow(-motion.yCoord, 1.5) * boost;
+         dive -= (float)Math.pow(-motion.y, 1.5) * boost;
       }
 
       pair.right.rotX = pair.left.rotX = FiskMath.lerp(0.2F + Math.abs(descent) * 0.8F, -0.2F, boost);
       pair.right.rotZ = pair.left.rotZ = 1.570796F * (1.0F - dive) - FiskMath.lerp(0.15F - descent * 0.9F, 0.4F, boost);
       float swing = entity.getSwingProgress(ClientRenderHandler.renderTick);
-      swing = Mth.sin(Mth.sqrt_float(swing) * (float) Math.PI * 2.0F) * 0.18F;
+      swing = Mth.sin(Mth.sqrt(swing) * (float) Math.PI * 2.0F) * 0.18F;
       pair.right.rotY = ((boost - 1.0F) * drag * 5.0F - 1.0F + differential * 2.0F * -1.0F) * 0.1F + swing;
       pair.left.rotY = ((boost - 1.0F) * drag * 5.0F - 1.0F + differential * 2.0F * 1.0F) * 0.1F - swing;
       pair.right.flexY = FiskMath.lerp(0.22222F + descent * 1.33333F + drag * 0.88888F, -0.333333F - differential * -1.0F * 0.88888F, boost);

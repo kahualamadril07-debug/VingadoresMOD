@@ -13,6 +13,6 @@ public class KeyPressToggleHover extends KeyPressToggleOptional {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return !player.capabilities.isFlying && !player.onGround;
+      return !player.getAbilities.flying && !player.onGround;
    }
 }

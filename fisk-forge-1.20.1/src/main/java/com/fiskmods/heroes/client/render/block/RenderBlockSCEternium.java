@@ -45,13 +45,13 @@ public enum RenderBlockSCEternium implements ISimpleBlockRenderingHandler {
       float maxY = 1.0F;
       float w = f * 1.0F;
       float h = f * 2.0F;
-      if (world.getBlock(x, y - 1, z) != block) {
+      if (world.getBlockState(x, y - 1, z) != block) {
          minY = h;
          renderer.setRenderBounds(0.0, 0.0, 0.0, 1.0, minY, 1.0);
          flag |= renderer.renderStandardBlock(block, x, y, z);
       }
 
-      if (world.getBlock(x, y + 1, z) != block) {
+      if (world.getBlockState(x, y + 1, z) != block) {
          maxY = 1.0F - h;
          renderer.setRenderBounds(0.0, maxY, 0.0, 1.0, 1.0, 1.0);
          flag |= renderer.renderStandardBlock(block, x, y, z);

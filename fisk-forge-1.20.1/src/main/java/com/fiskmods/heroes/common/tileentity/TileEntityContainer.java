@@ -124,11 +124,11 @@ public abstract class TileEntityContainer extends TileEntitySH implements Contai
 
    @Override
    public void readCustomNBT(CompoundTag compound) {
-      if (!compound.hasKey("LoadInventory", 1) || compound.getBoolean("LoadInventory")) {
-         ListTag nbttaglist = compound.getTagList("Items", 10);
+      if (!compound.contains("LoadInventory", 1) || compound.getBoolean("LoadInventory")) {
+         ListTag nbttaglist = compound.getList("Items", 10);
          this.setItemStacks(new ItemStack[this.getSizeInventory()]);
 
-         for (int i = 0; i < nbttaglist.tagCount(); i++) {
+         for (int i = 0; i < nbttaglist.size(); i++) {
             CompoundTag nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
             byte slot = nbttagcompound1.getByte("Slot");
             if (slot >= 0 && slot < this.getItemStacks().length) {
@@ -141,20 +141,20 @@ public abstract class TileEntityContainer extends TileEntitySH implements Contai
    @Override
    public void writeCustomNBT(CompoundTag compound) {
       boolean flag = SHTileHelper.getTileBase(this) == this;
-      compound.setBoolean("LoadInventory", flag);
+      compound.putBoolean("LoadInventory", flag);
       if (flag) {
          ListTag nbttaglist = new ListTag();
 
          for (int i = 0; i < this.getItemStacks().length; i++) {
             if (this.getItemStacks()[i] != null) {
                CompoundTag nbttagcompound1 = new CompoundTag();
-               nbttagcompound1.setByte("Slot", (byte)i);
-               this.getItemStacks()[i].writeToNBT(nbttagcompound1);
-               nbttaglist.appendTag(nbttagcompound1);
+               nbttagcompound1.putByte("Slot", (byte)i);
+               this.getItemStacks()[i].save(nbttagcompound1);
+               nbttaglist.add(nbttagcompound1);
             }
          }
 
-         compound.setTag("Items", nbttaglist);
+         compound.put("Items", nbttaglist);
       }
    }
 
@@ -163,8 +163,8 @@ public abstract class TileEntityContainer extends TileEntitySH implements Contai
    }
 
    public boolean isUseableByPlayer(Player player) {
-      return this.worldObj.getBlock(this.xCoord, this.yCoord, this.zCoord) == this.getBlockType()
-         && player.getDistanceSq(this.xCoord + 0.5, this.yCoord + 0.5, this.zCoord + 0.5) <= 64.0;
+      return this.level.getBlockState(this.x, this.y, this.z) == this.getBlockType()
+         && player.distanceToSqr(this.x + 0.5, this.y + 0.5, this.z + 0.5) <= 64.0;
    }
 
    public void openChest() {

@@ -32,7 +32,7 @@ public class FlightMouseManager {
       float dx = mc.mouseHelper.deltaX * f2;
       float dy = mc.mouseHelper.deltaY * f2 * invert;
       float dpitch = (float)(Math.cos((float)(roll / 180.0F * Math.PI)) * dy);
-      rollTarget = Mth.clamp_float(rollTarget + dx / 8.0F, -180.0F, 180.0F);
+      rollTarget = Mth.clamp(rollTarget + dx / 8.0F, -180.0F, 180.0F);
       mc.thePlayer.setAngles(dx, dpitch);
 
       while (roll > 180.0F) {
@@ -50,13 +50,13 @@ public class FlightMouseManager {
       float f = Vars.FLIGHT_BOOST_TIMER.interpolate(mc.thePlayer, partialTicks);
       if (f > 0.0F) {
          f = FiskMath.curve(f);
-         Vec3 look = mc.thePlayer.getLook(partialTicks);
+         Vec3 look = mc.thePlayer.getViewVector(partialTicks);
          Vec3 motion = SHClientUtils.getMotion(mc.thePlayer);
-         double vel = motion.xCoord * motion.xCoord + motion.zCoord * motion.zCoord;
-         double dir = look.xCoord * look.xCoord + look.zCoord * look.zCoord;
+         double vel = motion.x * motion.x + motion.z * motion.z;
+         double dir = look.x * look.x + look.z * look.z;
          if (vel > 0.0 && dir > 0.0) {
-            double d = (motion.xCoord * look.xCoord + motion.zCoord * look.zCoord) / Math.sqrt(vel * dir);
-            double d1 = motion.xCoord * look.zCoord - motion.zCoord * look.xCoord;
+            double d = (motion.x * look.x + motion.z * look.z) / Math.sqrt(vel * dir);
+            double d1 = motion.x * look.z - motion.z * look.x;
             rollTarget = (float)(Math.signum(d1) * Math.acos(d) * 180.0 / Math.PI * Math.min(vel, 1.0) / 2.5);
          } else {
             rollTarget *= 0.8F;
@@ -67,7 +67,7 @@ public class FlightMouseManager {
          rollTarget = 0.0F;
       }
 
-      rollTarget = f * Mth.clamp_float(rollTarget, -90.0F, 90.0F);
+      rollTarget = f * Mth.clamp(rollTarget, -90.0F, 90.0F);
       roll = (rollTarget + roll * 2.0F) / 3.0F;
       if (roll != 0.0F && SHClientConfig.screenTilt.test()) {
          gl.rotate(SHRenderHelper.interpolate(roll, prevRoll), 0.0, 0.0, 1.0);

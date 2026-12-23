@@ -48,7 +48,7 @@ public class MessageProjectile {
          this.piercing = ray.isPiercing();
          this.data = data;
          if (ray.getShooter() != null) {
-            this.shooter = ray.getShooter().getEntityId();
+            this.shooter = ray.getShooter().getId();
          }
       }
 
@@ -57,7 +57,7 @@ public class MessageProjectile {
          Level world = this.getWorld();
          ProjectileTracker tracker = ProjectileTracker.get(world);
          ProjectileRay ray = new ProjectileRay(
-            this.getEntity(Entity.class, this.shooter), this.origin, this.target, world.getTotalWorldTime(), this.duration, this.drop, this.radius
+            this.getEntity(Entity.class, this.shooter), this.origin, this.target, world.getGameTime(), this.duration, this.drop, this.radius
          );
          ray.setTrailLength(this.trailLength);
          ray.setPiercing(this.piercing);
@@ -84,12 +84,12 @@ public class MessageProjectile {
       public void toBytes(ByteBuf buf) {
          buf.writeShort(this.id);
          buf.writeInt(this.shooter);
-         buf.writeDouble(this.origin.xCoord);
-         buf.writeDouble(this.origin.yCoord);
-         buf.writeDouble(this.origin.zCoord);
-         buf.writeFloat((float)(this.target.xCoord - this.origin.xCoord));
-         buf.writeFloat((float)(this.target.yCoord - this.origin.yCoord));
-         buf.writeFloat((float)(this.target.zCoord - this.origin.zCoord));
+         buf.writeDouble(this.origin.x);
+         buf.writeDouble(this.origin.y);
+         buf.writeDouble(this.origin.z);
+         buf.writeFloat((float)(this.target.x - this.origin.x));
+         buf.writeFloat((float)(this.target.y - this.origin.y));
+         buf.writeFloat((float)(this.target.z - this.origin.z));
          BlockPos.toBytes(buf, this.target.blockPos);
          buf.writeByte(this.target.sideHit);
          buf.writeFloat((float)this.duration);
@@ -135,7 +135,7 @@ public class MessageProjectile {
       }
 
       public Execute(Entity entity, Vec3 src, Vec3 dst) {
-         this.id = entity != null ? entity.getEntityId() : -1;
+         this.id = entity != null ? entity.getId() : -1;
          this.src = src;
          this.dst = dst;
       }
@@ -148,28 +148,28 @@ public class MessageProjectile {
 
       public void toBytes(ByteBuf buf) {
          buf.writeInt(this.id);
-         buf.writeFloat((float)this.src.xCoord);
-         buf.writeFloat((float)this.src.yCoord);
-         buf.writeFloat((float)this.src.zCoord);
-         buf.writeFloat((float)this.dst.xCoord);
-         buf.writeFloat((float)this.dst.yCoord);
-         buf.writeFloat((float)this.dst.zCoord);
+         buf.writeFloat((float)this.src.x);
+         buf.writeFloat((float)this.src.y);
+         buf.writeFloat((float)this.src.z);
+         buf.writeFloat((float)this.dst.x);
+         buf.writeFloat((float)this.dst.y);
+         buf.writeFloat((float)this.dst.z);
       }
 
       @Override
       public void receive() {
          ProjectileTracker tracker = ProjectileTracker.get(this.getWorld());
          AABB aabb = AABB.getBoundingBox(
-            this.src.xCoord, this.src.yCoord, this.src.zCoord, this.dst.xCoord, this.dst.yCoord, this.dst.zCoord
+            this.src.x, this.src.y, this.src.z, this.dst.x, this.dst.y, this.dst.z
          );
          Vec3 src1 = this.src;
          Vec3 dst1 = this.src;
          Vec3 v = this.dst.subtract(this.src);
          Vec3 n = v.normalize();
          Matrix m = new Matrix();
-         float yaw = (float)(Math.atan2(v.zCoord, v.xCoord) * 180.0 / Math.PI) - 90.0F;
+         float yaw = (float)(Math.atan2(v.z, v.x) * 180.0 / Math.PI) - 90.0F;
          float pitch = (float)(
-            -(Math.atan2(v.yCoord, Math.sqrt(v.xCoord * v.xCoord + v.zCoord * v.zCoord)) * 180.0 / Math.PI)
+            -(Math.atan2(v.y, Math.sqrt(v.x * v.x + v.z * v.z)) * 180.0 / Math.PI)
          );
          float[][] afloat = new float[][]{{-1.0F, 1.0F}, {1.0F, 1.0F}, {1.0F, 0.0F}, {-1.0F, 0.0F}};
          float w = 0.075F;

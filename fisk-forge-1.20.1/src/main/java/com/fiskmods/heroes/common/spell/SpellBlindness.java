@@ -32,7 +32,7 @@ public class SpellBlindness extends SpellTargeted {
 
    @Override
    public void cast(LivingEntity caster, LivingEntity target) {
-      target.addPotionEffect(new MobEffectInstance(MobEffect.blindness.id, Mth.ceiling_float_int(this.duration * this.rules[0].get()), 0));
+      target.addPotionEffect(new MobEffectInstance(MobEffect.blindness.id, Mth.ceil(this.duration * this.rules[0].get()), 0));
    }
 
    @Override

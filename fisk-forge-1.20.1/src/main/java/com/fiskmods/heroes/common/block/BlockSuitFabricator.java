@@ -31,8 +31,8 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
       super(Material.iron);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (player.canPlayerEdit(x, y, z, side, player.getHeldItem())) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (player.mayBuild(x, y, z, side, player.getMainHandItem())) {
          int metadata = world.getBlockMetadata(x, y, z);
          if (isFront(metadata)) {
             if (isVertical(metadata)) {
@@ -44,7 +44,7 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
             }
          }
 
-         BlockEntity tileentity = world.getTileEntity(x, y, z);
+         BlockEntity tileentity = world.getBlockEntity(x, y, z);
          if (tileentity instanceof TileEntitySuitFabricator) {
             TileEntitySuitFabricator tile = (TileEntitySuitFabricator)tileentity;
 
@@ -56,14 +56,14 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
                   }
 
                   tile.setInventorySlotContents(12 + i, null);
-                  tile.markBlockForUpdate();
-                  world.notifyBlocksOfNeighborChange(x, y, z, this);
+                  tile.sendBlockUpdated();
+                  world.updateNeighborsAt(x, y, z, this);
                   return true;
                }
             }
 
-            if (!world.isRemote) {
-               player.openGui("fiskheroes", 3, world, tile.xCoord, tile.yCoord, tile.zCoord);
+            if (!world.isClientSide) {
+               player.openGui("fiskheroes", 3, world, tile.x, tile.y, tile.z);
             }
          }
       }
@@ -75,23 +75,23 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return -1;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
    @SideOnly(Side.CLIENT)
-   public AABB getSelectedBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getShape(Level world, int x, int y, int z) {
       this.setBlockBoundsBasedOnState(world, x, y, z);
-      return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+      return super.getShape(world, x, y, z);
    }
 
-   public AABB getCollisionBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getCollisionShape(Level world, int x, int y, int z) {
       this.setBlockBoundsBasedOnState(world, x, y, z);
-      return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+      return super.getCollisionShape(world, x, y, z);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
@@ -114,42 +114,42 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
       }
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       int metadata = world.getBlockMetadata(x, y, z);
       int dir = HorizontalDirectionalBlock.getDirection(metadata);
       boolean flag = isVertical(metadata);
       if (isFront(metadata)) {
-         if ((flag ? world.getBlock(x, y - 1, z) : world.getBlock(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1])) != this) {
-            world.setBlockToAir(x, y, z);
+         if ((flag ? world.getBlockState(x, y - 1, z) : world.getBlockState(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1])) != this) {
+            world.removeBlock(x, y, z);
          }
-      } else if ((flag ? world.getBlock(x, y + 1, z) : world.getBlock(x + DIRECTIONS[dir][0], y, z + DIRECTIONS[dir][1])) != this) {
-         world.setBlockToAir(x, y, z);
-         if (!world.isRemote) {
-            this.dropBlockAsItem(world, x, y, z, metadata, 0);
+      } else if ((flag ? world.getBlockState(x, y + 1, z) : world.getBlockState(x + DIRECTIONS[dir][0], y, z + DIRECTIONS[dir][1])) != this) {
+         world.removeBlock(x, y, z);
+         if (!world.isClientSide) {
+            this.destroy(world, x, y, z, metadata, 0);
          }
       }
 
       this.onReceiveUpdate(world, x, y, z);
    }
 
-   public void onBlockAdded(Level world, int x, int y, int z) {
-      super.onBlockAdded(world, x, y, z);
+   public void onPlace(Level world, int x, int y, int z) {
+      super.onPlace(world, x, y, z);
       this.onReceiveUpdate(world, x, y, z);
    }
 
    public void onReceiveUpdate(Level world, int x, int y, int z) {
-      if (!world.isRemote) {
-         BlockEntity tileentity = world.getTileEntity(x, y, z);
+      if (!world.isClientSide) {
+         BlockEntity tileentity = world.getBlockEntity(x, y, z);
          if (tileentity instanceof TileEntitySuitFabricator && SHTileHelper.getTileBase(tileentity) == tileentity) {
             TileEntitySuitFabricator tile = (TileEntitySuitFabricator)tileentity;
-            int i = world.getStrongestIndirectPower(tile.xCoord, tile.yCoord, tile.zCoord);
+            int i = world.getBestNeighborSignal(tile.x, tile.y, tile.z);
             if (tile.redstonePower != i) {
                if (i > 1 && tile.redstonePower <= 1) {
                   tile.startPrint();
-                  tile.markBlockForUpdate();
+                  tile.sendBlockUpdated();
                } else if (i == 1) {
                   tile.cycleIndex();
-                  world.playAuxSFX(1000, x, y, z, 0);
+                  world.levelEvent(1000, x, y, z, 0);
                }
 
                tile.redstonePower = i;
@@ -166,20 +166,20 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
       int metadata = world.getBlockMetadata(x, y, z);
       if (isFront(metadata)) {
          int dir = HorizontalDirectionalBlock.getDirection(metadata);
-         BlockEntity tile = isVertical(metadata) ? world.getTileEntity(x, y - 1, z) : world.getTileEntity(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1]);
+         BlockEntity tile = isVertical(metadata) ? world.getBlockEntity(x, y - 1, z) : world.getBlockEntity(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1]);
          return tile instanceof TileEntitySuitFabricator ? TileEntitySuitFabricator.calcRedstoneFromProgress(((TileEntitySuitFabricator)tile).printTime) : 0;
       } else {
-         return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getTileEntity(x, y, z));
+         return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
       }
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
-      return isFront(metadata) ? Item.getItemById(0) : super.getItemDropped(metadata, rand, fortune);
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+      return isFront(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, rand, fortune);
    }
 
-   public void dropBlockAsItemWithChance(Level world, int x, int y, int z, int metadata, float dropChance, int fortune) {
+   public void dropResources(Level world, int x, int y, int z, int metadata, float dropChance, int fortune) {
       if (!isFront(metadata)) {
-         super.dropBlockAsItemWithChance(world, x, y, z, metadata, dropChance, 0);
+         super.dropResources(world, x, y, z, metadata, dropChance, 0);
       }
    }
 
@@ -188,7 +188,7 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
    }
 
    public void onBlockHarvested(Level world, int x, int y, int z, int metadata, Player player) {
-      if (player.capabilities.isCreativeMode && isFront(metadata)) {
+      if (player.getAbilities.instabuild && isFront(metadata)) {
          if (isVertical(metadata)) {
             y--;
          } else {
@@ -197,16 +197,16 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
             z -= DIRECTIONS[dir][1];
          }
 
-         if (world.getBlock(x, y, z) == this) {
-            world.setBlockToAir(x, y, z);
+         if (world.getBlockState(x, y, z) == this) {
+            world.removeBlock(x, y, z);
          }
       }
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       FiskServerUtils.dropItems(world, x, y, z);
       world.updateNeighborsAboutBlockChange(x, y, z, block);
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
    public BlockEntity createNewTileEntity(Level world, int metadata) {

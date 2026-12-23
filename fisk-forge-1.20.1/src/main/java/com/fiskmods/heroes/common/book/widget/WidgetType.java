@@ -158,8 +158,8 @@ public enum WidgetType {
       @Override
       public Dimension getSize(Widget widget) {
          return new Dimension(
-            Minecraft.getMinecraft().fontRendererObj.getStringWidth((String)widget.type.handleObject(widget, this)),
-            Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT
+            Minecraft.getMinecraft().font.getStringWidth((String)widget.type.handleObject(widget, this)),
+            Minecraft.getMinecraft().font.FONT_HEIGHT
          );
       }
 
@@ -178,7 +178,7 @@ public enum WidgetType {
       public Object handleObject(Widget widget, WidgetType type) {
          if (type == TEXT && widget.stacks.length > 0 && widget.stacks[0].length > 0) {
             ItemStack stack = widget.stacks[0][0];
-            return String.format("<link=%s>%s</link>", stack.getUnlocalizedName(), stack.getDisplayName());
+            return String.format("<link=%s>%s</link>", stack.getDescriptionId(), stack.getHoverName());
          } else {
             return widget.value;
          }
@@ -187,7 +187,7 @@ public enum WidgetType {
       @Override
       public Point offset(Widget widget, WidgetType type) {
          return type == TEXT
-            ? new Point(Math.round(12.0F * widget.scale), Math.round(Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT / 2 * (widget.scale - 1.0F)))
+            ? new Point(Math.round(12.0F * widget.scale), Math.round(Minecraft.getMinecraft().font.FONT_HEIGHT / 2 * (widget.scale - 1.0F)))
             : WidgetType.OFFSET_ZERO;
       }
 

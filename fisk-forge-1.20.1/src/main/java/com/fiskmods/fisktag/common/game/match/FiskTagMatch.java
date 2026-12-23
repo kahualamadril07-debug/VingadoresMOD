@@ -40,7 +40,7 @@ public abstract class FiskTagMatch {
       this.timeRemaining = time;
    }
 
-   public abstract Tag writeToNBT(CompoundTag var1);
+   public abstract Tag save(CompoundTag var1);
 
    public ScoreTally getScore() {
       return this.score;

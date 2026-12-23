@@ -24,14 +24,14 @@ public abstract class AbstractSchematicIDMap implements SchematicIDMap {
 
    @Override
    public final void readFromNBT(CompoundTag nbt) {
-      this.idTag = nbt.getCompoundTag(this.format.tagName);
+      this.idTag = nbt.getCompound(this.format.tagName);
       this.readFromTag(this.idTag, this.idMap);
    }
 
    @Override
-   public final void writeToNBT(CompoundTag nbt) {
+   public final void save(CompoundTag nbt) {
       if (this.idTag != null) {
-         nbt.setTag(this.format.tagName, this.idTag);
+         nbt.put(this.format.tagName, this.idTag);
       }
    }
 }

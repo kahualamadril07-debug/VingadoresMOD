@@ -30,7 +30,7 @@ public class ModifierWeakness extends Modifier {
       LivingEntity entity, LivingEntity attacker, Hero hero, ModifierEntry entry, DamageSource source, float amount, float originalAmount
    ) {
       if (entry.get(PowerProperty.DAMAGE_TYPE).isPresent(source)) {
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             entry.dispatchSoundAtEntity(entity, SoundTrigger.APPLY);
          }
 

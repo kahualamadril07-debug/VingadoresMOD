@@ -105,16 +105,16 @@ public class RenderPropParticles extends HeroRenderProp {
 
    public static void setup(LivingEntity entity, Matrix m, Vec3 pos, float scale) {
       m.scale(-1.0, 1.0, -1.0);
-      pos.yCoord = pos.yCoord + (Vectors.getOffset(entity) - 0.21F * entity.height / 1.8F);
+      pos.y = pos.y + (Vectors.getOffset(entity) - 0.21F * entity.height / 1.8F);
       Vec3 motion = SHClientUtils.getCurrMotion(entity);
       ModelHelper.rotateGliding(entity, motion, m, 1.0F);
       int id = Vars.WEB_ROPE_ID.get(entity);
       Entity rope;
       float timer;
-      if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.worldObj.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = rope.posX - pos.xCoord;
-         double dy = rope.posY + rope.height / 2.0F - pos.yCoord;
-         double dz = rope.posZ - pos.zCoord;
+      if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.level.getEntityByID(id)) instanceof EntityWebRope) {
+         double dx = rope.posX - pos.x;
+         double dy = rope.posY + rope.height / 2.0F - pos.y;
+         double dz = rope.posZ - pos.z;
          ModelHelper.rotateWebSwing(entity, motion, m, dx, dy, dz, timer, 1.0F);
       }
 
@@ -140,21 +140,21 @@ public class RenderPropParticles extends HeroRenderProp {
                Vec3 offsets = Vectors.multiply(Vectors.create(off), anchor != null ? scale / 16.0F : scale);
                Vec3 motion = Vec3.createVectorHelper(mot[0], mot[1], mot[2]);
                if (isFirstPerson) {
-                  offsets.yCoord *= -1.0;
-                  offsets.zCoord *= -1.0;
+                  offsets.y *= -1.0;
+                  offsets.z *= -1.0;
                   if (emitter.lockFPYaw.get(e, isFirstPerson)) {
-                     yaw = entity.rotationYaw;
+                     yaw = entity.yRot;
                   }
                }
 
                for (int side = 0; side < mirror; side++) {
                   float scalem = 1.0F;
                   if (!emitter.isRGB) {
-                     motion.xCoord *= -1.0;
+                     motion.x *= -1.0;
                      scalem = scale;
                   }
 
-                  offsets.xCoord *= -1.0;
+                  offsets.x *= -1.0;
                   Vec3 p = Vectors.add(pos, isFirstPerson ? orient(offsets, yaw) : orient(entity, biped, anchor, offsets, m, yaw, scale, isClientPlayer));
                   Vec3 m1 = emitter.isRGB ? motion : orient(motion, yaw);
 
@@ -162,13 +162,13 @@ public class RenderPropParticles extends HeroRenderProp {
                      scale(
                         emitter.constructor
                            .instantiate(
-                              entity.worldObj,
-                              p.xCoord + (Math.random() * 2.0 - 1.0) * randOff[0] * scale,
-                              p.yCoord + (Math.random() * 2.0 - 1.0) * randOff[1] * scale,
-                              p.zCoord + (Math.random() * 2.0 - 1.0) * randOff[2] * scale,
-                              (m1.xCoord + (Math.random() * 2.0 - 1.0) * randMot[0]) * scalem,
-                              (m1.yCoord + (Math.random() * 2.0 - 1.0) * randMot[1]) * scalem,
-                              (m1.zCoord + (Math.random() * 2.0 - 1.0) * randMot[2]) * scalem
+                              entity.level,
+                              p.x + (Math.random() * 2.0 - 1.0) * randOff[0] * scale,
+                              p.y + (Math.random() * 2.0 - 1.0) * randOff[1] * scale,
+                              p.z + (Math.random() * 2.0 - 1.0) * randOff[2] * scale,
+                              (m1.x + (Math.random() * 2.0 - 1.0) * randMot[0]) * scalem,
+                              (m1.y + (Math.random() * 2.0 - 1.0) * randMot[1]) * scalem,
+                              (m1.z + (Math.random() * 2.0 - 1.0) * randMot[2]) * scalem
                            ),
                         scale
                      );
@@ -185,12 +185,12 @@ public class RenderPropParticles extends HeroRenderProp {
 
    public static Vec3 orient(Vec3 v, double yaw) {
       v = Vectors.copy(v);
-      v.rotateAroundY(-((float)Math.toRadians(yaw)));
+      v.yRot(-((float)Math.toRadians(yaw)));
       return v;
    }
 
    public static Vec3 orient(LivingEntity entity, ModelBiped biped, BodyPart anchor, Vec3 v, Matrix m, float yaw, float scale, boolean isClientPlayer) {
-      Point3f p = new Point3f((float)v.xCoord, (float)v.yCoord, (float)v.zCoord);
+      Point3f p = new Point3f((float)v.x, (float)v.y, (float)v.z);
       m.push();
       if (biped != null && anchor != null) {
          m = Mocap.capture(anchor.getPart(biped), m, scale / 16.0F);
@@ -199,10 +199,10 @@ public class RenderPropParticles extends HeroRenderProp {
       m.transform(p);
       m.pop();
       v = Vec3.createVectorHelper(p.x, p.y, p.z);
-      v.rotateAroundY(-((float)Math.toRadians(yaw)));
-      v.yCoord = v.yCoord - 1.41F * entity.height / 1.8F;
-      if (!isClientPlayer && entity.isSneaking()) {
-         v.yCoord -= 2.0F * scale / 16.0F;
+      v.yRot(-((float)Math.toRadians(yaw)));
+      v.y = v.y - 1.41F * entity.height / 1.8F;
+      if (!isClientPlayer && entity.isShiftKeyDown()) {
+         v.y -= 2.0F * scale / 16.0F;
       }
 
       return v;
@@ -211,7 +211,7 @@ public class RenderPropParticles extends HeroRenderProp {
    public static Vec3 orient(
       LivingEntity entity, ModelBiped biped, AnchorHolder anchor, Vec3 v, Matrix m, boolean mirrored, float yaw, float scale, boolean isClientPlayer
    ) {
-      Point3f p = new Point3f((float)v.xCoord, (float)v.yCoord, (float)v.zCoord);
+      Point3f p = new Point3f((float)v.x, (float)v.y, (float)v.z);
       m.push();
       if (biped != null && anchor != null && !anchor.shouldIgnoreAnchor()) {
          m = Mocap.capture(HolderAccess.getPart(anchor).getPart(biped), m, scale / 16.0F);
@@ -221,10 +221,10 @@ public class RenderPropParticles extends HeroRenderProp {
       m.transform(p);
       m.pop();
       v = Vec3.createVectorHelper(p.x, p.y, p.z);
-      v.rotateAroundY(-((float)Math.toRadians(yaw)));
-      v.yCoord = v.yCoord - 1.41F * entity.height / 1.8F;
-      if (!isClientPlayer && entity.isSneaking()) {
-         v.yCoord -= 2.0F * scale / 16.0F;
+      v.yRot(-((float)Math.toRadians(yaw)));
+      v.y = v.y - 1.41F * entity.height / 1.8F;
+      if (!isClientPlayer && entity.isShiftKeyDown()) {
+         v.y -= 2.0F * scale / 16.0F;
       }
 
       return v;
@@ -255,7 +255,7 @@ public class RenderPropParticles extends HeroRenderProp {
       }
 
       @Override
-      public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+      public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
          super.load(json, manager, textureManager);
          if (this.prop.particleHolder != null) {
             HolderAccess.load(this.prop.particleHolder, manager);

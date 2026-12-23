@@ -34,7 +34,7 @@ public class MessageItemTrigger extends AbstractMessage<MessageItemTrigger> {
    @Override
    public void receive() {
       Player sender = this.getPlayer();
-      ItemStack stack = sender.getHeldItem();
+      ItemStack stack = sender.getMainHandItem();
       if (stack != null && stack.getItem() instanceof MessageItemTrigger.IItemDataCallback && stack.getItem() == Item.getItemById(this.id)) {
          ((MessageItemTrigger.IItemDataCallback)stack.getItem()).receive(sender, stack, Unpooled.copiedBuffer(this.data));
       }
@@ -45,7 +45,7 @@ public class MessageItemTrigger extends AbstractMessage<MessageItemTrigger> {
 
       default void sendToServer(ItemStack stack, Consumer<ByteBuf> c) {
          Player from = FiskHeroes.proxy.getPlayer();
-         if (from != null && from.worldObj.isRemote) {
+         if (from != null && from.level.isClientSide) {
             ByteBuf buf = Unpooled.buffer();
             c.accept(buf);
             SHNetworkManager.wrapper.sendToServer(new MessageItemTrigger(Item.getIdFromItem(stack.getItem()), buf.array()));

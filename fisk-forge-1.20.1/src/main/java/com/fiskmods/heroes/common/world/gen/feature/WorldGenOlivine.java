@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class WorldGenOlivine extends Feature {
    private Block terrainBlock;
@@ -44,12 +44,12 @@ public class WorldGenOlivine extends Feature {
          double d9 = rand.nextDouble() * this.veinSize / 16.0;
          double d10 = (Mth.sin(l * (float) Math.PI / this.veinSize) + 1.0F) * d9 + 1.0;
          double d11 = (Mth.sin(l * (float) Math.PI / this.veinSize) + 1.0F) * d9 + 1.0;
-         int minX = Mth.floor_double(d6 - d10 / 2.0);
-         int minY = Mth.floor_double(d7 - d11 / 2.0);
-         int minZ = Mth.floor_double(d8 - d10 / 2.0);
-         int maxX = Mth.floor_double(d6 + d10 / 2.0);
-         int maxY = Mth.floor_double(d7 + d11 / 2.0);
-         int maxZ = Mth.floor_double(d8 + d10 / 2.0);
+         int minX = Mth.floor(d6 - d10 / 2.0);
+         int minY = Mth.floor(d7 - d11 / 2.0);
+         int minZ = Mth.floor(d8 - d10 / 2.0);
+         int maxX = Mth.floor(d6 + d10 / 2.0);
+         int maxY = Mth.floor(d7 + d11 / 2.0);
+         int maxZ = Mth.floor(d8 + d10 / 2.0);
 
          for (int x1 = minX; x1 <= maxX; x1++) {
             double dx = (x1 + 0.5 - d6) / (d10 / 2.0);
@@ -61,7 +61,7 @@ public class WorldGenOlivine extends Feature {
                         double dz = (z1 + 0.5 - d8) / (d10 / 2.0);
                         if (dx * dx + dy * dy + dz * dz < 1.0
                            && rand.nextFloat() * 25.0F < 1.0F
-                           && world.getBlock(x1, y1, z1).isReplaceableOreGen(world, x1, y1, z1, this.terrainBlock)) {
+                           && world.getBlockState(x1, y1, z1).isReplaceableOreGen(world, x1, y1, z1, this.terrainBlock)) {
                            world.setBlock(x1, y1, z1, this.genBlock, this.genMeta, 2);
                         }
                      }

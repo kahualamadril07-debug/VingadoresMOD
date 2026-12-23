@@ -76,7 +76,7 @@ public class ModelRetractableShield extends ModelBase {
       int max = Math.max(this.spine.length - this.center, this.center);
 
       for (int i = 0; i < this.spine.length; i++) {
-         float f = Mth.clamp_float(i < this.center ? mult * max - this.center + i + 1.0F : mult * max - i + this.center, 0.0F, 1.0F);
+         float f = Mth.clamp(i < this.center ? mult * max - this.center + i + 1.0F : mult * max - i + this.center, 0.0F, 1.0F);
          float f1 = 1.0F - f;
          if (i != this.center) {
             int j = i < this.center ? -1 : 1;

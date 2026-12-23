@@ -10,7 +10,7 @@ public class MCEdit2SchematicIDMap extends AbstractSchematicIDMap {
 
    @Override
    protected void readFromTag(CompoundTag tag, IntHashMap idMap) {
-      for (String key : tag.getKeySet()) {
+      for (String key : tag.getAllKeys()) {
          try {
             int id = Integer.valueOf(key);
             idMap.addKey(id, tag.getString(key));

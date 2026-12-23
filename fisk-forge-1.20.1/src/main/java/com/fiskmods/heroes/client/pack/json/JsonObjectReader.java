@@ -26,13 +26,13 @@ public class JsonObjectReader<T extends IJsonObject<T>> extends HPObjectReader<T
       return "json";
    }
 
-   protected T constructObj(IResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
+   protected T constructObj(ResourceManager manager, Reader reader, ResourceLocation location) throws Exception {
       T obj = (T)Preconditions.checkNotNull(this.gson.fromJson(reader, this.typeClass));
       this.hierarchy.add(location);
       return obj;
    }
 
-   protected void onInit(IResourceManager manager, T obj) throws IOException {
+   protected void onInit(ResourceManager manager, T obj) throws IOException {
       if (obj.getParent() != null) {
          ResourceLocation parentLocation = new ResourceLocation(obj.getParent());
          if (this.hierarchy.contains(parentLocation)) {
@@ -45,12 +45,12 @@ public class JsonObjectReader<T extends IJsonObject<T>> extends HPObjectReader<T
       super.onInit(manager, obj);
    }
 
-   public T read(IResourceManager manager, ResourceLocation location) throws IOException {
+   public T read(ResourceManager manager, ResourceLocation location) throws IOException {
       this.hierarchy.clear();
       return super.read(manager, location);
    }
 
-   public T read(IResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
+   public T read(ResourceManager manager, Reader reader, ResourceLocation location) throws IOException {
       this.hierarchy.clear();
       return super.read(manager, reader, location);
    }

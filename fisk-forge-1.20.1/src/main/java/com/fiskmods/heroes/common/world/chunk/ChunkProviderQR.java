@@ -14,14 +14,14 @@ import com.fiskmods.heroes.common.compat.IProgressUpdate;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenBase;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.ChunkSource;
 import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
-import net.minecraft.world.level.levelgen.feature.WorldGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.TerrainGen;
 import net.minecraftforge.event.level.DecorateBiomeEvent.Post;
@@ -29,7 +29,7 @@ import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
 import net.minecraftforge.event.level.PopulateChunkEvent.Populate.EventType;
 
 public class ChunkProviderQR implements ChunkSource {
-   private Level worldObj;
+   private Level level;
    private Random random;
    private NoiseGeneratorOctaves noiseGen1;
    private NoiseGeneratorOctaves noiseGen2;
@@ -52,7 +52,7 @@ public class ChunkProviderQR implements ChunkSource {
    private Feature tutriteGen = new WorldGenMinable(ModBlocks.tutriteOre, 3, ModBlocks.quantumMatter);
 
    public ChunkProviderQR(Level world, long seed) {
-      this.worldObj = world;
+      this.level = world;
       this.random = new Random(seed);
       this.noiseGen1 = new NoiseGeneratorOctaves(this.random, 16);
       this.noiseGen2 = new NoiseGeneratorOctaves(this.random, 16);
@@ -66,7 +66,7 @@ public class ChunkProviderQR implements ChunkSource {
 
       for (int j = -2; j <= 2; j++) {
          for (int k = -2; k <= 2; k++) {
-            float f = 10.0F / Mth.sqrt_float(j * j + k * k + 0.2F);
+            float f = 10.0F / Mth.sqrt(j * j + k * k + 0.2F);
             this.parabolicField[j + 2 + (k + 2) * 5] = f;
          }
       }
@@ -85,7 +85,7 @@ public class ChunkProviderQR implements ChunkSource {
    }
 
    public void generateBlocks(int chunkX, int chunkZ, Block[] data) {
-      this.biomesForGeneration = this.worldObj.getWorldChunkManager().getBiomesForGeneration(this.biomesForGeneration, chunkX * 4 - 2, chunkZ * 4 - 2, 10, 10);
+      this.biomesForGeneration = this.level.getWorldChunkManager().getBiomesForGeneration(this.biomesForGeneration, chunkX * 4 - 2, chunkZ * 4 - 2, 10, 10);
       this.initializeNoiseField(chunkX * 4, 0, chunkZ * 4);
       short height = 256;
       byte waterHeight = 63;
@@ -155,9 +155,9 @@ public class ChunkProviderQR implements ChunkSource {
       this.random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
       Block[] data = new Block[65536];
       byte[] meta = new byte[data.length];
-      Biome[] biomes = this.worldObj.getWorldChunkManager().loadBlockGeneratorData(null, chunkX * 16, chunkZ * 16, 16, 16);
+      Biome[] biomes = this.level.getWorldChunkManager().loadBlockGeneratorData(null, chunkX * 16, chunkZ * 16, 16, 16);
       this.generateBlocks(chunkX, chunkZ, data);
-      Chunk chunk = new Chunk(this.worldObj, data, meta, chunkX, chunkZ);
+      Chunk chunk = new Chunk(this.level, data, meta, chunkX, chunkZ);
       byte[] bytes = chunk.getBiomeArray();
 
       for (int i = 0; i < bytes.length; i++) {
@@ -272,52 +272,52 @@ public class ChunkProviderQR implements ChunkSource {
 
    public void populate(ChunkSource provider, int chunkX, int chunkZ) {
       FallingBlock.fallInstantly = true;
-      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.worldObj, this.worldObj.rand, chunkX, chunkZ, false));
+      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.level.rand, chunkX, chunkZ, false));
       int x = chunkX * 16;
       int z = chunkZ * 16;
-      if (TerrainGen.populate(provider, this.worldObj, this.random, chunkX, chunkZ, false, EventType.CUSTOM)) {
+      if (TerrainGen.populate(provider, this.level, this.random, chunkX, chunkZ, false, EventType.CUSTOM)) {
          for (int i = 0; i < 24; i++) {
             int x1 = x + this.random.nextInt(16);
             int z1 = z + this.random.nextInt(16);
             int y = this.random.nextInt(240) + 16;
-            this.unstablePillarGen.generate(this.worldObj, this.random, x1, y, z1);
+            this.unstablePillarGen.generate(this.level, this.random, x1, y, z1);
          }
       }
 
-      if (TerrainGen.populate(provider, this.worldObj, this.random, chunkX, chunkZ, false, EventType.CUSTOM)) {
+      if (TerrainGen.populate(provider, this.level, this.random, chunkX, chunkZ, false, EventType.CUSTOM)) {
          for (int i = 0; i < 32; i++) {
             int x1 = x + this.random.nextInt(16);
             int z1 = z + this.random.nextInt(16);
             int y = this.random.nextInt(256);
-            this.unstableBlobGen.generate(this.worldObj, this.random, x1, y, z1);
+            this.unstableBlobGen.generate(this.level, this.random, x1, y, z1);
          }
       }
 
-      MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.DecorateBiomeEvent.Pre(this.worldObj, this.random, x, z));
+      MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.DecorateBiomeEvent.Pre(this.level, this.random, x, z));
       if (this.random.nextInt(16) == 0
-         && TerrainGen.decorate(this.worldObj, this.random, chunkX, chunkZ, net.minecraftforge.event.level.DecorateBiomeEvent.Decorate.EventType.CUSTOM)) {
+         && TerrainGen.decorate(this.level, this.random, chunkX, chunkZ, net.minecraftforge.event.level.DecorateBiomeEvent.Decorate.EventType.CUSTOM)) {
          int x1 = x + this.random.nextInt(16);
          int z1 = z + this.random.nextInt(16);
          int y = 16 + this.random.nextInt(224);
-         (this.random.nextInt(4) == 0 ? this.densitySpikeGen : this.densityValleyGen).generate(this.worldObj, this.random, x1, y, z1);
+         (this.random.nextInt(4) == 0 ? this.densitySpikeGen : this.densityValleyGen).generate(this.level, this.random, x1, y, z1);
       }
 
       if (TerrainGen.generateOre(
-         this.worldObj, this.random, this.tutriteGen, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
+         this.level, this.random, this.tutriteGen, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
       )) {
          for (int i = 0; i < 10; i++) {
             int x1 = x + this.random.nextInt(16);
             int z1 = z + this.random.nextInt(16);
             int y = this.random.nextInt(256);
-            this.tutriteGen.generate(this.worldObj, this.random, x1, y, z1);
+            this.tutriteGen.generate(this.level, this.random, x1, y, z1);
          }
       }
 
-      Biome biome = this.worldObj.getBiomeGenForCoords(x + 16, z + 16);
-      biome.decorate(this.worldObj, this.worldObj.rand, x, z);
-      MinecraftForge.EVENT_BUS.post(new Post(this.worldObj, this.random, x, z));
+      Biome biome = this.level.getBiome(x + 16, z + 16);
+      biome.decorate(this.level, this.level.rand, x, z);
+      MinecraftForge.EVENT_BUS.post(new Post(this.level, this.random, x, z));
       MinecraftForge.EVENT_BUS
-         .post(new net.minecraftforge.event.level.PopulateChunkEvent.Post(provider, this.worldObj, this.worldObj.rand, chunkX, chunkZ, false));
+         .post(new net.minecraftforge.event.level.PopulateChunkEvent.Post(provider, this.level, this.level.rand, chunkX, chunkZ, false));
       FallingBlock.fallInstantly = false;
    }
 

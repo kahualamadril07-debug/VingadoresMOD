@@ -18,24 +18,24 @@ public class ControlledFlightWingAnimation {
 
    public static void apply(LivingEntity entity, WingPair pair, float timer) {
       Vec3 motion = SHClientUtils.getMotion(entity);
-      float diff = SHRenderHelper.interpolate(entity.rotationYaw - entity.renderYawOffset, entity.prevRotationYaw - entity.prevRenderYawOffset) / 180.0F;
+      float diff = SHRenderHelper.interpolate(entity.yRot - entity.renderYawOffset, entity.yRotO - entity.prevRenderYawOffset) / 180.0F;
       float roll = Vars.BARREL_ROLL_TIMER.interpolate(entity);
       roll = (float)(1.5 * Math.signum(roll) * Math.sin(Math.abs(roll) * Math.PI));
       float bodyYaw = (float)Math.toRadians(SHRenderHelper.interpolate(entity.renderYawOffset, entity.prevRenderYawOffset));
       float cosa = Mth.cos(bodyYaw);
       float sina = Mth.sin(bodyYaw);
-      float strafe = (float)(motion.xCoord * cosa + motion.zCoord * sina);
-      float forward = (float)(motion.zCoord * cosa - motion.xCoord * sina);
+      float strafe = (float)(motion.x * cosa + motion.z * sina);
+      float forward = (float)(motion.z * cosa - motion.x * sina);
       strafe = FiskMath.curve(Math.min(Math.abs(strafe) / 1.0F, 1.0F)) * Math.signum(strafe);
       forward = FiskMath.curve(Math.min(Math.abs(forward) / 1.0F, 1.0F)) * Math.signum(forward);
-      int i = motion.yCoord < 0.0 ? -1 : 1;
-      float descent = Math.min(i * (float)motion.yCoord / 2.0F, 1.0F);
-      descent = Mth.sqrt_float(FiskMath.curve(descent)) * i;
+      int i = motion.y < 0.0 ? -1 : 1;
+      float descent = Math.min(i * (float)motion.y / 2.0F, 1.0F);
+      descent = Mth.sqrt(FiskMath.curve(descent)) * i;
       float boost = FiskMath.curve(Vars.FLIGHT_BOOST_TIMER.interpolate(entity));
       float swing = entity.getSwingProgress(ClientRenderHandler.renderTick);
-      swing = Mth.sin(Mth.sqrt_float(swing) * (float) Math.PI * 2.0F) * 0.18F;
+      swing = Mth.sin(Mth.sqrt(swing) * (float) Math.PI * 2.0F) * 0.18F;
       Vec3 m = motion.normalize();
-      float dive = (float)(Math.pow(Math.abs(m.yCoord), 1.5) * Math.signum(m.yCoord));
+      float dive = (float)(Math.pow(Math.abs(m.y), 1.5) * Math.signum(m.y));
       float ab = Math.min(-dive, 0.0F);
       float turbo = FiskMath.curve(
          ((Number)DataVar.getJSWrappedDataValue(

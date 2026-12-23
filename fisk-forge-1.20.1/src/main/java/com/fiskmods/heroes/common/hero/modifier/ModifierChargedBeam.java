@@ -32,12 +32,12 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean charging = Vars.BEAM_CHARGING.get(entity);
          float charge = Vars.BEAM_CHARGE.get(entity);
          if (enabled) {
-            if (entity.worldObj.isRemote && Vars.BEAM_SHOOTING_TIMER.get(entity) > 0.0F) {
+            if (entity.level.isClientSide && Vars.BEAM_SHOOTING_TIMER.get(entity) > 0.0F) {
                EffectRenderHandler.addPersistent(entity, EffectBeam.CHARGED_BEAM);
             }
 
@@ -56,7 +56,7 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
             SHHelper.incr(
                Vars.BEAM_CHARGE, entity, entry.get(PowerProperty.CHARGE_TIME).intValue(), entry.get(PowerProperty.COOLDOWN_TIME).intValue(), charging
             );
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                Vars.BEAM_CHARGING.set(entity, charging && hero.isKeyPressed(entity, "CHARGED_BEAM")).sync();
             }
          }
@@ -69,7 +69,7 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
    public void onShoot(
       LivingEntity entity, Hero hero, ModifierEntry entry, MovingObjectPosition mop, List<Entity> targets, float radius, double range, float progress
    ) {
-      Vec3 look = entity.getLookVec();
+      Vec3 look = entity.getLookAngle();
 
       for (Entity target : targets) {
          if (entity.ticksExisted % 6 == 0) {
@@ -77,21 +77,21 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
          }
 
          entry.get(PowerProperty.DAMAGE_PROFILE).apply(target, entity, ModDamageSources.PLASMA, true);
-         if (!entity.worldObj.isRemote) {
+         if (!entity.level.isClientSide) {
             float scale = Vars.SCALE.get(entity);
-            float f = 0.2F * progress * Mth.sqrt_float(scale);
-            target.motionX = target.motionX + look.xCoord * f;
-            target.motionY = target.motionY + (look.yCoord * f + 0.01 * scale);
-            target.motionZ = target.motionZ + look.zCoord * f;
+            float f = 0.2F * progress * Mth.sqrt(scale);
+            target.motionX = target.motionX + look.x * f;
+            target.motionY = target.motionY + (look.y * f + 0.01 * scale);
+            target.motionZ = target.motionZ + look.z * f;
          }
       }
 
       if (mop != null
-         && !entity.worldObj.isRemote
+         && !entity.level.isClientSide
          && mop.typeOfHit == MovingObjectType.BLOCK
          && FiskServerUtils.canEntityEdit(entity, mop, null)
          && entry.get(PowerProperty.CAN_DO_GRIEFING)) {
-         Griefing.melt(entity.worldObj, mop, GriefRules.CHARGEDBEAM, 15, 3);
+         Griefing.melt(entity.level, mop, GriefRules.CHARGEDBEAM, 15, 3);
       }
    }
 

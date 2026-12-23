@@ -28,6 +28,6 @@ public enum Tier {
    }
 
    public static Tier get(int tier) {
-      return values()[Mth.clamp_int(tier - 1, 0, 9)];
+      return values()[Mth.clamp(tier - 1, 0, 9)];
    }
 }

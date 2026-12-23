@@ -10,6 +10,26 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+# --- rodada erros-de-membros ---
+add(r'cpw\.mods\.fml\.common\.eventhandler\.SubscribeEvent', 'net.minecraftforge.eventbus.api.SubscribeEvent')
+add(r'cpw\.mods\.fml\.common\.eventhandler\.EventPriority', 'net.minecraftforge.eventbus.api.EventPriority')
+add(r'cpw\.mods\.fml\.common\.eventhandler\.', 'net.minecraftforge.eventbus.api.')
+add(r'cpw\.mods\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler')
+add(r'net\.minecraftforge\.fml\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler')
+add(r'net\.minecraftforge\.fml\.common\.FMLCommonHandler', 'com.fiskmods.heroes.common.compat.FMLCommonHandler')
+add(r'net\.minecraft\.world\.level\.biome\.BiomeGenBase', 'net.minecraft.world.level.biome.Biome')
+add(r'net\.minecraft\.world\.biome\.BiomeGenBase', 'net.minecraft.world.level.biome.Biome')
+add(r'net\.minecraft\.world\.biome\.Biome\b', 'net.minecraft.world.level.biome.Biome')
+add(r'net\.minecraft\.world\.level\.biome\.BiomeGenBase', 'net.minecraft.world.level.biome.Biome')
+add(r'net\.minecraft\.world\.level\.levelgen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature')
+add(r'net\.minecraft\.world\.gen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature')
+add(r'net\.minecraftforge\.client\.event\.RenderWorldLastEvent', 'com.fiskmods.heroes.client.compat.RenderWorldLastEvent')
+add(r'net\.minecraft\.item\.crafting\.PositionedStack', 'com.fiskmods.heroes.common.compat.PositionedStack')
+add(r'net\.minecraftforge\.client\.registry\.ISimpleBlockRenderingHandler', CCOMPAT + '.ISimpleBlockRenderingHandler')
+add(r'cpw\.mods\.fml\.client\.registry\.ISimpleBlockRenderingHandler', CCOMPAT + '.ISimpleBlockRenderingHandler')
+add(r'net\.minecraft\.client\.resources\.IResourceManager', 'net.minecraft.server.packs.resources.ResourceManager')
+add(r'com\.fiskmods\.heroes\.common\.command\.IEntitySelector', 'com.fiskmods.heroes.common.command.IEntitySelector')
+
 add(r'cpw\.mods\.fml\.relauncher\.SideOnly', 'com.fiskmods.heroes.common.compat.SideOnly')
 add(r'net\.minecraftforge\.fml\.relauncher\.SideOnly', 'com.fiskmods.heroes.common.compat.SideOnly')
 add(r'net\.minecraft\.client\.gui\.GuiScreenAddServer', CCOMPAT + '.GuiScreen')

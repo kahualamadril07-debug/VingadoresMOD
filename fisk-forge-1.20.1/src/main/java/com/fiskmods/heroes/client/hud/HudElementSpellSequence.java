@@ -43,12 +43,12 @@ public class HudElementSpellSequence extends HudElement {
          }
 
          String s = sj.toString();
-         int x = width / 2 - this.mc.fontRendererObj.getStringWidth(s) / 2;
+         int x = width / 2 - this.mc.font.getStringWidth(s) / 2;
          int y = height / 2 - 20;
          GL11.glEnable(3042);
          GL11.glDisable(3553);
          GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.2F);
-         this.drawTexturedModalRect(x - 2, y - 2, 0, 0, this.mc.fontRendererObj.getStringWidth(s) + 4, this.mc.fontRendererObj.FONT_HEIGHT + 4);
+         this.drawTexturedModalRect(x - 2, y - 2, 0, 0, this.mc.font.getStringWidth(s) + 4, this.mc.font.FONT_HEIGHT + 4);
          GL11.glEnable(3553);
          this.drawOutlinedText(s, x, y, hex, 1.0F);
          GL11.glDisable(3042);
@@ -58,16 +58,16 @@ public class HudElementSpellSequence extends HudElement {
 
    public void drawOutlinedText(String s, int x, int y, int color, float opacity) {
       String s1 = s.replaceAll("\u00a7[0-9a-f]", "");
-      int alpha = Math.max(Mth.ceiling_float_int(255.0F * opacity), 4) << 24;
-      this.mc.fontRendererObj.drawString(s1, x + 1, y, alpha);
-      this.mc.fontRendererObj.drawString(s1, x - 1, y, alpha);
-      this.mc.fontRendererObj.drawString(s1, x, y + 1, alpha);
-      this.mc.fontRendererObj.drawString(s1, x, y - 1, alpha);
-      this.mc.fontRendererObj.drawString(s, x, y, color | alpha);
+      int alpha = Math.max(Mth.ceil(255.0F * opacity), 4) << 24;
+      this.mc.font.drawString(s1, x + 1, y, alpha);
+      this.mc.font.drawString(s1, x - 1, y, alpha);
+      this.mc.font.drawString(s1, x, y + 1, alpha);
+      this.mc.font.drawString(s1, x, y - 1, alpha);
+      this.mc.font.drawString(s, x, y, color | alpha);
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()
          && sequencer != null
          && (++this.timeout > 100 || this.mc.thePlayer.isDead || Vars.SHIELD_BLOCKING.get(this.mc.thePlayer))) {

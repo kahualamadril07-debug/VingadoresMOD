@@ -24,7 +24,7 @@ public class KeyPressWebZip extends KeyPressBase {
 
    @Override
    public boolean serverRequirements(Player player, Hero hero, InteractionInfo info) {
-      return player.getHeldItem() == null;
+      return player.getMainHandItem() == null;
    }
 
    @Override
@@ -43,9 +43,9 @@ public class KeyPressWebZip extends KeyPressBase {
          Hero hero = HeroTracker.get(sender);
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.WEB_ZIP)) != null) {
-            EntityWebRope entity = new EntityWebRope(sender.worldObj, sender, null, true, e.get(PowerProperty.RANGE));
-            sender.worldObj.spawnEntityInWorld(entity);
-            Vars.WEB_ROPE_ID.set(sender, entity.getEntityId()).sync();
+            EntityWebRope entity = new EntityWebRope(sender.level, sender, null, true, e.get(PowerProperty.RANGE));
+            sender.level.addFreshEntity(entity);
+            Vars.WEB_ROPE_ID.set(sender, entity.getId()).sync();
             e.dispatchSoundAtEntity(sender, SoundTrigger.SHOOT);
          }
       } else if (sender == clientPlayer) {

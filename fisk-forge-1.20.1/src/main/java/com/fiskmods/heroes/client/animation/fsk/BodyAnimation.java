@@ -59,20 +59,20 @@ public class BodyAnimation {
    }
 
    private void acceptData(
-      Vec3 motion, Vec3 look, double limbSwing, double limbSwingAmount, double ticks, double renderYawOffset, double rotationYaw, double rotationPitch
+      Vec3 motion, Vec3 look, double limbSwing, double limbSwingAmount, double ticks, double renderYawOffset, double yRot, double xRot
    ) {
-      this.animation.set(0, motion.xCoord);
-      this.animation.set(1, motion.yCoord);
-      this.animation.set(2, motion.zCoord);
-      this.animation.set(3, look.xCoord);
-      this.animation.set(4, look.yCoord);
-      this.animation.set(5, look.zCoord);
+      this.animation.set(0, motion.x);
+      this.animation.set(1, motion.y);
+      this.animation.set(2, motion.z);
+      this.animation.set(3, look.x);
+      this.animation.set(4, look.y);
+      this.animation.set(5, look.z);
       this.animation.set(6, limbSwing);
       this.animation.set(7, limbSwingAmount);
       this.animation.set(8, ticks);
       this.animation.set(9, renderYawOffset);
-      this.animation.set(10, rotationYaw);
-      this.animation.set(11, rotationPitch);
+      this.animation.set(10, yRot);
+      this.animation.set(11, xRot);
    }
 
    public void apply(
@@ -81,15 +81,15 @@ public class BodyAnimation {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       Vec3 motion,
       Vec3 look,
       float... data
    ) {
       this.gl = null;
       this.animation.prime(data);
-      this.acceptData(motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+      this.acceptData(motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot);
       this.animation.apply(model);
    }
 
@@ -102,8 +102,8 @@ public class BodyAnimation {
       float limbSwingAmount,
       float ticks,
       float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch,
+      float yRot,
+      float xRot,
       float... data
    ) {
       this.pivotScale = scale;
@@ -111,7 +111,7 @@ public class BodyAnimation {
       this.firstPerson = false;
       this.gl = glProxy;
       this.animation.prime(data);
-      this.acceptData(motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+      this.acceptData(motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, yRot, xRot);
       this.animation.acceptData().run();
    }
 

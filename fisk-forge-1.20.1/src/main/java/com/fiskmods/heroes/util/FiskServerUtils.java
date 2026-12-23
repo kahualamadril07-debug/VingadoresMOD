@@ -56,7 +56,7 @@ public class FiskServerUtils {
    }
 
    public static ItemStack getStackFrom(String s) {
-      if (StringUtils.isNullOrEmpty(s)) {
+      if (StringUtil.isNullOrEmpty(s)) {
          return null;
       }
 
@@ -117,9 +117,9 @@ public class FiskServerUtils {
 
    public static boolean canEntityEdit(Entity entity, int x, int y, int z, int side, ItemStack heldItem) {
       if (entity instanceof Player) {
-         return ((Player)entity).canPlayerEdit(x, y, z, side, heldItem);
+         return ((Player)entity).mayBuild(x, y, z, side, heldItem);
       } else {
-         return entity instanceof LivingEntity ? entity.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing") : false;
+         return entity instanceof LivingEntity ? entity.level.getGameRules().getGameRuleBooleanValue("mobGriefing") : false;
       }
    }
 
@@ -146,14 +146,14 @@ public class FiskServerUtils {
    }
 
    public static boolean isEntityLookingAt(LivingEntity observer, Entity entity, double accuracy) {
-      Vec3 look = observer.getLookVec().normalize();
+      Vec3 look = observer.getLookAngle().normalize();
       Vec3 diff = Vec3.createVectorHelper(
          entity.posX - observer.posX,
          entity.boundingBox.minY + entity.height / 2.0F - (observer.posY + observer.getEyeHeight()),
          entity.posZ - observer.posZ
       );
-      double d0 = diff.lengthVector();
-      double d1 = look.dotProduct(diff.normalize());
+      double d0 = diff.length();
+      double d1 = look.dot(diff.normalize());
       return d1 > 1.0 - accuracy / d0;
    }
 
@@ -208,7 +208,7 @@ public class FiskServerUtils {
    }
 
    public static void dropItems(Level world, int x, int y, int z) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof Container) {
          Container inventory = (Container)tile;
 
@@ -235,7 +235,7 @@ public class FiskServerUtils {
                   entityitem.motionX = RANDOM.nextGaussian() * f3;
                   entityitem.motionY = RANDOM.nextGaussian() * f3 + 0.2;
                   entityitem.motionZ = RANDOM.nextGaussian() * f3;
-                  world.spawnEntityInWorld(entityitem);
+                  world.addFreshEntity(entityitem);
                }
             }
          }

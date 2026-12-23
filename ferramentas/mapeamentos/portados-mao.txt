@@ -34,6 +34,8 @@ com/fiskmods/heroes/common/Vec3Container.java
 com/fiskmods/heroes/common/command/CommandBase.java
 com/fiskmods/heroes/common/command/CommandException.java
 com/fiskmods/heroes/common/command/ICommand.java
+com/fiskmods/heroes/common/command/IEntitySelector.java
+com/fiskmods/heroes/common/command/NumberInvalidException.java
 com/fiskmods/heroes/common/command/WrongUsageException.java
 com/fiskmods/heroes/common/compat/
 com/fiskmods/heroes/common/config/Configuration.java

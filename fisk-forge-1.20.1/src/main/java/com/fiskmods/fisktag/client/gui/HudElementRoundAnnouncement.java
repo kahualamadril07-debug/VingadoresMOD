@@ -54,8 +54,8 @@ public class HudElementRoundAnnouncement extends HudElement {
       int y0 = height / 2 - 60;
       int x = width / 2;
       float y = y0;
-      float w = this.mc.fontRendererObj.getStringWidth(s) / 2;
-      float h = this.mc.fontRendererObj.FONT_HEIGHT;
+      float w = this.mc.font.getStringWidth(s) / 2;
+      float h = this.mc.font.FONT_HEIGHT;
       int scale0 = 3;
       float f = this.gamemodeFadeIn.interp();
       float f1 = f < 0.875F ? FiskMath.curve((float)Math.log10(1.0F + f * 9.0F / 0.875F)) : -Mth.sin((float)((Math.PI * 4) * f));
@@ -111,21 +111,21 @@ public class HudElementRoundAnnouncement extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(x, y - 10.0F * f1, 0.0F);
          GL11.glScalef(transition * scale, scale, scale);
-         this.drawCenteredString(this.mc.fontRendererObj, s, 0, 0, c);
+         this.drawCenteredString(this.mc.font, s, 0, 0, c);
          GL11.glTranslatef(0.0F, -4.0F * f1, 0.0F);
          GL11.glScalef(f10, f10, f10);
-         this.drawCenteredString(this.mc.fontRendererObj, s, 0, 0, c);
+         this.drawCenteredString(this.mc.font, s, 0, 0, c);
          GL11.glPopMatrix();
          if (f3 > 0.0F) {
-            s = I18n.format(this.gamemode.getUnlocalizedName() + ".desc", new Object[0]);
+            s = I18n.format(this.gamemode.getDescriptionId() + ".desc", new Object[0]);
             float scale1 = 1.5F;
-            int w1 = Math.round(this.mc.fontRendererObj.getStringWidth(s) * FiskMath.curve(f3) * scale1);
+            int w1 = Math.round(this.mc.font.getStringWidth(s) * FiskMath.curve(f3) * scale1);
             if (w1 > 0) {
                GL11.glPushMatrix();
-               GL11.glTranslatef(x, y + this.mc.fontRendererObj.FONT_HEIGHT * scale0 + 8.0F, 0.0F);
+               GL11.glTranslatef(x, y + this.mc.font.FONT_HEIGHT * scale0 + 8.0F, 0.0F);
                GL11.glScalef(scale1, scale1, scale1);
                SHRenderHelper.startGlScissor(x - w1, 0.0F, w1 * 2, height);
-               this.drawCenteredString(this.mc.fontRendererObj, s, 0, 0, 16777215 | a2 << 24);
+               this.drawCenteredString(this.mc.font, s, 0, 0, 16777215 | a2 << 24);
                SHRenderHelper.endGlScissor();
                GL11.glPopMatrix();
             }
@@ -143,8 +143,8 @@ public class HudElementRoundAnnouncement extends HudElement {
          int y = height / 2 - 60;
          int scale1 = 3;
          float scale2 = 2.0F;
-         int titleW = this.mc.fontRendererObj.getStringWidth(this.mapName);
-         int authorW = this.mc.fontRendererObj.getStringWidth(author);
+         int titleW = this.mc.font.getStringWidth(this.mapName);
+         int authorW = this.mc.font.getStringWidth(author);
          t = (float)(1.0 - Math.pow(1.0F - t, 5.0));
          if (t == 0.0F && transition != 1.0F) {
             t = 1.0F;
@@ -163,16 +163,16 @@ public class HudElementRoundAnnouncement extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(-titleW / 2 * scale1 * t, 0.0F, 0.0F);
          GL11.glScalef(scale1, scale1, scale1);
-         this.drawString(this.mc.fontRendererObj, this.mapName, 0, 0, -1);
+         this.drawString(this.mc.font, this.mapName, 0, 0, -1);
          GL11.glPopMatrix();
          if (t < 1.0F) {
             SHRenderHelper.startGlScissor(x - Math.round(titleW / 2 * scale1 * t), 0.0F, width, height);
          }
 
          GL11.glPushMatrix();
-         GL11.glTranslatef(titleW / 2 * scale1 * (t * 2.0F - 1.0F), this.mc.fontRendererObj.FONT_HEIGHT * scale1, 0.0F);
+         GL11.glTranslatef(titleW / 2 * scale1 * (t * 2.0F - 1.0F), this.mc.font.FONT_HEIGHT * scale1, 0.0F);
          GL11.glScalef(scale2, scale2, scale2);
-         this.drawString(this.mc.fontRendererObj, EnumChatFormatting.GOLD + author, -authorW, 0, -1);
+         this.drawString(this.mc.font, EnumChatFormatting.GOLD + author, -authorW, 0, -1);
          GL11.glPopMatrix();
          if (t < 1.0F) {
             SHRenderHelper.endGlScissor();
@@ -181,7 +181,7 @@ public class HudElementRoundAnnouncement extends HudElement {
    }
 
    @Override
-   public void updateTick() {
+   public void tick() {
       if (!this.mc.isGamePaused()) {
          this.animator.advance();
       }

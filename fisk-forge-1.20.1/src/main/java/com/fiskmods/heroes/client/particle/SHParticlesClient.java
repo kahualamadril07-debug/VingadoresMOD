@@ -21,7 +21,7 @@ public class SHParticlesClient {
    public static EntityFX spawnParticleClient(
       SHParticleType type, double x, double y, double z, double motionX, double motionY, double motionZ, double maxDistance
    ) {
-      if (MC != null && MC.renderViewEntity != null && MC.effectRenderer != null && MC.theWorld != null && MC.theWorld.isRemote) {
+      if (MC != null && MC.renderViewEntity != null && MC.effectRenderer != null && MC.theWorld != null && MC.theWorld.isClientSide) {
          int particleSetting = MC.gameSettings.particleSetting;
          if (type == SHParticleType.QUANTUM_PARTICLE) {
             particleSetting = 0;
@@ -63,7 +63,7 @@ public class SHParticlesClient {
 
    @SideOnly(Side.CLIENT)
    public static EntityFX spawnParticleClient(EntityFX particle, double maxDistance) {
-      if (MC != null && MC.renderViewEntity != null && MC.effectRenderer != null && MC.theWorld != null && MC.theWorld.isRemote) {
+      if (MC != null && MC.renderViewEntity != null && MC.effectRenderer != null && MC.theWorld != null && MC.theWorld.isClientSide) {
          int particleSetting = MC.gameSettings.particleSetting;
          if (particleSetting == 1 && MC.theWorld.rand.nextInt(3) == 0) {
             particleSetting = 2;

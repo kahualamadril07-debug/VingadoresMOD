@@ -4,7 +4,7 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.event.EntityRemovedEvent;
 import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
 import com.google.common.collect.Maps;
-import net.minecraftforge.fml.eventhandler.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
@@ -22,7 +22,7 @@ import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.level.WorldEvent.Load;
 import com.fiskmods.heroes.client.compat.GL11;
@@ -97,9 +97,9 @@ public enum EffectRenderHandler {
    public void onRenderWorldLast(RenderWorldLastEvent event) {
       MC.entityRenderer.enableLightmap(event.partialTicks);
       RenderHelper.enableStandardItemLighting();
-      double d0 = MC.renderViewEntity.prevPosX + (MC.renderViewEntity.posX - MC.renderViewEntity.prevPosX) * event.partialTicks;
-      double d1 = MC.renderViewEntity.prevPosY + (MC.renderViewEntity.posY - MC.renderViewEntity.prevPosY) * event.partialTicks;
-      double d2 = MC.renderViewEntity.prevPosZ + (MC.renderViewEntity.posZ - MC.renderViewEntity.prevPosZ) * event.partialTicks;
+      double d0 = MC.renderViewEntity.xo + (MC.renderViewEntity.posX - MC.renderViewEntity.xo) * event.partialTicks;
+      double d1 = MC.renderViewEntity.yo + (MC.renderViewEntity.posY - MC.renderViewEntity.yo) * event.partialTicks;
+      double d2 = MC.renderViewEntity.zo + (MC.renderViewEntity.posZ - MC.renderViewEntity.zo) * event.partialTicks;
 
       for (Entry<LivingEntity, List<Effect.Entry>> e : Maps.newHashMap(this.entries).entrySet()) {
          LivingEntity anchor = e.getKey();

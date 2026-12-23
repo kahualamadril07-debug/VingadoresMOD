@@ -26,7 +26,7 @@ public class ActivationPreCharged extends ActivationSlowed {
          if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
             weapon.shoot(entity, stack, 1.0F);
             ICooldownWeapon.setRecoil(entity, stack);
-            stack.getTagCompound().setBoolean("Charged", false);
+            stack.getTagCompound().putBoolean("Charged", false);
          } else if (entity instanceof Player) {
             ((Player)entity).setItemInUse(stack, this.getMaxItemUseDuration(stack, weapon));
          }
@@ -37,7 +37,7 @@ public class ActivationPreCharged extends ActivationSlowed {
    public void onUsingTick(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
       if (!this.canUse(player, stack, weapon)) {
          player.stopUsingItem();
-      } else if (player.worldObj.isRemote) {
+      } else if (player.level.isClientSide) {
          count = this.getMaxItemUseDuration(stack, weapon) - count;
          if (count == this.chargeTime) {
             weapon.dispatchSoundAtEntity(player, SoundTrigger.CHARGED);
@@ -55,14 +55,14 @@ public class ActivationPreCharged extends ActivationSlowed {
             stack.setTagCompound(new CompoundTag());
          }
 
-         stack.getTagCompound().setBoolean("Charged", true);
-      } else if (!player.worldObj.isRemote) {
+         stack.getTagCompound().putBoolean("Charged", true);
+      } else if (!player.level.isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.STOP);
       }
    }
 
    @Override
-   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && entity instanceof Player) {
          Player player = (Player)entity;
          if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
@@ -80,7 +80,7 @@ public class ActivationPreCharged extends ActivationSlowed {
             }
          }
       } else if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
-         stack.getTagCompound().setBoolean("Charged", false);
+         stack.getTagCompound().putBoolean("Charged", false);
       }
    }
 

@@ -35,8 +35,8 @@ public class GuiSuitNodeList extends GuiAbstractList<Hero> {
    }
 
    @Override
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      super.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      super.render(mouseX, mouseY, partialTicks);
       if (this.hoveredIndex > -1) {
          int height = this.slotHeight - 4;
          float scroll = SHRenderHelper.interpolate(this.scrollDistance, this.prevScrollDistance);
@@ -50,10 +50,10 @@ public class GuiSuitNodeList extends GuiAbstractList<Hero> {
 
             if (this.isInput) {
                GL11.glTranslatef(this.right + 3, y + 4.0F, 0.0F);
-               this.mc.fontRendererObj.drawString(s, 0, 0, -1);
+               this.mc.font.drawString(s, 0, 0, -1);
             } else {
-               GL11.glTranslatef(this.left - 3 - this.mc.fontRendererObj.getStringWidth(s), y + 4.0F, 0.0F);
-               this.mc.fontRendererObj.drawString(s, 0, 0, -1);
+               GL11.glTranslatef(this.left - 3 - this.mc.font.getStringWidth(s), y + 4.0F, 0.0F);
+               this.mc.font.drawString(s, 0, 0, -1);
             }
 
             GL11.glPopMatrix();
@@ -65,16 +65,16 @@ public class GuiSuitNodeList extends GuiAbstractList<Hero> {
       Hero hero = this.entries.get(index);
       if (hero != null) {
          String s = SHFormatHelper.formatHero(hero.getDefault());
-         String s1 = this.mc.fontRendererObj.trimStringToWidth(s, this.listWidth - 26 - this.mc.fontRendererObj.getStringWidth("..."));
-         if (this.mc.fontRendererObj.getStringWidth(s) > this.mc.fontRendererObj.getStringWidth(s1)) {
+         String s1 = this.mc.font.trimStringToWidth(s, this.listWidth - 26 - this.mc.font.getStringWidth("..."));
+         if (this.mc.font.getStringWidth(s) > this.mc.font.getStringWidth(s1)) {
             s1 = s1 + "...";
          }
 
-         this.mc.fontRendererObj.drawString(s1, this.left + 5, y + 4, 12303291);
+         this.mc.font.drawString(s1, this.left + 5, y + 4, 12303291);
          ItemStack stack = hero.getDefault().createArmor(hero.getCorePieceOfSet());
          if (stack != null) {
             SHRenderHelper.setupRenderItemIntoGUI();
-            RenderItem.getInstance().renderItemAndEffectIntoGUI(this.mc.fontRendererObj, this.mc.getTextureManager(), stack, x - 18, y);
+            RenderItem.getInstance().renderItemAndEffectIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, x - 18, y);
             SHRenderHelper.finishRenderItemIntoGUI();
             GL11.glEnable(3042);
          }

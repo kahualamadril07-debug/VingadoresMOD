@@ -37,21 +37,21 @@ public class RenderGrapplingHook extends Render {
             Vec3 vec3;
             if (target == shooter) {
                float f9 = shooter.getSwingProgress(partialTicks);
-               float f10 = Mth.sin(Mth.sqrt_float(f9) * (float) Math.PI);
+               float f10 = Mth.sin(Mth.sqrt(f9) * (float) Math.PI);
                vec3 = Vec3.createVectorHelper(-0.375, -0.15, 0.5);
-               vec3.rotateAroundX(-SHRenderHelper.interpolate(target.rotationPitch, target.prevRotationPitch) * (float) Math.PI / 180.0F);
-               vec3.rotateAroundY(-SHRenderHelper.interpolate(target.rotationYaw, target.prevRotationYaw) * (float) Math.PI / 180.0F);
-               vec3.rotateAroundY(f10 * 0.5F);
+               vec3.xRot(-SHRenderHelper.interpolate(target.xRot, target.xRotO) * (float) Math.PI / 180.0F);
+               vec3.yRot(-SHRenderHelper.interpolate(target.yRot, target.yRotO) * (float) Math.PI / 180.0F);
+               vec3.yRot(f10 * 0.5F);
             } else {
                vec3 = Vec3.createVectorHelper(0.0, 0.0, 0.0);
             }
 
-            double entityPosX = SHRenderHelper.interpolate(entity.posX, entity.prevPosX);
-            double entityPosY = SHRenderHelper.interpolate(entity.posY, entity.prevPosY);
-            double entityPosZ = SHRenderHelper.interpolate(entity.posZ, entity.prevPosZ);
-            double targetPosX = SHRenderHelper.interpolate(target.posX, target.prevPosX) + vec3.xCoord;
-            double targetPosY = SHRenderHelper.interpolate(target.posY, target.prevPosY) + vec3.yCoord;
-            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.prevPosZ) + vec3.zCoord;
+            double entityPosX = SHRenderHelper.interpolate(entity.posX, entity.xo);
+            double entityPosY = SHRenderHelper.interpolate(entity.posY, entity.yo);
+            double entityPosZ = SHRenderHelper.interpolate(entity.posZ, entity.zo);
+            double targetPosX = SHRenderHelper.interpolate(target.posX, target.xo) + vec3.x;
+            double targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + vec3.y;
+            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo) + vec3.z;
             if (target == shooter) {
                if (renderManager.options.thirdPersonView > 0 || target != Minecraft.getMinecraft().thePlayer) {
                   float renderYawOffset = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset) * (float) Math.PI / 180.0F;
@@ -60,12 +60,12 @@ public class RenderGrapplingHook extends Render {
                   double yOffset = (target == Minecraft.getMinecraft().thePlayer ? 0.0 : target.getEyeHeight()) - 0.3;
                   double d = Mth.sin(renderYawOffset);
                   double d1 = Mth.cos(renderYawOffset);
-                  targetPosX = SHRenderHelper.interpolate(target.posX, target.prevPosX) - d1 * side - d * forward;
-                  targetPosY = SHRenderHelper.interpolate(target.posY, target.prevPosY) + yOffset - 0.45;
-                  targetPosZ = SHRenderHelper.interpolate(target.posZ, target.prevPosZ) - d * side + d1 * forward;
+                  targetPosX = SHRenderHelper.interpolate(target.posX, target.xo) - d1 * side - d * forward;
+                  targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + yOffset - 0.45;
+                  targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo) - d * side + d1 * forward;
                }
             } else {
-               targetPosY = SHRenderHelper.interpolate(target.posY, target.prevPosY) + target.height / 2.0F;
+               targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
                if (target instanceof Player) {
                   targetPosY += Vectors.getOffset((Player)target) - Vars.SCALE.get(target) * 1.62F;
                }
@@ -134,8 +134,8 @@ public class RenderGrapplingHook extends Render {
 
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y, (float)z);
-      GL11.glRotatef(entity.prevRotationYaw + (entity.rotationYaw - entity.prevRotationYaw) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
-      GL11.glRotatef(entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks, 0.0F, 0.0F, 1.0F);
+      GL11.glRotatef(entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef(entity.xRotO + (entity.xRot - entity.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
       GL11.glRotatef(90.0F, 0.0F, 0.0F, 1.0F);
       GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
       GL11.glEnable(2896);

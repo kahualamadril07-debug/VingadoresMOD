@@ -109,7 +109,7 @@ public class TexturePathModifier extends TexturePath {
       }
 
       in.endObject();
-      if (!StringUtils.isNullOrEmpty(textureIn) && !StringUtils.isNullOrEmpty(textureOut) && transforms != null && !transforms.isEmpty()) {
+      if (!StringUtil.isNullOrEmpty(textureIn) && !StringUtil.isNullOrEmpty(textureOut) && transforms != null && !transforms.isEmpty()) {
          List list = transforms;
          String texIn = textureIn;
          String texOut = textureOut;

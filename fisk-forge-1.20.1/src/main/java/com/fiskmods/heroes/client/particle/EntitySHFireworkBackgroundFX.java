@@ -23,9 +23,9 @@ public class EntitySHFireworkBackgroundFX extends EntityFX {
       float maxV = minV + 0.25F;
       float f10 = this.particleScale * Mth.sin((this.particleAge + partialTicks - 1.0F) / this.particleMaxAge * (float) Math.PI);
       this.particleAlpha = 0.8F - (this.particleAge + partialTicks - 1.0F) / this.particleMaxAge;
-      float x = (float)(this.prevPosX + (this.posX - this.prevPosX) * partialTicks - interpPosX);
-      float y = (float)(this.prevPosY + (this.posY - this.prevPosY) * partialTicks - interpPosY);
-      float z = (float)(this.prevPosZ + (this.posZ - this.prevPosZ) * partialTicks - interpPosZ);
+      float x = (float)(this.xo + (this.posX - this.xo) * partialTicks - interpPosX);
+      float y = (float)(this.yo + (this.posY - this.yo) * partialTicks - interpPosY);
+      float z = (float)(this.zo + (this.posZ - this.zo) * partialTicks - interpPosZ);
       tessellator.setColorRGBA_F(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha);
       tessellator.addVertexWithUV(x - f1 * f10 - f4 * f10, y - f2 * f10, z - f3 * f10 - f5 * f10, maxU, maxV);
       tessellator.addVertexWithUV(x - f1 * f10 + f4 * f10, y + f2 * f10, z - f3 * f10 + f5 * f10, maxU, minV);

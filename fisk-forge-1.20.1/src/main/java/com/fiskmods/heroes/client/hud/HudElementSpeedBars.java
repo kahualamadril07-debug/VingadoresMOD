@@ -81,12 +81,12 @@ public class HudElementSpeedBars extends HudElement {
 
             String s = String.valueOf(Vars.SPEED.get(this.mc.thePlayer));
             this.drawString(
-               this.mc.fontRendererObj,
+               this.mc.font,
                s,
-               HudElementPowerIcons.xPos - (SHClientConfig.hudAlign.left ? -maxWidth - 8 : maxWidth + 8 + this.mc.fontRendererObj.getStringWidth(s)),
+               HudElementPowerIcons.xPos - (SHClientConfig.hudAlign.left ? -maxWidth - 8 : maxWidth + 8 + this.mc.font.getStringWidth(s)),
                !SHClientConfig.hudAlign.top
-                  ? Math.min(y1 - (rows + 1) * 2, y1 + 4) - this.mc.fontRendererObj.FONT_HEIGHT / 2
-                  : Math.max(y1 - this.mc.fontRendererObj.FONT_HEIGHT / 2 + (rows + 1) * 2, y1) - 1,
+                  ? Math.min(y1 - (rows + 1) * 2, y1 + 4) - this.mc.font.FONT_HEIGHT / 2
+                  : Math.max(y1 - this.mc.font.FONT_HEIGHT / 2 + (rows + 1) * 2, y1) - 1,
                -1
             );
             if (rows == 1) {
@@ -96,15 +96,15 @@ public class HudElementSpeedBars extends HudElement {
             HudElementPowerIcons.yPos = HudElementPowerIcons.yPos + (SHClientConfig.hudAlign.top ? 8 : y1 - HudElementPowerIcons.yPos - (rows + 1) * 4 - 8);
          }
 
-         HudElementPowerIcons.yPos = HudElementPowerIcons.yPos - (SHClientConfig.hudAlign.top ? 0 : this.mc.fontRendererObj.FONT_HEIGHT);
+         HudElementPowerIcons.yPos = HudElementPowerIcons.yPos - (SHClientConfig.hudAlign.top ? 0 : this.mc.font.FONT_HEIGHT);
          int kmph = (int)Math.round(DataManager.getVelocity(this.mc.thePlayer));
          float multiplier = kmph / SpeedsterHelper.getPlayerTopSpeed(this.mc.thePlayer);
          int barWidth = Math.min((int)(100.0F * multiplier), 100);
          String s = SHClientConfig.useMiles ? Math.round(kmph * 0.6213712F) + " mph" : kmph + " km/h";
          this.drawString(
-            this.mc.fontRendererObj, s, SHClientConfig.hudAlign.left ? 4 : width - 4 - this.mc.fontRendererObj.getStringWidth(s), HudElementPowerIcons.yPos, -1
+            this.mc.font, s, SHClientConfig.hudAlign.left ? 4 : width - 4 - this.mc.font.getStringWidth(s), HudElementPowerIcons.yPos, -1
          );
-         HudElementPowerIcons.yPos = HudElementPowerIcons.yPos + (SHClientConfig.hudAlign.top ? this.mc.fontRendererObj.FONT_HEIGHT + 3 : -3);
+         HudElementPowerIcons.yPos = HudElementPowerIcons.yPos + (SHClientConfig.hudAlign.top ? this.mc.font.FONT_HEIGHT + 3 : -3);
          Vec3 color = SpeedsterHelper.getTrailLightning(this.mc.thePlayer).getVecColor(this.mc.thePlayer);
          float shadeFactor = 0.25F;
          GL11.glDisable(3553);
@@ -154,13 +154,13 @@ public class HudElementSpeedBars extends HudElement {
       float contrast = filled ? 0.3F : 0.4F;
       float lightness = filled ? 1.0F : 0.25F;
       GL11.glColor4d(
-         (color.xCoord + contrast) * lightness, (color.yCoord + contrast) * lightness, (color.zCoord + contrast) * lightness, 1.0
+         (color.x + contrast) * lightness, (color.y + contrast) * lightness, (color.z + contrast) * lightness, 1.0
       );
       this.drawTexturedModalRect(x, y, 91, 254, 3, 2);
-      GL11.glColor4d(color.xCoord * lightness, color.yCoord * lightness, color.zCoord * lightness, 1.0);
+      GL11.glColor4d(color.x * lightness, color.y * lightness, color.z * lightness, 1.0);
       this.drawTexturedModalRect(x, y, 94, 254, 3, 2);
       GL11.glColor4d(
-         (color.xCoord - contrast) * lightness, (color.yCoord - contrast) * lightness, (color.zCoord - contrast) * lightness, 1.0
+         (color.x - contrast) * lightness, (color.y - contrast) * lightness, (color.z - contrast) * lightness, 1.0
       );
       this.drawTexturedModalRect(x, y, 97, 254, 3, 2);
    }

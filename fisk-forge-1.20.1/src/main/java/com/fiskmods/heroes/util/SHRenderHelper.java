@@ -54,7 +54,7 @@ public class SHRenderHelper {
    }
 
    public static void setGlColor(Vec3 color, float alpha) {
-      GL11.glColor4f((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, alpha);
+      GL11.glColor4f((float)color.x, (float)color.y, (float)color.z, alpha);
    }
 
    public static void setGlColor(Vec3 color) {
@@ -131,9 +131,9 @@ public class SHRenderHelper {
    }
 
    public static int getHex(Vec3 color) {
-      int r = (int)Math.round(color.xCoord * 255.0);
-      int g = (int)Math.round(color.yCoord * 255.0);
-      int b = (int)Math.round(color.zCoord * 255.0);
+      int r = (int)Math.round(color.x * 255.0);
+      int g = (int)Math.round(color.y * 255.0);
+      int b = (int)Math.round(color.z * 255.0);
       return r << 16 | g << 8 | b;
    }
 
@@ -173,7 +173,7 @@ public class SHRenderHelper {
    }
 
    public static Vec3 fade(Vec3 from, Vec3 to, float percentage) {
-      percentage = Mth.clamp_float(percentage, 0.0F, 1.0F);
+      percentage = Mth.clamp(percentage, 0.0F, 1.0F);
       if (percentage == 1.0F) {
          return to;
       } else {
@@ -248,9 +248,9 @@ public class SHRenderHelper {
    }
 
    public static void faceVec(Vec3 src, Vec3 dst) {
-      double x = dst.xCoord - src.xCoord;
-      double y = dst.yCoord - src.yCoord;
-      double z = dst.zCoord - src.zCoord;
+      double x = dst.x - src.x;
+      double y = dst.y - src.y;
+      double z = dst.z - src.z;
       double diff = Mth.sqrt_double(x * x + z * z);
       float yaw = (float)(Math.atan2(z, x) * 180.0 / Math.PI) - 90.0F;
       float pitch = (float)(-(Math.atan2(y, diff) * 180.0 / Math.PI));
@@ -259,9 +259,9 @@ public class SHRenderHelper {
    }
 
    public static void faceVec(Vec3 vec) {
-      double x = vec.xCoord;
-      double y = vec.yCoord;
-      double z = vec.zCoord;
+      double x = vec.x;
+      double y = vec.y;
+      double z = vec.z;
       double diff = Mth.sqrt_double(x * x + z * z);
       float yaw = (float)(Math.atan2(z, x) * 180.0 / Math.PI) - 90.0F;
       float pitch = (float)(-(Math.atan2(y, diff) * 180.0 / Math.PI));
@@ -350,7 +350,7 @@ public class SHRenderHelper {
    }
 
    public static String shortenStringToLength(Font fontRenderer, String s, int maxWidth) {
-      int width = mc.fontRendererObj.getStringWidth(s);
-      return width > maxWidth ? mc.fontRendererObj.trimStringToWidth(s, maxWidth - mc.fontRendererObj.getStringWidth("...")) + "..." : s;
+      int width = mc.font.getStringWidth(s);
+      return width > maxWidth ? mc.font.trimStringToWidth(s, maxWidth - mc.font.getStringWidth("...")) + "..." : s;
    }
 }

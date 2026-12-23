@@ -44,24 +44,24 @@ public class FiskTagExplosion {
       int damage
    ) {
       Map<Entity, Vec3> map = new HashMap<>();
-      int minX = Mth.floor_double(x - size - 1.0);
-      int maxX = Mth.floor_double(x + size + 1.0);
-      int minY = Mth.floor_double(y - size - 1.0);
-      int maxY = Mth.floor_double(y + size + 1.0);
-      int minZ = Mth.floor_double(z - size - 1.0);
-      int maxZ = Mth.floor_double(z + size + 1.0);
-      List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
+      int minX = Mth.floor(x - size - 1.0);
+      int maxX = Mth.floor(x + size + 1.0);
+      int minY = Mth.floor(y - size - 1.0);
+      int maxY = Mth.floor(y + size + 1.0);
+      int minZ = Mth.floor(z - size - 1.0);
+      int maxZ = Mth.floor(z + size + 1.0);
+      List<Entity> list = world.getEntities(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
       Vec3 vec3 = Vec3.createVectorHelper(x, y, z);
 
       for (Entity entity : list) {
-         double dist = entity.getDistance(x, y, z) / size;
+         double dist = entity.distanceTo(x, y, z) / size;
          if (dist <= 1.0) {
             double dx = entity.posX - x;
             double dy = entity.posY + entity.getEyeHeight() - y;
             double dz = entity.posZ - z;
             double d = Mth.sqrt_double(dx * dx + dy * dy + dz * dz);
             if (d != 0.0) {
-               int samples = Mth.clamp_int(Math.round(entity.width * entity.width * entity.height * 100.0F), 1, 200);
+               int samples = Mth.clamp(Math.round(entity.width * entity.width * entity.height * 100.0F), 1, 200);
                int result = 0;
                float f = Math.min(samples / 400.0F, 0.25F);
 
@@ -88,7 +88,7 @@ public class FiskTagExplosion {
                if (result != 0) {
                   if (!(entity instanceof HangingEntity)) {
                      if (damage > 0) {
-                        FTHelper.damageEntity(entity, exploder, damageType, weapon, damage, ModDamageSources.EXPLOSION);
+                        FTHelper.actuallyHurt(entity, exploder, damageType, weapon, damage, ModDamageSources.EXPLOSION);
                      } else if (profile != null) {
                         profile.apply(entity, exploder, ModDamageSources.EXPLOSION.apply(exploder), false);
                      }
@@ -108,24 +108,24 @@ public class FiskTagExplosion {
          }
       }
 
-      world.playSoundEffect(
+      world.playSound(
          x, y, z, FiskTagSounds.EXPLODE.toString(), 4.0F, (1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F
       );
       float range = 256.0F;
 
       for (Player player : world.playerEntities) {
-         if (player.getDistanceSq(x, y, z) < range * range) {
+         if (player.distanceToSqr(x, y, z) < range * range) {
             ByteBuf buf = Unpooled.buffer();
             Vec3 m = map.get(player);
-            buf.writeInt(exploder != null ? exploder.getEntityId() : -1);
+            buf.writeInt(exploder != null ? exploder.getId() : -1);
             buf.writeFloat((float)x);
             buf.writeFloat((float)y);
             buf.writeFloat((float)z);
             buf.writeFloat(size);
             if (m != null) {
-               buf.writeFloat((float)m.xCoord);
-               buf.writeFloat((float)m.zCoord);
-               buf.writeFloat((float)m.yCoord);
+               buf.writeFloat((float)m.x);
+               buf.writeFloat((float)m.z);
+               buf.writeFloat((float)m.y);
             }
 
             SHNetworkManager.wrapper.sendTo(new MessageSFX(SFXType.FISKTAG_EXPLODE, buf.array()), (ServerPlayer)player);

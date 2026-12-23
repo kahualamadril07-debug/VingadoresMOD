@@ -17,8 +17,8 @@ public abstract class MovingLevelObject extends LevelObject {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       if (this.level != null) {
          float mx = GameboiiMath.clamp(this.motionX, -0.01F, 0.01F);
          float my = GameboiiMath.clamp(this.motionY, -0.01F, 0.01F);
@@ -43,7 +43,7 @@ public abstract class MovingLevelObject extends LevelObject {
    }
 
    public void move(float x, float y) {
-      List<BoundingBox> list = this.level.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(x, y));
+      List<BoundingBox> list = this.level.getCollisions(this, this.boundingBox.addCoord(x, y));
       float x1 = x;
       float y1 = y;
 
@@ -64,7 +64,7 @@ public abstract class MovingLevelObject extends LevelObject {
          x = x1;
          y = this.stepHeight;
          BoundingBox bb = this.boundingBox.copy();
-         list = this.level.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(x, y));
+         list = this.level.getCollisions(this, this.boundingBox.addCoord(x, y));
 
          for (BoundingBox element : list) {
             y = element.calculateYOffset(this.boundingBox, y);
@@ -123,9 +123,9 @@ public abstract class MovingLevelObject extends LevelObject {
       this.posY = this.boundingBox.maxY;
    }
 
-   public void setPosition(float x, float y) {
-      this.posX = this.prevPosX = x;
-      this.posY = this.prevPosY = y;
-      this.setSize(this.width, this.height);
+   public void setPos(float x, float y) {
+      this.posX = this.xo = x;
+      this.posY = this.yo = y;
+      this.refreshDimensions(this.width, this.height);
    }
 }

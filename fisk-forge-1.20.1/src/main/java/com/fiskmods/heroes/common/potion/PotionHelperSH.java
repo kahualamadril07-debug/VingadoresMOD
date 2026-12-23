@@ -272,7 +272,7 @@ public class PotionHelperSH {
                      duration >>= amplifier;
                      duration = (int)Math.round(duration * potion.getEffectiveness());
                      if ((metadata & 16384) != 0) {
-                        duration = Mth.ceiling_float_int(duration * 0.75F);
+                        duration = Mth.ceil(duration * 0.75F);
                      }
                   }
 

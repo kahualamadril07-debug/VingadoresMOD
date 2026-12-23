@@ -13,7 +13,7 @@ public class MessageUpdateArmor extends AbstractMessage<MessageUpdateArmor> {
    }
 
    public MessageUpdateArmor(Player player) {
-      this.id = player.getEntityId();
+      this.id = player.getId();
       this.armor = player.inventory.armorInventory;
    }
 

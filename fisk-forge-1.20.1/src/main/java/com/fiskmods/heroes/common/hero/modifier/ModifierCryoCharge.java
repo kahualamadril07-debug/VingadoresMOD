@@ -16,7 +16,7 @@ public class ModifierCryoCharge extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = Vars.CRYO_CHARGING.get(entity);
          SHHelper.incr(Vars.CRYO_CHARGE, entity, 20.0F, flag, false);
@@ -24,7 +24,7 @@ public class ModifierCryoCharge extends Modifier {
             if (flag && Vars.CRYO_CHARGE.get(entity) >= 1.0F) {
                Vars.CRYO_CHARGING.set(entity, false);
             }
-         } else if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity)) {
+         } else if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
             Vars.CRYO_CHARGING.set(entity, hero.isKeyPressed(entity, "CHARGE_ICE") && Vars.CRYO_CHARGE.get(entity) < 1.0F).sync();
          }
       }

@@ -27,13 +27,13 @@ public class EntitySmokePellet extends ThrowableProjectile {
    }
 
    protected void onImpact(MovingObjectPosition mop) {
-      if (!SHHelper.shouldIgnoreCollision(this.worldObj, mop)) {
-         if (!this.worldObj.isRemote) {
-            this.posX = mop.hitVec.xCoord;
-            this.posY = mop.hitVec.yCoord;
-            this.posZ = mop.hitVec.zCoord;
-            SmokeExplosion.execute(this.worldObj, this.posX, this.posY, this.posZ);
-            this.setDead();
+      if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
+         if (!this.level.isClientSide) {
+            this.posX = mop.hitVec.x;
+            this.posY = mop.hitVec.y;
+            this.posZ = mop.hitVec.z;
+            SmokeExplosion.execute(this.level, this.posX, this.posY, this.posZ);
+            this.discard();
          }
       }
    }

@@ -50,7 +50,7 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       return 1.0F;
    }
 
-   public void onUpdate() {
+   public void tick() {
       this.setParticleTextureIndex(7 - this.particleAge * 7 / this.particleMaxAge);
       this.particleAlpha = this.particleAlpha + (this.rand.nextFloat() * 2.0F - 1.0F) / 20.0F;
       if (this.rand.nextFloat() < 0.03F) {
@@ -60,7 +60,7 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
          double my = this.motionY * f + (this.rand.nextFloat() - 0.5F) * f1 - 0.2;
          double mz = this.motionZ * f + (this.rand.nextFloat() - 0.5F) * f1;
          EntitySHDwarfStarEnergyFX particle = new EntitySHDwarfStarEnergyFX(
-            this.worldObj, this.posX, this.posY, this.posZ, mx, my, mz
+            this.level, this.posX, this.posY, this.posZ, mx, my, mz
          );
          particle.particleAlpha = this.particleAlpha * 0.6F;
          particle.particleScale = this.particleScale * 0.8F;
@@ -68,13 +68,13 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       }
 
       if (this.rand.nextFloat() < 0.01F) {
-         this.worldObj.spawnParticle("explode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+         this.level.spawnParticle("explode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
 
       float f = 0.75F;
       this.motionX *= f;
       this.motionY *= f;
       this.motionZ *= f;
-      super.onUpdate();
+      super.tick();
    }
 }

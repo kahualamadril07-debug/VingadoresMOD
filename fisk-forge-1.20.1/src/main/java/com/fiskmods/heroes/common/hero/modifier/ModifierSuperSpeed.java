@@ -37,7 +37,7 @@ public class ModifierSuperSpeed extends Modifier {
 
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
       speedChanged = true;
-      Vars.SPEED.set(player, (byte)Mth.clamp_int(Vars.SPEED.get(player) + scroll, 1, SpeedsterHelper.getMaxSpeedSetting(player))).sync();
+      Vars.SPEED.set(player, (byte)Mth.clamp(Vars.SPEED.get(player) + scroll, 1, SpeedsterHelper.getMaxSpeedSetting(player))).sync();
    }
 
    @Override
@@ -71,7 +71,7 @@ public class ModifierSuperSpeed extends Modifier {
          double d = y;
          y = -height;
 
-         for (AABB aabb : getCollidingBoundingBoxes(entity, entity.boundingBox.addCoord(0.0, y, 0.0))) {
+         for (AABB aabb : getCollisions(entity, entity.boundingBox.addCoord(0.0, y, 0.0))) {
             y = aabb.calculateYOffset(entity.boundingBox, y);
          }
 
@@ -87,22 +87,22 @@ public class ModifierSuperSpeed extends Modifier {
       return y;
    }
 
-   private static List getCollidingBoundingBoxes(Entity entity, AABB aabb) {
+   private static List getCollisions(Entity entity, AABB aabb) {
       collidingBoundingBoxes.clear();
-      int minX = Mth.floor_double(aabb.minX);
-      int maxX = Mth.floor_double(aabb.maxX + 1.0);
-      int minY = Mth.floor_double(aabb.minY);
-      int maxY = Mth.floor_double(aabb.maxY + 1.0);
-      int minZ = Mth.floor_double(aabb.minZ);
-      int maxZ = Mth.floor_double(aabb.maxZ + 1.0);
+      int minX = Mth.floor(aabb.minX);
+      int maxX = Mth.floor(aabb.maxX + 1.0);
+      int minY = Mth.floor(aabb.minY);
+      int maxY = Mth.floor(aabb.maxY + 1.0);
+      int minZ = Mth.floor(aabb.minZ);
+      int maxZ = Mth.floor(aabb.maxZ + 1.0);
 
       for (int x = minX; x < maxX; x++) {
          for (int z = minZ; z < maxZ; z++) {
-            if (entity.worldObj.blockExists(x, 64, z)) {
+            if (entity.level.hasChunkAt(x, 64, z)) {
                for (int y = maxY - 1; y >= minY; y--) {
                   Block block;
                   if (x >= -30000000 && x < 30000000 && z >= -30000000 && z < 30000000) {
-                     block = entity.worldObj.getBlock(x, y, z);
+                     block = entity.level.getBlockState(x, y, z);
                   } else {
                      block = Blocks.stone;
                   }
@@ -111,7 +111,7 @@ public class ModifierSuperSpeed extends Modifier {
                      break;
                   }
 
-                  block.addCollisionBoxesToList(entity.worldObj, x, y, z, aabb, collidingBoundingBoxes, entity);
+                  block.addCollisionBoxesToList(entity.level, x, y, z, aabb, collidingBoundingBoxes, entity);
                }
             }
          }
@@ -119,7 +119,7 @@ public class ModifierSuperSpeed extends Modifier {
 
       double d = 0.25;
 
-      for (Entity entity1 : entity.worldObj.getEntitiesWithinAABBExcludingEntity(entity, aabb.expand(d, d, d))) {
+      for (Entity entity1 : entity.level.getEntities(entity, aabb.expand(d, d, d))) {
          AABB aabb1 = entity1.getBoundingBox();
          if (aabb1 != null && aabb1.intersectsWith(aabb)) {
             collidingBoundingBoxes.add(aabb1);

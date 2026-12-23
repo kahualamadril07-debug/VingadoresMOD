@@ -25,7 +25,7 @@ public class CaptureState {
 
    public CaptureState(CompoundTag nbt) {
       this.progress = nbt.getFloat("Progress");
-      if (nbt.hasKey("CaptureTeam", 99)) {
+      if (nbt.contains("CaptureTeam", 99)) {
          this.captureTeam = ScoreTeam.fromBias(nbt.getByte("CaptureTeam"));
       }
    }
@@ -36,10 +36,10 @@ public class CaptureState {
       this.balance = buf.readByte();
    }
 
-   public CompoundTag writeToNBT(CompoundTag nbt) {
-      nbt.setFloat("Progress", this.progress);
+   public CompoundTag save(CompoundTag nbt) {
+      nbt.putFloat("Progress", this.progress);
       if (this.captureTeam != null) {
-         nbt.setByte("CaptureTeam", (byte)this.captureTeam.getBias());
+         nbt.putByte("CaptureTeam", (byte)this.captureTeam.getBias());
       }
 
       return nbt;
@@ -76,7 +76,7 @@ public class CaptureState {
    }
 
    public void tick(Level world, FiskTagMatch match) {
-      if (!world.isRemote && this.captureTeam != null) {
+      if (!world.isClientSide && this.captureTeam != null) {
          match.updateCaptureTime(this.captureTeam);
       }
 
@@ -90,8 +90,8 @@ public class CaptureState {
          }
       } else {
          float i = this.progress;
-         this.progress = Mth.clamp_float(this.progress + (float)this.balance / capTicks, -1.0F, 1.0F);
-         if (!world.isRemote) {
+         this.progress = Mth.clamp(this.progress + (float)this.balance / capTicks, -1.0F, 1.0F);
+         if (!world.isClientSide) {
             if (this.captureTeam != null) {
                if (i * this.progress <= 0.0F) {
                   this.capture(world, null);
@@ -104,7 +104,7 @@ public class CaptureState {
    }
 
    public void capture(Level world, ScoreTeam team) {
-      if (!world.isRemote) {
+      if (!world.isClientSide) {
          FTNetworkManager.wrapper.sendToDimension(new MessageControlPoint.Capture(this.point.index, team), world.provider.dimensionId);
          this.point.getPlayers().filter(t -> team == ScoreTeam.get(t)).forEach(t -> ScoreEvent.CAPTURE.add(t, 60));
       } else {

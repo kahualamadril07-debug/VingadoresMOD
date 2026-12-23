@@ -84,7 +84,7 @@ public abstract class CommandSH extends CommandBase {
    }
 
    public static void error(ICommandSender sender, IChatComponent c) {
-      sender.addChatMessage(style(c, t -> t.setColor(EnumChatFormatting.RED)));
+      sender.sendSystemMessage(style(c, t -> t.setColor(EnumChatFormatting.RED)));
    }
 
    public static void error(ICommandSender sender, String translationKey, Object... arguments) {
@@ -92,7 +92,7 @@ public abstract class CommandSH extends CommandBase {
    }
 
    public static void feedback(ICommandSender sender, String translationKey, Object... arguments) {
-      sender.addChatMessage(new ChatComponentTranslation(translationKey, arguments));
+      sender.sendSystemMessage(new ChatComponentTranslation(translationKey, arguments));
    }
 
    public static void feedbackAll(ICommandSender sender, ICommand command, String translationKey, Object... arguments) {
@@ -101,10 +101,10 @@ public abstract class CommandSH extends CommandBase {
 
    public static void feedbackAll(ICommandSender sender, ICommand command, Consumer<ChatStyle> style, String translationKey, Object... arguments) {
       notifyOperators(sender, command, 1, translationKey, arguments);
-      sender.addChatMessage(style(new ChatComponentTranslation(translationKey, arguments), style));
+      sender.sendSystemMessage(style(new ChatComponentTranslation(translationKey, arguments), style));
    }
 
    public static void handleException(ICommandSender sender, Exception e) {
-      sender.addChatMessage(style(e.getMessage(), EnumChatFormatting.RED));
+      sender.sendSystemMessage(style(e.getMessage(), EnumChatFormatting.RED));
    }
 }

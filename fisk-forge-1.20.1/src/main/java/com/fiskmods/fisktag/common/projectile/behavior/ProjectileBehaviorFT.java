@@ -49,16 +49,16 @@ public class ProjectileBehaviorFT implements ProjectileBehavior {
    @Override
    public boolean handleEntityCollision(SimulatedProjectile projectile, Entity entity, Vec3 hitVec, Vec3 direction, int sideHit) {
       Entity shooter = projectile.ray.getShooter();
-      if (!entity.worldObj.isRemote) {
+      if (!entity.level.isClientSide) {
          this.weapon.dispatchSoundAtEntity(entity, SoundTrigger.IMPACT_ENTITY);
       }
 
       if (this.scoped
          && this.weapon.getScope() != null
          && this.weapon.getScope().allowHeadshots
-         && FTHelper.isFiskTagActive(entity.worldObj)
-         && FTHelper.isGameInProgress(entity.worldObj)
-         && hitVec.yCoord > entity.posY + entity.getEyeHeight()
+         && FTHelper.isFiskTagActive(entity.level)
+         && FTHelper.isGameInProgress(entity.level)
+         && hitVec.y > entity.posY + entity.getEyeHeight()
          && shooter instanceof Player) {
          Player player = (Player)shooter;
          if (!(entity instanceof LivingEntity) || !player.isOnSameTeam((LivingEntity)entity)) {

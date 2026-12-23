@@ -51,7 +51,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
    @Override
    public ItemStack[] onEaten(ItemStack stack, Level world, Player player) {
       ItemStack stack1 = ItemTrickArrow.getItem(stack);
-      if (stack1 != null && !world.isRemote) {
+      if (stack1 != null && !world.isClientSide) {
          List list = Items.potionitem.getEffects(stack1);
          if (list != null) {
             for (MobEffectInstance potioneffect : list) {
@@ -74,7 +74,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
    }
 
    @Override
-   public boolean hasEffect(ItemStack stack, int pass) {
+   public boolean hasFoil(ItemStack stack, int pass) {
       if (pass == 0) {
          ItemStack potion = ItemTrickArrow.getItem(stack);
          if (potion != null) {

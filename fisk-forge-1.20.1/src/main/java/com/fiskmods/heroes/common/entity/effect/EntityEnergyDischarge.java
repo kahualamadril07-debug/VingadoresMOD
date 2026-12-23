@@ -21,9 +21,9 @@ public class EntityEnergyDischarge extends EntityLightningCast {
    }
 
    @Override
-   public void onUpdate() {
+   public void tick() {
       if (this.doExplosion > 0) {
-         if (this.worldObj.isRemote) {
+         if (this.level.isClientSide) {
             if ((this.doExplosion & 1) == 1) {
                Vec3 color = SHRenderHelper.RED;
                if (this.casterEntity != null) {
@@ -32,8 +32,8 @@ public class EntityEnergyDischarge extends EntityLightningCast {
                }
 
                SHParticleType.FIREWORK_BACKGROUND
-                  .spawn(this.posX, this.posY, this.posZ, color.xCoord, color.yCoord, color.zCoord);
-               this.worldObj.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+                  .spawn(this.posX, this.posY, this.posZ, color.x, color.y, color.z);
+               this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
             }
          } else if ((this.doExplosion & 2) == 2) {
             this.playSound("random.explode", 6.0F, 0.6F + this.rand.nextFloat() * 0.2F);
@@ -43,7 +43,7 @@ public class EntityEnergyDischarge extends EntityLightningCast {
       }
 
       if (this.ticksExisted > 7) {
-         this.setDead();
+         this.discard();
       }
    }
 }

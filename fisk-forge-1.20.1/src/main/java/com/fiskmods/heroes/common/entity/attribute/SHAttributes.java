@@ -29,9 +29,9 @@ public class SHAttributes {
    }
 
    public static void applyModifiers(LivingEntity entity) {
-      AttributeInstance speedAttribute = entity.getEntityAttribute(Attributes.movementSpeed);
-      AttributeInstance healthAttribute = entity.getEntityAttribute(Attributes.maxHealth);
-      AttributeInstance stepAttribute = entity.getEntityAttribute(ArmorAttribute.STEP_HEIGHT);
+      AttributeInstance speedAttribute = entity.getAttribute(Attributes.movementSpeed);
+      AttributeInstance healthAttribute = entity.getAttribute(Attributes.maxHealth);
+      AttributeInstance stepAttribute = entity.getAttribute(ArmorAttribute.STEP_HEIGHT);
       float prevStepHeight = entity.stepHeight;
       float stepHeight = 0.5F;
       float scale;
@@ -144,7 +144,7 @@ public class SHAttributes {
          float durability = 0.0F;
 
          for (int i = 1; i <= 4; i++) {
-            ItemStack stack = entity.getEquipmentInSlot(i);
+            ItemStack stack = entity.getItemBySlot(i);
             if (stack != null) {
                durability += (float)(stack.getMaxDurability() - stack.getMetadata()) / stack.getMaxDurability();
             }

@@ -78,7 +78,7 @@ public enum ConquestBadgeRenderer implements EquipmentRenderer {
             int o = ranking.ordinal();
             float w = (16.0F - o * o * 1.5F) * 0.125F;
             float h = (9 - o) * 0.125F / 16.0F;
-            int maxRow = Math.max(Mth.floor_float(4.0F / w), 1);
+            int maxRow = Math.max(Mth.floor(4.0F / w), 1);
 
             while (num > 0) {
                int qty = Math.min(num, maxRow);

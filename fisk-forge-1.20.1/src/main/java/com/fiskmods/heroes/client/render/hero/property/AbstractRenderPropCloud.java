@@ -43,7 +43,7 @@ public abstract class AbstractRenderPropCloud extends HeroRenderProp {
       }
 
       @Override
-      public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+      public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
          super.load(json, manager, textureManager);
          if (this.prop.cloudHolder != null) {
             HolderAccess.load(this.prop.cloudHolder, manager);

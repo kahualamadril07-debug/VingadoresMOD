@@ -101,7 +101,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return RenderBlockDisplayStand.RENDER_ID;
    }
 
@@ -110,14 +110,14 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return this.topHalf ? 1 : 0;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
    @SideOnly(Side.CLIENT)
-   public AABB getSelectedBoundingBoxFromPool(Level world, int x, int y, int z) {
+   public AABB getShape(Level world, int x, int y, int z) {
       this.setBounds(world.getBlockMetadata(x, y, z));
-      return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+      return super.getShape(world, x, y, z);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
@@ -162,7 +162,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
          BlockStack stack = e.getValue();
-         if (stack != null && stack.block.getMaterial() != Material.air && stack.block.getCollisionBoundingBoxFromPool(world, x, y, z) != null) {
+         if (stack != null && stack.block.defaultBlockState() != Material.air && stack.block.getCollisionShape(world, x, y, z) != null) {
             for (AABB aabb1 : e.getKey()) {
                float f2 = 0.001F;
                aabb1 = aabb1.contract(f2, f2, f2);
@@ -193,7 +193,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
    public static TileEntityDisplayStand getTile(BlockGetter world, int x, int y, int z) {
       int metadata = world.getBlockMetadata(x, y, z);
-      BlockEntity tile = world.getTileEntity(x, y - (metadata < 8 ? 0 : 1), z);
+      BlockEntity tile = world.getBlockEntity(x, y - (metadata < 8 ? 0 : 1), z);
       return tile instanceof TileEntityDisplayStand ? (TileEntityDisplayStand)tile : null;
    }
 
@@ -202,54 +202,54 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return tile != null ? tile.getCasing().getBounds(world.getBlockMetadata(x, y, z)) : new HashMap<>();
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
-      if (SHTileHelper.getTileBase(world.getTileEntity(x, y, z)) instanceof TileEntityDisplayStand) {
-         TileEntityDisplayStand tile = SHTileHelper.getTileBase(world.getTileEntity(x, y, z));
-         ItemStack heldItem = player.getHeldItem();
-         x = tile.xCoord;
-         y = tile.yCoord;
-         z = tile.zCoord;
-         if (!player.canPlayerEdit(x, y, z, side, heldItem)) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+      if (SHTileHelper.getTileBase(world.getBlockEntity(x, y, z)) instanceof TileEntityDisplayStand) {
+         TileEntityDisplayStand tile = SHTileHelper.getTileBase(world.getBlockEntity(x, y, z));
+         ItemStack heldItem = player.getMainHandItem();
+         x = tile.x;
+         y = tile.y;
+         z = tile.z;
+         if (!player.mayBuild(x, y, z, side, heldItem)) {
             return false;
          }
 
          if (heldItem != null && heldItem.getItem() == ModItems.displayCase) {
-            if (!world.isRemote) {
+            if (!world.isClientSide) {
                ItemStack displayCase = tile.getStackInSlot(5);
                if (ItemStack.areItemStackTagsEqual(heldItem, displayCase)) {
                   tile.setInventorySlotContents(5, null);
-                  if (!player.capabilities.isCreativeMode && !player.inventory.addItemStackToInventory(displayCase)) {
+                  if (!player.getAbilities.instabuild && !player.inventory.addItemStackToInventory(displayCase)) {
                      player.dropPlayerItemWithRandomChoice(displayCase, false);
                   }
                } else {
                   ItemStack stack = heldItem.copy();
                   stack.stackSize = 1;
                   tile.setInventorySlotContents(5, stack);
-                  if (!player.capabilities.isCreativeMode) {
+                  if (!player.getAbilities.instabuild) {
                      if (--heldItem.stackSize <= 0) {
-                        player.setCurrentItemOrArmor(0, displayCase);
+                        player.setItemSlot(0, displayCase);
                      } else if (!player.inventory.addItemStackToInventory(displayCase)) {
                         player.dropPlayerItemWithRandomChoice(displayCase, false);
                      }
                   }
                }
 
-               this.onNeighborBlockChange(world, x, y, z, this);
+               this.neighborChanged(world, x, y, z, this);
                tile.markDirty();
             }
          } else if (this.isDyable() && heldItem != null && heldItem.getItem() == Items.dye) {
-            if (!world.isRemote && (tile.setColor(15 - heldItem.getMetadata()) || tile.getUsername() != null)) {
+            if (!world.isClientSide && (tile.setColor(15 - heldItem.getMetadata()) || tile.getUsername() != null)) {
                tile.setUsername((GameProfile)null);
                tile.markDirty();
-               if (!player.capabilities.isCreativeMode && --heldItem.stackSize <= 0) {
-                  player.setCurrentItemOrArmor(0, null);
+               if (!player.getAbilities.instabuild && --heldItem.stackSize <= 0) {
+                  player.setItemSlot(0, null);
                }
             }
-         } else if (heldItem != null && heldItem.getItem() == Items.name_tag && heldItem.hasDisplayName()) {
-            if (!world.isRemote && tile.setUsername(heldItem.getDisplayName()) && !player.capabilities.isCreativeMode && --heldItem.stackSize <= 0) {
-               player.setCurrentItemOrArmor(0, null);
+         } else if (heldItem != null && heldItem.getItem() == Items.name_tag && heldItem.hasCustomHoverName()) {
+            if (!world.isClientSide && tile.setUsername(heldItem.getHoverName()) && !player.getAbilities.instabuild && --heldItem.stackSize <= 0) {
+               player.setItemSlot(0, null);
             }
-         } else if (!player.isSneaking()) {
+         } else if (!player.isShiftKeyDown()) {
             player.openGui("fiskheroes", 2, world, x, y, z);
          } else {
             tile.swapArmor(player);
@@ -259,16 +259,16 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return true;
    }
 
-   public void onBlockClicked(Level world, int x, int y, int z, Player player) {
-      super.onBlockClicked(world, x, y, z, player);
-      if (!world.isRemote && player.isSneaking() && SHTileHelper.getTileBase(world.getTileEntity(x, y, z)) instanceof TileEntityDisplayStand) {
-         TileEntityDisplayStand tile = SHTileHelper.getTileBase(world.getTileEntity(x, y, z));
-         x = tile.xCoord;
-         y = tile.yCoord;
-         z = tile.zCoord;
-         if (player.canPlayerEdit(x, y, z, 0, player.getHeldItem())) {
+   public void attack(Level world, int x, int y, int z, Player player) {
+      super.attack(world, x, y, z, player);
+      if (!world.isClientSide && player.isShiftKeyDown() && SHTileHelper.getTileBase(world.getBlockEntity(x, y, z)) instanceof TileEntityDisplayStand) {
+         TileEntityDisplayStand tile = SHTileHelper.getTileBase(world.getBlockEntity(x, y, z));
+         x = tile.x;
+         y = tile.y;
+         z = tile.z;
+         if (player.mayBuild(x, y, z, 0, player.getMainHandItem())) {
             if (!tile.isOwner(player)) {
-               player.addChatMessage(
+               player.sendSystemMessage(
                   new ChatComponentTranslation("message.displayStand.notOwner", new Object[0])
                      .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
                );
@@ -280,39 +280,39 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       }
    }
 
-   public void breakBlock(Level world, int x, int y, int z, Block block, int metadata) {
+   public void onRemove(Level world, int x, int y, int z, Block block, int metadata) {
       if (!migrating) {
          FiskServerUtils.dropItems(world, x, y, z);
          world.updateNeighborsAboutBlockChange(x, y, z, block);
       }
 
-      super.breakBlock(world, x, y, z, block, metadata);
+      super.onRemove(world, x, y, z, block, metadata);
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
       if (!migrating) {
          int metadata = world.getBlockMetadata(x, y, z);
          if ((metadata & 8) == 8) {
-            if (world.getBlock(x, y - 1, z) != this.getBaseHalf()) {
-               world.setBlockToAir(x, y, z);
-               this.breakBlock(world, x, y, z, this, metadata);
+            if (world.getBlockState(x, y - 1, z) != this.getBaseHalf()) {
+               world.removeBlock(x, y, z);
+               this.onRemove(world, x, y, z, this, metadata);
             }
-         } else if (!(world.getBlock(x, y + 1, z) instanceof BlockDisplayStand)) {
-            world.setBlockToAir(x, y, z);
-            this.breakBlock(world, x, y, z, this, metadata);
+         } else if (!(world.getBlockState(x, y + 1, z) instanceof BlockDisplayStand)) {
+            world.removeBlock(x, y, z);
+            this.onRemove(world, x, y, z, this, metadata);
          }
 
          this.onReceiveUpdate(world, x, y, z);
       }
    }
 
-   public void onBlockAdded(Level world, int x, int y, int z) {
-      super.onBlockAdded(world, x, y, z);
+   public void onPlace(Level world, int x, int y, int z) {
+      super.onPlace(world, x, y, z);
       this.onReceiveUpdate(world, x, y, z);
    }
 
    public void onReceiveUpdate(Level world, int x, int y, int z) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityDisplayStand && SHTileHelper.getTileBase(tile) == tile) {
          ((TileEntityDisplayStand)tile).updateRedstonePower();
       }
@@ -320,7 +320,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
    public static void migrate(Level world, int x, int y, int z, Block newBlock) {
       int metadata = world.getBlockMetadata(x, y, z);
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       migrating = true;
       FiskHeroes.LOGGER.info("Migrating pre-1.1 Display Stand at {}", new Object[]{new DimensionalCoords(tile)});
       world.setBlock(x, y, z, newBlock);
@@ -328,17 +328,17 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       world.setBlockMetadataWithNotify(x, y, z, metadata, 2);
       if (tile != null) {
          tile.validate();
-         world.setTileEntity(x, y, z, tile);
+         world.setBlockEntity(x, y, z, tile);
          tile.updateContainingBlockInfo();
       }
    }
 
-   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
-      return y < world.getHeight() - 1 && super.canPlaceBlockAt(world, x, y, z) && super.canPlaceBlockAt(world, x, y + 1, z);
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      return y < world.getHeight() - 1 && super.canSurvive(world, x, y, z) && super.canSurvive(world, x, y + 1, z);
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      int rotation = Mth.floor_double(entity.rotationYaw * 8.0F / 360.0F + 4.5) & 7;
+      int rotation = Mth.floor(entity.yRot * 8.0F / 360.0F + 4.5) & 7;
       migrating = true;
       this.placeAt(world, x, y, z, this.getBaseHalf(), entity, stack, rotation);
       this.placeAt(world, x, y + 1, z, this.getTopHalf(), entity, stack, rotation | 8);
@@ -353,9 +353,9 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
             GameProfile profile = null;
             if (stack.hasTagCompound()) {
                CompoundTag nbt = stack.getTagCompound();
-               if (nbt.hasKey("Username", 10)) {
-                  profile = NBTUtil.readGameProfileFromNBT(nbt.getCompoundTag("Username"));
-               } else if (nbt.hasKey("Username", 8) && nbt.getString("Username").length() > 0) {
+               if (nbt.contains("Username", 10)) {
+                  profile = NBTUtil.readGameProfileFromNBT(nbt.getCompound("Username"));
+               } else if (nbt.contains("Username", 8) && nbt.getString("Username").length() > 0) {
                   profile = new GameProfile(null, nbt.getString("Username"));
                }
             }
@@ -385,12 +385,12 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
          CompoundTag compound = new CompoundTag();
          NBTUtil.writeGameProfileToNBT(compound, tile.getUsername());
-         stack.getTagCompound().setTag("Username", compound);
+         stack.getTagCompound().put("Username", compound);
       }
    }
 
    public ItemStack getPickBlock(MovingObjectPosition target, Level world, int x, int y, int z, Player player) {
-      if (player.capabilities.isCreativeMode && player.isSneaking()) {
+      if (player.getAbilities.instabuild && player.isShiftKeyDown()) {
          return null;
       }
 
@@ -403,9 +403,9 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return stack;
    }
 
-   public boolean removedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
+   public boolean onDestroyedByPlayer(Level world, Player player, int x, int y, int z, boolean willHarvest) {
       int metadata = world.getBlockMetadata(x, y, z);
-      if (!world.isRemote && (player == null || !player.capabilities.isCreativeMode)) {
+      if (!world.isClientSide && (player == null || !player.getAbilities.instabuild)) {
          ItemStack stack = new ItemStack(this.getBaseHalf(), 1, this.damageDropped(metadata));
          TileEntityDisplayStand tile = getTile(world, x, y, z);
          if (tile != null) {
@@ -418,17 +418,17 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
          double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
-         world.spawnEntityInWorld(entityitem);
+         world.addFreshEntity(entityitem);
       }
 
-      return super.removedByPlayer(world, player, x, y, z, willHarvest);
+      return super.onDestroyedByPlayer(world, player, x, y, z, willHarvest);
    }
 
    public int quantityDropped(Random random) {
       return 0;
    }
 
-   public void onEntityCollidedWithBlock(Level world, int x, int y, int z, Entity entity) {
+   public void entityInside(Level world, int x, int y, int z, Entity entity) {
       Map<List<AABB>, BlockStack> map = getExtraBounds(world, x, y, z);
 
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
@@ -438,17 +438,17 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
             for (AABB aabb : e.getKey()) {
                if (aabb.intersectsWith(aabb1) && !(stack.block instanceof BlockDisplayStand)) {
-                  stack.block.onEntityCollidedWithBlock(world, x, y, z, entity);
+                  stack.block.entityInside(world, x, y, z, entity);
                   break;
                }
             }
          }
       }
 
-      super.onEntityCollidedWithBlock(world, x, y, z, entity);
+      super.entityInside(world, x, y, z, entity);
    }
 
-   public void onEntityWalking(Level world, int x, int y, int z, Entity entity) {
+   public void stepOn(Level world, int x, int y, int z, Entity entity) {
       Map<List<AABB>, BlockStack> map = getExtraBounds(world, x, y, z);
 
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
@@ -460,14 +460,14 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
             for (AABB aabb : e.getKey()) {
                if (aabb.intersectsWith(aabb1) && !(stack.block instanceof BlockDisplayStand)) {
-                  stack.block.onEntityWalking(world, x, y, z, entity);
+                  stack.block.stepOn(world, x, y, z, entity);
                   break;
                }
             }
          }
       }
 
-      super.onEntityWalking(world, x, y, z, entity);
+      super.stepOn(world, x, y, z, entity);
    }
 
    @SideOnly(Side.CLIENT)

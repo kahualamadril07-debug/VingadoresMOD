@@ -26,16 +26,16 @@ public class BlockPizza extends Block implements EntityBlock {
       return false;
    }
 
-   public boolean isOpaqueCube() {
+   public boolean canOcclude() {
       return false;
    }
 
-   public int getRenderType() {
+   public int getRenderShape() {
       return -1;
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {
-      BlockEntity tile = world.getTileEntity(x, y, z);
+      BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityPizza) {
          ((TileEntityPizza)tile).pizza = ItemPizza.get(stack);
       }
@@ -43,7 +43,7 @@ public class BlockPizza extends Block implements EntityBlock {
       world.setBlockMetadataWithNotify(x, y, z, stack.getMetadata(), 2);
    }
 
-   public boolean onBlockActivated(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
+   public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
       this.tryEat(world, x, y, z, player);
       return true;
    }
@@ -51,7 +51,7 @@ public class BlockPizza extends Block implements EntityBlock {
    protected void tryEat(Level world, int x, int y, int z, Player player) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (metadata <= 7 && player.canEat(true)) {
-         BlockEntity tile = world.getTileEntity(x, y, z);
+         BlockEntity tile = world.getBlockEntity(x, y, z);
          if (tile instanceof TileEntityPizza) {
             Pizza pizza = ((TileEntityPizza)tile).pizza;
             if (pizza == null) {
@@ -61,34 +61,34 @@ public class BlockPizza extends Block implements EntityBlock {
             pizza.applyEffects(player);
          }
 
-         world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_PIZZA_STEP.toString(), 1.0F, 1.5F);
+         world.playSound(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_PIZZA_STEP.toString(), 1.0F, 1.5F);
          if (metadata >= 7 && this == ModBlocks.pizza) {
-            world.setBlockToAir(x, y, z);
+            world.removeBlock(x, y, z);
          } else {
             world.setBlockMetadataWithNotify(x, y, z, metadata + 1, 2);
          }
       }
    }
 
-   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
-      return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      return super.canSurvive(world, x, y, z) && this.canSurvive(world, x, y, z);
    }
 
-   public void onNeighborBlockChange(Level world, int x, int y, int z, Block block) {
-      if (!this.canBlockStay(world, x, y, z)) {
-         world.setBlockToAir(x, y, z);
+   public void neighborChanged(Level world, int x, int y, int z, Block block) {
+      if (!this.canSurvive(world, x, y, z)) {
+         world.removeBlock(x, y, z);
       }
    }
 
-   public boolean canBlockStay(Level world, int x, int y, int z) {
-      return world.getBlock(x, y - 1, z).getMaterial().isSolid();
+   public boolean canSurvive(Level world, int x, int y, int z) {
+      return world.getBlockState(x, y - 1, z).defaultBlockState().isSolid();
    }
 
    public int quantityDropped(Random rand) {
       return 0;
    }
 
-   public Item getItemDropped(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
       return null;
    }
 

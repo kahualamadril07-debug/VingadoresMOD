@@ -36,7 +36,7 @@ public class ModifierSizeManipulation extends Modifier {
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled && entity instanceof Player) {
          Player player = (Player)entity;
          float min = entry.get(PowerProperty.MIN_SIZE);
@@ -62,8 +62,8 @@ public class ModifierSizeManipulation extends Modifier {
                      w = (w - player.width) / 2.0;
                      double dh = h - player.height;
                      AABB aabb = player.boundingBox.expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
-                     if (WorldHelper.getCollidingBoundingBoxes(player, aabb).isEmpty()
-                        || WorldHelper.getCollidingBoundingBoxes(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
+                     if (WorldHelper.getCollisions(player, aabb).isEmpty()
+                        || WorldHelper.getCollisions(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
                         flag = true;
                      }
                   }
@@ -126,15 +126,15 @@ public class ModifierSizeManipulation extends Modifier {
                w = (w - player.width) / 2.0;
                double dh = h - player.height;
                AABB aabb = player.boundingBox.expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
-               if (!WorldHelper.getCollidingBoundingBoxes(player, aabb).isEmpty()
-                  && !WorldHelper.getCollidingBoundingBoxes(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
+               if (!WorldHelper.getCollisions(player, aabb).isEmpty()
+                  && !WorldHelper.getCollisions(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
                   return;
                }
             }
          }
 
          if ((scroll <= 0 || !(scale >= max)) && (scroll >= 0 || !(scale <= entry.get(PowerProperty.MIN_SIZE)))) {
-            Vars.SIZE_STATE.set(player, (byte)Mth.clamp_int(prev + scroll, -1, 1)).sync();
+            Vars.SIZE_STATE.set(player, (byte)Mth.clamp(prev + scroll, -1, 1)).sync();
          }
       }
    }

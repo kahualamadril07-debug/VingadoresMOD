@@ -43,9 +43,9 @@ public abstract class AbstractHeroEffectBooster extends HeroEffectJson {
 
    public void renderBoosters(Entity entity, float[] size, float mult, float scale, BiConsumer<Float, Float> c) {
       double vel = Math.sqrt(
-         (entity.prevPosX - entity.posX) * (entity.prevPosX - entity.posX)
-            + (entity.prevPosY - entity.posY) * (entity.prevPosY - entity.posY)
-            + (entity.prevPosZ - entity.posZ) * (entity.prevPosZ - entity.posZ)
+         (entity.xo - entity.posX) * (entity.xo - entity.posX)
+            + (entity.yo - entity.posY) * (entity.yo - entity.posY)
+            + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
       );
       double d = Math.sin((entity.ticksExisted + ClientRenderHandler.renderTick) * 3.0F) / 15.0;
       vel = Mth.clamp_double(vel, 0.0, 8.0);
@@ -77,7 +77,7 @@ public abstract class AbstractHeroEffectBooster extends HeroEffectJson {
    }
 
    @Override
-   public void load(JsonHeroRenderer json, IResourceManager manager, TextureManager textureManager) throws IOException {
+   public void load(JsonHeroRenderer json, ResourceManager manager, TextureManager textureManager) throws IOException {
       if (this.icon != null) {
          this.icons = new IIcon[2];
          this.icons[0] = IconTextureMap.get(String.format(this.icon, 0));

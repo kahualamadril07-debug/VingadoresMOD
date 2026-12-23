@@ -47,7 +47,7 @@ public class PizzaStatEffect implements PizzaEffect {
       }
 
       if (i > 20) {
-         s = s + " (" + StringUtils.ticksToElapsedTime(i) + ")";
+         s = s + " (" + StringUtil.ticksToElapsedTime(i) + ")";
       }
 
       return (this.effect.isNegative() ? EnumChatFormatting.RED : EnumChatFormatting.GRAY) + s;

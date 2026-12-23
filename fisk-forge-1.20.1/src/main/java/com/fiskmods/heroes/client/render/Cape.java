@@ -56,25 +56,25 @@ public class Cape {
          Matrix m = new Matrix();
          Mocap.setup(entity, m, scale, entity.posX, entity.posY + yOffset, entity.posZ, 1.0F);
          AxisAngle4d a = m.getAngle();
-         bodyAngle = Mth.wrapAngleTo180_float((float)Math.toDegrees(a.angle * a.x) - 180.0F);
+         bodyAngle = Mth.wrapDegrees((float)Math.toDegrees(a.angle * a.x) - 180.0F);
       }
 
       Vec3 m = SHClientUtils.getCurrMotion(entity);
       float heading = -(
-         (float)(Math.atan2(m.yCoord, Mth.sqrt_double(m.xCoord * m.xCoord + m.zCoord * m.zCoord)) * 180.0 / Math.PI)
+         (float)(Math.atan2(m.y, Mth.sqrt_double(m.x * m.x + m.z * m.z)) * 180.0 / Math.PI)
       );
-      float speed = (float)m.lengthVector();
+      float speed = (float)m.length();
       this.angle = FiskMath.rotLerp(this.angle, heading + p.headingAngle - 6.0F, 0.4F * Math.min(speed / p.weight, 2.0F));
       this.flare = (float)(
          this.flare + (Math.min(p.restFlare + p.flareDegree * Math.log1p(p.flareFactor * speed), 1.0) * p.maxFlare - this.flare) / p.flareElasticity
       );
       float angle0 = this.angle;
       this.angle = this.angle - (bodyAngle + p.restAngle);
-      this.angle = this.angle + (Math.min(speed, 1.0F) - 1.0F) * this.angle / 14.0F * Mth.sqrt_float(p.weight);
+      this.angle = this.angle + (Math.min(speed, 1.0F) - 1.0F) * this.angle / 14.0F * Mth.sqrt(p.weight);
       this.angle = this.angle + (bodyAngle + p.restAngle);
-      this.curve = Mth.clamp_float((angle0 - this.angle) / 3.0F, 0.0F, 1.0F) * (1.0F - Math.min(speed, 1.0F));
-      m.rotateAroundY((float)Math.toRadians(entity.renderYawOffset));
-      float reverse = 1.0F - 0.9F * Mth.clamp_float(-((float)m.zCoord) * 4.0F, 0.0F, 1.0F);
+      this.curve = Mth.clamp((angle0 - this.angle) / 3.0F, 0.0F, 1.0F) * (1.0F - Math.min(speed, 1.0F));
+      m.yRot((float)Math.toRadians(entity.renderYawOffset));
+      float reverse = 1.0F - 0.9F * Mth.clamp(-((float)m.z) * 4.0F, 0.0F, 1.0F);
       this.angle -= bodyAngle;
       this.angle *= reverse;
       this.angle += bodyAngle;

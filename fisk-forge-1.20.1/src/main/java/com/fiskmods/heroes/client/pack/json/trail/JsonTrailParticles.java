@@ -23,7 +23,7 @@ public class JsonTrailParticles extends JsonConstantContainer {
    @Override
    public void postInit(JsonTrail trail) throws IOException {
       super.postInit(trail);
-      if (StringUtils.isNullOrEmpty(this.texture.get())) {
+      if (StringUtil.isNullOrEmpty(this.texture.get())) {
          this.textureLocation = TextureHelper.MISSING_TEXTURE;
       } else {
          SHResourceHandler.loadAndListen(this.textureLocation = new ResourceLocation(this.texture.get()));

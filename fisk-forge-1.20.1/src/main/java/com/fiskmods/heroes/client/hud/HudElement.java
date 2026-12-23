@@ -24,7 +24,7 @@ public abstract class HudElement extends Gui {
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
    }
 
-   public void updateTick() {
+   public void tick() {
    }
 
    public void keyPress() {

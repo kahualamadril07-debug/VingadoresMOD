@@ -39,7 +39,7 @@ public class EquipmentGrenade extends Equipment {
    @Override
    public Function<LivingEntity, Entity> projectileFactory() {
       return t -> new EntityGrenade(
-         t.worldObj,
+         t.level,
          t,
          this.damageProfile,
          this.isInstant,

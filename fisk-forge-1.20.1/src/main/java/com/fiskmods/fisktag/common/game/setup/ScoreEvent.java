@@ -35,17 +35,17 @@ public enum ScoreEvent {
       this.amount = amount;
    }
 
-   public String getUnlocalizedName() {
+   public String getDescriptionId() {
       return "fisktag.ingame.scoreevent." + this.name;
    }
 
    @SideOnly(Side.CLIENT)
    public String getLocalizedName() {
-      return I18n.format(this.getUnlocalizedName(), new Object[0]);
+      return I18n.format(this.getDescriptionId(), new Object[0]);
    }
 
    public void add(LivingEntity entity, int ticks) {
-      FiskTagSession.get(entity.worldObj).ifPresent(t -> t.increaseScore(entity, this.amount));
+      FiskTagSession.get(entity.level).ifPresent(t -> t.increaseScore(entity, this.amount));
       if (entity instanceof ServerPlayer) {
          FTNetworkManager.wrapper.sendTo(new MessageScoreEvent(this), (ServerPlayer)entity);
       }

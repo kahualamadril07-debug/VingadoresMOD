@@ -34,10 +34,10 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
 
    public abstract KeyMapping getKeyBinding();
 
-   public void updateScreen() {
+   public void tick() {
       KeyMapping key = this.getKeyBinding();
       if (key == null) {
-         this.mc.thePlayer.closeScreen();
+         this.mc.thePlayer.closeContainer();
       } else {
          if (!GameSettings.isKeyDown(key)) {
             this.mc.displayGuiScreen(null);
@@ -55,12 +55,12 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
       }
    }
 
-   public boolean doesGuiPauseGame() {
+   public boolean isPauseScreen() {
       return false;
    }
 
-   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-      super.drawScreen(mouseX, mouseY, partialTicks);
+   public void render(int mouseX, int mouseY, float partialTicks) {
+      super.render(mouseX, mouseY, partialTicks);
       List<Runnable> postRender = new ArrayList<>();
       List<Runnable> render = new ArrayList<>();
       Runnable tooltip = Runnables.doNothing();
@@ -121,9 +121,9 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
                postRender.add(() -> this.postRender(index, entry.value, xPos, yPos, rad0, selected, mouseX, mouseY, partialTicks));
                if (selected) {
                   tooltip = () -> {
-                     List<String> list = this.getTooltip(index, entry.value);
+                     List<String> list = this.getTooltipLines(index, entry.value);
                      if (list != null) {
-                        this.drawHoveringText(list, mouseX, mouseY, this.fontRendererObj);
+                        this.drawHoveringText(list, mouseX, mouseY, this.font);
                      }
                   };
                }
@@ -179,7 +179,7 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
       return 2105376;
    }
 
-   public List<String> getTooltip(int index, T value) {
+   public List<String> getTooltipLines(int index, T value) {
       return null;
    }
 

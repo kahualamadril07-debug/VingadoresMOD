@@ -94,7 +94,7 @@ public class FTHelper {
    }
 
    public static boolean isPlaying(Player player) {
-      return isGameInProgress(player.worldObj) && FTPlayerData.PlayerState.get(player).isPlaying();
+      return isGameInProgress(player.level) && FTPlayerData.PlayerState.get(player).isPlaying();
    }
 
    public static boolean isTournamentInProgress(Level world) {
@@ -113,23 +113,23 @@ public class FTHelper {
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;
          playermp.playerNetServerHandler
-            .setPlayerLocation(coords.posX + 0.5, coords.posY, coords.posZ + 0.5, player.rotationYaw, player.rotationPitch);
+            .setPlayerLocation(coords.posX + 0.5, coords.posY, coords.posZ + 0.5, player.yRot, player.xRot);
       }
    }
 
    public static void setPlayerInLobby(Player player) {
-      setPlayerPos(player, player.worldObj.getSpawnPoint());
+      setPlayerPos(player, player.level.getSpawnPoint());
    }
 
    public static void setPlayerOnMap(Player player, FTMap map) {
-      ChunkPosition coords = new ChunkPosition(FTMapData.get(player.worldObj).mapCoords);
+      ChunkPosition coords = new ChunkPosition(FTMapData.get(player.level).mapCoords);
       coords.posY = coords.posY + map.getRoofHeight();
       setPlayerPos(player, coords);
    }
 
    public static void prepareRespawn(Player player) {
       for (int i = 1; i <= 4; i++) {
-         player.setCurrentItemOrArmor(i, null);
+         player.setItemSlot(i, null);
       }
 
       SHPlayerData.getData(player).updateWornSuit();
@@ -137,7 +137,7 @@ public class FTHelper {
       player.inventoryContainer.detectAndSendChanges();
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;
-         if (!player.capabilities.isCreativeMode) {
+         if (!player.getAbilities.instabuild) {
             playermp.updateHeldItem();
          }
 
@@ -147,14 +147,14 @@ public class FTHelper {
       }
    }
 
-   public static <T extends DamageSource & IExtendedDamage<T>> void damageEntity(
+   public static <T extends DamageSource & IExtendedDamage<T>> void actuallyHurt(
       Entity target, Entity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon, int damage, Function<Entity, T> source
    ) {
-      if (!isFiskTagActive(target.worldObj) || !hasDamageCooldown(target)) {
+      if (!isFiskTagActive(target.level) || !hasDamageCooldown(target)) {
          if (target instanceof Player) {
             FTPlayerData.getData((Player)target).damageWithAnimation(attacker, damageType, weapon, damage);
          } else {
-            DamageProfiles.LASER_BOLT_FT.apply(target, attacker, source.apply(attacker), Mth.ceiling_float_int(6.6666665F * damage), false);
+            DamageProfiles.LASER_BOLT_FT.apply(target, attacker, source.apply(attacker), Mth.ceil(6.6666665F * damage), false);
          }
       }
    }
@@ -165,11 +165,11 @@ public class FTHelper {
 
    public static boolean hasNewWeaponControls(LivingEntity entity, ItemStack stack) {
       FiskTagWeapon weapon;
-      return stack != null && isFiskTagActive(entity.worldObj) && (weapon = ItemFTWeapon.get(stack)) != null && weapon.getMelee() == null;
+      return stack != null && isFiskTagActive(entity.level) && (weapon = ItemFTWeapon.get(stack)) != null && weapon.getMelee() == null;
    }
 
    public static boolean hasNewWeaponControls(LivingEntity entity) {
-      return hasNewWeaponControls(entity, entity.getHeldItem());
+      return hasNewWeaponControls(entity, entity.getMainHandItem());
    }
 
    public static boolean shouldDisableSprinting(LivingEntity entity) {
@@ -177,7 +177,7 @@ public class FTHelper {
    }
 
    public static void broadcastChatMessage(Level world, IChatComponent message) {
-      MinecraftServer.getServer().addChatMessage(message);
+      MinecraftServer.getServer().sendSystemMessage(message);
       MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayersInDimension(new S02PacketChat(message, true), world.provider.dimensionId);
    }
 }

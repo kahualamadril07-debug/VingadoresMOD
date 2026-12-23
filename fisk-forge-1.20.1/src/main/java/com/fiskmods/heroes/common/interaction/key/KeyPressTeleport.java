@@ -56,13 +56,13 @@ public class KeyPressTeleport extends KeyPressBase {
                float w = sender.width / 2.0F;
                boolean flag = false;
                AABB aabb = AABB.getBoundingBox(-w, 0.0, -w, w, sender.height, w).offset(0.5, 0.0, 0.5);
-               if (sender.worldObj.checkBlockCollision(aabb.getOffsetBoundingBox(x, y, z))) {
+               if (sender.level.checkBlockCollision(aabb.getOffsetBoundingBox(x, y, z))) {
                   flag = true;
                   if (mop.sideHit == 0) {
-                     flag = sender.worldObj.checkBlockCollision(aabb.getOffsetBoundingBox(x, y = (int)(y - (sender.height + 1.0F)), z));
+                     flag = sender.level.checkBlockCollision(aabb.getOffsetBoundingBox(x, y = (int)(y - (sender.height + 1.0F)), z));
                   } else {
-                     while (y < sender.worldObj.getActualHeight()) {
-                        if (!sender.worldObj.checkBlockCollision(aabb.getOffsetBoundingBox(x, ++y, z))) {
+                     while (y < sender.level.getActualHeight()) {
+                        if (!sender.level.checkBlockCollision(aabb.getOffsetBoundingBox(x, ++y, z))) {
                            break;
                         }
                      }
@@ -82,8 +82,8 @@ public class KeyPressTeleport extends KeyPressBase {
                e.dispatchSoundAtEntity(sender, SoundTrigger.TELEPORT);
             } else if (e.get(PowerProperty.CAN_REACH_MOON)) {
                if (sender.dimension == ModDimensions.MOON_ID) {
-                  float yaw = Mth.wrapAngleTo180_float(sender.rotationYaw);
-                  float pitch = Mth.wrapAngleTo180_float(sender.rotationPitch);
+                  float yaw = Mth.wrapDegrees(sender.yRot);
+                  float pitch = Mth.wrapDegrees(sender.xRot);
                   if (yaw > -10.0F
                      && yaw < 10.0F
                      && pitch > -30.0F

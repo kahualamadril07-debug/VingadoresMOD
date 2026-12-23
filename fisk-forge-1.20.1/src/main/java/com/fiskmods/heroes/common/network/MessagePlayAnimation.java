@@ -13,7 +13,7 @@ public class MessagePlayAnimation extends AbstractMessage<MessagePlayAnimation> 
    }
 
    public MessagePlayAnimation(LivingEntity entity, AnimationEntry entry) {
-      this.id = entity.getEntityId();
+      this.id = entity.getId();
       this.entry = entry;
    }
 

@@ -14,8 +14,8 @@ public class PizzaExplosionEffect implements PizzaEffect {
 
    @Override
    public void execute(LivingEntity entity, Nutrition nutrition, int amplified) {
-      entity.worldObj
-         .createExplosion(
+      entity.level
+         .explode(
             null, entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, 1.0F + this.size * (1 + amplified), false
          );
    }

@@ -26,18 +26,18 @@ public class EntityDetonatorArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void onUpdate() {
-      super.onUpdate();
+   public void tick() {
+      super.tick();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.inGround) {
          if (this.grappleTimer < 1.0F) {
             this.grappleTimer = Math.min(this.grappleTimer + 0.2F, 1.0F);
          }
 
-         if (this.inTile != null && this.worldObj.isBlockIndirectlyGettingPowered(this.xTile, this.yTile, this.zTile)) {
-            this.setDead();
-            if (!this.worldObj.isRemote) {
-               this.worldObj.createExplosion(this, this.posX, this.posY, this.posZ, 4.0F, true);
+         if (this.inTile != null && this.level.hasNeighborSignal(this.xTile, this.yTile, this.zTile)) {
+            this.discard();
+            if (!this.level.isClientSide) {
+               this.level.explode(this, this.posX, this.posY, this.posZ, 4.0F, true);
             }
          }
       }

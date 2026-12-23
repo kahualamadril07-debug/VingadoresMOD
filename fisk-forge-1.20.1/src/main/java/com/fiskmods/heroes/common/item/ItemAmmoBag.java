@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.container.ContainerItem;
 import com.fiskmods.heroes.common.container.InventoryAmmoBag;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import net.minecraftforge.fml.FMLCommonHandler;
+import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
@@ -45,7 +45,7 @@ public class ItemAmmoBag extends Item implements IEquipmentItem {
       for (int i = 0; i < inventory.getSizeInventory(); i++) {
          ItemStack stack1 = inventory.getStackInSlot(i);
          if (stack1 != null) {
-            list.add(String.format("%sx %s", stack1.stackSize, stack1.getDisplayName()));
+            list.add(String.format("%sx %s", stack1.stackSize, stack1.getHoverName()));
          }
       }
    }

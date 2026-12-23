@@ -30,11 +30,11 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
    }
 
    @Override
-   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.ENERGY_PROJECTION.get(entity);
          if (enabled) {
-            if (entity.worldObj.isRemote && Vars.ENERGY_PROJECTION_TIMER.get(entity) > 0.0F) {
+            if (entity.level.isClientSide && Vars.ENERGY_PROJECTION_TIMER.get(entity) > 0.0F) {
                EffectRenderHandler.addPersistent(entity, EffectBeam.ENERGY_PROJ);
             }
 
@@ -42,7 +42,7 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
                this.shoot(entity, hero, entry, 1.0F);
             }
 
-            if (entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
+            if (entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)) {
                Vars.ENERGY_PROJECTION.set(entity, hero.isKeyPressed(entity, "ENERGY_PROJECTION")).sync();
             }
          }
@@ -64,11 +64,11 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
       }
 
       if (mop != null
-         && !entity.worldObj.isRemote
+         && !entity.level.isClientSide
          && mop.typeOfHit == MovingObjectType.BLOCK
          && FiskServerUtils.canEntityEdit(entity, mop, null)
          && entry.get(PowerProperty.CAN_DO_GRIEFING)) {
-         Griefing.melt(entity.worldObj, mop, GriefRules.ENERGYPROJ, 7, 3);
+         Griefing.melt(entity.level, mop, GriefRules.ENERGYPROJ, 7, 3);
       }
    }
 

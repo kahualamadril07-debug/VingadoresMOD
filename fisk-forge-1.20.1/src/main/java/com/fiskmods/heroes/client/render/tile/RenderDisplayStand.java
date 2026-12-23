@@ -83,12 +83,12 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
 
                this.bindTexture(location);
             } else if (block == ModBlocks.woodDisplayStand) {
-               this.bindTexture(this.woodTextures[Mth.clamp_int(tile.getColor(), 0, this.woodTextures.length - 1)]);
+               this.bindTexture(this.woodTextures[Mth.clamp(tile.getColor(), 0, this.woodTextures.length - 1)]);
             } else if (block == ModBlocks.glassDisplayStand) {
                this.bindTexture(this.glassTexture);
             } else {
                int i = block == ModBlocks.clayDisplayStand ? 1 : 0;
-               this.bindTexture(this.textures[i][Mth.clamp_int(tile.getColor(), 0, this.textures[i].length - 1)]);
+               this.bindTexture(this.textures[i][Mth.clamp(tile.getColor(), 0, this.textures[i].length - 1)]);
             }
 
             GL11.glPushMatrix();
@@ -97,7 +97,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
             GL11.glBlendFunc(770, 771);
             GL11.glEnable(3042);
             GL11.glDisable(2884);
-            model.isChild = false;
+            model.isBaby = false;
             model.render(tile.fakePlayer, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0625F);
             GL11.glEnable(2884);
             GL11.glPopMatrix();

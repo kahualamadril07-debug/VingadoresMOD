@@ -46,17 +46,17 @@ public class ArrowRendererGrapplingHook extends ArrowRenderer {
          if (arrow instanceof EntityGrappleArrow && !((EntityGrappleArrow)arrow).getIsCableCut()) {
             EntityGrappleArrow grappleArrow = (EntityGrappleArrow)arrow;
             float f9 = shooter.getSwingProgress(partialTicks);
-            float f10 = Mth.sin(Mth.sqrt_float(f9) * (float) Math.PI);
+            float f10 = Mth.sin(Mth.sqrt(f9) * (float) Math.PI);
             Vec3 vec3 = Vec3.createVectorHelper(-0.35, -0.1, 0.35);
-            vec3.rotateAroundX(-SHRenderHelper.interpolate(shooter.rotationPitch, shooter.prevRotationPitch) * (float) Math.PI / 180.0F);
-            vec3.rotateAroundY(-SHRenderHelper.interpolate(shooter.rotationYaw, shooter.prevRotationYaw) * (float) Math.PI / 180.0F);
-            vec3.rotateAroundY(f10 * 0.5F);
-            double entityPosX = SHRenderHelper.interpolate(arrow.posX, arrow.prevPosX);
-            double entityPosY = SHRenderHelper.interpolate(arrow.posY, arrow.prevPosY);
-            double entityPosZ = SHRenderHelper.interpolate(arrow.posZ, arrow.prevPosZ);
-            double playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.prevPosX) + vec3.xCoord;
-            double playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.prevPosY) + vec3.yCoord;
-            double playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.prevPosZ) + vec3.zCoord;
+            vec3.xRot(-SHRenderHelper.interpolate(shooter.xRot, shooter.xRotO) * (float) Math.PI / 180.0F);
+            vec3.yRot(-SHRenderHelper.interpolate(shooter.yRot, shooter.yRotO) * (float) Math.PI / 180.0F);
+            vec3.yRot(f10 * 0.5F);
+            double entityPosX = SHRenderHelper.interpolate(arrow.posX, arrow.xo);
+            double entityPosY = SHRenderHelper.interpolate(arrow.posY, arrow.yo);
+            double entityPosZ = SHRenderHelper.interpolate(arrow.posZ, arrow.zo);
+            double playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.xo) + vec3.x;
+            double playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.yo) + vec3.y;
+            double playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.zo) + vec3.z;
             if (renderManager.options.thirdPersonView > 0 || shooter != Minecraft.getMinecraft().thePlayer) {
                float renderYawOffset = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset) * (float) Math.PI / 180.0F;
                double side = 0.3;
@@ -64,9 +64,9 @@ public class ArrowRendererGrapplingHook extends ArrowRenderer {
                double yOffset = (shooter == Minecraft.getMinecraft().thePlayer ? 0.0 : shooter.getEyeHeight()) - 0.3;
                double d = Mth.sin(renderYawOffset);
                double d1 = Mth.cos(renderYawOffset);
-               playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.prevPosX) - d1 * side - d * forward;
-               playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.prevPosY) + yOffset - 0.45;
-               playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.prevPosZ) - d * side + d1 * forward;
+               playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.xo) - d1 * side - d * forward;
+               playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.yo) + yOffset - 0.45;
+               playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.zo) - d * side + d1 * forward;
             }
 
             Vec3 src = Vec3.createVectorHelper(entityPosX, entityPosY, entityPosZ);
@@ -88,14 +88,14 @@ public class ArrowRendererGrapplingHook extends ArrowRenderer {
                double segmentLength = length / segments;
                double start = i * segmentLength;
                double end = i * segmentLength + segmentLength;
-               float burn = Mth.clamp_float(1.0F - (1.0F - (float)i / segments) * grappleArrow.fireSpread * segments, 0.0F, 1.0F);
+               float burn = Mth.clamp(1.0F - (1.0F - (float)i / segments) * grappleArrow.fireSpread * segments, 0.0F, 1.0F);
                tessellator.startDrawingQuads();
                if (i % 2 == 0) {
                   Vec3 color = Vectors.multiply(vecColor1, burn);
-                  tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, 1.0F);
+                  tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, 1.0F);
                } else {
                   Vec3 color = Vectors.multiply(vecColor2, burn);
-                  tessellator.setColorRGBA_F((float)color.xCoord, (float)color.yCoord, (float)color.zCoord, 1.0F);
+                  tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, 1.0F);
                }
 
                tessellator.addVertex(width, width, end);
