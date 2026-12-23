@@ -34,7 +34,7 @@ def render_faces(faces, yaw_deg, pitch_deg, scale, fundo=(14, 16, 24)):
         NY = ny * cp - Zd * sp
         NZ = ny * sp + Zd * cp
         NX = nx * cy + nz * sy
-        bright = 0.52 + 0.48 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
+        bright = 0.64 + 0.36 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
         draw.append((depth, pc, rect, tex, bright))
     draw.sort(key=lambda f: -f[0])
 
@@ -138,10 +138,10 @@ def anel_faces(r_in, r_out, cor, seg=40):
 def main():
     ent = f'{R}/textures/entity'
     # --- entidades geckolib (2 angulos lado a lado)
-    for nome, geo, texn, esc in [('missil', 'missil', 'missil.png', 11),
-                                  ('soldado', 'soldado_da_terra_2', 'soldado_da_terra_2.png', 8),
-                                  ('vazio', 'o_vazio', 'o_vazio.png', 8),
-                                  ('sentinela', 'sentinela', 'sentinela.png', 8)]:
+    for nome, geo, texn, esc in [('missil', 'missil', 'missil.png', 17),
+                                  ('soldado', 'soldado_da_terra_2', 'soldado_da_terra_2.png', 13),
+                                  ('vazio', 'o_vazio', 'o_vazio.png', 13),
+                                  ('sentinela', 'sentinela', 'sentinela.png', 13)]:
         tex = Image.open(f'{ent}/{texn}').convert('RGBA')
         faces = geo_faces(f'{R}/geo/entity/{geo}.geo.json', tex)
         painel = Image.new('RGB', (W * 2, H), (12, 14, 20))
@@ -180,7 +180,7 @@ def main():
             for k, (corners, n) in quad.items():
                 faces.append((corners, fmap[k], n, suit_tex))
         # centraliza aproximadamente
-        v = render_faces(faces, 35, 16, 9)
+        v = render_faces(faces, 35, 16, 20)
         ImageDraw.Draw(v).text((12, 10), nome, fill=(255, 255, 255))
         painel.paste(v, (i * W, 0))
     painel.save(f'{OUT}/gal_pecas.png')

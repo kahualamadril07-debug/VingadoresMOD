@@ -8,7 +8,7 @@ A = ROOT + '/sentinela-forge-1.20.1/src/main/resources/assets/sentinela'
 OUT = ROOT + '/previews/renders'
 
 W, H = 420, 520
-SCALE = 11.0
+SCALE = 15.5
 
 # caixas do jogador vanilla (espaco do modelo, Y baixo) com UV da skin
 PLAYER = [
@@ -94,7 +94,7 @@ def render(boxes, skin, yaw_deg, pitch_deg, suit_tex=None):
         Zd = -x * sy + z * cy
         Y = y * cp - Zd * sp
         Z = y * sp + Zd * cp
-        return (X * SCALE + W / 2, Y * SCALE + H / 2 + 40, Z)
+        return (X * SCALE + W / 2, Y * SCALE + H / 2 + 10, Z)
 
     faces = []
     for item in boxes:
