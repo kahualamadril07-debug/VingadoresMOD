@@ -62,5 +62,13 @@ Se portarmos o mod **sem mudar nada**, o formato dos heropacks continua idêntic
   - [x] MessageOnGround (1ª mensagem)
   - [x] Proxies (Common/Client/Server) + classe principal FiskHeroes (ciclo de vida moderno, config fiskheroes.cfg, 1º de abril, battlegear check)
   - [x] **VERIFICADO: build verde + servidor Forge sobe com o mod e carrega sem crash (run 51396228162)**
+  - [x] Sistema de registros fiel (FiskDelegate/FiskRegistryEntry/SimpleRegistryBase/IntIdentityMap/FiskSimpleRegistry/FiskRegistryNumerical) — VERIFICADO rodando (run 51398721734)
+  - [x] Utilitários: FiskMath, FileHelper, SHFormatHelper, NBTTagPredicate, Vectors, Raytrace
+  - [x] MovingObjectPosition do 1.7.10 recriada fielmente (inclui campos subHit/hitInfo que o Forge 1.7.10 adicionava — descoberto analisando o bytecode do jar!)
+  - [x] Dependencia javax.vecmath embutida no jar (MC 1.7.10 embutia; 1.20.1 nao tem)
+  - [x] **VERIFICADO: build verde + servidor sem crash (run 51402412928)**
   - [ ] Demais ~49 mensagens de rede (entram com seus sistemas nas fases 4-7)
   - [ ] Registro de itens/blocks/entidades (fase 5)
+- [~] Fase 4 — Engines:
+  - [x] Engine FSK COMPLETA (Compiler, Script, ScriptScanner, Var, Reconstructor, insn/* — 14 arquivos 1:1, Java puro)
+  - [ ] Engine JavaScript (Nashorn -> Rhino/GraalJS — requer decisao na fase 5/6)
