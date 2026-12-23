@@ -1,0 +1,218 @@
+package com.fiskmods.heroes.client.render.hero;
+
+import com.fiskmods.heroes.client.animation.DefaultAnimation;
+import com.fiskmods.heroes.client.pack.js.JSRendererClass;
+import com.fiskmods.heroes.client.pack.js.hero.AnimationEventHolder;
+import com.fiskmods.heroes.client.pack.js.hero.AnimationHolder;
+import com.fiskmods.heroes.client.pack.js.hero.HolderAccess;
+import com.fiskmods.heroes.client.pack.js.hero.TickableResource;
+import com.fiskmods.heroes.client.pack.json.hero.BodyPart;
+import com.fiskmods.heroes.client.pack.json.hero.ResourceMap;
+import com.fiskmods.heroes.client.pack.json.hero.SlotType;
+import com.fiskmods.heroes.client.render.hero.effect.js.HeroEffectJS;
+import com.fiskmods.heroes.client.render.hero.property.HeroRenderProp;
+import com.fiskmods.heroes.mapper.Accessor;
+import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
+import com.fiskmods.heroes.pack.js.JSClassReader;
+import com.fiskmods.heroes.pack.js.JSScript;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
+import javax.script.ScriptException;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.packs.resources.IResourceManager;
+
+@Accessor
+public class JSHeroRenderer extends JSRendererClass<JSHeroRenderer> {
+   public static final String RENDERER_DIR = "renderers/heroes/";
+   public static final JSClassReader<JSHeroRenderer> READER = new JSClassReader<>(JSHeroRenderer::new, "renderers/heroes/");
+   BiFunction<JSEntity, String, String> texture;
+   BiFunction<JSEntity, String, String> lights;
+   final String[] itemIcons = new String[4];
+   final boolean[][] showModel = new boolean[BodyPart.values().length][SlotType.values().length];
+   final boolean[] fixHatLayer = new boolean[BodyPart.values().length];
+   List<HeroEffectJS> effects = new ArrayList<>();
+   List<HeroRenderProp> properties = new ArrayList<>();
+   final Map<String, AnimationEventHolder> animationEvents = new HashMap<>();
+   final Map<String, AnimationHolder> customAnimations = new HashMap<>();
+   final Map<DefaultAnimation, Float> defaultAnimPriorities = new EnumMap<>(DefaultAnimation.class);
+
+   private JSHeroRenderer(IResourceManager manager, String s, JSHeroRenderer parent) throws ScriptException {
+      super(manager, s, parent);
+   }
+
+   @Override
+   protected void load(IResourceManager manager, Minecraft mc) throws IOException {
+      super.load(manager, mc);
+   }
+
+   JSScript getScript() {
+      return this.script;
+   }
+
+   ResourceMap getResources() {
+      return this.resources;
+   }
+
+   List<TickableResource> getTickables() {
+      return this.tickables;
+   }
+
+   @Override
+   protected JSClassReader<JSHeroRenderer> getReader() {
+      return READER;
+   }
+
+   @Override
+   protected String getTextureDir() {
+      return "textures/heroes/";
+   }
+
+   @Accessor.ParamType("function(JSEntity, String): returns String")
+   @Accessor.ParamNames("func")
+   @Accessor.Desc("Sets the base textures to be used for the suit, per the given entity and render layer.\n\nCan only be invoked during the init() phase.")
+   public void setTexture(BiFunction<JSEntity, String, String> func) {
+      this.assertInit("setTexture");
+      this.texture = func;
+   }
+
+   @Accessor.ParamType("function(JSEntity, String): returns String")
+   @Accessor.ParamNames("func")
+   @Accessor.Desc(
+      "Sets the light layer textures to be used for the suit, per the given entity and render layer.\n\nCan only be invoked during the init() phase."
+   )
+   public void setLights(BiFunction<JSEntity, String, String> func) {
+      this.assertInit("setLights");
+      this.lights = func;
+   }
+
+   @Accessor.ParamNames("icons")
+   @Accessor.ParamDescs("The name of the icon files in /textures/items/heroes/, with \"%s\" representing the id of the suit")
+   @Accessor.Desc("Sets the item icons to use for the suit in sequential order; helmet, chestplate, leggings, and boots.")
+   public void setItemIcons(String... icons) {
+      System.arraycopy(icons, 0, this.itemIcons, 0, Math.min(icons.length, this.itemIcons.length));
+   }
+
+   @Accessor.ParamNames({"slot", "icon"})
+   @Accessor.ParamDescs(
+      {
+            "The slot name of the armor piece whose item icon is being set",
+            "The name of the icon file in /textures/items/heroes/, with \"%s\" representing the id of the suit"
+      }
+   )
+   @Accessor.Desc("Sets what item icon should be used for the armor piece of this suit for the given slot.")
+   public void setItemIcon(String slotName, String icon) {
+      try {
+         this.itemIcons[SlotType.valueOf(slotName).ordinal()] = icon;
+      } catch (IllegalArgumentException e) {
+         throw new IllegalArgumentException(String.format("Unknown slot type '%s'", slotName), e);
+      }
+   }
+
+   @Accessor.ParamNames({"slot", "parts"})
+   @Accessor.ParamDescs({"The slot for which the body parts will be shown", "The body parts which will be shown"})
+   @Accessor.Desc("Sets what body parts should be shown when rendering the armor piece of this suit for the given slot.")
+   public void showModel(String slotName, String... parts) {
+      try {
+         SlotType slot = SlotType.valueOf(slotName);
+
+         for (int i = 0; i < BodyPart.values().length; i++) {
+            this.showModel[i][slot.ordinal()] = false;
+         }
+
+         for (String s : parts) {
+            try {
+               BodyPart part = BodyPart.get(s);
+               this.showModel[part.ordinal()][slot.ordinal()] = true;
+            } catch (IllegalArgumentException e) {
+               throw new IllegalArgumentException(String.format("Unknown body part '%s'", s), e);
+            }
+         }
+      } catch (IllegalArgumentException e) {
+         throw new IllegalArgumentException(String.format("Unknown slot type '%s'", slotName), e);
+      }
+   }
+
+   @Accessor.ParamNames("slots")
+   @Accessor.ParamDescs("The slots of the armor pieces")
+   @Accessor.Desc("Sets what armor pieces of this suit will flatten the player skin's hat layer when worn.")
+   public void fixHatLayer(String... slots) {
+      for (int i = 0; i < this.fixHatLayer.length; i++) {
+         this.fixHatLayer[i] = false;
+      }
+
+      for (String s : slots) {
+         try {
+            SlotType slot = SlotType.valueOf(s);
+            this.fixHatLayer[slot.ordinal()] = true;
+         } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(String.format("Unknown slot type '%s'", s), e);
+         }
+      }
+   }
+
+   @Accessor.ParamNames("key")
+   @Accessor.ParamDescs("The id of the hero renderer effect to create")
+   @Accessor.Desc("Creates a new hero renderer effect resource of the specified type.\n\nCan only be invoked during the init() phase.")
+   public HeroEffectJS createEffect(String key) {
+      this.assertInit("createEffect");
+      HeroEffectJS effect = HeroEffectJS.create(key);
+      this.effects.add(effect);
+      this.initQueue.add(effect);
+      this.loadQueue.add(effect);
+      return effect;
+   }
+
+   @Accessor.ParamNames("key")
+   @Accessor.ParamDescs("The id of the hero renderer property to bind")
+   @Accessor.Desc("Creates and binds a new hero renderer property resource of the specified type.\n\nCan only be invoked during the init() phase.")
+   public HeroRenderProp bindProperty(String key) {
+      this.assertInit("bindProperty");
+      HeroRenderProp prop = HeroRenderProp.create(key);
+      this.properties.add(prop);
+      this.initQueue.add(prop);
+      this.loadQueue.add(prop);
+      return prop;
+   }
+
+   @Accessor.ParamNames({"key", "value"})
+   @Accessor.ParamDescs({"The animation event trigger", "The animation event resource object"})
+   @Accessor.Desc("Binds the specified animation event to the suit under the given animation event trigger.\n\nCan only be invoked during the init() phase.")
+   public void addAnimationEvent(String key, AnimationEventHolder value) {
+      this.assertInit("addAnimationEvent");
+      HolderAccess.unbind(this.animationEvents.put(key, value), this);
+   }
+
+   @Accessor.ParamNames({"key", "value"})
+   @Accessor.ParamDescs({"The arbitrary animation name", "The animation resource object"})
+   @Accessor.Desc(
+      "Binds the specified animation to the suit. The name provided is arbitrary, and can be anything you choose; it just has to be unique. It's the same name you need to use when removing an animation.\n\nCan only be invoked during the init() phase."
+   )
+   public void addCustomAnimation(String key, AnimationHolder value) {
+      this.assertInit("addCustomAnimation");
+      this.customAnimations.put(key, value);
+      HolderAccess.addDependant(value);
+   }
+
+   @Accessor.ParamNames("key")
+   @Accessor.ParamDescs("The arbitrary animation name")
+   @Accessor.Desc("Unbinds any animation added under the specified name, if any such animation exists.\n\nCan only be invoked during the init() phase.")
+   public void removeCustomAnimation(String key) {
+      this.assertInit("removeCustomAnimation");
+      this.unbindResource(this.customAnimations.remove(key));
+   }
+
+   @Accessor.ParamNames({"key", "priority"})
+   @Accessor.ParamDescs({"The default animation name", "The new priority to be assigned"})
+   @Accessor.Desc(
+      "Changes the order in which the specified default player animation gets applied, relative to any other animations added by this suit.\n\nCan only be invoked during the init() phase."
+   )
+   public void reprioritizeDefaultAnimation(String key, float priority) {
+      this.assertInit("reprioritizeDefaultAnimation");
+      this.defaultAnimPriorities.put(DefaultAnimation.get(key), priority);
+   }
+}

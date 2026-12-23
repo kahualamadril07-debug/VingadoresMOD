@@ -1,0 +1,30 @@
+package com.fiskmods.heroes.common.recipe.pizza;
+
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
+
+public class PizzaFireEffect implements PizzaEffect {
+   public final int duration;
+
+   public PizzaFireEffect(int duration) {
+      this.duration = duration;
+   }
+
+   @Override
+   public void execute(LivingEntity entity, Nutrition nutrition, int amplified) {
+      entity.setFire(this.duration * (1 + amplified));
+   }
+
+   @Override
+   public boolean isNegative() {
+      return true;
+   }
+
+   @Override
+   public String getDescription(int amplified) {
+      return ChatFormatting.RED
+         + Language.translateToLocalFormatted("tooltip.pizza.effects.ignite", new Object[]{ItemStack.field_111284_a.format(this.duration * (1 + amplified))});
+   }
+}

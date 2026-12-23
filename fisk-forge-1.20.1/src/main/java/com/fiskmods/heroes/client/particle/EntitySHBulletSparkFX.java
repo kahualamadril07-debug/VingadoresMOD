@@ -1,0 +1,49 @@
+package com.fiskmods.heroes.client.particle;
+
+import com.fiskmods.heroes.common.network.Side;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.client.particle.EntityFX;
+import net.minecraft.world.level.Level;
+
+@SideOnly(Side.CLIENT)
+public class EntitySHBulletSparkFX extends EntityFX {
+   public EntitySHBulletSparkFX(Level world, double x, double y, double z, double motX, double motY, double motZ) {
+      super(world, x, y, z, 0.0, 0.0, 0.0);
+      this.motionX = motX + (this.rand.nextDouble() * 2.0 - 1.0) * 0.2F;
+      this.motionY = motY + this.rand.nextDouble() * 2.0 * 0.2F;
+      this.motionZ = motZ + (this.rand.nextDouble() * 2.0 - 1.0) * 0.2F;
+      this.particleRed = 1.0F;
+      this.particleGreen = 0.4F + this.rand.nextFloat() * 0.2F;
+      this.particleBlue = 0.2F;
+      this.particleGravity = 2.0F;
+      this.setParticleTextureIndex(this.rand.nextInt(2));
+      this.setSize(0.02F, 0.02F);
+      this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.5F + 1.0F);
+      this.particleMaxAge = (int)(3.0F / (this.rand.nextFloat() * 0.6F + 0.4F));
+   }
+
+   public int getBrightnessForRender(float partialTicks) {
+      int i = super.getBrightnessForRender(partialTicks);
+      return Math.min((i & 0xFF) + (int)(this.particleRed * 2.0F * 255.0F), 240) | (i >> 16 & 0xFF) << 16;
+   }
+
+   public float getBrightness(float partialTicks) {
+      return Math.min(this.particleRed * 2.0F + super.getBrightness(partialTicks), 1.0F);
+   }
+
+   public void onUpdate() {
+      super.onUpdate();
+      float t = 0.2F;
+      this.particleRed = this.particleRed * (1.0F + (t / this.particleRed - 1.0F) / 10.0F);
+      this.particleGreen = this.particleGreen * (1.0F + (t / this.particleGreen - 1.0F) / 8.0F);
+      this.particleBlue = this.particleBlue + (t - this.particleBlue) / 10.0F;
+      if (this.particleTextureIndexX > 0 && this.rand.nextFloat() < 0.2F) {
+         this.particleTextureIndexX = 0;
+      }
+
+      float f1 = 0.97F;
+      this.motionX *= f1;
+      this.motionY *= f1;
+      this.motionZ *= f1;
+   }
+}

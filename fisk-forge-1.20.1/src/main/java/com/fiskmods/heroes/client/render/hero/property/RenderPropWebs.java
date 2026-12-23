@@ -1,0 +1,13 @@
+package com.fiskmods.heroes.client.render.hero.property;
+
+import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
+
+public class RenderPropWebs extends HeroRenderProp {
+   public final MultiTexture textureSmall = MultiTexture.empty();
+   public final MultiTexture textureLarge = MultiTexture.empty();
+   public final MultiTexture textureRope = MultiTexture.empty();
+   public final MultiTexture textureRopeBase = MultiTexture.empty();
+
+   public RenderPropWebs() {
+   }
+}

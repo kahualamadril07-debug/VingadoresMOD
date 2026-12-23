@@ -1,0 +1,24 @@
+package com.fiskmods.heroes.client.particle;
+
+import com.fiskmods.heroes.common.network.Side;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.level.Level;
+
+@SideOnly(Side.CLIENT)
+public class EntitySHGunSmokeFX extends EntitySHSmokeFX {
+   public EntitySHGunSmokeFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
+      super(world, x, y, z, motionX, motionY, motionZ);
+      this.particleMaxAge = (int)(3.0 / (this.rand.nextFloat() * 0.6 + 0.4));
+      this.particleRed = this.particleGreen = this.particleBlue = this.rand.nextFloat() * 0.2F + 0.2F;
+      this.particleScale = 1.75F + this.rand.nextFloat() * this.rand.nextFloat() * 0.1F;
+      this.noClip = false;
+   }
+
+   @Override
+   public void onUpdate() {
+      this.motionY -= 0.002;
+      super.onUpdate();
+      this.particleRed = (float)(this.particleRed + (0.4 - this.particleRed) / this.particleMaxAge);
+      this.particleGreen = this.particleBlue = this.particleRed;
+   }
+}

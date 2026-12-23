@@ -121,17 +121,4 @@ public class CustomNetworkWrapper {
       }
    }
 
-   /** Port fiel do enum Side (cpw.mods.fml.relauncher.Side). */
-   public enum Side {
-      CLIENT,
-      SERVER;
-
-      public boolean isClient() {
-         return this == CLIENT;
-      }
-
-      public boolean isServer() {
-         return this == SERVER;
-      }
-   }
 }

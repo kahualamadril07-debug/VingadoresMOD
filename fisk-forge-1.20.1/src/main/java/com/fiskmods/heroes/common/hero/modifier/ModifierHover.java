@@ -1,0 +1,26 @@
+package com.fiskmods.heroes.common.hero.modifier;
+
+import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.power.ModifierEntry;
+import com.fiskmods.heroes.common.hero.power.PowerProperty;
+import net.minecraftforge.event.TickEvent.Phase;
+import net.minecraft.world.entity.LivingEntity;
+
+public class ModifierHover extends Modifier {
+   public static final String KEY = "HOVER";
+
+   public ModifierHover() {
+      this.setIcon(new ModifierIcon(t -> Vars.HOVERING.get(t), 5, 0));
+   }
+
+   @Override
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+      if (phase == Phase.END && enabled && entity.worldObj.isRemote && FiskHeroes.proxy.isClientPlayer(entity) && !entry.get(PowerProperty.IS_TOGGLE)
+         )
+       {
+         Vars.HOVERING.set(entity, hero.isKeyPressed(entity, "HOVER")).sync();
+      }
+   }
+}

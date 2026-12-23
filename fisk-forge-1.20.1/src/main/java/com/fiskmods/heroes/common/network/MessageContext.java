@@ -8,12 +8,12 @@ import net.minecraftforge.network.NetworkEvent;
  * Expoe side e getServerHandler() como no original.
  */
 public class MessageContext {
-   public final net.minecraftforge.fml.LogicalSide side;
+   public final Side side;
    private final NetworkEvent.Context ctx;
 
    public MessageContext(NetworkEvent.Context ctx) {
       this.ctx = ctx;
-      this.side = ctx.getDirection().getReceptionSide();
+      this.side = ctx.getDirection().getReceptionSide().isClient() ? Side.CLIENT : Side.SERVER;
    }
 
    public NetworkEvent.Context getInner() {
