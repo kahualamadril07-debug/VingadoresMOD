@@ -1,0 +1,40 @@
+name: Baixar MojMap 1.20.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar mappings oficiais da Mojang
+        run: |
+          mkdir -p ferramentas/mapeamentos
+          curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json -o /tmp/manifest.json
+          URL=$(python3 -c "
+          import json
+          m = json.load(open('/tmp/manifest.json'))
+          print([v for v in m['versions'] if v['id']=='1.20.1'][0]['url'])")
+          echo "version json: $URL"
+          curl -s "$URL" -o /tmp/v.json
+          MAPURL=$(python3 -c "
+          import json
+          v = json.load(open('/tmp/v.json'))
+          print(v['downloads']['client_mappings']['url'])")
+          echo "mappings: $MAPURL"
+          curl -s "$MAPURL" -o ferramentas/mapeamentos/client-1.20.1.txt
+          ls -la ferramentas/mapeamentos/
+          head -5 ferramentas/mapeamentos/client-1.20.1.txt
+          wc -l ferramentas/mapeamentos/client-1.20.1.txt
+      - name: Commitar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f ferramentas/mapeamentos/client-1.20.1.txt
+          git commit -m "ci: MojMap oficial 1.20.1 baixado da Mojang [skip ci]" || echo "nada"
+          git pull --rebase -q origin arena/3a486ce2-sentinela-incursao || true
+          git push
