@@ -40,8 +40,9 @@ public class FiskRegistryEntry<T> {
       return this.registryName.getNamespace();
    }
 
+   @SuppressWarnings("unchecked")
    public final Class<T> getRegistryType() {
-      return this.token.getRawType();
+      return (Class<T>)this.token.getRawType();
    }
 
    @Override
