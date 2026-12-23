@@ -23,7 +23,7 @@ public final class SuitModels {
 	private SuitModels() {}
 
 	private static final ResourceLocation TEX =
-			new ResourceLocation("sentinela", "textures/skins/homem_de_ferro.png");
+			new ResourceLocation("sentinela", "textures/suit/ferro_armor.png");
 	private static final Map<String, ModelPart[]> CACHE = new HashMap<>();
 
 	private static ModelPart[] build(float[][] boxes, int texW, int texH, float ox, float oy, float oz) {

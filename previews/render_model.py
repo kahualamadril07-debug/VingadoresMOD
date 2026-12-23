@@ -31,9 +31,8 @@ def suit_boxes():
         tw, th = d0.get('textureWidth', 64), d0.get('textureHeight', 64)
         for b in d0['boxes']:
             x, y, z = b['pos']; dd = b['dim']
-            out.append(((x + dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th)))
-            # espelho (igual ao Java)
-            out.append(((-x - dd[0] - dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th)))
+            out.append(((x + dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th), 'suit'))
+            out.append(((-x - dd[0] - dx, y + dy, z + dz), (dd[0], dd[1], dd[2]), tuple(b['uv']), (tw, th), 'suit'))
     return out
 
 # ---------------------------------------------------------------- faces
@@ -82,8 +81,8 @@ def solve8(src, dst):
 LIGHT = (0.35, -0.8, -0.45)
 LN = math.sqrt(sum(c * c for c in LIGHT)); LIGHT = tuple(c / LN for c in LIGHT)
 
-def render(boxes, skin, yaw_deg, pitch_deg):
-    """boxes: lista de (pos, dim, uv, (tw,th))"""
+def render(boxes, skin, yaw_deg, pitch_deg, suit_tex=None):
+    """boxes: (pos, dim, uv, (tw,th)[, suit])"""
     img = Image.new('RGB', (W, H), (18, 20, 28))
     yaw = math.radians(yaw_deg); pitch = math.radians(pitch_deg)
     cy, sy = math.cos(yaw), math.sin(yaw)
@@ -98,7 +97,9 @@ def render(boxes, skin, yaw_deg, pitch_deg):
         return (X * SCALE + W / 2, Y * SCALE + H / 2 + 40, Z)
 
     faces = []
-    for pos, dim, uv, (tw, th) in boxes:
+    for item in boxes:
+        pos, dim, uv, (tw, th) = item[:4]
+        tex = (suit_tex if suit_tex is not None else skin) if (len(item) > 4 and item[4] == 'suit') else skin
         for corners, rect, normal in box_faces(pos, dim, uv):
             pc = [proj(c) for c in corners]
             depth = sum(c[2] for c in pc) / 4
@@ -107,22 +108,22 @@ def render(boxes, skin, yaw_deg, pitch_deg):
             NZ = ny * sp + (-nx * sy + nz * cy) * cp
             NX = nx * cy + nz * sy
             bright = 0.58 + 0.42 * max(0.0, -(NX * LIGHT[0] + NY * LIGHT[1] + NZ * LIGHT[2]))
-            faces.append((depth, pc, rect, (tw, th), bright))
+            faces.append((depth, pc, rect, (tw, th), bright, tex))
 
     faces.sort(key=lambda f: -f[0])  # longe primeiro
-    for depth, pc, rect, (tw, th), bright in faces:
+    for depth, pc, rect, (tw, th), bright, tex in faces:
         u0, v0, u1, v1 = rect
         src = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
         dst = [(p[0], p[1]) for p in pc]
         try:
             coeffs = solve8(src, dst)
-            tex = skin.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.BILINEAR)
+            warped = tex.transform((W, H), Image.PERSPECTIVE, coeffs, resample=Image.BILINEAR)
         except ZeroDivisionError:
             continue
-        tex = ImageEnhance.Brightness(tex).enhance(bright)
+        warped = ImageEnhance.Brightness(warped).enhance(bright)
         mask = Image.new('L', (W, H), 0)
         ImageDraw.Draw(mask).polygon(dst, fill=255)
-        img.paste(tex, (0, 0), mask)
+        img.paste(warped, (0, 0), mask)
     return img
 
 def main():
@@ -133,6 +134,7 @@ def main():
         ('homem_de_ferro', f'{A}/textures/skins/homem_de_ferro.png', True),
     ]
     angulos = {'frente': 0, 'lado_dir': 90, 'costas': 180, 'tres_quartos': 45}
+    suit_tex = Image.open(f'{A}/textures/suit/ferro_armor.png').convert('RGBA')
     for nome, skin_path, com_traje in jobs:
         skin = Image.open(skin_path).convert('RGBA')
         boxes = []
@@ -142,7 +144,7 @@ def main():
             boxes += suit_boxes()
         painel = Image.new('RGB', (W * 4, H), (12, 14, 20))
         for i, (rot, ang) in enumerate(angulos.items()):
-            v = render(boxes, skin, ang, 14)
+            v = render(boxes, skin, ang, 14, suit_tex)
             ImageDraw.Draw(v).text((12, 10), f'{nome} — {rot}', fill=(255, 255, 255))
             painel.paste(v, (i * W, 0))
         painel.save(f'{OUT}/{nome}.png')
