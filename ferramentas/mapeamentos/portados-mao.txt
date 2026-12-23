@@ -64,3 +64,4 @@ com/fiskmods/heroes/util/NBTTagPredicate.java
 com/fiskmods/heroes/util/Raytrace.java
 com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
+com/fiskmods/heroes/common/compat/
