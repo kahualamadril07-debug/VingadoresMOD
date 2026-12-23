@@ -1,0 +1,53 @@
+<html><head><meta charset="utf-8"><title>🟢 Loki — Deus das Histórias</title><style>
+ body{background:#12141c;color:#e8eaf0;font-family:'Segoe UI',sans-serif;padding:32px;max-width:1000px;margin:auto}
+ h1{color:#e2231a} h2{color:#f5c542;margin-top:30px;border-bottom:1px solid #2c3145;padding-bottom:6px}
+ table{border-collapse:collapse;width:100%;margin:10px 0} td,th{border:1px solid #2c3145;padding:8px 10px;font-size:13px;text-align:left}
+ th{background:#22263a;color:#f5c542} code{background:#22263a;padding:2px 6px;border-radius:5px}
+ blockquote{border-left:3px solid #f5c542;padding:8px 14px;color:#9aa1b5;margin:12px 0}
+ a{color:#f5c542} .voltar{display:inline-block;margin-bottom:18px;background:#1c2030;padding:9px 18px;border-radius:8px;text-decoration:none}
+ li{margin:5px 0;line-height:1.5} b{color:#ffd87a}
+</style></head><body>
+<a class="voltar" href="index.html">← Voltar ao Painel</a>
+<h1>🟢 LOKI — DEUS DAS HISTÓRIAS · MOVESET COMPLETO</h1>
+<blockquote>Fila de heróis (após os atuais). Estilo: truques, ilusões, tempo e narrativa.</blockquote>
+<blockquote>Cores: <b>verde esmeralda + dourado + prata</b> · HUD: verde translúcido · Frase do Modo Total: *"Toda história precisa de um deus."*</blockquote>
+<h2>⚡ PASSIVAS (sempre ativas)</h2>
+<table>
+<tr><th>Poder</th><th>Efeito</th></tr>
+<tr><td><b>Graça do Trapaceiro</b></td><td>Queda reduzida em 60% (cai girando, sem dano até 20 blocos)</td></tr>
+<tr><td><b>Linguagem de Todas as Coisas</b></td><td>Entende e é entendido por qualquer mob (villagers, piglins...) — flavor de fala</td></tr>
+<tr><td><b>Sorte do Escritor</b></td><td>5% de chance de anular dano recebido (aparece runa verde no HUD)</td></tr>
+<tr><td><b>Presença Ilusória</b></td><td>Ao ficar parado 5s, vira uma estátua (mobs perdem o alvo)</td></tr>
+</table>
+<h2>🎮 KIT DE TECLAS</h2>
+<table>
+<tr><th>Tecla</th><th>Poder</th><th>Custo</th><th>Efeito</th></tr>
+<tr><td><b>G</b></td><td>Levitação Mística</td><td>0</td><td>Voo lento e elegante (nuvem verde nos pés)</td></tr>
+<tr><td><b>X</b></td><td>Dardo de Seidr</td><td>6/s</td><td>Feixe verde/dourado carregável (raio estilizado)</td></tr>
+<tr><td><b>R</b></td><td>Exército de Ilusões</td><td>18</td><td>Invoca 3 clones que explodem em verde ao serem tocados</td></tr>
+<tr><td><b>F</b></td><td>Escudo das Histórias</td><td>8</td><td>Barreira hexagonal com runas girando (protege 6s)</td></tr>
+<tr><td><b>C</b></td><td>Passo no Tempo</td><td>10</td><td>Dash que deixa 3 "yo" no tempo (afterimages que enganam mobs)</td></tr>
+<tr><td><b>B</b></td><td>Reescrever o Final</td><td>25</td><td>Pulso que congela inimigos no tempo (stun 5s + dano)</td></tr>
+<tr><td><b>V</b></td><td>Porta do Nexus</td><td>12</td><td>Teleporte para onde a câmera olha (até 40 blocos, efeito de porta)</td></tr>
+<tr><td><b>H</b></td><td>Olhos do Escritor</td><td>0</td><td>Vê inimigos e baús através de paredes (contorno verde, 10s)</td></tr>
+<tr><td><b>N</b></td><td>Múltiplos Yo</td><td>15</td><td>Divide-se em 2 clones jogáveis por 20s (dano repartido)</td></tr>
+<tr><td><b>Z</b></td><td>Soco Encantado</td><td>12</td><td>Soco carregado que aplica "amaldiçoado" (inimigo erra ataques)</td></tr>
+<tr><td><b>Espaço×2</b></td><td><b>DEUS DAS HISTÓRIAS</b> (Modo Total)</td><td>50</td><td>90s: céu vira manuscrito, poderes grátis, clones infinitos, dano ×2</td></tr>
+</table>
+<h2>🎨 VISUAL & EFEITOS</h2>
+<li><b>Traje:</b> manto verde com gola dourada, couraça prata, chifres dourados (modelo 3D nos ombros/cabeça)</li>
+<li><b>Seidr:</b> partículas verdes com runas douradas (estilo escrita brilhante)</li>
+<li><b>Clones:</b> translúcidos, brilham quando vão explodir (vira runa "!")</li>
+<li><b>Modo Total:</b> o mundo ganha páginas flutuando, letras douradas no HUD, tom mais sério</li>
+<li><b>Teleporte:</b> porta retangular verde se abrindo (estilo Nexus)</li>
+<h2>🗣️ FRASES (chat/kill)</h2>
+<li>*"Eu sou o deus das histórias — e essa é a sua última."*</li>
+<li>*"Você não está jogando contra mim. Está dentro da minha história."*</li>
+<li>*"Trapacear é só escrever por fora."*</li>
+<h2>🔧 IMPLEMENTAÇÃO (quando for a hora)</h2>
+<li>Clones = <code>IllusionEntity</code> (summons que seguem o jogador, explodem com <code>FX_GLOW</code> verde)</li>
+<li>Passo no Tempo = <code>TeleportAction</code> + afterimages (FlightTrailFx verde)</li>
+<li>Olhos do Escritor = <code>MobHighlightRenderer</code> (contorno verde, tipo Spectator)</li>
+<li>Modo Total = mesma máquina do Sentinela com tema verde/manuscrito</li>
+<li>HUD: barra verde esmeralda, ícones com runas (mesmo sistema <code>AbilityHud.trigger</code>)</li>
+</body></html>
