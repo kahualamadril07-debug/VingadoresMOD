@@ -1,0 +1,55 @@
+package com.fiskmods.heroes.client.render.block;
+
+import com.fiskmods.heroes.client.SHRenderHooks;
+import com.fiskmods.heroes.common.block.BlockDensityAnomaly;
+import com.fiskmods.heroes.util.SHRenderHelper;
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.world.IBlockAccess;
+import org.lwjgl.opengl.GL11;
+
+public enum RenderBlockDensityAnomaly implements ISimpleBlockRenderingHandler {
+   INSTANCE;
+
+   public static final int RENDER_ID = RenderingRegistry.getNextAvailableRenderId();
+
+   RenderBlockDensityAnomaly() {
+   }
+
+   public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
+      return false;
+   }
+
+   public void renderInventoryBlock(Block block, int metadata, int modelID, RenderBlocks renderer) {
+      Tessellator tessellator = Tessellator.field_78398_a;
+      renderer.func_147753_b(true);
+      if (metadata == BlockDensityAnomaly.CoreType.BLACK.ordinal()) {
+         GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);
+      }
+
+      GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
+      GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+      tessellator.func_78382_b();
+      BlockDensityAnomaly.renderPass = 1;
+      SHRenderHooks.renderBlock(block, metadata, renderer);
+      tessellator.func_78381_a();
+      tessellator.func_78382_b();
+      BlockDensityAnomaly.renderPass = 0;
+      SHRenderHooks.renderBlock(block, metadata, renderer);
+      SHRenderHelper.setLighting(15728880);
+      tessellator.func_78381_a();
+      SHRenderHelper.resetLighting();
+      GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+   }
+
+   public boolean shouldRender3DInInventory(int modelId) {
+      return true;
+   }
+
+   public int getRenderId() {
+      return RENDER_ID;
+   }
+}

@@ -1,0 +1,58 @@
+package com.fiskmods.fisktag.common.weapon.projectile;
+
+import com.fiskmods.fisktag.common.projectile.behavior.ProjectileBehaviorFT;
+import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
+import com.fiskmods.fisktag.common.weapon.ProjectileEntry;
+import com.fiskmods.heroes.common.projectile.ProjectileTarget;
+import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import java.io.IOException;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+
+public interface FTProjectile {
+   void shoot(EntityLivingBase var1, FiskTagWeapon var2, ProjectileEntry var3, Vec3 var4, Vec3 var5, float var6);
+
+   default boolean handleEntityCollision(
+      SimulatedProjectile projectile,
+      FiskTagWeapon weapon,
+      ProjectileEntry e,
+      ProjectileBehaviorFT behavior,
+      Entity entity,
+      Vec3 hitVec,
+      Vec3 direction,
+      int sideHit
+   ) {
+      return true;
+   }
+
+   default void handleBlockCollision(
+      SimulatedProjectile projectile,
+      FiskTagWeapon weapon,
+      ProjectileEntry e,
+      ProjectileBehaviorFT behavior,
+      World world,
+      ProjectileTarget target,
+      Vec3 direction
+   ) {
+   }
+
+   default boolean handleOtherCollision(
+      SimulatedProjectile projectile,
+      FiskTagWeapon weapon,
+      ProjectileEntry e,
+      ProjectileBehaviorFT behavior,
+      World world,
+      Object obj,
+      Vec3 hitVec,
+      Vec3 direction,
+      int sideHit
+   ) {
+      return true;
+   }
+
+   void read(JsonReader var1, String var2, JsonToken var3) throws IOException;
+}

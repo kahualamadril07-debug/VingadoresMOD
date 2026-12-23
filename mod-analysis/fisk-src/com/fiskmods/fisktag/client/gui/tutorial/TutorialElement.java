@@ -1,0 +1,57 @@
+package com.fiskmods.fisktag.client.gui.tutorial;
+
+import com.fiskmods.heroes.util.SHRenderHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.util.ResourceLocation;
+
+public abstract class TutorialElement {
+   public static final ResourceLocation ICONS = new ResourceLocation("fisktag", "textures/gui/tutorial.png");
+   protected static final Minecraft MC = Minecraft.func_71410_x();
+   private float timer;
+   private float prevTimer;
+   protected boolean closed;
+   protected int closeTimeout;
+   protected TutorialElement child;
+   String id;
+
+   public TutorialElement() {
+   }
+
+   public abstract void render(Gui var1, int var2, int var3, float var4);
+
+   public boolean tick() {
+      this.prevTimer = this.timer;
+      if (this.closed && this.timer < 0.001) {
+         return true;
+      }
+
+      this.timer = this.timer + ((this.closed ? 0 : 1) - this.timer) / 5.0F;
+      this.onUpdate();
+      return false;
+   }
+
+   public boolean shouldTrigger(TutorialHandler handler) {
+      return true;
+   }
+
+   public void onUpdate() {
+   }
+
+   protected int alpha(float opacity) {
+      int i = Math.round(opacity * 255.0F);
+      return i > 4 ? i << 24 : 0;
+   }
+
+   public float timer() {
+      return SHRenderHelper.interpolate(this.timer, this.prevTimer);
+   }
+
+   public boolean isClosed() {
+      return this.closed;
+   }
+
+   public void close() {
+      this.closed = true;
+   }
+}

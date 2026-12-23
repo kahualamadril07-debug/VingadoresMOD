@@ -1,0 +1,50 @@
+package com.fiskmods.heroes.client.hud;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import org.lwjgl.opengl.GL11;
+
+public abstract class HudElement extends Gui {
+   public static final ResourceLocation ICONS = new ResourceLocation("fiskheroes", "textures/gui/icons.png");
+   public static final ResourceLocation WIDGETS = new ResourceLocation("fiskheroes", "textures/gui/widgets.png");
+   protected final Minecraft mc;
+   private static boolean alphaEnabled = false;
+
+   public HudElement(Minecraft mc) {
+      this.mc = mc;
+   }
+
+   public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
+      return true;
+   }
+
+   public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
+   }
+
+   public void updateTick() {
+   }
+
+   public void keyPress() {
+   }
+
+   protected void setupAlpha() {
+      if (!alphaEnabled) {
+         alphaEnabled = true;
+         GL11.glEnable(3042);
+         GL11.glEnable(3008);
+         GL11.glAlphaFunc(516, 0.003921569F);
+         OpenGlHelper.func_148821_a(770, 771, 1, 0);
+      }
+   }
+
+   protected void finishAlpha() {
+      if (alphaEnabled) {
+         alphaEnabled = false;
+         GL11.glAlphaFunc(516, 0.1F);
+         GL11.glDisable(3042);
+      }
+   }
+}

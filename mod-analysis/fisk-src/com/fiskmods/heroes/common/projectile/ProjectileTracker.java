@@ -1,0 +1,50 @@
+package com.fiskmods.heroes.common.projectile;
+
+import com.fiskmods.heroes.common.data.world.SHMapData;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
+
+public class ProjectileTracker {
+   private final Map<Short, TrackingProjectile> projectiles = new HashMap<>();
+   private final List<ProjectileTrail> trails = new ArrayList<>();
+
+   public ProjectileTracker() {
+   }
+
+   public static ProjectileTracker get(World world) {
+      return SHMapData.get(world).getProjectileTrackers().computeIfAbsent(world.field_73011_w.field_76574_g, k -> new ProjectileTracker());
+   }
+
+   public void tick(World world) {
+      long time = world.func_82737_E();
+      this.projectiles.values().forEach(t -> t.simulate(world, time));
+      this.trails.removeIf(ProjectileTrail::tick);
+   }
+
+   public void add(TrackingProjectile projectile) {
+      this.projectiles.put(projectile.id, projectile);
+      MinecraftForge.EVENT_BUS.post(new ProjectileStartTrackingEvent(projectile, this));
+   }
+
+   public void add(ProjectileTrail trail) {
+      this.trails.add(trail);
+   }
+
+   public void discard(short id) {
+      this.projectiles.remove(id);
+   }
+
+   public Collection<TrackingProjectile> getProjectiles() {
+      return Collections.unmodifiableCollection(this.projectiles.values());
+   }
+
+   public Collection<ProjectileTrail> getTrails() {
+      return Collections.unmodifiableCollection(this.trails);
+   }
+}
