@@ -3,49 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>Sentinelão — Painel de Controle</title>
 <style>
-  :root { --bg:#12141c; --card:#1c2030; --line:#2c3145; --red:#e2231a; --gold:#f5c542; --ok:#4caf50; --txt:#e8eaf0; --dim:#9aa1b5; }
+  :root { --bg:#0f1118; --card:#1a1e2c; --card2:#222840; --line:#2e3450; --red:#ff3b30;
+          --gold:#ffc94d; --green:#3ddc84; --txt:#eef0f6; --dim:#9aa3bd; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--txt); font-family:'Segoe UI',sans-serif; display:flex; min-height:100vh; }
-  nav { width:230px; background:#161926; border-right:1px solid var(--line); padding:22px 14px; position:sticky; top:0; height:100vh; }
-  nav h1 { font-size:19px; color:var(--red); margin-bottom:4px; }
-  nav .ver { font-size:11px; color:var(--dim); margin-bottom:22px; }
-  nav a { display:block; color:var(--dim); text-decoration:none; padding:10px 12px; border-radius:8px; margin:3px 0; font-size:14px; }
-  nav a:hover, nav a.ativo { background:var(--card); color:var(--gold); }
-  main { flex:1; padding:30px 38px; max-width:1100px; }
-  section { margin-bottom:42px; scroll-margin-top:20px; }
-  h2 { font-size:22px; margin-bottom:16px; color:var(--gold); }
-  .pills { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 26px; }
-  .pill { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 16px; font-size:13px; }
-  .pill b { color:var(--ok); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-  .card h3 { font-size:16px; margin-bottom:8px; color:var(--txt); }
-  .card p { font-size:13px; color:var(--dim); line-height:1.55; }
-  .stat { text-align:center; padding:22px 10px; }
-  .stat .num { font-size:32px; font-weight:700; color:var(--gold); }
-  .stat .lbl { font-size:12px; color:var(--dim); margin-top:6px; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; }
-  th, td { padding:11px 14px; text-align:left; font-size:13px; border-bottom:1px solid var(--line); }
-  th { background:#22263a; color:var(--gold); font-weight:600; }
-  tr:last-child td { border-bottom:none; }
-  .tecla { display:inline-block; background:#2a2f45; border:1px solid #3a4160; border-radius:6px; padding:2px 10px; font-weight:700; color:var(--gold); }
-  img.render { width:100%; border-radius:10px; border:1px solid var(--line); background:#0e1016; }
-  .dois { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  .badge { display:inline-block; font-size:11px; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--txt); font-family:'Segoe UI',system-ui,sans-serif; display:flex; min-height:100vh; }
+
+  /* ---------- sidebar ---------- */
+  nav { width:240px; background:linear-gradient(180deg,#141828,#101322); border-right:1px solid var(--line);
+        padding:24px 14px; position:sticky; top:0; height:100vh; }
+  .logo { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .logo .bola { width:34px; height:34px; border-radius:50%;
+        background:radial-gradient(circle at 35% 35%, #fff6c9, #ffc94d 45%, #b8860b);
+        box-shadow:0 0 18px #ffc94d88; }
+  .logo h1 { font-size:18px; letter-spacing:.5px; }
+  nav .ver { font-size:11px; color:var(--dim); margin:0 0 20px 44px; }
+  nav a { display:flex; align-items:center; gap:9px; color:var(--dim); text-decoration:none;
+          padding:10px 12px; border-radius:10px; margin:2px 0; font-size:14px; transition:.15s; }
+  nav a:hover { background:var(--card); color:var(--txt); }
+  nav a.ativo { background:var(--card2); color:var(--gold); box-shadow:inset 3px 0 0 var(--gold); }
+
+  /* ---------- topo ---------- */
+  main { flex:1; padding:26px 40px 60px; max-width:1150px; }
+  .topo { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+          background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-bottom:30px; }
+  .topo h2 { font-size:20px; }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; }
+  .pill { background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; color:var(--dim); }
+  .pill b { color:var(--green); }
+
+  section { margin-bottom:48px; scroll-margin-top:18px; }
+  .titulo { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .titulo .icone { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+        font-size:20px; background:var(--card2); border:1px solid var(--line); }
+  .titulo h2 { font-size:21px; }
+  .titulo p { color:var(--dim); font-size:13px; margin-top:2px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; transition:.2s; }
+  .card:hover { transform:translateY(-3px); border-color:#3d466e; }
+  .card h3 { font-size:15.5px; margin-bottom:8px; }
+  .card p { font-size:13px; color:var(--dim); line-height:1.6; }
+
+  .stat { text-align:center; padding:24px 10px; }
+  .stat .num { font-size:34px; font-weight:800; background:linear-gradient(180deg,#fff,#ffc94d);
+               -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat .lbl { font-size:11.5px; color:var(--dim); margin-top:6px; letter-spacing:.3px; }
+
+  /* heróis */
+  .herois { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .heroi { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .heroi img { width:100%; display:block; background:#0b0d14; }
+  .heroi .corpo { padding:18px 20px 22px; }
+  .badge { display:inline-block; font-size:10.5px; padding:3px 11px; border-radius:999px; margin-left:8px; vertical-align:middle; font-weight:700; }
   .badge.ferro { background:#5c1512; color:#ff9d92; }
   .badge.verde { background:#123a20; color:#7ee2a0; }
-  a.link { color:var(--gold); }
-  .hero-img { width:100%; border-radius:12px; margin-bottom:12px; border:1px solid var(--line); }
-  footer { color:var(--dim); font-size:12px; padding:18px 0; border-top:1px solid var(--line); }
-  .passos li { margin:8px 0 8px 18px; color:var(--dim); font-size:13.5px; line-height:1.6; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .chip { background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:3px 10px; font-size:11px; color:var(--gold); font-weight:700; }
+
+  /* tabela */
+  table { width:100%; border-collapse:separate; border-spacing:0; background:var(--card); border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  th, td { padding:12px 16px; text-align:left; font-size:13px; border-bottom:1px solid var(--line); }
+  th { background:#252b44; color:var(--gold); font-weight:600; position:sticky; top:0; }
+  tr:nth-child(even) td { background:#1c2132; }
+  tr:hover td { background:#252b45; }
+  tr:last-child td { border-bottom:none; }
+  .tecla { display:inline-block; background:#2a3050; border:1px solid #3d4670; border-radius:7px;
+           padding:2px 11px; font-weight:800; color:var(--gold); min-width:34px; text-align:center; }
+
+  img.render { width:100%; border-radius:14px; border:1px solid var(--line); background:#0b0d14; display:block; }
+  .dois { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  a.link { color:var(--gold); text-decoration:none; font-weight:600; }
+  a.link:hover { text-decoration:underline; }
+
+  .passos { list-style:none; counter-reset:p; }
+  .passos li { counter-increment:p; margin:12px 0; padding:14px 18px 14px 52px; background:var(--card);
+               border:1px solid var(--line); border-radius:12px; position:relative; font-size:13.5px; color:var(--dim); line-height:1.6; }
+  .passos li::before { content:counter(p); position:absolute; left:14px; top:50%; transform:translateY(-50%);
+               width:26px; height:26px; border-radius:50%; background:var(--gold); color:#222; font-weight:800;
+               display:flex; align-items:center; justify-content:center; font-size:13px; }
+
+  footer { color:var(--dim); font-size:12px; padding:18px 0; border-top:1px solid var(--line); margin-top:10px; }
+  @media (max-width:900px) { .herois, .dois { grid-template-columns:1fr; } nav { display:none; } main { padding:18px; } }
 </style>
 </head>
 <body>
 <nav>
-  <h1>🦸 Sentinelão</h1>
-  <div class="ver">Painel de Controle · v1.0 · Forge 1.20.1</div>
+  <div class="logo"><div class="bola"></div><h1>SENTINELÃO</h1></div>
+  <div class="ver">Painel de Controle · v1.0</div>
   <a href="#visao" class="ativo">📊 Visão Geral</a>
   <a href="#herois">🦸 Heróis</a>
   <a href="#poderes">⚡ Poderes &amp; Teclas</a>
@@ -57,50 +106,59 @@
 </nav>
 <main>
 
-<section id="visao">
-  <h2>📊 Visão Geral</h2>
+<div class="topo">
+  <h2>📊 Painel de Controle do Mod</h2>
   <div class="pills">
-    <div class="pill">Build <b>✅ verde</b> · #51201518278</div>
+    <div class="pill">Build <b>✅ verde · #51201518278</b></div>
     <div class="pill">Minecraft 1.20.1 · Forge 47.4</div>
-    <div class="pill">Java 17 · Gradle 8.12</div>
-    <div class="pill">2 heróis jogáveis</div>
-    <div class="pill">10 poderes + Modo Total</div>
-    <div class="pill">Incursão com fases, chefes e mísseis</div>
+    <div class="pill">Java 17</div>
+    <div class="pill">2 heróis · 10 poderes</div>
+    <div class="pill">1000 ideias</div>
   </div>
+</div>
+
+<section id="visao">
+  <div class="titulo"><div class="icone">📊</div><div><h2>Visão Geral</h2><p>O estado atual do mod, em números</p></div></div>
   <div class="grid">
-    <div class="card stat"><div class="num">55</div><div class="lbl">arquivos Java auditados</div></div>
-    <div class="card stat"><div class="num">2</div><div class="lbl">ciclos de diagnóstico</div></div>
-    <div class="card stat"><div class="num">0</div><div class="lbl">bugs abertos</div></div>
-    <div class="card stat"><div class="num">1</div><div class="lbl">crash corrigido (raio × mísseis)</div></div>
-    <div class="card stat"><div class="num">1000</div><div class="lbl">ideias catalogadas</div></div>
-    <div class="card stat"><div class="num">2</div><div class="lbl">movesets prontos (Loki + kit atual)</div></div>
+    <div class="card stat"><div class="num">55</div><div class="lbl">ARQUIVOS JAVA AUDITADOS</div></div>
+    <div class="card stat"><div class="num">2</div><div class="lbl">CICLOS DE DIAGNÓSTICO</div></div>
+    <div class="card stat"><div class="num">0</div><div class="lbl">BUGS ABERTOS</div></div>
+    <div class="card stat"><div class="num">1</div><div class="lbl">CRASH CORRIGIDO</div></div>
+    <div class="card stat"><div class="num">1000</div><div class="lbl">IDEIAS CATALOGADAS</div></div>
+    <div class="card stat"><div class="num">2</div><div class="lbl">MOVESETS PRONTOS</div></div>
   </div>
 </section>
 
 <section id="herois">
-  <h2>🦸 Heróis</h2>
-  <div class="dois">
-    <div class="card">
-      <img class="hero-img" src="renders/sentinela.png" alt="Sentinela">
-      <h3>SENTINELA <span class="badge verde">original</span></h3>
-      <p>Herói original com skin enviada por você. Voo supersônico, raio carregável, escudo esférico,
-         investida, mísseis e o <b>Modo Total</b> (transformação com onda de choque).</p>
+  <div class="titulo"><div class="icone">🦸</div><div><h2>Heróis</h2><p>Cada herói com seu traje, poderes e identidade</p></div></div>
+  <div class="herois">
+    <div class="heroi">
+      <img src="renders/retrato_sentinela.png" alt="Sentinela">
+      <div class="corpo">
+        <h3>SENTINELA <span class="badge verde">ORIGINAL</span></h3>
+        <p>Herói original com a skin enviada por você. Voo supersônico, raio carregável,
+           escudo esférico, investida, mísseis e o <b>Modo Total</b> com onda de choque.</p>
+        <div class="chips"><span class="chip">G voo</span><span class="chip">X raio</span><span class="chip">F escudo</span><span class="chip">R explosão</span><span class="chip">Espaço×2 Modo Total</span></div>
+      </div>
     </div>
-    <div class="card">
-      <img class="hero-img" src="renders/homem_de_ferro.png" alt="Homem de Ferro">
-      <h3>HOMEM DE FERRO <span class="badge ferro">do Sind</span></h3>
-      <p>Skin <b>Mark 3 clássica</b> (vermelho/ouro) importada do datapack Sind, com faceplate desenhada,
-         peças 3D (foguetes, peitoral, canhões), feixe <b>vermelho/ouro de repulsor</b> e <b>ícone de capacete</b> próprio.</p>
+    <div class="heroi">
+      <img src="renders/retrato_ferro.png" alt="Homem de Ferro">
+      <div class="corpo">
+        <h3>HOMEM DE FERRO <span class="badge ferro">DO SIND</span></h3>
+        <p>Skin <b>Mark 3 clássica</b> vermelha/ouro importada do datapack Sind, faceplate com olhos
+           brilhantes, peças 3D (foguetes, peitoral, canhões) e feixe de <b>repulsor</b> vermelho/ouro.</p>
+        <div class="chips"><span class="chip">X repulsor</span><span class="chip">V mísseis</span><span class="chip">B poder estelar</span><span class="chip">N supervelocidade</span><span class="chip">Z soco carregado</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="poderes">
-  <h2>⚡ Poderes &amp; Teclas</h2>
+  <div class="titulo"><div class="icone">⚡</div><div><h2>Poderes &amp; Teclas</h2><p>Kit completo — funciona com qualquer herói</p></div></div>
   <table>
     <tr><th>Tecla</th><th>Poder</th><th>Custo</th><th>Efeito</th></tr>
-    <tr><td><span class="tecla">G</span></td><td>Voo</td><td>0</td><td>Liga/desliga o voo supersônico (efeitos nos pés)</td></tr>
-    <tr><td><span class="tecla">X</span></td><td>Raio carregável</td><td>6/s</td><td>Feixe contínuo (segure) — vermelho/ouro com o Homem de Ferro</td></tr>
+    <tr><td><span class="tecla">G</span></td><td>Voo</td><td>0</td><td>Voo supersônico com efeitos nos pés</td></tr>
+    <tr><td><span class="tecla">X</span></td><td>Raio carregável</td><td>6/s</td><td>Feixe contínuo (segure) — vermelho/ouro com o Ferro</td></tr>
     <tr><td><span class="tecla">R</span></td><td>Explosão de energia</td><td>12</td><td>Onda que queima e empurra em volta</td></tr>
     <tr><td><span class="tecla">F</span></td><td>Escudo</td><td>8</td><td>Esfera 3D azul (protege 6s, recarrega depois)</td></tr>
     <tr><td><span class="tecla">C</span></td><td>Investida nova</td><td>10</td><td>Onda de energia enquanto corre</td></tr>
@@ -109,64 +167,60 @@
     <tr><td><span class="tecla">H</span></td><td>Olhar a Terra 2</td><td>0</td><td>Câmera mira no planeta (cresce com a incursão)</td></tr>
     <tr><td><span class="tecla">N</span></td><td>Super Velocidade</td><td>10</td><td>4× mais rápido por 20s (pós-imagens)</td></tr>
     <tr><td><span class="tecla">Z</span></td><td>Soco carregado</td><td>12</td><td>Segure para carregar (até 3s) e solte</td></tr>
-    <tr><td><span class="tecla">Espaço×2</span></td><td>Modo Total</td><td>50</td><td>Transformação 90s (voo travado, poderes grátis)</td></tr>
+    <tr><td><span class="tecla">Espaço×2</span></td><td>Modo Total</td><td>50</td><td>Transformação 90s — voo travado, poderes grátis</td></tr>
     <tr><td><span class="tecla">Botão dir.</span></td><td>Raio rápido</td><td>6</td><td>Disparo curto da mão</td></tr>
   </table>
   <p style="margin-top:12px;color:var(--dim);font-size:13px">
-    Passivas: sem dano de queda · Resistência 3 · Absorção 2 · Força do soco ×1.45 · velocidade-máx no voo.
+    Passivas: sem dano de queda · Resistência 3 · Absorção 2 · Força ×1.45
   </p>
 </section>
 
 <section id="modelos">
-  <h2>🧊 Modelos 3D (render com textura real)</h2>
-  <p style="color:var(--dim);font-size:13.5px;margin-bottom:14px">
-    Renderizador próprio que desenha o modelo do jogador com as <b>skins reais do mod</b> — o mesmo que o jogo mostra.
-    No Homem de Ferro, as placas douradas/vermelhas são as <b>peças 3D do traje</b> (foguetes, peitoral, canhões).
-  </p>
-  <img class="render" src="renders/homem_de_ferro.png" alt="Homem de Ferro em 4 ângulos">
-  <div style="height:14px"></div>
-  <img class="render" src="renders/sentinela.png" alt="Sentinela em 4 ângulos">
+  <div class="titulo"><div class="icone">🧊</div><div><h2>Modelos 3D</h2><p>Renderizador próprio com as texturas reais do mod — igual o jogo desenha</p></div></div>
+  <img class="render" src="renders/angulos_ferro.png" alt="Homem de Ferro em 4 ângulos">
+  <div style="height:16px"></div>
+  <img class="render" src="renders/angulos_sentinela.png" alt="Sentinela em 4 ângulos">
 </section>
 
 <section id="assets">
-  <h2>🎨 Skins &amp; Ícones</h2>
-  <img class="render" src="renders/skins.png" alt="Skins">
-  <div style="height:14px"></div>
-  <img class="render" src="renders/icones.png" alt="Ícones">
+  <div class="titulo"><div class="icone">🎨</div><div><h2>Skins &amp; Ícones</h2><p>Assets que entram no jogo</p></div></div>
+  <img class="render" src="renders/faixa_skins.png" alt="Skins">
+  <div style="height:16px"></div>
+  <img class="render" src="renders/faixa_icones.png" alt="Ícones">
 </section>
 
 <section id="diagnostico">
-  <h2>🩺 Diagnóstico (2 ciclos)</h2>
+  <div class="titulo"><div class="icone">🩺</div><div><h2>Diagnóstico (2 ciclos)</h2><p>Auditoria completa do código</p></div></div>
   <div class="grid">
-    <div class="card"><h3>🔴 Crash corrigido</h3><p>O raio derrubava o jogo se acertasse perto de mísseis/flechas
+    <div class="card"><h3>🔴 Crash corrigido</h3><p>O raio derrubava o jogo perto de mísseis/flechas
       (<code>ClassCastException</code>) — filtro <code>instanceof LivingEntity</code> aplicado.</p></div>
-    <div class="card"><h3>✅ Código</h3><p>55 arquivos: sintaxe, chamadas de rede, sobras de edição — limpos.</p></div>
-    <div class="card"><h3>✅ Recursos</h3><p>Texturas, idiomas e modelos JSON — todos válidos e completos.</p></div>
-    <div class="card"><h3>✅ Comportamento</h3><p>Rede autoritativa, cooldowns no servidor, limpeza no logout — verificados.</p></div>
+    <div class="card"><h3>✅ Código</h3><p>55 arquivos: sintaxe, rede, sobras de edição — limpos.</p></div>
+    <div class="card"><h3>✅ Recursos</h3><p>Texturas, idiomas e modelos JSON — válidos e completos.</p></div>
+    <div class="card"><h3>✅ Comportamento</h3><p>Rede autoritativa, cooldowns no servidor, limpeza no logout.</p></div>
   </div>
   <p style="margin-top:14px"><a class="link" href="diagnostico.md">📄 Ver o diagnóstico completo →</a></p>
 </section>
 
 <section id="ideias">
-  <h2>💡 Ideias &amp; Próximos Heróis</h2>
-  <div class="grid">
+  <div class="titulo"><div class="icone">💡</div><div><h2>Ideias &amp; Próximos Heróis</h2><p>Conteúdo pronto para implementar</p></div></div>
+  <div class="dois">
     <div class="card"><h3>💡 1000 ideias</h3><p>20 categorias: poderes, heróis, vilões, incursão, mundo, missões,
       upgrades, HUD, sons, animações, efeitos, skins, itens, combate, voo, multiplayer, dimensões, tecnologia,
       magia e modos de jogo.</p>
-      <p style="margin-top:10px"><a class="link" href="ideias.html">Abrir lista completa →</a></p></div>
-    <div class="card"><h3>🟢 Loki — Deus das Histórias</h3><p>Moveset completo pronto: ilusões, passo no tempo,
+      <p style="margin-top:12px"><a class="link" href="ideias.html">Abrir lista completa →</a></p></div>
+    <div class="card"><h3>🟢 Loki — Deus das Histórias</h3><p>Moveset completo: ilusões, passo no tempo,
       portais do Nexus, "Olhos do Escritor" e o Modo Total <i>"Toda história precisa de um deus."</i></p>
-      <p style="margin-top:10px"><a class="link" href="loki.html">Abrir moveset →</a></p></div>
+      <p style="margin-top:12px"><a class="link" href="loki.html">Abrir moveset →</a></p></div>
   </div>
 </section>
 
 <section id="instalar">
-  <h2>🚀 Instalar</h2>
+  <div class="titulo"><div class="icone">🚀</div><div><h2>Instalar</h2><p>Em 4 passos</p></div></div>
   <ul class="passos">
     <li>Baixe o <b>sentinela-1.0.0.jar</b> da pasta <code>ci/jar/</code> do repositório</li>
     <li>Instale o <b>Forge 1.20.1</b> (versão 47.4+) no seu Minecraft</li>
     <li>Coloque o jar na pasta <code>mods</code></li>
-    <li>Entre no jogo, pegue o <b>capacete</b> (menu criativo ou comando) e equipe!</li>
+    <li>Entre no jogo, pegue o <b>capacete</b> no menu criativo e equipe!</li>
   </ul>
 </section>
 
