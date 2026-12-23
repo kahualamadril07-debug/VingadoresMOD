@@ -93,8 +93,8 @@ public class GuiSuperheroesBook extends GuiScreen {
       this.buttonList.add(this.buttonDone = new GuiButton(0, this.width / 2 - 100, 199, 200, 20, I18n.format("gui.done", new Object[0])));
       this.buttonList.add(this.buttonNextPage = new GuiButtonNextPage(1, x + 278 - 46, y + 153, true, this));
       this.buttonList.add(this.buttonPreviousPage = new GuiButtonNextPage(2, x + 22, y + 153, false, this));
-      if (this.bookStack.hasTagCompound() && !this.hasInit) {
-         this.readFromNBT(this.bookStack.getTagCompound());
+      if (this.bookStack.hasTag() && !this.hasInit) {
+         this.readFromNBT(this.bookStack.getTag());
          this.hasInit = true;
       }
 
@@ -147,13 +147,13 @@ public class GuiSuperheroesBook extends GuiScreen {
    }
 
    public void removed() {
-      if (this.mc.thePlayer != null) {
-         if (!this.bookStack.hasTagCompound()) {
-            this.bookStack.setTagCompound(new CompoundTag());
+      if (this.mc.player != null) {
+         if (!this.bookStack.hasTag()) {
+            this.bookStack.setTag(new CompoundTag());
          }
 
-         this.save(this.bookStack.getTagCompound());
-         MessageItemTrigger.IItemDataCallback.sendDataToServer(this.bookStack, buf -> ByteBufUtils.writeTag(buf, this.bookStack.getTagCompound()));
+         this.save(this.bookStack.getTag());
+         MessageItemTrigger.IItemDataCallback.sendDataToServer(this.bookStack, buf -> ByteBufUtils.writeTag(buf, this.bookStack.getTag()));
       }
    }
 
@@ -163,7 +163,7 @@ public class GuiSuperheroesBook extends GuiScreen {
          ListTag list = tag.getList("Bookmarks", 8);
 
          for (int i = 0; i < list.size(); i++) {
-            Page page = this.book.getPageFromId(list.getStringTagAt(i));
+            Page page = this.book.getPageFromId(list.getString(i));
             if (page != null) {
                this.bookmarks.add((page.pageNumber - 1) / 2);
             }
@@ -177,7 +177,7 @@ public class GuiSuperheroesBook extends GuiScreen {
             }
          }
 
-         tag.removeTag("Bookmarks");
+         tag.remove("Bookmarks");
       }
    }
 
@@ -310,7 +310,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                            RenderHelper.enableStandardItemLighting();
                            GL11.glTranslatef(0.0F, fakePlayer.yOffset + 0.075F, 10.0F);
                            GL11.glRotatef(10.0F, 1.0F, 0.0F, 0.0F);
-                           GL11.glRotatef((fakePlayer.ticksExisted + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
+                           GL11.glRotatef((fakePlayer.tickCount + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
                            RenderManager.instance.playerViewY = 180.0F;
                            SHRenderHelper.startGlScissor(rect.x, rect.y, rect.width, rect.height);
                            RenderManager.instance.renderEntityWithPosYaw(fakePlayer, 0.0, 0.0, 0.0, 0.0F, 1.0F);
@@ -609,7 +609,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                      ItemStack[] stacks = widget.stacks[0];
                      ItemStack stack = stacks[0];
                      if (stacks.length > 1) {
-                        int cycle = this.mc.thePlayer.ticksExisted / 20;
+                        int cycle = this.mc.player.tickCount / 20;
                         stack = stacks[cycle % stacks.length];
                      }
 
@@ -625,7 +625,7 @@ public class GuiSuperheroesBook extends GuiScreen {
                      GL11.glScalef(scale, scale, scale);
                      ItemStack[] stacks = widget.stacks[0];
                      if (stacks.length > 1) {
-                        int cycle = this.mc.thePlayer.ticksExisted / 20;
+                        int cycle = this.mc.player.tickCount / 20;
                         stacks = widget.stacks[cycle % widget.stacks.length];
                      }
 

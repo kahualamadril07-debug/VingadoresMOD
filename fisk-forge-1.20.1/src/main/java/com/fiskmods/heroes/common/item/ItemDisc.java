@@ -27,7 +27,7 @@ public class ItemDisc extends Item implements IItemListEntry {
    }
 
    public String getDescriptionId(ItemStack stack) {
-      int i = Mth.clamp(stack.getMetadata(), 0, NAMES.length - 1);
+      int i = Mth.clamp(stack.getDamageValue(), 0, NAMES.length - 1);
       return super.getDescriptionId() + "." + NAMES[i];
    }
 

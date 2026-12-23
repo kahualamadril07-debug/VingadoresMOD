@@ -34,7 +34,7 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
          }
       }
 
-      this.setMetadata(quiver.getMetadata());
+      this.setMetadata(quiver.getDamageValue());
       this.setEnchanted(quiver.isEnchanted());
    }
 
@@ -87,7 +87,7 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
       this.map.put(slot, Pair.of(this.getType(slot), amount));
    }
 
-   public int getMetadata() {
+   public int getDamageValue() {
       return this.metadata;
    }
 

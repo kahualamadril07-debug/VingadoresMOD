@@ -215,7 +215,7 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public String getUUID() {
-      return this.entity.getUniqueID().toString();
+      return this.entity.getUUID().toString();
    }
 
    @Override
@@ -224,8 +224,8 @@ public class JSEntityLiving extends JSEntity {
    }
 
    @Override
-   public int ticksExisted() {
-      return this.entity.ticksExisted;
+   public int tickCount() {
+      return this.entity.tickCount;
    }
 
    @Override
@@ -377,7 +377,7 @@ public class JSEntityLiving extends JSEntity {
 
    @SideOnly(Side.CLIENT)
    private double loopClient(double ticks) {
-      return (this.entity.ticksExisted + ClientRenderHandler.renderTick) / ticks % 1.0;
+      return (this.entity.tickCount + ClientRenderHandler.renderTick) / ticks % 1.0;
    }
 
    @Override

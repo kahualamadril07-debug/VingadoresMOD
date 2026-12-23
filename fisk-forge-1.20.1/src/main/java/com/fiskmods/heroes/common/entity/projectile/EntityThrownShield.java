@@ -64,15 +64,15 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    public boolean getShouldReturn() {
-      return this.dataWatcher.getWatchableObjectByte(2) > 0;
+      return this.entityData.getWatchableObjectByte(2) > 0;
    }
 
    public void setShouldReturn(boolean flag) {
-      this.dataWatcher.updateObject(2, (byte)(flag ? 1 : 0));
+      this.entityData.updateObject(2, (byte)(flag ? 1 : 0));
    }
 
    public ItemStack getShieldItem() {
@@ -134,24 +134,24 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       if (this.isAlive() && this.getShouldReturn() && this.getThrower() instanceof Player) {
          Player player = (Player)this.getThrower();
          double dist = this.getDistanceToEntity(player);
-         if (this.electroMagnetic && this.ticksExisted > 50) {
-            Vec3 vec3 = Vec3.createVectorHelper(
+         if (this.electroMagnetic && this.tickCount > 50) {
+            Vec3 vec3 = Vec3.create(
                   player.posX - this.posX,
                   player.boundingBox.minY - this.posY + player.height * 0.6,
                   player.posZ - this.posZ
                )
                .normalize();
-            double d = 0.2 + this.ticksExisted / 15.0F;
+            double d = 0.2 + this.tickCount / 15.0F;
             this.motionX = vec3.x * d;
             this.motionY = vec3.y * d;
             this.motionZ = vec3.z * d;
             this.noClip = true;
          }
 
-         velocity = Mth.sqrt_double(
+         velocity = Mth.sqrt(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
-         if (!this.level.isClientSide && dist <= Mth.clamp_double(velocity * 3.0F, 1.0, 5.0)) {
+         if (!this.level.isClientSide && dist <= Mth.clamp(velocity * 3.0F, 1.0, 5.0)) {
             if (player.inventory.getMainHandItem() == null) {
                player.setItemSlot(0, this.shieldItem);
                this.shieldItem = null;
@@ -162,14 +162,14 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             this.discard();
          }
       } else {
-         velocity = Mth.sqrt_double(
+         velocity = Mth.sqrt(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
       }
 
       this.prevSpinTime = this.spinTime;
       if (this.spinTime == 0.0F) {
-         this.spinTime = this.rand.nextFloat() * 100.0F;
+         this.spinTime = this.random.nextFloat() * 100.0F;
          this.prevSpinTime = this.spinTime;
       }
 
@@ -178,15 +178,15 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          super.tick();
       } else {
          super.baseTick();
-         Vec3 pos = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-         Vec3 nextPos = Vec3.createVectorHelper(
+         Vec3 pos = Vec3.create(this.posX, this.posY, this.posZ);
+         Vec3 nextPos = Vec3.create(
             this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
          );
          MovingObjectPosition mop = this.level.rayTraceBlocks(pos, nextPos);
-         pos = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-         nextPos = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+         pos = Vec3.create(this.posX, this.posY, this.posZ);
+         nextPos = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          if (mop != null) {
-            nextPos = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
+            nextPos = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
          if (!this.level.isClientSide) {
@@ -196,7 +196,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             double minDist = 0.0;
 
             for (Entity entity1 : list) {
-               if (entity1.canBeCollidedWith() && (entity1 != this.getThrower() || this.ticksExisted >= 5)) {
+               if (entity1.canBeCollidedWith() && (entity1 != this.getThrower() || this.tickCount >= 5)) {
                   AABB aabb = entity1.boundingBox.expand(0.3F, 0.3F, 0.3F);
                   MovingObjectPosition mop1 = aabb.calculateIntercept(pos, nextPos);
                   if (mop1 != null) {
@@ -218,7 +218,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             this.onImpact(mop);
          }
 
-         float motion = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         float motion = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
          this.xRot = (float)(Math.atan2(this.motionY, motion) * 180.0 / Math.PI);
 
@@ -320,7 +320,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       }
 
       if (this.getThrower() != null && mop.entityHit != this.getThrower()) {
-         float velocity = Mth.sqrt_double(
+         float velocity = Mth.sqrt(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
          float f = 0.75F;
@@ -344,12 +344,12 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             int x = Mth.floor(this.posX);
             int y = Mth.floor(this.posY + this.getEyeHeight());
             int z = Mth.floor(this.posZ);
-            if (velocity < 0.75F && this.electroMagnetic && this.ticksExisted < 50) {
-               this.ticksExisted = 50;
+            if (velocity < 0.75F && this.electroMagnetic && this.tickCount < 50) {
+               this.tickCount = 50;
             } else if (!this.level.isEmptyBlock(x, y, z) && this.level.getBlockState(x, y, z).canOcclude()) {
                if (this.electroMagnetic) {
-                  if (this.ticksExisted < 50) {
-                     this.ticksExisted = 50;
+                  if (this.tickCount < 50) {
+                     this.tickCount = 50;
                   }
                } else {
                   this.discard();
@@ -368,15 +368,15 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
                   this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
                }
             } else if (this.electroMagnetic) {
-               if (this.ticksExisted < 50) {
-                  this.ticksExisted = 50;
+               if (this.tickCount < 50) {
+                  this.tickCount = 50;
                }
             } else {
                this.discard();
             }
          }
 
-         this.level.playSound(this, SHSounds.ITEM_SHIELD_HIT.toString(), 1.0F, 1.0F + (this.rand.nextFloat() - 0.5F) * 0.2F);
+         this.level.playSound(this, SHSounds.ITEM_SHIELD_HIT.toString(), 1.0F, 1.0F + (this.random.nextFloat() - 0.5F) * 0.2F);
          this.setShouldReturn(true);
       }
    }

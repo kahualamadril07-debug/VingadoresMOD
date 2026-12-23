@@ -65,7 +65,7 @@ public class RewardHelper {
    }
 
    public static boolean isCollaborator(Player player) {
-      return COLLABORATORS.contains(player.getUniqueID().toString());
+      return COLLABORATORS.contains(player.getUUID().toString());
    }
 
    @SideOnly(Side.CLIENT)
@@ -74,7 +74,7 @@ public class RewardHelper {
    }
 
    public static boolean isDonator(Player player) {
-      return stats != null && stats.originalDonators.contains(player.getUniqueID().toString());
+      return stats != null && stats.originalDonators.contains(player.getUUID().toString());
    }
 
    @SideOnly(Side.CLIENT)
@@ -83,7 +83,7 @@ public class RewardHelper {
    }
 
    public static boolean isPatron(Player player) {
-      return stats != null && stats.patreonDonators.contains(player.getUniqueID().toString());
+      return stats != null && stats.patreonDonators.contains(player.getUUID().toString());
    }
 
    @SideOnly(Side.CLIENT)
@@ -92,7 +92,7 @@ public class RewardHelper {
    }
 
    public static boolean inPatreonClub(Player player) {
-      return stats != null && stats.patreonClub.contains(player.getUniqueID().toString());
+      return stats != null && stats.patreonClub.contains(player.getUUID().toString());
    }
 
    @SideOnly(Side.CLIENT)

@@ -45,7 +45,7 @@ public class ModifierPropelledFlight extends Modifier {
                scale = (1.0F - scale) / 2.0F;
             }
 
-            entity.motionY = Mth.sin(entity.ticksExisted / 10.0F) * 0.025F * scale;
+            entity.motionY = Mth.sin(entity.tickCount / 10.0F) * 0.025F * scale;
          }
 
          return true;

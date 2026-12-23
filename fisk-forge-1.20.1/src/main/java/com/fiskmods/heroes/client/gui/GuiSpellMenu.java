@@ -27,8 +27,8 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
 
    @Override
    public KeyMapping getKeyBinding() {
-      Hero hero = HeroTracker.get(this.mc.thePlayer);
-      return hero != null ? hero.getKey(this.mc.thePlayer, "SPELL_MENU") : null;
+      Hero hero = HeroTracker.get(this.mc.player);
+      return hero != null ? hero.getKey(this.mc.player, "SPELL_MENU") : null;
    }
 
    @Override
@@ -129,7 +129,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
 
    private int getSpellColor() {
       return HeroRenderProp.getHex(
-         HeroTracker.iter(this.mc.thePlayer), this.mc.thePlayer, RenderPropSpellcasting.class, t -> t.colorGeneric, 16744448
+         HeroTracker.iter(this.mc.player), this.mc.player, RenderPropSpellcasting.class, t -> t.colorGeneric, 16744448
       );
    }
 }

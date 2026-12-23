@@ -115,7 +115,7 @@ public class ThreadCachedImage extends CachedImage {
          ThreadCachedImage.LOGGER.debug("Downloading http texture from {} to {}", new Object[]{this.imageUrl, this.fileOutput});
 
          try {
-            connection = (HttpURLConnection)new URL(this.imageUrl).openConnection(Minecraft.getMinecraft().getProxy());
+            connection = (HttpURLConnection)new URL(this.imageUrl).openConnection(Minecraft.getInstance().getProxy());
             connection.setDoInput(true);
             connection.setDoOutput(false);
             connection.connect();

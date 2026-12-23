@@ -23,10 +23,10 @@ public class ActivationPreCharged extends ActivationSlowed {
    @Override
    public void onItemRightClick(LivingEntity entity, ItemStack stack, FiskTagWeapon weapon) {
       if (Vars.RECOIL.get(entity) == 0.0F && this.canUse(entity, stack, weapon)) {
-         if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
+         if (stack.hasTag() && stack.getTag().getBoolean("Charged")) {
             weapon.shoot(entity, stack, 1.0F);
             ICooldownWeapon.setRecoil(entity, stack);
-            stack.getTagCompound().putBoolean("Charged", false);
+            stack.getTag().putBoolean("Charged", false);
          } else if (entity instanceof Player) {
             ((Player)entity).setItemInUse(stack, this.getMaxItemUseDuration(stack, weapon));
          }
@@ -51,11 +51,11 @@ public class ActivationPreCharged extends ActivationSlowed {
    public void onPlayerStoppedUsing(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
       count = this.getMaxItemUseDuration(stack, weapon) - count;
       if (count > this.chargeTime && this.canUse(player, stack, weapon)) {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
-         stack.getTagCompound().putBoolean("Charged", true);
+         stack.getTag().putBoolean("Charged", true);
       } else if (!player.level.isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.STOP);
       }
@@ -65,7 +65,7 @@ public class ActivationPreCharged extends ActivationSlowed {
    public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && entity instanceof Player) {
          Player player = (Player)entity;
-         if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
+         if (stack.hasTag() && stack.getTag().getBoolean("Charged")) {
             Vars.WEAPON_ANIMATION_TIMER.set(entity, 1.0F);
          } else {
             float f = Vars.WEAPON_ANIMATION_TIMER.get(entity);
@@ -79,8 +79,8 @@ public class ActivationPreCharged extends ActivationSlowed {
                Vars.WEAPON_ANIMATION_TIMER.set(entity, f);
             }
          }
-      } else if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("Charged")) {
-         stack.getTagCompound().putBoolean("Charged", false);
+      } else if (stack.hasTag() && stack.getTag().getBoolean("Charged")) {
+         stack.getTag().putBoolean("Charged", false);
       }
    }
 

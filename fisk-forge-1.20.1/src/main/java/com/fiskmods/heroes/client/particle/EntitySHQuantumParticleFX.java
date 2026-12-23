@@ -11,14 +11,14 @@ public class EntitySHQuantumParticleFX extends EntityFX {
       this.motionX = this.motionX * 0.01 + motionX;
       this.motionY = this.motionY * 0.01 + motionY;
       this.motionZ = this.motionZ * 0.01 + motionZ;
-      this.particleRed = 0.2F + this.rand.nextFloat() * 0.6F;
+      this.particleRed = 0.2F + this.random.nextFloat() * 0.6F;
       this.particleGreen = 0.7F;
       this.particleBlue = 0.3F;
-      this.particleScale = (this.rand.nextFloat() * 0.2F + 0.8F) * 4.0F;
-      this.particleMaxAge = (int)(20.0F / (this.rand.nextFloat() * 0.9F + 0.1F));
+      this.particleScale = (this.random.nextFloat() * 0.2F + 0.8F) * 4.0F;
+      this.particleMaxAge = (int)(20.0F / (this.random.nextFloat() * 0.9F + 0.1F));
       this.particleAlpha = 0.5F;
       this.noClip = true;
-      this.setParticleTextureIndex(this.rand.nextInt(2));
+      this.setParticleTextureIndex(this.random.nextInt(2));
       this.xo = x;
       this.yo = y;
       this.zo = z;

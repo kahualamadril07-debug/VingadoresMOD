@@ -125,7 +125,7 @@ public class SHEntityData implements IExtendedEntityProperties {
          ListTag list = compound.getList("ArrowsInEntity", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag tag = list.getCompoundTagAt(i);
+            CompoundTag tag = list.getCompound(i);
             ArrowType<EntityTrickArrow> type = ArrowType.getArrowById(tag.getShort("id") & 65535);
             if (type != null) {
                IArrowData data = type.getDataFactory().apply(type, null);
@@ -141,7 +141,7 @@ public class SHEntityData implements IExtendedEntityProperties {
          this.activeEffects.clear();
 
          for (int i = 0; i < nbttaglist.size(); i++) {
-            StatusEffect effect = StatusEffect.readFromNBT(nbttaglist.getCompoundTagAt(i));
+            StatusEffect effect = StatusEffect.readFromNBT(nbttaglist.getCompound(i));
             if (effect != null) {
                this.activeEffects.add(effect);
             }

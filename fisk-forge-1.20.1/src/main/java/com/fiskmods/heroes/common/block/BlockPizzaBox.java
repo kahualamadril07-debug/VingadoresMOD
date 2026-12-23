@@ -33,7 +33,7 @@ public class BlockPizzaBox extends BlockPizza {
          ((TileEntityPizzaBox)tile).rotation = rot == 1 ? 3 : (rot == 3 ? 1 : rot);
       }
 
-      world.setBlockMetadataWithNotify(x, y, z, stack.getMetadata(), 2);
+      world.setBlockMetadataWithNotify(x, y, z, stack.getDamageValue(), 2);
    }
 
    @Override
@@ -46,7 +46,7 @@ public class BlockPizzaBox extends BlockPizza {
                ItemStack stack = player.getMainHandItem();
                if (stack != null && stack.getItem() == Item.getItemFromBlock(ModBlocks.pizza)) {
                   tile.pizza = ItemPizza.get(stack);
-                  world.setBlockMetadataWithNotify(x, y, z, stack.getMetadata(), 2);
+                  world.setBlockMetadataWithNotify(x, y, z, stack.getDamageValue(), 2);
                   world.playSound(x + 0.5, y + 0.5, z + 0.5, SHSounds.BLOCK_PIZZA_STEP.toString(), 1.0F, 0.5F);
                   if (!player.getAbilities.instabuild && --stack.stackSize <= 0) {
                      player.setItemSlot(0, null);
@@ -79,14 +79,14 @@ public class BlockPizzaBox extends BlockPizza {
       if (!world.isClientSide && (player == null || !player.getAbilities.instabuild)) {
          ItemStack stack = new ItemStack(this, 1, world.getBlockMetadata(x, y, z));
          TileEntityPizza tile = (TileEntityPizza)world.getBlockEntity(x, y, z);
-         if (tile != null && tile.pizza != null && stack.getMetadata() < 8) {
+         if (tile != null && tile.pizza != null && stack.getDamageValue() < 8) {
             ItemPizza.set(stack, tile.pizza);
          }
 
          float f = 0.7F;
-         double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
+         double d0 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d1 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d2 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
          world.addFreshEntity(entityitem);

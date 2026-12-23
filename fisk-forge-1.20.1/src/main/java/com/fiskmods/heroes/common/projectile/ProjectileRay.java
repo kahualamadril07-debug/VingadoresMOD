@@ -161,7 +161,7 @@ public class ProjectileRay {
          max = this.maxProgress;
       }
 
-      double t = Mth.clamp_double(p + offset, 0.0, max);
+      double t = Mth.clamp(p + offset, 0.0, max);
       double d = t / this.duration;
       double x = origin.x + (this.target.x - origin.x) * d;
       double y = origin.y + (this.target.y - origin.y) * d;
@@ -170,6 +170,6 @@ public class ProjectileRay {
          y -= this.drop * t * t / 2.0;
       }
 
-      return Vec3.createVectorHelper(x, y, z);
+      return Vec3.create(x, y, z);
    }
 }

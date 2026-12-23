@@ -87,7 +87,7 @@ public class Pizza {
          List<ItemStack> stacks = new ArrayList<>();
 
          for (int i = 0; i < list.size(); i++) {
-            ItemStack stack = ItemStack.loadItemStackFromNBT(list.getCompoundTagAt(i));
+            ItemStack stack = ItemStack.loadItemStackFromNBT(list.getCompound(i));
             if (stack != null) {
                stacks.add(stack);
             }
@@ -99,13 +99,13 @@ public class Pizza {
       }
    }
 
-   public static Pizza generate(Random rand, int toppings) {
+   public static Pizza generate(Random random, int toppings) {
       List<ItemStack> ingredients = new ArrayList<>();
       Set<ItemStack> set = PizzaRecipes.INSTANCE.getIngredients().keySet();
 
       for (int i = 0; i <= toppings; i++) {
-         ItemStack stack = (ItemStack)Iterables.get(set, rand.nextInt(set.size()));
-         if (stack.getMetadata() == 32767) {
+         ItemStack stack = (ItemStack)Iterables.get(set, random.nextInt(set.size()));
+         if (stack.getDamageValue() == 32767) {
             stack = new ItemStack(stack.getItem());
          }
 

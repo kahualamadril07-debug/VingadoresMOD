@@ -25,7 +25,7 @@ public class BlockWeaponCrate extends Block {
 
    public ArrayList<ItemStack> getDrops(Level world, int x, int y, int z, int metadata, int fortune) {
       ArrayList<ItemStack> list = new ArrayList<>();
-      list.add(FiskMath.getWeighted(world.rand, DROPS).copy());
+      list.add(FiskMath.getWeighted(world.random, DROPS).copy());
       return list;
    }
 

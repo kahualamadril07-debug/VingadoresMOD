@@ -130,8 +130,8 @@ public class HeroEffectLines extends AbstractHeroEffectPositioned {
             }
 
             for (ShapeHolder.Line line : lines) {
-               Vec3 src = Vec3.createVectorHelper(line.start.x * scale, line.start.y * scale, line.start.z * scale);
-               Vec3 dst = Vec3.createVectorHelper(line.end.x * scale, line.end.y * scale, line.end.z * scale);
+               Vec3 src = Vec3.create(line.start.x * scale, line.start.y * scale, line.start.z * scale);
+               Vec3 dst = Vec3.create(line.end.x * scale, line.end.y * scale, line.end.z * scale);
                if (this.progress > 0.0F) {
                   dst = Vectors.interpolate(dst, src, this.progress);
                }
@@ -146,11 +146,11 @@ public class HeroEffectLines extends AbstractHeroEffectPositioned {
       @Override
       protected void render(HeroRendererJS renderer, ModelBipedMultiLayer model, Entity entity, int pass, float scale, boolean hand) {
          boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
-         boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
+         boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().gameSettings.thirdPersonView == 0;
          boolean flag = GL11.glGetBoolean(2884);
          float alpha = SHRenderHelper.getAlpha();
          float partialTicks = FiskHeroes.proxy.getRenderTick();
-         float time = entity.ticksExisted + partialTicks;
+         float time = entity.tickCount + partialTicks;
          GL11.glEnable(2884);
          this.pushTexture();
          super.renderAll(model, entity, pass, scale, hand, mirrored -> this.render(entity, time, scale, isClientPlayer, isFirstPerson, partialTicks));

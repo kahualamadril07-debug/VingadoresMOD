@@ -28,7 +28,7 @@ public class HudElementPowerIcons extends HudElement {
          return true;
       }
 
-      HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+      HeroIteration iter = HeroTracker.iter(this.mc.player);
       List<Modifier> activeAbilities = new ArrayList<>();
       xPos = SHClientConfig.hudAlign.left ? 0 : width;
       yPos = SHClientConfig.hudAlign.top ? 0 : height;
@@ -37,7 +37,7 @@ public class HudElementPowerIcons extends HudElement {
 
          while (size.hasNext()) {
             Modifier modifier = (Modifier)size.next();
-            if (modifier.getIcon() != null && modifier.getIcon().predicate.test(this.mc.thePlayer)) {
+            if (modifier.getIcon() != null && modifier.getIcon().predicate.test(this.mc.player)) {
                activeAbilities.add(modifier);
             }
          }
@@ -64,7 +64,7 @@ public class HudElementPowerIcons extends HudElement {
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.mc.getTextureManager().bindTexture(ICONS);
             this.drawTexturedModalRect(x1, y1, sizex > 2 ? (i == sizex - 1 ? 22 : (i == 0 ? 66 : 44)) : (sizex == 2 ? (i == 0 ? 66 : 22) : 0), 234, 22, 22);
-            boolean flag = modifier.isActive(this.mc.thePlayer);
+            boolean flag = modifier.isActive(this.mc.player);
             if (!flag) {
                GL11.glColor4f(1.0F, 0.25F, 0.25F, 1.0F);
             }

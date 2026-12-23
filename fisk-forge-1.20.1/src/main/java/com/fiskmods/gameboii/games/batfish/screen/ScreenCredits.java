@@ -37,10 +37,10 @@ public class ScreenCredits extends BatfishScreen {
       this.credits.put("Camera operator", new String[]{"Long-Neck Johnsson"});
       this.credits.put("Good use of time by", new String[]{"FiskFille"});
       Set<String> cast = new HashSet<>();
-      Random rand = new Random();
+      Random random = new Random();
 
       while (cast.size() < 20) {
-         cast.add("Construction worker #" + (1 + rand.nextInt(100)));
+         cast.add("Construction worker #" + (1 + random.nextInt(100)));
       }
 
       this.credits.put("Cast", cast.toArray(new String[0]));

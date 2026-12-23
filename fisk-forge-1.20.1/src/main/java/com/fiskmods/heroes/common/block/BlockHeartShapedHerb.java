@@ -62,29 +62,29 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
    }
 
    @Override
-   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random rand) {
+   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random random) {
       return this.getStage(metadata) < 4 && world.getBlockLightValue(x, y + 1, z) >= 9;
    }
 
    @Override
-   public void grow(Level world, int x, int y, int z, int metadata, Random rand) {
-      this.grow(world, x, y, z, metadata, rand, 0.1F);
+   public void grow(Level world, int x, int y, int z, int metadata, Random random) {
+      this.grow(world, x, y, z, metadata, random, 0.1F);
    }
 
-   protected void grow(Level world, int x, int y, int z, int metadata, Random rand, float impotency) {
+   protected void grow(Level world, int x, int y, int z, int metadata, Random random, float impotency) {
       int impotent = metadata & 8;
       metadata = Math.min(this.getStage(metadata) + 1, 4);
       if (metadata == 4 && impotent == 8) {
          metadata = 5;
-      } else if (impotent == 0 && impotency > 0.0F && rand.nextFloat() < impotency) {
+      } else if (impotent == 0 && impotency > 0.0F && random.nextFloat() < impotency) {
          impotent = 8;
       }
 
       world.setBlockMetadataWithNotify(x, y, z, metadata | impotent, 2);
    }
 
-   public void fertilize(Level world, Random rand, int x, int y, int z) {
-      this.grow(world, x, y, z, world.getBlockMetadata(x, y, z), rand, 0.4F);
+   public void fertilize(Level world, Random random, int x, int y, int z) {
+      this.grow(world, x, y, z, world.getBlockMetadata(x, y, z), random, 0.4F);
    }
 
    public void fertilize(Level world, int x, int y, int z) {
@@ -94,7 +94,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       return this.getStage(world.getBlockMetadata(x, y, z)) < 4;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return this.getStage(metadata) == 4 ? this.getCrop() : this.getSeed();
    }
 
@@ -123,10 +123,10 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
 
    public ArrayList<ItemStack> getDrops(Level world, int x, int y, int z, int metadata, int fortune) {
       ArrayList<ItemStack> ret = new ArrayList<>();
-      int count = this.quantityDropped(metadata, fortune, world.rand);
+      int count = this.quantityDropped(metadata, fortune, world.random);
 
       for (int i = 0; i < count; i++) {
-         Item item = this.getCloneItemStack(metadata, world.rand, fortune);
+         Item item = this.getCloneItemStack(metadata, world.random, fortune);
          if (item != null) {
             ret.add(new ItemStack(item, 1, this.damageDropped(metadata)));
          }
@@ -135,7 +135,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       int stage = this.getStage(metadata);
       if (stage == 4) {
          for (int i = 0; i < 3 + fortune; i++) {
-            if (world.rand.nextInt(15) <= stage) {
+            if (world.random.nextInt(15) <= stage) {
                ret.add(new ItemStack(this.getSeed(), 1, 0));
             }
          }

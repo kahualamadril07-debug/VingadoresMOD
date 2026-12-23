@@ -26,7 +26,7 @@ public enum RewardGemRenderer implements EquipmentRenderer {
    }
 
    public boolean test(Player player, HeroIteration iter) {
-      return !player.getHideCape() && !player.isInvisibleToPlayer(MC.thePlayer) && (RewardHelper.hasRewardClient(player) || RewardHelper.isConquestTop(player));
+      return !player.getHideCape() && !player.isInvisibleToPlayer(MC.player) && (RewardHelper.hasRewardClient(player) || RewardHelper.isConquestTop(player));
    }
 
    @Override
@@ -36,8 +36,8 @@ public enum RewardGemRenderer implements EquipmentRenderer {
 
    @Override
    public void render(Player player, HeroIteration iter, ModelBiped model, RenderEquipmentEvent event, float partialTicks) {
-      float f = Mth.sin((player.ticksExisted + partialTicks) / 10.0F) * 0.1F + 0.1F;
-      float f1 = (player.ticksExisted + partialTicks) / 20.0F * (180.0F / (float)Math.PI);
+      float f = Mth.sin((player.tickCount + partialTicks) / 10.0F) * 0.1F + 0.1F;
+      float f1 = (player.tickCount + partialTicks) / 20.0F * (180.0F / (float)Math.PI);
       float yaw = partialTicks == 1.0F ? player.renderYawOffset : SHRenderHelper.interpolate(player.renderYawOffset, player.prevRenderYawOffset);
       Tessellator tessellator = Tessellator.instance;
       float r = 0.0F;
@@ -74,7 +74,7 @@ public enum RewardGemRenderer implements EquipmentRenderer {
          f
             - 0.9F
             - (
-               player == MC.thePlayer
+               player == MC.player
                      && (iter == null || !iter.hero.hasEnabledModifier(player, Modifier.SHAPE_SHIFTING) || Vars.DISGUISE.get(player) == null)
                   ? 0.0F
                   : 0.35F
@@ -83,7 +83,7 @@ public enum RewardGemRenderer implements EquipmentRenderer {
       );
       GL11.glEnable(32826);
       GL11.glScalef(-0.5F, -0.5F, 0.5F);
-      GL11.glRotatef((player.ticksExisted + partialTicks) / 20.0F * (180.0F / (float)Math.PI) + yaw, 0.0F, 1.0F, 0.0F);
+      GL11.glRotatef((player.tickCount + partialTicks) / 20.0F * (180.0F / (float)Math.PI) + yaw, 0.0F, 1.0F, 0.0F);
       GL11.glTranslatef(event.xOffset, event.yOffset, event.zOffset);
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       ItemRenderer.renderItemIn2D(

@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderItemCharged implements IItemRenderer {
-   private static final Minecraft mc = Minecraft.getMinecraft();
+   private static final Minecraft mc = Minecraft.getInstance();
    private static final RenderItem renderItem = RenderItem.getInstance();
    private final IItemRenderer wrapped;
    private final RenderItemCharged.ChargeType chargeType;

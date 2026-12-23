@@ -8,6 +8,6 @@ import net.minecraft.world.level.Level;
 public class EntitySHCryoSmokeFX extends EntitySHFreezeSmokeFX {
    public EntitySHCryoSmokeFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, x, y, z, motionX, motionY, motionZ);
-      this.particleScale = this.rand.nextFloat() * this.rand.nextFloat() * 1.0F + 1.0F;
+      this.particleScale = this.random.nextFloat() * this.random.nextFloat() * 1.0F + 1.0F;
    }
 }

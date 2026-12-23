@@ -16,7 +16,7 @@ public class BlockTorchUnlit extends TorchBlock {
    }
 
    @SideOnly(Side.CLIENT)
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random random) {
    }
 
    protected ItemStack createStackedBlock(int metadata) {
@@ -27,7 +27,7 @@ public class BlockTorchUnlit extends TorchBlock {
       return new ItemStack(Blocks.torch);
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Item.getItemFromBlock(Blocks.torch);
    }
 

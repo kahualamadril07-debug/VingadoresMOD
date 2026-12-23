@@ -142,7 +142,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
    private void doClientUpdate() {
       if (this.isPrinting && !this.hasPlayedSound) {
          this.hasPlayedSound = true;
-         Minecraft.getMinecraft().getSoundHandler().playSound(new PositionedSoundFabricator(this));
+         Minecraft.getInstance().getSoundHandler().playSound(new PositionedSoundFabricator(this));
       }
    }
 

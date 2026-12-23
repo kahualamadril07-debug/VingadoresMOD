@@ -22,7 +22,7 @@ public class PositionedSoundSarcastic extends SoundSH implements ITickableSound 
    }
 
    public void update() {
-      float t = Minecraft.getMinecraft().thePlayer.ticksExisted + ClientRenderHandler.renderTick;
+      float t = Minecraft.getInstance().player.tickCount + ClientRenderHandler.renderTick;
       this.pitch = TickrateHandler.clientTickrate / 20.0F * (this.pitch + (float)Math.sin(t * 1.5F) * 0.2F);
    }
 }

@@ -50,7 +50,7 @@ public class ModelHelper {
    }
 
    public static ModelBiped getModel(Entity entity) {
-      return MODEL.getOrDefault(entity.getUniqueID(), () -> null).get();
+      return MODEL.getOrDefault(entity.getUUID(), () -> null).get();
    }
 
    public static void renderBipedPre(
@@ -68,7 +68,7 @@ public class ModelHelper {
          boolean isSneak = model.isSneak;
          int itemLeft = model.heldItemLeft;
          int itemRight = model.heldItemRight;
-         MODEL.put(entity.getUniqueID(), () -> {
+         MODEL.put(entity.getUUID(), () -> {
             model.swingProgress = onGround;
             model.isBaby = isBaby;
             model.isRiding = isRiding;
@@ -87,7 +87,7 @@ public class ModelHelper {
    public static void setRotationAnglesPre(
       ModelBiped model, float limbSwing, float limbSwingAmount, float ticks, float yRot, float xRot, float scale, Entity entity1
    ) {
-      if (!(skipRender = disableFirstPerson && FiskHeroes.proxy.isClientPlayer(entity1) && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0)) {
+      if (!(skipRender = disableFirstPerson && FiskHeroes.proxy.isClientPlayer(entity1) && Minecraft.getInstance().gameSettings.thirdPersonView == 0)) {
          if (entity1 instanceof Player && ((Player)entity1).isUsingItem()) {
             ItemStack heldItem = ((Player)entity1).getMainHandItem();
             if (heldItem != null && heldItem.getItem() == ModItems.captainAmericasShield) {
@@ -395,7 +395,7 @@ public class ModelHelper {
                scale,
                limbSwing,
                limbSwingAmount,
-               entity.ticksExisted + partialTicks,
+               entity.tickCount + partialTicks,
                SHRenderHelper.interpolate(entity.renderYawOffset, entity.prevRenderYawOffset),
                SHRenderHelper.interpolate(entity.yRot, entity.yRotO),
                SHRenderHelper.interpolate(entity.xRot, entity.xRotO)
@@ -414,7 +414,7 @@ public class ModelHelper {
          float f1 = 0.0F;
          float f2;
          if (flag && (f2 = Vars.WING_ANIMATION_TIMER.interpolate(entity, partialTicks)) > 0.0F) {
-            f1 = Mth.sqrt(FiskMath.curve(Math.min(Mth.sqrt_double(vel) / 4.0F, 1.0F))) * f2;
+            f1 = Mth.sqrt(FiskMath.curve(Math.min(Mth.sqrt(vel) / 4.0F, 1.0F))) * f2;
          }
 
          gl.rotate((f - (1.0F - f) * f1 * 0.4F) * -(entity.xRot + 90.0F), 1.0, 0.0, 0.0);
@@ -429,16 +429,16 @@ public class ModelHelper {
    public static void rotateWebSwing(LivingEntity entity, Vec3 motion, GLProxy gl, double dx, double dy, double dz, float timer, float partialTicks) {
       double yaw = Math.toRadians(SHRenderHelper.interpolate(entity.yRot, entity.yRotO));
       double l = motion.length();
-      Vec3 v = Vectors.yRot(Vec3.createVectorHelper(0.0, 0.0, 1.0), yaw);
+      Vec3 v = Vectors.yRot(Vec3.create(0.0, 0.0, 1.0), yaw);
       motion = Vectors.add(motion.normalize(), entity.getViewVector(partialTicks));
       motion = Vectors.interpolate(motion, v, Math.min(l, 1.0));
-      double vert = Mth.sqrt_double(motion.x * motion.x + motion.z * motion.z);
+      double vert = Mth.sqrt(motion.x * motion.x + motion.z * motion.z);
       float yOffset = 1.62F * (gl == GLProxy.RENDER ? 1.0F : Vars.SCALE.interpolate(entity));
       timer = FiskMath.curve(timer);
       gl.translate(0.0, yOffset, 0.0);
       gl.rotate(Math.toDegrees(Math.atan2(motion.y, vert)) * timer, 1.0, 0.0, 0.0);
       gl.rotate(
-         Vectors.yRot(Vectors.multiply(Vec3.createVectorHelper(dx, 0.0, dz).normalize(), Mth.sqrt_double(dx * dx + dy * dy + dz * dz)), yaw).x
+         Vectors.yRot(Vectors.multiply(Vec3.create(dx, 0.0, dz).normalize(), Mth.sqrt(dx * dx + dy * dy + dz * dz)), yaw).x
             * Math.min(l, 1.0)
             * timer,
          0.0,

@@ -55,7 +55,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
 
    public String getDescriptionId(ItemStack stack) {
       String s = super.getDescriptionId(stack);
-      return this.isBoxed && stack.getMetadata() > 7 ? s + ".empty" : s;
+      return this.isBoxed && stack.getDamageValue() > 7 ? s + ".empty" : s;
    }
 
    @SideOnly(Side.CLIENT)
@@ -128,15 +128,15 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
    }
 
    public static Pizza get(ItemStack stack) {
-      return stack.hasTagCompound() ? Pizza.readFromNBT(stack.getTagCompound().getCompound("Pizza")) : null;
+      return stack.hasTag() ? Pizza.readFromNBT(stack.getTag().getCompound("Pizza")) : null;
    }
 
    public static ItemStack set(ItemStack stack, Pizza pizza) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().put("Pizza", pizza.save(new CompoundTag()));
+      stack.getTag().put("Pizza", pizza.save(new CompoundTag()));
       return stack;
    }
 }

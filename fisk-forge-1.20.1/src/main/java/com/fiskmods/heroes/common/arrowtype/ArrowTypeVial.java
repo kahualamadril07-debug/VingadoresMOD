@@ -32,9 +32,9 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
       Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
       for (ItemStack potion : subItems) {
-         if (!ItemPotion.isSplash(potion.getMetadata())) {
+         if (!ItemPotion.isSplash(potion.getDamageValue())) {
             ItemStack stack = this.makeItem();
-            potion.setMetadata(potion.getMetadata() & -8193 | 16384);
+            potion.setMetadata(potion.getDamageValue() & -8193 | 16384);
             ItemTrickArrow.setItem(stack, potion);
             list.add(stack);
          }
@@ -101,7 +101,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
       if (pass == 0) {
          ItemStack potion = ItemTrickArrow.getItem(stack);
          if (potion != null) {
-            return Items.potionitem.getColorFromDamage(potion.getMetadata());
+            return Items.potionitem.getColorFromDamage(potion.getDamageValue());
          }
       }
 

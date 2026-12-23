@@ -30,7 +30,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
    public int upgradesHash;
    public int suitHash;
 
-   public ContainerSuitAugmentor(InventoryPlayer inventory, Level world, int x, int y, int z) {
+   public ContainerSuitAugmentor(Inventory inventory, Level world, int x, int y, int z) {
       super(world);
       this.posX = x;
       this.posY = y;
@@ -162,7 +162,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
       if (suit != null && upgrade != null && (hero = HeroTracker.getHeroFromArmor(suit)) != null && index < Math.min(6, hero.getAugmentSet().size())) {
          AugmentContainer upgrades = ItemHeroArmor.getUpgrades(suit);
          int i = upgrades.get(index);
-         if (i == upgrade.getMetadata() - hero.getAugmentSet().get(index).min) {
+         if (i == upgrade.getDamageValue() - hero.getAugmentSet().get(index).min) {
             ItemHeroArmor.setUpgrades(suit, upgrades.set(index, i + 1));
             this.upgradesHash = upgrades.hashCode();
             this.input.decrStackSize(1, 1);

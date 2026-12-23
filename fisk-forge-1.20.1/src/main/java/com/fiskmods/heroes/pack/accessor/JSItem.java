@@ -56,7 +56,7 @@ public class JSItem {
 
    @Accessor.Desc("Gets the damage (durability removed) of this item. Alternatively, its metadata if it has any.")
    public int damage() {
-      return this.stack.getMetadata();
+      return this.stack.getDamageValue();
    }
 
    @Accessor.Desc("Gets the max durability of this item, i.e. how much damage it can take before breaking.")
@@ -129,7 +129,7 @@ public class JSItem {
 
    @Accessor.Desc("Gets the NBT compound tag of this item.")
    public JSNBT nbt() {
-      return JSNBT.wrap(this.stack.getTagCompound(), this.stack);
+      return JSNBT.wrap(this.stack.getTag(), this.stack);
    }
 
    @Override

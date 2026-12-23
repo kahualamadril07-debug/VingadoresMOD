@@ -191,7 +191,7 @@ public class BlockRadiantOlivineSmear extends Block {
       return this.dropAmount;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return ModItems.radiantOlivineDust;
    }
 

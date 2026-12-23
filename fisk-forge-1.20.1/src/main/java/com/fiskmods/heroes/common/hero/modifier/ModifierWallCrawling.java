@@ -238,8 +238,8 @@ public class ModifierWallCrawling extends Modifier {
       double d10 = entity.posY - d4;
       double d11 = entity.posZ - d5;
       if (SHReflection.canTriggerWalking(entity) && !flag && entity.ridingEntity == null) {
-         entity.distanceWalkedModified = entity.distanceWalkedModified + Mth.sqrt_double(d12 * d12 + d11 * d11) * 0.6F;
-         entity.distanceWalkedOnStepModified = entity.distanceWalkedOnStepModified + Mth.sqrt_double(d12 * d12 + d10 * d10 + d11 * d11) * 0.6F;
+         entity.distanceWalkedModified = entity.distanceWalkedModified + Mth.sqrt(d12 * d12 + d11 * d11) * 0.6F;
+         entity.distanceWalkedOnStepModified = entity.distanceWalkedOnStepModified + Mth.sqrt(d12 * d12 + d10 * d10 + d11 * d11) * 0.6F;
          if (entity.distanceWalkedOnStepModified > SHReflection.nextStepDistanceField.get(entity).intValue()) {
             SHReflection.nextStepDistanceField.set(entity, (int)entity.distanceWalkedOnStepModified + 1);
          }
@@ -350,7 +350,7 @@ public class ModifierWallCrawling extends Modifier {
          double dx = entity.posX - entity.xo;
          double dy = entity.posY - entity.yo;
          double dz = entity.posZ - entity.zo;
-         f3 = Math.min(Mth.sqrt_double(dx * dx + dy * dy + dz * dz) * 4.0F, 1.0F);
+         f3 = Math.min(Mth.sqrt(dx * dx + dy * dy + dz * dz) * 4.0F, 1.0F);
          entity.limbSwingAmount = entity.limbSwingAmount + (f3 - entity.limbSwingAmount) * 0.4F;
          entity.limbSwing = entity.limbSwing + entity.limbSwingAmount;
          return true;

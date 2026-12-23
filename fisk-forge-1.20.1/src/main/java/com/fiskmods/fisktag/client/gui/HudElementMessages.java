@@ -35,7 +35,7 @@ public class HudElementMessages extends HudElement {
 
    @Override
    public void tick() {
-      if (this.mc.theWorld != null && this.mc.thePlayer != null && !this.mc.isGamePaused()) {
+      if (this.mc.theWorld != null && this.mc.player != null && !this.mc.isGamePaused()) {
          for (HudElementMessages.MessageSlot slot : this.messages) {
             if (slot.ticksRemaining == 0 || --slot.ticksRemaining == 0) {
                if (!slot.messages.isEmpty()) {

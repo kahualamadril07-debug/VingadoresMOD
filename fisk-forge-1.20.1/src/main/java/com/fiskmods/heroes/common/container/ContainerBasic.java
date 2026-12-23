@@ -23,7 +23,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
       this.level = world;
    }
 
-   public void addPlayerInventory(InventoryPlayer inventoryPlayer, int yOffset) {
+   public void addPlayerInventory(Inventory inventoryPlayer, int yOffset) {
       for (int i = 0; i < 3; i++) {
          for (int j = 0; j < 9; j++) {
             this.addSlotToContainer(this.makeInventorySlot(inventoryPlayer, j + i * 9 + 9, 8 + j * 18, 84 + yOffset + i * 18));
@@ -35,7 +35,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
       }
    }
 
-   public Slot makeInventorySlot(InventoryPlayer inventoryPlayer, int index, int x, int y) {
+   public Slot makeInventorySlot(Inventory inventoryPlayer, int index, int x, int y) {
       return new Slot(inventoryPlayer, index, x, y);
    }
 
@@ -67,7 +67,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
             if ((!check || slot.isItemValid(stackToMove))
                && dstStack != null
                && dstStack.getItem() == stackToMove.getItem()
-               && (!stackToMove.getHasSubtypes() || stackToMove.getMetadata() == dstStack.getMetadata())
+               && (!stackToMove.getHasSubtypes() || stackToMove.getDamageValue() == dstStack.getDamageValue())
                && ItemStack.areItemStackTagsEqual(stackToMove, dstStack)) {
                int maxStackSize = Math.min(slot.inventory.getInventoryStackLimit(), Math.min(dstStack.getMaxStackSize(), slot.getSlotStackLimit()));
                int combinedStackSize = dstStack.stackSize + stackToMove.stackSize;

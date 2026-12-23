@@ -31,20 +31,20 @@ public class RenderGravityWave extends Render {
       Vec3 color = entity.casterEntity != null
          ? AbstractRenderPropColor.get(HeroTracker.iter(entity.casterEntity), entity, RenderPropGravityManip.class, DEFAULT_COLOR)
          : DEFAULT_COLOR;
-      float progress = Math.min((entity.ticksExisted + partialTicks) / 16.0F, 1.0F);
+      float progress = Math.min((entity.tickCount + partialTicks) / 16.0F, 1.0F);
       float alpha = (1.0F - progress) / 2.0F;
       float r1 = entity.radius / 2.0F * progress;
       float r0 = r1 / 1.5F;
       float angleIncr = 10.0F;
-      Vec3 prevV1 = Vec3.createVectorHelper(0.0, 0.0, r1);
-      Vec3 prevV0 = Vec3.createVectorHelper(0.0, 0.0, r0);
+      Vec3 prevV1 = Vec3.create(0.0, 0.0, r1);
+      Vec3 prevV0 = Vec3.create(0.0, 0.0, r0);
       Tessellator tessellator = Tessellator.instance;
       tessellator.startDrawingQuads();
 
       for (int i = 0; i <= 360.0F / angleIncr; i++) {
          float f = i * angleIncr;
-         Vec3 v1 = Vec3.createVectorHelper(0.0, 0.0, r1);
-         Vec3 v0 = Vec3.createVectorHelper(0.0, 0.0, r0);
+         Vec3 v1 = Vec3.create(0.0, 0.0, r1);
+         Vec3 v0 = Vec3.create(0.0, 0.0, r0);
          v1.yRot(-f * (float) Math.PI / 180.0F);
          v0.yRot(-f * (float) Math.PI / 180.0F);
          tessellator.setColorRGBA_F((float)color.x, (float)color.y, (float)color.z, alpha);

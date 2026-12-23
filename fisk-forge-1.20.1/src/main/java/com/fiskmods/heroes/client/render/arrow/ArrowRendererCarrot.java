@@ -20,7 +20,7 @@ public class ArrowRendererCarrot extends ArrowRenderer {
          GL11.glRotatef(205.0F, 0.0F, 0.0F, 1.0F);
          GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(-50.0F, 0.0F, 1.0F, 0.0F);
-         itemRenderer.renderItem(mc.thePlayer, new ItemStack(Items.carrot), 0);
+         itemRenderer.renderItem(mc.player, new ItemStack(Items.carrot), 0);
          GL11.glPopMatrix();
       }
    }

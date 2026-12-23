@@ -62,7 +62,7 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 1200) {
+      if (this.tickCount > 1200) {
          this.discard();
       }
 
@@ -73,21 +73,21 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
          for (int i = 0; i < 2; i++) {
             SHParticleType.FLAME_BALL
                .spawn(
-                  this.xo + (this.rand.nextFloat() - 0.5F) * f,
-                  this.yo + (this.rand.nextFloat() - 0.5F) * f,
-                  this.zo + (this.rand.nextFloat() - 0.5F) * f,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread
+                  this.xo + (this.random.nextFloat() - 0.5F) * f,
+                  this.yo + (this.random.nextFloat() - 0.5F) * f,
+                  this.zo + (this.random.nextFloat() - 0.5F) * f,
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread
                );
             SHParticleType.BIG_SMOKE
                .spawn(
-                  this.xo + (this.rand.nextFloat() - 0.5F) * f,
-                  this.yo + (this.rand.nextFloat() - 0.5F) * f,
-                  this.zo + (this.rand.nextFloat() - 0.5F) * f,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread
+                  this.xo + (this.random.nextFloat() - 0.5F) * f,
+                  this.yo + (this.random.nextFloat() - 0.5F) * f,
+                  this.zo + (this.random.nextFloat() - 0.5F) * f,
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread
                );
          }
       }
@@ -157,12 +157,12 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
          for (int i = 0; i < 60; i++) {
             SHParticleType.SHORT_FLAME
                .spawn(
-                  this.posX + (this.rand.nextFloat() - 0.5F) * spread,
-                  this.posY + (this.rand.nextFloat() - 0.5F) * spread,
-                  this.posZ + (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread1,
-                  (this.rand.nextFloat() - 0.5F) * spread1,
-                  (this.rand.nextFloat() - 0.5F) * spread1
+                  this.posX + (this.random.nextFloat() - 0.5F) * spread,
+                  this.posY + (this.random.nextFloat() - 0.5F) * spread,
+                  this.posZ + (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread1,
+                  (this.random.nextFloat() - 0.5F) * spread1,
+                  (this.random.nextFloat() - 0.5F) * spread1
                );
          }
 

@@ -52,7 +52,7 @@ public class ModifierGliding extends Modifier {
                         scale = (1.0F - scale) / 2.0F;
                      }
 
-                     entity.motionY = Mth.sin(entity.ticksExisted / 10.0F) * 0.025F * scale;
+                     entity.motionY = Mth.sin(entity.tickCount / 10.0F) * 0.025F * scale;
                   }
 
                   entity.fallDistance = 0.0F;
@@ -85,7 +85,7 @@ public class ModifierGliding extends Modifier {
                   Vars.JETPACKING.set(entity, gliding && !var11 && this.prevJumping).sync();
                }
 
-               if (controlled && gliding && !Minecraft.getMinecraft().gameSettings.keyBindSprint.getIsKeyPressed()) {
+               if (controlled && gliding && !Minecraft.getInstance().gameSettings.keyBindSprint.getIsKeyPressed()) {
                   entity.setSprinting(false);
                } else if (gliding && entry.get(PowerProperty.IS_POWERED)) {
                   entity.setSprinting(entity.zza > 0.0F);
@@ -196,7 +196,7 @@ public class ModifierGliding extends Modifier {
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
          double dx = entity.posX - entity.xo;
          double dz = entity.posZ - entity.zo;
-         float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
+         float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
          }

@@ -65,7 +65,7 @@ public class GuiOverlay extends HudLayout {
       super.onClientTick(event);
       if (event.phase == Phase.START
          && this.mc.theWorld != null
-         && this.mc.thePlayer != null
+         && this.mc.player != null
          && !this.mc.isGamePaused()
          && this.mc.currentScreen != GuiEquipmentMenu.INSTANCE) {
          GuiEquipmentMenu.INSTANCE.tick();

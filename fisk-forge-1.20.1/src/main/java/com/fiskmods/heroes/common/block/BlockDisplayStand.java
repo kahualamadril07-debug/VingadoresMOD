@@ -238,7 +238,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
                tile.markDirty();
             }
          } else if (this.isDyable() && heldItem != null && heldItem.getItem() == Items.dye) {
-            if (!world.isClientSide && (tile.setColor(15 - heldItem.getMetadata()) || tile.getUsername() != null)) {
+            if (!world.isClientSide && (tile.setColor(15 - heldItem.getDamageValue()) || tile.getUsername() != null)) {
                tile.setUsername((GameProfile)null);
                tile.markDirty();
                if (!player.getAbilities.instabuild && --heldItem.stackSize <= 0) {
@@ -349,10 +349,10 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       if (world.setBlock(x, y, z, block, metadata, 2)) {
          TileEntityDisplayStand tile = getTile(world, x, y, z);
          if (tile != null) {
-            tile.setColor(stack.getMetadata());
+            tile.setColor(stack.getDamageValue());
             GameProfile profile = null;
-            if (stack.hasTagCompound()) {
-               CompoundTag nbt = stack.getTagCompound();
+            if (stack.hasTag()) {
+               CompoundTag nbt = stack.getTag();
                if (nbt.contains("Username", 10)) {
                   profile = NBTUtil.readGameProfileFromNBT(nbt.getCompound("Username"));
                } else if (nbt.contains("Username", 8) && nbt.getString("Username").length() > 0) {
@@ -379,13 +379,13 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
    public void writeToItemStack(TileEntityDisplayStand tile, ItemStack stack) {
       stack.setMetadata(tile.getColor());
       if (tile.hasUsername()) {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
          CompoundTag compound = new CompoundTag();
          NBTUtil.writeGameProfileToNBT(compound, tile.getUsername());
-         stack.getTagCompound().put("Username", compound);
+         stack.getTag().put("Username", compound);
       }
    }
 
@@ -413,9 +413,9 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
          }
 
          float f = 0.7F;
-         double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
+         double d0 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d1 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d2 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
          world.addFreshEntity(entityitem);

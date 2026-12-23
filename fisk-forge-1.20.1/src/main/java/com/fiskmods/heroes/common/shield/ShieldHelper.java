@@ -38,7 +38,7 @@ public class ShieldHelper {
             Entity src = source.getSourceOfDamage();
             if (src != null && source.canBeBlocked()) {
                Coverage coverage = info.getCoverage();
-               Vec3 d = Vec3.createVectorHelper(
+               Vec3 d = Vec3.create(
                   src.posX - entity.posX,
                   src.boundingBox.minY + src.height / 2.0F - (entity.posY + Vectors.getOffset(entity)),
                   src.posZ - entity.posZ

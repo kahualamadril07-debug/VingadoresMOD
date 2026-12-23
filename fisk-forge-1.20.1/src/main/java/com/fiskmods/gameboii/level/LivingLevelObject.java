@@ -7,16 +7,16 @@ import java.awt.Graphics2D;
 import java.util.Random;
 
 public abstract class LivingLevelObject extends MovingLevelObject {
-   public int ticksExisted;
+   public int tickCount;
    public boolean facing;
    public float walkAmount;
    public float walkDelta;
 
-   public LivingLevelObject(float x, float y, int width, int height, Random rand) {
+   public LivingLevelObject(float x, float y, int width, int height, Random random) {
       super(x, y + height, width, height);
-      if (rand != null) {
-         this.ticksExisted = rand.nextInt(20);
-         this.facing = rand.nextBoolean();
+      if (random != null) {
+         this.tickCount = random.nextInt(20);
+         this.facing = random.nextBoolean();
       }
    }
 
@@ -36,7 +36,7 @@ public abstract class LivingLevelObject extends MovingLevelObject {
 
    @Override
    public void tick() {
-      this.ticksExisted++;
+      this.tickCount++;
       super.tick();
       this.aiStep();
       if (!this.hasGravity()) {

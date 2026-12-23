@@ -28,9 +28,9 @@ public class HudElementQuiver extends HudElement {
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.BOSSHEALTH
          && this.quiver != null
-         && QuiverHelper.getEquippedQuiver(this.mc.thePlayer) != null
-         && this.mc.thePlayer.getMainHandItem() != null
-         && this.mc.thePlayer.getMainHandItem().getItem() == ModItems.compoundBow) {
+         && QuiverHelper.getEquippedQuiver(this.mc.player) != null
+         && this.mc.player.getMainHandItem() != null
+         && this.mc.player.getMainHandItem().getItem() == ModItems.compoundBow) {
          int x = SHClientConfig.quiverHotbarAlign.left() ? 0 : width - 22;
          int y = height / 2 - 51;
          int w = 22;
@@ -39,7 +39,7 @@ public class HudElementQuiver extends HudElement {
          GL11.glEnable(3042);
          this.mc.getTextureManager().bindTexture(WIDGETS);
          this.drawTexturedModalRect(x, y, 0, 0, w, h);
-         this.drawTexturedModalRect(x - 1, y - 1 + Vars.SELECTED_ARROW.get(this.mc.thePlayer) * 20, 22, 0, 24, 24);
+         this.drawTexturedModalRect(x - 1, y - 1 + Vars.SELECTED_ARROW.get(this.mc.player) * 20, 22, 0, 24, 24);
          GL11.glDisable(3042);
          GL11.glEnable(32826);
          RenderHelper.enableGUIStandardItemLighting();
@@ -74,7 +74,7 @@ public class HudElementQuiver extends HudElement {
 
                   GL11.glEnable(3042);
                   OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-                  font.drawStringWithShadow(name, x1, y + 6 + Vars.SELECTED_ARROW.get(this.mc.thePlayer) * 20, 16777215 | opacity << 24);
+                  font.drawStringWithShadow(name, x1, y + 6 + Vars.SELECTED_ARROW.get(this.mc.player) * 20, 16777215 | opacity << 24);
                   GL11.glDisable(3042);
                }
             }
@@ -84,15 +84,15 @@ public class HudElementQuiver extends HudElement {
 
    @Override
    public void tick() {
-      if (!this.mc.isGamePaused() && QuiverHelper.getEquippedQuiver(this.mc.thePlayer) != null) {
-         this.quiver = QuiverHelper.getQuiverInventory(this.mc.thePlayer);
+      if (!this.mc.isGamePaused() && QuiverHelper.getEquippedQuiver(this.mc.player) != null) {
+         this.quiver = QuiverHelper.getQuiverInventory(this.mc.player);
          ItemStack stack = this.quiver.getCurrentArrow();
          if (stack == null) {
             this.highlight = 0;
          } else if (this.hightlightStack != null
             && stack.getItem() == this.hightlightStack.getItem()
             && ItemStack.areItemStackTagsEqual(stack, this.hightlightStack)
-            && (stack.isItemStackDamageable() || stack.getMetadata() == this.hightlightStack.getMetadata())) {
+            && (stack.isItemStackDamageable() || stack.getDamageValue() == this.hightlightStack.getDamageValue())) {
             if (this.highlight > 0) {
                this.highlight--;
             }

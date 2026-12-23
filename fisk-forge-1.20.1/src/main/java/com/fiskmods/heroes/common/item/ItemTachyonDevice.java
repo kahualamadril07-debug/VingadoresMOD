@@ -45,13 +45,13 @@ public class ItemTachyonDevice extends ItemUntextured implements ITachyonCharged
 
    public static int getCharge(ItemStack stack) {
       if (stack.getItem() instanceof ITachyonCharged) {
-         if (stack.getItem() instanceof ItemTachyonDevice && (!stack.hasTagCompound() || !stack.getTagCompound().contains("TachyonCharge", 3))) {
-            setCharge(stack, getMaxCharge(stack) - stack.getMetadata());
+         if (stack.getItem() instanceof ItemTachyonDevice && (!stack.hasTag() || !stack.getTag().contains("TachyonCharge", 3))) {
+            setCharge(stack, getMaxCharge(stack) - stack.getDamageValue());
             stack.setMetadata(0);
          }
 
-         if (stack.hasTagCompound()) {
-            return stack.getTagCompound().getInt("TachyonCharge");
+         if (stack.hasTag()) {
+            return stack.getTag().getInt("TachyonCharge");
          }
       }
 
@@ -60,12 +60,12 @@ public class ItemTachyonDevice extends ItemUntextured implements ITachyonCharged
 
    public static boolean setCharge(ItemStack stack, int charge) {
       if (stack.getItem() instanceof ITachyonCharged) {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
          int i = Mth.clamp(charge, 0, getMaxCharge(stack));
-         stack.getTagCompound().putInt("TachyonCharge", i);
+         stack.getTag().putInt("TachyonCharge", i);
          return i == charge;
       } else {
          return false;

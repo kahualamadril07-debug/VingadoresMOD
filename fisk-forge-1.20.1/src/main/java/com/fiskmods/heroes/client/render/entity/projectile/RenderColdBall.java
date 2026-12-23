@@ -23,7 +23,7 @@ public class RenderColdBall extends Render {
       GL11.glTranslatef((float)x, (float)y, (float)z);
       GL11.glRotatef(entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
       GL11.glRotatef(entity.xRotO + (entity.xRot - entity.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
-      render(0.25F, entity.ticksExisted + partialTicks);
+      render(0.25F, entity.tickCount + partialTicks);
       GL11.glPopMatrix();
    }
 
@@ -33,7 +33,7 @@ public class RenderColdBall extends Render {
       GL11.glAlphaFunc(516, 0.003921569F);
       GL11.glBlendFunc(770, 32772);
       SHRenderHelper.setLighting(15728880);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+      Minecraft.getInstance().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
       GL11.glColor4f(0.25F, 0.5F, 1.0F, 0.75F);
 
       for (int i = 0; i < 10; i++) {

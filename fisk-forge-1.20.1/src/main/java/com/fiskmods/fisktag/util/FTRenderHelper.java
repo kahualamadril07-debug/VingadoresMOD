@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class FTRenderHelper {
-   private static Minecraft mc = Minecraft.getMinecraft();
+   private static Minecraft mc = Minecraft.getInstance();
    private static ItemRenderer itemRenderer = new ItemRenderer(mc);
    private static float zLevel = 0.0F;
 

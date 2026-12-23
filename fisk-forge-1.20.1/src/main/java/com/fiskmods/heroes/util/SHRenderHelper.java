@@ -19,12 +19,12 @@ import com.fiskmods.heroes.client.compat.BufferUtils;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class SHRenderHelper {
-   protected static Minecraft mc = Minecraft.getMinecraft();
+   protected static Minecraft mc = Minecraft.getInstance();
    private static Stack<Point2f> lastBrightness = new Stack<>();
    public static final int FULLBRIGHT = 15728880;
-   public static final Vec3 WHITE = Vec3.createVectorHelper(1.0, 1.0, 1.0);
-   public static final Vec3 RED = Vec3.createVectorHelper(1.0, 0.0, 0.0);
-   public static final Vec3 BLACK = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+   public static final Vec3 WHITE = Vec3.create(1.0, 1.0, 1.0);
+   public static final Vec3 RED = Vec3.create(1.0, 0.0, 0.0);
+   public static final Vec3 BLACK = Vec3.create(0.0, 0.0, 0.0);
 
    public SHRenderHelper() {
    }
@@ -127,7 +127,7 @@ public class SHRenderHelper {
       float r = (hex >> 16 & 0xFF) / 255.0F;
       float g = (hex >> 8 & 0xFF) / 255.0F;
       float b = (hex & 0xFF) / 255.0F;
-      return Vec3.createVectorHelper(r, g, b);
+      return Vec3.create(r, g, b);
    }
 
    public static int getHex(Vec3 color) {
@@ -251,7 +251,7 @@ public class SHRenderHelper {
       double x = dst.x - src.x;
       double y = dst.y - src.y;
       double z = dst.z - src.z;
-      double diff = Mth.sqrt_double(x * x + z * z);
+      double diff = Mth.sqrt(x * x + z * z);
       float yaw = (float)(Math.atan2(z, x) * 180.0 / Math.PI) - 90.0F;
       float pitch = (float)(-(Math.atan2(y, diff) * 180.0 / Math.PI));
       GL11.glRotated(-yaw, 0.0, 1.0, 0.0);
@@ -262,7 +262,7 @@ public class SHRenderHelper {
       double x = vec.x;
       double y = vec.y;
       double z = vec.z;
-      double diff = Mth.sqrt_double(x * x + z * z);
+      double diff = Mth.sqrt(x * x + z * z);
       float yaw = (float)(Math.atan2(z, x) * 180.0 / Math.PI) - 90.0F;
       float pitch = (float)(-(Math.atan2(y, diff) * 180.0 / Math.PI));
       GL11.glRotated(-yaw, 0.0, 1.0, 0.0);

@@ -64,7 +64,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       this.moveTo(entity.xo, entity.yo - entity.yOffset, entity.zo, entity.yRot, entity.xRot);
       this.refreshDimensions(entity.width, entity.height);
       this.init();
-      this.ticksExisted = entity.ticksExisted;
+      this.tickCount = entity.tickCount;
       this.swingProgress = entity.swingProgress;
       this.prevSwingProgress = entity.swingProgress;
       this.prevRenderYawOffset = entity.renderYawOffset;
@@ -88,7 +88,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
    public Vec3 getLightningPosVector(int index) {
       if (this.lightningFactor != null) {
          float f = this.trail.lightning.get().getDiffer() / 0.435F * this.anchorEntity.width / 0.6F;
-         return Vec3.createVectorHelper(
+         return Vec3.create(
             this.posX + this.lightningFactor[index % this.lightningFactor.length] * f,
             this.posY,
             this.posZ + this.lightningFactor[(index + this.trail.lightning.get().getDensity()) % this.lightningFactor.length] * f
@@ -106,7 +106,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       if (this.particleFactor != null) {
          float scale = this.anchorEntity.width / 0.6F;
          float f = this.trail.particles.getDiffer() / 0.435F * scale;
-         return Vec3.createVectorHelper(
+         return Vec3.create(
             this.posX
                + this.particleFactor[index % this.particleFactor.length] * f
                + SHRenderHelper.interpolate(this.particleOffset[index][0], this.prevParticleOffset[index][0]) * scale,

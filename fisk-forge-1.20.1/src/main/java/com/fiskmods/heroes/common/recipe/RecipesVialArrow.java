@@ -23,7 +23,7 @@ public class RecipesVialArrow implements Recipe {
             if (ArrowTypeManager.NORMAL.matches(stack)) {
                arrow++;
             } else {
-               if (stack.getItem() != Items.potionitem || ItemPotion.isSplash(stack.getMetadata())) {
+               if (stack.getItem() != Items.potionitem || ItemPotion.isSplash(stack.getDamageValue())) {
                   return false;
                }
 
@@ -53,7 +53,7 @@ public class RecipesVialArrow implements Recipe {
       if (arrow != null && potion != null) {
          ItemStack stack = ArrowTypeManager.VIAL.makeItem();
          potion = potion.copy();
-         potion.setMetadata(potion.getMetadata() & -8193 | 16384);
+         potion.setMetadata(potion.getDamageValue() & -8193 | 16384);
          potion.stackSize = 1;
          ItemTrickArrow.setItem(stack, potion);
          return stack;

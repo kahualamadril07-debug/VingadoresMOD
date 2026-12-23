@@ -29,10 +29,10 @@ public class HudElementSpellSequence extends HudElement {
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.BOSSHEALTH && sequencer != null && keys != null) {
-         HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+         HeroIteration iter = HeroTracker.iter(this.mc.player);
          StringJoiner sj = new StringJoiner(" > ");
          int i = sequencer.index;
-         int hex = HeroRenderProp.getHex(HeroTracker.iter(this.mc.thePlayer), this.mc.thePlayer, RenderPropSpellcasting.class, t -> t.colorGeneric, -1);
+         int hex = HeroRenderProp.getHex(HeroTracker.iter(this.mc.player), this.mc.player, RenderPropSpellcasting.class, t -> t.colorGeneric, -1);
 
          for (int j = 0; j < keys.length; j++) {
             KeySequence.Key key = keys[j];
@@ -70,8 +70,8 @@ public class HudElementSpellSequence extends HudElement {
    public void tick() {
       if (!this.mc.isGamePaused()
          && sequencer != null
-         && (++this.timeout > 100 || this.mc.thePlayer.isDead || Vars.SHIELD_BLOCKING.get(this.mc.thePlayer))) {
-         Vars.SPELL_FRACTION.set(this.mc.thePlayer, 0.0F).sync();
+         && (++this.timeout > 100 || this.mc.player.isDead || Vars.SHIELD_BLOCKING.get(this.mc.player))) {
+         Vars.SPELL_FRACTION.set(this.mc.player, 0.0F).sync();
          sequencer = null;
          this.timeout = 0;
       }
@@ -81,7 +81,7 @@ public class HudElementSpellSequence extends HudElement {
    public void keyPress() {
       if (sequencer != null) {
          if (sequencer.keyPress()) {
-            Vars.SPELL_FRACTION.set(this.mc.thePlayer, (sequencer.index + 1.0F) / keys.length).sync();
+            Vars.SPELL_FRACTION.set(this.mc.player, (sequencer.index + 1.0F) / keys.length).sync();
          }
 
          this.timeout = 0;
@@ -98,7 +98,7 @@ public class HudElementSpellSequence extends HudElement {
    }
 
    private static void result(Spell spell, boolean success) {
-      Player player = Minecraft.getMinecraft().thePlayer;
+      Player player = Minecraft.getInstance().player;
       if (success) {
          spell.trigger(player);
       }

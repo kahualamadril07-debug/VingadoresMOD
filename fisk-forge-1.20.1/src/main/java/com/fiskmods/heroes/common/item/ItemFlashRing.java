@@ -37,29 +37,29 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
-      if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().contains("Suit", 8)) {
-            HeroIteration iter = HeroIteration.lookup(stack.getTagCompound().getString("Suit"));
+      if (stack.hasTag()) {
+         if (stack.getTag().contains("Suit", 8)) {
+            HeroIteration iter = HeroIteration.lookup(stack.getTag().getString("Suit"));
             if (iter != null) {
                setContainedArmor(stack, iter.createArmorStacks());
             }
 
-            stack.getTagCompound().removeTag("Suit");
+            stack.getTag().remove("Suit");
          }
 
-         if (stack.getTagCompound().getBoolean("Dispensed")) {
-            stack.getTagCompound().removeTag("Items");
+         if (stack.getTag().getBoolean("Dispensed")) {
+            stack.getTag().remove("Items");
          }
 
-         if (stack.getTagCompound().contains("Dispensed")) {
-            stack.getTagCompound().removeTag("Dispensed");
+         if (stack.getTag().contains("Dispensed")) {
+            stack.getTag().remove("Dispensed");
          }
       }
 
       ItemStack[] equipment = SHHelper.getEquipment(player);
       HeroIteration iter = HeroTracker.getHeroIter(equipment, null);
       boolean dirty = false;
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Items", 9)) {
+      if (stack.hasTag() && stack.getTag().contains("Items", 9)) {
          ItemStack[] armorFromNBT = getArmorFromNBT(stack);
          if (iter != null && PREDICATE.test(iter.hero)) {
             setContainedArmor(stack, equipment);
@@ -79,7 +79,7 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
                dirty = true;
             }
 
-            stack.getTagCompound().removeTag("Items");
+            stack.getTag().remove("Items");
          }
       } else if (iter != null && PREDICATE.test(iter.hero)) {
          setContainedArmor(stack, equipment);
@@ -91,8 +91,8 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
          dirty = true;
       }
 
-      if (stack.hasTagCompound() && stack.getTagCompound().hasNoTags()) {
-         stack.setTagCompound(null);
+      if (stack.hasTag() && stack.getTag().hasNoTags()) {
+         stack.setTag(null);
       }
 
       return stack;
@@ -141,20 +141,20 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
          }
       }
 
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().put("Items", list);
+      stack.getTag().put("Items", list);
    }
 
    public static ItemStack[] getArmorFromNBT(ItemStack stack) {
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Items")) {
-         ListTag list = stack.getTagCompound().getList("Items", 10);
+      if (stack.hasTag() && stack.getTag().contains("Items")) {
+         ListTag list = stack.getTag().getList("Items", 10);
          ItemStack[] stacks = new ItemStack[4];
 
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag tag = list.getCompoundTagAt(i);
+            CompoundTag tag = list.getCompound(i);
             byte slot = tag.getByte("Slot");
             if (slot >= 0 && slot < stacks.length) {
                stacks[slot] = ItemStack.loadItemStackFromNBT(tag);
@@ -168,13 +168,13 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
    }
 
    public static HeroIteration getContainedHero(ItemStack stack) {
-      if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().contains("Items", 9) && !stack.getTagCompound().getBoolean("Dispensed")) {
+      if (stack.hasTag()) {
+         if (stack.getTag().contains("Items", 9) && !stack.getTag().getBoolean("Dispensed")) {
             return HeroTracker.getHeroIterFromArmor(FiskServerUtils.nonNull(getArmorFromNBT(stack)));
          }
 
-         if (stack.getTagCompound().contains("Suit", 8)) {
-            return HeroIteration.lookup(stack.getTagCompound().getString("Suit"));
+         if (stack.getTag().contains("Suit", 8)) {
+            return HeroIteration.lookup(stack.getTag().getString("Suit"));
          }
       }
 
@@ -183,8 +183,8 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
 
    public static ItemStack create(Item item, HeroIteration iter) {
       ItemStack stack = new ItemStack(item);
-      stack.setTagCompound(new CompoundTag());
-      stack.getTagCompound().putString("Suit", iter.toString());
+      stack.setTag(new CompoundTag());
+      stack.getTag().putString("Suit", iter.toString());
       return stack;
    }
 

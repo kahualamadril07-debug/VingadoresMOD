@@ -26,7 +26,7 @@ public class RenderIllusionDrone extends RenderLiving {
 
    protected void renderModel(EntityIllusionDrone entity, float f, float f1, float f2, float f3, float f4, float scale) {
       float f6 = Math.min(
-            entity.isTargetless() ? 10.0F - (entity.cloakTimer + ClientRenderHandler.renderTick) : entity.ticksExisted + ClientRenderHandler.renderTick,
+            entity.isTargetless() ? 10.0F - (entity.cloakTimer + ClientRenderHandler.renderTick) : entity.tickCount + ClientRenderHandler.renderTick,
             10.0F
          )
          / 10.0F;
@@ -53,7 +53,7 @@ public class RenderIllusionDrone extends RenderLiving {
          SHRenderHelper.setLighting(15728880);
          return 1;
       } else {
-         if (pass == 1 && (ModelIllusionDrone.muzzleFlash = entity.isShooting() ? (entity.ticksExisted + partialTicks) % 2.5F / 2.5F : 0.0F) > 0.0F) {
+         if (pass == 1 && (ModelIllusionDrone.muzzleFlash = entity.isShooting() ? (entity.tickCount + partialTicks) % 2.5F / 2.5F : 0.0F) > 0.0F) {
             GL11.glEnable(3042);
             GL11.glBlendFunc(770, 32772);
             OpenGlHelper.glBlendFunc(770, 771, 1, 0);

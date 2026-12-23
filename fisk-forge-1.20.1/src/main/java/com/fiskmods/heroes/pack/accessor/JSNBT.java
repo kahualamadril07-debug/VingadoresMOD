@@ -17,8 +17,8 @@ public class JSNBT {
    }
 
    protected void updateRoot() {
-      if (this.stack != null && !this.stack.hasTagCompound()) {
-         this.stack.setTagCompound(this.tag);
+      if (this.stack != null && !this.stack.hasTag()) {
+         this.stack.setTag(this.tag);
       }
    }
 

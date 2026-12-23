@@ -19,13 +19,13 @@ public enum RenderBlockRandomized implements ISimpleBlockRenderingHandler {
    }
 
    public boolean renderWorldBlock(BlockGetter world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
-      Random rand = new Random(x * 267744905 + z * 37129384 + y * 107244378);
-      renderer.uvRotateSouth = rand.nextInt(4);
-      renderer.uvRotateEast = rand.nextInt(4);
-      renderer.uvRotateWest = rand.nextInt(4);
-      renderer.uvRotateNorth = rand.nextInt(4);
-      renderer.uvRotateTop = rand.nextInt(4);
-      renderer.uvRotateBottom = rand.nextInt(4);
+      Random random = new Random(x * 267744905 + z * 37129384 + y * 107244378);
+      renderer.uvRotateSouth = random.nextInt(4);
+      renderer.uvRotateEast = random.nextInt(4);
+      renderer.uvRotateWest = random.nextInt(4);
+      renderer.uvRotateNorth = random.nextInt(4);
+      renderer.uvRotateTop = random.nextInt(4);
+      renderer.uvRotateBottom = random.nextInt(4);
       boolean flag = renderer.renderStandardBlock(block, x, y, z);
       renderer.uvRotateSouth = 0;
       renderer.uvRotateEast = 0;

@@ -41,11 +41,11 @@ public class RecipeHandlerSuitFabricator extends TemplateRecipeHandler {
       while (recipe.hasNext()) {
          Entry<FabricatorRecipe.RecipeStack, Integer> e = (Entry<FabricatorRecipe.RecipeStack, Integer>)recipe.next();
          ItemStack stack = new ItemStack(e.getKey().item, e.getValue(), e.getKey().metadata < 0 ? 32767 : e.getKey().metadata);
-         stack.setTagCompound(e.getKey().tag);
+         stack.setTag(e.getKey().tag);
 
          while (stack.stackSize > 0 && i < items.length) {
-            items[i] = new ItemStack(stack.getItem(), Math.min(stack.stackSize, 64), stack.getMetadata());
-            ((ItemStack)items[i]).setTagCompound(stack.getTagCompound());
+            items[i] = new ItemStack(stack.getItem(), Math.min(stack.stackSize, 64), stack.getDamageValue());
+            ((ItemStack)items[i]).setTag(stack.getTag());
             stack.stackSize -= 64;
             i++;
          }

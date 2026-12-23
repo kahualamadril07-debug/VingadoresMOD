@@ -36,7 +36,7 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
       this.height = 1.8F;
       this.yOffset = 0.0F;
       this.rotationYawHead = 0.0F;
-      this.ticksExisted = this.rand.nextInt(100);
+      this.tickCount = this.random.nextInt(100);
       this.moveTo(tile.x + 0.5F, tile.y + 0.0625, tile.z + 0.5F, 0.0F, 0.0F);
    }
 

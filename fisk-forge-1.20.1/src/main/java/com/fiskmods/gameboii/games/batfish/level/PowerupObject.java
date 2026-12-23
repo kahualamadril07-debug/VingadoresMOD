@@ -15,9 +15,9 @@ import java.util.stream.Collectors;
 public class PowerupObject extends LevelObject {
    public final PowerupObject.Type type;
 
-   public PowerupObject(float x, float y, Random rand) {
+   public PowerupObject(float x, float y, Random random) {
       super(x, y, 8, 8);
-      this.type = PowerupObject.Type.values()[rand.nextInt(PowerupObject.Type.values().length)];
+      this.type = PowerupObject.Type.values()[random.nextInt(PowerupObject.Type.values().length)];
    }
 
    @Override

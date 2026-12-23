@@ -11,14 +11,14 @@ import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 
 public class SlotBulletPress extends Slot {
    private final TileEntityBulletPress tileentity;
-   private final Player thePlayer;
+   private final Player player;
    private final Container craftMatrix;
    private int amountCrafted;
 
    public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
       super(result, id, x, y);
       this.tileentity = tile;
-      this.thePlayer = player;
+      this.player = player;
       this.craftMatrix = matrix;
    }
 
@@ -40,14 +40,14 @@ public class SlotBulletPress extends Slot {
    }
 
    protected void onCrafting(ItemStack stack) {
-      stack.onCrafting(this.thePlayer.level, this.thePlayer, this.amountCrafted);
+      stack.onCrafting(this.player.level, this.player, this.amountCrafted);
       this.amountCrafted = 0;
    }
 
    public void onPickupFromSlot(Player player, ItemStack stack) {
       FMLCommonHandler.instance().firePlayerCraftingEvent(player, stack, this.craftMatrix);
       this.onCrafting(stack);
-      if (!this.thePlayer.level.isClientSide) {
+      if (!this.player.level.isClientSide) {
          this.tileentity.press();
       }
 
@@ -57,13 +57,13 @@ public class SlotBulletPress extends Slot {
             this.craftMatrix.decrStackSize(i, 1);
             if (stack1.getItem().hasContainerItem(stack1)) {
                ItemStack stack2 = stack1.getItem().getContainerItem(stack1);
-               if (stack2 != null && stack2.isItemStackDamageable() && stack2.getMetadata() > stack2.getMaxDurability()) {
-                  MinecraftForge.EVENT_BUS.post(new PlayerDestroyItemEvent(this.thePlayer, stack2));
-               } else if (!stack1.getItem().doesContainerItemLeaveCraftingGrid(stack1) || !this.thePlayer.inventory.addItemStackToInventory(stack2)) {
+               if (stack2 != null && stack2.isItemStackDamageable() && stack2.getDamageValue() > stack2.getMaxDurability()) {
+                  MinecraftForge.EVENT_BUS.post(new PlayerDestroyItemEvent(this.player, stack2));
+               } else if (!stack1.getItem().doesContainerItemLeaveCraftingGrid(stack1) || !this.player.inventory.addItemStackToInventory(stack2)) {
                   if (this.craftMatrix.getStackInSlot(i) == null) {
                      this.craftMatrix.setInventorySlotContents(i, stack2);
                   } else {
-                     this.thePlayer.dropPlayerItemWithRandomChoice(stack2, false);
+                     this.player.dropPlayerItemWithRandomChoice(stack2, false);
                   }
                }
             }

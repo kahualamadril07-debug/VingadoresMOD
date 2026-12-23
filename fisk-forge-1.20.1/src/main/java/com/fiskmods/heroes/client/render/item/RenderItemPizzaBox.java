@@ -49,13 +49,13 @@ public enum RenderItemPizzaBox implements IItemRenderer {
          GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
       }
 
-      Random rand = new Random(item.hashCode());
-      boolean flag = item.getMetadata() > 7;
+      Random random = new Random(item.hashCode());
+      boolean flag = item.getDamageValue() > 7;
       boolean stack = type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
       float open = type == ItemRenderType.INVENTORY ? 0.25F : 0.125F;
       int i = 1;
       GL11.glEnable(2884);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(RenderPizzaBox.TEXTURE);
+      Minecraft.getInstance().getTextureManager().bindTexture(RenderPizzaBox.TEXTURE);
       RenderPizzaBox.MODEL.render(!flag || stack && i != item.stackSize ? 0.0F : open, 0.0625F);
       if (stack) {
          i++;
@@ -63,7 +63,7 @@ public enum RenderItemPizzaBox implements IItemRenderer {
          while (i <= item.stackSize) {
             GL11.glTranslatef(0.0F, -0.125F - (flag && i == item.stackSize ? 0.001F : 0.0F), 0.0F);
             if (flag) {
-               GL11.glRotatef((rand.nextFloat() * 2.0F - 1.0F) * 10.0F, 0.0F, 1.0F, 0.0F);
+               GL11.glRotatef((random.nextFloat() * 2.0F - 1.0F) * 10.0F, 0.0F, 1.0F, 0.0F);
             }
 
             RenderPizzaBox.MODEL.render(flag && i == item.stackSize ? open : 0.0F, 0.0625F);

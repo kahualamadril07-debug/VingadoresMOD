@@ -33,8 +33,8 @@ public class EntitySHBulletCasingFX extends EntityFX {
       this.particleScale = 0.75F;
       this.particleMaxAge = 40;
       this.particleGravity = 2.0F;
-      this.rotYaw = this.rand.nextFloat() * 2.0F - 1.0F;
-      this.rotPitch = this.rand.nextFloat() * 2.0F - 1.0F;
+      this.rotYaw = this.random.nextFloat() * 2.0F - 1.0F;
+      this.rotPitch = this.random.nextFloat() * 2.0F - 1.0F;
       float f = Math.max(Math.abs(this.rotYaw), Math.abs(this.rotPitch));
       this.rotYaw /= f;
       this.rotPitch /= f;
@@ -45,7 +45,7 @@ public class EntitySHBulletCasingFX extends EntityFX {
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float rotationX, float rotationZ, float rotationYZ, float rotationXY, float rotationXZ) {
-      Entity entity = Minecraft.getMinecraft().renderViewEntity;
+      Entity entity = Minecraft.getInstance().renderViewEntity;
       EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
       EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
       EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
@@ -61,7 +61,7 @@ public class EntitySHBulletCasingFX extends EntityFX {
       GL11.glRotatef(this.yRotO + (this.yRot - this.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
       GL11.glRotatef(this.xRotO + (this.xRot - this.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
       GL11.glScalef(this.particleScale, this.particleScale, this.particleScale);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(this.textureLocation);
+      Minecraft.getInstance().getTextureManager().bindTexture(this.textureLocation);
       MODEL.render(0.0625F);
       SHRenderHelper.resetLighting();
       RenderHelper.disableStandardItemLighting();

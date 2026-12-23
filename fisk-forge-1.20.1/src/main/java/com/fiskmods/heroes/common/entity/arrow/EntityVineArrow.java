@@ -57,7 +57,7 @@ public class EntityVineArrow extends EntityGrappleArrow {
             SHNetworkManager.wrapper.sendToDimension(new MessageGrappleArrowCut(living, this), living.dimension);
          }
       } else {
-         this.ticksExisted++;
+         this.tickCount++;
          if (++this.ticksInGround == 1200) {
             this.discard();
          }
@@ -69,7 +69,7 @@ public class EntityVineArrow extends EntityGrappleArrow {
          && this.ticksInGround > 0
          && !this.getIsSnake()
          && !this.getIsCableCut()
-         && this.rand.nextInt(Math.max(100 - this.ticksInGround, 10)) == 0) {
+         && this.random.nextInt(Math.max(100 - this.ticksInGround, 10)) == 0) {
          this.setIsCableCut(true);
          this.level.playSound(this.getShooter(), SHSounds.ENTITY_ARROW_VINE_SNAP.toString(), 1.0F, 0.8F);
       }
@@ -95,14 +95,14 @@ public class EntityVineArrow extends EntityGrappleArrow {
    @Override
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(20, (byte)0);
+      this.entityData.addObject(20, (byte)0);
    }
 
    public boolean getIsSnake() {
-      return this.dataWatcher.getWatchableObjectByte(20) > 0;
+      return this.entityData.getWatchableObjectByte(20) > 0;
    }
 
    public void setIsSnake(boolean flag) {
-      this.dataWatcher.updateObject(20, (byte)(flag ? 1 : 0));
+      this.entityData.updateObject(20, (byte)(flag ? 1 : 0));
    }
 }

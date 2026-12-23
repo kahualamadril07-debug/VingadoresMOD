@@ -23,7 +23,7 @@ public class HudElementStatusEffects extends HudElement {
       this.mc.font.setUnicodeFlag(true);
       this.setupAlpha();
 
-      for (StatusEffect status : StatusEffect.get(this.mc.thePlayer)) {
+      for (StatusEffect status : StatusEffect.get(this.mc.player)) {
          StatEffect e = status.effect;
          if (status.duration >= 0) {
             int left = HudElementPowerIcons.xPos - (SHClientConfig.hudAlign.left ? -3 : 27);

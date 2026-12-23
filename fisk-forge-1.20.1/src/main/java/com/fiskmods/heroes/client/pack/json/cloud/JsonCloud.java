@@ -69,7 +69,7 @@ public class JsonCloud implements IJsonObject<JsonCloud> {
                      float[][] start = (float[][])null;
                      float[][] end = (float[][])null;
                      float[] base = null;
-                     float[] rand = null;
+                     float[] random = null;
                      in.beginObject();
 
                      while (in.hasNext()) {
@@ -113,7 +113,7 @@ public class JsonCloud implements IJsonObject<JsonCloud> {
                            }
 
                            if (name.equals("rand")) {
-                              rand = this.readRGB(in);
+                              random = this.readRGB(in);
                               continue;
                            }
                         }
@@ -125,10 +125,10 @@ public class JsonCloud implements IJsonObject<JsonCloud> {
                         r = new ParticleColor(start, end, 0);
                         g = new ParticleColor(start, end, 1);
                         b = new ParticleColor(start, end, 2);
-                     } else if (base != null && rand != null) {
-                        r = new ParticleColor(base, rand, 0);
-                        g = new ParticleColor(base, rand, 1);
-                        b = new ParticleColor(base, rand, 2);
+                     } else if (base != null && random != null) {
+                        r = new ParticleColor(base, random, 0);
+                        g = new ParticleColor(base, random, 1);
+                        b = new ParticleColor(base, random, 2);
                      }
 
                      if (r != null && g != null && b != null) {

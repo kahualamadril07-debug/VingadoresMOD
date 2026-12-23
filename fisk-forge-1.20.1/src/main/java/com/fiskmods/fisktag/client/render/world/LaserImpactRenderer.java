@@ -26,7 +26,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum LaserImpactRenderer {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final List<LaserImpactRenderer.ImpactPoint> impacts = new ArrayList<>();
 
    LaserImpactRenderer() {
@@ -96,7 +96,7 @@ public enum LaserImpactRenderer {
       float f = 0.05F;
       ForgeDirection dir = ForgeDirection.getOrientation(side);
       pos = pos.addVector(dir.offsetX * f, dir.offsetY * f, dir.offsetZ * f);
-      addImpact(pos, Vec3.createVectorHelper(dir.offsetX, dir.offsetY, dir.offsetZ), size, thrower);
+      addImpact(pos, Vec3.create(dir.offsetX, dir.offsetY, dir.offsetZ), size, thrower);
    }
 
    private static class ImpactPoint {

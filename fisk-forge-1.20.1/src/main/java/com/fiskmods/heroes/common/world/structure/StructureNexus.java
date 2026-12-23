@@ -14,21 +14,21 @@ public class StructureNexus extends Structure {
    }
 
    @Override
-   public int getYGen(Random rand, int x, int z) {
-      return rand.nextInt(32);
+   public int getYGen(Random random, int x, int z) {
+      return random.nextInt(32);
    }
 
    @Override
-   public void generate(Random rand) {
-      int height = 7 + rand.nextInt(2);
-      int xR = 7 + rand.nextInt(3);
-      int zR = 7 + rand.nextInt(3);
+   public void generate(Random random) {
+      int height = 7 + random.nextInt(2);
+      int xR = 7 + random.nextInt(3);
+      int zR = 7 + random.nextInt(3);
       int minX = -xR - 1;
       int minZ = -zR - 1;
       int maxX = xR + 1;
       int maxZ = zR + 1;
       int wall = 5;
-      this.random = rand;
+      this.random = random;
 
       for (int x = minX - wall; x <= maxX + wall; x++) {
          for (int y = -1 - wall; y <= height + wall; y++) {
@@ -42,7 +42,7 @@ public class StructureNexus extends Structure {
                      i = Math.max(x - maxX, i);
                      i = Math.max(y - height, i);
                      i = Math.max(z1 - maxZ, i);
-                     if (i <= 0 + rand.nextInt(wall)) {
+                     if (i <= 0 + random.nextInt(wall)) {
                         this.setBlock(x, y, z1, ModBlocks.eterniumStone, 0);
                      }
                   } else {

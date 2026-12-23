@@ -24,7 +24,7 @@ public class ItemSubatomicBattery extends Item implements IItemListEntry {
    }
 
    public static float getCharge(ItemStack stack) {
-      return stack.getMetadata() / 1000.0F;
+      return stack.getDamageValue() / 1000.0F;
    }
 
    @Override

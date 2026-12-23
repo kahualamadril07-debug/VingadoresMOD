@@ -41,14 +41,14 @@ public class EntityPufferfishArrow extends EntityTrickArrow {
    @Override
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       super.handlePostDamageEffects(entityHit);
-      if (this.rand.nextFloat() < 0.33) {
+      if (this.random.nextFloat() < 0.33) {
          entityHit.addPotionEffect(new MobEffectInstance(MobEffect.poison.id, 80, 0));
       }
    }
 
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
-      float velocity = Mth.sqrt_double(
+      float velocity = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       boolean flag = true;
@@ -74,12 +74,12 @@ public class EntityPufferfishArrow extends EntityTrickArrow {
                this.level
                   .spawnParticle(
                      "iconcrack_" + Item.getIdFromItem(Items.fish) + "_3",
-                     mop.hitVec.x + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.y + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.z + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2
+                     mop.hitVec.x + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.y + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.z + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2
                   );
             }
          }

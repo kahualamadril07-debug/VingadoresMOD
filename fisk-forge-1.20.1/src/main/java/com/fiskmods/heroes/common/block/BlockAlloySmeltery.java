@@ -123,14 +123,14 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
    }
 
    @SideOnly(Side.CLIENT)
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random random) {
       if (this.isBurning) {
          int l = world.getBlockMetadata(x, y, z);
          float f = x + 0.5F;
-         float f1 = y + 0.0F + rand.nextFloat() * 6.0F / 16.0F;
+         float f1 = y + 0.0F + random.nextFloat() * 6.0F / 16.0F;
          float f2 = z + 0.5F;
          float f3 = 0.52F;
-         float f4 = rand.nextFloat() * 0.6F - 0.3F;
+         float f4 = random.nextFloat() * 0.6F - 0.3F;
          if (l == 4) {
             world.spawnParticle("smoke", f - f3, f1, f2 + f4, 0.0, 0.0, 0.0);
             world.spawnParticle("flame", f - f3, f1, f2 + f4, 0.0, 0.0, 0.0);
@@ -147,7 +147,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       }
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Item.getItemFromBlock(ModBlocks.alloySmeltery);
    }
 

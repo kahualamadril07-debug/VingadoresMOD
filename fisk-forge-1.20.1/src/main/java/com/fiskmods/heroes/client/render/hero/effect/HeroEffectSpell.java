@@ -112,7 +112,7 @@ public class HeroEffectSpell extends HeroEffectJson {
          GL11.glScalef(this.scale, this.scale, this.scale);
       }
 
-      this.shape.dataFormat.format.render(this.shape, entity, FiskMath.curve(mult), entity.ticksExisted + FiskHeroes.proxy.getRenderTick());
+      this.shape.dataFormat.format.render(this.shape, entity, FiskMath.curve(mult), entity.tickCount + FiskHeroes.proxy.getRenderTick());
    }
 
    @Override

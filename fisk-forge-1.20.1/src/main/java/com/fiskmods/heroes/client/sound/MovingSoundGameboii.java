@@ -37,11 +37,11 @@ public class MovingSoundGameboii extends MovingSound implements ISoundInstance {
    }
 
    public void update() {
-      Minecraft mc = Minecraft.getMinecraft();
+      Minecraft mc = Minecraft.getInstance();
       if (!this.entity.isDead
          && this.entity.getMainHandItem() != null
          && this.entity.getMainHandItem().getItem() == ModItems.gameboii
-         && (this.entity != mc.thePlayer || mc.currentScreen instanceof GuiGameboii)) {
+         && (this.entity != mc.player || mc.currentScreen instanceof GuiGameboii)) {
          this.xPosF = (float)this.entity.posX;
          this.yPosF = (float)this.entity.posY;
          this.zPosF = (float)this.entity.posZ;

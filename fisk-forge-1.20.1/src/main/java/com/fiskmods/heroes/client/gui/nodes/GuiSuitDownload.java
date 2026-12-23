@@ -61,14 +61,14 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
 
    public void doneLoading() {
       if (this.loadingStats) {
-         this.updateSuits(this.mc.thePlayer.getMainHandItem());
+         this.updateSuits(this.mc.player.getMainHandItem());
          this.updateUnlockedSuits();
          this.loadingStats = false;
       }
    }
 
    public void tick() {
-      ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      ItemStack stack = this.mc.player.getMainHandItem();
       if (!ItemStack.areItemStacksEqual(stack, this.prevItemStack)) {
          this.updateSuits(this.prevItemStack = stack);
       }
@@ -94,7 +94,7 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
       this.unlockedSuits.clear();
 
       for (FabricatorNode node : FabricatorRegistry.nodes()) {
-         if (node.getSuit() != null && node.get(this.mc.thePlayer).isUnlocked() && !this.selectedSuits.contains(node.getSuit())) {
+         if (node.getSuit() != null && node.get(this.mc.player).isUnlocked() && !this.selectedSuits.contains(node.getSuit())) {
             if (!StringUtil.isNullOrEmpty(s)) {
                Hero h = node.getSuit();
                if (!h.getLocalizedName().toLowerCase(Locale.ROOT).contains(s)
@@ -162,9 +162,9 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
          this.tileentity.sendToServer(buf -> buf.writeBoolean(false));
       }
 
-      if (this.dirty && this.mc.thePlayer != null) {
+      if (this.dirty && this.mc.player != null) {
          MessageItemTrigger.IItemDataCallback.sendDataToServer(
-            this.mc.thePlayer.getMainHandItem(), buf -> ItemSuitDrive.toBytes(buf, this.selectedSuits)
+            this.mc.player.getMainHandItem(), buf -> ItemSuitDrive.toBytes(buf, this.selectedSuits)
          );
       }
 

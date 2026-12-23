@@ -87,7 +87,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
    public void tick() {
       super.tick();
       float radius = this.getRadius(0.0F);
-      if (this.ticksExisted < this.getMaxTicksExisted() - 4) {
+      if (this.tickCount < this.getMaxTicksExisted() - 4) {
          AABB aabb = this.boundingBox.expand(radius, radius, radius);
          List<Entity> list = this.level.getEntities(this.getThrower(), aabb);
          if (!this.level.isClientSide) {
@@ -106,7 +106,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
                            && this.breakGlass
                            && (!(this.getThrower() instanceof Player) || ((Player)this.getThrower()).mayBuild(x, y, z, 0, null))
                            && GriefRules.CANARYCRY.get()
-                           && this.rand.nextInt(10 * Mth.ceil(this.distanceTo(x + 0.5, y + 0.5, z + 0.5))) == 0) {
+                           && this.random.nextInt(10 * Mth.ceil(this.distanceTo(x + 0.5, y + 0.5, z + 0.5))) == 0) {
                            this.level.onRemove(x, y, z, true);
                         }
                      }
@@ -140,7 +140,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
                      boolean flag = false;
                      if (entity instanceof LivingEntity) {
                         if (entity != this.getThrower()) {
-                           float f = 1.0F - (float)this.ticksExisted / this.getMaxTicksExisted() * 0.6F;
+                           float f = 1.0F - (float)this.tickCount / this.getMaxTicksExisted() * 0.6F;
                            this.damageProfile.apply(entity, this.getThrower(), ModDamageSources.SOUND.apply(this.getThrower()), f, false);
                            flag = true;
                         }
@@ -150,7 +150,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
 
                      if (flag) {
                         float mass = entity.width * entity.width * entity.height;
-                        float f = this.knockback / Mth.sqrt(mass) * (1.0F - (float)this.ticksExisted / this.getMaxTicksExisted());
+                        float f = this.knockback / Mth.sqrt(mass) * (1.0F - (float)this.tickCount / this.getMaxTicksExisted());
                         entity.motionX = entity.motionX + (this.posX - this.xo) * f;
                         entity.motionY = entity.motionY + (this.posY - this.yo) * f;
                         entity.motionZ = entity.motionZ + (this.posZ - this.zo) * f;
@@ -161,18 +161,18 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
          }
       }
 
-      if (this.ticksExisted >= this.getMaxTicksExisted()) {
+      if (this.tickCount >= this.getMaxTicksExisted()) {
          this.discard();
       }
    }
 
    public float getRadius(float partialTicks) {
-      float f = this.ticksExisted + partialTicks;
+      float f = this.tickCount + partialTicks;
       return Math.max(f / (4.0F + f * f / 20.0F) - 0.25F, 0.125F);
    }
 
    public float getOpacity(float partialTicks) {
-      float ticks = this.ticksExisted + partialTicks;
+      float ticks = this.tickCount + partialTicks;
       int max = this.getMaxTicksExisted();
       return 0.2F * (1.0F - ticks / max);
    }

@@ -48,9 +48,9 @@ public class EntityFireballArrow extends EntityTrickArrow {
                this.posX,
                this.posY,
                this.posZ,
-               (this.rand.nextFloat() - 0.5F) * spread,
-               (this.rand.nextFloat() - 0.5F) * spread,
-               (this.rand.nextFloat() - 0.5F) * spread
+               (this.random.nextFloat() - 0.5F) * spread,
+               (this.random.nextFloat() - 0.5F) * spread,
+               (this.random.nextFloat() - 0.5F) * spread
             );
       }
    }
@@ -96,12 +96,12 @@ public class EntityFireballArrow extends EntityTrickArrow {
             for (int i = 0; i < 100; i++) {
                SHParticleType.SHORT_FLAME
                   .spawn(
-                     v.x + (this.rand.nextFloat() - 0.5F) * spread,
-                     v.y + (this.rand.nextFloat() - 0.5F) * spread,
-                     v.z + (this.rand.nextFloat() - 0.5F) * spread,
-                     (this.rand.nextFloat() - 0.5F) * spread1,
-                     (this.rand.nextFloat() - 0.5F) * spread1,
-                     (this.rand.nextFloat() - 0.5F) * spread1
+                     v.x + (this.random.nextFloat() - 0.5F) * spread,
+                     v.y + (this.random.nextFloat() - 0.5F) * spread,
+                     v.z + (this.random.nextFloat() - 0.5F) * spread,
+                     (this.random.nextFloat() - 0.5F) * spread1,
+                     (this.random.nextFloat() - 0.5F) * spread1,
+                     (this.random.nextFloat() - 0.5F) * spread1
                   );
             }
 

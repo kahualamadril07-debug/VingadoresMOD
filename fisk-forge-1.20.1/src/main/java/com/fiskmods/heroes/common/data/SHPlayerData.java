@@ -98,7 +98,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
             this.needsInit = false;
          }
 
-         if (this.player.ticksExisted % 10 == 0) {
+         if (this.player.tickCount % 10 == 0) {
             boolean flag = false;
 
             for (HeroIteration iter1 : AchievementSH.VANITY_UNLOCKS.keySet()) {
@@ -112,7 +112,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
             }
          }
 
-         if (this.player.ticksExisted % 20 == 0) {
+         if (this.player.tickCount % 20 == 0) {
             FabricatorCriteria.location
                .trigger(
                   this.player,
@@ -125,7 +125,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
       if (this.rapidWebs > 0) {
          Equipment e = Equipment.get(this.player, this.wornSuit != null ? this.wornSuit.hero : null);
          if (e instanceof EquipmentRapidWebs) {
-            if (this.player.ticksExisted % 2 == 0) {
+            if (this.player.tickCount % 2 == 0) {
                ((EquipmentRapidWebs)e).shoot(this.player);
                this.rapidWebs--;
             }

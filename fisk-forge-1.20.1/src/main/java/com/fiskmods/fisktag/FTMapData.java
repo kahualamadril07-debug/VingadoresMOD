@@ -79,7 +79,7 @@ public class FTMapData extends WorldSavedData {
          ListTag list = nbt.getList("Maps", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            FTMap map = new FTMap(list.getCompoundTagAt(i));
+            FTMap map = new FTMap(list.getCompound(i));
             if (!StringUtil.isNullOrEmpty(map.identifier)) {
                this.maps.put(map.identifier, map);
             }
@@ -207,12 +207,12 @@ public class FTMapData extends WorldSavedData {
          if (!this.world.isClientSide && updateTracking && !FiskTag.DEVENV) {
             ChunkMap tracker = ((ServerLevel)this.world).getEntityTracker();
 
-            for (Player tracked : this.world.playerEntities) {
+            for (Player tracked : this.world.players()) {
                ChunkMap.TrackedEntity e = (ChunkMap.TrackedEntity)tracker.trackedEntityHashTable.lookup(tracked.getId());
                if (e != null) {
                   e.trackingDistanceThreshold = ASMHooks.getEntityTrackingRange(e.trackingDistanceThreshold, tracked, e.trackingDistanceThreshold);
 
-                  for (ServerPlayer player : this.world.playerEntities) {
+                  for (ServerPlayer player : this.world.players()) {
                      if (player != e.trackedEntity) {
                         e.updatePlayerEntity(player);
                      }
@@ -230,22 +230,22 @@ public class FTMapData extends WorldSavedData {
       return repo != null ? this.maps.get(repo.globalId) : null;
    }
 
-   public FTMap getRandomMap(Gamemode gamemode, Random rand) {
+   public FTMap getRandomMap(Gamemode gamemode, Random random) {
       synchronized (this.maps) {
          FiskTagConfig config = this.configRef.get();
          return config == null
-            ? (FTMap)Iterables.get(this.maps.values(), rand.nextInt(this.maps.size()))
+            ? (FTMap)Iterables.get(this.maps.values(), random.nextInt(this.maps.size()))
             : FiskMath.getWeighted(
-               rand, gamemode.isTeamBased() ? config.getMaps(this) : config.getMaps(this, t -> !t.getSpawns(SpawnTeam.NEUTRAL).isEmpty()), config::getMapWeight
+               random, gamemode.isTeamBased() ? config.getMaps(this) : config.getMaps(this, t -> !t.getSpawns(SpawnTeam.NEUTRAL).isEmpty()), config::getMapWeight
             );
       }
    }
 
-   public Gamemode getRandomGamemode(Random rand, int players) {
+   public Gamemode getRandomGamemode(Random random, int players) {
       FiskTagConfig config = this.configRef.get();
       return config == null
-         ? (Gamemode)Iterables.get(Gamemode.REGISTRY.values(), rand.nextInt(Gamemode.REGISTRY.size()))
-         : FiskMath.getWeighted(rand, Iterables.filter(config.getGamemodes(), t -> t.gamemode.getMinPlayerCount() <= players), t -> t.weight).gamemode;
+         ? (Gamemode)Iterables.get(Gamemode.REGISTRY.values(), random.nextInt(Gamemode.REGISTRY.size()))
+         : FiskMath.getWeighted(random, Iterables.filter(config.getGamemodes(), t -> t.gamemode.getMinPlayerCount() <= players), t -> t.weight).gamemode;
    }
 
    public Optional<FiskTagConfig> config() {

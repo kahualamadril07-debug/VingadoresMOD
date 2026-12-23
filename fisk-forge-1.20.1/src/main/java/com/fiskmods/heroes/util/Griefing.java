@@ -23,7 +23,7 @@ public interface Griefing {
          if ((flags & 1) != 0 && block == ModBlocks.iceLayer) {
             world.removeBlock(x, y, z);
          } else if ((flags & 2) != 0 && block == ModBlocks.frostedIce) {
-            block.tick(world, x, y, z, world.rand);
+            block.tick(world, x, y, z, world.random);
          } else if ((flags & 4) != 0 && block == Blocks.ice) {
             if (world.provider.isHellWorld) {
                world.removeBlock(x, y, z);

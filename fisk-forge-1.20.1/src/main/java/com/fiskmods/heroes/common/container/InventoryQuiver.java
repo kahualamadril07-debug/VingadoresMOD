@@ -27,13 +27,13 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
 
    @SideOnly(Side.CLIENT)
    @Override
-   public GuiContainer createGui(InventoryPlayer inventory) {
+   public GuiContainer createGui(Inventory inventory) {
       return new GuiQuiver(inventory, this);
    }
 
    public ItemStack getCurrentArrow() {
       int i = this.getFirstSlotID();
-      int k = Vars.SELECTED_ARROW.get(this.thePlayer);
+      int k = Vars.SELECTED_ARROW.get(this.player);
       if (this.stacks[k] != null) {
          i = k;
       }
@@ -47,7 +47,7 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
 
    public void consumeArrowItemStack() {
       int i = this.getFirstSlotID();
-      int k = Vars.SELECTED_ARROW.get(this.thePlayer);
+      int k = Vars.SELECTED_ARROW.get(this.player);
       if (this.stacks[k] != null) {
          i = k;
       }

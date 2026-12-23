@@ -40,7 +40,7 @@ public class BlockPizza extends Block implements EntityBlock {
          ((TileEntityPizza)tile).pizza = ItemPizza.get(stack);
       }
 
-      world.setBlockMetadataWithNotify(x, y, z, stack.getMetadata(), 2);
+      world.setBlockMetadataWithNotify(x, y, z, stack.getDamageValue(), 2);
    }
 
    public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {
@@ -84,11 +84,11 @@ public class BlockPizza extends Block implements EntityBlock {
       return world.getBlockState(x, y - 1, z).defaultBlockState().isSolid();
    }
 
-   public int quantityDropped(Random rand) {
+   public int quantityDropped(Random random) {
       return 0;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return null;
    }
 

@@ -67,7 +67,7 @@ public enum RenderItemBoStaff implements IItemRenderer {
          GL11.glScalef(scale, scale, scale);
       } else if (type == ItemRenderType.INVENTORY) {
          float scale = 1.8F;
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
          f = 0.0F;
          GL11.glRotatef(-45.0F, 0.0F, 1.0F, 0.0F);
          GL11.glRotatef(-40.0F, 1.0F, 0.0F, 0.0F);

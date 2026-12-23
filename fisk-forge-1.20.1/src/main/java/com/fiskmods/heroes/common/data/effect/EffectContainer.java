@@ -64,7 +64,7 @@ public class EffectContainer {
          List<EffectContainer> list = new ArrayList<>();
 
          for (int i = 0; i < tagList.size(); i++) {
-            EffectContainer c = readFromNBT(tagList.getCompoundTagAt(i));
+            EffectContainer c = readFromNBT(tagList.getCompound(i));
             if (c != null) {
                list.add(c);
             }

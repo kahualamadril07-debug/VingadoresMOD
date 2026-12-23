@@ -20,7 +20,7 @@ public class RenderFireBlast extends Render {
       GL11.glTranslatef((float)x, (float)y, (float)z);
       GL11.glRotatef(entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks - 90.0F, 0.0F, 1.0F, 0.0F);
       GL11.glRotatef(entity.xRotO + (entity.xRot - entity.xRotO) * partialTicks, 0.0F, 0.0F, 1.0F);
-      render(0.25F, entity.ticksExisted + partialTicks);
+      render(0.25F, entity.tickCount + partialTicks);
       GL11.glPopMatrix();
    }
 

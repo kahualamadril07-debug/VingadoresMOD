@@ -31,7 +31,7 @@ public class TileEntityBulletPress extends TileEntitySH {
                this.z + 0.5,
                SHSounds.BLOCK_BULLETPRESS_PRESS.toString(),
                0.5F,
-               this.level.rand.nextFloat() * 0.1F + 0.9F
+               this.level.random.nextFloat() * 0.1F + 0.9F
             );
          this.pressAmount = 1.0F;
          this.pressing = false;
@@ -55,7 +55,7 @@ public class TileEntityBulletPress extends TileEntitySH {
          } else {
             int[] rot = new int[]{0, 3, 2, 1};
             int dir = HorizontalDirectionalBlock.getDirection(this.getBlockMetadata());
-            Vec3 v = Vec3.createVectorHelper(0.0, 1.26F, -0.125);
+            Vec3 v = Vec3.create(0.0, 1.26F, -0.125);
             v = Vectors.yRot(v, (Math.PI / 2) * rot[dir]);
             String s = "blockcrack_" + Block.getIdFromBlock(Blocks.anvil) + "_0";
             float f = 0.4F;
@@ -67,9 +67,9 @@ public class TileEntityBulletPress extends TileEntitySH {
                      this.x + 0.5 + v.x,
                      this.y + v.y,
                      this.z + 0.5 + v.z,
-                     (this.level.rand.nextFloat() * 2.0F - 1.0F) * f,
+                     (this.level.random.nextFloat() * 2.0F - 1.0F) * f,
                      0.0,
-                     (this.level.rand.nextFloat() * 2.0F - 1.0F) * f
+                     (this.level.random.nextFloat() * 2.0F - 1.0F) * f
                   );
             }
          }

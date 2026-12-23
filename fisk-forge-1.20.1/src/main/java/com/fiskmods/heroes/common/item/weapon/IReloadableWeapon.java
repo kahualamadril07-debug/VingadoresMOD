@@ -29,15 +29,15 @@ public interface IReloadableWeapon {
    }
 
    static int getAmmo(ItemStack stack) {
-      return stack.hasTagCompound() ? stack.getTagCompound().getShort("Ammo") & 65535 : 0;
+      return stack.hasTag() ? stack.getTag().getShort("Ammo") & 65535 : 0;
    }
 
    static ItemStack setAmmo(ItemStack stack, int ammo) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putShort("Ammo", (short)ammo);
+      stack.getTag().putShort("Ammo", (short)ammo);
       return stack;
    }
 }

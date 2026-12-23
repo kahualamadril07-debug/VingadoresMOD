@@ -34,7 +34,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum ProjectileRenderHandler {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final ICamera camera = new Frustrum();
 
    ProjectileRenderHandler() {

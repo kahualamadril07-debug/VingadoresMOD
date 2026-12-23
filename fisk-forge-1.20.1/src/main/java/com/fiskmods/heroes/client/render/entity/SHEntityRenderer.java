@@ -24,8 +24,8 @@ public class SHEntityRenderer extends EntityRenderer {
    }
 
    public void updateCameraAndRender(float partialTicks) {
-      if (this.mc.thePlayer != null && !this.mc.thePlayer.isSleeping()) {
-         boolean flag = (Vars.WEB_RAPPEL_TIMER.get(this.mc.thePlayer) > 0.0F || WallCrawling.isInverted(this.mc.thePlayer))
+      if (this.mc.player != null && !this.mc.player.isSleeping()) {
+         boolean flag = (Vars.WEB_RAPPEL_TIMER.get(this.mc.player) > 0.0F || WallCrawling.isInverted(this.mc.player))
             && Display.isActive()
             && this.mc.inGameHasFocus
             && !this.mc.gameSettings.smoothCamera;
@@ -40,17 +40,17 @@ public class SHEntityRenderer extends EntityRenderer {
                b0 = -1;
             }
 
-            this.mc.thePlayer.setAngles(f3, f4 * b0);
+            this.mc.player.setAngles(f3, f4 * b0);
             this.mc.inGameHasFocus = false;
          }
 
-         this.mc.thePlayer.yOffset = (2.0F - PlayerPerspective.eyeHeight) * 1.62F;
+         this.mc.player.yOffset = (2.0F - PlayerPerspective.eyeHeight) * 1.62F;
          super.updateCameraAndRender(partialTicks);
          if (flag) {
             this.mc.inGameHasFocus = true;
          }
 
-         this.mc.thePlayer.yOffset = 1.62F;
+         this.mc.player.yOffset = 1.62F;
       } else {
          super.updateCameraAndRender(partialTicks);
       }
@@ -59,16 +59,16 @@ public class SHEntityRenderer extends EntityRenderer {
    public void getMouseOver(float partialTicks) {
       if (this.mc.renderViewEntity != null && this.mc.theWorld != null) {
          this.mc.pointedEntity = null;
-         double dist = SHHelper.getReachDistance(this.mc.thePlayer, this.mc.playerController.getBlockReachDistance());
+         double dist = SHHelper.getReachDistance(this.mc.player, this.mc.playerController.getBlockReachDistance());
          this.mc.objectMouseOver = this.mc.renderViewEntity.rayTrace(dist, partialTicks);
          double d1 = dist;
          Vec3 vec3 = this.mc.renderViewEntity.getPosition(partialTicks);
          if (this.mc.playerController.extendedReach()) {
-            dist = SHHelper.getReachDistance(this.mc.thePlayer, 6.0);
-            d1 = SHHelper.getReachDistance(this.mc.thePlayer, 6.0);
+            dist = SHHelper.getReachDistance(this.mc.player, 6.0);
+            d1 = SHHelper.getReachDistance(this.mc.player, 6.0);
          } else {
-            if (dist > SHHelper.getReachDistance(this.mc.thePlayer, 3.0)) {
-               d1 = SHHelper.getReachDistance(this.mc.thePlayer, 3.0);
+            if (dist > SHHelper.getReachDistance(this.mc.player, 3.0)) {
+               d1 = SHHelper.getReachDistance(this.mc.player, 3.0);
             }
 
             dist = d1;

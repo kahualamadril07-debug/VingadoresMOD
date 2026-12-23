@@ -46,10 +46,10 @@ public class NodeBranch extends Node {
       this.isHovering = this == tree.hovered();
 
       for (Node node : this.clipped) {
-         FabricatorData.NodeEntry e = node.entry.get(mc.thePlayer);
+         FabricatorData.NodeEntry e = node.entry.get(mc.player);
          if (!e.isUnlocked()) {
             unlocked = false;
-            if (!unlockable && e.canUnlock(mc.thePlayer)) {
+            if (!unlockable && e.canUnlock(mc.player)) {
                unlockable = true;
             }
          }

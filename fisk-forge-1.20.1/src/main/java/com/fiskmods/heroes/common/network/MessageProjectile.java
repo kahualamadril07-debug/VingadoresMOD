@@ -67,7 +67,7 @@ public class MessageProjectile {
       public void fromBytes(ByteBuf buf) {
          this.id = buf.readShort();
          this.shooter = buf.readInt();
-         this.origin = Vec3.createVectorHelper(buf.readDouble(), buf.readDouble(), buf.readDouble());
+         this.origin = Vec3.create(buf.readDouble(), buf.readDouble(), buf.readDouble());
          this.target = new ProjectileTarget(
             this.origin.addVector(buf.readFloat(), buf.readFloat(), buf.readFloat()), BlockPos.fromBytes(buf), buf.readByte()
          );
@@ -142,8 +142,8 @@ public class MessageProjectile {
 
       public void fromBytes(ByteBuf buf) {
          this.id = buf.readInt();
-         this.src = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
-         this.dst = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+         this.src = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
+         this.dst = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
       }
 
       public void toBytes(ByteBuf buf) {

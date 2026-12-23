@@ -41,20 +41,20 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
    }
 
    protected void defineSynchedData() {
-      this.dataWatcher.addObject(2, "");
+      this.entityData.addObject(2, "");
    }
 
    public String getCasterUUID() {
-      return this.dataWatcher.getWatchableObjectString(2);
+      return this.entityData.getWatchableObjectString(2);
    }
 
    public void setCasterUUID(String uuid) {
-      this.dataWatcher.updateObject(2, uuid);
+      this.entityData.updateObject(2, uuid);
    }
 
    public void setCaster(LivingEntity caster) {
       this.casterEntity = caster;
-      this.setCasterUUID(caster.getUniqueID().toString());
+      this.setCasterUUID(caster.getUUID().toString());
    }
 
    public LivingEntity getCaster() {
@@ -106,7 +106,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       }
 
       if (!(this.whipPull >= 1.0F) && caster != null) {
-         if (this.whipPull > 0.0F || caster.isSwingInProgress && this.ticksExisted > 10) {
+         if (this.whipPull > 0.0F || caster.isSwingInProgress && this.tickCount > 10) {
             this.whipPull += 0.25F;
          }
 
@@ -114,7 +114,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
             double d0 = caster.posX - this.posX;
             double d1 = caster.posY - this.posY;
             double d2 = caster.posZ - this.posZ;
-            double d3 = Mth.sqrt_double(d0 * d0 + d1 * d1 + d2 * d2);
+            double d3 = Mth.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
             hooked.motionX += d0 / d3 * 2.0;
             hooked.motionY += d1 / d3 / 2.0;
             hooked.motionZ += d2 / d3 * 2.0;
@@ -122,7 +122,7 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
 
          if (!this.level.isClientSide) {
             if (hooked != null) {
-               if (this.ticksExisted % this.whipDamage.getBurnFrequency() == 0) {
+               if (this.tickCount % this.whipDamage.getBurnFrequency() == 0) {
                   hooked.hurtResistantTime = 0;
                   this.whipDamage.burnProfile.apply(hooked, SHHelper.filterDuplicate(caster), ModDamageSources.ELDRITCH_WHIP, false);
                }

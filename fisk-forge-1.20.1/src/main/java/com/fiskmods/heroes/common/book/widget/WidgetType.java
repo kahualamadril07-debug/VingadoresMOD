@@ -35,17 +35,17 @@ public enum WidgetType {
                item.getSubItems(item, item.getCreativeTab(), list1);
 
                for (ItemStack stack1 : list1) {
-                  if (stack.getMetadata() == 32767) {
-                     if (!addedMetas.contains(stack1.getMetadata())) {
+                  if (stack.getDamageValue() == 32767) {
+                     if (!addedMetas.contains(stack1.getDamageValue())) {
                         list.add(stack1);
-                        addedMetas.add(stack1.getMetadata());
+                        addedMetas.add(stack1.getDamageValue());
                      }
-                  } else if (stack.getMetadata() == stack1.getMetadata()) {
+                  } else if (stack.getDamageValue() == stack1.getDamageValue()) {
                      list.add(stack1);
                   }
                }
             } else {
-               stack.setMetadata(Math.max(stack.getMetadata(), 0));
+               stack.setMetadata(Math.max(stack.getDamageValue(), 0));
                list.add(stack);
             }
          }
@@ -68,7 +68,7 @@ public enum WidgetType {
                   ItemStack output = recipe.getRecipeOutput();
                   if (output != null
                      && output.getItem() == stack.getItem()
-                     && (stack.getMetadata() == 32767 || output.getMetadata() == stack.getMetadata())) {
+                     && (stack.getDamageValue() == 32767 || output.getDamageValue() == stack.getDamageValue())) {
                      ItemStack[] stacks = new ItemStack[10];
                      if (recipe instanceof ShapedRecipes) {
                         ShapedRecipes shapedRecipe = (ShapedRecipes)recipe;
@@ -128,7 +128,7 @@ public enum WidgetType {
                   ItemStack output = recipe.getRecipeOutput();
                   if (output != null
                      && output.getItem() == stack.getItem()
-                     && (stack.getMetadata() == 32767 || output.getMetadata() == stack.getMetadata())) {
+                     && (stack.getDamageValue() == 32767 || output.getDamageValue() == stack.getDamageValue())) {
                      ItemStack[] stacks = new ItemStack[10];
                      recipe.putStacks(output, stacks);
                      stacks[9] = output;
@@ -158,8 +158,8 @@ public enum WidgetType {
       @Override
       public Dimension getSize(Widget widget) {
          return new Dimension(
-            Minecraft.getMinecraft().font.getStringWidth((String)widget.type.handleObject(widget, this)),
-            Minecraft.getMinecraft().font.FONT_HEIGHT
+            Minecraft.getInstance().font.getStringWidth((String)widget.type.handleObject(widget, this)),
+            Minecraft.getInstance().font.FONT_HEIGHT
          );
       }
 
@@ -187,7 +187,7 @@ public enum WidgetType {
       @Override
       public Point offset(Widget widget, WidgetType type) {
          return type == TEXT
-            ? new Point(Math.round(12.0F * widget.scale), Math.round(Minecraft.getMinecraft().font.FONT_HEIGHT / 2 * (widget.scale - 1.0F)))
+            ? new Point(Math.round(12.0F * widget.scale), Math.round(Minecraft.getInstance().font.FONT_HEIGHT / 2 * (widget.scale - 1.0F)))
             : WidgetType.OFFSET_ZERO;
       }
 

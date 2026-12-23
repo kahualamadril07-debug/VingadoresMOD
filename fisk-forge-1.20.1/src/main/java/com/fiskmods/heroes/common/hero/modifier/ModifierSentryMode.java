@@ -71,7 +71,7 @@ public class ModifierSentryMode extends Modifier {
                }
 
                sentry.updateWornSuit();
-               sentry.setOwner(entity.getUniqueID().toString());
+               sentry.setOwner(entity.getUUID().toString());
                Vars.FLYING.set(sentry, Vars.FLYING.get(entity) || !entity.onGround);
                entity.level.addFreshEntity(sentry);
                sentry.onSpawnWithEgg(null);

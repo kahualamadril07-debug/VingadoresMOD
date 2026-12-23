@@ -20,7 +20,7 @@ public class BlockStack {
 
    public static BlockStack fromItemStack(ItemStack stack) {
       return stack != null && stack.getItem() instanceof BlockItem
-         ? new BlockStack(Block.getBlockFromItem(stack.getItem()), stack.getMetadata())
+         ? new BlockStack(Block.getBlockFromItem(stack.getItem()), stack.getDamageValue())
          : null;
    }
 

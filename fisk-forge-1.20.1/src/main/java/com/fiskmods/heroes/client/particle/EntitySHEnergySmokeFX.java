@@ -12,8 +12,8 @@ public class EntitySHEnergySmokeFX extends EntityFX {
    public EntitySHEnergySmokeFX(Level world, double x, double y, double z, double red, double green, double blue) {
       super(world, x, y, z, 0.0, 0.0, 0.0);
       this.motionX = this.motionY = this.motionZ = 0.0;
-      this.particleScale = this.rand.nextFloat() * this.rand.nextFloat() * 1.0F + 1.0F;
-      this.particleMaxAge = (int)(16.0 / (this.rand.nextFloat() * 0.3 + 0.7)) + 2;
+      this.particleScale = this.random.nextFloat() * this.random.nextFloat() * 1.0F + 1.0F;
+      this.particleMaxAge = (int)(16.0 / (this.random.nextFloat() * 0.3 + 0.7)) + 2;
       this.particleRed = (float)red;
       this.particleGreen = (float)green;
       this.particleBlue = (float)blue;
@@ -43,7 +43,7 @@ public class EntitySHEnergySmokeFX extends EntityFX {
          this.discard();
       }
 
-      this.motionY = this.motionY + (0.014 - this.rand.nextFloat() * 0.02);
+      this.motionY = this.motionY + (0.014 - this.random.nextFloat() * 0.02);
       this.move(this.motionX, this.motionY, this.motionZ);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.9;

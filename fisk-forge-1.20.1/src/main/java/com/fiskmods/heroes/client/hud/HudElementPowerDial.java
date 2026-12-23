@@ -19,7 +19,7 @@ public class HudElementPowerDial extends HudElement {
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+         HeroIteration iter = HeroTracker.iter(this.mc.player);
          if (iter != null) {
             HeroPackLoader.loaded().ifPresent(() -> this.renderUnsafe(iter, width, height, mouseX, mouseY, partialTicks));
          }
@@ -41,8 +41,8 @@ public class HudElementPowerDial extends HudElement {
             float[] r = new float[]{15.0F, 30.0F};
             this.setupAlpha();
             GL11.glDisable(3553);
-            SHRenderHelper.setGlColor(hud.getColor(this.mc.thePlayer, iter, SHRenderHelper.RED), alpha * 0.7F);
-            hud.target = hud.getData(this.mc.thePlayer);
+            SHRenderHelper.setGlColor(hud.getColor(this.mc.player, iter, SHRenderHelper.RED), alpha * 0.7F);
+            hud.target = hud.getData(this.mc.player);
 
             for (int i = 0; i < 2; i++) {
                GL11.glBegin(7);

@@ -13,15 +13,15 @@ import net.minecraft.client.resources.language.I18n;
 public enum StatStringFormatAllArrows implements IStatStringFormat {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    StatStringFormatAllArrows() {
    }
 
    public String formatString(String s) {
-      if (this.mc.thePlayer != null) {
-         int amount = DataManager.getArrowsCollected(this.mc.thePlayer);
-         int total = SHPlayerData.getData(this.mc.thePlayer).arrowCollection.values().stream().reduce(0, Integer::sum);
+      if (this.mc.player != null) {
+         int amount = DataManager.getArrowsCollected(this.mc.player);
+         int total = SHPlayerData.getData(this.mc.player).arrowCollection.values().stream().reduce(0, Integer::sum);
          int progress = Mth.floor((float)total / (DataManager.serverArrows * 32) * 100.0F);
          s = s
             + "\n\n"

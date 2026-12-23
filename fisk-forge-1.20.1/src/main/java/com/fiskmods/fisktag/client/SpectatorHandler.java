@@ -11,17 +11,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public class SpectatorHandler {
-   private static Vec3 motion = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-   private static Vec3 offset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-   private static Vec3 prevOffset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+   private static Vec3 motion = Vec3.create(0.0, 0.0, 0.0);
+   private static Vec3 offset = Vec3.create(0.0, 0.0, 0.0);
+   private static Vec3 prevOffset = Vec3.create(0.0, 0.0, 0.0);
 
    public SpectatorHandler() {
    }
 
    public static void reset() {
-      motion = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-      offset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-      prevOffset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      motion = Vec3.create(0.0, 0.0, 0.0);
+      offset = Vec3.create(0.0, 0.0, 0.0);
+      prevOffset = Vec3.create(0.0, 0.0, 0.0);
    }
 
    public static boolean isSpectating(Player player) {
@@ -31,7 +31,7 @@ public class SpectatorHandler {
    public static void applyTransformation(Entity entity, boolean negate) {
       Vec3 v = Vectors.interpolate(offset, prevOffset, ClientRenderHandler.renderTick);
       if (negate) {
-         v = Vec3.createVectorHelper(-v.x, -v.y, -v.z);
+         v = Vec3.create(-v.x, -v.y, -v.z);
       }
 
       entity.posX = entity.posX + v.x;
@@ -47,7 +47,7 @@ public class SpectatorHandler {
 
    public static void update(Minecraft mc) {
       prevOffset = Vectors.copy(offset);
-      Vec3 impulse = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      Vec3 impulse = Vec3.create(0.0, 0.0, 0.0);
       float speed = mc.gameSettings.keyBindSprint.getIsKeyPressed() ? 0.8F : 0.4F;
       if (mc.gameSettings.keyBindLeft.getIsKeyPressed()) {
          impulse.x++;
@@ -65,8 +65,8 @@ public class SpectatorHandler {
          impulse.z--;
       }
 
-      impulse.xRot(-SHRenderHelper.interpolate(mc.thePlayer.xRot, mc.thePlayer.xRotO) * (float) Math.PI / 180.0F);
-      impulse.yRot(-SHRenderHelper.interpolate(mc.thePlayer.yRot, mc.thePlayer.yRotO) * (float) Math.PI / 180.0F);
+      impulse.xRot(-SHRenderHelper.interpolate(mc.player.xRot, mc.player.xRotO) * (float) Math.PI / 180.0F);
+      impulse.yRot(-SHRenderHelper.interpolate(mc.player.yRot, mc.player.yRotO) * (float) Math.PI / 180.0F);
       if (mc.gameSettings.keyBindJump.getIsKeyPressed()) {
          impulse.y++;
       }

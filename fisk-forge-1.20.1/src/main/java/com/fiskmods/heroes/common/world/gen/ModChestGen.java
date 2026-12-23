@@ -31,7 +31,7 @@ public class ModChestGen {
 
       for (ItemStack stack : PizzaRecipes.INSTANCE.getIngredients().keySet()) {
          stack = stack.copy();
-         if (stack.getMetadata() == 32767) {
+         if (stack.getDamageValue() == 32767) {
             stack.setMetadata(0);
          }
 

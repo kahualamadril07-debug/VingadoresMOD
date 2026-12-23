@@ -30,7 +30,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
    private int posZ;
    public int iterationId = -1;
 
-   public ContainerSuitIterator(InventoryPlayer inventory, Level world, int x, int y, int z) {
+   public ContainerSuitIterator(Inventory inventory, Level world, int x, int y, int z) {
       super(world);
       this.posX = x;
       this.posY = y;

@@ -24,7 +24,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
 
       @Override
       public void draw(FiskTagMatch match, ScoreTeam team, int score, int color, boolean rightToLeft) {
-         Minecraft mc = Minecraft.getMinecraft();
+         Minecraft mc = Minecraft.getInstance();
          StringBuilder s = new StringBuilder();
          int prog = Mth.floor(score / 3600.0F * 6.0F);
 
@@ -65,7 +65,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         return Minecraft.getMinecraft().font.getStringWidth(EnumChatFormatting.BOLD + s.toString());
+         return Minecraft.getInstance().font.getStringWidth(EnumChatFormatting.BOLD + s.toString());
       }
    };
 

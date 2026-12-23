@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 
 public class BlockTutridiumStone extends BlockSH {
-   private Random rand = new Random();
+   private Random random = new Random();
 
    public BlockTutridiumStone() {
       super(Material.rock);
@@ -20,11 +20,11 @@ public class BlockTutridiumStone extends BlockSH {
       return true;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
-      return rand.nextInt(20) <= fortune ? ModItems.tutridiumGem : Blocks.stone.getCloneItemStack(metadata, rand, fortune);
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
+      return random.nextInt(20) <= fortune ? ModItems.tutridiumGem : Blocks.stone.getCloneItemStack(metadata, random, fortune);
    }
 
    public int getExpDrop(BlockGetter world, int metadata, int fortune) {
-      return this.rand.nextInt(3) > 0 ? 1 : 0;
+      return this.random.nextInt(3) > 0 ? 1 : 0;
    }
 }

@@ -55,11 +55,11 @@ public class HudElementAbility extends HudElement {
          return true;
       }
 
-      if (!FTHelper.isPlaying(this.mc.thePlayer)) {
+      if (!FTHelper.isPlaying(this.mc.player)) {
          return true;
       }
 
-      ScoreTeam.TeamOptional team = ScoreTeam.optional(this.mc.thePlayer);
+      ScoreTeam.TeamOptional team = ScoreTeam.optional(this.mc.player);
       int w = 28;
       int x = width - 42;
       int y = height - 70;
@@ -121,7 +121,7 @@ public class HudElementAbility extends HudElement {
       }
 
       if (ability.cooldownData != null) {
-         float cooldown = ability.cooldownData.apply(this.mc.thePlayer, this.hero);
+         float cooldown = ability.cooldownData.apply(this.mc.player, this.hero);
          if (cooldown > 0.0F) {
             float w = 28.800001F * f;
             float h = 33.255375F * f;
@@ -195,15 +195,15 @@ public class HudElementAbility extends HudElement {
    public void tick() {
       if (!this.mc.isGamePaused()) {
          this.prevHero = this.hero;
-         this.hero = HeroTracker.get(this.mc.thePlayer);
+         this.hero = HeroTracker.get(this.mc.player);
          if (this.hero == this.prevHero) {
             if (this.hero != null) {
-               this.abilities.forEach(t -> t.update(this.mc.thePlayer, this.hero));
+               this.abilities.forEach(t -> t.update(this.mc.player, this.hero));
             }
          } else {
             this.allAbilities.clear();
             if (this.hero != null) {
-               this.hero.getFuncElement(this.mc.thePlayer, "fisktag:getAbilities").ifPresent(e -> {
+               this.hero.getFuncElement(this.mc.player, "fisktag:getAbilities").ifPresent(e -> {
                   if (e.isJsonObject()) {
                      JsonObject obj = e.getAsJsonObject();
                      JsonElement element = obj.get("abilities");
@@ -225,7 +225,7 @@ public class HudElementAbility extends HudElement {
             this.abilities.clear();
 
             for (HudElementAbility.Ability ability : this.allAbilities) {
-               if (ability.input.isVisible(this.mc.thePlayer, this.hero)) {
+               if (ability.input.isVisible(this.mc.player, this.hero)) {
                   this.abilities.add(ability);
                }
             }

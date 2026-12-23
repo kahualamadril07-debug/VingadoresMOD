@@ -11,7 +11,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public class ExperienceBarRenderer {
    public static final ResourceLocation ICONS = new ResourceLocation("fisktag", "textures/gui/tutorial.png");
    public static final int BAR_WIDTH = 182;
-   private static final Minecraft mc = Minecraft.getMinecraft();
+   private static final Minecraft mc = Minecraft.getInstance();
 
    public ExperienceBarRenderer() {
    }

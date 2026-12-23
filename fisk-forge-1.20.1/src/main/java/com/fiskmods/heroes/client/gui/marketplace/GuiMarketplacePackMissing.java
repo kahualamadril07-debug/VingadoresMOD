@@ -92,11 +92,11 @@ public class GuiMarketplacePackMissing extends GuiScreen {
          File dir = LocalMarketplace.setupDirectory(packDir);
          if (dir != null) {
             String domain = this.exceptions.get(0).domain;
-            Consumer<MarketplaceException> error = e -> Minecraft.getMinecraft().displayGuiScreen(new GuiMarketplaceError(this.parent, e));
+            Consumer<MarketplaceException> error = e -> Minecraft.getInstance().displayGuiScreen(new GuiMarketplaceError(this.parent, e));
             this.loading = LocalMarketplace.init(dir, t -> {
                MarketplaceInstallation installation = t.getInstallation(domain);
                if (installation != null) {
-                  MarketplaceHandler.InstallationResult result = this.getChecked(t.uninstall(this.mc.thePlayer, domain));
+                  MarketplaceHandler.InstallationResult result = this.getChecked(t.uninstall(this.mc.player, domain));
                   if (result == MarketplaceHandler.InstallationResult.SUCCESS) {
                      try {
                         t.save();

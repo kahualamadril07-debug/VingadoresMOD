@@ -52,7 +52,7 @@ public enum EffectTentacles implements Effect {
                yaw = SHRenderHelper.interpolate(anchor.yRot, anchor.yRotO);
             }
 
-            if (anchor.ticksExisted == 0) {
+            if (anchor.tickCount == 0) {
                anchor.lastTickPosX = anchor.posX;
                anchor.lastTickPosY = anchor.posY;
                anchor.lastTickPosZ = anchor.posZ;
@@ -83,11 +83,11 @@ public enum EffectTentacles implements Effect {
                      Point3f p = tentacle.getOffset(isFirstPerson);
                      Vec3 src;
                      if (isFirstPerson) {
-                        src = Vec3.createVectorHelper(p.x * scale, p.y * scale - 0.2F, p.z * scale - 0.2F);
+                        src = Vec3.create(p.x * scale, p.y * scale - 0.2F, p.z * scale - 0.2F);
                      } else {
                         BodyPart part = HolderAccess.getPart(prop.anchor);
                         if (part == null && tentacle.getAnchor() == null) {
-                           src = Vec3.createVectorHelper(p.x * scale, p.y * scale, p.z * scale);
+                           src = Vec3.create(p.x * scale, p.y * scale, p.z * scale);
                         } else {
                            part = tentacle.getAnchor() == null ? part : tentacle.getAnchor();
                            p = new Point3f(-p.x, p.y, p.z);
@@ -99,7 +99,7 @@ public enum EffectTentacles implements Effect {
                            p.scale(scale);
                            m.transform(p);
                            m.pop();
-                           src = Vec3.createVectorHelper(p.x, p.y, p.z);
+                           src = Vec3.create(p.x, p.y, p.z);
                         }
 
                         if (anchor.isShiftKeyDown() && !FiskHeroes.proxy.isClientPlayer(anchor)) {
@@ -112,7 +112,7 @@ public enum EffectTentacles implements Effect {
                      Vec3 dst = Vectors.getPosition(entity, partialTicks);
                      float anchorTimer = 0.0F;
                      if (entity.hookedEntity != null) {
-                        Vec3 var39 = Vec3.createVectorHelper(
+                        Vec3 var39 = Vec3.create(
                            0.0, 0.0, -(Math.min(entity.hookedEntity.width, entity.hookedEntity.height) + entity.width) / 2.0F
                         );
                         var39.xRot(-((float)Math.toRadians(anchor.xRot)));
@@ -128,7 +128,7 @@ public enum EffectTentacles implements Effect {
                      }
 
                      double dist = src.distanceTo(dst);
-                     Vec3 mid = Vec3.createVectorHelper(
+                     Vec3 mid = Vec3.create(
                         tentacle.getDirection().x * scale,
                         tentacle.getDirection().y * scale,
                         tentacle.getDirection().z * scale

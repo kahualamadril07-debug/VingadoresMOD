@@ -29,25 +29,25 @@ public class HudElementTreadmill extends HudElement {
 
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      if (type == ElementType.BOSSHEALTH && SpeedsterHelper.isOnTreadmill(this.mc.thePlayer)) {
+      if (type == ElementType.BOSSHEALTH && SpeedsterHelper.isOnTreadmill(this.mc.player)) {
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          GL11.glEnable(3042);
          this.mc.getTextureManager().bindTexture(ICONS);
          int x = width / 2;
          int y = 10;
-         int cap = DataManager.speedXpBarCap(this.mc.thePlayer);
+         int cap = DataManager.speedXpBarCap(this.mc.player);
          int left = x - 91;
          if (cap > 0) {
             short barWidth = 182;
-            int filled = (int)(Vars.SPEED_EXPERIENCE_BAR.get(this.mc.thePlayer) * (barWidth + 1));
+            int filled = (int)(Vars.SPEED_EXPERIENCE_BAR.get(this.mc.player) * (barWidth + 1));
             this.drawTexturedModalRect(left, y, 0, 9, barWidth, 5);
             if (filled > 0) {
                this.drawTexturedModalRect(left, y, 0, 14, filled, 5);
             }
          }
 
-         if (Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer) > 0) {
-            String s = Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer) + "";
+         if (Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.player) > 0) {
+            String s = Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.player) + "";
             int x1 = x - (this.mc.font.getStringWidth(s) + 8) / 2;
             int y1 = y - 1;
             this.mc.font.drawString(s, x1 + 1, y1, 0);
@@ -84,7 +84,7 @@ public class HudElementTreadmill extends HudElement {
 
          String s = I18n.format(
             "gui.treadmill.streak",
-            new Object[]{this.successCount, 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))}
+            new Object[]{this.successCount, 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.player).byteValue()))}
          );
          int x1 = x + 50;
          int y1 = y + 11;
@@ -105,8 +105,8 @@ public class HudElementTreadmill extends HudElement {
             this.nextKey = this.mc.gameSettings.keyBindLeft;
          }
 
-         if (SpeedsterHelper.isOnTreadmill(this.mc.thePlayer)) {
-            float increment = 0.15F * (1.0F + Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue() / 20.0F);
+         if (SpeedsterHelper.isOnTreadmill(this.mc.player)) {
+            float increment = 0.15F * (1.0F + Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.player).byteValue() / 20.0F);
             float prevTimer = this.timer;
             if (this.increase) {
                if (this.timer < 1.0F) {
@@ -134,13 +134,13 @@ public class HudElementTreadmill extends HudElement {
 
             boolean flag = this.successCount == 0;
             if (this.timer == 0.0F
-               && this.successCount >= 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.thePlayer).byteValue()))) {
+               && this.successCount >= 2 + (int)(2.0F * Mth.sqrt(Vars.SPEED_EXPERIENCE_LEVEL.get(this.mc.player).byteValue()))) {
                this.successCount = 0;
-               DataManager.addSpeedExperience(this.mc.thePlayer, 1);
+               DataManager.addSpeedExperience(this.mc.player, 1);
             }
 
-            if (this.timer == 0.0F && flag && !Vars.TREADMILL_DECREASING.get(this.mc.thePlayer)) {
-               Vars.TREADMILL_DECREASING.set(this.mc.thePlayer, flag).sync();
+            if (this.timer == 0.0F && flag && !Vars.TREADMILL_DECREASING.get(this.mc.player)) {
+               Vars.TREADMILL_DECREASING.set(this.mc.player, flag).sync();
             }
          }
       }
@@ -148,7 +148,7 @@ public class HudElementTreadmill extends HudElement {
 
    @Override
    public void keyPress() {
-      if (SpeedsterHelper.isOnTreadmill(this.mc.thePlayer)) {
+      if (SpeedsterHelper.isOnTreadmill(this.mc.player)) {
          if (this.mc.gameSettings.keyBindLeft.getIsKeyPressed()) {
             if (!this.keyLeftPressed) {
                this.keyLeftPressed = true;
@@ -174,7 +174,7 @@ public class HudElementTreadmill extends HudElement {
          this.successCount++;
          this.nextKey = key == this.mc.gameSettings.keyBindLeft ? this.mc.gameSettings.keyBindRight : this.mc.gameSettings.keyBindLeft;
          this.success = true;
-         Vars.TREADMILL_DECREASING.set(this.mc.thePlayer, false).sync();
+         Vars.TREADMILL_DECREASING.set(this.mc.player, false).sync();
       } else {
          this.successCount = 0;
          this.nextKey = this.mc.gameSettings.keyBindLeft;

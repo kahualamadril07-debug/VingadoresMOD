@@ -42,7 +42,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
    public static int renderingPart;
    public static int renderingMetadata;
    public static boolean renderingInside;
-   private final Random rand = new Random();
+   private final Random random = new Random();
    private final boolean isBurning;
    private IIcon topIcon;
    private IIcon frontIcon;
@@ -232,14 +232,14 @@ public class BlockPizzaOven extends BaseEntityBlock {
    }
 
    @SideOnly(Side.CLIENT)
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random random) {
       if (this.isBurning) {
          int l = world.getBlockMetadata(x, y, z);
          float f = x + 0.5F;
-         float f1 = y + (5.0F + rand.nextFloat() * 2.0F) / 16.0F;
+         float f1 = y + (5.0F + random.nextFloat() * 2.0F) / 16.0F;
          float f2 = z + 0.5F;
-         float f3 = rand.nextFloat() * 0.6F - 0.3F;
-         float f4 = rand.nextFloat() * 0.6F - 0.3F;
+         float f3 = random.nextFloat() * 0.6F - 0.3F;
+         float f4 = random.nextFloat() * 0.6F - 0.3F;
          world.spawnParticle("smoke", f + f3, f1, f2 + f4, 0.0, 0.0, 0.0);
          world.spawnParticle("flame", f + f3, f1, f2 + f4, 0.0, 0.0, 0.0);
 
@@ -249,8 +249,8 @@ public class BlockPizzaOven extends BaseEntityBlock {
          }
 
          if (!world.getBlockState(x, y + 1, z).canOcclude() && world.getBlockState(x, y, z) != Blocks.brick_block) {
-            f3 = (rand.nextFloat() - 0.5F) * 0.4F;
-            f4 = (rand.nextFloat() - 0.5F) * 0.4F;
+            f3 = (random.nextFloat() - 0.5F) * 0.4F;
+            f4 = (random.nextFloat() - 0.5F) * 0.4F;
             world.spawnParticle("largesmoke", f + f3, y + 1, f2 + f4, 0.0, 0.0, 0.0);
          }
       }
@@ -266,7 +266,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
       return null;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Item.getItemFromBlock(ModBlocks.pizzaOven);
    }
 

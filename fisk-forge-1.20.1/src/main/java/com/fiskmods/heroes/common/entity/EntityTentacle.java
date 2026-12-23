@@ -63,7 +63,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    private float climbTolerance;
    private int maxStrikeCharge;
    private boolean breakGlass;
-   public Vec3 anchorDir = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+   public Vec3 anchorDir = Vec3.create(0.0, 0.0, 0.0);
    private Vec3 anchorPoint;
    private int anchorCooldown;
    private int anchorX;
@@ -209,11 +209,11 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.zo = this.lastTickPosZ = this.posZ;
       super.tick();
       if ((this.getJabbing() & 3) == 2) {
-         Vec3 src = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-         Vec3 dst = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+         Vec3 src = Vec3.create(this.posX, this.posY, this.posZ);
+         Vec3 dst = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          MovingObjectPosition mop = this.level.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst), false, false, false);
          if (mop != null) {
-            dst = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
+            dst = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
          if (!this.level.isClientSide) {
@@ -251,7 +251,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       this.posX = this.posX + this.motionX;
       this.posY = this.posY + this.motionY;
       this.posZ = this.posZ + this.motionZ;
-      float f1 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+      float f1 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
       this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
       this.xRot = (float)(Math.atan2(this.motionY, f1) * 180.0 / Math.PI);
 
@@ -393,7 +393,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          } else if (jab > 0) {
             this.anchorCooldown = 15;
             if (this.hookedEntity != null) {
-               v = Vec3.createVectorHelper(0.0, 0.0, -(Math.min(this.hookedEntity.width, this.hookedEntity.height) + this.width) / 2.0F);
+               v = Vec3.create(0.0, 0.0, -(Math.min(this.hookedEntity.width, this.hookedEntity.height) + this.width) / 2.0F);
                v.xRot(-((float)Math.toRadians(caster.xRot)));
                v.yRot(-((float)Math.toRadians(caster.yRot)));
                v = v.addVector(
@@ -532,7 +532,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    protected void defineSynchedData() {
-      this.dataWatcher.addObject(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    public void startJab(int type) {
@@ -593,12 +593,12 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       }
 
       i = i & 3 | i & 12;
-      this.dataWatcher.updateObject(2, (byte)i);
+      this.entityData.updateObject(2, (byte)i);
       return i;
    }
 
    public int getJabbing() {
-      return this.dataWatcher.getWatchableObjectByte(2);
+      return this.entityData.getWatchableObjectByte(2);
    }
 
    public boolean isGrabbing() {
@@ -657,7 +657,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    public MovingObjectPosition findAnchorPoint(Vec3 src, float radius) {
       List<MovingObjectPosition> list = this.collect(src, radius);
       if (!list.isEmpty()) {
-         Vec3 p = Vec3.createVectorHelper(this.zones[0] * radius, this.zones[1] * radius, this.zones[2] * radius);
+         Vec3 p = Vec3.create(this.zones[0] * radius, this.zones[1] * radius, this.zones[2] * radius);
          p.yRot(-this.getCaster().yRot * (float) Math.PI / 180.0F);
          p.x = p.x + src.x;
          p.y = p.y + src.y;
@@ -665,7 +665,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          list.sort(Comparator.comparingDouble(t -> t.hitVec.distanceToSqr(p)));
          return list.get(
             Mth.floor(
-               this.rand.nextInt(list.size()) * this.rand.nextFloat() * this.rand.nextFloat() * this.rand.nextFloat()
+               this.random.nextInt(list.size()) * this.random.nextFloat() * this.random.nextFloat() * this.random.nextFloat()
             )
          );
       } else {
@@ -685,7 +685,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             for (int k = -r; k <= r; k++) {
                if (!this.level.isEmptyBlock(x + i, y + j, z + k)) {
                   MovingObjectPosition mop = this.level
-                     .rayTraceBlocks(Vectors.copy(src), Vec3.createVectorHelper(x + i + 0.5, y + j + 0.5, z + k + 0.5), false, true, false);
+                     .rayTraceBlocks(Vectors.copy(src), Vec3.create(x + i + 0.5, y + j + 0.5, z + k + 0.5), false, true, false);
                   if (mop != null && mop.hitVec != null) {
                      list.add(mop);
                   }
@@ -706,7 +706,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 
    public void readAdditionalSaveData(CompoundTag nbt) {
       this.index = nbt.getByte("Index") & 255;
-      this.idleOffset = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      this.idleOffset = Vec3.create(0.0, 0.0, 0.0);
       this.zones = new int[]{0, 0, 0};
       this.setJabbing(nbt.getByte("Jabbing") & 255);
       if (nbt.contains("ModifierEntry", 10) && (this.modifierEntry = ModifierEntry.readFromNBT(nbt.getCompound("ModifierEntry"))) != null) {
@@ -732,7 +732,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 
       if (nbt.contains("AnchorPoint", 10)) {
          CompoundTag compound = nbt.getCompound("AnchorPoint");
-         this.anchorPoint = Vec3.createVectorHelper(compound.getDouble("x"), compound.getDouble("y"), compound.getDouble("z"));
+         this.anchorPoint = Vec3.create(compound.getDouble("x"), compound.getDouble("y"), compound.getDouble("z"));
          this.anchorSide = compound.getByte("side");
          this.anchorX = compound.getInt("blockX");
          this.anchorY = compound.getInt("blockY");
@@ -817,7 +817,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          this.modifierEntry = ModifierEntry.fromBytes(buf);
       }
 
-      this.idleOffset = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+      this.idleOffset = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
       this.index = buf.readByte() & 255;
       this.reachRange = buf.readFloat();
       this.climbRange = buf.readFloat();
@@ -840,7 +840,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    public void readSyncData(ByteBuf buf) {
       this.hook(this.level.getEntityByID(buf.readInt()));
       if (buf.readBoolean()) {
-         this.anchorPoint = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+         this.anchorPoint = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
          this.anchorSide = buf.readByte();
          this.anchorSet = this.anchorPoint != null;
       }

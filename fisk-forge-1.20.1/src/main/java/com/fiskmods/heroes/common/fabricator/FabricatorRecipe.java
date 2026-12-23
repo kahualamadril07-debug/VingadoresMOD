@@ -82,14 +82,14 @@ public class FabricatorRecipe {
       }
 
       public RecipeStack(ItemStack stack) {
-         this(stack.getItem(), stack.getMetadata(), stack.getTagCompound());
+         this(stack.getItem(), stack.getDamageValue(), stack.getTag());
       }
 
       public boolean matches(ItemStack stack) {
          return stack != null
             && stack.getItem() == this.item
-            && (this.metadata < 0 || stack.getMaxDurability() > 0 || stack.getMetadata() == this.metadata)
-            && this.tagPredicate.test(stack.getTagCompound());
+            && (this.metadata < 0 || stack.getMaxDurability() > 0 || stack.getDamageValue() == this.metadata)
+            && this.tagPredicate.test(stack.getTag());
       }
 
       public boolean isWildcard() {
@@ -98,7 +98,7 @@ public class FabricatorRecipe {
 
       public ItemStack createStack(int stackSize) {
          ItemStack stack = new ItemStack(this.item, stackSize, this.metadata < 0 ? 0 : this.metadata);
-         stack.setTagCompound(this.tag);
+         stack.setTag(this.tag);
          return stack;
       }
 

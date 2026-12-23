@@ -67,7 +67,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 
 public class ASMHooksClient {
    private static final Pattern POTION_PATTERN = Pattern.compile("^mobSpell(?:|Ambient)_(\\d*\\.\\d+|\\d+)$");
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
    private static boolean intangible;
    private static boolean shadowform;
    private static int swingProgressInt;
@@ -85,7 +85,7 @@ public class ASMHooksClient {
 
    public static void onClientTick() {
       prevSwingProgress = swingProgress;
-      float f = SHReflection.getArmSwingAnimationEnd(MC.thePlayer);
+      float f = SHReflection.getArmSwingAnimationEnd(MC.player);
       if (isSwingInProgress) {
          swingProgressInt++;
          if (swingProgressInt >= f) {
@@ -97,25 +97,25 @@ public class ASMHooksClient {
       }
 
       swingProgress = swingProgressInt / f;
-      invertMouseKeys = MC.theWorld != null && FTHelper.hasNewWeaponControls(MC.thePlayer);
+      invertMouseKeys = MC.theWorld != null && FTHelper.hasNewWeaponControls(MC.player);
       if (MC.theWorld != null) {
-         rightClickDelay = FiskTagWeapon.get(MC.thePlayer.getMainHandItem()).map(t -> t.cooldown == 5 ? 3 : (t.cooldown < 4 ? 0 : -1)).orElse(-1);
+         rightClickDelay = FiskTagWeapon.get(MC.player.getMainHandItem()).map(t -> t.cooldown == 5 ? 3 : (t.cooldown < 4 ? 0 : -1)).orElse(-1);
       } else {
          rightClickDelay = -1;
       }
    }
 
    public static void onRenderTick() {
-      intangible = Vars.INTANGIBLE.get(MC.thePlayer);
-      shadowform = Vars.SHADOWFORM.get(MC.thePlayer);
-      HeroIteration iter = HeroTracker.iter(MC.thePlayer);
+      intangible = Vars.INTANGIBLE.get(MC.player);
+      shadowform = Vars.SHADOWFORM.get(MC.player);
+      HeroIteration iter = HeroTracker.iter(MC.player);
       if (iter != null) {
-         HeroRenderer renderer = HeroRenderer.get(iter, MC.thePlayer);
-         nightVision = renderer.getProp(RenderPropNightVision.class, MC.thePlayer);
+         HeroRenderer renderer = HeroRenderer.get(iter, MC.player);
+         nightVision = renderer.getProp(RenderPropNightVision.class, MC.player);
          if (nightVision != null
             && (
                nightVision.firstPersonOnly && MC.gameSettings.thirdPersonView != 0
-                  || nightVision.underwaterOnly && !MC.thePlayer.isInsideOfMaterial(Material.water)
+                  || nightVision.underwaterOnly && !MC.player.isInsideOfMaterial(Material.water)
             )) {
             nightVision = null;
          }
@@ -154,7 +154,7 @@ public class ASMHooksClient {
    }
 
    public static void applyPlayerRenderTranslation(RenderPlayer render, AbstractClientPlayer player, double x, double y, double z) {
-      boolean isClientPlayer = player == MC.thePlayer;
+      boolean isClientPlayer = player == MC.player;
       float scale = Vars.SCALE.interpolate(player);
       if (isClientPlayer) {
          GL11.glTranslatef(0.0F, 1.62F * (scale - 1.0F), 0.0F);
@@ -183,10 +183,10 @@ public class ASMHooksClient {
 
    public static void updatePlayerMovementInput(LocalPlayer player) {
       if (SpectatorHandler.isSpectating(player)) {
-         player.movementInput.moveStrafe = 0.0F;
-         player.movementInput.zza = 0.0F;
-         player.movementInput.jump = false;
-         player.movementInput.sneak = false;
+         player.input.moveStrafe = 0.0F;
+         player.input.zza = 0.0F;
+         player.input.jump = false;
+         player.input.sneak = false;
       }
 
       if (player.isUsingItem() && !player.isRiding()) {
@@ -195,11 +195,11 @@ public class ASMHooksClient {
             float slow = ((ActivationSlowed)weapon.activation).getMoveSlowdown();
             if (slow < 1.0F) {
                float f = 0.2F / (1.0F - slow);
-               player.movementInput.moveStrafe /= f;
-               player.movementInput.zza /= f;
+               player.input.moveStrafe /= f;
+               player.input.zza /= f;
             } else {
-               player.movementInput.moveStrafe = 0.0F;
-               player.movementInput.zza = 0.0F;
+               player.input.moveStrafe = 0.0F;
+               player.input.zza = 0.0F;
             }
          }
       }
@@ -216,7 +216,7 @@ public class ASMHooksClient {
 
    public static boolean hasStepParticles(Block block) {
       return block != FTBlocks.barrier
-         || MC.thePlayer.getMainHandItem() != null && MC.thePlayer.getMainHandItem().getItem() == Item.getItemFromBlock(FTBlocks.barrier);
+         || MC.player.getMainHandItem() != null && MC.player.getMainHandItem().getItem() == Item.getItemFromBlock(FTBlocks.barrier);
    }
 
    public static boolean skipRendering(boolean result, Block block, BlockGetter world, int x, int y, int z, int side) {
@@ -243,15 +243,15 @@ public class ASMHooksClient {
             for (GuiButton b : SHReflection.buttonListField.get(gui)) {
                if (b.isMouseOver() && b instanceof GuiSuitFilterButton) {
                   CreativeTabFiskHeroes.filter = HeroPackLoader.INSTANCE.getPackFilter().cycle(Mth.clamp(scroll, -1, 1));
-                  Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.0F));
-                  Minecraft.getMinecraft().displayGuiScreen(gui);
+                  Minecraft.getInstance().getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.0F));
+                  Minecraft.getInstance().displayGuiScreen(gui);
                   return 0;
                }
             }
          }
 
          Slot slot = SHReflection.slotField.get(gui);
-         if (slot != null && !(slot.inventory instanceof InventoryPlayer)) {
+         if (slot != null && !(slot.inventory instanceof Inventory)) {
             ItemStack stack = slot.getStack();
             HeroIteration iter;
             if (stack != null && (iter = ItemHeroArmor.get(stack)) != null && iter.hero.getIterations().size() > 1) {
@@ -267,7 +267,7 @@ public class ASMHooksClient {
                }
 
                ItemHeroArmor.CREATIVE_TAB_ALT.put(s, id);
-               Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.3F));
+               Minecraft.getInstance().getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.3F));
                float f = SHReflection.currentScrollField.get(gui);
                creativeScrollOverride = f;
                SHReflection.setCurrentCreativeTab(gui, FiskHeroes.TAB_SUITS);
@@ -337,7 +337,7 @@ public class ASMHooksClient {
    }
 
    public static void onPickBlock() {
-      if (MC.objectMouseOver != null && MC.thePlayer.getAbilities.instabuild && MC.thePlayer.isShiftKeyDown()) {
+      if (MC.objectMouseOver != null && MC.player.getAbilities.instabuild && MC.player.isShiftKeyDown()) {
          MovingObjectPosition target = MC.objectMouseOver;
          if (target.typeOfHit != MovingObjectType.BLOCK) {
             return;
@@ -358,7 +358,7 @@ public class ASMHooksClient {
    }
 
    public static boolean disableLeftClick() {
-      return Vars.SHIELD_BLOCKING.get(MC.thePlayer) || SHHelper.hasLeftClickKey(MC.thePlayer, ClientInputHandler.INSTANCE.getCurrentHero());
+      return Vars.SHIELD_BLOCKING.get(MC.player) || SHHelper.hasLeftClickKey(MC.player, ClientInputHandler.INSTANCE.getCurrentHero());
    }
 
    public static int getRightClickDelay(int defaultValue) {
@@ -374,7 +374,7 @@ public class ASMHooksClient {
    }
 
    public static boolean disableBlockDestruction() {
-      return MC.thePlayer.getAbilities.instabuild && SHHelper.shouldDisableCreativeModeBlockBreaking(MC.thePlayer);
+      return MC.player.getAbilities.instabuild && SHHelper.shouldDisableCreativeModeBlockBreaking(MC.player);
    }
 
    public static boolean hasNightVisionPotion(Player player) {

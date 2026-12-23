@@ -20,7 +20,7 @@ public class DataManager {
    }
 
    public static double getVelocity(Player player) {
-      if (player.ticksExisted == 0) {
+      if (player.tickCount == 0) {
          player.lastTickPosX = player.posX;
          player.lastTickPosY = player.posY;
          player.lastTickPosZ = player.posZ;
@@ -88,10 +88,10 @@ public class DataManager {
             speedExperienceTotal = 0;
          }
 
-         if (amount > 0 && Vars.SPEED_LEVEL_UP_COOLDOWN.get(player).intValue() < player.ticksExisted - 20.0F) {
+         if (amount > 0 && Vars.SPEED_LEVEL_UP_COOLDOWN.get(player).intValue() < player.tickCount - 20.0F) {
             float f = speedExperienceLevel > 30 ? 1.0F : speedExperienceLevel / 30.0F;
             player.level.playSound(player, "random.levelup", f * 0.75F, 1.0F);
-            Vars.SPEED_LEVEL_UP_COOLDOWN.set(player, player.ticksExisted);
+            Vars.SPEED_LEVEL_UP_COOLDOWN.set(player, player.tickCount);
          }
       }
 

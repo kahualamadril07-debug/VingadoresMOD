@@ -35,9 +35,9 @@ public class ItemDesertEagle extends ItemDualOptGun implements IScopeWeapon {
       Vec3 v;
       if (isFirstPerson) {
          float f = Vars.SCOPE_TIMER.get(entity);
-         v = Vec3.createVectorHelper(m * 4.7 * (1.0F - f), 3.75 - f * 2.75, -13.0F - f * 2.0F);
+         v = Vec3.create(m * 4.7 * (1.0F - f), 3.75 - f * 2.75, -13.0F - f * 2.0F);
       } else {
-         v = Vec3.createVectorHelper(m * 0.5, 13.0, -3.0);
+         v = Vec3.create(m * 0.5, 13.0, -3.0);
       }
 
       return Pair.of(part, v);

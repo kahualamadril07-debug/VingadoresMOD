@@ -53,11 +53,11 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    protected void shootFrom(Entity shooter, float velocity) {
       if (this.shootSide != -1) {
          if (this.velocityInitialized) {
-            Random rand = new Random(this.getId());
-            rand.setSeed(rand.nextLong());
+            Random random = new Random(this.getId());
+            random.setSeed(random.nextLong());
             float f = this.getStrayFactor() * 8.0F;
-            float dyaw = (0.5F - rand.nextFloat()) * f;
-            float dpitch = (0.5F - rand.nextFloat()) * f;
+            float dyaw = (0.5F - random.nextFloat()) * f;
+            float dpitch = (0.5F - random.nextFloat()) * f;
             this.setRotation(this.shootYaw + dyaw, this.shootPitch + dpitch);
             this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
                * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
@@ -121,7 +121,7 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
          this.grappleTimer = Math.min(this.grappleTimer + 0.5F, 1.0F);
       }
 
-      if (this.ticksExisted > this.getLifespan()) {
+      if (this.tickCount > this.getLifespan()) {
          this.discard();
       }
    }
@@ -149,7 +149,7 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
 
    @Override
    protected float calculateDamage(Entity entityHit) {
-      float velocity = Mth.sqrt_double(
+      float velocity = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       return Math.min(velocity / this.getVelocityFactor() / 0.96F, 1.0F);

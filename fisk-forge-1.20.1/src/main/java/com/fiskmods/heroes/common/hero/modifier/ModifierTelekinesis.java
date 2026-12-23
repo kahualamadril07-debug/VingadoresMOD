@@ -119,14 +119,14 @@ public class ModifierTelekinesis extends Modifier {
                                  (float)grabbed.posX + f,
                                  (float)grabbed.posY + f1,
                                  (float)grabbed.posZ + f2,
-                                 new ItemStack(stack1.getItem(), j1, stack1.getMetadata())
+                                 new ItemStack(stack1.getItem(), j1, stack1.getDamageValue())
                               );
                               float f3 = 0.05F;
                               entityitem.motionX = (float)RAND.nextGaussian() * f3;
                               entityitem.motionY = (float)RAND.nextGaussian() * f3 + 0.2F;
                               entityitem.motionZ = (float)RAND.nextGaussian() * f3;
-                              if (stack1.hasTagCompound()) {
-                                 entityitem.getEntityItem().setTagCompound((CompoundTag)stack1.getTagCompound().copy());
+                              if (stack1.hasTag()) {
+                                 entityitem.getEntityItem().setTag((CompoundTag)stack1.getTag().copy());
                               }
 
                               entity.level.addFreshEntity(entityitem);
@@ -224,11 +224,11 @@ public class ModifierTelekinesis extends Modifier {
                JsonCloud cloud = PropAccess.getCloud(prop);
                if (cloud != null) {
                   index++;
-                  Random rand = new Random(253151369061L + grabbed.ticksExisted / 6 * index * 7694536L);
+                  Random random = new Random(253151369061L + grabbed.tickCount / 6 * index * 7694536L);
 
                   for (int j = 0; j < i; j++) {
-                     Vec3 vec3 = Vec3.createVectorHelper(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
-                     Vec3 vec31 = Vec3.createVectorHelper(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
+                     Vec3 vec3 = Vec3.create(random.nextDouble() * 2.0 - 1.0, random.nextDouble() * 2.0 - 1.0, random.nextDouble() * 2.0 - 1.0).normalize();
+                     Vec3 vec31 = Vec3.create(random.nextDouble() * 2.0 - 1.0, random.nextDouble() * 2.0 - 1.0, random.nextDouble() * 2.0 - 1.0).normalize();
                      SHParticlesClient.spawnParticleClient(new EntitySHTelekinesisFX(grabbed.level, grabbed, cloud.color, vec3, vec31));
                   }
                }
@@ -240,7 +240,7 @@ public class ModifierTelekinesis extends Modifier {
             Vec3 dest = Vectors.centerOf(grabbed);
             float length = (float)pos.distanceTo(dest);
             boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
-            boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
+            boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().gameSettings.thirdPersonView == 0;
             ModelBiped biped = null;
             Matrix m = null;
             if (!isClientPlayer) {
@@ -257,7 +257,7 @@ public class ModifierTelekinesis extends Modifier {
                JsonCloud cloud = PropAccess.getCloud(prop);
                if (cloud != null) {
                   float[] offset = PropAccess.getOffset(prop, isFirstPerson);
-                  Vec3 offsets = Vectors.multiply(Vec3.createVectorHelper(-offset[0], offset[1], offset[2]), scale / 16.0F);
+                  Vec3 offsets = Vectors.multiply(Vec3.create(-offset[0], offset[1], offset[2]), scale / 16.0F);
                   Vec3 v = null;
                   if (isFirstPerson) {
                      LocalPlayer player = (LocalPlayer)entity;

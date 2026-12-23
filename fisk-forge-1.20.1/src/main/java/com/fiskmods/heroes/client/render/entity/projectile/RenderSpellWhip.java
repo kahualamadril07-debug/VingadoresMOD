@@ -42,7 +42,7 @@ public class RenderSpellWhip extends Render {
          HeroIteration iter = HeroTracker.iter(caster);
          boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(caster);
          boolean isFirstPerson = isClientPlayer && this.renderManager.options.thirdPersonView == 0;
-         float time = entity.ticksExisted + partialTicks;
+         float time = entity.tickCount + partialTicks;
          Entity target = entity.getTarget();
          int hex = HeroRenderProp.getHex(HeroTracker.iter(caster), caster, RenderPropSpellcasting.class, t -> t.colorWhip, 16730112);
          double srcX = SHRenderHelper.interpolate(caster.posX, caster.lastTickPosX);
@@ -125,15 +125,15 @@ public class RenderSpellWhip extends Render {
          GL11.glDisable(3553);
          GL11.glBlendFunc(770, 32772);
          SHRenderHelper.setLighting(15728880);
-         Random rand = new Random();
+         Random random = new Random();
          Random randPrev = new Random();
-         DoubleUnaryOperator func = d -> d + (SHRenderHelper.interpolate(rand.nextDouble(), randPrev.nextDouble()) - 0.5) * 0.2 * pull;
+         DoubleUnaryOperator func = d -> d + (SHRenderHelper.interpolate(random.nextDouble(), randPrev.nextDouble()) - 0.5) * 0.2 * pull;
 
          for (int i = 0; i < 3; i++) {
             tessellator.startDrawing(3);
             tessellator.setColorOpaque_I(hex);
-            rand.setSeed(16430735 * i + entity.ticksExisted * 20);
-            randPrev.setSeed(16430735 * i + (entity.ticksExisted - 1) * 20);
+            random.setSeed(16430735 * i + entity.tickCount * 20);
+            randPrev.setSeed(16430735 * i + (entity.tickCount - 1) * 20);
 
             for (int j = 0; j <= segments; j++) {
                float f1 = j / segments;

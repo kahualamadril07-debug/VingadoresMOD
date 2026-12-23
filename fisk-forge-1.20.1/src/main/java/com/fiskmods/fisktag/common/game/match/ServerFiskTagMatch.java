@@ -87,7 +87,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          ListTag list = nbt.getList("ControlPoints", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            match.controlPoints.add(new ControlPoint(list.getCompoundTagAt(i), match.controlPoints.size()));
+            match.controlPoints.add(new ControlPoint(list.getCompound(i), match.controlPoints.size()));
          }
       }
 
@@ -95,7 +95,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          ListTag list = nbt.getList("Shields", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            match.shields.add(new ShieldBarrier(list.getCompoundTagAt(i)));
+            match.shields.add(new ShieldBarrier(list.getCompound(i)));
          }
       }
 
@@ -194,7 +194,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
 
       if (MinecraftServer.getServer().isDedicatedServer()) {
          if (!this.gamemode.isTeamBased()) {
-            if (world.playerEntities.isEmpty()) {
+            if (world.players().isEmpty()) {
                return FiskTagMatch.Result.STOP;
             }
 
@@ -238,7 +238,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
                      }
                   }
                } else {
-                  for (Player player : world.playerEntities) {
+                  for (Player player : world.players()) {
                      this.session.respawn(player, null, FiskTagMatch.MatchState.START);
                      FTScoreObjective.DEATHS.reset(player);
                      FTScoreObjective.KILLS.reset(player);
@@ -304,7 +304,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       message.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
       FTHelper.broadcastChatMessage(world, message);
 
-      for (Player player : world.playerEntities) {
+      for (Player player : world.players()) {
          ScoreTeam team = ScoreTeam.get(player);
          boolean victory = winners != null && team == winners;
          if (victory) {
@@ -336,7 +336,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
    }
 
    private void soloVictory(Level world) {
-      List<Player> players = world.playerEntities
+      List<Player> players = world.players()
          .stream()
          .filter(t -> FTPlayerData.PlayerState.get(t).isPlaying())
          .sorted(this.compareWinning())

@@ -29,7 +29,7 @@ public class HeroEffectVibration extends HeroEffectJson {
 
    @Override
    public void postRenderArm(ModelBipedMultiLayer model, Player player, ItemStack stack, HeroIteration iter, int pass) {
-      this.render(player, pass, player.ticksExisted + ClientRenderHandler.renderTick, () -> model.renderArm(player, pass, 0.0625F));
+      this.render(player, pass, player.tickCount + ClientRenderHandler.renderTick, () -> model.renderArm(player, pass, 0.0625F));
    }
 
    protected void render(Entity entity, int pass, float ticks, Runnable runnable) {

@@ -138,7 +138,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
             }
 
             float threshold = 0.1F;
-            if (hardness < threshold || 2.0F * threshold / (hardness + threshold) >= world.rand.nextFloat()) {
+            if (hardness < threshold || 2.0F * threshold / (hardness + threshold) >= world.random.nextFloat()) {
                flag = world.onRemove(target.blockPos.x, target.blockPos.y, target.blockPos.z, true);
             }
          }
@@ -170,7 +170,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
 
       if (!flag) {
          SFXBulletImpact.executeEntity(entity.level, hitVec, direction);
-         entity.level.playSound(entity, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - entity.level.rand.nextFloat() * 0.3F);
+         entity.level.playSound(entity, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - entity.level.random.nextFloat() * 0.3F);
       }
 
       return flag;

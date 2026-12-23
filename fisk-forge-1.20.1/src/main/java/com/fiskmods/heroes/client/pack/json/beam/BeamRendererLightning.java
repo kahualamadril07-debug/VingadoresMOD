@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class BeamRendererLightning implements IBeamRenderer {
-   private RandFunc rand = new RandFunc();
+   private RandFunc random = new RandFunc();
    private int amount = 1;
    private double intensity = 1.0;
    private double changeRate = 0.5;
@@ -67,29 +67,29 @@ public class BeamRendererLightning implements IBeamRenderer {
          layers = 1;
       }
 
-      this.rand.set(seed, anchor.ticksExisted, this.changeRate);
+      this.random.set(seed, anchor.tickCount, this.changeRate);
 
       for (int i = 0; i < this.amount; i++) {
-         Vec3 segSrc = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+         Vec3 segSrc = Vec3.create(0.0, 0.0, 0.0);
 
          for (int seg = 0; seg < segs; seg++) {
             Vec3 segDst;
             if (seg < segs - 1) {
                float f = (float)((Math.PI / 2) * this.intensity * (1.0 - (double)seg / segs) / dist);
-               segDst = Vec3.createVectorHelper(0.0, (seg + 1) * dist / segs, 0.0);
-               segDst.xRot(this.rand.next() * f);
-               segDst.rotateAroundZ(this.rand.next() * f);
+               segDst = Vec3.create(0.0, (seg + 1) * dist / segs, 0.0);
+               segDst.xRot(this.random.next() * f);
+               segDst.rotateAroundZ(this.random.next() * f);
             } else {
-               segDst = Vec3.createVectorHelper(0.0, dist, 0.0);
+               segDst = Vec3.create(0.0, dist, 0.0);
             }
 
             if (this.bounds != null) {
                float w = (width / beamScale + height / beamScale) / 2.0F * scale;
-               segDst.x = Mth.clamp_double(segDst.x, -this.bounds[0] * w, this.bounds[0] * w);
-               segDst.z = Mth.clamp_double(segDst.z, -this.bounds[1] * w, this.bounds[1] * w);
+               segDst.x = Mth.clamp(segDst.x, -this.bounds[0] * w, this.bounds[0] * w);
+               segDst.z = Mth.clamp(segDst.z, -this.bounds[1] * w, this.bounds[1] * w);
             }
 
-            segDst.y = Mth.clamp_double(segDst.y, 0.0, dist);
+            segDst.y = Mth.clamp(segDst.y, 0.0, dist);
             double segLength = segSrc.distanceTo(segDst);
             double d0 = FiskMath.lerp(scale0, scale1, (double)seg / segs);
             double d1 = FiskMath.lerp(scale0, scale1, (seg + 1.0) / segs);

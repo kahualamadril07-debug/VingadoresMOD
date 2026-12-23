@@ -25,7 +25,7 @@ public class HudElementGunAmmo extends HudElement {
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          if (stack != null && stack.getItem() instanceof IGun) {
             int ammo = IReloadableWeapon.getAmmo(stack);
             int max = ((IReloadableWeapon)stack.getItem()).getMaxAmmo(stack);
@@ -69,7 +69,7 @@ public class HudElementGunAmmo extends HudElement {
    @Override
    public void tick() {
       if (!this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          if (stack != null && stack.getItem() instanceof IGun) {
             int ammo = IReloadableWeapon.getAmmo(stack);
             Bullet bullet = ammo > 0 ? IGun.getBulletType(stack) : null;

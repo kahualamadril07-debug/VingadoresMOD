@@ -26,10 +26,10 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
          Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
          for (ItemStack potion : subItems) {
-            if (!ItemPotion.isSplash(potion.getMetadata())) {
+            if (!ItemPotion.isSplash(potion.getDamageValue())) {
                ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
                ItemStack potion1 = potion.copy();
-               potion1.setMetadata(potion.getMetadata() | 16384);
+               potion1.setMetadata(potion.getDamageValue() | 16384);
                ItemTrickArrow.setItem(arrow, potion1);
                this.arecipes.add(new CachedShapelessRecipe(this, Arrays.asList(ArrowTypeManager.NORMAL.makeItem(), potion), arrow));
             }
@@ -44,7 +44,7 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
          ItemStack potion = ItemTrickArrow.getItem(result);
          if (potion != null) {
             potion = potion.copy();
-            potion.setMetadata(potion.getMetadata() & -16385);
+            potion.setMetadata(potion.getDamageValue() & -16385);
             this.arecipes.add(new CachedShapelessRecipe(this, Arrays.asList(ArrowTypeManager.NORMAL.makeItem(), potion), result));
          }
       }
@@ -56,18 +56,18 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
          Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
          for (ItemStack potion : subItems) {
-            if (!ItemPotion.isSplash(potion.getMetadata())) {
+            if (!ItemPotion.isSplash(potion.getDamageValue())) {
                ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
                ItemStack potion1 = potion.copy();
-               potion1.setMetadata(potion.getMetadata() | 16384);
+               potion1.setMetadata(potion.getDamageValue() | 16384);
                ItemTrickArrow.setItem(arrow, potion1);
                this.arecipes.add(new CachedShapelessRecipe(this, Arrays.asList(ingredient, potion), arrow));
             }
          }
-      } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getMetadata())) {
+      } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
          ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
          ItemStack potion = ingredient.copy();
-         potion.setMetadata(ingredient.getMetadata() | 16384);
+         potion.setMetadata(ingredient.getDamageValue() | 16384);
          ItemTrickArrow.setItem(arrow, potion);
          this.arecipes.add(new CachedShapelessRecipe(this, Arrays.asList(ArrowTypeManager.NORMAL.makeItem(), ingredient), arrow));
       }

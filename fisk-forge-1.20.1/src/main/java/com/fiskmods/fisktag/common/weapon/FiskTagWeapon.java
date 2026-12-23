@@ -189,13 +189,13 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
       this.projectiles.forEach(t -> t.shoot(entity, this, src, charge));
       SplitShort side = SplitShort.RIGHT;
       if (this.holdingPose == HoldingPose.DUAL) {
-         boolean flag = stack.hasTagCompound() && stack.getTagCompound().getBoolean("ShootLeft");
+         boolean flag = stack.hasTag() && stack.getTag().getBoolean("ShootLeft");
          if (!entity.level.isClientSide) {
-            if (!stack.hasTagCompound()) {
-               stack.setTagCompound(new CompoundTag());
+            if (!stack.hasTag()) {
+               stack.setTag(new CompoundTag());
             }
 
-            stack.getTagCompound().putBoolean("ShootLeft", !flag);
+            stack.getTag().putBoolean("ShootLeft", !flag);
          }
 
          if (flag) {

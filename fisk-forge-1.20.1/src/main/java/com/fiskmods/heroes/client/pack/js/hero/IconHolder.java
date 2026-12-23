@@ -19,10 +19,10 @@ public class IconHolder extends ResourceHolder<IIcon[]> {
 
    protected IIcon[] bind() {
       if (this.value == null) {
-         Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+         Minecraft.getInstance().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
          return new IIcon[]{Blocks.fire.getFireIcon(0), Blocks.fire.getFireIcon(1)};
       } else {
-         Minecraft.getMinecraft().getTextureManager().bindTexture(IconTextureMap.LOCATION);
+         Minecraft.getInstance().getTextureManager().bindTexture(IconTextureMap.LOCATION);
          return this.value;
       }
    }

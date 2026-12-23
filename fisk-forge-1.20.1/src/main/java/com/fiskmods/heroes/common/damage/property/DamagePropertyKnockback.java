@@ -21,7 +21,7 @@ public class DamagePropertyKnockback extends DamageProperty<Float> {
             d0 = (Math.random() - Math.random()) * 0.01;
          }
 
-         float f1 = Mth.sqrt_double(d0 * d0 + d1 * d1);
+         float f1 = Mth.sqrt(d0 * d0 + d1 * d1);
          target.isAirBorne = true;
          target.motionX /= 2.0;
          target.motionY /= 2.0;

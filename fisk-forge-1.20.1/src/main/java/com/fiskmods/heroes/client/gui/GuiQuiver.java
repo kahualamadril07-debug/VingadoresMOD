@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public class GuiQuiver extends GuiInventoryItem<InventoryQuiver> {
    private static final ResourceLocation TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/container/quiver.png");
 
-   public GuiQuiver(InventoryPlayer inventoryPlayer, InventoryQuiver inventory) {
+   public GuiQuiver(Inventory inventoryPlayer, InventoryQuiver inventory) {
       super(inventoryPlayer, inventory);
       this.ySize -= 33;
    }

@@ -40,7 +40,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum ClientSuitHandler {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    ClientSuitHandler() {
    }
@@ -67,10 +67,10 @@ public enum ClientSuitHandler {
       }
 
       if (phase == Phase.START) {
-         Cape cape = Cape.CAPES.get(entity.getUniqueID());
+         Cape cape = Cape.CAPES.get(entity.getUUID());
          if (cape != null) {
             if (!cape.wasUpdated) {
-               Cape.CAPES.remove(entity.getUniqueID());
+               Cape.CAPES.remove(entity.getUUID());
             }
 
             cape.wasUpdated = false;
@@ -121,15 +121,15 @@ public enum ClientSuitHandler {
                if (rend instanceof RenderPlayer
                   && Minecraft.isGuiEnabled()
                   && player.riddenByEntity == null
-                  && !player.isInvisibleToPlayer(this.mc.thePlayer)
-                  && SHClientUtils.getInvisibility(player, this.mc.thePlayer, HeroTracker.iter(player)) > 0.2F) {
-                  double dist = player.distanceToSqr(this.mc.thePlayer);
+                  && !player.isInvisibleToPlayer(this.mc.player)
+                  && SHClientUtils.getInvisibility(player, this.mc.player, HeroTracker.iter(player)) > 0.2F) {
+                  double dist = player.distanceToSqr(this.mc.player);
                   float range = player.isShiftKeyDown() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
                   if (dist < range * range) {
-                     boolean flag = SHHelper.canPlayerSeeMartianInvis(this.mc.thePlayer);
-                     double yOffset = player == this.mc.thePlayer ? -1.62F * (player.height / 1.8F - 1.0F) : 0.0;
+                     boolean flag = SHHelper.canPlayerSeeMartianInvis(this.mc.player);
+                     double yOffset = player == this.mc.player ? -1.62F * (player.height / 1.8F - 1.0F) : 0.0;
                      float f = 0.02666667F;
-                     if (player == this.mc.thePlayer) {
+                     if (player == this.mc.player) {
                         dist += 100.0;
                      }
 

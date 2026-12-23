@@ -59,8 +59,8 @@ public class EntitySHSpellWaveFX extends EntityFX {
       GL11.glBlendFunc(770, 32772);
       GL11.glTranslatef(x, y + this.height / 2.0F, z);
       SHRenderHelper.faceVec(
-         Vec3.createVectorHelper(this.lastTickPosX, this.lastTickPosY, this.lastTickPosZ),
-         Vec3.createVectorHelper(this.posX, this.posY, this.posZ)
+         Vec3.create(this.lastTickPosX, this.lastTickPosY, this.lastTickPosZ),
+         Vec3.create(this.posX, this.posY, this.posZ)
       );
       SHRenderHelper.setLighting(15728880);
       tessellator.draw();

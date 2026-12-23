@@ -69,7 +69,7 @@ public enum LaserProjectileRenderer implements ProjectileRenderer {
                   float alpha = fade;
                   float alpha0 = alpha - Math.min(f / 2.5F, 1.0F);
                   boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(shooter);
-                  boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
+                  boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().gameSettings.thirdPersonView == 0;
 
                   for (BeamAspect aspect : type.aspects) {
                      aspect.renderer.preRender(false);
@@ -134,7 +134,7 @@ public enum LaserProjectileRenderer implements ProjectileRenderer {
             Vec3 offsets = Vectors.multiply(Vectors.fromPoint(HolderAccess.getOffset(beam, isFirstPerson)), scale / 16.0F);
             Vec3 v;
             if (isFirstPerson) {
-               v = Vec3.createVectorHelper(offsets.x, -offsets.y, -offsets.z);
+               v = Vec3.create(offsets.x, -offsets.y, -offsets.z);
                v.xRot(-((float)Math.toRadians(pitch)));
                v.yRot(-((float)Math.toRadians(yaw)));
                v.y += 0.21F * scale;

@@ -27,12 +27,12 @@ public class HudElementKeybinds extends HudElement {
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR && SHClientConfig.showKeys && !this.mc.gameSettings.showDebugInfo) {
-         HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+         HeroIteration iter = HeroTracker.iter(this.mc.player);
          if (iter == null) {
             return;
          }
 
-         boolean flag = StatusEffect.has(this.mc.thePlayer, StatEffect.TUTRIDIUM_POISON);
+         boolean flag = StatusEffect.has(this.mc.player, StatEffect.TUTRIDIUM_POISON);
          int yOffset = 0;
          this.setupAlpha();
          List<SHKeyBinding> keys = new ArrayList<>();
@@ -43,13 +43,13 @@ public class HudElementKeybinds extends HudElement {
             }
          }
 
-         if (SHHelper.canEquipWeapon(this.mc.thePlayer, iter.hero)) {
+         if (SHHelper.canEquipWeapon(this.mc.player, iter.hero)) {
             keys.add(SHKeyBinds.WEAPON);
          }
 
          for (SHKeyBinding k : keys) {
             String keyName = getButtonName(k.getKeyCode());
-            boolean disabled = flag || k.keyValue.equals("SUPER_SPEED") && !Modifier.SUPER_SPEED.isActive(this.mc.thePlayer);
+            boolean disabled = flag || k.keyValue.equals("SUPER_SPEED") && !Modifier.SUPER_SPEED.isActive(this.mc.player);
             if (!disabled && k.getIsKeyPressed() && k.needsMoreInput()) {
                keyName = keyName
                   + EnumChatFormatting.GRAY

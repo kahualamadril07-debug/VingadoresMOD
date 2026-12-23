@@ -88,7 +88,7 @@ public class SpeedsterHelper {
          ItemStack tachyonDevice = getEquippedTachyonDevice(player);
          if (e != null && e.get(PowerProperty.CAN_USE_TACHYONS)) {
             Vars.TACHYON_DEVICE_ON.set(player, tachyonDevice != null && ItemTachyonDevice.getCharge(tachyonDevice) > 0).sync();
-            if (player.ticksExisted % 40 == 0
+            if (player.tickCount % 40 == 0
                && Vars.SPEEDING.get(player)
                && Vars.SPEED.get(player) > getFilteredMaxSpeedSetting(player, SpeedsterHelper.SpeedBar.TACHYON)) {
                float f = getTachyonCharge(player, iter);
@@ -96,8 +96,8 @@ public class SpeedsterHelper {
                   for (int i = 1; i <= 4; i++) {
                      ItemStack stack = player.getItemBySlot(i);
                      int charge;
-                     if (stack != null && (charge = stack.getTagCompound().getInt("TachyonCharge")) > 0) {
-                        stack.getTagCompound().putInt("TachyonCharge", --charge);
+                     if (stack != null && (charge = stack.getTag().getInt("TachyonCharge")) > 0) {
+                        stack.getTag().putInt("TachyonCharge", --charge);
                      }
                   }
                } else if (Vars.TACHYON_DEVICE_ON.get(player) && Vars.TACHYON_CHARGE.get(player) >= 1.0F) {
@@ -239,7 +239,7 @@ public class SpeedsterHelper {
    }
 
    public static boolean areAllPlayersSlowMotion(Level world) {
-      for (Player player : world.playerEntities) {
+      for (Player player : world.players()) {
          if (!player.isAlive() || !Vars.SLOW_MOTION.get(player)) {
             return false;
          }
@@ -266,7 +266,7 @@ public class SpeedsterHelper {
    }
 
    public static byte locateEquippedTachyonDevice(Player player) {
-      InventoryPlayer inventory = player.inventory;
+      Inventory inventory = player.inventory;
       byte slot = -1;
 
       for (byte b = 0; b < inventory.mainInventory.length; b++) {
@@ -294,8 +294,8 @@ public class SpeedsterHelper {
 
       for (int i = 1; i <= 4; i++) {
          ItemStack stack = entity.getItemBySlot(i);
-         if (stack != null && stack.hasTagCompound()) {
-            f += stack.getTagCompound().getInt("TachyonCharge");
+         if (stack != null && stack.hasTag()) {
+            f += stack.getTag().getInt("TachyonCharge");
          }
       }
 
@@ -328,7 +328,7 @@ public class SpeedsterHelper {
          float r = (hex >> 16 & 0xFF) / 255.0F;
          float g = (hex >> 8 & 0xFF) / 255.0F;
          float b = (hex & 0xFF) / 255.0F;
-         this.color = Vec3.createVectorHelper(r, g, b);
+         this.color = Vec3.create(r, g, b);
       }
 
       public Vec3 getColor(LivingEntity entity) {

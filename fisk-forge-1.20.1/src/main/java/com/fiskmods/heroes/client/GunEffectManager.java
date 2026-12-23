@@ -23,10 +23,10 @@ public class GunEffectManager {
 
    @SideOnly(Side.CLIENT)
    public static void rotateCamera(GLProxy gl, float partialTicks) {
-      if (Minecraft.getMinecraft().gameSettings.thirdPersonView == 0) {
+      if (Minecraft.getInstance().gameSettings.thirdPersonView == 0) {
          float f = SHRenderHelper.interpolate(shake, prevShake);
          float f1 = SHRenderHelper.interpolate(recoil, prevRecoil);
-         float f2 = Vars.SCOPE_TIMER.interpolate(Minecraft.getMinecraft().thePlayer, partialTicks);
+         float f2 = Vars.SCOPE_TIMER.interpolate(Minecraft.getInstance().player, partialTicks);
          gl.rotate(-f * 0.25F * (1.0F - f2), 0.0, 0.0, 1.0);
          gl.rotate(f * 0.25F * (1.0F - f2), 0.0, 1.0, 0.0);
          gl.rotate(-f1 * 1.5F * (1.0F - f2 * 0.4F), 1.0, 0.0, 0.0);

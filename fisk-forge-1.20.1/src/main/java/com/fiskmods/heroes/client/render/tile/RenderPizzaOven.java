@@ -65,7 +65,7 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
             float[][][] offsets = new float[TileEntityPizzaOven.INGREDIENTS.length][TileEntityPizzaOven.INGREDIENTS.length][2];
 
             for (int i = 1; i < offsets.length; i++) {
-               Vec3 v = Vec3.createVectorHelper(0.0, 0.0, 0.6875);
+               Vec3 v = Vec3.create(0.0, 0.0, 0.6875);
                float f1 = (float)Math.toRadians(360.0F / (i + 1));
                v.yRot(f1 / 3.0F);
 
@@ -136,7 +136,7 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
 
    private void renderItem(ItemStack stack) {
       Tessellator tessellator = Tessellator.instance;
-      int passes = stack.getItem().requiresMultipleRenderPasses() ? stack.getItem().getRenderPasses(stack.getMetadata()) : 1;
+      int passes = stack.getItem().requiresMultipleRenderPasses() ? stack.getItem().getRenderPasses(stack.getDamageValue()) : 1;
       this.bindTexture(stack.getItemSpriteNumber() == 1 ? TextureMap.locationItemsTexture : TextureMap.locationBlocksTexture);
       TextureUtil.func_152777_a(false, false, 1.0F);
       GL11.glEnable(32826);
@@ -144,7 +144,7 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
       for (int pass = 0; pass < passes; pass++) {
          IIcon icon = stack.getItem().getIcon(stack, pass);
          if (icon == null) {
-            icon = ((TextureMap)Minecraft.getMinecraft().getTextureManager().getTexture(TextureMap.locationItemsTexture)).getAtlasSprite("missingno");
+            icon = ((TextureMap)Minecraft.getInstance().getTextureManager().getTexture(TextureMap.locationItemsTexture)).getAtlasSprite("missingno");
          }
 
          SHRenderHelper.applyColorFromItemStack(stack, pass);

@@ -67,7 +67,7 @@ import net.minecraftforge.event.level.WorldEvent.Load;
 public enum ClientEventHandler {
    INSTANCE;
 
-   private Minecraft mc = Minecraft.getMinecraft();
+   private Minecraft mc = Minecraft.getInstance();
    private WeakHashMap<Level, Set<ShadowDome>> shadows = new WeakHashMap<>();
    private List<IChatComponent> messageQueue = new ArrayList<>();
    private float prevMouseSensitivity = -1.0F;
@@ -215,7 +215,7 @@ public enum ClientEventHandler {
 
    @SubscribeEvent
    public void onPlaySound(PlaySoundEvent17 event) {
-      if (this.mc.theWorld != null && this.mc.thePlayer != null) {
+      if (this.mc.theWorld != null && this.mc.player != null) {
          if (this.mc.theWorld.provider.dimensionId == ModDimensions.MOON_ID) {
             event.result = null;
             return;
@@ -300,7 +300,7 @@ public enum ClientEventHandler {
             }
 
             Slot slot = SHReflection.slotField.get(this.mc.currentScreen);
-            if (slot != null && !(slot.inventory instanceof InventoryPlayer)) {
+            if (slot != null && !(slot.inventory instanceof Inventory)) {
                ItemStack stack = slot.getStack();
                HeroIteration iter;
                int n;
@@ -329,16 +329,16 @@ public enum ClientEventHandler {
    public void onClientTick(ClientTickEvent event) {
       if (event.phase == Phase.END) {
          boolean flag = true;
-         if (this.mc.thePlayer != null) {
+         if (this.mc.player != null) {
             if (!this.mc.isGamePaused()) {
-               float f = Vars.SCOPE_TIMER.get(this.mc.thePlayer);
-               float f1 = Vars.SCOPE_TIMER.getPrev(this.mc.thePlayer);
+               float f = Vars.SCOPE_TIMER.get(this.mc.player);
+               float f1 = Vars.SCOPE_TIMER.getPrev(this.mc.player);
                if (f > 0.0F) {
                   if (f1 == 0.0F || this.prevMouseSensitivity == -1.0F) {
                      this.prevMouseSensitivity = this.mc.gameSettings.mouseSensitivity;
                   }
 
-                  ItemStack stack = this.mc.thePlayer.getMainHandItem();
+                  ItemStack stack = this.mc.player.getMainHandItem();
                   IScopeWeapon scope;
                   if (this.mc.gameSettings.thirdPersonView == 0 && stack != null && (scope = IScopeWeapon.get(stack)).canUseScope(stack)) {
                      this.mc.gameSettings.mouseSensitivity = this.prevMouseSensitivity * (1.0F - scope.getScopeZoom(stack) * 0.7F * f);
@@ -348,18 +348,18 @@ public enum ClientEventHandler {
             }
 
             if (!this.messageQueue.isEmpty()) {
-               this.messageQueue.forEach(this.mc.thePlayer::addChatComponentMessage);
+               this.messageQueue.forEach(this.mc.player::addChatComponentMessage);
                this.messageQueue.clear();
             }
 
-            KeyBindTranslator.translate(this.mc.thePlayer);
+            KeyBindTranslator.translate(this.mc.player);
          }
 
          if (flag && this.prevMouseSensitivity != -1.0F) {
             this.mc.gameSettings.mouseSensitivity = this.prevMouseSensitivity;
             this.prevMouseSensitivity = -1.0F;
          }
-      } else if (this.mc.thePlayer != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
+      } else if (this.mc.player != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
          SHMapData.get(this.mc.theWorld).tick(this.mc.theWorld);
       }
    }

@@ -11,9 +11,9 @@ public class EntitySHFlightSmokeFX extends EntitySHSmokeFX {
       this.motionX = motionX;
       this.motionY = motionY;
       this.motionZ = motionZ;
-      this.particleMaxAge = (int)(3.0 / (this.rand.nextFloat() * 0.6 + 0.4));
-      this.particleRed = this.particleGreen = this.particleBlue = this.rand.nextFloat() * 0.2F + 0.2F;
-      this.particleScale = 1.75F + this.rand.nextFloat() * this.rand.nextFloat() * 0.1F;
+      this.particleMaxAge = (int)(3.0 / (this.random.nextFloat() * 0.6 + 0.4));
+      this.particleRed = this.particleGreen = this.particleBlue = this.random.nextFloat() * 0.2F + 0.2F;
+      this.particleScale = 1.75F + this.random.nextFloat() * this.random.nextFloat() * 0.1F;
       this.noClip = false;
    }
 

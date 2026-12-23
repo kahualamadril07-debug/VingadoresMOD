@@ -94,15 +94,15 @@ public class BlockTreadmill extends HorizontalDirectionalBlock implements Entity
 
    @SideOnly(Side.CLIENT)
    public void sendDismountMessageTo(Player player) {
-      Minecraft mc = Minecraft.getMinecraft();
-      if (mc.thePlayer == player) {
+      Minecraft mc = Minecraft.getInstance();
+      if (mc.player == player) {
          mc.ingameGUI
             .setRecordPlaying(I18n.format("mount.onboard", new Object[]{GameSettings.getKeyDisplayString(mc.gameSettings.keyBindSneak.getKeyCode())}), false);
       }
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
-      return isBlockFrontOfTreadmill(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, rand, fortune);
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
+      return isBlockFrontOfTreadmill(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, random, fortune);
    }
 
    public static boolean isBlockFrontOfTreadmill(int metadata) {

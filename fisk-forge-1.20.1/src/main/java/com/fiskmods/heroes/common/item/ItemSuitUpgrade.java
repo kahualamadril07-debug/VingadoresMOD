@@ -29,7 +29,7 @@ public class ItemSuitUpgrade extends Item implements IItemListEntry {
    }
 
    public String getDescriptionId(ItemStack stack) {
-      int i = Mth.clamp(stack.getMetadata(), 0, 4);
+      int i = Mth.clamp(stack.getDamageValue(), 0, 4);
       return super.getDescriptionId() + "_" + i;
    }
 

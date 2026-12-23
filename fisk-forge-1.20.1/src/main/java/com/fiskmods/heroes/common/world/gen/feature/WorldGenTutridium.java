@@ -16,22 +16,22 @@ public class WorldGenTutridium extends WorldGenMinable {
       this.ore = block;
    }
 
-   private void generate(Level world, Random rand, int cx, int cz, int x, int y, int z, int depth, Block block) {
+   private void generate(Level world, Random random, int cx, int cz, int x, int y, int z, int depth, Block block) {
       if (x >= cx && x < cx + 16 && z >= cz && z < cz + 16 && world.getBlockState(x, y, z).isReplaceableOreGen(world, x, y, z, Blocks.stone)) {
-         if (block == this.ore || rand.nextInt(4) == 0) {
+         if (block == this.ore || random.nextInt(4) == 0) {
             world.setBlock(x, y, z, block, 0, 2);
          }
 
          for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-            if (depth < rand.nextFloat() * 1.5F) {
-               this.generate(world, rand, cx, cz, x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ, depth + 1, ModBlocks.tutridiumStone);
+            if (depth < random.nextFloat() * 1.5F) {
+               this.generate(world, random, cx, cz, x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ, depth + 1, ModBlocks.tutridiumStone);
             }
          }
       }
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
-      this.generate(world, rand, (x >> 4) * 16, (z >> 4) * 16, x, y, z, 0, this.ore);
+   public boolean generate(Level world, Random random, int x, int y, int z) {
+      this.generate(world, random, (x >> 4) * 16, (z >> 4) * 16, x, y, z, 0, this.ore);
       return true;
    }
 }

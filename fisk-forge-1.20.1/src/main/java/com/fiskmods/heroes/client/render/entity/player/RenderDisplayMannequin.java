@@ -162,8 +162,8 @@ public class RenderDisplayMannequin extends RenderPlayer {
                   float scale = 1.0625F;
                   GL11.glScalef(scale, -scale, -scale);
                   GameProfile profile = null;
-                  if (helmet.hasTagCompound()) {
-                     CompoundTag tag = helmet.getTagCompound();
+                  if (helmet.hasTag()) {
+                     CompoundTag tag = helmet.getTag();
                      if (tag.contains("SkullOwner", 10)) {
                         profile = NBTUtil.readGameProfileFromNBT(tag.getCompound("SkullOwner"));
                      } else if (tag.contains("SkullOwner", 8) && !StringUtil.isNullOrEmpty(tag.getString("SkullOwner"))) {
@@ -171,7 +171,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
                      }
                   }
 
-                  TileEntitySkullRenderer.field_147536_b.func_152674_a(-0.5F, 0.0F, -0.5F, 1, 180.0F, helmet.getMetadata(), profile);
+                  TileEntitySkullRenderer.field_147536_b.func_152674_a(-0.5F, 0.0F, -0.5F, 1, 180.0F, helmet.getDamageValue(), profile);
                }
             } else {
                IItemRenderer renderer = MinecraftForgeClient.getItemRenderer(helmet, ItemRenderType.EQUIPPED);
@@ -248,7 +248,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             }
 
             if (heldItem.getItem().requiresMultipleRenderPasses()) {
-               for (int pass = 0; pass < heldItem.getItem().getRenderPasses(heldItem.getMetadata()); pass++) {
+               for (int pass = 0; pass < heldItem.getItem().getRenderPasses(heldItem.getDamageValue()); pass++) {
                   int color = heldItem.getItem().getColorFromItemStack(heldItem, pass);
                   float r = (color >> 16 & 0xFF) / 255;
                   float g = (color >> 8 & 0xFF) / 255;

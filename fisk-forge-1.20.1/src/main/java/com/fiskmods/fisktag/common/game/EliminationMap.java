@@ -25,13 +25,13 @@ public class EliminationMap {
 
    public EliminationMap(ListTag list) {
       for (int i = 0; i < list.size(); i++) {
-         CompoundTag tag = list.getCompoundTagAt(i);
+         CompoundTag tag = list.getCompound(i);
          if (tag.contains("Targets", 8)) {
             ListTag targets = tag.getList("Targets", 8);
             String owner = tag.getString("Owner");
 
             for (int j = 0; j < targets.size(); j++) {
-               this.map.put(owner, new EliminationMap.Elimination(targets.getStringTagAt(j)));
+               this.map.put(owner, new EliminationMap.Elimination(targets.getString(j)));
             }
          }
       }

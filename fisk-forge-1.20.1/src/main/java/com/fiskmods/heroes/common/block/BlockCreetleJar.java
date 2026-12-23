@@ -66,14 +66,14 @@ public class BlockCreetleJar extends Block implements EntityBlock {
                String s = "iconcrack_" + Item.getIdFromItem(stack.getItem());
                int num = 10;
                if (stack.getHasSubtypes()) {
-                  s = s + "_" + stack.getMetadata();
+                  s = s + "_" + stack.getDamageValue();
                }
 
                for (int i = 0; i < num; i++) {
-                  Vec3 mot = Vec3.createVectorHelper((world.rand.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0.0);
+                  Vec3 mot = Vec3.create((world.random.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0.0);
                   mot.xRot(player.xRot * (float) Math.PI / 180.0F);
                   mot.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
-                  Vec3 pos = Vec3.createVectorHelper((world.rand.nextFloat() - 0.5) * 0.3, -world.rand.nextFloat() * 0.6 - 0.3, 0.6);
+                  Vec3 pos = Vec3.create((world.random.nextFloat() - 0.5) * 0.3, -world.random.nextFloat() * 0.6 - 0.3, 0.6);
                   pos.xRot(player.xRot * (float) Math.PI / 180.0F);
                   pos.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
                   pos = pos.addVector(creetle.posX, creetle.posY + creetle.getEyeHeight(), creetle.posZ);
@@ -81,11 +81,11 @@ public class BlockCreetleJar extends Block implements EntityBlock {
                }
             }
 
-            if (world.rand.nextFloat() < 0.3F) {
-               world.playSound(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+            if (world.random.nextFloat() < 0.3F) {
+               world.playSound(player, "random.burp", 0.5F, world.random.nextFloat() * 0.1F + 0.9F);
             }
 
-            world.playSound(player, "random.eat", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+            world.playSound(player, "random.eat", 0.5F, world.random.nextFloat() * 0.1F + 0.9F);
             return true;
          }
       }
@@ -97,7 +97,7 @@ public class BlockCreetleJar extends Block implements EntityBlock {
       BlockEntity tile = world.getBlockEntity(x, y, z);
       if (tile instanceof TileEntityCreetleJar) {
          TileEntityCreetleJar jar = (TileEntityCreetleJar)tile;
-         jar.setFoodLevel(stack.getMetadata());
+         jar.setFoodLevel(stack.getDamageValue());
          if (stack.hasCustomHoverName()) {
             jar.setCustomName(stack.getHoverName());
          }
@@ -135,9 +135,9 @@ public class BlockCreetleJar extends Block implements EntityBlock {
          }
 
          float f = 0.7F;
-         double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
-         double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5;
+         double d0 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d1 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
+         double d2 = world.random.nextFloat() * f + (1.0F - f) * 0.5;
          ItemEntity entityitem = new ItemEntity(world, x + d0, y + d1, z + d2, stack);
          entityitem.delayBeforeCanPickup = 10;
          world.addFreshEntity(entityitem);

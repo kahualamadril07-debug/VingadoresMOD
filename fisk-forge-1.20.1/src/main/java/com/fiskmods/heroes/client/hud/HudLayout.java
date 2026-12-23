@@ -15,7 +15,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent.Post;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.Pre;
 
 public abstract class HudLayout extends Gui {
-   protected Minecraft mc = Minecraft.getMinecraft();
+   protected Minecraft mc = Minecraft.getInstance();
    private final List<HudElement> elements = new ArrayList<>();
 
    public HudLayout() {
@@ -56,7 +56,7 @@ public abstract class HudLayout extends Gui {
 
    @SubscribeEvent
    public void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END && this.mc.thePlayer != null && this.mc.theWorld != null) {
+      if (event.phase == Phase.END && this.mc.player != null && this.mc.theWorld != null) {
          synchronized (this.elements) {
             this.elements.forEach(HudElement::tick);
          }
@@ -65,7 +65,7 @@ public abstract class HudLayout extends Gui {
 
    @SubscribeEvent
    public void onKeyInput(KeyInputEvent event) {
-      if (this.mc.currentScreen == null && this.mc.thePlayer != null && this.mc.theWorld != null) {
+      if (this.mc.currentScreen == null && this.mc.player != null && this.mc.theWorld != null) {
          synchronized (this.elements) {
             this.elements.forEach(HudElement::keyPress);
          }

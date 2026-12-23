@@ -48,8 +48,8 @@ public class BlockBarrier extends Block {
    }
 
    @SideOnly(Side.CLIENT)
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
-      ItemStack stack = Minecraft.getMinecraft().thePlayer.getMainHandItem();
+   public void animateTick(Level world, int x, int y, int z, Random random) {
+      ItemStack stack = Minecraft.getInstance().player.getMainHandItem();
       if (stack != null && stack.getItem() == Item.getItemFromBlock(this)) {
          SHParticleType.BARRIER.spawn(x + 0.5, y + 0.5, z + 0.5, 0.0, 0.0, 0.0);
       }

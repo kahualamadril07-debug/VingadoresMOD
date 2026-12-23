@@ -20,7 +20,7 @@ public class HudElementPowerCircle extends HudElement {
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+         HeroIteration iter = HeroTracker.iter(this.mc.player);
          if (iter != null) {
             HeroPackLoader.loaded().ifPresent(() -> this.renderUnsafe(iter, width, height, mouseX, mouseY, partialTicks));
          }
@@ -41,15 +41,15 @@ public class HudElementPowerCircle extends HudElement {
                float data;
                float alpha;
                if (hud.getType() == PowerHud.Type.CIRCLE
-                  && hud.shouldRender(this.mc.thePlayer)
-                  && (data = hud.getData(this.mc.thePlayer)) > 0.0F
+                  && hud.shouldRender(this.mc.player)
+                  && (data = hud.getData(this.mc.player)) > 0.0F
                   && (alpha = FiskMath.animate(data, 1.0F, 0.0F, 0.2F, 0.1F)) > 0.0F) {
                   float angle = 360.0F * data;
                   float totalAngle = 90.0F;
                   float[] r = new float[]{15.0F, 30.0F};
                   this.setupAlpha();
                   GL11.glDisable(3553);
-                  SHRenderHelper.setGlColor(hud.getColor(this.mc.thePlayer, iter, SHRenderHelper.RED), alpha * 0.7F);
+                  SHRenderHelper.setGlColor(hud.getColor(this.mc.player, iter, SHRenderHelper.RED), alpha * 0.7F);
 
                   for (int i = 0; i < 2; i++) {
                      GL11.glBegin(7);

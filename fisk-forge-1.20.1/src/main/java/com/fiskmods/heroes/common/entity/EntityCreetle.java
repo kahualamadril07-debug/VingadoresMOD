@@ -54,12 +54,12 @@ public class EntityCreetle extends Monster {
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(12, (byte)0);
-      this.dataWatcher.addObject(13, (byte)1);
+      this.entityData.addObject(12, (byte)0);
+      this.entityData.addObject(13, (byte)1);
    }
 
    public void refreshDimensions(int size) {
-      this.dataWatcher.updateObject(13, (byte)size);
+      this.entityData.updateObject(13, (byte)size);
       this.refreshDimensions(0.7F * size, 0.3F * size);
       this.setPos(this.posX, this.posY, this.posZ);
       this.getAttribute(Attributes.maxHealth).setBaseValue(16 + Math.max((size - 1) * 34, 0));
@@ -73,34 +73,34 @@ public class EntityCreetle extends Monster {
    }
 
    public int getSize() {
-      return this.dataWatcher.getWatchableObjectByte(13);
+      return this.entityData.getWatchableObjectByte(13);
    }
 
    public boolean flying() {
-      return (this.dataWatcher.getWatchableObjectByte(12) & 1) == 1;
+      return (this.entityData.getWatchableObjectByte(12) & 1) == 1;
    }
 
    public void setFlying(boolean flying) {
-      byte b = this.dataWatcher.getWatchableObjectByte(12);
-      this.dataWatcher.updateObject(12, (byte)(flying ? b | 1 : b & -2));
+      byte b = this.entityData.getWatchableObjectByte(12);
+      this.entityData.updateObject(12, (byte)(flying ? b | 1 : b & -2));
    }
 
    public boolean isAngry() {
-      return (this.dataWatcher.getWatchableObjectByte(12) & 2) == 2;
+      return (this.entityData.getWatchableObjectByte(12) & 2) == 2;
    }
 
    public void setAngry(boolean angry) {
-      byte b = this.dataWatcher.getWatchableObjectByte(12);
-      this.dataWatcher.updateObject(12, (byte)(angry ? b | 2 : b & -3));
+      byte b = this.entityData.getWatchableObjectByte(12);
+      this.entityData.updateObject(12, (byte)(angry ? b | 2 : b & -3));
    }
 
    public int isBosnian() {
-      return (this.dataWatcher.getWatchableObjectByte(12) & 4) >> 2;
+      return (this.entityData.getWatchableObjectByte(12) & 4) >> 2;
    }
 
    public void setBosnian(boolean bosnian) {
-      byte b = this.dataWatcher.getWatchableObjectByte(12);
-      this.dataWatcher.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
+      byte b = this.entityData.getWatchableObjectByte(12);
+      this.entityData.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
    }
 
    protected boolean canTriggerWalking() {
@@ -133,7 +133,7 @@ public class EntityCreetle extends Monster {
             }
 
             d = 32.0;
-            if (this.entityAge > 600 && this.rand.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
+            if (this.entityAge > 600 && this.random.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
                this.level
                   .levelEvent(2001, (int)this.posX, (int)this.posY, (int)this.posZ, Block.getIdFromBlock(Blocks.gravel));
                this.level.levelEvent(2006, (int)this.posX, (int)this.posY - 1, (int)this.posZ, 10);
@@ -204,7 +204,7 @@ public class EntityCreetle extends Monster {
          if (this.attackTime <= 0) {
             this.attackEntityWithGun();
             this.attackTime = Rule.COOLDOWN_DESERTEAGLE.get()
-               + Math.round((this.rand.nextFloat() - this.level.difficultySetting.getDifficultyId() * 0.2F) * 10.0F);
+               + Math.round((this.random.nextFloat() - this.level.difficultySetting.getDifficultyId() * 0.2F) * 10.0F);
          }
       } else if (this.attackTime <= 0
          && dist < (this.flying() ? 2.0F : 1.2F)
@@ -244,20 +244,20 @@ public class EntityCreetle extends Monster {
       Item item = this.getDropItem();
       if (item != null) {
          this.dropItem(item, 1);
-         if (this.rand.nextFloat() < 0.35F + looting * 0.3F) {
+         if (this.random.nextFloat() < 0.35F + looting * 0.3F) {
             this.dropItem(item, 1);
          }
       }
    }
 
    protected void addRandomArmor() {
-      if (this.getSize() == 1 && this.rand.nextFloat() < (this.level.difficultySetting == EnumDifficulty.HARD ? 0.01F : 0.002F)) {
+      if (this.getSize() == 1 && this.random.nextFloat() < (this.level.difficultySetting == EnumDifficulty.HARD ? 0.01F : 0.002F)) {
          this.setItemSlot(0, new ItemStack(ModItems.desertEagle));
       }
    }
 
    public IEntityLivingData onSpawnWithEgg(IEntityLivingData entity) {
-      if (this.rand.nextFloat() < 0.005F) {
+      if (this.random.nextFloat() < 0.005F) {
          this.setBosnian(true);
       }
 
@@ -366,7 +366,7 @@ public class EntityCreetle extends Monster {
                   - this.posY
                   - this.getEyeHeight();
                double d2 = this.entityToAttack.posZ - this.entityToAttack.motionZ * d - this.posZ;
-               double d3 = Mth.sqrt_double(d0 * d0 + d2 * d2);
+               double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
                float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
                float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
                this.xRot = Mth.wrapDegrees(f1);
@@ -407,8 +407,8 @@ public class EntityCreetle extends Monster {
          this.fallDistance = 0.0F;
          if (!this.level.isClientSide) {
             if (this.entityToAttack != null) {
-               double d = this.entityToAttack.boundingBox.minY + this.entityToAttack.height * 0.75 + this.rand.nextDouble() - 0.5;
-               d += this.rand.nextGaussian() * Math.min(this.getDistanceToEntity(this.entityToAttack), 10.0F);
+               double d = this.entityToAttack.boundingBox.minY + this.entityToAttack.height * 0.75 + this.random.nextDouble() - 0.5;
+               d += this.random.nextGaussian() * Math.min(this.getDistanceToEntity(this.entityToAttack), 10.0F);
                double d1 = Math.min(Math.abs(this.posY - d), 2.0) / 2.0 * 0.04;
                if (this.posY < d) {
                   this.motionY += d1;
@@ -494,7 +494,7 @@ public class EntityCreetle extends Monster {
          this.prevLimbSwingAmount = this.limbSwingAmount;
          double dx = this.posX - this.xo;
          double dz = this.posZ - this.zo;
-         float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
+         float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
          }

@@ -19,7 +19,7 @@ public class ArrowRendererExplosive extends ArrowRenderer {
 
       for (int i = 0; i < 3; i++) {
          GL11.glTranslatef(-1.0F, 0.0F, 0.0F);
-         itemRenderer.renderItem(mc.thePlayer, new ItemStack(Blocks.tnt), 0);
+         itemRenderer.renderItem(mc.player, new ItemStack(Blocks.tnt), 0);
       }
 
       GL11.glPopMatrix();

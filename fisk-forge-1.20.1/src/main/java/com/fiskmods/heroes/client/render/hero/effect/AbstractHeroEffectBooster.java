@@ -47,8 +47,8 @@ public abstract class AbstractHeroEffectBooster extends HeroEffectJson {
             + (entity.yo - entity.posY) * (entity.yo - entity.posY)
             + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
       );
-      double d = Math.sin((entity.ticksExisted + ClientRenderHandler.renderTick) * 3.0F) / 15.0;
-      vel = Mth.clamp_double(vel, 0.0, 8.0);
+      double d = Math.sin((entity.tickCount + ClientRenderHandler.renderTick) * 3.0F) / 15.0;
+      vel = Mth.clamp(vel, 0.0, 8.0);
       mult = FiskMath.curve(mult);
       mult = (float)(mult * (vel * 2.0 + size[1]));
       mult = (float)(mult - d / 3.0);

@@ -68,8 +68,8 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
 
    @SideOnly(Side.CLIENT)
    private void doParticles(LivingEntity user, ParticleColor[] color, Vec3Container pos) {
-      Vec3 offset = Vec3.createVectorHelper(0.0, 1.5, 0.0);
-      float pitch = user == FiskHeroes.proxy.getPlayer() && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0 ? 5.0F : 10.0F;
+      Vec3 offset = Vec3.create(0.0, 1.5, 0.0);
+      float pitch = user == FiskHeroes.proxy.getPlayer() && Minecraft.getInstance().gameSettings.thirdPersonView == 0 ? 5.0F : 10.0F;
       float yaw = pitch * 2.0F;
       float scale = Vars.SCALE.get(user);
 
@@ -79,10 +79,10 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
 
          for (int j = 0; j < yaw; j++) {
             off.yRot((float)Math.toRadians(360.0F / yaw));
-            Vec3 v = Vec3.createVectorHelper(
+            Vec3 v = Vec3.create(
                off.x * user.width, off.y * user.height / 2.0, off.z * user.width
             );
-            Minecraft.getMinecraft()
+            Minecraft.getInstance()
                .effectRenderer
                .addEffect(new EntitySHBreachFX(user.level, pos, color, v.x, v.y, v.z, scale));
          }

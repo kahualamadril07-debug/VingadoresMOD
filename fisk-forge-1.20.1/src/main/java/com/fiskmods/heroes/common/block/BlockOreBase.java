@@ -11,7 +11,7 @@ import net.minecraft.world.level.BlockGetter;
 public class BlockOreBase extends DropExperienceBlock {
    private final boolean canSilkHarvest;
    private final boolean canFortuneHarvest;
-   private Random rand = new Random();
+   private Random random = new Random();
    private IntFunction<Item> itemToDrop;
    private Function<Random, Integer> quantityDropped;
    private int xpDropMin;
@@ -47,7 +47,7 @@ public class BlockOreBase extends DropExperienceBlock {
       return this.canSilkHarvest;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return this.itemToDrop != null ? this.itemToDrop.apply(metadata) : Item.getItemFromBlock(this);
    }
 
@@ -59,20 +59,20 @@ public class BlockOreBase extends DropExperienceBlock {
       return this.quantityDropped != null ? this.quantityDropped.apply(random) : 1;
    }
 
-   public int quantityDroppedWithBonus(int fortune, Random rand) {
-      if (fortune > 0 && this.canFortuneHarvest && this.getCloneItemStack(0, rand, fortune) != Item.getItemFromBlock(this)) {
-         int i = rand.nextInt(fortune + 2) - 1;
+   public int quantityDroppedWithBonus(int fortune, Random random) {
+      if (fortune > 0 && this.canFortuneHarvest && this.getCloneItemStack(0, random, fortune) != Item.getItemFromBlock(this)) {
+         int i = random.nextInt(fortune + 2) - 1;
          if (i < 0) {
             i = 0;
          }
 
-         return this.quantityDropped(rand) * (i + 1);
+         return this.quantityDropped(random) * (i + 1);
       } else {
-         return this.quantityDropped(rand);
+         return this.quantityDropped(random);
       }
    }
 
    public int getExpDrop(BlockGetter world, int metadata, int fortune) {
-      return this.xpDropMax > 0 ? Mth.getRandomIntegerInRange(this.rand, this.xpDropMin, this.xpDropMax) : 0;
+      return this.xpDropMax > 0 ? Mth.getRandomIntegerInRange(this.random, this.xpDropMin, this.xpDropMax) : 0;
    }
 }

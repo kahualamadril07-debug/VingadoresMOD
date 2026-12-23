@@ -46,7 +46,7 @@ public class ItemDisplayCase extends ItemUntextured {
       ItemDisplayCase.DisplayCase casing = new ItemDisplayCase.DisplayCase();
       if (stack != null) {
          if (isModified(stack)) {
-            CompoundTag nbttagcompound = stack.getTagCompound().getCompound("Case");
+            CompoundTag nbttagcompound = stack.getTag().getCompound("Case");
             casing.setTop(BlockStack.fromString(nbttagcompound.getString("Top")));
             casing.setBottom(BlockStack.fromString(nbttagcompound.getString("Bottom")));
             casing.setCorners(BlockStack.fromString(nbttagcompound.getString("Corners")));
@@ -65,8 +65,8 @@ public class ItemDisplayCase extends ItemUntextured {
    }
 
    public static void setCasing(ItemStack stack, ItemDisplayCase.DisplayCase casing) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       CompoundTag compound = new CompoundTag();
@@ -75,11 +75,11 @@ public class ItemDisplayCase extends ItemUntextured {
       compound.putString("Corners", BlockStack.toStringSafe(casing.corners));
       compound.putString("Front", BlockStack.toStringSafe(casing.front));
       compound.putString("Walls", BlockStack.toStringSafe(casing.walls));
-      stack.getTagCompound().put("Case", compound);
+      stack.getTag().put("Case", compound);
    }
 
    public static boolean isModified(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().contains("Case", 10);
+      return stack.hasTag() && stack.getTag().contains("Case", 10);
    }
 
    public static class DisplayCase {

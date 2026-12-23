@@ -48,7 +48,7 @@ public class MessageMarketplaceLicense {
 
       @SideOnly(Side.CLIENT)
       private void receiveClient() {
-         Minecraft mc = Minecraft.getMinecraft();
+         Minecraft mc = Minecraft.getInstance();
          MarketplaceLicense.LicenseCallback license = new MarketplaceLicense.LicenseCallback(
             this.fileName, this.text, response -> SHNetworkManager.wrapper.sendToServer(new MessageMarketplaceLicense.Respond(response))
          );

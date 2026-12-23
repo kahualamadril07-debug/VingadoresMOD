@@ -13,14 +13,14 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    public BehaviorTrickArrowDispense() {
    }
 
-   public final ItemStack dispense(IBlockSource source, ItemStack stack) {
+   public final ItemStack dispense(BlockSource source, ItemStack stack) {
       ItemStack stack1 = this.dispenseStack(source, stack);
       this.playDispenseSound(source, stack);
       this.spawnDispenseParticles(source, DispenserBlock.getFacingDirection(source.getBlockMetadata()));
       return stack1;
    }
 
-   protected void spawnDispenseParticles(IBlockSource source, Direction facing) {
+   protected void spawnDispenseParticles(BlockSource source, Direction facing) {
       source.getWorld().levelEvent(2000, source.getXInt(), source.getYInt(), source.getZInt(), this.func_82488_a(facing));
    }
 
@@ -28,8 +28,8 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
       return facing.getFrontOffsetX() + 1 + (facing.getFrontOffsetZ() + 1) * 3;
    }
 
-   public ItemStack dispenseStack(IBlockSource source, ItemStack stack) {
-      ArrowType type = ArrowType.getArrowById(stack.getMetadata());
+   public ItemStack dispenseStack(BlockSource source, ItemStack stack) {
+      ArrowType type = ArrowType.getArrowById(stack.getDamageValue());
       IPosition pos = DispenserBlock.getIPositionFromBlockSource(source);
       if (type.canDispense(source, stack)) {
          type.shoot(source.getWorld(), null, source, null, stack.splitStack(1), 0.0F);
@@ -41,8 +41,8 @@ public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
       }
    }
 
-   protected void playDispenseSound(IBlockSource source, ItemStack stack) {
-      ArrowType type = ArrowType.getArrowById(stack.getMetadata());
+   protected void playDispenseSound(BlockSource source, ItemStack stack) {
+      ArrowType type = ArrowType.getArrowById(stack.getDamageValue());
       if (type.canDispense(source, stack)) {
          source.getWorld().levelEvent(1002, source.getXInt(), source.getYInt(), source.getZInt(), 0);
       } else {

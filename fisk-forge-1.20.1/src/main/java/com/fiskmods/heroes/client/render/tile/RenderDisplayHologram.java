@@ -18,7 +18,7 @@ import com.fiskmods.heroes.client.compat.BufferUtils;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class RenderDisplayHologram extends TileEntitySpecialRenderer {
-   private final Random rand = new Random();
+   private final Random random = new Random();
 
    public RenderDisplayHologram() {
    }
@@ -49,8 +49,8 @@ public class RenderDisplayHologram extends TileEntitySpecialRenderer {
             }
 
             if (tile.hasInterference) {
-               this.rand.setSeed(1488142959442540L + (long)(tile.fakePlayer.ticksExisted * 0.75) * 44133L);
-               GL11.glColorMask(this.rand.nextFloat() < 0.8F, this.rand.nextFloat() < 0.8F, this.rand.nextFloat() < 0.8F, false);
+               this.random.setSeed(1488142959442540L + (long)(tile.fakePlayer.tickCount * 0.75) * 44133L);
+               GL11.glColorMask(this.random.nextFloat() < 0.8F, this.random.nextFloat() < 0.8F, this.random.nextFloat() < 0.8F, false);
                this.renderPlayer(tile, partialTicks);
                GL11.glColorMask(true, true, true, true);
             } else if (!tile.isRedstonePowered()) {
@@ -73,7 +73,7 @@ public class RenderDisplayHologram extends TileEntitySpecialRenderer {
          RenderManager.instance.renderEntityWithPosYaw(tile.fakePlayer, 0.0, 0.0, 0.0, 0.0F, partialTicks);
       } else {
          RandFunc r = RandFunc.INSTANCE;
-         r.set(tile.fakePlayer.ticksExisted);
+         r.set(tile.fakePlayer.tickCount);
          float prog = FiskMath.curve(f) * tile.fakePlayer.height * 1.5F;
          float f1 = 0.1F * Mth.sin((float)(f * f * Math.PI));
          GL11.glPushMatrix();

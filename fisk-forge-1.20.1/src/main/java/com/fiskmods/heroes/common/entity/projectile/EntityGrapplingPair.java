@@ -41,7 +41,7 @@ public class EntityGrapplingPair extends AbstractEntityGrapplingHook {
 
    public void update(Entity e) {
       if (this.hookedEntity == e && this.inGround) {
-         Vec3 v = Vec3.createVectorHelper(this.posX - e.posX, this.posY - e.posY, this.posZ - e.posZ)
+         Vec3 v = Vec3.create(this.posX - e.posX, this.posY - e.posY, this.posZ - e.posZ)
             .normalize();
          double d = 0.9;
          double d1 = 0.35;

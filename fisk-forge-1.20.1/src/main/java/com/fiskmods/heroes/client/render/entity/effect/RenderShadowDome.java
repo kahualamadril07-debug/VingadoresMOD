@@ -55,7 +55,7 @@ public class RenderShadowDome extends Render {
       GL11.glMatrixMode(5890);
       GL11.glLoadIdentity();
       GL11.glScalef(-1.0F, 0.5F, -1.0F);
-      GL11.glTranslatef((entity.ticksExisted + partialTicks) / 200.0F % 1.0F, 1.0F - entity.getCastTimer(partialTicks), 0.0F);
+      GL11.glTranslatef((entity.tickCount + partialTicks) / 200.0F % 1.0F, 1.0F - entity.getCastTimer(partialTicks), 0.0F);
       texture.render(() -> model.render(1.0F));
       GL11.glMatrixMode(5890);
       GL11.glLoadIdentity();

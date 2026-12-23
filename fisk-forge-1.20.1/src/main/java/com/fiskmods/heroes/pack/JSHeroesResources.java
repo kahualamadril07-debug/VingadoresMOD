@@ -33,7 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 public enum JSHeroesResources {
    INSTANCE;
 
-   private static Minecraft mc = Minecraft.getMinecraft();
+   private static Minecraft mc = Minecraft.getInstance();
    private static int lastWorld;
    private Map<String, Set<String>> warnings = new HashMap<>();
    private boolean releaseWarnings;
@@ -119,20 +119,20 @@ public enum JSHeroesResources {
             }
          }
 
-         if (this.releaseWarnings && mc.thePlayer != null) {
+         if (this.releaseWarnings && mc.player != null) {
             for (java.util.Map.Entry<String, Set<String>> e : this.warnings.entrySet()) {
                IChatComponent message = new ChatComponentTranslation(
                   "commands.fiskheroes.reload.error.resources", new Object[]{e.getKey(), e.getValue().size()}
                );
                message.getChatStyle().setColor(EnumChatFormatting.DARK_RED);
-               mc.thePlayer.sendSystemMessage(message);
+               mc.player.sendSystemMessage(message);
                List<String> list = new ArrayList<>(e.getValue());
                list.sort(null);
 
                for (String s : list) {
                   IChatComponent var12 = new ChatComponentText(s);
                   var12.getChatStyle().setColor(EnumChatFormatting.RED);
-                  mc.thePlayer.sendSystemMessage(var12);
+                  mc.player.sendSystemMessage(var12);
                }
             }
 

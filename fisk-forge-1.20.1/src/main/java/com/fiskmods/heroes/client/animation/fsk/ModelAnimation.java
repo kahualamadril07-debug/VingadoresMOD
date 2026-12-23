@@ -31,7 +31,7 @@ public class ModelAnimation {
          this.animation.set(0, motion.x);
          this.animation.set(1, motion.y);
          this.animation.set(2, motion.z);
-         this.animation.set(8, entity.ticksExisted + ClientRenderHandler.renderTick);
+         this.animation.set(8, entity.tickCount + ClientRenderHandler.renderTick);
          this.animation.set(10, SHRenderHelper.interpolate(entity.yRot, entity.yRotO));
          this.animation.set(11, SHRenderHelper.interpolate(entity.xRot, entity.xRotO));
       } else {

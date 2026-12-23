@@ -54,16 +54,16 @@ public class ItemCactusJournal extends ItemMetahumanLog {
    }
 
    public static ItemStack setEntries(ItemStack stack, byte[] entries) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putByteArray("Entries", entries);
+      stack.getTag().putByteArray("Entries", entries);
       return stack;
    }
 
    public static byte[] getEntries(ItemStack stack) {
-      return stack.hasTagCompound() ? stack.getTagCompound().getByteArray("Entries") : new byte[0];
+      return stack.hasTag() ? stack.getTag().getByteArray("Entries") : new byte[0];
    }
 
    public static boolean hasEntry(ItemStack stack, int entry) {

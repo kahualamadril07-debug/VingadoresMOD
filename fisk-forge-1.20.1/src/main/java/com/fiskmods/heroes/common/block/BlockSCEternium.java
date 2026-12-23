@@ -37,13 +37,13 @@ public class BlockSCEternium extends Block {
       return false;
    }
 
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random random) {
       for (int i = 0; i < 10; i++) {
          SHParticleType.ETERNIUM_AURA
             .spawn(
-               x + 0.5 + (rand.nextFloat() * 2.0F - 1.0F) * 0.1,
-               y + 0.5 + (rand.nextFloat() * 2.0F - 1.0F) * 0.1,
-               z + 0.5 + (rand.nextFloat() * 2.0F - 1.0F) * 0.1,
+               x + 0.5 + (random.nextFloat() * 2.0F - 1.0F) * 0.1,
+               y + 0.5 + (random.nextFloat() * 2.0F - 1.0F) * 0.1,
+               z + 0.5 + (random.nextFloat() * 2.0F - 1.0F) * 0.1,
                0.0,
                0.0,
                0.0

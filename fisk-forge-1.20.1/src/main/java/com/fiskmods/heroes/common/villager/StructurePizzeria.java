@@ -23,15 +23,15 @@ public class StructurePizzeria extends Village {
    public StructurePizzeria() {
    }
 
-   public StructurePizzeria(Start start, int type, Random rand, StructureBoundingBox bb, int dir) {
+   public StructurePizzeria(Start start, int type, Random random, StructureBoundingBox bb, int dir) {
       super(start, type);
       this.coordBaseMode = dir;
       this.boundingBox = bb;
    }
 
-   public static StructurePizzeria func_74915_a(Start start, List pieces, Random rand, int minX, int minY, int minZ, int dir, int type) {
+   public static StructurePizzeria func_74915_a(Start start, List pieces, Random random, int minX, int minY, int minZ, int dir, int type) {
       StructureBoundingBox bb = StructureBoundingBox.getComponentToAddBoundingBox(minX, minY, minZ, 0, 0, 0, 11, 7, 12, dir);
-      return canVillageGoDeeper(bb) && StructureComponent.findIntersecting(pieces, bb) == null ? new StructurePizzeria(start, type, rand, bb, dir) : null;
+      return canVillageGoDeeper(bb) && StructureComponent.findIntersecting(pieces, bb) == null ? new StructurePizzeria(start, type, random, bb, dir) : null;
    }
 
    protected void writeStructureToNBT(CompoundTag nbt) {
@@ -46,7 +46,7 @@ public class StructurePizzeria extends Village {
       this.hasMadePizza = nbt.getBoolean("Pizza");
    }
 
-   public boolean addComponentParts(Level world, Random rand, StructureBoundingBox bb) {
+   public boolean addComponentParts(Level world, Random random, StructureBoundingBox bb) {
       if (this.field_143015_k < 0) {
          this.field_143015_k = this.getAverageGroundLevel(world, bb);
          if (this.field_143015_k < 0) {
@@ -99,7 +99,7 @@ public class StructurePizzeria extends Village {
          if (bb.isVecInside(j, i, k)) {
             this.hasMadeChest = true;
             this.generateStructureChestContents(
-               world, bb, rand, 1, 1, 6, ChestGenHooks.getItems("fiskheroes.pizzeriaChest", rand), ChestGenHooks.getCount("fiskheroes.pizzeriaChest", rand)
+               world, bb, random, 1, 1, 6, ChestGenHooks.getItems("fiskheroes.pizzeriaChest", random), ChestGenHooks.getCount("fiskheroes.pizzeriaChest", random)
             );
          }
       }
@@ -113,7 +113,7 @@ public class StructurePizzeria extends Village {
                world.setBlock(j, i, k, ModBlocks.pizza, 0, 2);
                TileEntityPizza tile = (TileEntityPizza)world.getBlockEntity(j, i, k);
                if (tile != null) {
-                  tile.pizza = Pizza.generate(rand, 1 + rand.nextInt(3));
+                  tile.pizza = Pizza.generate(random, 1 + random.nextInt(3));
                }
             }
 
@@ -140,8 +140,8 @@ public class StructurePizzeria extends Village {
       this.fillWithBlocks(world, bb, 6, 1, 0, 6, 2, 0, Blocks.fence, Blocks.fence, false);
       this.fillWithMetadataBlocks(world, bb, 1, 3, 0, 6, 3, 1, Blocks.wool, 13, Blocks.wool, 13, false);
       this.fillWithMetadataBlocks(world, bb, 1, 4, 2, 6, 4, 3, Blocks.wool, 13, Blocks.wool, 13, false);
-      this.placeDoorAtCurrentPosition(world, bb, rand, 9, 1, 4, this.getMetadataWithOffset(Blocks.wooden_door, 3));
-      this.placeDoorAtCurrentPosition(world, bb, rand, 8, 1, 4, this.getMetadataWithOffset(Blocks.wooden_door, 3));
+      this.placeDoorAtCurrentPosition(world, bb, random, 9, 1, 4, this.getMetadataWithOffset(Blocks.wooden_door, 3));
+      this.placeDoorAtCurrentPosition(world, bb, random, 8, 1, 4, this.getMetadataWithOffset(Blocks.wooden_door, 3));
 
       for (int var13 = 0; var13 < 2; var13++) {
          int j = var13 * 2;

@@ -29,7 +29,7 @@ public class TextureHelper {
    public static final ResourceLocation NULL_TEXTURE = new ResourceLocation("fiskheroes", "textures/null.png");
    public static final ResourceLocation RES_ITEM_GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");
    public static final ResourceLocation MISSING_TEXTURE = new ResourceLocation("missingno");
-   private static final Minecraft mc = Minecraft.getMinecraft();
+   private static final Minecraft mc = Minecraft.getInstance();
 
    public TextureHelper() {
    }

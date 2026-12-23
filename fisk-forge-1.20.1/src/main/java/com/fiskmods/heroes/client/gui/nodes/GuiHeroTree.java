@@ -121,9 +121,9 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
 
             if (this.unlockTimer > 1.0F) {
                if (this.sidebar.selected() != null) {
-                  FabricatorData.NodeEntry e = this.sidebar.selected().entry.get(this.mc.thePlayer);
-                  if (e.canUnlock(this.mc.thePlayer)) {
-                     e.unlock(this.mc.thePlayer);
+                  FabricatorData.NodeEntry e = this.sidebar.selected().entry.get(this.mc.player);
+                  if (e.canUnlock(this.mc.player)) {
+                     e.unlock(this.mc.player);
                      SHNetworkManager.wrapper.sendToServer(new MessageFabricator.Unlock(e));
                   }
                }
@@ -230,7 +230,7 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
          this.searchBox.drawTextBox(mx, my, partialTicks, this.mc);
          this.sidebar.drawSidebar(mouseX, mouseY, partialTicks, this.mc, this.font);
          super.render(mx, my, partialTicks);
-         List<String> text = this.sidebar.getHoverText(this.mc.thePlayer);
+         List<String> text = this.sidebar.getHoverText(this.mc.player);
          if (!text.isEmpty()) {
             this.drawHoveringText(text, mx, my, this.font);
          }

@@ -57,7 +57,7 @@ public enum TickrateHandler {
    @SubscribeEvent
    @SideOnly(Side.CLIENT)
    public void onClientTick(ClientTickEvent event) {
-      Minecraft mc = Minecraft.getMinecraft();
+      Minecraft mc = Minecraft.getInstance();
       if (mc.isGamePaused()) {
          updateClientTickrate(20.0F);
       } else if (mc.theWorld != null) {
@@ -80,7 +80,7 @@ public enum TickrateHandler {
    }
 
    public static void updateClientTickrate(float tickrate) {
-      Minecraft mc = Minecraft.getMinecraft();
+      Minecraft mc = Minecraft.getInstance();
 
       try {
          if (tickrate != clientTickrate) {

@@ -78,8 +78,8 @@ public class JSBlock {
       int meta = this.metadata();
       return JSItem.wrap(
          new ItemStack(
-            this.block.getCloneItemStack(meta, this.world.rand, 0),
-            this.block.quantityDropped(meta, 0, this.world.rand),
+            this.block.getCloneItemStack(meta, this.world.random, 0),
+            this.block.quantityDropped(meta, 0, this.world.random),
             this.block.damageDropped(meta)
          )
       );

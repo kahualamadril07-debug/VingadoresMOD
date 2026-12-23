@@ -37,7 +37,7 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
    }
 
    public void tick() {
-      this.ticksExisted++;
+      this.tickCount++;
       DataVar.tick(this);
       if (this.wornSuit != null) {
          int max = this.wornSuit.maskToggleTicks;
@@ -68,6 +68,6 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
    }
 
    public void playSound(String sound, float volume, float pitch) {
-      Minecraft.getMinecraft().thePlayer.playSound(sound, volume, pitch);
+      Minecraft.getInstance().player.playSound(sound, volume, pitch);
    }
 }

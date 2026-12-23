@@ -67,10 +67,10 @@ public class CommandSuit extends CommandSH {
          }
 
          String s = compound.getString("Id");
-         Random rand = new Random();
+         Random random = new Random();
          boolean iterate = false;
          if (compound.contains("Seed")) {
-            rand.setSeed(compound.getLong("Seed"));
+            random.setSeed(compound.getLong("Seed"));
          }
 
          if (compound.contains("Iterate", 99)) {
@@ -82,14 +82,14 @@ public class CommandSuit extends CommandSH {
             Map<String, Integer> map = new HashMap<>();
 
             for (int i = 0; i < list.size(); i++) {
-               CompoundTag tag = list.getCompoundTagAt(i);
+               CompoundTag tag = list.getCompound(i);
                if (tag.contains("Id")) {
                   map.put(tag.getString("Id"), Math.max(tag.getInt("Weight"), 1));
                }
             }
 
             if (!map.isEmpty()) {
-               s = FiskMath.getWeighted(rand, map);
+               s = FiskMath.getWeighted(random, map);
             }
          }
 
@@ -109,10 +109,10 @@ public class CommandSuit extends CommandSH {
                   map.put(hero, 1.0F + (10 - hero.getTier().tier) * bias);
                }
 
-               s = Hero.getNameForHero(FiskMath.getWeighted(rand, map));
+               s = Hero.getNameForHero(FiskMath.getWeighted(random, map));
             } else {
                List<Hero> list = Lists.newArrayList(iter);
-               s = Hero.getNameForHero(list.get(rand.nextInt(list.size())));
+               s = Hero.getNameForHero(list.get(random.nextInt(list.size())));
             }
          }
 
@@ -126,7 +126,7 @@ public class CommandSuit extends CommandSH {
 
          Collection<HeroIteration> c = iter.hero.getIterations();
          if (iterate && !c.isEmpty()) {
-            iter = (HeroIteration)Iterables.get(c, rand.nextInt(c.size()));
+            iter = (HeroIteration)Iterables.get(c, random.nextInt(c.size()));
          }
 
          CompoundTag tag = compound.getCompound("NBT");
@@ -144,7 +144,7 @@ public class CommandSuit extends CommandSH {
                   stack.setMetadata(Math.round((1.0F - durability) * stack.getMaxDurability()));
                }
 
-               stack.setTagCompound(SaveHelper.merge(stack.getTagCompound(), tag));
+               stack.setTag(SaveHelper.merge(stack.getTag(), tag));
             }
 
             if (equip && (stack != null || force)) {

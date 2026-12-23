@@ -70,15 +70,15 @@ public class SkyRendererMoon extends IRenderHandler {
    }
 
    private void renderStars() {
-      Random rand = new Random(10842L);
+      Random random = new Random(10842L);
       Tessellator tessellator = Tessellator.instance;
       tessellator.startDrawingQuads();
 
       for (int i = 0; i < 12000; i++) {
-         double d0 = rand.nextFloat() * 2.0F - 1.0F;
-         double d1 = rand.nextFloat() * 2.0F - 1.0F;
-         double d2 = rand.nextFloat() * 2.0F - 1.0F;
-         double d3 = 0.15F + rand.nextFloat() * 0.1F;
+         double d0 = random.nextFloat() * 2.0F - 1.0F;
+         double d1 = random.nextFloat() * 2.0F - 1.0F;
+         double d2 = random.nextFloat() * 2.0F - 1.0F;
+         double d3 = 0.15F + random.nextFloat() * 0.1F;
          double d4 = d0 * d0 + d1 * d1 + d2 * d2;
          if (d4 < 1.0 && d4 > 0.01) {
             d4 = 1.0 / Math.sqrt(d4);
@@ -94,10 +94,10 @@ public class SkyRendererMoon extends IRenderHandler {
             double d11 = Math.atan2(Math.sqrt(d0 * d0 + d2 * d2), d1);
             double d12 = Math.sin(d11);
             double d13 = Math.cos(d11);
-            double d14 = rand.nextDouble() * Math.PI * 2.0;
+            double d14 = random.nextDouble() * Math.PI * 2.0;
             double d15 = Math.sin(d14);
             double d16 = Math.cos(d14);
-            tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, rand.nextInt(100) * rand.nextFloat() / 255.0F);
+            tessellator.setColorRGBA_F(1.0F, 1.0F, 1.0F, random.nextInt(100) * random.nextFloat() / 255.0F);
 
             for (int j = 0; j < 4; j++) {
                double d17 = 0.0;
@@ -204,7 +204,7 @@ public class SkyRendererMoon extends IRenderHandler {
       GL11.glBlendFunc(770, 771);
       GL11.glPopMatrix();
       GL11.glDisable(3553);
-      double d = mc.thePlayer.getPosition(partialTicks).y - (mc.theWorld.getHorizon() * 0.0 + 100.0);
+      double d = mc.player.getPosition(partialTicks).y - (mc.theWorld.getHorizon() * 0.0 + 100.0);
       GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);
       if (d < 0.0) {
          GL11.glPushMatrix();

@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public abstract class TutorialElement {
    public static final ResourceLocation ICONS = new ResourceLocation("fisktag", "textures/gui/tutorial.png");
-   protected static final Minecraft MC = Minecraft.getMinecraft();
+   protected static final Minecraft MC = Minecraft.getInstance();
    private float timer;
    private float prevTimer;
    protected boolean closed;

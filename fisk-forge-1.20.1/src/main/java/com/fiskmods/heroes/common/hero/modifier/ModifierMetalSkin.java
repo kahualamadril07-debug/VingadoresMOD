@@ -25,7 +25,7 @@ public class ModifierMetalSkin extends Modifier {
             AABB aabb = entity.boundingBox.contract(0.001, 0.001, 0.001);
             if (entity.isInWater()) {
                if (Vars.METAL_HEAT.get(entity) > 0.0F) {
-                  if (entity.ticksExisted % 2 == 0) {
+                  if (entity.tickCount % 2 == 0) {
                      entity.playSound(
                         "random.fizz",
                         1.0F,

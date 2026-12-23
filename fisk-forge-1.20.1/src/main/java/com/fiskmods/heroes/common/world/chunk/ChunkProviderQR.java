@@ -272,7 +272,7 @@ public class ChunkProviderQR implements ChunkSource {
 
    public void populate(ChunkSource provider, int chunkX, int chunkZ) {
       FallingBlock.fallInstantly = true;
-      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.level.rand, chunkX, chunkZ, false));
+      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.level.random, chunkX, chunkZ, false));
       int x = chunkX * 16;
       int z = chunkZ * 16;
       if (TerrainGen.populate(provider, this.level, this.random, chunkX, chunkZ, false, EventType.CUSTOM)) {
@@ -314,10 +314,10 @@ public class ChunkProviderQR implements ChunkSource {
       }
 
       Biome biome = this.level.getBiome(x + 16, z + 16);
-      biome.decorate(this.level, this.level.rand, x, z);
+      biome.decorate(this.level, this.level.random, x, z);
       MinecraftForge.EVENT_BUS.post(new Post(this.level, this.random, x, z));
       MinecraftForge.EVENT_BUS
-         .post(new net.minecraftforge.event.level.PopulateChunkEvent.Post(provider, this.level, this.level.rand, chunkX, chunkZ, false));
+         .post(new net.minecraftforge.event.level.PopulateChunkEvent.Post(provider, this.level, this.level.random, chunkX, chunkZ, false));
       FallingBlock.fallInstantly = false;
    }
 

@@ -14,7 +14,7 @@ public class GuiInventoryItem<T extends InventoryItem<T>> extends GuiContainer {
    public final InventoryItem<T> inventoryItem;
    public final ItemStack containerItem;
 
-   public GuiInventoryItem(InventoryPlayer inventoryPlayer, InventoryItem<T> inventory) {
+   public GuiInventoryItem(Inventory inventoryPlayer, InventoryItem<T> inventory) {
       super(inventory.createContainer(inventoryPlayer));
       this.containerItem = inventory.containerItem;
       this.inventoryItem = inventory;

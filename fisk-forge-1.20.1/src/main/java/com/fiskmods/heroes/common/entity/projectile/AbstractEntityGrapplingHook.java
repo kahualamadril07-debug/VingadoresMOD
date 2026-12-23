@@ -91,13 +91,13 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile imple
 
    @Override
    public void writeSpawnData(ByteBuf buf) {
-      buf.writeInt(this.shootingEntity != null ? this.shootingEntity.getId() : -1);
+      buf.writeInt(this.owner != null ? this.owner.getId() : -1);
       buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getId() : -1);
    }
 
    @Override
    public void readSpawnData(ByteBuf buf) {
-      this.shootingEntity = this.level.getEntityByID(buf.readInt());
+      this.owner = this.level.getEntityByID(buf.readInt());
       this.hookedEntity = this.level.getEntityByID(buf.readInt());
    }
 }

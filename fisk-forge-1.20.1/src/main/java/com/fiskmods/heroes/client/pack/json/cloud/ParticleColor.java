@@ -23,12 +23,12 @@ public class ParticleColor {
       this.link = index;
    }
 
-   public ParticleColor(float base, float rand) {
-      this.data = new float[][]{{base, rand}, {base, rand}};
+   public ParticleColor(float base, float random) {
+      this.data = new float[][]{{base, random}, {base, random}};
    }
 
-   public ParticleColor(float[] base, float[] rand, int index) {
-      this.data = new float[][]{{base[index], rand[index]}, {base[index], rand[index]}};
+   public ParticleColor(float[] base, float[] random, int index) {
+      this.data = new float[][]{{base[index], random[index]}, {base[index], random[index]}};
       this.link = index;
    }
 
@@ -72,7 +72,7 @@ public class ParticleColor {
          float[] start = null;
          float[] end = null;
          float base = 0.0F;
-         float rand = 0.0F;
+         float random = 0.0F;
          in.beginObject();
 
          while (in.hasNext()) {
@@ -95,7 +95,7 @@ public class ParticleColor {
                   }
 
                   if (name.equals("rand")) {
-                     rand = (float)in.nextDouble();
+                     random = (float)in.nextDouble();
                      continue;
                   }
                }
@@ -105,7 +105,7 @@ public class ParticleColor {
          }
 
          in.endObject();
-         return start != null && end != null ? new ParticleColor(start, end) : new ParticleColor(base, rand);
+         return start != null && end != null ? new ParticleColor(start, end) : new ParticleColor(base, random);
       }
    }
 

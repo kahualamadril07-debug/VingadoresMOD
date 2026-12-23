@@ -62,7 +62,7 @@ public class HeroEffectBeam extends HeroEffectJson {
             GL11.glEnable(2884);
             this.pushTexture();
             float partialTicks = FiskHeroes.proxy.getRenderTick();
-            float time = entity.ticksExisted + partialTicks;
+            float time = entity.tickCount + partialTicks;
             boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
             boolean isFirstPerson = isClientPlayer && this.mc.gameSettings.thirdPersonView == 0;
             if (!hand && this.mirror && this.anchor == this.anchor.opposite()) {
@@ -132,7 +132,7 @@ public class HeroEffectBeam extends HeroEffectJson {
 
          for (HeroEffectBeam.ComponentBeam c : this.componentBeams) {
             Point3f p = c.getOffset(isFirstPerson);
-            Vec3 src = Vec3.createVectorHelper(p.x * scale, p.y * scale, p.z * scale);
+            Vec3 src = Vec3.create(p.x * scale, p.y * scale, p.z * scale);
             Vec3 dst = src.addVector(c.direction[0] * length, c.direction[1] * length, c.direction[2] * length);
             aspect.renderer
                .render(

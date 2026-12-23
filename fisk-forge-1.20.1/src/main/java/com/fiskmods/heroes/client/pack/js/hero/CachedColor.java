@@ -76,7 +76,7 @@ public class CachedColor {
 
    @Accessor.Hide
    public Vec3 toVector() {
-      return Vec3.createVectorHelper(this.rgb[0], this.rgb[1], this.rgb[2]);
+      return Vec3.create(this.rgb[0], this.rgb[1], this.rgb[2]);
    }
 
    @Accessor.Desc("Checks if this color has been set, or if a \"default\" one should be used instead.")

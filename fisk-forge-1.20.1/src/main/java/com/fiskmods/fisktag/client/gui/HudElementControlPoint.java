@@ -174,7 +174,7 @@ public class HudElementControlPoint extends HudElement {
       if (!this.mc.isGamePaused()) {
          Optional<ControlPoint> newPoint = FiskTagSession.get(this.mc.theWorld)
             .map(FiskTagSession::getMatch)
-            .flatMap(t -> t.controlPoints.stream().filter(p -> p.contains(this.mc.thePlayer)).findFirst());
+            .flatMap(t -> t.controlPoints.stream().filter(p -> p.contains(this.mc.player)).findFirst());
          boolean flag = this.point == null;
          if (newPoint.isPresent()) {
             this.point = newPoint.get();

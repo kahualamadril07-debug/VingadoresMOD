@@ -22,7 +22,7 @@ import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
 
 public class EntityProjectileNew extends Entity implements Projectile, IEntityAdditionalSpawnData {
-   public Entity shootingEntity;
+   public Entity owner;
    protected String shooterName = null;
    private Block inTile;
    protected int inData;
@@ -48,7 +48,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
 
    public EntityProjectileNew(Level world, LivingEntity entity) {
       this(world);
-      this.shootingEntity = entity;
+      this.owner = entity;
       this.shootFrom(entity);
    }
 
@@ -70,20 +70,20 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    }
 
    public void setThrowableHeading(double x, double y, double z, float speed, float stray) {
-      float f = Mth.sqrt_double(x * x + y * y + z * z);
+      float f = Mth.sqrt(x * x + y * y + z * z);
       x /= f;
       y /= f;
       z /= f;
-      x += this.rand.nextGaussian() * (this.rand.nextBoolean() ? -1 : 1) * 0.0075 * stray;
-      y += this.rand.nextGaussian() * (this.rand.nextBoolean() ? -1 : 1) * 0.0075 * stray;
-      z += this.rand.nextGaussian() * (this.rand.nextBoolean() ? -1 : 1) * 0.0075 * stray;
+      x += this.random.nextGaussian() * (this.random.nextBoolean() ? -1 : 1) * 0.0075 * stray;
+      y += this.random.nextGaussian() * (this.random.nextBoolean() ? -1 : 1) * 0.0075 * stray;
+      z += this.random.nextGaussian() * (this.random.nextBoolean() ? -1 : 1) * 0.0075 * stray;
       x *= speed;
       y *= speed;
       z *= speed;
       this.motionX = x;
       this.motionY = y;
       this.motionZ = z;
-      float f1 = Mth.sqrt_double(x * x + z * z);
+      float f1 = Mth.sqrt(x * x + z * z);
       this.yRotO = this.yRot = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
       this.xRotO = this.xRot = (float)(Math.atan2(y, f1) * 180.0 / Math.PI);
       this.ticksInGround = 0;
@@ -101,7 +101,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.motionY = y;
       this.motionZ = z;
       if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
-         float f = Mth.sqrt_double(x * x + z * z);
+         float f = Mth.sqrt(x * x + z * z);
          this.yRotO = this.yRot = (float)(Math.atan2(x, z) * 180.0 / Math.PI);
          this.xRotO = this.xRot = (float)(Math.atan2(y, f) * 180.0 / Math.PI);
          this.xRotO = this.xRot;
@@ -112,11 +112,11 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    }
 
    public Entity getShooter() {
-      if (this.shootingEntity == null && this.shooterName != null) {
-         this.shootingEntity = this.level.getPlayerByName(this.shooterName);
+      if (this.owner == null && this.shooterName != null) {
+         this.owner = this.level.getPlayerByName(this.shooterName);
       }
 
-      return this.shootingEntity;
+      return this.owner;
    }
 
    protected void defineSynchedData() {
@@ -159,13 +159,13 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.motionX = (float)(mop.hitVec.x - this.posX);
       this.motionY = (float)(mop.hitVec.y - this.posY);
       this.motionZ = (float)(mop.hitVec.z - this.posZ);
-      float velocity = Mth.sqrt_double(
+      float velocity = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       this.posX = this.posX - this.motionX / velocity * 0.05;
       this.posY = this.posY - this.motionY / velocity * 0.05;
       this.posZ = this.posZ - this.motionZ / velocity * 0.05;
-      this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
+      this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
       this.inGround = true;
       this.arrowShake = 7;
       if (this.inTile.defaultBlockState() != Material.air) {
@@ -179,7 +179,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    public void tick() {
       super.tick();
       if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
-         float f = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         float f = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          this.yRotO = this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
          this.xRotO = this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
       }
@@ -188,7 +188,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       if (block.defaultBlockState() != Material.air) {
          block.setBlockBoundsBasedOnState(this.level, this.xTile, this.yTile, this.zTile);
          AABB aabb = block.getCollisionShape(this.level, this.xTile, this.yTile, this.zTile);
-         if (aabb != null && aabb.isVecInside(Vec3.createVectorHelper(this.posX, this.posY, this.posZ))) {
+         if (aabb != null && aabb.isVecInside(Vec3.create(this.posX, this.posY, this.posZ))) {
             this.inGround = true;
          }
       }
@@ -206,23 +206,23 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
             }
          } else {
             this.inGround = false;
-            this.motionX = this.motionX * (this.rand.nextFloat() * 0.2F);
-            this.motionY = this.motionY * (this.rand.nextFloat() * 0.2F);
-            this.motionZ = this.motionZ * (this.rand.nextFloat() * 0.2F);
+            this.motionX = this.motionX * (this.random.nextFloat() * 0.2F);
+            this.motionY = this.motionY * (this.random.nextFloat() * 0.2F);
+            this.motionZ = this.motionZ * (this.random.nextFloat() * 0.2F);
             this.ticksInGround = 0;
             this.ticksInAir = 0;
          }
       } else {
          this.ticksInAir++;
-         Vec3 vec31 = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-         Vec3 vec3 = Vec3.createVectorHelper(
+         Vec3 vec31 = Vec3.create(this.posX, this.posY, this.posZ);
+         Vec3 vec3 = Vec3.create(
             this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
          );
          MovingObjectPosition mop = this.level.rayTraceBlocks(vec31, vec3, false, true, false);
-         vec31 = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-         vec3 = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+         vec31 = Vec3.create(this.posX, this.posY, this.posZ);
+         vec3 = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          if (mop != null) {
-            vec3 = Vec3.createVectorHelper(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
+            vec3 = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
          List<Entity> list = this.level
@@ -231,7 +231,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          double d0 = 0.0;
 
          for (Entity entity1 : list) {
-            if (entity1.canBeCollidedWith() && (entity1 != this.shootingEntity || this.ticksInAir >= 5)) {
+            if (entity1.canBeCollidedWith() && (entity1 != this.owner || this.ticksInAir >= 5)) {
                float f1 = 0.3F;
                AABB aabb = entity1.boundingBox.expand(f1, f1, f1);
                MovingObjectPosition mop1 = aabb.calculateIntercept(vec31, vec3);
@@ -251,7 +251,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
 
          if (mop != null && mop.entityHit != null && mop.entityHit instanceof Player) {
             Player player = (Player)mop.entityHit;
-            if (player.getAbilities.invulnerable || this.shootingEntity instanceof Player && !((Player)this.shootingEntity).canAttackPlayer(player)
+            if (player.getAbilities.invulnerable || this.owner instanceof Player && !((Player)this.owner).canAttackPlayer(player)
                )
              {
                mop = null;
@@ -271,7 +271,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
             this.motionX = this.motionY = this.motionZ = 0.0;
          }
 
-         float f2 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         float f2 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
          this.xRot = (float)(Math.atan2(this.motionY, f2) * 180.0 / Math.PI);
 
@@ -335,8 +335,8 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       compound.putByte("inData", (byte)this.inData);
       compound.putByte("shake", (byte)this.arrowShake);
       compound.putByte("inGround", (byte)(this.inGround ? 1 : 0));
-      if ((this.shooterName == null || this.shooterName.length() == 0) && this.shootingEntity instanceof Player) {
-         this.shooterName = this.shootingEntity.getName();
+      if ((this.shooterName == null || this.shooterName.length() == 0) && this.owner instanceof Player) {
+         this.shooterName = this.owner.getName();
       }
 
       compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);
@@ -371,13 +371,13 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    }
 
    public void writeSpawnData(ByteBuf buffer) {
-      buffer.writeInt(this.shootingEntity != null ? this.shootingEntity.getId() : -1);
+      buffer.writeInt(this.owner != null ? this.owner.getId() : -1);
    }
 
    public void readSpawnData(ByteBuf buffer) {
       Entity shooter = this.level.getEntityByID(buffer.readInt());
       if (shooter instanceof LivingEntity) {
-         this.shootingEntity = shooter;
+         this.owner = shooter;
       }
    }
 }

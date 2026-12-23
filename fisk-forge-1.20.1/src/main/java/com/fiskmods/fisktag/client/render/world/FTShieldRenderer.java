@@ -40,7 +40,7 @@ public enum FTShieldRenderer {
    INSTANCE;
 
    private static final int[] ROT_MATRIX = new int[]{0, 0, 0, 2, 1, -1, 0};
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final ICamera camera = new Frustrum();
 
    FTShieldRenderer() {
@@ -64,7 +64,7 @@ public enum FTShieldRenderer {
             ShieldShader shader = SHResourceHandler.getShieldShader();
             if (shader != null) {
                shader.start();
-               shader.setTime((this.mc.thePlayer.ticksExisted + event.partialTicks) / 20.0F);
+               shader.setTime((this.mc.player.tickCount + event.partialTicks) / 20.0F);
             }
 
             for (ShieldBarrier shield : match.shields) {
@@ -149,7 +149,7 @@ public enum FTShieldRenderer {
       ForgeDirection dir = InteractionPlaceShield.getFacing(entity);
       float w = e.get(PowerProperty.MAX_WIDTH) / 2.0F;
       float h = e.get(PowerProperty.MAX_HEIGHT);
-      float t = entity.ticksExisted + partialTicks;
+      float t = entity.tickCount + partialTicks;
       int a = Math.round(80.0F + 20.0F * Mth.sin((float) Math.PI * t / 10.0F));
       GL11.glDisable(3553);
       GL11.glBlendFunc(770, 32772);

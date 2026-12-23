@@ -23,7 +23,7 @@ public class SFXGunShoot {
       } else {
          float range = 128.0F;
 
-         for (Player player : world.playerEntities) {
+         for (Player player : world.players()) {
             if (player != entity && player.distanceToSqr(entity) < range * range) {
                ByteBuf buf = Unpooled.buffer();
                buf.writeInt(entity.getId());

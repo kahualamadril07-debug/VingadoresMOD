@@ -48,8 +48,8 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
       }
 
       this.available = new boolean[this.slots.size()];
-      Minecraft.getMinecraft().inGameHasFocus = false;
-      Minecraft.getMinecraft().mouseHelper.ungrabMouseCursor();
+      Minecraft.getInstance().inGameHasFocus = false;
+      Minecraft.getInstance().mouseHelper.ungrabMouseCursor();
       return this;
    }
 
@@ -84,9 +84,9 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
             this.open = 1.0F;
          }
 
-         Hero hero = HeroTracker.get(this.mc.thePlayer);
+         Hero hero = HeroTracker.get(this.mc.player);
          if (hero != null && !hero.getWeaponStacks().isEmpty()) {
-            ItemStack[] weapons = SHHelper.getEquippedWeapons(this.mc.thePlayer, hero);
+            ItemStack[] weapons = SHHelper.getEquippedWeapons(this.mc.player, hero);
 
             for (int i = 0; i < this.available.length; i++) {
                this.available[i] = weapons != null && i < weapons.length && weapons[i] != null;
@@ -117,10 +117,10 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
       int x = this.width / 2;
       int y = this.height / 2;
       if (flag) {
-         Hero hero = HeroTracker.get(this.mc.thePlayer);
+         Hero hero = HeroTracker.get(this.mc.player);
          ItemStack[] weapons;
          if (hero != null
-            && (weapons = SHHelper.getEquippedWeapons(this.mc.thePlayer, hero)) != null
+            && (weapons = SHHelper.getEquippedWeapons(this.mc.player, hero)) != null
             && index < weapons.length
             && weapons[index] != null) {
             stack = weapons[index];
@@ -168,7 +168,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
       if (mouseClicked) {
          this.mc.displayGuiScreen(null);
          this.mc.getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.0F));
-         SHNetworkManager.wrapper.sendToServer(new MessageEquipment(this.mc.thePlayer, value.index));
+         SHNetworkManager.wrapper.sendToServer(new MessageEquipment(this.mc.player, value.index));
       }
    }
 

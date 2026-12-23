@@ -135,7 +135,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
       }
    }
 
-   public T shoot(Level world, LivingEntity shooter, IBlockSource source, ItemStack bow, ItemStack arrow, float f) {
+   public T shoot(Level world, LivingEntity shooter, BlockSource source, ItemStack bow, ItemStack arrow, float f) {
       if (!world.isClientSide) {
          T entity = null;
          if (shooter != null) {
@@ -161,7 +161,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
       return null;
    }
 
-   public void onShoot(LivingEntity shooter, IBlockSource source, T entity, ItemStack bow, ItemStack arrow, float f) {
+   public void onShoot(LivingEntity shooter, BlockSource source, T entity, ItemStack bow, ItemStack arrow, float f) {
       entity.setArrowItem(arrow);
       entity.setArrowId(getIdFromArrow(this));
       if (shooter != null) {
@@ -176,7 +176,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
          entity.canBePickedUp = 1;
       }
 
-      if (arrow.hasTagCompound() && arrow.getTagCompound().getBoolean("NoEntity")) {
+      if (arrow.hasTag() && arrow.getTag().getBoolean("NoEntity")) {
          entity.setNoEntity();
       }
 
@@ -210,7 +210,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
 
       HeroIteration iter = HeroTracker.iter(shooter);
       this.dummyEntity.setHero(iter != null ? iter.getName() : null);
-      this.dummyEntity.ticksExisted = shooter.ticksExisted;
+      this.dummyEntity.tickCount = shooter.tickCount;
       this.dummyEntity.level = shooter.level;
       return this.dummyEntity;
    }
@@ -224,10 +224,10 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    }
 
    public boolean matches(ItemStack stack) {
-      return stack.getItem() == ModItems.trickArrow && stack.getMetadata() == getIdFromArrow(this);
+      return stack.getItem() == ModItems.trickArrow && stack.getDamageValue() == getIdFromArrow(this);
    }
 
-   public boolean canDispense(IBlockSource blockSource, ItemStack stack) {
+   public boolean canDispense(BlockSource blockSource, ItemStack stack) {
       return true;
    }
 

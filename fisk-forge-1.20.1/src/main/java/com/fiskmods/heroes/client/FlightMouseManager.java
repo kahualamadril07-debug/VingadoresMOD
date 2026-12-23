@@ -11,7 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class FlightMouseManager {
-   private static Minecraft mc = Minecraft.getMinecraft();
+   private static Minecraft mc = Minecraft.getInstance();
    public static float roll;
    public static float prevRoll;
    public static float flapPitch;
@@ -21,7 +21,7 @@ public class FlightMouseManager {
    }
 
    public static boolean shouldOverride() {
-      if (!(Vars.FLIGHT_BOOST_TIMER.get(mc.thePlayer) > 0.0F)) {
+      if (!(Vars.FLIGHT_BOOST_TIMER.get(mc.player) > 0.0F)) {
          return false;
       }
 
@@ -33,7 +33,7 @@ public class FlightMouseManager {
       float dy = mc.mouseHelper.deltaY * f2 * invert;
       float dpitch = (float)(Math.cos((float)(roll / 180.0F * Math.PI)) * dy);
       rollTarget = Mth.clamp(rollTarget + dx / 8.0F, -180.0F, 180.0F);
-      mc.thePlayer.setAngles(dx, dpitch);
+      mc.player.setAngles(dx, dpitch);
 
       while (roll > 180.0F) {
          roll -= 360.0F;
@@ -47,11 +47,11 @@ public class FlightMouseManager {
    }
 
    public static void rotateCamera(GLProxy gl, float partialTicks) {
-      float f = Vars.FLIGHT_BOOST_TIMER.interpolate(mc.thePlayer, partialTicks);
+      float f = Vars.FLIGHT_BOOST_TIMER.interpolate(mc.player, partialTicks);
       if (f > 0.0F) {
          f = FiskMath.curve(f);
-         Vec3 look = mc.thePlayer.getViewVector(partialTicks);
-         Vec3 motion = SHClientUtils.getMotion(mc.thePlayer);
+         Vec3 look = mc.player.getViewVector(partialTicks);
+         Vec3 motion = SHClientUtils.getMotion(mc.player);
          double vel = motion.x * motion.x + motion.z * motion.z;
          double dir = look.x * look.x + look.z * look.z;
          if (vel > 0.0 && dir > 0.0) {

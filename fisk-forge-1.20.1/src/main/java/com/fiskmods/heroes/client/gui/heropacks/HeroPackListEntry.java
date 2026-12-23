@@ -28,7 +28,7 @@ public class HeroPackListEntry implements IGuiListEntry, Comparable<HeroPackList
    public static final Map<String, ResourceLocation> PACK_ICONS = new HashMap<>();
    protected static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/gui/heropacks.png");
    protected static ResourceLocation missingPackIcon;
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    protected final GuiScreenHeroPacks parent;
    public final AbstractHeroPackInfo packInfo;
    protected ResourceLocation locationPackIcon;

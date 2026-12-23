@@ -84,7 +84,7 @@ public enum EquippedItemRenderer implements EquipmentRenderer {
       GL11.glScalef(scale, scale, scale);
       GL11.glTranslatef(0.0F, 0.3F, 0.0F);
       if (stack.getItem().requiresMultipleRenderPasses()) {
-         int passes = stack.getItem().getRenderPasses(stack.getMetadata());
+         int passes = stack.getItem().getRenderPasses(stack.getDamageValue());
 
          for (int pass = 0; pass < passes; pass++) {
             SHRenderHelper.applyColorFromItemStack(stack, pass);

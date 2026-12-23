@@ -23,7 +23,7 @@ public enum RenderItemFlashRing implements IItemRenderer {
 
    private static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/the_flash_ring.png");
    private static final ModelFlashRing MODEL = new ModelFlashRing();
-   private static final Minecraft mc = Minecraft.getMinecraft();
+   private static final Minecraft mc = Minecraft.getInstance();
 
    RenderItemFlashRing() {
    }
@@ -45,7 +45,7 @@ public enum RenderItemFlashRing implements IItemRenderer {
          GL11.glRotatef(-5.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(210.0F, 0.0F, 0.0F, 1.0F);
          GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
-         GL11.glRotatef(70.0F * Mth.sin(Math.max(mc.thePlayer.xRot / 90.0F, 0.0F)), -1.0F, 1.0F, 1.0F);
+         GL11.glRotatef(70.0F * Mth.sin(Math.max(mc.player.xRot / 90.0F, 0.0F)), -1.0F, 1.0F, 1.0F);
          float scale = 0.75F;
          GL11.glScalef(scale, scale, scale);
          render();

@@ -29,7 +29,7 @@ public class RecipesCactusJournal implements Recipe {
          }
       }
 
-      return slots == 2 && journal != null && entry != null && !ItemCactusJournal.hasEntry(journal, entry.getMetadata());
+      return slots == 2 && journal != null && entry != null && !ItemCactusJournal.hasEntry(journal, entry.getDamageValue());
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
@@ -51,7 +51,7 @@ public class RecipesCactusJournal implements Recipe {
          byte[] entries = ItemCactusJournal.getEntries(journal);
          byte[] data = new byte[entries.length + 1];
          System.arraycopy(entries, 0, data, 0, entries.length);
-         data[entries.length] = (byte)entry.getMetadata();
+         data[entries.length] = (byte)entry.getDamageValue();
          return ItemCactusJournal.setEntries(journal.copy(), data);
       } else {
          return null;

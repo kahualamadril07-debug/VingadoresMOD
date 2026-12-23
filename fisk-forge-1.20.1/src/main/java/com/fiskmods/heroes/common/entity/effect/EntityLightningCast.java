@@ -25,13 +25,13 @@ public class EntityLightningCast extends AbstractEntityBlastEffect {
                this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
             }
          } else if ((this.doExplosion & 2) == 2) {
-            this.playSound("random.explode", 6.0F, 0.6F + this.rand.nextFloat() * 0.2F);
+            this.playSound("random.explode", 6.0F, 0.6F + this.random.nextFloat() * 0.2F);
          }
 
          this.doExplosion = 0;
       }
 
-      if (this.ticksExisted > 7) {
+      if (this.tickCount > 7) {
          this.discard();
       }
    }

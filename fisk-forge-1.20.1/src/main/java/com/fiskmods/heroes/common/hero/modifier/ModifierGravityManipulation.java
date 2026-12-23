@@ -30,7 +30,7 @@ public class ModifierGravityManipulation extends Modifier {
       if (phase == Phase.END) {
          boolean flag = Vars.GRAVITY_MANIP.get(entity);
          if (enabled) {
-            if (!entity.level.isClientSide && flag && entity.ticksExisted % 8 == 0) {
+            if (!entity.level.isClientSide && flag && entity.tickCount % 8 == 0) {
                float radius = entry.get(PowerProperty.RADIUS);
                if (radius > 0.0F) {
                   float range = entry.get(PowerProperty.RANGE);

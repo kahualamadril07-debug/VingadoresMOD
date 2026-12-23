@@ -20,7 +20,7 @@ public class RecipesTachyonRecharge implements Recipe {
       for (int i = 0; i < inventory.getSizeInventory(); i++) {
          ItemStack stack = inventory.getStackInSlot(i);
          if (stack != null) {
-            if (stack.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack.getMetadata() == 1) {
+            if (stack.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack.getDamageValue() == 1) {
                tachyon++;
             } else {
                if (!ItemTachyonDevice.isBattery(stack)) {
@@ -45,7 +45,7 @@ public class RecipesTachyonRecharge implements Recipe {
             if (ItemTachyonDevice.isBattery(stack)) {
                battery = stack.copy();
                battery.stackSize = 1;
-            } else if (stack.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack.getMetadata() == 1) {
+            } else if (stack.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack.getDamageValue() == 1) {
                tachyon++;
             }
          }

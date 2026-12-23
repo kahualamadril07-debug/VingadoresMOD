@@ -55,7 +55,7 @@ public class RenderPlayerHand {
                      player.getViewVector(ClientRenderHandler.renderTick),
                      Vars.PLAYER_ANIMATION.get(player),
                      stack,
-                     player.ticksExisted + ClientRenderHandler.renderTick
+                     player.tickCount + ClientRenderHandler.renderTick
                   );
                }
             }
@@ -152,7 +152,7 @@ public class RenderPlayerHand {
    }
 
    private static void bindTexture(ResourceLocation location) {
-      Minecraft.getMinecraft().getTextureManager().bindTexture(location);
+      Minecraft.getInstance().getTextureManager().bindTexture(location);
    }
 
    static {

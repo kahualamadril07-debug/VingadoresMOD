@@ -34,7 +34,7 @@ public class KeyPressMiniaturizeSuit extends KeyPressBase {
    public void receive(Player sender, Player clientPlayer, InteractionInfo info, Side side) {
       if (side.isServer()) {
          ItemStack stack = new ItemStack(ModItems.miniSuit);
-         stack.setTagCompound(new CompoundTag());
+         stack.setTag(new CompoundTag());
          ItemFlashRing.setContainedArmor(stack, sender.getItemBySlot(4), sender.getItemBySlot(3), sender.getItemBySlot(2), sender.getItemBySlot(1));
 
          for (int i = 0; i < sender.inventory.armorInventory.length; i++) {

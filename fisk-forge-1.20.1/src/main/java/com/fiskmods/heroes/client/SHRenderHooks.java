@@ -48,7 +48,7 @@ import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class SHRenderHooks {
-   protected static Minecraft mc = Minecraft.getMinecraft();
+   protected static Minecraft mc = Minecraft.getInstance();
    protected static RenderItem renderItem = RenderItem.getInstance();
 
    public SHRenderHooks() {
@@ -133,7 +133,7 @@ public class SHRenderHooks {
    }
 
    public static void renderItemInFirstPerson(ItemRenderer itemRenderer, float partialTicks) {
-      EntityClientPlayerMP player = mc.thePlayer;
+      EntityClientPlayerMP player = mc.player;
       IOffhandRender offhandRender = (IOffhandRender)itemRenderer;
       ItemStack stack = offhandRender.getItemToRenderSH();
       if (IDualItem.test(stack)) {
@@ -223,7 +223,7 @@ public class SHRenderHooks {
 
    public static void renderItemAllPasses(LivingEntity entity, ItemStack stack, ItemRenderer itemRenderer, ItemRenderType type) {
       if (stack.getItem().requiresMultipleRenderPasses()) {
-         int passes = stack.getItem().getRenderPasses(stack.getMetadata());
+         int passes = stack.getItem().getRenderPasses(stack.getDamageValue());
 
          for (int pass = 0; pass < passes; pass++) {
             SHRenderHelper.applyColorFromItemStack(stack, pass);
@@ -305,7 +305,7 @@ public class SHRenderHooks {
    }
 
    public static void renderEnchanted(Runnable render) {
-      float ticks = mc.thePlayer.ticksExisted + ClientRenderHandler.renderTick;
+      float ticks = mc.player.tickCount + ClientRenderHandler.renderTick;
       mc.getTextureManager().bindTexture(TextureHelper.RES_ITEM_GLINT);
       GL11.glEnable(3042);
       GL11.glColor4f(0.5F, 0.5F, 0.5F, 1.0F);
@@ -353,8 +353,8 @@ public class SHRenderHooks {
       }
 
       drawLightningLine(
-         Vec3.createVectorHelper(0.0, 0.0, 0.0),
-         Vec3.createVectorHelper(0.0, lightning.length, 0.0),
+         Vec3.create(0.0, 0.0, 0.0),
+         Vec3.create(0.0, lightning.length, 0.0),
          5.0F,
          1.0F,
          lightning.lightningColor,
@@ -496,7 +496,7 @@ public class SHRenderHooks {
    }
 
    public static void renderEnergyStatic(
-      RandFunc rand, Vec3 src, Vec3 dst, float width, float innerWidth, double intensity, int segments, Vec3 color, float alpha, float bounds
+      RandFunc random, Vec3 src, Vec3 dst, float width, float innerWidth, double intensity, int segments, Vec3 color, float alpha, float bounds
    ) {
       Tessellator tessellator = Tessellator.instance;
       bounds /= 16.0F;
@@ -505,23 +505,23 @@ public class SHRenderHooks {
       SHRenderHelper.faceVec(dst, src);
       GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
       double length = src.distanceTo(dst);
-      src = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      src = Vec3.create(0.0, 0.0, 0.0);
 
       for (int i = 0; i < segments; i++) {
          float f = (float)i / segments;
-         dst = Vec3.createVectorHelper(0.0, (i + 1) * length / segments, 0.0);
+         dst = Vec3.create(0.0, (i + 1) * length / segments, 0.0);
          if (i < segments - 1) {
             float angle = (float)Math.toRadians(90.0 * intensity) * (1.0F - f);
-            dst.xRot(rand.next() * angle);
-            dst.yRot(rand.next() * angle);
-            dst.rotateAroundZ(rand.next() * angle);
+            dst.xRot(random.next() * angle);
+            dst.yRot(random.next() * angle);
+            dst.rotateAroundZ(random.next() * angle);
          } else {
-            dst = Vec3.createVectorHelper(0.0, length, 0.0);
+            dst = Vec3.create(0.0, length, 0.0);
          }
 
-         dst.x = Mth.clamp_double(dst.x, -bounds, bounds);
-         dst.z = Mth.clamp_double(dst.z, -bounds, bounds);
-         dst.y = Mth.clamp_double(dst.y, 0.0, length);
+         dst.x = Mth.clamp(dst.x, -bounds, bounds);
+         dst.z = Mth.clamp(dst.z, -bounds, bounds);
+         dst.y = Mth.clamp(dst.y, 0.0, length);
          drawLightningLine(src, dst, width, innerWidth, color, 1.0F, alpha, alpha, true);
          src = dst;
       }

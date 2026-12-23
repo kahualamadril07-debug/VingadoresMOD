@@ -40,7 +40,7 @@ public class MessageMarketplaceMissing extends AbstractMessage<MessageMarketplac
 
    @SideOnly(Side.CLIENT)
    private void receiveClient() {
-      Minecraft mc = Minecraft.getMinecraft();
+      Minecraft mc = Minecraft.getInstance();
       mc.displayGuiScreen(new GuiMarketplacePackMissing(null, this.exceptions));
    }
 }

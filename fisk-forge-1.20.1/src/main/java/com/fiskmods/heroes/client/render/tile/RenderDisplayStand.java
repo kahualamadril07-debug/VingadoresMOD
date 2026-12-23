@@ -74,7 +74,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
             if (tile.hasUsername()) {
                ResourceLocation location = AbstractClientPlayer.locationStevePng;
                if (tile.getUsername() != null) {
-                  Minecraft mc = Minecraft.getMinecraft();
+                  Minecraft mc = Minecraft.getInstance();
                   Map map = mc.getSkinManager().loadSkinFromCache(tile.getUsername());
                   if (map.containsKey(Type.SKIN)) {
                      location = mc.getSkinManager().loadSkin((MinecraftProfileTexture)map.get(Type.SKIN), Type.SKIN);

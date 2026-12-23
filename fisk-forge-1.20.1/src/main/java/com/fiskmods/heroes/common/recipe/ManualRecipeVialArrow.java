@@ -19,7 +19,7 @@ public enum ManualRecipeVialArrow implements IManualRecipe {
       stacks[1] = new ItemStack(Items.potionitem, 1, 0);
       stacks[1].setStackDisplayName(I18n.format("book.metahumanLog.potionAny", new Object[0]));
       ItemStack potion = stacks[1].copy();
-      potion.setMetadata(potion.getMetadata() | 16384);
+      potion.setMetadata(potion.getDamageValue() | 16384);
       ItemTrickArrow.setItem(output, potion);
    }
 

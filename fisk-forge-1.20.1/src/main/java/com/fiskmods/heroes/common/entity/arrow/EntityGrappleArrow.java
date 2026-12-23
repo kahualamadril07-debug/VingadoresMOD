@@ -54,7 +54,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
 
          if (this.inGround && (!(this instanceof EntityVineArrow) || !((EntityVineArrow)this).getIsSnake())) {
             Entity e = player;
-            Vec3 v = Vec3.createVectorHelper(
+            Vec3 v = Vec3.create(
                   this.posX - player.posX, this.posY - player.posY, this.posZ - player.posZ
                )
                .normalize();
@@ -81,19 +81,19 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    @Override
    protected void onImpactEntity(MovingObjectPosition mop) {
       if (mop.entityHit != null && mop.entityHit != this.getShooter()) {
-         this.shootingEntity = this.getShooter();
+         this.owner = this.getShooter();
          if (this.isBurning() && this.canTargetEntity(mop.entityHit)) {
             SHHelper.ignite(mop.entityHit, 5);
          }
 
          if (mop.entityHit instanceof LivingEntity && !(mop.entityHit instanceof EnderMan)) {
             this.handlePostDamageEffects((LivingEntity)mop.entityHit);
-            if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
-               ((ServerPlayer)this.shootingEntity).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
+            if (this.owner instanceof ServerPlayer && mop.entityHit != this.owner && mop.entityHit instanceof Player) {
+               ((ServerPlayer)this.owner).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
             }
          }
 
-         this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
+         this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
          if (this.canTargetEntity(mop.entityHit)) {
             this.discard();
          }
@@ -162,15 +162,15 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    @Override
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(19, (byte)0);
+      this.entityData.addObject(19, (byte)0);
    }
 
    public boolean getIsCableCut() {
-      return this.dataWatcher.getWatchableObjectByte(19) > 0;
+      return this.entityData.getWatchableObjectByte(19) > 0;
    }
 
    public void setIsCableCut(boolean flag) {
-      this.dataWatcher.updateObject(19, (byte)(flag ? 1 : 0));
+      this.entityData.updateObject(19, (byte)(flag ? 1 : 0));
    }
 
    @Override

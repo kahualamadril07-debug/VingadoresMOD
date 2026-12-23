@@ -14,7 +14,7 @@ public class TutorialElementScope extends TutorialElementKeybind {
 
    @Override
    public boolean shouldTrigger(TutorialHandler handler) {
-      ItemStack stack = MC.thePlayer.getMainHandItem();
+      ItemStack stack = MC.player.getMainHandItem();
       return stack != null && FiskTagWeapon.get(stack).map(FiskTagWeapon::getScope).isPresent();
    }
 

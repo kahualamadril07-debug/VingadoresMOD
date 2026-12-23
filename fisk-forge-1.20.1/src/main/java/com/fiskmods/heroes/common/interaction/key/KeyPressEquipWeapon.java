@@ -59,7 +59,7 @@ public class KeyPressEquipWeapon extends KeyPressBase {
 
    @SideOnly(Side.CLIENT)
    private void openMenu(Player sender, Hero hero) {
-      Minecraft.getMinecraft().displayGuiScreen(GuiEquipmentMenu.INSTANCE.init(hero.getWeaponStacks().entries().iterator()));
+      Minecraft.getInstance().displayGuiScreen(GuiEquipmentMenu.INSTANCE.init(hero.getWeaponStacks().entries().iterator()));
    }
 
    @Override

@@ -68,7 +68,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
                ListTag explosions = firework.getList("Explosions", 10);
 
                for (int i = 0; i < explosions.size(); i++) {
-                  CompoundTag tag = explosions.getCompoundTagAt(i);
+                  CompoundTag tag = explosions.getCompound(i);
                   flicker |= tag.getBoolean("Flicker");
                   trail |= tag.getBoolean("Trail");
                   types.add(Integer.valueOf(tag.getByte("Type")));
@@ -76,7 +76,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
             }
          }
 
-         this.lifetime = (10 * flight + this.rand.nextInt(6) + this.rand.nextInt(7)) / 2;
+         this.lifetime = (10 * flight + this.random.nextInt(6) + this.random.nextInt(7)) / 2;
          this.strength = 120;
          if (flicker) {
             this.strength += 20;
@@ -177,11 +177,11 @@ public class EntityFireworkArrow extends EntityTrickArrow {
       ItemStack stack = ItemTrickArrow.getItem(this.getArrowItem());
       if (stack == null) {
          stack = new ItemStack(Items.fireworks);
-         stack.setTagCompound(new CompoundTag());
+         stack.setTag(new CompoundTag());
       }
 
-      if (stack != null && stack.hasTagCompound()) {
-         nbttagcompound = stack.getTagCompound().getCompound("Fireworks");
+      if (stack != null && stack.hasTag()) {
+         nbttagcompound = stack.getTag().getCompound("Fireworks");
       }
 
       return nbttagcompound;

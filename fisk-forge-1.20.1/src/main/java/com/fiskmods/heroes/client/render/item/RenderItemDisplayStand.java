@@ -43,11 +43,11 @@ public enum RenderItemDisplayStand implements IItemRenderer {
 
       Block block = Block.getBlockFromItem(stack.getItem());
       if (data.length > 0 && data[0] instanceof RenderBlocks) {
-         ((RenderBlocks)data[0]).renderBlockAsItem(block, stack.getMetadata(), 1.0F);
+         ((RenderBlocks)data[0]).renderBlockAsItem(block, stack.getDamageValue(), 1.0F);
       }
 
       this.tile.blockType = block;
-      this.tile.setColor(stack.getMetadata());
+      this.tile.setColor(stack.getDamageValue());
       TileEntityRendererDispatcher.instance.renderTileEntityAt(this.tile, -0.5, -0.5, -0.5, 0.0F);
    }
 }

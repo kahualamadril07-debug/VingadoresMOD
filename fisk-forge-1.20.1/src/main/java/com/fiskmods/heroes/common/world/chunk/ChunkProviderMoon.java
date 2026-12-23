@@ -33,7 +33,7 @@ import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
 
 public class ChunkProviderMoon implements ChunkSource {
    private Level level;
-   private Random rand;
+   private Random random;
    private NoiseGeneratorOctaves field_147431_j;
    private NoiseGeneratorOctaves field_147432_k;
    private NoiseGeneratorOctaves field_147429_l;
@@ -53,12 +53,12 @@ public class ChunkProviderMoon implements ChunkSource {
 
    public ChunkProviderMoon(Level world, long seed) {
       this.level = world;
-      this.rand = new Random(seed);
-      this.field_147431_j = new NoiseGeneratorOctaves(this.rand, 16);
-      this.field_147432_k = new NoiseGeneratorOctaves(this.rand, 16);
-      this.field_147429_l = new NoiseGeneratorOctaves(this.rand, 8);
-      this.field_147430_m = new NoiseGeneratorPerlin(this.rand, 4);
-      this.noiseGen5 = new NoiseGeneratorOctaves(this.rand, 16);
+      this.random = new Random(seed);
+      this.field_147431_j = new NoiseGeneratorOctaves(this.random, 16);
+      this.field_147432_k = new NoiseGeneratorOctaves(this.random, 16);
+      this.field_147429_l = new NoiseGeneratorOctaves(this.random, 8);
+      this.field_147430_m = new NoiseGeneratorPerlin(this.random, 4);
+      this.noiseGen5 = new NoiseGeneratorOctaves(this.random, 16);
       this.field_147434_q = new double[825];
       this.parabolicField = new float[25];
 
@@ -72,7 +72,7 @@ public class ChunkProviderMoon implements ChunkSource {
       this.caveGenerator = TerrainGen.getModdedMapGen(this.caveGenerator, EventType.CUSTOM);
       this.ravineGenerator = TerrainGen.getModdedMapGen(this.ravineGenerator, EventType.RAVINE);
       NoiseGenerator[] noiseGens = new NoiseGenerator[]{this.field_147431_j, this.field_147432_k, this.field_147429_l, this.field_147430_m, this.noiseGen5};
-      noiseGens = TerrainGen.getModdedNoiseGenerators(world, this.rand, noiseGens);
+      noiseGens = TerrainGen.getModdedNoiseGenerators(world, this.random, noiseGens);
       this.field_147431_j = (NoiseGeneratorOctaves)noiseGens[0];
       this.field_147432_k = (NoiseGeneratorOctaves)noiseGens[1];
       this.field_147429_l = (NoiseGeneratorOctaves)noiseGens[2];
@@ -152,7 +152,7 @@ public class ChunkProviderMoon implements ChunkSource {
          for (int k = 0; k < 16; k++) {
             for (int l = 0; l < 16; l++) {
                Biome biome = biomes[l + k * 16];
-               biome.genTerrainBlocks(this.level, this.rand, blocks, metadata, chunkX * 16 + k, chunkZ * 16 + l, this.stoneNoise[l + k * 16]);
+               biome.genTerrainBlocks(this.level, this.random, blocks, metadata, chunkX * 16 + k, chunkZ * 16 + l, this.stoneNoise[l + k * 16]);
             }
          }
       }
@@ -163,7 +163,7 @@ public class ChunkProviderMoon implements ChunkSource {
    }
 
    public Chunk provideChunk(int chunkX, int chunkZ) {
-      this.rand.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
+      this.random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
       Block[] blocks = new Block[65536];
       byte[] metadata = new byte[65536];
       this.generateTerrain(chunkX, chunkZ, blocks);
@@ -281,29 +281,29 @@ public class ChunkProviderMoon implements ChunkSource {
    }
 
    public void populate(ChunkSource provider, int chunkX, int chunkZ) {
-      this.rand.setSeed(this.level.getSeed());
-      long i1 = this.rand.nextLong() / 2L * 2L + 1L;
-      long j1 = this.rand.nextLong() / 2L * 2L + 1L;
-      this.rand.setSeed(chunkX * i1 + chunkZ * j1 ^ this.level.getSeed());
+      this.random.setSeed(this.level.getSeed());
+      long i1 = this.random.nextLong() / 2L * 2L + 1L;
+      long j1 = this.random.nextLong() / 2L * 2L + 1L;
+      this.random.setSeed(chunkX * i1 + chunkZ * j1 ^ this.level.getSeed());
       FallingBlock.fallInstantly = true;
-      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.rand, chunkX, chunkZ, false));
+      MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.random, chunkX, chunkZ, false));
       int x = chunkX * 16;
       int z = chunkZ * 16;
-      SHWorldGen.INSTANCE.moonIronBlobGen.generate(this.level, this.rand, x, z);
-      SHWorldGen.INSTANCE.moonIronVeinGen.generate(this.level, this.rand, x, z);
-      SHWorldGen.INSTANCE.moonTitaniumBlobGen.generate(this.level, this.rand, x, z);
-      SHWorldGen.INSTANCE.moonTitaniumVeinGen.generate(this.level, this.rand, x, z);
-      SHWorldGen.INSTANCE.moonRedstoneGen.generate(this.level, this.rand, x, z);
-      SHWorldGen.INSTANCE.moonOlivineGen.generate(this.level, this.rand, x, z);
+      SHWorldGen.INSTANCE.moonIronBlobGen.generate(this.level, this.random, x, z);
+      SHWorldGen.INSTANCE.moonIronVeinGen.generate(this.level, this.random, x, z);
+      SHWorldGen.INSTANCE.moonTitaniumBlobGen.generate(this.level, this.random, x, z);
+      SHWorldGen.INSTANCE.moonTitaniumVeinGen.generate(this.level, this.random, x, z);
+      SHWorldGen.INSTANCE.moonRedstoneGen.generate(this.level, this.random, x, z);
+      SHWorldGen.INSTANCE.moonOlivineGen.generate(this.level, this.random, x, z);
 
       for (int i = 0; i < 32; i++) {
-         int x1 = x + this.rand.nextInt(16) + 8;
-         int z1 = z + this.rand.nextInt(16) + 8;
-         int y1 = 4 + this.rand.nextInt(48) + this.rand.nextInt(4) * this.rand.nextInt(8);
-         this.moonshroomGen.generate(this.level, this.rand, x1, y1, z1);
+         int x1 = x + this.random.nextInt(16) + 8;
+         int z1 = z + this.random.nextInt(16) + 8;
+         int y1 = 4 + this.random.nextInt(48) + this.random.nextInt(4) * this.random.nextInt(8);
+         this.moonshroomGen.generate(this.level, this.random, x1, y1, z1);
       }
 
-      MinecraftForge.EVENT_BUS.post(new Post(provider, this.level, this.rand, chunkX, chunkZ, false));
+      MinecraftForge.EVENT_BUS.post(new Post(provider, this.level, this.random, chunkX, chunkZ, false));
       FallingBlock.fallInstantly = false;
    }
 

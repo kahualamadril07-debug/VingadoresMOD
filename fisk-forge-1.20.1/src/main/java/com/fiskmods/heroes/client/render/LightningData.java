@@ -10,7 +10,7 @@ public class LightningData {
 
    public LightningData(Lightning lightning, double x, double y, double z) {
       this.lightning = lightning;
-      this.pos = Vec3.createVectorHelper(x, y, z);
+      this.pos = Vec3.create(x, y, z);
    }
 
    public boolean tick(LivingEntity entity) {

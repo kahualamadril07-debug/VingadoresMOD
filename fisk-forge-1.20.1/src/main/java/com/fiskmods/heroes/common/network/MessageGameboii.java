@@ -62,7 +62,7 @@ public class MessageGameboii {
 
       @SideOnly(Side.CLIENT)
       private void open() {
-         Minecraft.getMinecraft().displayGuiScreen(new GuiGameboii(this.cartridge));
+         Minecraft.getInstance().displayGuiScreen(new GuiGameboii(this.cartridge));
       }
    }
 

@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 public class BlockLunarRedstoneOre extends Block {
    private boolean isLit;
-   private Random rand = new Random();
+   private Random random = new Random();
 
    public BlockLunarRedstoneOre(boolean lit) {
       super(Material.rock);
@@ -54,13 +54,13 @@ public class BlockLunarRedstoneOre extends Block {
       }
    }
 
-   public void tick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random random) {
       if (this == ModBlocks.litLunarRedstoneOre) {
          world.setBlock(x, y, z, ModBlocks.lunarRedstoneOre);
       }
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Items.redstone;
    }
 
@@ -68,8 +68,8 @@ public class BlockLunarRedstoneOre extends Block {
       return Item.getItemFromBlock(ModBlocks.lunarRedstoneOre);
    }
 
-   public int quantityDroppedWithBonus(int fortune, Random rand) {
-      return this.quantityDropped(rand) + rand.nextInt(fortune + 1);
+   public int quantityDroppedWithBonus(int fortune, Random random) {
+      return this.quantityDropped(random) + random.nextInt(fortune + 1);
    }
 
    public int quantityDropped(Random p_149745_1_) {
@@ -77,11 +77,11 @@ public class BlockLunarRedstoneOre extends Block {
    }
 
    public int getExpDrop(BlockGetter world, int metadata, int fortune) {
-      return this.getCloneItemStack(metadata, this.rand, fortune) != Item.getItemFromBlock(this) ? 1 + this.rand.nextInt(5) : 0;
+      return this.getCloneItemStack(metadata, this.random, fortune) != Item.getItemFromBlock(this) ? 1 + this.random.nextInt(5) : 0;
    }
 
    @SideOnly(Side.CLIENT)
-   public void animateTick(Level world, int x, int y, int z, Random rand) {
+   public void animateTick(Level world, int x, int y, int z, Random random) {
       if (this.isLit) {
          this.spawnParticles(world, x, y, z);
       }
@@ -91,9 +91,9 @@ public class BlockLunarRedstoneOre extends Block {
       double d = 0.0625;
 
       for (int l = 0; l < 6; l++) {
-         double x1 = x + world.rand.nextFloat();
-         double y1 = y + world.rand.nextFloat();
-         double z1 = z + world.rand.nextFloat();
+         double x1 = x + world.random.nextFloat();
+         double y1 = y + world.random.nextFloat();
+         double z1 = z + world.random.nextFloat();
          if (l == 0 && !world.getBlockState(x, y + 1, z).canOcclude()) {
             y1 = y + 1 + d;
          }

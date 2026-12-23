@@ -6,7 +6,7 @@ import java.util.Random;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class ArrowRendererGlitch extends ArrowRenderer {
-   private Random rand = new Random();
+   private Random random = new Random();
 
    public ArrowRendererGlitch() {
    }
@@ -16,20 +16,20 @@ public class ArrowRendererGlitch extends ArrowRenderer {
       if (inQuiver) {
          super.render(arrow, x, y, z, partialTicks, inQuiver);
       } else {
-         long l = arrow.ticksExisted;
-         this.rand.setSeed(-28964355487L + l * 100000L);
-         if (this.rand.nextFloat() < 0.75F) {
+         long l = arrow.tickCount;
+         this.random.setSeed(-28964355487L + l * 100000L);
+         if (this.random.nextFloat() < 0.75F) {
             super.render(arrow, x, y, z, partialTicks, inQuiver);
          } else {
-            int q = this.rand.nextInt(3) + 2;
+            int q = this.random.nextInt(3) + 2;
             float[][][] afloat = new float[2][q][3];
 
             for (int i = 0; i < 2; i++) {
-               this.rand.setSeed(-28964355487L + (l - i) * 100000L);
+               this.random.setSeed(-28964355487L + (l - i) * 100000L);
 
                for (int j = 0; j < q; j++) {
                   for (int k = 0; k < 3; k++) {
-                     afloat[i][j][k] = this.rand.nextFloat() * 2.0F - 1.0F;
+                     afloat[i][j][k] = this.random.nextFloat() * 2.0F - 1.0F;
                   }
                }
             }

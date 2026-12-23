@@ -67,8 +67,8 @@ public class GuiSelectWeapon extends GuiScreen {
    }
 
    public GuiSelectWeapon init() {
-      Minecraft.getMinecraft().inGameHasFocus = false;
-      Minecraft.getMinecraft().mouseHelper.ungrabMouseCursor();
+      Minecraft.getInstance().inGameHasFocus = false;
+      Minecraft.getInstance().mouseHelper.ungrabMouseCursor();
       return this;
    }
 
@@ -178,10 +178,10 @@ public class GuiSelectWeapon extends GuiScreen {
             .playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation(FiskTagSounds.LOADOUT_CLICK.toString()), 1.0F));
          if (this.hovered instanceof GuiSelectWeapon.WeaponSlot && ((GuiSelectWeapon.WeaponSlot)this.hovered).enabled) {
             String key = ((GuiSelectWeapon.WeaponSlot)this.hovered).weapon.getName();
-            FTPlayerData.getData(this.mc.thePlayer).weapon.set(key);
+            FTPlayerData.getData(this.mc.player).weapon.set(key);
             FTNetworkManager.wrapper.sendToServer(new MessageSelectWeapon(key));
          } else if (this.hovered instanceof GuiSelectWeapon.ClassSlot) {
-            FTPlayerData data = FTPlayerData.getData(this.mc.thePlayer);
+            FTPlayerData data = FTPlayerData.getData(this.mc.player);
             GuiSelectWeapon.ClassSlot slot = (GuiSelectWeapon.ClassSlot)this.hovered;
             data.classData.set(slot.index, slot.altIndex);
             FTNetworkManager.wrapper.sendToServer(new MessageSelectClass(data.classData));
@@ -253,7 +253,7 @@ public class GuiSelectWeapon extends GuiScreen {
 
          GL11.glDisable(2896);
          ExperienceBarRenderer.renderBar(
-            136, this.height - 40, -242.0F * (1.0F - f1), FTPlayerData.getData(this.mc.thePlayer).getExperience(), null, 1.0F, f
+            136, this.height - 40, -242.0F * (1.0F - f1), FTPlayerData.getData(this.mc.player).getExperience(), null, 1.0F, f
          );
          GL11.glPopMatrix();
          Mouse.getDWheel();
@@ -261,7 +261,7 @@ public class GuiSelectWeapon extends GuiScreen {
    }
 
    private ItemStack getSuitStack(FTClass clazz, int index) {
-      HeroIteration iter = clazz.getSuit(ScoreTeam.get(this.mc.thePlayer), index);
+      HeroIteration iter = clazz.getSuit(ScoreTeam.get(this.mc.player), index);
       return iter != null ? iter.createArmorCore() : null;
    }
 
@@ -392,7 +392,7 @@ public class GuiSelectWeapon extends GuiScreen {
          super(x, y, clazz.getLocalizedName());
          this.index = index;
          this.clazz = clazz;
-         FTPlayerData data = FTPlayerData.getData(GuiSelectWeapon.this.mc.thePlayer);
+         FTPlayerData data = FTPlayerData.getData(GuiSelectWeapon.this.mc.player);
          this.altIndex = data.classData.altIndex(index);
          this.updateAltIndex(this.altIndex);
       }
@@ -416,7 +416,7 @@ public class GuiSelectWeapon extends GuiScreen {
 
       @Override
       public boolean isSelected() {
-         return GuiSelectWeapon.this.isRestricted || FTPlayerData.getData(GuiSelectWeapon.this.mc.thePlayer).classData.index() == this.index;
+         return GuiSelectWeapon.this.isRestricted || FTPlayerData.getData(GuiSelectWeapon.this.mc.player).classData.index() == this.index;
       }
 
       @Override
@@ -425,7 +425,7 @@ public class GuiSelectWeapon extends GuiScreen {
          this.prevArrowOpacity = this.arrowOpacity;
          this.arrowOpacity = this.arrowOpacity
             + (
-                  (GuiSelectWeapon.this.hovered == this && this.clazz.getSuits(ScoreTeam.get(GuiSelectWeapon.this.mc.thePlayer)) > 1 ? 1 : 0)
+                  (GuiSelectWeapon.this.hovered == this && this.clazz.getSuits(ScoreTeam.get(GuiSelectWeapon.this.mc.player)) > 1 ? 1 : 0)
                      - this.arrowOpacity
                )
                / 3.0F;
@@ -435,7 +435,7 @@ public class GuiSelectWeapon extends GuiScreen {
       public void draw(int mouseX, int mouseY, float partialTicks, Minecraft mc, RenderItem renderItem) {
          super.draw(mouseX, mouseY, partialTicks, mc, renderItem);
          if (GuiSelectWeapon.this.hovered == this) {
-            int n = this.clazz.getSuits(ScoreTeam.get(mc.thePlayer));
+            int n = this.clazz.getSuits(ScoreTeam.get(mc.player));
             if (n == 1) {
                return;
             }
@@ -451,7 +451,7 @@ public class GuiSelectWeapon extends GuiScreen {
 
                this.updateAltIndex(i);
                mc.getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.3F));
-               FTPlayerData data = FTPlayerData.getData(mc.thePlayer);
+               FTPlayerData data = FTPlayerData.getData(mc.player);
                data.classData.set(this.index, this.altIndex);
                FTNetworkManager.wrapper.sendToServer(new MessageSelectClass(data.classData));
             }
@@ -465,7 +465,7 @@ public class GuiSelectWeapon extends GuiScreen {
                int x = this.bounds.x + this.bounds.width / 2;
                int y = this.bounds.y + 30 + 3;
                float f = mc.font.getStringWidth(this.getName()) / 2 + 10
-                  + Mth.sin((float)((mc.thePlayer.ticksExisted + partialTicks) / Math.PI));
+                  + Mth.sin((float)((mc.player.tickCount + partialTicks) / Math.PI));
                GL11.glPushMatrix();
                GL11.glEnable(3042);
                GL11.glDisable(3008);
@@ -524,7 +524,7 @@ public class GuiSelectWeapon extends GuiScreen {
          if (GuiSelectWeapon.this.hovered instanceof GuiSelectWeapon.ClassSlot) {
             clazz = ((GuiSelectWeapon.ClassSlot)GuiSelectWeapon.this.hovered).clazz;
          } else {
-            clazz = FTPlayerData.getData(GuiSelectWeapon.this.mc.thePlayer).getSuitClass();
+            clazz = FTPlayerData.getData(GuiSelectWeapon.this.mc.player).getSuitClass();
          }
 
          this.prevDisableTimer = this.disableTimer;
@@ -535,7 +535,7 @@ public class GuiSelectWeapon extends GuiScreen {
       @Override
       public boolean isSelected() {
          return GuiSelectWeapon.this.isRestricted
-            || Objects.equals(FTPlayerData.getData(GuiSelectWeapon.this.mc.thePlayer).weapon.getKey(), this.weapon.getName());
+            || Objects.equals(FTPlayerData.getData(GuiSelectWeapon.this.mc.player).weapon.getKey(), this.weapon.getName());
       }
 
       @Override

@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 public class ContainerDisplayHologram extends ContainerBasic<TileEntityDisplayHologram> {
    private boolean firstUpdate;
 
-   public ContainerDisplayHologram(InventoryPlayer inventoryPlayer, TileEntityDisplayHologram tile) {
+   public ContainerDisplayHologram(Inventory inventoryPlayer, TileEntityDisplayHologram tile) {
       super(tile);
 
       for (int i = 0; i < 4; i++) {
@@ -64,7 +64,7 @@ public class ContainerDisplayHologram extends ContainerBasic<TileEntityDisplayHo
 
                for (ItemStack equipment : hero.getEquipmentStacks()) {
                   if (stack1.getItem() == equipment.getItem()
-                     && (equipment.isItemStackDamageable() || stack1.getMetadata() == equipment.getMetadata())
+                     && (equipment.isItemStackDamageable() || stack1.getDamageValue() == equipment.getDamageValue())
                      && this.mergeItemStack(stack1, HAND, HAND + 1, false)) {
                      flag = false;
                      break;

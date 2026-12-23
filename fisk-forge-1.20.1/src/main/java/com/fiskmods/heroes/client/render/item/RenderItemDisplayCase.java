@@ -94,7 +94,7 @@ public enum RenderItemDisplayCase implements IItemRenderer {
          }
       }
 
-      Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+      Minecraft.getInstance().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
       GL11.glEnable(3042);
       GL11.glBlendFunc(770, 771);
       GL11.glDisable(3008);

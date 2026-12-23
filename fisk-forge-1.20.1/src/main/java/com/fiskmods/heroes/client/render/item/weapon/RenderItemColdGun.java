@@ -77,7 +77,7 @@ public enum RenderItemColdGun implements IItemRenderer {
          GL11.glScalef(scale, scale, scale);
       } else if (type == ItemRenderType.INVENTORY) {
          float scale = 1.3F;
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
          GL11.glTranslatef(0.25F, -0.1F, 0.0F);
          GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
@@ -102,10 +102,10 @@ public enum RenderItemColdGun implements IItemRenderer {
             float w2 = 1.5F;
             float f = 0.0625F;
             int segments = 3;
-            Vec3 v1 = Vec3.createVectorHelper(0.0, 1.75 * f, 13.5 * f);
-            Vec3 v2 = Vec3.createVectorHelper(1.1 * f, 3.5 * f, 13.5 * f);
-            Vec3 v3 = Vec3.createVectorHelper(-1.1 * f, 3.5 * f, 13.5 * f);
-            RandFunc.INSTANCE.set(entity.ticksExisted);
+            Vec3 v1 = Vec3.create(0.0, 1.75 * f, 13.5 * f);
+            Vec3 v2 = Vec3.create(1.1 * f, 3.5 * f, 13.5 * f);
+            Vec3 v3 = Vec3.create(-1.1 * f, 3.5 * f, 13.5 * f);
+            RandFunc.INSTANCE.set(entity.tickCount);
             SHRenderHelper.setupRenderLightning();
             SHRenderHooks.renderEnergyStatic(RandFunc.INSTANCE, v1, v2, w2, w1, intensity, segments, color, alpha, 1.0F);
             SHRenderHooks.renderEnergyStatic(RandFunc.INSTANCE, v2, v3, w2, w1, intensity, segments, color, alpha, 1.0F);

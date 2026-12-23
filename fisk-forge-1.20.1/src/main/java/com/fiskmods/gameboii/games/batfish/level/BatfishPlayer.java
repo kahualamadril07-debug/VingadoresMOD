@@ -101,7 +101,7 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
 
    @Override
    public void draw(Graphics2D g2d, Screen screen, int x, int y, int screenWidth, int screenHeight, int scale) {
-      int frameX = this.onBossFloor ? (this.walkDelta > 0.01 ? 2 + (int)this.walkAmount % 2 : this.ticksExisted / 8 % 2) : 0;
+      int frameX = this.onBossFloor ? (this.walkDelta > 0.01 ? 2 + (int)this.walkAmount % 2 : this.tickCount / 8 % 2) : 0;
       if (!this.onBossFloor) {
          int max = 4;
 

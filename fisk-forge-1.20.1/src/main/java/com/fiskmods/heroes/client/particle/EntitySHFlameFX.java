@@ -12,9 +12,9 @@ public class EntitySHFlameFX extends EntityFX {
       this.motionX = this.motionX * 0.01F + motionX;
       this.motionY = this.motionY * 0.01F + motionY;
       this.motionZ = this.motionZ * 0.01F + motionZ;
-      double d6 = x + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F;
-      d6 = y + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F;
-      d6 = z + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F;
+      double d6 = x + (this.random.nextFloat() - this.random.nextFloat()) * 0.05F;
+      d6 = y + (this.random.nextFloat() - this.random.nextFloat()) * 0.05F;
+      d6 = z + (this.random.nextFloat() - this.random.nextFloat()) * 0.05F;
       this.flameScale = this.particleScale;
       this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
       this.particleMaxAge = (int)(8.0 / (Math.random() * 0.8 + 0.2)) + 4;

@@ -24,6 +24,6 @@ public class HeroTextureMap extends TextureMap {
 
    public static void register() {
       HeroPackEngine.LOGGER.info("Loading Hero Items Texture");
-      Minecraft.getMinecraft().getTextureManager().loadTextureMap(LOCATION, new HeroTextureMap());
+      Minecraft.getInstance().getTextureManager().loadTextureMap(LOCATION, new HeroTextureMap());
    }
 }

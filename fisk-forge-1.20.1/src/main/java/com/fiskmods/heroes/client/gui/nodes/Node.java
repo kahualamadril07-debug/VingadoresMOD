@@ -147,8 +147,8 @@ public class Node implements Comparable<Node>, FabricatorColors {
       Minecraft mc,
       Font fontRenderer
    ) {
-      FabricatorData.NodeEntry e = this.entry.get(mc.thePlayer);
-      boolean unlockable = e.canUnlock(mc.thePlayer);
+      FabricatorData.NodeEntry e = this.entry.get(mc.player);
+      boolean unlockable = e.canUnlock(mc.player);
       int[] colors = this.getNodeColors(unlockable ? 1 : (e.isUnlocked() ? 2 : 0), ticks);
       this.isHovering = this == tree.hovered();
       colors[0] = this == parent.sidebar.selected()

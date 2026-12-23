@@ -23,7 +23,7 @@ public class ArrowRendererItemBall extends ArrowRenderer {
          GL11.glRotatef(-335.0F, 0.0F, 0.0F, 1.0F);
          GL11.glRotatef(-50.0F, 0.0F, 1.0F, 0.0F);
          GL11.glScalef(scale, scale, scale);
-         itemRenderer.renderItem(mc.thePlayer, this.itemType, 0);
+         itemRenderer.renderItem(mc.player, this.itemType, 0);
          GL11.glPopMatrix();
       }
    }

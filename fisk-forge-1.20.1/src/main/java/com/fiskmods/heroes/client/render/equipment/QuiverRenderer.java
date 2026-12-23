@@ -77,7 +77,7 @@ public enum QuiverRenderer implements EquipmentRenderer {
          model.bipedBody.offsetY += 256.0F;
       }
 
-      Random rand = new Random();
+      Random random = new Random();
 
       for (int slot = 0; slot < 5; slot++) {
          Pair<ArrowType, Integer> p = quiver.get(slot);
@@ -92,10 +92,10 @@ public enum QuiverRenderer implements EquipmentRenderer {
                GL11.glPushMatrix();
 
                try {
-                  rand.setSeed((i + 1) * 1000000000);
-                  GL11.glTranslatef((rand.nextFloat() - 0.5F) / 20.0F, rand.nextFloat() / 10.0F - 0.075F, (rand.nextFloat() - 0.5F) / 20.0F);
-                  rand.setSeed(slot * 100000000);
-                  GL11.glTranslatef((rand.nextFloat() - 0.5F) / 10.0F, 0.0F, (rand.nextFloat() - 0.5F) / 10.0F);
+                  random.setSeed((i + 1) * 1000000000);
+                  GL11.glTranslatef((random.nextFloat() - 0.5F) / 20.0F, random.nextFloat() / 10.0F - 0.075F, (random.nextFloat() - 0.5F) / 20.0F);
+                  random.setSeed(slot * 100000000);
+                  GL11.glTranslatef((random.nextFloat() - 0.5F) / 10.0F, 0.0F, (random.nextFloat() - 0.5F) / 10.0F);
                   float scale = 0.7F;
                   GL11.glScalef(scale, scale, scale);
                   r.render(type.getDummyEntity(player), 0.0, 0.0, 0.0, partialTicks, true);

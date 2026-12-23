@@ -47,7 +47,7 @@ public class JsonTrailRGB extends JsonTrail {
       }
 
       private Integer getColorInternal(Entity entity) {
-         return Color.HSBtoRGB((entity.ticksExisted + ClientRenderHandler.renderTick) * JsonTrailRGB.this.hueShift % 1.0F, 1.0F, 1.0F);
+         return Color.HSBtoRGB((entity.tickCount + ClientRenderHandler.renderTick) * JsonTrailRGB.this.hueShift % 1.0F, 1.0F, 1.0F);
       }
 
       private Vec3 getVecColorInternal(Entity entity) {
@@ -56,7 +56,7 @@ public class JsonTrailRGB extends JsonTrail {
 
       @Override
       public Integer getColor() {
-         return this.getColorInternal(Minecraft.getMinecraft().thePlayer);
+         return this.getColorInternal(Minecraft.getInstance().player);
       }
 
       @Override
@@ -86,7 +86,7 @@ public class JsonTrailRGB extends JsonTrail {
 
       @Override
       public Vec3 getVecColor() {
-         return this.getVecColorInternal(Minecraft.getMinecraft().thePlayer);
+         return this.getVecColorInternal(Minecraft.getInstance().player);
       }
 
       @Override

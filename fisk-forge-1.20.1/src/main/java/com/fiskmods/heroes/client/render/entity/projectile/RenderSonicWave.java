@@ -29,12 +29,12 @@ public class RenderSonicWave extends Render {
       float radius = entity.getRadius(partialTicks);
       float radius1 = radius / 1.25F;
       float length = Math.max(radius / 5.0F, 0.1F);
-      Vec3 prevVec = Vec3.createVectorHelper(0.0, radius, 0.0);
-      Vec3 prevVec1 = Vec3.createVectorHelper(0.0, radius1, 0.0);
+      Vec3 prevVec = Vec3.create(0.0, radius, 0.0);
+      Vec3 prevVec1 = Vec3.create(0.0, radius1, 0.0);
 
       for (int i = 0; i <= 360.0F / angleIncr; i++) {
-         Vec3 vec3 = Vec3.createVectorHelper(0.0, radius, 0.0);
-         Vec3 vec31 = Vec3.createVectorHelper(0.0, radius1, 0.0);
+         Vec3 vec3 = Vec3.create(0.0, radius, 0.0);
+         Vec3 vec31 = Vec3.create(0.0, radius1, 0.0);
          float pitch = 0.0F;
          float yaw = 0.0F;
          float roll = i * angleIncr;

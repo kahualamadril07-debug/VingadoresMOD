@@ -58,7 +58,7 @@ public class SoundDispatcherClient extends SoundDispatcher {
    protected void dispatch(Entity entity, SoundDispatchData data) {
       SoundDispatcherClient.SoundMap map = this.soundEvents.get(data.trigger);
       if (map != null) {
-         SoundHandler soundHandler = Minecraft.getMinecraft().getSoundHandler();
+         SoundHandler soundHandler = Minecraft.getInstance().getSoundHandler();
          Map<String, SoundRange> rangeMap = this.getData(entity).getRangeMap(data.trigger);
          Object context = data.getContext(entity.level);
 
@@ -86,7 +86,7 @@ public class SoundDispatcherClient extends SoundDispatcher {
    protected void dispatch(Level world, double x, double y, double z, SoundDispatchData data) {
       SoundDispatcherClient.SoundMap map = this.soundEvents.get(data.trigger);
       if (map != null) {
-         SoundHandler soundHandler = Minecraft.getMinecraft().getSoundHandler();
+         SoundHandler soundHandler = Minecraft.getInstance().getSoundHandler();
          Map<String, SoundRange> rangeMap = this.soundData.getRangeMap(data.trigger);
          Object context = data.getContext(world);
 

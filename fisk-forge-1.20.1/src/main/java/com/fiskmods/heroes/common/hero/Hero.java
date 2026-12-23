@@ -218,7 +218,7 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    @SideOnly(Side.CLIENT)
    public final KeyMapping getKey(String key) {
       int i = this.getKeyBinding(key);
-      return i == -1 ? Minecraft.getMinecraft().gameSettings.keyBindAttack : SHKeyBinds.get(i);
+      return i == -1 ? Minecraft.getInstance().gameSettings.keyBindAttack : SHKeyBinds.get(i);
    }
 
    @SideOnly(Side.CLIENT)

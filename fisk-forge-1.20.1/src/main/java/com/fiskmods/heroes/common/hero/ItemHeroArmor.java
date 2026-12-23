@@ -158,7 +158,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    }
 
    public ArmorProperties getProperties(LivingEntity player, ItemStack armor, DamageSource source, double damage, int slot) {
-      return new ArmorProperties(0, 0.01F, armor.getMaxDurability() + 1 - armor.getMetadata());
+      return new ArmorProperties(0, 0.01F, armor.getMaxDurability() + 1 - armor.getDamageValue());
    }
 
    public int getArmorDisplay(Player player, ItemStack armor, int slot) {
@@ -336,7 +336,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
             list.add(EnumChatFormatting.DARK_GRAY + iter.getName());
          }
       } else if (advanced) {
-         list.add(EnumChatFormatting.DARK_GRAY + (stack.hasTagCompound() ? stack.getTagCompound().getString("HeroType") : null));
+         list.add(EnumChatFormatting.DARK_GRAY + (stack.hasTag() ? stack.getTag().getString("HeroType") : null));
       }
    }
 
@@ -478,16 +478,16 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    }
 
    public static HeroIteration get(ItemStack stack) {
-      return !stack.hasTagCompound() ? null : HeroPackLoader.loaded().get(() -> {
-         if (stack.getTagCompound().contains("Temp", 99)) {
-            String s = HeroIteration.getName(stack.getTagCompound().getInt("Temp"));
-            stack.getTagCompound().removeTag("Temp");
+      return !stack.hasTag() ? null : HeroPackLoader.loaded().get(() -> {
+         if (stack.getTag().contains("Temp", 99)) {
+            String s = HeroIteration.getName(stack.getTag().getInt("Temp"));
+            stack.getTag().remove("Temp");
             if (!StringUtil.isNullOrEmpty(s)) {
-               stack.getTagCompound().putString("HeroType", s);
+               stack.getTag().putString("HeroType", s);
                return HeroIteration.lookup(s);
             }
-         } else if (stack.getTagCompound().contains("HeroType", 8)) {
-            return HeroIteration.lookup(stack.getTagCompound().getString("HeroType"));
+         } else if (stack.getTag().contains("HeroType", 8)) {
+            return HeroIteration.lookup(stack.getTag().getString("HeroType"));
          }
 
          return null;
@@ -506,50 +506,50 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    }
 
    public static ItemStack set(ItemStack stack, HeroIteration iter, boolean creative) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       if (creative) {
-         stack.getTagCompound().putInt("Temp", HeroIteration.indexOf(iter.getName()));
+         stack.getTag().putInt("Temp", HeroIteration.indexOf(iter.getName()));
       } else {
-         stack.getTagCompound().putString("HeroType", iter.getName());
+         stack.getTag().putString("HeroType", iter.getName());
       }
 
       return stack;
    }
 
    public static AugmentContainer getUpgrades(ItemStack stack) {
-      return stack != null && stack.hasTagCompound() && stack.getTagCompound().contains("Upgrades", 3)
-         ? new AugmentContainer(stack.getTagCompound().getInt("Upgrades"))
+      return stack != null && stack.hasTag() && stack.getTag().contains("Upgrades", 3)
+         ? new AugmentContainer(stack.getTag().getInt("Upgrades"))
          : AugmentContainer.EMPTY;
    }
 
    public static ItemStack setUpgrades(ItemStack stack, AugmentContainer upgrades) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putInt("Upgrades", upgrades.hashCode());
+      stack.getTag().putInt("Upgrades", upgrades.hashCode());
       return stack;
    }
 
    public static ItemStack[] getWeapons(ItemStack stack) {
       HeroIteration iter;
       if (stack != null && (iter = get(stack)) != null) {
-         if (stack.hasTagCompound()) {
-            if (stack.getTagCompound().contains("Equipment", 10)) {
+         if (stack.hasTag()) {
+            if (stack.getTag().contains("Equipment", 10)) {
                ItemStack[] weapons = new ItemStack[iter.hero.getWeaponStacks().size()];
-               weapons[0] = ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompound("Equipment"));
+               weapons[0] = ItemStack.loadItemStackFromNBT(stack.getTag().getCompound("Equipment"));
                return weapons;
             }
 
-            if (stack.getTagCompound().contains("Equipment", 9)) {
-               ListTag list = stack.getTagCompound().getList("Equipment", 10);
+            if (stack.getTag().contains("Equipment", 9)) {
+               ListTag list = stack.getTag().getList("Equipment", 10);
                ItemStack[] weapons = new ItemStack[iter.hero.getWeaponStacks().size()];
 
                for (int i = 0; i < list.size(); i++) {
-                  CompoundTag tag = list.getCompoundTagAt(i);
+                  CompoundTag tag = list.getCompound(i);
                   int index = tag.getByte("Index") & 255;
                   if (index >= 0 && index < weapons.length) {
                      weapons[index] = ItemStack.loadItemStackFromNBT(tag.getCompound("Item"));
@@ -569,8 +569,8 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
    }
 
    public static ItemStack setWeapons(ItemStack stack, ItemStack[] weapons) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       ListTag list = new ListTag();
@@ -585,20 +585,20 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
          }
       }
 
-      stack.getTagCompound().put("Equipment", list);
+      stack.getTag().put("Equipment", list);
       return stack;
    }
 
    public static boolean isSurvival(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().getBoolean("NeedsUnlock");
+      return stack.hasTag() && stack.getTag().getBoolean("NeedsUnlock");
    }
 
    public static ItemStack setSurvival(ItemStack stack, boolean survival) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putBoolean("NeedsUnlock", survival);
+      stack.getTag().putBoolean("NeedsUnlock", survival);
       return stack;
    }
 }

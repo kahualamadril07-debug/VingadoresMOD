@@ -8,9 +8,9 @@ import net.minecraft.world.level.Level;
 public class EntitySHThickSmokeFX extends EntitySHSmokeFX {
    public EntitySHThickSmokeFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, x, y, z, motionX, motionY, motionZ);
-      this.particleScale = this.rand.nextFloat() * this.rand.nextFloat() * 16.0F + 4.0F;
-      this.particleMaxAge = (int)(180.0 / (this.rand.nextFloat() * 0.5 + 0.5)) + 2;
-      this.particleRed = this.particleGreen = this.particleBlue = this.rand.nextFloat() * 0.3F + 0.2F;
+      this.particleScale = this.random.nextFloat() * this.random.nextFloat() * 16.0F + 4.0F;
+      this.particleMaxAge = (int)(180.0 / (this.random.nextFloat() * 0.5 + 0.5)) + 2;
+      this.particleRed = this.particleGreen = this.particleBlue = this.random.nextFloat() * 0.3F + 0.2F;
       this.noClip = false;
    }
 
@@ -24,7 +24,7 @@ public class EntitySHThickSmokeFX extends EntitySHSmokeFX {
       }
 
       this.particleAlpha = 1.0F;
-      this.motionY = this.motionY + 0.002 / this.particleScale * this.rand.nextFloat();
+      this.motionY = this.motionY + 0.002 / this.particleScale * this.random.nextFloat();
       this.move(this.motionX, this.motionY, this.motionZ);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.95;

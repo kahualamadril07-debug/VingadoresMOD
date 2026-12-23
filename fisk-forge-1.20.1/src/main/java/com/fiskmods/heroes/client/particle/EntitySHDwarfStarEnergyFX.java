@@ -14,12 +14,12 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       this.motionX = motX;
       this.motionY = motY;
       this.motionZ = motZ;
-      float f = 0.7F + 0.3F * this.rand.nextFloat();
+      float f = 0.7F + 0.3F * this.random.nextFloat();
       this.particleRed = this.particleGreen = 0.4F * f;
       this.particleBlue = f;
       this.setParticleTextureIndex(7);
-      this.particleScale = this.particleScale * (1.5F + this.rand.nextFloat() * 0.6F);
-      this.particleMaxAge = (int)(5.0 / (this.rand.nextFloat() * 0.5F + 0.7F));
+      this.particleScale = this.particleScale * (1.5F + this.random.nextFloat() * 0.6F);
+      this.particleMaxAge = (int)(5.0 / (this.random.nextFloat() * 0.5F + 0.7F));
       this.particleGravity = 0.0F;
       this.noClip = false;
    }
@@ -52,13 +52,13 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
 
    public void tick() {
       this.setParticleTextureIndex(7 - this.particleAge * 7 / this.particleMaxAge);
-      this.particleAlpha = this.particleAlpha + (this.rand.nextFloat() * 2.0F - 1.0F) / 20.0F;
-      if (this.rand.nextFloat() < 0.03F) {
+      this.particleAlpha = this.particleAlpha + (this.random.nextFloat() * 2.0F - 1.0F) / 20.0F;
+      if (this.random.nextFloat() < 0.03F) {
          float f = 0.9F;
          float f1 = 0.15F;
-         double mx = this.motionX * f + (this.rand.nextFloat() - 0.5F) * f1;
-         double my = this.motionY * f + (this.rand.nextFloat() - 0.5F) * f1 - 0.2;
-         double mz = this.motionZ * f + (this.rand.nextFloat() - 0.5F) * f1;
+         double mx = this.motionX * f + (this.random.nextFloat() - 0.5F) * f1;
+         double my = this.motionY * f + (this.random.nextFloat() - 0.5F) * f1 - 0.2;
+         double mz = this.motionZ * f + (this.random.nextFloat() - 0.5F) * f1;
          EntitySHDwarfStarEnergyFX particle = new EntitySHDwarfStarEnergyFX(
             this.level, this.posX, this.posY, this.posZ, mx, my, mz
          );
@@ -67,7 +67,7 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
          SHParticlesClient.spawnParticleClient(particle);
       }
 
-      if (this.rand.nextFloat() < 0.01F) {
+      if (this.random.nextFloat() < 0.01F) {
          this.level.spawnParticle("explode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
 

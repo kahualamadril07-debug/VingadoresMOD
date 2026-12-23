@@ -6,8 +6,8 @@ import java.util.Random;
 public class ParticleColors {
    private final float[][] data = new float[3][2];
 
-   public ParticleColors(ParticleColor[] color, Random rand) {
-      float[] r = new float[]{rand.nextFloat(), rand.nextFloat(), rand.nextFloat()};
+   public ParticleColors(ParticleColor[] color, Random random) {
+      float[] r = new float[]{random.nextFloat(), random.nextFloat(), random.nextFloat()};
 
       for (int i = 0; i < 3; i++) {
          ParticleColor c0 = color[i];

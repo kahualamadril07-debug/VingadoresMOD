@@ -22,7 +22,7 @@ public class HudElementChronosScope extends HudElement {
 
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      ItemStack stack = this.mc.player.getMainHandItem();
       IScopeWeapon scopeWeapon;
       if (type == ElementType.HELMET
          && this.mc.gameSettings.thirdPersonView == 0
@@ -30,8 +30,8 @@ public class HudElementChronosScope extends HudElement {
          && (scopeWeapon = IScopeWeapon.get(stack)).canUseScope(stack)
          && scopeWeapon.hasScopeOverlay(stack)) {
          float scope = Math.max(
-            Vars.SCOPE_TIMER.interpolate(this.mc.thePlayer)
-                  * (1.0F - Math.abs(Mth.sin(this.mc.thePlayer.getSwingProgress(partialTicks) * (float) Math.PI)))
+            Vars.SCOPE_TIMER.interpolate(this.mc.player)
+                  * (1.0F - Math.abs(Mth.sin(this.mc.player.getSwingProgress(partialTicks) * (float) Math.PI)))
                   * 2.0F
                - 1.0F,
             0.0F
@@ -62,8 +62,8 @@ public class HudElementChronosScope extends HudElement {
             tessellator.addVertexWithUV(minX, minY, -90.0, 0.0, 0.0);
             tessellator.draw();
             if (transparency > 4) {
-               String[] astring = String.format("%.2f", Mth.wrapDegrees(this.mc.thePlayer.yRot)).split("\\.");
-               String[] astring1 = String.format("%.2f", this.mc.thePlayer.xRot).split("\\.");
+               String[] astring = String.format("%.2f", Mth.wrapDegrees(this.mc.player.yRot)).split("\\.");
+               String[] astring1 = String.format("%.2f", this.mc.player.xRot).split("\\.");
                if (astring.length > 1 && astring1.length > 1) {
                   int color = 10223573 | transparency << 24;
                   int left = width / 2 + (int)Math.round(1.6 * scale) + 20;

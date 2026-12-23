@@ -95,7 +95,7 @@ public class HeroEffectBooster extends AbstractHeroEffectPositioned {
 
          this.pushTexture();
          IIcon[] l = HolderAccess.bindIcons(this.iconHolder);
-         double d = Math.sin((entity.ticksExisted + ClientRenderHandler.renderTick) * 3.0F) / 15.0;
+         double d = Math.sin((entity.tickCount + ClientRenderHandler.renderTick) * 3.0F) / 15.0;
          double vel = 0.0;
          if (this.speedScale > 0.0F) {
             vel = Math.sqrt(
@@ -103,7 +103,7 @@ public class HeroEffectBooster extends AbstractHeroEffectPositioned {
                   + (entity.yo - entity.posY) * (entity.yo - entity.posY)
                   + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
             );
-            vel = Mth.clamp_double(vel, 0.0, 8.0) * this.speedScale;
+            vel = Mth.clamp(vel, 0.0, 8.0) * this.speedScale;
          }
 
          float mult = this.progress;

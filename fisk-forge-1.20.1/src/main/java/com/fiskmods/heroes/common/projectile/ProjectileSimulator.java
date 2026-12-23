@@ -96,7 +96,7 @@ public class ProjectileSimulator {
       double range = ray.getOrigin().distanceTo(ray.getTarget()) + 256.0;
       Level world = this.level.get();
 
-      for (ServerPlayer player : world.playerEntities) {
+      for (ServerPlayer player : world.players()) {
          if (player.dimension == world.provider.dimensionId) {
             double d4 = mid.x - player.posX;
             double d5 = mid.y - player.posY;

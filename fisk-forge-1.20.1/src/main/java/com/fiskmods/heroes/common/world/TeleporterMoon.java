@@ -16,9 +16,9 @@ public class TeleporterMoon extends Teleporter {
 
    public void placeInPortal(Entity entity, double x, double y, double z, float f) {
       if (this.worldServer.provider.dimensionId != 0) {
-         Random rand = new Random();
-         int x1 = Mth.getRandomIntegerInRange(rand, -1000, 1000);
-         int z1 = Mth.getRandomIntegerInRange(rand, -1000, 1000);
+         Random random = new Random();
+         int x1 = Mth.getRandomIntegerInRange(random, -1000, 1000);
+         int z1 = Mth.getRandomIntegerInRange(random, -1000, 1000);
          int y1 = 256;
 
          while (y1 > 0) {

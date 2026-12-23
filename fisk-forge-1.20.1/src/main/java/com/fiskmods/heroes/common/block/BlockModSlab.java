@@ -37,7 +37,7 @@ public abstract class BlockModSlab extends SlabBlock {
       return this.blockType.getBlockTextureFromSide(side);
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Item.getItemFromBlock(this.singleSlab.get());
    }
 

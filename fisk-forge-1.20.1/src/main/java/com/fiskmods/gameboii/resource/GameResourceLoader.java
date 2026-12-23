@@ -104,7 +104,7 @@ public class GameResourceLoader {
    public Sound loadSound(String path, int variations, Sound.Category category) {
       try {
          ISoundDispatcher[] array = new ISoundDispatcher[variations];
-         Random rand = new Random();
+         Random random = new Random();
 
          for (int i = 1; i <= array.length; i++) {
             ISoundDispatcher data = this.loadSoundData(path + i);
@@ -116,7 +116,7 @@ public class GameResourceLoader {
             array[i - 1] = data;
          }
 
-         return new Sound(() -> array[rand.nextInt(variations)], category);
+         return new Sound(() -> array[random.nextInt(variations)], category);
       } catch (IOException e) {
          System.err.println(String.format("Failed to load sound '%s' for cartridge %s", path, this.cartridge.id));
          e.printStackTrace();

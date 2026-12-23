@@ -43,9 +43,9 @@ public class EntityBlazeArrow extends EntityTrickArrow implements IPiercingProje
                this.posX,
                this.posY,
                this.posZ,
-               (this.rand.nextFloat() - 0.5F) * spread,
-               (this.rand.nextFloat() - 0.5F) * spread,
-               (this.rand.nextFloat() - 0.5F) * spread
+               (this.random.nextFloat() - 0.5F) * spread,
+               (this.random.nextFloat() - 0.5F) * spread,
+               (this.random.nextFloat() - 0.5F) * spread
             );
       }
    }

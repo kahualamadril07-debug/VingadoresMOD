@@ -21,7 +21,7 @@ public class ArrowRendererCactus extends ArrowRenderer {
 
          for (int i = 0; i < 2; i++) {
             GL11.glTranslatef(0.0F, 1.0F, 0.0F);
-            itemRenderer.renderItem(mc.thePlayer, new ItemStack(Blocks.cactus), 0);
+            itemRenderer.renderItem(mc.player, new ItemStack(Blocks.cactus), 0);
          }
 
          GL11.glPopMatrix();

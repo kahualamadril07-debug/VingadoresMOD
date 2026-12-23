@@ -23,6 +23,6 @@ public class MessageReloadChunks extends AbstractMessage<MessageReloadChunks> {
 
    @SideOnly(Side.CLIENT)
    public void reload() {
-      Minecraft.getMinecraft().renderGlobal.loadRenderers();
+      Minecraft.getInstance().renderGlobal.loadRenderers();
    }
 }

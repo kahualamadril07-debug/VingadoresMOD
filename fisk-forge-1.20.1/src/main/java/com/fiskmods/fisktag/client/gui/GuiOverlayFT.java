@@ -16,7 +16,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent.Pre;
 
 @SideOnly(Side.CLIENT)
 public class GuiOverlayFT extends Gui {
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    public final HudElementDeathMessages hudDeathMessages;
    public final HudElementAlerts hudAlerts;
    public final HudElementRoundAnnouncement hudRoundAnnouncement;
@@ -52,7 +52,7 @@ public class GuiOverlayFT extends Gui {
    public void onClientTick(ClientTickEvent event) {
       if (event.phase == Phase.START
          && this.mc.theWorld != null
-         && this.mc.thePlayer != null
+         && this.mc.player != null
          && !this.mc.isGamePaused()
          && this.mc.currentScreen != GuiSelectWeapon.INSTANCE) {
          GuiSelectWeapon.INSTANCE.tick();

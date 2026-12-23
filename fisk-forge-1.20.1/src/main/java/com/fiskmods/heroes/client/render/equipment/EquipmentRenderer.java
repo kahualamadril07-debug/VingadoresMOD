@@ -12,7 +12,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 
 public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
    Map<String, EquipmentRenderer> REGISTRY = new HashMap<>();
-   Minecraft MC = Minecraft.getMinecraft();
+   Minecraft MC = Minecraft.getInstance();
 
    static void register() {
       REGISTRY.put("CONQUEST_BADGE", ConquestBadgeRenderer.INSTANCE);

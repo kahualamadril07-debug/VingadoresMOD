@@ -26,10 +26,10 @@ public class EntitySHBreachFX extends EntityFX {
       this.xo = this.origin.getX();
       this.yo = this.origin.getY();
       this.zo = this.origin.getZ();
-      this.destX = dx + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
-      this.destY = dy + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
-      this.destZ = dz + this.rand.nextFloat() * this.rand.nextFloat() * 0.3;
-      this.colors = new ParticleColors(color, this.rand);
+      this.destX = dx + this.random.nextFloat() * this.random.nextFloat() * 0.3;
+      this.destY = dy + this.random.nextFloat() * this.random.nextFloat() * 0.3;
+      this.destZ = dz + this.random.nextFloat() * this.random.nextFloat() * 0.3;
+      this.colors = new ParticleColors(color, this.random);
       this.originScale = scale;
    }
 

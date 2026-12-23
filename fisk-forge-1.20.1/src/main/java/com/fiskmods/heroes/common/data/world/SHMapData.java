@@ -97,7 +97,7 @@ public class SHMapData extends WorldSavedData {
          ListTag list = nbt.getList("Structures", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag tag = list.getCompoundTagAt(i);
+            CompoundTag tag = list.getCompound(i);
             StructureType type = StructureType.get(tag.getString("Type"));
             if (type != null) {
                this.putStructureAt(new DimensionalCoords(tag), type);
@@ -158,11 +158,11 @@ public class SHMapData extends WorldSavedData {
    }
 
    public void setGravity(Entity entity, float amount) {
-      this.gravity.computeIfAbsent(entity.dimension, k -> new HashMap<>()).put(entity.getUniqueID(), new SHMapData.GravityEntry(amount, 16));
+      this.gravity.computeIfAbsent(entity.dimension, k -> new HashMap<>()).put(entity.getUUID(), new SHMapData.GravityEntry(amount, 16));
    }
 
    public float getGravity(Entity entity) {
-      SHMapData.GravityEntry g = this.gravity.computeIfAbsent(entity.dimension, k -> new HashMap<>()).get(entity.getUniqueID());
+      SHMapData.GravityEntry g = this.gravity.computeIfAbsent(entity.dimension, k -> new HashMap<>()).get(entity.getUUID());
       return g != null ? g.factor : 1.0F;
    }
 

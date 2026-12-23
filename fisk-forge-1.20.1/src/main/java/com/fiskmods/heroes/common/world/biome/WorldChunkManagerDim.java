@@ -49,8 +49,8 @@ public class WorldChunkManagerDim extends WorldChunkManager {
       return this.loadBlockGeneratorData(biomes, i, i1, x, z);
    }
 
-   public ChunkPosition findBiomePosition(int x, int y, int z, List list, Random rand) {
-      return list.contains(this.biomeGenerator) ? new ChunkPosition(x - z + rand.nextInt(z * 2 + 1), 0, y - z + rand.nextInt(z * 2 + 1)) : null;
+   public ChunkPosition findBiomePosition(int x, int y, int z, List list, Random random) {
+      return list.contains(this.biomeGenerator) ? new ChunkPosition(x - z + random.nextInt(z * 2 + 1), 0, y - z + random.nextInt(z * 2 + 1)) : null;
    }
 
    public boolean areBiomesViable(int x, int y, int z, List list) {

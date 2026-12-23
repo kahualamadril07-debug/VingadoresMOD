@@ -9,17 +9,17 @@ import net.minecraft.world.level.Level;
 public class EntitySHBulletSparkFX extends EntityFX {
    public EntitySHBulletSparkFX(Level world, double x, double y, double z, double motX, double motY, double motZ) {
       super(world, x, y, z, 0.0, 0.0, 0.0);
-      this.motionX = motX + (this.rand.nextDouble() * 2.0 - 1.0) * 0.2F;
-      this.motionY = motY + this.rand.nextDouble() * 2.0 * 0.2F;
-      this.motionZ = motZ + (this.rand.nextDouble() * 2.0 - 1.0) * 0.2F;
+      this.motionX = motX + (this.random.nextDouble() * 2.0 - 1.0) * 0.2F;
+      this.motionY = motY + this.random.nextDouble() * 2.0 * 0.2F;
+      this.motionZ = motZ + (this.random.nextDouble() * 2.0 - 1.0) * 0.2F;
       this.particleRed = 1.0F;
-      this.particleGreen = 0.4F + this.rand.nextFloat() * 0.2F;
+      this.particleGreen = 0.4F + this.random.nextFloat() * 0.2F;
       this.particleBlue = 0.2F;
       this.particleGravity = 2.0F;
-      this.setParticleTextureIndex(this.rand.nextInt(2));
+      this.setParticleTextureIndex(this.random.nextInt(2));
       this.refreshDimensions(0.02F, 0.02F);
-      this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.5F + 1.0F);
-      this.particleMaxAge = (int)(3.0F / (this.rand.nextFloat() * 0.6F + 0.4F));
+      this.particleScale = this.particleScale * (this.random.nextFloat() * 0.5F + 1.0F);
+      this.particleMaxAge = (int)(3.0F / (this.random.nextFloat() * 0.6F + 0.4F));
    }
 
    public int getBrightnessForRender(float partialTicks) {
@@ -37,7 +37,7 @@ public class EntitySHBulletSparkFX extends EntityFX {
       this.particleRed = this.particleRed * (1.0F + (t / this.particleRed - 1.0F) / 10.0F);
       this.particleGreen = this.particleGreen * (1.0F + (t / this.particleGreen - 1.0F) / 8.0F);
       this.particleBlue = this.particleBlue + (t - this.particleBlue) / 10.0F;
-      if (this.particleTextureIndexX > 0 && this.rand.nextFloat() < 0.2F) {
+      if (this.particleTextureIndexX > 0 && this.random.nextFloat() < 0.2F) {
          this.particleTextureIndexX = 0;
       }
 

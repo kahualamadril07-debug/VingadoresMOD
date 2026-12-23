@@ -46,9 +46,9 @@ public abstract class GuiPickName extends GuiScreen {
       int id = button.id;
       if (id == 0) {
          this.select();
-         this.mc.thePlayer.closeContainer();
+         this.mc.player.closeContainer();
       } else if (id == 1) {
-         this.mc.thePlayer.closeContainer();
+         this.mc.player.closeContainer();
       } else if (id == 2) {
          recentlyUsed.clear();
       } else if (id == 3) {
@@ -79,7 +79,7 @@ public abstract class GuiPickName extends GuiScreen {
 
       if (key == 28) {
          this.select();
-         this.mc.thePlayer.closeContainer();
+         this.mc.player.closeContainer();
       }
    }
 
@@ -99,7 +99,7 @@ public abstract class GuiPickName extends GuiScreen {
       this.drawTexturedModalRect(x - additionalWidth, y, 80, 4, 89, 12);
       this.drawTexturedModalRect(x + additionalWidth, y, 81, 4, 89, 12);
       this.drawString(
-         this.font, this.name + (this.mc.thePlayer.ticksExisted % 20 >= 10 ? "" : "_"), x + 2 - additionalWidth, y + 2, 16777215
+         this.font, this.name + (this.mc.player.tickCount % 20 >= 10 ? "" : "_"), x + 2 - additionalWidth, y + 2, 16777215
       );
       int displayY = y + 20;
       GL11.glDisable(3553);
@@ -124,7 +124,7 @@ public abstract class GuiPickName extends GuiScreen {
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             if (Mouse.isButtonDown(0)) {
                this.onDone(this.name = s);
-               this.mc.thePlayer.closeContainer();
+               this.mc.player.closeContainer();
             }
          }
 

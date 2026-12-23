@@ -21,7 +21,7 @@ public class GamemodeShuffle extends Gamemode {
 
    @Override
    public FiskTagMatch.Result onUpdateMatch(ServerFiskTagMatch match, Level world, int redScore, int blueScore) {
-      if (world.playerEntities.size() < 2) {
+      if (world.players().size() < 2) {
          return FiskTagMatch.Result.CONTINUE;
       }
 
@@ -32,13 +32,13 @@ public class GamemodeShuffle extends Gamemode {
 
       if (time == 0) {
          List<GamemodeShuffle.SwapEntry> swaps = new ArrayList<>();
-         List<Player> players = new ArrayList<>(world.playerEntities);
+         List<Player> players = new ArrayList<>(world.players());
          players.removeIf(t -> ScoreTeam.get(t) == null);
          Player target = players.remove(0);
          Player first = target;
 
          while (!players.isEmpty()) {
-            Player dest = players.remove(world.rand.nextInt(players.size()));
+            Player dest = players.remove(world.random.nextInt(players.size()));
             swaps.add(new GamemodeShuffle.SwapEntry(target, dest));
             target = dest;
          }

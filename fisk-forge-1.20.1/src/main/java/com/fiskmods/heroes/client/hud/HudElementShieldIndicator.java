@@ -21,14 +21,14 @@ public class HudElementShieldIndicator extends HudElement {
    @Override
    public void tick() {
       this.prevFade = this.fade;
-      int cooldown = Vars.SHIELD_COOLDOWN.get(this.mc.thePlayer);
-      if (cooldown > 0 && ShieldHelper.hasShieldOut(this.mc.thePlayer)) {
+      int cooldown = Vars.SHIELD_COOLDOWN.get(this.mc.player);
+      if (cooldown > 0 && ShieldHelper.hasShieldOut(this.mc.player)) {
          this.fade = 0.25F + Mth.sin((float)((cooldown - ClientRenderHandler.renderTick) * Math.PI) / 8.0F) / 4.0F;
       } else {
          ShieldInfo shieldInfo;
          if (cooldown == 0
-            && (shieldInfo = ShieldHelper.getShieldInfo(this.mc.thePlayer)) != null
-            && (shieldInfo.getShieldType() != ShieldInfo.ShieldType.ITEM || this.mc.thePlayer.isUsingItem())) {
+            && (shieldInfo = ShieldHelper.getShieldInfo(this.mc.player)) != null
+            && (shieldInfo.getShieldType() != ShieldInfo.ShieldType.ITEM || this.mc.player.isUsingItem())) {
             if (this.fade < 1.0F) {
                this.fade += 0.33333334F;
             }
@@ -53,9 +53,9 @@ public class HudElementShieldIndicator extends HudElement {
             GL11.glDisable(3553);
             GL11.glColor4f(0.0F, 0.0F, 0.0F, f);
             this.drawTexturedModalRect(x, y, 0, 0, 2, 18);
-            ShieldInfo shieldInfo = ShieldHelper.getShieldInfo(this.mc.thePlayer);
+            ShieldInfo shieldInfo = ShieldHelper.getShieldInfo(this.mc.player);
             if (shieldInfo != null) {
-               int i = Mth.ceil((1.0F - Vars.SHIELD_DAMAGE.get(this.mc.thePlayer) / shieldInfo.getShield().health) * 17.0F);
+               int i = Mth.ceil((1.0F - Vars.SHIELD_DAMAGE.get(this.mc.player) / shieldInfo.getShield().health) * 17.0F);
                if (i > 0) {
                   GL11.glColor4f(1.0F, 1.0F, 1.0F, f);
                   this.drawTexturedModalRect(x, y + 17 - i, 0, 0, 1, i);

@@ -43,9 +43,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
                this.posX,
                this.posY,
                this.posZ,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f
             );
       }
    }
@@ -59,11 +59,11 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
                   .spawnParticle(
                      "portal",
                      this.posX,
-                     this.posY + this.rand.nextDouble() * 2.0,
+                     this.posY + this.random.nextDouble() * 2.0,
                      this.posZ,
-                     this.rand.nextGaussian(),
+                     this.random.nextGaussian(),
                      0.0,
-                     this.rand.nextGaussian()
+                     this.random.nextGaussian()
                   );
             }
          } else if (this.getShooter() instanceof ServerPlayer) {

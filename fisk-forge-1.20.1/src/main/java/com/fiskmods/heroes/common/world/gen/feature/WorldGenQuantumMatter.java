@@ -22,21 +22,21 @@ public class WorldGenQuantumMatter extends Feature {
       this.mineableBlockMeta = meta;
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
-      float f = rand.nextFloat() * (float) Math.PI;
+   public boolean generate(Level world, Random random, int x, int y, int z) {
+      float f = random.nextFloat() * (float) Math.PI;
       double d0 = x + 8 + Mth.sin(f) * this.numberOfBlocks / 8.0F;
       double d1 = x + 8 - Mth.sin(f) * this.numberOfBlocks / 8.0F;
       double d2 = z + 8 + Mth.cos(f) * this.numberOfBlocks / 8.0F;
       double d3 = z + 8 - Mth.cos(f) * this.numberOfBlocks / 8.0F;
-      double d4 = y + rand.nextInt(3) - 2;
-      double d5 = y + rand.nextInt(3) - 2;
+      double d4 = y + random.nextInt(3) - 2;
+      double d5 = y + random.nextInt(3) - 2;
       int i = 0;
 
       for (int l = 0; l <= this.numberOfBlocks; l++) {
          double d6 = d0 + (d1 - d0) * l / this.numberOfBlocks;
          double d7 = d4 + (d5 - d4) * l / this.numberOfBlocks;
          double d8 = d2 + (d3 - d2) * l / this.numberOfBlocks;
-         double d9 = rand.nextDouble() * this.numberOfBlocks / 16.0;
+         double d9 = random.nextDouble() * this.numberOfBlocks / 16.0;
          double d10 = (Mth.sin(l * (float) Math.PI / this.numberOfBlocks) + 1.0F) * d9 + 1.0;
          double d11 = (Mth.sin(l * (float) Math.PI / this.numberOfBlocks) + 1.0F) * d9 + 1.0;
          int i1 = Mth.floor(d6 - d10 / 2.0);

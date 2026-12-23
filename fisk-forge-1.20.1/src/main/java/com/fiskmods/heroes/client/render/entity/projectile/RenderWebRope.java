@@ -66,7 +66,7 @@ public class RenderWebRope extends Render {
          }
 
          if (target != null) {
-            boolean isFirstPerson = this.renderManager.options.thirdPersonView == 0 && target == Minecraft.getMinecraft().thePlayer;
+            boolean isFirstPerson = this.renderManager.options.thirdPersonView == 0 && target == Minecraft.getInstance().player;
             Tessellator tessellator = Tessellator.instance;
             Vec3 src = Vectors.getPosition(entity, partialTicks).addVector(0.0, entity.height / 2.0F, 0.0);
             double targetPosX = SHRenderHelper.interpolate(target.posX, target.xo);
@@ -76,7 +76,7 @@ public class RenderWebRope extends Render {
                Vec3 pos = Vectors.getPosition(entity.hookedEntity, partialTicks);
                double dx = targetPosX - pos.x;
                double dz = targetPosZ - pos.z;
-               Vec3 var46 = Vec3.createVectorHelper(0.0, 0.0, -(entity.hookedEntity.width + entity.width) / 3.0F);
+               Vec3 var46 = Vec3.create(0.0, 0.0, -(entity.hookedEntity.width + entity.width) / 3.0F);
                var46.yRot(yawOffset = -((float)(Math.atan2(dz, dx) + (Math.PI / 2))));
                src = Vectors.add(var46, pos);
                src.y = src.y + entity.hookedEntity.height / 2.0F;
@@ -136,7 +136,7 @@ public class RenderWebRope extends Render {
 
                   p.scale(scale);
                   m.transform(p);
-                  Vec3 v = Vec3.createVectorHelper(p.x, p.y, p.z);
+                  Vec3 v = Vec3.create(p.x, p.y, p.z);
                   if (shooter.isShiftKeyDown() && !FiskHeroes.proxy.isClientPlayer(shooter)) {
                      v.y -= 2.0F * scale;
                   }
@@ -168,7 +168,7 @@ public class RenderWebRope extends Render {
             z = src.z - RenderManager.renderPosZ;
             GL11.glPushMatrix();
             GL11.glTranslatef((float)(x - src.x), (float)(y - src.y), (float)(z - src.z));
-            renderRope(entity, ropeTexture, src, Vec3.createVectorHelper(targetPosX, targetPosY, targetPosZ), alpha);
+            renderRope(entity, ropeTexture, src, Vec3.create(targetPosX, targetPosY, targetPosZ), alpha);
             GL11.glPopMatrix();
          }
       }
@@ -243,9 +243,9 @@ public class RenderWebRope extends Render {
       int segments = tension <= 0.001 ? 1 : 24;
       Vec3 mid;
       if (src.y > dst.y) {
-         mid = Vec3.createVectorHelper(src.x, FiskMath.lerp(src.y, dst.y, tension * 2.0F), src.z);
+         mid = Vec3.create(src.x, FiskMath.lerp(src.y, dst.y, tension * 2.0F), src.z);
       } else {
-         mid = Vec3.createVectorHelper(dst.x, FiskMath.lerp(dst.y, src.y, tension * 2.0F), dst.z);
+         mid = Vec3.create(dst.x, FiskMath.lerp(dst.y, src.y, tension * 2.0F), dst.z);
       }
 
       if (RenderManager.debugBoundingBox) {

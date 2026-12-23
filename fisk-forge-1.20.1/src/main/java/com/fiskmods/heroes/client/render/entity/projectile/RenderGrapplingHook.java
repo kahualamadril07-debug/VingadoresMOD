@@ -38,12 +38,12 @@ public class RenderGrapplingHook extends Render {
             if (target == shooter) {
                float f9 = shooter.getSwingProgress(partialTicks);
                float f10 = Mth.sin(Mth.sqrt(f9) * (float) Math.PI);
-               vec3 = Vec3.createVectorHelper(-0.375, -0.15, 0.5);
+               vec3 = Vec3.create(-0.375, -0.15, 0.5);
                vec3.xRot(-SHRenderHelper.interpolate(target.xRot, target.xRotO) * (float) Math.PI / 180.0F);
                vec3.yRot(-SHRenderHelper.interpolate(target.yRot, target.yRotO) * (float) Math.PI / 180.0F);
                vec3.yRot(f10 * 0.5F);
             } else {
-               vec3 = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+               vec3 = Vec3.create(0.0, 0.0, 0.0);
             }
 
             double entityPosX = SHRenderHelper.interpolate(entity.posX, entity.xo);
@@ -53,11 +53,11 @@ public class RenderGrapplingHook extends Render {
             double targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + vec3.y;
             double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo) + vec3.z;
             if (target == shooter) {
-               if (renderManager.options.thirdPersonView > 0 || target != Minecraft.getMinecraft().thePlayer) {
+               if (renderManager.options.thirdPersonView > 0 || target != Minecraft.getInstance().player) {
                   float renderYawOffset = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset) * (float) Math.PI / 180.0F;
                   double side = 0.4;
                   double forward = 0.3;
-                  double yOffset = (target == Minecraft.getMinecraft().thePlayer ? 0.0 : target.getEyeHeight()) - 0.3;
+                  double yOffset = (target == Minecraft.getInstance().player ? 0.0 : target.getEyeHeight()) - 0.3;
                   double d = Mth.sin(renderYawOffset);
                   double d1 = Mth.cos(renderYawOffset);
                   targetPosX = SHRenderHelper.interpolate(target.posX, target.xo) - d1 * side - d * forward;
@@ -71,8 +71,8 @@ public class RenderGrapplingHook extends Render {
                }
             }
 
-            Vec3 src = Vec3.createVectorHelper(entityPosX, entityPosY, entityPosZ);
-            Vec3 dst = Vec3.createVectorHelper(targetPosX, targetPosY, targetPosZ);
+            Vec3 src = Vec3.create(entityPosX, entityPosY, entityPosZ);
+            Vec3 dst = Vec3.create(targetPosX, targetPosY, targetPosZ);
             double width = 0.015625;
             double length = src.distanceTo(dst);
             byte segments = 24;

@@ -24,10 +24,10 @@ public class StructureGenerator {
    }
 
    public static void generateStructure(Level world, int x, int z, StructureType type, boolean natural) throws Exception {
-      Random rand = getRandomForCoords(world, x, z);
+      Random random = getRandomForCoords(world, x, z);
       Structure structure = type.construct(world);
-      int y = structure.getYGen(rand, x, z);
-      structure.setCenter(x, y, z).generate(rand);
+      int y = structure.getYGen(random, x, z);
+      structure.setCenter(x, y, z).generate(random);
       if (natural) {
          SHMapData.get(world).putStructureAt(world, x, y, z, type);
       }

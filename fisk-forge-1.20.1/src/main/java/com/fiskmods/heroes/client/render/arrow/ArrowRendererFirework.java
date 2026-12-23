@@ -21,7 +21,7 @@ public class ArrowRendererFirework extends ArrowRenderer {
          GL11.glRotatef(-335.0F, 0.0F, 0.0F, 1.0F);
          GL11.glRotatef(-50.0F, 0.0F, 1.0F, 0.0F);
          GL11.glScalef(scale, scale, scale);
-         itemRenderer.renderItem(mc.thePlayer, new ItemStack(Items.fireworks), 0);
+         itemRenderer.renderItem(mc.player, new ItemStack(Items.fireworks), 0);
          GL11.glPopMatrix();
       }
    }

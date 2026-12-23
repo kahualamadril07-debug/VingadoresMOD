@@ -28,20 +28,20 @@ public class HudElementGunCrosshair extends HudElement {
          && (!this.mc.gameSettings.showDebugInfo || this.mc.gameSettings.hideGUI)) {
          float zoom = SHRenderHelper.interpolate(this.offset, this.prevOffset);
          if (zoom > -3.0F) {
-            ItemStack stack = this.mc.thePlayer.getMainHandItem();
+            ItemStack stack = this.mc.player.getMainHandItem();
             MovingObjectPosition rayTrace = null;
             if (stack != null && stack.getItem() instanceof IGun) {
                IGun stats = (IGun)stack.getItem();
                Bullet bullet = IGun.getBulletType(stack);
-               float range = stats.getRange(stack, this.mc.thePlayer);
+               float range = stats.getRange(stack, this.mc.player);
                if (bullet != null) {
                   range *= bullet.getRange();
                }
 
-               rayTrace = Raytrace.rayTrace(this.mc.thePlayer, range, 0, 1.0F);
+               rayTrace = Raytrace.rayTrace(this.mc.player, range, 0, 1.0F);
             }
 
-            if (rayTrace != null && rayTrace.entityHit != null && !rayTrace.entityHit.isInvisibleToPlayer(this.mc.thePlayer)) {
+            if (rayTrace != null && rayTrace.entityHit != null && !rayTrace.entityHit.isInvisibleToPlayer(this.mc.player)) {
                GL11.glColor4f(1.0F, 0.2F, 0.2F, 0.8F);
                OpenGlHelper.glBlendFunc(770, 771, 1, 0);
             } else {
@@ -75,12 +75,12 @@ public class HudElementGunCrosshair extends HudElement {
 
    @Override
    public void tick() {
-      ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      ItemStack stack = this.mc.player.getMainHandItem();
       float target = -3.0F;
       if (stack != null && stack.getItem() instanceof IGun) {
          IGun stats = (IGun)stack.getItem();
          Bullet type = IGun.getBulletType(stack);
-         float spread = stats.getSpread(stack, this.mc.thePlayer);
+         float spread = stats.getSpread(stack, this.mc.player);
          if (IReloadableWeapon.getAmmo(stack) > 0 && type != null) {
             spread /= type.getAccuracy();
          }

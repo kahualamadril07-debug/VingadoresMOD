@@ -24,8 +24,8 @@ public class RenderSpeedBlur extends Render {
    public void doRender(EntitySpeedBlur entity, double x, double y, double z, float entityYaw, float partialTicks) {
       LivingEntity anchor = entity.anchorEntity;
       if (anchor != null && entity.trail != null && entity.trail.blur != null) {
-         Minecraft mc = Minecraft.getMinecraft();
-         if (anchor == mc.thePlayer && mc.gameSettings.thirdPersonView == 0) {
+         Minecraft mc = Minecraft.getInstance();
+         if (anchor == mc.player && mc.gameSettings.thirdPersonView == 0) {
             return;
          }
 
@@ -41,7 +41,7 @@ public class RenderSpeedBlur extends Render {
          try {
             float bodyYaw = FiskMath.rotLerp(entity.prevRenderYawOffset, entity.renderYawOffset, 1.0F);
             float headYaw = FiskMath.rotLerp(entity.prevRotationYawHead, entity.rotationYawHead, 1.0F);
-            float ticks = entity.ticksExisted + 1;
+            float ticks = entity.tickCount + 1;
             float pitch = entity.xRot;
             float f = 0.0625F;
             float progress = 1.0F - (entity.progress + partialTicks) / entity.trail.fade.intValue();

@@ -100,14 +100,14 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       if (this.level.isClientSide) {
          this.prevSpinX = this.spinX;
          this.prevSpinY = this.spinY;
-         float vel = Mth.sqrt_double(
+         float vel = Mth.sqrt(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
          this.spinX = this.spinX - Mth.cos(this.angle) * vel;
          this.spinY = this.spinY - Mth.sin(this.angle) * vel;
       }
 
-      if (!this.level.isClientSide && this.ticksExisted > this.fuseTime) {
+      if (!this.level.isClientSide && this.tickCount > this.fuseTime) {
          this.explode();
       }
    }
@@ -152,7 +152,7 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       if (this.isInstant && !this.level.isClientSide) {
          this.explode();
       } else {
-         float velocity = Mth.sqrt_double(
+         float velocity = Mth.sqrt(
             this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
          float f = 0.3F;
@@ -167,7 +167,7 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
                this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
                this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
                this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
-               this.angle = this.angle + (velocity * this.rand.nextFloat() + 1.0F);
+               this.angle = this.angle + (velocity * this.random.nextFloat() + 1.0F);
             }
          } else {
             this.motionX = this.motionY = this.motionZ = 0.0;

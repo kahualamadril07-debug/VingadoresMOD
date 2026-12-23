@@ -20,7 +20,7 @@ public enum RenderItemHighlighted implements IItemRenderer {
    QUIVER(3407667, (p, t) -> p.getMainHandItem() != null && p.getMainHandItem().getItem() == ModItems.compoundBow && t == QuiverHelper.getEquippedQuiver(p)),
    AMMO_BAG(7500543, (p, t) -> p.getMainHandItem() != null && p.getMainHandItem().getItem() instanceof IGun && t == InventoryAmmoBag.getEquipped(p));
 
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
    private final BiPredicate<Player, ItemStack> predicate;
    private final int highlightColor;
 
@@ -30,7 +30,7 @@ public enum RenderItemHighlighted implements IItemRenderer {
    }
 
    public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-      return type == ItemRenderType.INVENTORY && this.predicate.test(MC.thePlayer, stack);
+      return type == ItemRenderType.INVENTORY && this.predicate.test(MC.player, stack);
    }
 
    public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {

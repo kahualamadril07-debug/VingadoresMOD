@@ -12,13 +12,13 @@ import java.util.Random;
 public class BuilderObject extends LivingLevelObject {
    public boolean panic;
 
-   public BuilderObject(float x, float y, Random rand) {
-      super(x, y, BatfishPlayer.Skin.BUILDER.width, BatfishPlayer.Skin.BUILDER.height, rand);
+   public BuilderObject(float x, float y, Random random) {
+      super(x, y, BatfishPlayer.Skin.BUILDER.width, BatfishPlayer.Skin.BUILDER.height, random);
    }
 
    @Override
    public void draw(Graphics2D g2d, Screen screen, int x, int y, int screenWidth, int screenHeight, int scale) {
-      int srcX = (this.panic ? 2 + this.ticksExisted / 2 % 2 : this.ticksExisted / 8 % 2) * this.width;
+      int srcX = (this.panic ? 2 + this.tickCount / 2 % 2 : this.tickCount / 8 % 2) * this.width;
       int srcY = this.facing ? this.height : 0;
       Draw.image(g2d, BatfishGraphics.builder, x, y, this.width * scale, this.height * scale, srcX, srcY, srcX + this.width, srcY + this.height);
    }

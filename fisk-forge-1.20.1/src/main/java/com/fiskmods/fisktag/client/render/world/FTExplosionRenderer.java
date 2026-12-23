@@ -22,7 +22,7 @@ public enum FTExplosionRenderer {
    INSTANCE;
 
    private static final ModelSphere SPHERE = new ModelSphere(1.0F, 36, 18);
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final List<FTExplosionRenderer.FTExplosion> explosions = new ArrayList<>();
 
    FTExplosionRenderer() {

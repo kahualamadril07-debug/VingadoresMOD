@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public interface IBeamRenderer {
-   Minecraft MC = Minecraft.getMinecraft();
+   Minecraft MC = Minecraft.getInstance();
 
    default void render(
       Entity anchor,

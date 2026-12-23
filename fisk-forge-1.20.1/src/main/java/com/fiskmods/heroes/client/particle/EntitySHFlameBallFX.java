@@ -12,10 +12,10 @@ public class EntitySHFlameBallFX extends EntitySHFX {
       this.motionX = this.motionX * 0.01 + motionX;
       this.motionY = this.motionY * 0.01 + motionY;
       this.motionZ = this.motionZ * 0.01 + motionZ;
-      this.particleScale = this.baseScale = 1.3F + this.rand.nextFloat() * 0.5F;
-      this.particleMaxAge = (int)(3.0F / (this.rand.nextFloat() * 0.8F + 0.2F)) + 4;
+      this.particleScale = this.baseScale = 1.3F + this.random.nextFloat() * 0.5F;
+      this.particleMaxAge = (int)(3.0F / (this.random.nextFloat() * 0.8F + 0.2F)) + 4;
       this.noClip = false;
-      this.setParticleTextureIndex(18 + this.rand.nextInt(2));
+      this.setParticleTextureIndex(18 + this.random.nextInt(2));
       this.xo = x;
       this.yo = y;
       this.zo = z;

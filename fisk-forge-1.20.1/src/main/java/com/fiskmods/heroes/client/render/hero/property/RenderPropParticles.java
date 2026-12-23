@@ -52,7 +52,7 @@ public class RenderPropParticles extends HeroRenderProp {
    void onClientTick(LivingEntity entity, HeroIteration iter, int slot, Phase phase) {
       if (phase == Phase.START && this.particleHolder != null && (slot < 0 || slot == iter.hero.getCorePieceOfSet()) && this.isActive(entity)) {
          boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
-         boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
+         boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().gameSettings.thirdPersonView == 0;
          float scale = Vars.SCALE.get(entity);
          if (!isClientPlayer || !isFirstPerson || scale >= 1.0F) {
             Vec3 pos = Vectors.getPosition(entity, 1.0F);
@@ -77,7 +77,7 @@ public class RenderPropParticles extends HeroRenderProp {
       if (iter != null) {
          HeroRenderer renderer = HeroRenderer.get(iter, entity);
          boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
-         boolean isFirstPerson = isClientPlayer && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0;
+         boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().gameSettings.thirdPersonView == 0;
          float scale = Vars.SCALE.get(entity);
          if (!isClientPlayer || !isFirstPerson || scale >= 1.0F) {
             List<RenderPropParticles> list = renderer.getProps(RenderPropParticles.class, entity);
@@ -138,7 +138,7 @@ public class RenderPropParticles extends HeroRenderProp {
                float yaw = entity.renderYawOffset;
                BodyPart anchor = emitter.anchor;
                Vec3 offsets = Vectors.multiply(Vectors.create(off), anchor != null ? scale / 16.0F : scale);
-               Vec3 motion = Vec3.createVectorHelper(mot[0], mot[1], mot[2]);
+               Vec3 motion = Vec3.create(mot[0], mot[1], mot[2]);
                if (isFirstPerson) {
                   offsets.y *= -1.0;
                   offsets.z *= -1.0;
@@ -198,7 +198,7 @@ public class RenderPropParticles extends HeroRenderProp {
 
       m.transform(p);
       m.pop();
-      v = Vec3.createVectorHelper(p.x, p.y, p.z);
+      v = Vec3.create(p.x, p.y, p.z);
       v.yRot(-((float)Math.toRadians(yaw)));
       v.y = v.y - 1.41F * entity.height / 1.8F;
       if (!isClientPlayer && entity.isShiftKeyDown()) {
@@ -220,7 +220,7 @@ public class RenderPropParticles extends HeroRenderProp {
 
       m.transform(p);
       m.pop();
-      v = Vec3.createVectorHelper(p.x, p.y, p.z);
+      v = Vec3.create(p.x, p.y, p.z);
       v.yRot(-((float)Math.toRadians(yaw)));
       v.y = v.y - 1.41F * entity.height / 1.8F;
       if (!isClientPlayer && entity.isShiftKeyDown()) {

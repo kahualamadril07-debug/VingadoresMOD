@@ -41,7 +41,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
 
    public EntityShadowDome(Level world, LivingEntity entity, ModifierEntry entry) {
       this(world);
-      this.setCaster(entity.getUniqueID().toString());
+      this.setCaster(entity.getUUID().toString());
       this.modifierEntry = entry;
       this.radius = entry.get(PowerProperty.RADIUS);
       this.duration = entry.get(PowerProperty.DURATION);
@@ -83,17 +83,17 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
    }
 
    protected void defineSynchedData() {
-      this.dataWatcher.addObject(2, 0.0F);
-      this.dataWatcher.addObject(3, (byte)0);
-      this.dataWatcher.addObject(4, "");
+      this.entityData.addObject(2, 0.0F);
+      this.entityData.addObject(3, (byte)0);
+      this.entityData.addObject(4, "");
    }
 
    public String getCasterUUID() {
-      return this.dataWatcher.getWatchableObjectString(4);
+      return this.entityData.getWatchableObjectString(4);
    }
 
    public void setCaster(String owner) {
-      this.dataWatcher.updateObject(4, owner);
+      this.entityData.updateObject(4, owner);
    }
 
    public LivingEntity getCaster() {
@@ -110,23 +110,23 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
    }
 
    public void setCastTimer(float f) {
-      this.dataWatcher.updateObject(2, f);
+      this.entityData.updateObject(2, f);
    }
 
    public float getCastTimer() {
-      return this.dataWatcher.getWatchableObjectFloat(2);
+      return this.entityData.getWatchableObjectFloat(2);
    }
 
    public void setDissolving(boolean flag) {
       boolean flag1 = flag && !this.isDissolving();
-      this.dataWatcher.updateObject(3, (byte)(flag ? 1 : 0));
+      this.entityData.updateObject(3, (byte)(flag ? 1 : 0));
       if (flag1 && !this.level.isClientSide && this.modifierEntry != null) {
          this.modifierEntry.dispatchSoundAtEntity(this, SoundTrigger.DISSOLVE);
       }
    }
 
    public boolean isDissolving() {
-      return this.dataWatcher.getWatchableObjectByte(3) > 0;
+      return this.entityData.getWatchableObjectByte(3) > 0;
    }
 
    public float getCastTimer(float partialTicks) {
@@ -161,7 +161,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
 
       if (!this.level.isClientSide) {
          LivingEntity caster = this.getCaster();
-         if (this.ticksExisted > this.duration || caster == null || !caster.isAlive() || !Modifier.SHADOWDOME.test(caster)) {
+         if (this.tickCount > this.duration || caster == null || !caster.isAlive() || !Modifier.SHADOWDOME.test(caster)) {
             this.setDissolving(true);
          }
       } else if (this.radius > 0.0F) {

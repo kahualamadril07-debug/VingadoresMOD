@@ -41,8 +41,8 @@ public class HudElementItemModeDial extends HudElement {
       }
 
       this.scroll = this.scroll - (this.scroll - this.selectedSlot) / 4.0F;
-      if (this.state.test(this.mc.thePlayer, this.mc.thePlayer.getMainHandItem())) {
-         this.selectedSlot = this.state.getIndex(this.mc.thePlayer.getMainHandItem());
+      if (this.state.test(this.mc.player, this.mc.player.getMainHandItem())) {
+         this.selectedSlot = this.state.getIndex(this.mc.player.getMainHandItem());
          if (this.fadeTimer < 1.0F) {
             this.fadeTimer = Math.min(this.fadeTimer + 0.5F, 1.0F);
          }

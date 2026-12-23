@@ -48,7 +48,7 @@ public class TutorialElementKeybind extends TutorialElementText {
          x -= 10;
          GL11.glColor4f(1.0F, 1.0F, 1.0F, f);
          MC.getTextureManager().bindTexture(ICONS);
-         gui.drawTexturedModalRect(x, y - 4, MC.thePlayer.ticksExisted % 16 < 8 ? 15 * type.ordinal() : 0, 0, 15, 15);
+         gui.drawTexturedModalRect(x, y - 4, MC.player.tickCount % 16 < 8 ? 15 * type.ordinal() : 0, 0, 15, 15);
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          x += 18;
          this.maxW += 22;

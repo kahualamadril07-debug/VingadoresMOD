@@ -45,7 +45,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public class HeroRenderer implements ResourceMap.Provider {
    public static final Map<String, HeroRenderer> REGISTRY = new HashMap<>();
    public static final HeroRenderer DEFAULT = new HeroRenderer("fiskheroes");
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    public final ModelBipedMultiLayer model;
    public final String domain;
    protected ResourceLocation[][] defaultTex = new ResourceLocation[4][2];
@@ -267,7 +267,7 @@ public class HeroRenderer implements ResourceMap.Provider {
          } else {
             BodyAnimation[] animations = this.getAnimations(entity, entry.anim.key);
             if (animations != null && animations.length > 0) {
-               entry.currentAnimation = animations[this.mc.thePlayer.getRNG().nextInt(animations.length) % animations.length];
+               entry.currentAnimation = animations[this.mc.player.getRNG().nextInt(animations.length) % animations.length];
                c.accept(entry.currentAnimation);
             }
          }

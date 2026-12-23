@@ -345,7 +345,7 @@ public class SaveHelper {
          list = new ArrayList<>();
 
          for (int i = 0; i < tagList.size(); i++) {
-            T entry = getter.apply(tagList.getStringTagAt(i));
+            T entry = getter.apply(tagList.getString(i));
             if (entry != null) {
                list.add(entry);
             }

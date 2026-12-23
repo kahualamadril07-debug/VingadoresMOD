@@ -11,17 +11,17 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
 public class BlockMoonshroom extends BlockBush implements IGrowable {
-   private Random rand = new Random();
+   private Random random = new Random();
    private IIcon[] icons;
 
    public BlockMoonshroom() {
       this.setTickRandomly(true);
    }
 
-   public boolean grow(Level world, int x, int y, int z, Random rand) {
+   public boolean grow(Level world, int x, int y, int z, Random random) {
       int metadata = world.getBlockMetadata(x, y, z);
       world.removeBlock(x, y, z);
-      if (new WorldGenBigMoonshroom().generate(world, rand, x, y, z)) {
+      if (new WorldGenBigMoonshroom().generate(world, random, x, y, z)) {
          return true;
       }
 
@@ -33,12 +33,12 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
       return true;
    }
 
-   public boolean shouldFertilize(Level world, Random rand, int x, int y, int z) {
-      return rand.nextFloat() < 0.4;
+   public boolean shouldFertilize(Level world, Random random, int x, int y, int z) {
+      return random.nextFloat() < 0.4;
    }
 
-   public void fertilize(Level world, Random rand, int x, int y, int z) {
-      this.grow(world, x, y, z, rand);
+   public void fertilize(Level world, Random random, int x, int y, int z) {
+      this.grow(world, x, y, z, random);
    }
 
    public void setBlockBoundsBasedOnState(BlockGetter world, int x, int y, int z) {
@@ -48,8 +48,8 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
       this.setBlockBounds(f1, 0.0F, f1, 1.0F - f1, (5 + i) * f, 1.0F - f1);
    }
 
-   public void tick(Level world, int x, int y, int z, Random rand) {
-      if (rand.nextInt(15) == 0) {
+   public void tick(Level world, int x, int y, int z, Random random) {
+      if (random.nextInt(15) == 0) {
          byte r = 4;
          int maxGroupSize = 5;
 
@@ -65,9 +65,9 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
             }
          }
 
-         int var12 = x + rand.nextInt(3) - 1;
-         int y1 = y + rand.nextInt(2) - rand.nextInt(2);
-         int z1 = z + rand.nextInt(3) - 1;
+         int var12 = x + random.nextInt(3) - 1;
+         int y1 = y + random.nextInt(2) - random.nextInt(2);
+         int z1 = z + random.nextInt(3) - 1;
 
          for (int i = 0; i < 4; i++) {
             if (world.isEmptyBlock(var12, y1, z1) && this.canSurvive(world, var12, y1, z1)) {
@@ -76,13 +76,13 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
                z = z1;
             }
 
-            var12 = x + rand.nextInt(3) - 1;
-            y1 = y + rand.nextInt(2) - rand.nextInt(2);
-            z1 = z + rand.nextInt(3) - 1;
+            var12 = x + random.nextInt(3) - 1;
+            y1 = y + random.nextInt(2) - random.nextInt(2);
+            z1 = z + random.nextInt(3) - 1;
          }
 
          if (world.isEmptyBlock(var12, y1, z1) && this.canSurvive(world, var12, y1, z1)) {
-            world.setBlock(var12, y1, z1, this, rand.nextInt(5), 2);
+            world.setBlock(var12, y1, z1, this, random.nextInt(5), 2);
          }
       }
    }
@@ -105,7 +105,7 @@ public class BlockMoonshroom extends BlockBush implements IGrowable {
    }
 
    public int onBlockPlaced(Level world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int metadata) {
-      return this.rand.nextInt(5);
+      return this.random.nextInt(5);
    }
 
    public IIcon getIcon(int side, int metadata) {

@@ -76,7 +76,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
             PackSource source = new PackSource(this, dir, true, HeroPackListEntryMarketplace.factory(this.marketplace = t));
             source.updateAndThen(() -> this.marketplaceListener.startWatching(source.keySet()));
             this.discovery.addSource(source);
-         }, e -> this.marketplaceException = e, e -> Minecraft.getMinecraft().displayGuiScreen(new GuiMarketplaceError(this, e)));
+         }, e -> this.marketplaceException = e, e -> Minecraft.getInstance().displayGuiScreen(new GuiMarketplaceError(this, e)));
       }
 
       PackSource enabledPacks = new PackSource(this, packDir, true, HeroPackListEntry::new);
@@ -193,13 +193,13 @@ public class GuiScreenHeroPacks extends GuiScreen {
          gui.nextGui = parent;
          mc.displayGuiScreen(gui);
          int i = HeroPackEngine.INSTANCE.reloadClient(HeroPackEngine.ResourceReloadScope.ALL, false);
-         if (mc.thePlayer != null) {
+         if (mc.player != null) {
             if (HeroPackEngine.getWarnings().isEmpty()) {
-               mc.thePlayer.sendSystemMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success", new Object[]{i}));
+               mc.player.sendSystemMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success", new Object[]{i}));
             } else {
-               mc.thePlayer
+               mc.player
                   .sendSystemMessage(new ChatComponentTranslation("commands.fiskheroes.reload.success.error", new Object[]{i, HeroPackEngine.getWarnings().size()}));
-               HeroPackEngine.logWarnings(mc.thePlayer::sendSystemMessage, false, false);
+               HeroPackEngine.logWarnings(mc.player::sendSystemMessage, false, false);
             }
          } else if (!HeroPackEngine.getWarnings().isEmpty()) {
             IChatComponent line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error.startup", new Object[]{HeroPackEngine.getWarnings().size()});
@@ -209,7 +209,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
             ClientEventHandler.INSTANCE.addMessage(line2);
          }
       } catch (HeroPackException e) {
-         e.logError(mc.thePlayer != null ? mc.thePlayer::sendSystemMessage : ClientEventHandler.INSTANCE::addMessage);
+         e.logError(mc.player != null ? mc.player::sendSystemMessage : ClientEventHandler.INSTANCE::addMessage);
          e.printStackTrace();
          mc.displayGuiScreen(parent);
       }

@@ -41,7 +41,7 @@ public class RenderEnergyBlast extends Render {
          HeroIteration iter = HeroTracker.iter(caster);
          boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(caster);
          boolean isFirstPerson = isClientPlayer && this.renderManager.options.thirdPersonView == 0;
-         float time = entity.ticksExisted + partialTicks;
+         float time = entity.tickCount + partialTicks;
          float alpha = (float)Math.sin(Math.PI * time / 3.0);
          float scale = isFirstPerson ? 1.0F : Vars.SCALE.interpolate(caster);
          double srcX = SHRenderHelper.interpolate(caster.posX, caster.lastTickPosX);
@@ -72,8 +72,8 @@ public class RenderEnergyBlast extends Render {
 
          GL11.glPushMatrix();
          GL11.glTranslated(x - dstX, y - dstY, z - dstZ);
-         Vec3 src = Vec3.createVectorHelper(srcX, srcY, srcZ);
-         Vec3 dst = Vec3.createVectorHelper(dstX, dstY, dstZ);
+         Vec3 src = Vec3.create(srcX, srcY, srcZ);
+         Vec3 dst = Vec3.create(dstX, dstY, dstZ);
          float pitchf = pitch;
          float yawf = yaw;
          float scalef = scale / 16.0F;
@@ -89,7 +89,7 @@ public class RenderEnergyBlast extends Render {
                   for (BeamConstlnHolder.Beam beam : data.getBeams()) {
                      Vec3 src1 = entity.computeClientOffset(isFirstPerson, HolderAccess.getOffset(beam, isFirstPerson), offset -> {
                         if (isFirstPerson) {
-                           Vec3 v = Vec3.createVectorHelper(offset.x * scalef, -offset.y * scalef, -offset.z * scalef);
+                           Vec3 v = Vec3.create(offset.x * scalef, -offset.y * scalef, -offset.z * scalef);
                            v.xRot(-((float)Math.toRadians(pitchf)));
                            v.yRot(-((float)Math.toRadians(yawf)));
                            return Vectors.add(src, v);

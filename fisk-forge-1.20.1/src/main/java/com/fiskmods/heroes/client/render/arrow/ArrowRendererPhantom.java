@@ -23,14 +23,14 @@ public class ArrowRendererPhantom extends ArrowRenderer {
 
       for (int i = 0; i < 3; i++) {
          GL11.glTranslatef(1.0F, 0.0F, 0.0F);
-         itemRenderer.renderItem(mc.thePlayer, new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2), 0);
+         itemRenderer.renderItem(mc.player, new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2), 0);
       }
 
       SHRenderHelper.setLighting(15728880);
       if (!inQuiver) {
          Tessellator tessellator = Tessellator.instance;
          float prevWidth = GL11.glGetFloat(2849);
-         float ticks = arrow.ticksExisted + partialTicks;
+         float ticks = arrow.tickCount + partialTicks;
          float offset = ticks * 2.0F;
          float angleIncr = 10.0F;
          float range = (5.0F + (1.0F - Mth.sin(ticks / 10.0F))) / 6.0F;
@@ -52,7 +52,7 @@ public class ArrowRendererPhantom extends ArrowRenderer {
             tessellator.setColorRGBA(54 + (int)(color * 25.0F), 84, 181, 255);
 
             for (int j = 0; j <= Mth.ceil(360.0F / angleIncr); j++) {
-               Vec3 vec3 = Vec3.createVectorHelper(0.0, range, 0.0);
+               Vec3 vec3 = Vec3.create(0.0, range, 0.0);
                float pitch = j * angleIncr + offset;
                float yaw = i * 120 + offset;
                float roll = i * 120 + offset;

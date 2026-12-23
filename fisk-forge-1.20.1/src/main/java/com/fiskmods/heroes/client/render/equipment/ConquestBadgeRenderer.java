@@ -25,7 +25,7 @@ public enum ConquestBadgeRenderer implements EquipmentRenderer {
    }
 
    public boolean test(Player player, HeroIteration iter) {
-      return !player.isInvisibleToPlayer(MC.thePlayer) && RewardHelper.hasConquestRanking(player);
+      return !player.isInvisibleToPlayer(MC.player) && RewardHelper.hasConquestRanking(player);
    }
 
    @Override

@@ -27,18 +27,18 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    }
 
    public static ArrowType getType(ItemStack stack) {
-      return ArrowType.getArrowById(stack.getMetadata());
+      return ArrowType.getArrowById(stack.getDamageValue());
    }
 
    public static ItemStack getItem(ItemStack stack) {
-      if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().contains("FireworksItem")) {
-            stack.getTagCompound().put("AttachedItem", stack.getTagCompound().getCompound("FireworksItem"));
-            stack.getTagCompound().removeTag("FireworksItem");
+      if (stack.hasTag()) {
+         if (stack.getTag().contains("FireworksItem")) {
+            stack.getTag().put("AttachedItem", stack.getTag().getCompound("FireworksItem"));
+            stack.getTag().remove("FireworksItem");
          }
 
-         if (stack.getTagCompound().contains("AttachedItem")) {
-            return ItemStack.loadItemStackFromNBT(stack.getTagCompound().getCompound("AttachedItem"));
+         if (stack.getTag().contains("AttachedItem")) {
+            return ItemStack.loadItemStackFromNBT(stack.getTag().getCompound("AttachedItem"));
          }
       }
 
@@ -47,17 +47,17 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
 
    public static void setItem(ItemStack stack, ItemStack stack1) {
       if (stack1 == null) {
-         if (stack.hasTagCompound() && stack.getTagCompound().contains("AttachedItem")) {
-            stack.getTagCompound().removeTag("AttachedItem");
+         if (stack.hasTag() && stack.getTag().contains("AttachedItem")) {
+            stack.getTag().remove("AttachedItem");
          }
       } else {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
          CompoundTag nbttagcompound = new CompoundTag();
          stack1.save(nbttagcompound);
-         stack.getTagCompound().put("AttachedItem", nbttagcompound);
+         stack.getTag().put("AttachedItem", nbttagcompound);
       }
    }
 
@@ -73,7 +73,7 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
       ArrowType type = getType(stack);
       if (this.getItemUseAction(stack) == UseAnim.eat) {
          player.getFoodData().addStats(this, stack);
-         world.playSound(player, "random.burp", 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
+         world.playSound(player, "random.burp", 0.5F, world.random.nextFloat() * 0.1F + 0.9F);
          this.onFoodEaten(stack, world, player);
       }
 
@@ -115,7 +115,7 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
 
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       getType(stack).addInformation(stack, player, list, flag);
-      if (flag && stack.hasTagCompound() && stack.getTagCompound().getBoolean("NoEntity")) {
+      if (flag && stack.hasTag() && stack.getTag().getBoolean("NoEntity")) {
          list.add(EnumChatFormatting.DARK_GRAY.toString() + EnumChatFormatting.ITALIC + Language.translateToLocal("tooltip.trickArrow.noEntity"));
       }
    }

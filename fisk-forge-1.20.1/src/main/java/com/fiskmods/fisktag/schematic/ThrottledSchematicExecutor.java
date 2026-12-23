@@ -81,7 +81,7 @@ public class ThrottledSchematicExecutor implements SchematicExecutor {
       private void finish() {
          if (this.op != SchematicOperation.CLEAR) {
             for (int i = 0; i < this.agent.schematic.tileEntities.size(); i++) {
-               CompoundTag tag = this.agent.schematic.tileEntities.getCompoundTagAt(i);
+               CompoundTag tag = this.agent.schematic.tileEntities.getCompound(i);
                this.agent.addTileEntityFromTag(tag);
             }
          }

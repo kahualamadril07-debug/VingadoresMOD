@@ -217,7 +217,7 @@ public enum LegacyHeroManager {
          ListTag list = nbt.getList("LegacyMappings", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag tag = list.getCompoundTagAt(i);
+            CompoundTag tag = list.getCompound(i);
             this.idMap.put(tag.getInt("K"), Pair.of(tag.getString("V"), Integer.valueOf(tag.getByte("i"))));
          }
       }

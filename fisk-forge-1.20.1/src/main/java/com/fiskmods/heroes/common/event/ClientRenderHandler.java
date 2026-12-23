@@ -74,7 +74,7 @@ public enum ClientRenderHandler {
 
    public static EntityRenderItemPlayer fakePlayer;
    public static float renderTick;
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private float prevGamma = -1.0F;
 
    ClientRenderHandler() {
@@ -165,11 +165,11 @@ public enum ClientRenderHandler {
    @SubscribeEvent
    public void onClientTick(ClientTickEvent event) {
       if (event.phase == Phase.END) {
-         if (this.mc.thePlayer != null && !this.mc.isGamePaused()) {
+         if (this.mc.player != null && !this.mc.isGamePaused()) {
             ASMHooksClient.onClientTick();
             PlayerPerspective.tick();
-            if (this.mc.thePlayer.dimension == ModDimensions.QUANTUM_REALM_ID && this.mc.gameSettings.particleSetting < 2) {
-               Random rand = new Random();
+            if (this.mc.player.dimension == ModDimensions.QUANTUM_REALM_ID && this.mc.gameSettings.particleSetting < 2) {
+               Random random = new Random();
                double spread = 30.0;
                double f = 0.1;
                int i = 20 - this.mc.gameSettings.particleSetting * 15;
@@ -177,12 +177,12 @@ public enum ClientRenderHandler {
                for (int j = 0; j < i; j++) {
                   SHParticleType.QUANTUM_PARTICLE
                      .spawn(
-                        this.mc.thePlayer.posX + (rand.nextDouble() * 2.0 - 1.0) * spread,
-                        this.mc.thePlayer.posY + (rand.nextDouble() * 2.0 - 1.0) * spread,
-                        this.mc.thePlayer.posZ + (rand.nextDouble() * 2.0 - 1.0) * spread,
-                        (rand.nextDouble() * 2.0 - 1.0) * f,
-                        (rand.nextDouble() * 2.0 - 1.0) * f,
-                        (rand.nextDouble() * 2.0 - 1.0) * f
+                        this.mc.player.posX + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        this.mc.player.posY + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        this.mc.player.posZ + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        (random.nextDouble() * 2.0 - 1.0) * f,
+                        (random.nextDouble() * 2.0 - 1.0) * f,
+                        (random.nextDouble() * 2.0 - 1.0) * f
                      );
                }
             }
@@ -219,7 +219,7 @@ public enum ClientRenderHandler {
             GunEffectManager.update();
          }
 
-         for (Player player : this.mc.theWorld.playerEntities) {
+         for (Player player : this.mc.theWorld.players()) {
             SHClientUtils.updatePrevMotion(player);
          }
       }
@@ -229,8 +229,8 @@ public enum ClientRenderHandler {
    public void onRenderPlayerPre(Pre event) {
       AbstractClientPlayer player = (AbstractClientPlayer)event.entityPlayer;
       HeroIteration iter = HeroTracker.iter(player);
-      if ((!Vars.INVISIBLE.get(player) || !(SHClientUtils.getInvisibility(player, this.mc.thePlayer, iter) <= 0.0F))
-         && (!(Vars.SHADOWFORM_TIMER.interpolate(player) >= 1.0F) || SHHelper.canPlayerSeeMartianInvis(this.mc.thePlayer))
+      if ((!Vars.INVISIBLE.get(player) || !(SHClientUtils.getInvisibility(player, this.mc.player, iter) <= 0.0F))
+         && (!(Vars.SHADOWFORM_TIMER.interpolate(player) >= 1.0F) || SHHelper.canPlayerSeeMartianInvis(this.mc.player))
          && !StatusEffect.has(player, StatEffect.STEALTH)) {
          if (iter != null) {
             HeroRenderer renderer = HeroRenderer.get(iter, player);
@@ -302,7 +302,7 @@ public enum ClientRenderHandler {
       AbstractClientPlayer player = (AbstractClientPlayer)event.entityPlayer;
       ModelBiped model = event.renderer.modelBipedMain;
       HeroIteration iter = HeroTracker.iter(player);
-      if ((Vars.INVISIBLE.get(player) || Vars.SHADOWFORM_TIMER.get(player) >= 1.0F) && !SHHelper.canPlayerSeeMartianInvis(this.mc.thePlayer)) {
+      if ((Vars.INVISIBLE.get(player) || Vars.SHADOWFORM_TIMER.get(player) >= 1.0F) && !SHHelper.canPlayerSeeMartianInvis(this.mc.player)) {
          event.setCanceled(true);
       } else {
          boolean prevRenderCape = event.renderCape;
@@ -447,7 +447,7 @@ public enum ClientRenderHandler {
       if (event.phase == Phase.START) {
          if (this.mc.theWorld != null) {
             ASMHooksClient.onRenderTick();
-            PlayerPerspective.renderTick(this.mc, Vars.SCALE.interpolate(this.mc.thePlayer), renderTick);
+            PlayerPerspective.renderTick(this.mc, Vars.SCALE.interpolate(this.mc.player), renderTick);
             if (this.prevGamma == -1.0F && flag) {
                this.prevGamma = this.mc.gameSettings.gammaSetting;
                this.mc.gameSettings.gammaSetting = 3.0F + this.mc.gameSettings.gammaSetting * 2.0F;

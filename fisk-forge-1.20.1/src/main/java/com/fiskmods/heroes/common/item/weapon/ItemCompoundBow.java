@@ -170,15 +170,15 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
    }
 
    public static ItemStack setBroken(ItemStack stack, boolean broken) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putBoolean("Broken", broken);
+      stack.getTag().putBoolean("Broken", broken);
       return stack;
    }
 
    public static boolean isBroken(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().getBoolean("Broken");
+      return stack.hasTag() && stack.getTag().getBoolean("Broken");
    }
 }

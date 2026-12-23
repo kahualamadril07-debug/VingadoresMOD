@@ -37,7 +37,7 @@ public abstract class GuiRadialMenu<T> extends GuiScreen {
    public void tick() {
       KeyMapping key = this.getKeyBinding();
       if (key == null) {
-         this.mc.thePlayer.closeContainer();
+         this.mc.player.closeContainer();
       } else {
          if (!GameSettings.isKeyDown(key)) {
             this.mc.displayGuiScreen(null);

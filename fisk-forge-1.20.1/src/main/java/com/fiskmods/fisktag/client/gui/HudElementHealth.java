@@ -30,7 +30,7 @@ public class HudElementHealth extends HudElement {
          return true;
       }
 
-      if (!FTHelper.isPlaying(this.mc.thePlayer)) {
+      if (!FTHelper.isPlaying(this.mc.player)) {
          return false;
       }
 
@@ -39,9 +39,9 @@ public class HudElementHealth extends HudElement {
       int h = 30;
       int x = width / 2;
       int y = height - h - 8;
-      int color = ScoreTeam.optional(this.mc.thePlayer).map(FTTeam::getUIColor, -1);
+      int color = ScoreTeam.optional(this.mc.player).map(FTTeam::getUIColor, -1);
       this.renderer.render(x, y, this.zLevel, h, color, 1.0F);
-      float f = 1.0F - Vars.RECOIL.interpolate(this.mc.thePlayer);
+      float f = 1.0F - Vars.RECOIL.interpolate(this.mc.player);
       if (f < 1.0F) {
          float w1 = 40.0F;
          int ch = 2;
@@ -68,7 +68,7 @@ public class HudElementHealth extends HudElement {
    @Override
    public void tick() {
       if (!this.mc.isGamePaused()) {
-         this.renderer.update(FTPlayerData.getData(this.mc.thePlayer));
+         this.renderer.update(FTPlayerData.getData(this.mc.player));
       }
    }
 }

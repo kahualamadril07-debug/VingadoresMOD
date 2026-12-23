@@ -64,14 +64,14 @@ public class ItemGameboii extends ItemUntextured {
    }
 
    public static Cartridge get(ItemStack stack) {
-      if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().contains("Cartridge", 8)) {
-            return Cartridge.get(stack.getTagCompound().getString("Cartridge"));
+      if (stack.hasTag()) {
+         if (stack.getTag().contains("Cartridge", 8)) {
+            return Cartridge.get(stack.getTag().getString("Cartridge"));
          }
 
-         if (stack.getTagCompound().contains("Cartridge", 99)) {
-            stack.getTagCompound().removeTag("Cartridge");
-            stack.getTagCompound().putString("Cartridge", BatfishCartridge.INSTANCE.id);
+         if (stack.getTag().contains("Cartridge", 99)) {
+            stack.getTag().remove("Cartridge");
+            stack.getTag().putString("Cartridge", BatfishCartridge.INSTANCE.id);
             return BatfishCartridge.INSTANCE;
          }
       }
@@ -80,18 +80,18 @@ public class ItemGameboii extends ItemUntextured {
    }
 
    public static ItemStack set(ItemStack stack, Cartridge cartridge) {
-      if (!stack.hasTagCompound()) {
+      if (!stack.hasTag()) {
          if (cartridge == null) {
             return stack;
          }
 
-         stack.setTagCompound(new CompoundTag());
+         stack.setTag(new CompoundTag());
       }
 
       if (cartridge != null) {
-         stack.getTagCompound().putString("Cartridge", cartridge.id);
+         stack.getTag().putString("Cartridge", cartridge.id);
       } else {
-         stack.getTagCompound().removeTag("Cartridge");
+         stack.getTag().remove("Cartridge");
       }
 
       return stack;

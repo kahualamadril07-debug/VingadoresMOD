@@ -46,7 +46,7 @@ public class EntityFreezeGrenade extends ThrowableProjectile {
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 1200) {
+      if (this.tickCount > 1200) {
          this.discard();
       }
    }

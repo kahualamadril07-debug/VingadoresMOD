@@ -25,7 +25,7 @@ public abstract class Structure {
       this.level = world;
    }
 
-   public int getYGen(Random rand, int x, int z) {
+   public int getYGen(Random random, int x, int z) {
       return Math.max(this.level.getTopSolidOrLiquidBlock(x, z), this.level.provider.getAverageGroundLevel());
    }
 

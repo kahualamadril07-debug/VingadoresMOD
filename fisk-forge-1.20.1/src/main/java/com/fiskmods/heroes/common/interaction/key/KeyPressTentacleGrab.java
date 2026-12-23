@@ -41,8 +41,8 @@ public class KeyPressTentacleGrab extends KeyPressBase {
             } else {
                List<EntityTentacle> tentacles = ModifierTentacles.getTentacles(sender, list, EntityTentacle::isAvailable);
                if (!tentacles.isEmpty()) {
-                  Random rand = new Random();
-                  tentacles.get(rand.nextInt(tentacles.size())).startJab(4);
+                  Random random = new Random();
+                  tentacles.get(random.nextInt(tentacles.size())).startJab(4);
                }
             }
          }

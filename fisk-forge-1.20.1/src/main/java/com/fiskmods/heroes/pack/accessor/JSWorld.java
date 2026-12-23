@@ -132,7 +132,7 @@ public class JSWorld {
    @Accessor.ParamDescs({"The start coordinates to check from", "The end coordinates to check up to"})
    @Accessor.Desc("Checks whether there is an unobstructed line of sight from one set of coordinates to another.")
    public boolean isUnobstructed(JSVector3 from, JSVector3 to) {
-      return this.world.rayTraceBlocks(Vec3.createVectorHelper(from.x(), from.y(), from.z()), Vec3.createVectorHelper(to.x(), to.y(), to.z())) == null;
+      return this.world.rayTraceBlocks(Vec3.create(from.x(), from.y(), from.z()), Vec3.create(to.x(), to.y(), to.z())) == null;
    }
 
    private static class Null extends JSWorld {

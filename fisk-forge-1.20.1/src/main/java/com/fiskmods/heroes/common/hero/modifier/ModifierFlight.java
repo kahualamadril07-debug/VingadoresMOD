@@ -44,7 +44,7 @@ public class ModifierFlight extends Modifier {
                         scale = (1.0F - scale) / 2.0F;
                      }
 
-                     entity.motionY = Mth.sin(entity.ticksExisted / 15.0F) * 0.025F * scale - g;
+                     entity.motionY = Mth.sin(entity.tickCount / 15.0F) * 0.025F * scale - g;
                   }
                } else if (entity.motionY - g < 0.0) {
                   entity.motionY += 0.07 - g;

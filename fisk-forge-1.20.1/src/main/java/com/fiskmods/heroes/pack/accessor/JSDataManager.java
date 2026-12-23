@@ -196,8 +196,8 @@ public enum JSDataManager {
    }
 
    @Accessor.ParamNames({"nbt", "key", "value"})
-   public void removeTag(JSNBT nbt, String key) {
-      nbt.tag.removeTag(key);
+   public void remove(JSNBT nbt, String key) {
+      nbt.tag.remove(key);
       nbt.updateRoot();
    }
 
@@ -236,8 +236,8 @@ public enum JSDataManager {
    }
 
    @Accessor.ParamNames({"list", "index"})
-   public void removeTag(JSNBTList list, int index) {
-      list.list.removeTag(index);
+   public void remove(JSNBTList list, int index) {
+      list.list.remove(index);
    }
 
    public JSNBTList newTagList() {

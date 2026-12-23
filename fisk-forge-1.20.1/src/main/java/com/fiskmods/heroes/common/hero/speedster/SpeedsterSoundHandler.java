@@ -22,7 +22,7 @@ public class SpeedsterSoundHandler {
       if (Vars.SPEEDING.get(entity)) {
          getState(entity).update(entity, iter);
       } else {
-         SpeedsterSoundHandler.SpeedsterSoundState state = STATES.remove(entity.getUniqueID());
+         SpeedsterSoundHandler.SpeedsterSoundState state = STATES.remove(entity.getUUID());
          if (state != null) {
             state.remove(entity, iter);
          }
@@ -30,7 +30,7 @@ public class SpeedsterSoundHandler {
    }
 
    private static SpeedsterSoundHandler.SpeedsterSoundState getState(LivingEntity entity) {
-      return STATES.computeIfAbsent(entity.getUniqueID(), k -> new SpeedsterSoundHandler.SpeedsterSoundState());
+      return STATES.computeIfAbsent(entity.getUUID(), k -> new SpeedsterSoundHandler.SpeedsterSoundState());
    }
 
    private static class SpeedsterSoundState {

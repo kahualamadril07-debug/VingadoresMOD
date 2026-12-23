@@ -236,7 +236,7 @@ public class JSEntity {
    @Accessor.Desc(
       "Gets the amount of ticks (i.e. 1/20ths of a second) that this entity has existed in its current world. Note that this is NOT equivalent to the total world playtime for a player."
    )
-   public int ticksExisted() {
+   public int tickCount() {
       return 0;
    }
 

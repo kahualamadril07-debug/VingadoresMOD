@@ -41,14 +41,14 @@ public class ItemQuiver extends Item implements IEquipmentItem {
    public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean currentlyHeld) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
          if (!player.level.isClientSide
             && !currentlyHeld
-            && stack.getMetadata() > 0
-            && player.ticksExisted % 8 == 0
+            && stack.getDamageValue() > 0
+            && player.tickCount % 8 == 0
             && !ContainerItem.isInstance(player.openContainer, slot)) {
             InventoryQuiver quiver = InventoryQuiver.FACTORY.create(player, slot);
 
@@ -75,7 +75,7 @@ public class ItemQuiver extends Item implements IEquipmentItem {
    }
 
    public String getDescriptionId(ItemStack stack) {
-      return super.getDescriptionId(stack) + (stack.getMetadata() > 0 ? ".auto" : "");
+      return super.getDescriptionId(stack) + (stack.getDamageValue() > 0 ? ".auto" : "");
    }
 
    @SideOnly(Side.CLIENT)

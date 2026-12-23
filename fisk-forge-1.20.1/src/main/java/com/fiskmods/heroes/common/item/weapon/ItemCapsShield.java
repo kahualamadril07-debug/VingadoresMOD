@@ -197,15 +197,15 @@ public class ItemCapsShield
    }
 
    public static boolean isElectromagnetic(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().getBoolean("Electromagnetic");
+      return stack.hasTag() && stack.getTag().getBoolean("Electromagnetic");
    }
 
    public static ItemStack setElectromagnetic(ItemStack stack, boolean electromagnetic) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putBoolean("Electromagnetic", electromagnetic);
+      stack.getTag().putBoolean("Electromagnetic", electromagnetic);
       return stack;
    }
 }

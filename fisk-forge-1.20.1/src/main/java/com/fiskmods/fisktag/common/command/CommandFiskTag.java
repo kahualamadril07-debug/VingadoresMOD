@@ -198,7 +198,7 @@ public class CommandFiskTag extends CommandBase {
                      }
                   }
                } else {
-                  if (MinecraftServer.getServer().isDedicatedServer() && world.playerEntities.size() < 2) {
+                  if (MinecraftServer.getServer().isDedicatedServer() && world.players().size() < 2) {
                      throw new CommandException("commands.fisktag.start.failure.notEnoughPlayers", new Object[0]);
                   }
 
@@ -254,7 +254,7 @@ public class CommandFiskTag extends CommandBase {
                         return;
                      }
 
-                     if (MinecraftServer.getServer().isDedicatedServer() && world.playerEntities.size() < 2) {
+                     if (MinecraftServer.getServer().isDedicatedServer() && world.players().size() < 2) {
                         throw new CommandException("commands.fisktag.tournament.start.failure.notEnoughPlayers", new Object[0]);
                      }
 

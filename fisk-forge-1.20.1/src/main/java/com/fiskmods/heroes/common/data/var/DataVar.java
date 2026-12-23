@@ -285,7 +285,7 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
       } else if (min instanceof Float) {
          return this.set(entity, (T)Mth.clamp((Float)this.get(entity), (Float)min, (Float)max));
       } else if (min instanceof Double) {
-         return this.set(entity, (T)Mth.clamp_double((Double)this.get(entity), (Double)min, (Double)max));
+         return this.set(entity, (T)Mth.clamp((Double)this.get(entity), (Double)min, (Double)max));
       } else {
          throw new RuntimeException("Cannot clamp a non-numerical data type!");
       }

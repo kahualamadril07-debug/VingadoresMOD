@@ -12,9 +12,9 @@ public abstract class EntitySHSmokeFX extends EntityFX {
       this.motionX = motionX + (float)(Math.random() * 2.0 - 1.0) * 0.05F;
       this.motionY = motionY + (float)(Math.random() * 2.0 - 1.0) * 0.05F;
       this.motionZ = motionZ + (float)(Math.random() * 2.0 - 1.0) * 0.05F;
-      this.particleRed = this.particleGreen = this.particleBlue = this.rand.nextFloat() * 0.3F + 0.7F;
-      this.particleScale = this.rand.nextFloat() * this.rand.nextFloat() * 6.0F + 1.0F;
-      this.particleMaxAge = (int)(16.0 / (this.rand.nextFloat() * 0.8 + 0.2)) + 2;
+      this.particleRed = this.particleGreen = this.particleBlue = this.random.nextFloat() * 0.3F + 0.7F;
+      this.particleScale = this.random.nextFloat() * this.random.nextFloat() * 6.0F + 1.0F;
+      this.particleMaxAge = (int)(16.0 / (this.random.nextFloat() * 0.8 + 0.2)) + 2;
       this.xo = x;
       this.yo = y;
       this.zo = z;

@@ -182,7 +182,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
             Arrays.fill(this.transitionInventory, null);
 
             for (int i = 0; i < list.size(); i++) {
-               CompoundTag tag = list.getCompoundTagAt(i);
+               CompoundTag tag = list.getCompound(i);
                byte slot = tag.getByte("Slot");
                if (slot >= 0 && slot < this.transitionInventory.length) {
                   this.transitionInventory[slot] = ItemStack.loadItemStackFromNBT(tag);

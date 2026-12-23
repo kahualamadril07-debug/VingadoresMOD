@@ -34,9 +34,9 @@ public class MessageLaserImpact extends AbstractMessage<MessageLaserImpact> {
       this.id = buf.readInt();
       this.side = buf.readByte();
       this.size = buf.readByte();
-      this.pos = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+      this.pos = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
       if (this.side == -1) {
-         this.dir = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+         this.dir = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
       }
    }
 

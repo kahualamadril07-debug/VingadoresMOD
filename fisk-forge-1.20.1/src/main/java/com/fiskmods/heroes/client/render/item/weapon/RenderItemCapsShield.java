@@ -37,7 +37,7 @@ public enum RenderItemCapsShield implements IItemRenderer {
    }
 
    public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-      Player player = Minecraft.getMinecraft().thePlayer;
+      Player player = Minecraft.getInstance().player;
       if (data.length > 1 && data[1] instanceof Player) {
          player = (Player)data[1];
       }

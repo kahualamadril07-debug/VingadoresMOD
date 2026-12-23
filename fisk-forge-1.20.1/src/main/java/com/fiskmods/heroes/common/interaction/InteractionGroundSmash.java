@@ -49,7 +49,7 @@ public class InteractionGroundSmash extends InteractionBase {
          Hero hero = HeroTracker.get(sender);
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.GROUND_SMASH)) != null) {
-            Random rand = new Random();
+            Random random = new Random();
             DamageProfile profile = e.get(PowerProperty.DAMAGE_PROFILE);
             float radius = e.get(PowerProperty.RADIUS);
             if (GriefRules.GEOKINESIS.get() && e.get(PowerProperty.CAN_DO_GRIEFING)) {
@@ -61,7 +61,7 @@ public class InteractionGroundSmash extends InteractionBase {
                         Block block = sender.level.getBlockState(info.x + x, info.y + y, info.z + z);
                         int metadata = sender.level.getBlockMetadata(info.x + x, info.y + y, info.z + z);
                         if (block != Blocks.air
-                           && (x <= r - 2 && y <= r - 2 && z <= r - 2 || x >= -r + 2 && y >= -r + 2 && z >= -r + 2 || rand.nextInt(3) != 0)
+                           && (x <= r - 2 && y <= r - 2 && z <= r - 2 || x >= -r + 2 && y >= -r + 2 && z >= -r + 2 || random.nextInt(3) != 0)
                            && !block.hasTileEntity(metadata)
                            && block.isBlockSolid(sender.level, info.x + x, info.y + y, info.z + z, 0)
                            && block.defaultDestroyTime(sender.level, info.x + x, info.y + y, info.z + z) >= 0.0F) {
@@ -91,7 +91,7 @@ public class InteractionGroundSmash extends InteractionBase {
                float knockback = e.get(PowerProperty.KNOCKBACK);
 
                for (LivingEntity entity : list1) {
-                  float mult = FiskMath.getScaledDistance(Vec3.createVectorHelper(info.x + 0.5, info.y + 0.5, info.z + 0.5), Vectors.centerOf(entity), radius);
+                  float mult = FiskMath.getScaledDistance(Vec3.create(info.x + 0.5, info.y + 0.5, info.z + 0.5), Vectors.centerOf(entity), radius);
                   profile.apply(entity, sender, ModDamageSources.EXPLOSION.apply(entity), mult, false);
                   SHHelper.knockbackWithoutNotify(entity, sender, knockback * mult);
                }

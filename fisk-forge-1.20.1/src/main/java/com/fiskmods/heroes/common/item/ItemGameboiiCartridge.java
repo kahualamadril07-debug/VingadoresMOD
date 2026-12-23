@@ -62,8 +62,8 @@ public class ItemGameboiiCartridge extends Item {
    public static Cartridge get(ItemStack stack) {
       return stack != null
          ? (
-            stack.hasTagCompound() && stack.getTagCompound().contains("Game", 8)
-               ? Cartridge.get(stack.getTagCompound().getString("Game"))
+            stack.hasTag() && stack.getTag().contains("Game", 8)
+               ? Cartridge.get(stack.getTag().getString("Game"))
                : BatfishCartridge.INSTANCE
          )
          : null;
@@ -71,8 +71,8 @@ public class ItemGameboiiCartridge extends Item {
 
    public static ItemStack create(Cartridge cartridge) {
       ItemStack stack = new ItemStack(ModItems.gameboiiCartridge);
-      stack.setTagCompound(new CompoundTag());
-      stack.getTagCompound().putString("Game", cartridge.id);
+      stack.setTag(new CompoundTag());
+      stack.getTag().putString("Game", cartridge.id);
       return stack;
    }
 }

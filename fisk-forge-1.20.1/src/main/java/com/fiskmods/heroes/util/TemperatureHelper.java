@@ -45,7 +45,7 @@ public class TemperatureHelper {
 
    @SideOnly(Side.CLIENT)
    public static int getTemperatureForGui() {
-      Player player = Minecraft.getMinecraft().thePlayer;
+      Player player = Minecraft.getInstance().player;
       float temp = getCurrentBodyTemperature(player);
       if (temp != 36.0F) {
          float diff = temp - 36.0F;

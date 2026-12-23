@@ -41,7 +41,7 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
    public EntityIllusionDrone(LivingEntity owner, LivingEntity target, DamageProfile profile) {
       this(owner.level);
-      this.setOwner(owner.getUniqueID().toString());
+      this.setOwner(owner.getUUID().toString());
       this.targetContainer.set(target);
       this.damageProfile = profile;
    }
@@ -53,12 +53,12 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(16, "");
-      this.dataWatcher.addObject(17, (byte)0);
+      this.entityData.addObject(16, "");
+      this.entityData.addObject(17, (byte)0);
    }
 
    public String func_152113_b() {
-      return this.dataWatcher.getWatchableObjectString(16);
+      return this.entityData.getWatchableObjectString(16);
    }
 
    public LivingEntity getOwner() {
@@ -75,23 +75,23 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
    }
 
    public void setOwner(String owner) {
-      this.dataWatcher.updateObject(16, owner);
+      this.entityData.updateObject(16, owner);
    }
 
    public boolean isTargetless() {
-      return (this.dataWatcher.getWatchableObjectByte(17) & 1) == 1;
+      return (this.entityData.getWatchableObjectByte(17) & 1) == 1;
    }
 
    public void setTargetless(boolean flag) {
-      this.dataWatcher.updateObject(17, (byte)(this.dataWatcher.getWatchableObjectByte(17) & -2 | (flag ? 1 : 0)));
+      this.entityData.updateObject(17, (byte)(this.entityData.getWatchableObjectByte(17) & -2 | (flag ? 1 : 0)));
    }
 
    public boolean isShooting() {
-      return (this.dataWatcher.getWatchableObjectByte(17) & 2) == 2;
+      return (this.entityData.getWatchableObjectByte(17) & 2) == 2;
    }
 
    public void setShooting(boolean flag) {
-      this.dataWatcher.updateObject(17, (byte)(this.dataWatcher.getWatchableObjectByte(17) & -3 | (flag ? 2 : 0)));
+      this.entityData.updateObject(17, (byte)(this.entityData.getWatchableObjectByte(17) & -3 | (flag ? 2 : 0)));
    }
 
    public void readAdditionalSaveData(CompoundTag nbt) {
@@ -165,7 +165,7 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
                && !target.isInvisible()
                && this.canEntityBeSeen(target)
                && this.distanceToSqr(target) < dist) {
-               this.shootCooldown = 10 + this.rand.nextInt(30);
+               this.shootCooldown = 10 + this.random.nextInt(30);
                this.shootTimer = 40;
                this.setShooting(true);
             }
@@ -201,14 +201,14 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
                this.motionY -= 0.01;
             }
 
-            if (this.isShooting() && this.ticksExisted % 3 == 0) {
+            if (this.isShooting() && this.tickCount % 3 == 0) {
                MovingObjectPosition mop = Raytrace.rayTrace(this, 64.0, 0, 1.0F);
                if (mop != null && mop.entityHit != null && !(mop.entityHit instanceof EntityIllusionDrone) && mop.entityHit.hurtResistantTime < 15) {
                   mop.entityHit.hurtResistantTime = 0;
                   if (!this.damageProfile.apply(mop.entityHit, this.getOwner(), ModDamageSources.causeBulletDamage(this, this.getOwner()), false)) {
                      SFXBulletImpact.executeEntity(this.level, mop.hitVec, mop.hitVec.subtract(Vectors.centerOf(this)).normalize());
                      this.level
-                        .playSound(this, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - this.level.rand.nextFloat() * 0.3F);
+                        .playSound(this, SHSounds.SUIT_BULLET_DEFLECT.toString(), 1.0F, 1.1F - this.level.random.nextFloat() * 0.3F);
                   }
                }
 
@@ -222,7 +222,7 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
             double d0 = target.posX - target.motionX * d - this.posX;
             double d1 = target.boundingBox.minY - target.motionY * d + target.height / 2.0F - this.posY - this.getEyeHeight();
             double d2 = target.posZ - target.motionZ * d - this.posZ;
-            double d3 = Mth.sqrt_double(d0 * d0 + d2 * d2);
+            double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
             float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
             float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
             this.xRot = Mth.wrapDegrees(f1);

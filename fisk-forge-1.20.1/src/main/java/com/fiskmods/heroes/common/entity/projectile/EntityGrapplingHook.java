@@ -38,7 +38,7 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
 
          if (this.inGround || this.hookedEntity != null) {
             Entity e = player;
-            Vec3 v = Vec3.createVectorHelper(
+            Vec3 v = Vec3.create(
                   this.posX - player.posX, this.posY - player.posY, this.posZ - player.posZ
                )
                .normalize();
@@ -66,7 +66,7 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
          if (e instanceof EntityGrapplingHook && !(e instanceof EntityGrapplingPair)) {
             EntityGrapplingHook hook = (EntityGrapplingHook)e;
             if (hook != this && hook.isAlive() && hook.getShooter() == this.getShooter()) {
-               if (hook.ticksExisted <= this.ticksExisted) {
+               if (hook.tickCount <= this.tickCount) {
                   this.discard();
                   return;
                }

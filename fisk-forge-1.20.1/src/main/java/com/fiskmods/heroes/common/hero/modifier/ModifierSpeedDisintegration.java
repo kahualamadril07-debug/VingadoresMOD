@@ -22,7 +22,7 @@ public class ModifierSpeedDisintegration extends Modifier {
    @Override
    public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.START && !entity.level.isClientSide) {
-         Vec3 v = Vec3.createVectorHelper(entity.posX, entity.posY, entity.posZ);
+         Vec3 v = Vec3.create(entity.posX, entity.posY, entity.posZ);
          Vec3 v1 = this.prevPos.get(entity);
          float f = this.distanceWalked.getOrDefault(entity, 0.0F);
          if (enabled && v1 != null && (f = (float)(f + v.distanceTo(v1))) > 0.0F) {

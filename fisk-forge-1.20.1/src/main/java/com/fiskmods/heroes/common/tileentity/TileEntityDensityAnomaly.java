@@ -63,7 +63,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                   this.z + 0.5,
                   "random.fizz",
                   1.0F,
-                  0.8F + (this.level.rand.nextFloat() - this.level.rand.nextFloat()) * 0.4F,
+                  0.8F + (this.level.random.nextFloat() - this.level.random.nextFloat()) * 0.4F,
                   false
                );
             double spread = 1.5;
@@ -71,9 +71,9 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             for (int i = 0; i < 100; i++) {
                SHParticleType.SUBATOMIC_CHARGE
                   .spawn(
-                     this.x + 0.5 + (this.level.rand.nextDouble() - 0.5) * spread,
-                     this.y + 0.5 + (this.level.rand.nextDouble() - 0.5) * spread,
-                     this.z + 0.5 + (this.level.rand.nextDouble() - 0.5) * spread,
+                     this.x + 0.5 + (this.level.random.nextDouble() - 0.5) * spread,
+                     this.y + 0.5 + (this.level.random.nextDouble() - 0.5) * spread,
+                     this.z + 0.5 + (this.level.random.nextDouble() - 0.5) * spread,
                      0.0,
                      0.0,
                      0.0
@@ -107,7 +107,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                if (stack != null && stack.getItem() instanceof ItemSubatomicBattery && ItemSubatomicBattery.getCharge(stack) < 1.0F) {
                   flag = true;
                   if (!this.level.isClientSide) {
-                     stack.setMetadata(stack.getMetadata() + 1);
+                     stack.setMetadata(stack.getDamageValue() + 1);
                      this.gravity += 0.01F;
                   } else {
                      double x = this.x + 0.5 + dir.offsetX * 0.5;
@@ -118,10 +118,10 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                      int i = Mth.ceil(Math.abs(this.gravity) * this.radius) / 2;
 
                      for (int j = 0; j < i; j++) {
-                        double x1 = x + (this.level.rand.nextDouble() - 0.5) * spread;
-                        double y1 = y + (this.level.rand.nextDouble() - 0.5) * spread;
-                        double z1 = z + (this.level.rand.nextDouble() - 0.5) * spread;
-                        Vec3 mot = Vec3.createVectorHelper(x1 - x, y1 - y, z1 - z).normalize();
+                        double x1 = x + (this.level.random.nextDouble() - 0.5) * spread;
+                        double y1 = y + (this.level.random.nextDouble() - 0.5) * spread;
+                        double z1 = z + (this.level.random.nextDouble() - 0.5) * spread;
+                        Vec3 mot = Vec3.create(x1 - x, y1 - y, z1 - z).normalize();
                         SHParticleType.SUBATOMIC_CHARGE
                            .spawn(x1, y1, z1, -mot.x * motion, -mot.y * motion, -mot.z * motion);
                      }
@@ -149,7 +149,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
          }
 
          if (this.gravity > 0.0F && type == BlockDensityAnomaly.CoreType.BLACK) {
-            Vec3 center = Vec3.createVectorHelper(this.x + 0.5, this.y + 0.5, this.z + 0.5);
+            Vec3 center = Vec3.create(this.x + 0.5, this.y + 0.5, this.z + 0.5);
             if (this.blocks == null || this.level.getGameTime() % 20L == 1L) {
                this.blocks = new ArrayList<>();
                int size = this.radius + 1;
@@ -175,7 +175,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                this.blocks
                   .sort(
                      Comparator.comparingDouble(
-                        t -> Vec3.createVectorHelper(t.posX + 0.5, t.posY + 0.5, t.posZ + 0.5).distanceTo(center)
+                        t -> Vec3.create(t.posX + 0.5, t.posY + 0.5, t.posZ + 0.5).distanceTo(center)
                      )
                   );
             }
@@ -183,7 +183,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             if (!this.level.isClientSide && this.blocks != null && !this.blocks.isEmpty()) {
                DimensionalCoords coords = this.blocks.get(0);
                int j = Mth.ceil(
-                  Math.pow(Vec3.createVectorHelper(coords.posX + 0.5, coords.posY + 0.5, coords.posZ + 0.5).distanceTo(center), 3.0)
+                  Math.pow(Vec3.create(coords.posX + 0.5, coords.posY + 0.5, coords.posZ + 0.5).distanceTo(center), 3.0)
                      * this.radius
                      / 10.0
                );
@@ -280,7 +280,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
    }
 
    public double getMaxRenderDistanceSquared() {
-      double dist = Minecraft.getMinecraft().gameSettings.renderDistanceChunks * 16;
+      double dist = Minecraft.getInstance().gameSettings.renderDistanceChunks * 16;
       return dist * dist;
    }
 

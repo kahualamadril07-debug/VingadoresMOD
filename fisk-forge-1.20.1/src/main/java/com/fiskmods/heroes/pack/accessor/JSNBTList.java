@@ -59,7 +59,7 @@ public class JSNBTList {
       "Gets the (JSNBT) value of the sub-tag at the specified index, or a new empty NBT list if no such tag exists at that index. Validates that the tag type of this list is JSNBT."
    )
    public JSNBT getCompound(int index) {
-      return JSNBT.wrap(this.list.getCompoundTagAt(index));
+      return JSNBT.wrap(this.list.getCompound(index));
    }
 
    @Accessor.ParamNames("index")
@@ -68,7 +68,7 @@ public class JSNBTList {
       "Gets the (String) value of the sub-tag at the specified index, or an empty String if no such tag exists at that index. Validates that the tag type of this list is String."
    )
    public String getString(int index) {
-      return this.list.getStringTagAt(index);
+      return this.list.getString(index);
    }
 
    @Accessor.ParamNames("index")

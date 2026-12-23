@@ -46,6 +46,6 @@ public class IconTextureMap extends TextureMap {
 
    public static void register() {
       HeroPackEngine.LOGGER.info("Loading Hero Effect Icons Texture");
-      Minecraft.getMinecraft().getTextureManager().loadTextureMap(LOCATION, new IconTextureMap());
+      Minecraft.getInstance().getTextureManager().loadTextureMap(LOCATION, new IconTextureMap());
    }
 }

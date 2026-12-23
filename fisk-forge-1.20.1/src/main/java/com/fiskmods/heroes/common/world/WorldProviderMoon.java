@@ -56,7 +56,7 @@ public class WorldProviderMoon extends WorldProvider {
 
    @SideOnly(Side.CLIENT)
    public Vec3 getFogColor(float angle, float partialTicks) {
-      return Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      return Vec3.create(0.0, 0.0, 0.0);
    }
 
    public double getMovementFactor() {
@@ -99,7 +99,7 @@ public class WorldProviderMoon extends WorldProvider {
 
    @SideOnly(Side.CLIENT)
    public Vec3 getSkyColor(Entity cameraEntity, float partialTicks) {
-      return Vec3.createVectorHelper(0.0, 0.0, 0.0);
+      return Vec3.create(0.0, 0.0, 0.0);
    }
 
    public boolean canCoordinateBeSpawn(int x, int z) {

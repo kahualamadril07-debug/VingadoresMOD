@@ -97,10 +97,10 @@ public class RenderPropForcefield extends AbstractRenderPropColor {
    }
 
    private void render(Entity entity) {
-      float ticks = entity.ticksExisted + ClientRenderHandler.renderTick;
+      float ticks = entity.tickCount + ClientRenderHandler.renderTick;
       SHRenderHelper.setGlColor(this.color.getRGB(), this.opacity);
       GL11.glBlendFunc(770, 32770);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(TextureHelper.RES_ITEM_GLINT);
+      Minecraft.getInstance().getTextureManager().bindTexture(TextureHelper.RES_ITEM_GLINT);
 
       for (int i = 0; i < 2; i++) {
          float f1 = ticks * (0.001F + i * 0.003F) * 20.0F;

@@ -31,7 +31,7 @@ public class Restitcher {
                   return false;
                }
 
-               public IMetadataSection getMetadata(String p_110526_1_) {
+               public IMetadataSection getDamageValue(String p_110526_1_) {
                   return null;
                }
 

@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class ContainerDisplayStand extends ContainerBasic<TileEntityDisplayStand> {
-   public ContainerDisplayStand(InventoryPlayer inventoryPlayer, TileEntityDisplayStand tile) {
+   public ContainerDisplayStand(Inventory inventoryPlayer, TileEntityDisplayStand tile) {
       super(tile);
 
       for (int i = 0; i < 4; i++) {
@@ -62,7 +62,7 @@ public class ContainerDisplayStand extends ContainerBasic<TileEntityDisplayStand
 
                for (ItemStack equipment : hero.getEquipmentStacks()) {
                   if (stack1.getItem() == equipment.getItem()
-                     && (equipment.isItemStackDamageable() || stack1.getMetadata() == equipment.getMetadata())
+                     && (equipment.isItemStackDamageable() || stack1.getDamageValue() == equipment.getDamageValue())
                      && this.mergeItemStack(stack1, HAND, HAND + 1, false)) {
                      flag = false;
                      break;

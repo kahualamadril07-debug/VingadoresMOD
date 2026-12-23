@@ -39,7 +39,7 @@ public class InstantSchematicExecutor implements SchematicExecutor {
       }
 
       for (int i = 0; i < agent.schematic.tileEntities.size(); i++) {
-         CompoundTag tag = agent.schematic.tileEntities.getCompoundTagAt(i);
+         CompoundTag tag = agent.schematic.tileEntities.getCompound(i);
          agent.addTileEntityFromTag(tag);
       }
    }

@@ -31,7 +31,7 @@ public enum ShapeFormatCircles implements IShapeFormat {
          float radius = entry.data[1];
          float spin = entry.spin == null ? Mth.sin(1 + i) : entry.spin;
          float a = (float)Math.toRadians(shape.maxAngle / sides) * mult;
-         Vec3 vec3 = Vec3.createVectorHelper(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F * scale, radius * scale);
+         Vec3 vec3 = Vec3.create(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F * scale, radius * scale);
          vec3.xRot(entry.rotation[0]);
          vec3.yRot(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
          vec3.xRot(entry.rotation[2]);
@@ -61,7 +61,7 @@ public enum ShapeFormatCircles implements IShapeFormat {
          float size = entry.data[1];
          float spin = entry.spin == null ? Mth.sin(1 + i) : entry.spin;
          float a = (float)Math.toRadians(shape.maxAngle / sides) * mult;
-         Vec3 vec3 = Vec3.createVectorHelper(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F, size);
+         Vec3 vec3 = Vec3.create(0.0, Mth.sin((ticks + i) / 5.0F) / 30.0F, size);
          vec3.xRot(entry.rotation[0]);
          vec3.yRot(entry.rotation[1] * mult + Mth.sin(1 + i) * 3.14F * (1.0F - mult) - spin * ticks / 20.0F);
          vec3.xRot(entry.rotation[2]);

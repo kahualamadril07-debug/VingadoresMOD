@@ -68,7 +68,7 @@ public class CapePhysicsHolder extends TickableResource {
             this.tickFunction.apply(JSEntity.wrap(entity));
          }
 
-         Cape.CAPES.computeIfAbsent(entity.getUniqueID(), k -> new Cape()).tick(entity, this);
+         Cape.CAPES.computeIfAbsent(entity.getUUID(), k -> new Cape()).tick(entity, this);
       }
    }
 }

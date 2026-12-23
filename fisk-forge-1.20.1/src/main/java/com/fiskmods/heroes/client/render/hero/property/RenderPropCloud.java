@@ -26,7 +26,7 @@ public class RenderPropCloud extends AbstractRenderPropCloud {
             double m = 1.0;
             double m1 = 0.0;
             int thickness = 4;
-            if (FiskHeroes.proxy.isClientPlayer(entity) && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0) {
+            if (FiskHeroes.proxy.isClientPlayer(entity) && Minecraft.getInstance().gameSettings.thirdPersonView == 0) {
                spread *= 6.0;
                m = -0.5;
                thickness = 1;

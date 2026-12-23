@@ -28,7 +28,7 @@ public class InventoryAmmoBag extends InventoryItem<InventoryAmmoBag> {
 
    @SideOnly(Side.CLIENT)
    @Override
-   public GuiContainer createGui(InventoryPlayer inventory) {
+   public GuiContainer createGui(Inventory inventory) {
       return new GuiAmmoBag(inventory, this);
    }
 

@@ -61,7 +61,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
    }
 
    public ShieldBarrier(CompoundTag nbt) {
-      this.pos = Vec3.createVectorHelper(nbt.getFloat("x"), nbt.getFloat("y"), nbt.getFloat("z"));
+      this.pos = Vec3.create(nbt.getFloat("x"), nbt.getFloat("y"), nbt.getFloat("z"));
       this.facing = ForgeDirection.getOrientation(nbt.getByte("Facing"));
       this.index = nbt.getShort("Index") & '\uffff';
       this.maxHealth = nbt.getShort("MaxHealth") & '\uffff';
@@ -76,7 +76,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
    }
 
    public ShieldBarrier(ByteBuf buf) {
-      this.pos = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+      this.pos = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
       this.facing = ForgeDirection.getOrientation(buf.readUnsignedByte());
       this.team = ScoreTeam.fromBias(buf.readByte());
       this.index = buf.readUnsignedShort();

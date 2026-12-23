@@ -19,7 +19,7 @@ public class RecipesAutomaticQuiver implements Recipe {
       for (int i = 0; i < inventory.getSizeInventory(); i++) {
          ItemStack stack = inventory.getStackInSlot(i);
          if (stack != null) {
-            if (stack.getItem() == ModItems.quiver && stack.getMetadata() == 0) {
+            if (stack.getItem() == ModItems.quiver && stack.getDamageValue() == 0) {
                quiver++;
             } else {
                if (stack.getItem() != Item.getItemFromBlock(Blocks.hopper)) {

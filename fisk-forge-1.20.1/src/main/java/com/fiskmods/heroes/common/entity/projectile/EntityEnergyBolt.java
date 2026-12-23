@@ -68,7 +68,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 120) {
+      if (this.tickCount > 120) {
          this.discard();
       }
    }
@@ -135,15 +135,15 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    public boolean isExplosive() {
-      return this.dataWatcher.getWatchableObjectByte(2) > 0;
+      return this.entityData.getWatchableObjectByte(2) > 0;
    }
 
    public void setExplosive(boolean explosive) {
-      this.dataWatcher.updateObject(2, (byte)(explosive ? 1 : 0));
+      this.entityData.updateObject(2, (byte)(explosive ? 1 : 0));
    }
 
    @SideOnly(Side.CLIENT)

@@ -82,7 +82,7 @@ public class FiskServerUtils {
       Item item = (Item)Item.itemRegistry.getObject(s);
       if (item != null) {
          ItemStack stack = new ItemStack(item, 1, meta);
-         stack.setTagCompound(tag);
+         stack.setTag(tag);
          return stack;
       } else {
          return null;
@@ -147,7 +147,7 @@ public class FiskServerUtils {
 
    public static boolean isEntityLookingAt(LivingEntity observer, Entity entity, double accuracy) {
       Vec3 look = observer.getLookAngle().normalize();
-      Vec3 diff = Vec3.createVectorHelper(
+      Vec3 diff = Vec3.create(
          entity.posX - observer.posX,
          entity.boundingBox.minY + entity.height / 2.0F - (observer.posY + observer.getEyeHeight()),
          entity.posZ - observer.posZ
@@ -226,9 +226,9 @@ public class FiskServerUtils {
                   }
 
                   stack.stackSize -= j;
-                  ItemEntity entityitem = new ItemEntity(world, x + f, y + f1, z + f2, new ItemStack(stack.getItem(), j, stack.getMetadata()));
-                  if (stack.hasTagCompound()) {
-                     entityitem.getEntityItem().setTagCompound((CompoundTag)stack.getTagCompound().copy());
+                  ItemEntity entityitem = new ItemEntity(world, x + f, y + f1, z + f2, new ItemStack(stack.getItem(), j, stack.getDamageValue()));
+                  if (stack.hasTag()) {
+                     entityitem.getEntityItem().setTag((CompoundTag)stack.getTag().copy());
                   }
 
                   float f3 = 0.05F;

@@ -27,9 +27,9 @@ public class EntitySHFreezeRayFX extends EntityFX {
          int divider = 10;
          EntitySHFreezeRayFX entity = new EntitySHFreezeRayFX(
             world,
-            x + (this.rand.nextDouble() - 0.5) / divider,
-            y + (this.rand.nextDouble() - 0.5) / divider,
-            z + (this.rand.nextDouble() - 0.5) / divider,
+            x + (this.random.nextDouble() - 0.5) / divider,
+            y + (this.random.nextDouble() - 0.5) / divider,
+            z + (this.random.nextDouble() - 0.5) / divider,
             motionX,
             1.0,
             motionZ
@@ -38,7 +38,7 @@ public class EntitySHFreezeRayFX extends EntityFX {
          entity.particleGreen = 0.70000005F;
          entity.particleBlue = 1.0F;
          entity.motionY = 0.0;
-         Minecraft.getMinecraft().effectRenderer.addEffect(entity);
+         Minecraft.getInstance().effectRenderer.addEffect(entity);
       }
    }
 

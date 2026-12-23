@@ -24,10 +24,10 @@ public enum RenderItemRuptureScythe implements IItemRenderer {
 
    private static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/ruptures_scythe.png");
    private static final ModelRuptureScythe MODEL = new ModelRuptureScythe();
-   private static final Vec3 BLADE_B = Vec3.createVectorHelper(0.0, 1.4F, -0.3F);
-   private static final Vec3 BLADE_F = Vec3.createVectorHelper(0.0, 1.2F, 1.025F);
-   private static final Vec3 HANDLE_M = Vec3.createVectorHelper(0.0, 1.2F, 0.0);
-   private static final Vec3 BLADE_M = Vec3.createVectorHelper(0.0, -0.1F, 0.0);
+   private static final Vec3 BLADE_B = Vec3.create(0.0, 1.4F, -0.3F);
+   private static final Vec3 BLADE_F = Vec3.create(0.0, 1.2F, 1.025F);
+   private static final Vec3 HANDLE_M = Vec3.create(0.0, 1.2F, 0.0);
+   private static final Vec3 BLADE_M = Vec3.create(0.0, -0.1F, 0.0);
    private static final Vec3[][] V = new Vec3[][]{{BLADE_B, BLADE_F}, {HANDLE_M, BLADE_M}};
 
    RenderItemRuptureScythe() {
@@ -62,7 +62,7 @@ public enum RenderItemRuptureScythe implements IItemRenderer {
          GL11.glScalef(scale, scale, scale);
       } else if (type == ItemRenderType.INVENTORY) {
          float scale = 0.5F;
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
          GL11.glRotatef(-45.0F, 0.0F, 1.0F, 0.0F);
          GL11.glRotatef(-40.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(-25.0F, 0.0F, 1.0F, 0.0F);
@@ -77,7 +77,7 @@ public enum RenderItemRuptureScythe implements IItemRenderer {
       float f;
       if (entity != null && (f = Vars.ENERGY_CHARGE.get(entity)) > 0.0F) {
          Vec3 color = AbstractRenderPropColor.get(HeroTracker.iter(entity), entity, RenderPropEnergyManip.class, SHRenderHelper.RED);
-         RandFunc.INSTANCE.set(entity.ticksExisted);
+         RandFunc.INSTANCE.set(entity.tickCount);
          float width = 1.0F + f * 2.0F;
          float intensity = 0.1F + 0.4F * f;
          float bounds = 0.5F + 0.5F * f;

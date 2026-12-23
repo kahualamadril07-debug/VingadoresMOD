@@ -36,7 +36,7 @@ public abstract class GuiAbstractList<T> extends GuiScrollingList {
    }
 
    public GuiAbstractList(List<T> list, int x, int y, int listWidth, int listHeight, int slotHeight) {
-      this(Minecraft.getMinecraft(), list, listWidth, listHeight, y, y + listHeight, x, slotHeight);
+      this(Minecraft.getInstance(), list, listWidth, listHeight, y, y + listHeight, x, slotHeight);
    }
 
    public void func_27258_a(boolean p_27258_1_) {

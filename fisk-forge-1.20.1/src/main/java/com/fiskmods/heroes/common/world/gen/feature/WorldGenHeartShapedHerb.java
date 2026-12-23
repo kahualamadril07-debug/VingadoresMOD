@@ -12,13 +12,13 @@ public class WorldGenHeartShapedHerb extends Feature {
    public WorldGenHeartShapedHerb() {
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
+   public boolean generate(Level world, Random random, int x, int y, int z) {
       boolean flag = false;
 
       for (int l = 0; l < SHWorldConfig.heartShapedHerbSize; l++) {
-         int x1 = x + rand.nextInt(8) - rand.nextInt(8);
-         int y1 = y + rand.nextInt(4) - rand.nextInt(4);
-         int z1 = z + rand.nextInt(8) - rand.nextInt(8);
+         int x1 = x + random.nextInt(8) - random.nextInt(8);
+         int y1 = y + random.nextInt(4) - random.nextInt(4);
+         int z1 = z + random.nextInt(8) - random.nextInt(8);
          Block block;
          if ((world.isEmptyBlock(x1, y1, z1) || (block = world.getBlockState(x1, y1, z1)).canBeReplaced(world, x1, y1, z1) || block == Blocks.tallgrass)
             && ((block = world.getBlockState(x1, y1 - 1, z1)) == Blocks.grass || block == Blocks.dirt)) {

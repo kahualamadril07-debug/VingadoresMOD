@@ -15,7 +15,7 @@ public class GuiAlloySmeltery extends GuiContainer {
    private static final ResourceLocation TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/container/alloy_smeltery.png");
    private final TileEntityAlloySmeltery tileentity;
 
-   public GuiAlloySmeltery(InventoryPlayer inventoryPlayer, TileEntityAlloySmeltery tile) {
+   public GuiAlloySmeltery(Inventory inventoryPlayer, TileEntityAlloySmeltery tile) {
       super(new ContainerAlloySmeltery(inventoryPlayer, tile));
       this.tileentity = tile;
       this.ySize = 161;

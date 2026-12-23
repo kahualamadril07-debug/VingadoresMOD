@@ -33,9 +33,9 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
    }
 
    public void tick() {
-      if (this.ticksExisted > this.duration) {
+      if (this.tickCount > this.duration) {
          this.discard();
-      } else if (this.ticksExisted % (this.rand.nextInt(5) + 1) == 0) {
+      } else if (this.tickCount % (this.random.nextInt(5) + 1) == 0) {
          int r = Mth.floor(this.radius);
 
          for (int i = -r; i <= r; i++) {
@@ -44,25 +44,25 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
                   int x = Mth.floor(this.posX) + i;
                   int y = Mth.floor(this.posY) + j;
                   int z = Mth.floor(this.posZ) + k;
-                  if (!this.level.isEmptyBlock(x, y - 1, z) && this.level.isEmptyBlock(x, y, z) && this.rand.nextInt(200) == 0) {
+                  if (!this.level.isEmptyBlock(x, y - 1, z) && this.level.isEmptyBlock(x, y, z) && this.random.nextInt(200) == 0) {
                      this.level
                         .spawnParticle(
                            "largeexplode",
-                           x + this.rand.nextDouble(),
-                           y + this.rand.nextDouble(),
-                           z + this.rand.nextDouble(),
+                           x + this.random.nextDouble(),
+                           y + this.random.nextDouble(),
+                           z + this.random.nextDouble(),
                            0.0,
                            0.0,
                            0.0
                         );
                      this.level
                         .playSound(
-                           x + this.rand.nextDouble(),
-                           y + this.rand.nextDouble(),
-                           z + this.rand.nextDouble(),
+                           x + this.random.nextDouble(),
+                           y + this.random.nextDouble(),
+                           z + this.random.nextDouble(),
                            "random.explode",
                            0.5F,
-                           1.0F - this.rand.nextFloat() * 0.5F,
+                           1.0F - this.random.nextFloat() * 0.5F,
                            false
                         );
                   }
@@ -85,9 +85,9 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
                   IEntitySelector.selectAnything
                )) {
                if (entity.onGround && !Modifier.EARTHQUAKE.test(entity)) {
-                  entity.motionX = entity.motionX + (this.rand.nextDouble() - 0.5) * this.knockback;
-                  entity.motionZ = entity.motionZ + (this.rand.nextDouble() - 0.5) * this.knockback;
-                  entity.motionY = entity.motionY + this.rand.nextDouble() * this.knockback * 0.5;
+                  entity.motionX = entity.motionX + (this.random.nextDouble() - 0.5) * this.knockback;
+                  entity.motionZ = entity.motionZ + (this.random.nextDouble() - 0.5) * this.knockback;
+                  entity.motionY = entity.motionY + this.random.nextDouble() * this.knockback * 0.5;
                   entity.hurtResistantTime = 0;
                   this.damageProfile.apply(entity, this.casterEntity, ModDamageSources.TREMOR.apply(this.casterEntity), false);
                }

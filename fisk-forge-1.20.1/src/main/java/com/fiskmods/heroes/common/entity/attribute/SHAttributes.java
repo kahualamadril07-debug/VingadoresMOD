@@ -146,7 +146,7 @@ public class SHAttributes {
          for (int i = 1; i <= 4; i++) {
             ItemStack stack = entity.getItemBySlot(i);
             if (stack != null) {
-               durability += (float)(stack.getMaxDurability() - stack.getMetadata()) / stack.getMaxDurability();
+               durability += (float)(stack.getMaxDurability() - stack.getDamageValue()) / stack.getMaxDurability();
             }
          }
 

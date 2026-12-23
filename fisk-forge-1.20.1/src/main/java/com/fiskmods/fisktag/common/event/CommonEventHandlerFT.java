@@ -156,8 +156,8 @@ public enum CommonEventHandlerFT {
                      Vars.AIM_SPRINT_COOLDOWN.set(player, (byte)1);
                      if (!player.isUsingItem() && player.level.isClientSide && FiskHeroes.proxy.isClientPlayer(player)) {
                         boolean result = !ForgeEventFactory.onPlayerInteract(player, Action.RIGHT_CLICK_AIR, 0, 0, 0, -1, player.level).isCanceled();
-                        if (result && stack != null && Minecraft.getMinecraft().playerController.sendUseItem(player, player.level, stack)) {
-                           Minecraft.getMinecraft().entityRenderer.itemRenderer.resetEquippedProgress2();
+                        if (result && stack != null && Minecraft.getInstance().playerController.sendUseItem(player, player.level, stack)) {
+                           Minecraft.getInstance().entityRenderer.itemRenderer.resetEquippedProgress2();
                         }
                      }
                   } else {
@@ -212,7 +212,7 @@ public enum CommonEventHandlerFT {
                Player p = iter.next().get();
                if (p == null) {
                   iter.remove();
-               } else if (p.ticksExisted > 1) {
+               } else if (p.tickCount > 1) {
                   if (!world.isClientSide) {
                      if (session != null) {
                         session.respawn(p, FiskTagMatch.MatchState.UNKNOWN);

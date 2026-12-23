@@ -87,7 +87,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
          this.fakePlayer.setItemSlot(0, this.getStackInSlot(6));
          if (!this.level.isClientSide && SHTileHelper.getTileBase(this) == this) {
             ItemStack equipped = this.getStackInSlot(4);
-            if (equipped != null && equipped.getItem() == ModItems.tachyonPrototype && this.fakePlayer.ticksExisted % 20 == 0) {
+            if (equipped != null && equipped.getItem() == ModItems.tachyonPrototype && this.fakePlayer.tickCount % 20 == 0) {
                Hero hero = HeroTracker.get(this.fakePlayer);
                if (hero != null && hero.getEnabledModifier(this.fakePlayer, Modifier.SUPER_SPEED, PowerProperty.CAN_USE_TACHYONS.isValue(true)) != null) {
                   int charge = ItemTachyonDevice.getCharge(equipped);

@@ -51,7 +51,7 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 1200) {
+      if (this.tickCount > 1200) {
          this.discard();
       }
 
@@ -64,9 +64,9 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
                   this.posX,
                   this.posY,
                   this.posZ,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread,
-                  (this.rand.nextFloat() - 0.5F) * spread
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread,
+                  (this.random.nextFloat() - 0.5F) * spread
                );
          }
       }

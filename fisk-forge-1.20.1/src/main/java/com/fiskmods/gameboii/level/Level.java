@@ -9,10 +9,10 @@ import java.util.Random;
 public abstract class Level {
    public final List<LevelObject> objects = new ArrayList<>();
    private final List<LevelObject> newObjects = new ArrayList<>();
-   public final Random rand;
+   public final Random random;
 
    public Level(Random random) {
-      this.rand = random;
+      this.random = random;
    }
 
    public Level(long seed) {

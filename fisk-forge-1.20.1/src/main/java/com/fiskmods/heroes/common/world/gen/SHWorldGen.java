@@ -32,7 +32,7 @@ public enum SHWorldGen implements IWorldGenerator {
    INSTANCE;
 
    private Level world;
-   private Random rand;
+   private Random random;
    private int x;
    private int z;
    private final SHWorldGen.OreGen tutridiumGen = new SHWorldGen.OreGen("Tutridium Ore", () -> ModBlocks.tutridiumOre, WorldGenTutridium::new);
@@ -80,15 +80,15 @@ public enum SHWorldGen implements IWorldGenerator {
       this.moonOlivineGen.init(config, 27, 6, 32, 96);
    }
 
-   public void generate(Random rand, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
+   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
       LevelData info = world.getLevelData();
       if (world.provider.isSurfaceWorld()
          && info.getTerrainType() != WorldOptions.FLAT
          && info.isMapFeaturesEnabled()
          && SHWorldConfig.weaponCrateRarity > 0
-         && rand.nextInt(SHWorldConfig.weaponCrateRarity) == 0) {
-         int x = chunkX * 16 + rand.nextInt(16);
-         int z = chunkZ * 16 + rand.nextInt(16);
+         && random.nextInt(SHWorldConfig.weaponCrateRarity) == 0) {
+         int x = chunkX * 16 + random.nextInt(16);
+         int z = chunkZ * 16 + random.nextInt(16);
          int y = world.getTopSolidOrLiquidBlock(x, z);
          if (!(world.getBlockState(x, y, z) instanceof LiquidBlock)) {
             world.setBlock(x, y, z, ModBlocks.weaponCrate);
@@ -99,29 +99,29 @@ public enum SHWorldGen implements IWorldGenerator {
    @SubscribeEvent
    public void onOreGenPre(Pre event) {
       this.world = event.world;
-      this.rand = event.rand;
+      this.random = event.random;
       this.x = event.worldX;
       this.z = event.worldZ;
    }
 
    @SubscribeEvent
    public void onOreGenPost(Post event) {
-      this.tutridiumGen.generate(this.world, this.rand, this.x, this.z);
-      this.titaniumGen.generate(this.world, this.rand, this.x, this.z);
-      this.eterniumGen.generate(this.world, this.rand, this.x, this.z);
+      this.tutridiumGen.generate(this.world, this.random, this.x, this.z);
+      this.titaniumGen.generate(this.world, this.random, this.x, this.z);
+      this.eterniumGen.generate(this.world, this.random, this.x, this.z);
       Biome biome = this.world.getBiome(this.x, this.z);
       if (biome.temperature >= 2.0F) {
-         this.dwarfStarGen.generate(this.world, this.rand, this.x, this.z);
+         this.dwarfStarGen.generate(this.world, this.random, this.x, this.z);
       }
 
       if (biome.temperature >= 0.9F && biome.temperature <= 1.5F && biome.rainfall <= 0.0F) {
-         this.vibraniumGen.generate(this.world, this.rand, this.x, this.z);
+         this.vibraniumGen.generate(this.world, this.random, this.x, this.z);
       }
 
       if (biome.temperature >= 0.9F && biome.rainfall >= 0.8F) {
-         this.olivineJungleGen.generate(this.world, this.rand, this.x, this.z);
+         this.olivineJungleGen.generate(this.world, this.random, this.x, this.z);
       } else {
-         this.olivineBaseGen.generate(this.world, this.rand, this.x, this.z);
+         this.olivineBaseGen.generate(this.world, this.random, this.x, this.z);
       }
    }
 
@@ -132,13 +132,13 @@ public enum SHWorldGen implements IWorldGenerator {
          && biome.temperature >= 0.9F
          && biome.temperature <= 1.5F
          && biome.rainfall <= 0.0F
-         && this.rand.nextInt(SHWorldConfig.heartShapedHerbRarity) == 0
-         && TerrainGen.decorate(event.world, event.rand, event.chunkX, event.chunkZ, EventType.CUSTOM)) {
+         && this.random.nextInt(SHWorldConfig.heartShapedHerbRarity) == 0
+         && TerrainGen.decorate(event.world, event.random, event.chunkX, event.chunkZ, EventType.CUSTOM)) {
          for (int i = 0; i < 4; i++) {
-            int x = event.chunkX + event.rand.nextInt(16) + 8;
-            int z = event.chunkZ + event.rand.nextInt(16) + 8;
+            int x = event.chunkX + event.random.nextInt(16) + 8;
+            int z = event.chunkZ + event.random.nextInt(16) + 8;
             int y = event.world.getHeight(x, z);
-            this.herbGen.generate(event.world, event.rand, x, y, z);
+            this.herbGen.generate(event.world, event.random, x, y, z);
          }
       }
    }
@@ -193,30 +193,30 @@ public enum SHWorldGen implements IWorldGenerator {
          this.generator = null;
       }
 
-      public void generate(Level world, Random rand, int x, int z) {
+      public void generate(Level world, Random random, int x, int z) {
          if (this.veinSize != 0 && this.frequency != 0 && this.maxHeight - this.minHeight > 0) {
             if (this.generator == null) {
                this.generator = this.constructor.apply(this.block.get(), this.veinSize);
             }
 
             if (this.frequency < 0) {
-               if (rand.nextInt(-this.frequency) == 0
+               if (random.nextInt(-this.frequency) == 0
                   && TerrainGen.generateOre(
-                     world, rand, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
+                     world, random, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
                   )) {
-                  int x = x + rand.nextInt(16);
-                  int y = rand.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
-                  int z = z + rand.nextInt(16);
-                  this.generator.generate(world, rand, x, y, z);
+                  int x = x + random.nextInt(16);
+                  int y = random.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
+                  int z = z + random.nextInt(16);
+                  this.generator.generate(world, random, x, y, z);
                }
             } else if (TerrainGen.generateOre(
-               world, rand, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
+               world, random, this.generator, x, z, net.minecraftforge.event.level.OreGenEvent.GenerateMinable.EventType.CUSTOM
             )) {
                for (int i = 0; i < this.frequency; i++) {
-                  int x = x + rand.nextInt(16);
-                  int y = rand.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
-                  int z = z + rand.nextInt(16);
-                  this.generator.generate(world, rand, x, y, z);
+                  int x = x + random.nextInt(16);
+                  int y = random.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
+                  int z = z + random.nextInt(16);
+                  this.generator.generate(world, random, x, y, z);
                }
             }
          }

@@ -8,7 +8,7 @@ import net.minecraftforge.common.DimensionManager;
 public class MCGameboiiSave extends GameboiiSave {
    public MCGameboiiSave(Player player) {
       super(
-         game -> new File(DimensionManager.getCurrentSaveRootDirectory() + "/fiskutils/gameboii/" + game + "/" + player.getUniqueID().toString() + ".boii")
+         game -> new File(DimensionManager.getCurrentSaveRootDirectory() + "/fiskutils/gameboii/" + game + "/" + player.getUUID().toString() + ".boii")
       );
    }
 

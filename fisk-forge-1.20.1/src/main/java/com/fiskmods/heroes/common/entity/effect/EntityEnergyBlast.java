@@ -24,7 +24,7 @@ public class EntityEnergyBlast extends AbstractEntityCastEffect {
    }
 
    public void tick() {
-      if (this.ticksExisted > 3) {
+      if (this.tickCount > 3) {
          this.discard();
       }
    }

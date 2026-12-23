@@ -61,7 +61,7 @@ public class Cape {
 
       Vec3 m = SHClientUtils.getCurrMotion(entity);
       float heading = -(
-         (float)(Math.atan2(m.y, Mth.sqrt_double(m.x * m.x + m.z * m.z)) * 180.0 / Math.PI)
+         (float)(Math.atan2(m.y, Mth.sqrt(m.x * m.x + m.z * m.z)) * 180.0 / Math.PI)
       );
       float speed = (float)m.length();
       this.angle = FiskMath.rotLerp(this.angle, heading + p.headingAngle - 6.0F, 0.4F * Math.min(speed / p.weight, 2.0F));
@@ -101,6 +101,6 @@ public class Cape {
    }
 
    public static Cape get(Entity entity) {
-      return CAPES.getOrDefault(entity.getUniqueID(), STILL);
+      return CAPES.getOrDefault(entity.getUUID(), STILL);
    }
 }

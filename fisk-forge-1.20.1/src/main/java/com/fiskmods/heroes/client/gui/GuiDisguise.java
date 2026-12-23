@@ -14,9 +14,9 @@ public class GuiDisguise extends GuiPickName {
    @Override
    public void onDone(String finalName) {
       if (finalName != null && !finalName.isEmpty()) {
-         Vars.SHAPE_SHIFT_TIMER.set(this.mc.thePlayer, 1.0F).sync();
-         Vars.SHAPE_SHIFTING_FROM.set(this.mc.thePlayer, Vars.DISGUISE.get(this.mc.thePlayer)).sync();
-         Vars.SHAPE_SHIFTING_TO.set(this.mc.thePlayer, finalName).sync();
+         Vars.SHAPE_SHIFT_TIMER.set(this.mc.player, 1.0F).sync();
+         Vars.SHAPE_SHIFTING_FROM.set(this.mc.player, Vars.DISGUISE.get(this.mc.player)).sync();
+         Vars.SHAPE_SHIFTING_TO.set(this.mc.player, finalName).sync();
          if (GuiPickName.recentlyUsed.contains(finalName)) {
             GuiPickName.recentlyUsed.remove(finalName);
          }

@@ -161,7 +161,7 @@ public class HudElementDeathMessages extends HudElement {
                GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
                GL11.glDisable(2896);
                GL11.glDisable(2884);
-               renderer.renderSilhouette(HudElementDeathMessages.this.mc.thePlayer, this.weapon.create(), 10066329, f);
+               renderer.renderSilhouette(HudElementDeathMessages.this.mc.player, this.weapon.create(), 10066329, f);
                GL11.glEnable(2884);
                GL11.glDisable(2896);
                GL11.glPopMatrix();

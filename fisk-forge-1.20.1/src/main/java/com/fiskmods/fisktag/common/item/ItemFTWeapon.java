@@ -257,17 +257,17 @@ public class ItemFTWeapon
    }
 
    public static FiskTagWeapon get(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().contains("WeaponType", 8)
-         ? FiskTagWeaponRegistry.get(stack.getTagCompound().getString("WeaponType"))
+      return stack.hasTag() && stack.getTag().contains("WeaponType", 8)
+         ? FiskTagWeaponRegistry.get(stack.getTag().getString("WeaponType"))
          : null;
    }
 
    public static ItemStack set(ItemStack stack, FiskTagWeapon weapon) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putString("WeaponType", weapon.getName());
+      stack.getTag().putString("WeaponType", weapon.getName());
       return stack;
    }
 }

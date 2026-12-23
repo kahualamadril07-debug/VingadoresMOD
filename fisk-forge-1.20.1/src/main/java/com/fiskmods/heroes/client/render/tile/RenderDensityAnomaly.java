@@ -60,7 +60,7 @@ public class RenderDensityAnomaly extends TileEntitySpecialRenderer {
       for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
          ItemStack stack = tile.getStackInSlot(dir.ordinal());
          if (stack != null) {
-            int passes = stack.getItem().requiresMultipleRenderPasses() ? stack.getItem().getRenderPasses(stack.getMetadata()) : 1;
+            int passes = stack.getItem().requiresMultipleRenderPasses() ? stack.getItem().getRenderPasses(stack.getDamageValue()) : 1;
             this.bindTexture(TextureMap.locationItemsTexture);
             TextureUtil.func_152777_a(false, false, 1.0F);
             GL11.glPushMatrix();
@@ -78,7 +78,7 @@ public class RenderDensityAnomaly extends TileEntitySpecialRenderer {
             for (int pass = 0; pass < passes; pass++) {
                IIcon icon = stack.getItem().getIcon(stack, pass);
                if (icon == null) {
-                  icon = ((TextureMap)Minecraft.getMinecraft().getTextureManager().getTexture(TextureMap.locationItemsTexture)).getAtlasSprite("missingno");
+                  icon = ((TextureMap)Minecraft.getInstance().getTextureManager().getTexture(TextureMap.locationItemsTexture)).getAtlasSprite("missingno");
                }
 
                SHRenderHelper.applyColorFromItemStack(stack, pass);

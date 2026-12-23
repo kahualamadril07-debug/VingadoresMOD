@@ -23,11 +23,11 @@ public class NodeLine implements FabricatorColors {
 
    public void drawLine(float zLevel, float nav, float ticks, Minecraft mc) {
       Tessellator tessellator = Tessellator.instance;
-      FabricatorData.NodeEntry e = this.child.entry.get(mc.thePlayer);
+      FabricatorData.NodeEntry e = this.child.entry.get(mc.player);
       int color = 3556423;
       if (e.isUnlocked()) {
          color = 7581884;
-      } else if (e.canUnlock(mc.thePlayer)) {
+      } else if (e.canUnlock(mc.player)) {
          color = SHRenderHelper.blend(10606234, 4683585, Mth.sin((float)((ticks + 7.0F) / 20.0F * Math.PI)) / 2.0F + 0.5F);
       }
 

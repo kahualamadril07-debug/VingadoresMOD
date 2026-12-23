@@ -60,7 +60,7 @@ public class ModifierControlledFlight extends Modifier {
                      }
                   }
                );
-            if (flying && canBoost && !Minecraft.getMinecraft().gameSettings.keyBindSprint.getIsKeyPressed()) {
+            if (flying && canBoost && !Minecraft.getInstance().gameSettings.keyBindSprint.getIsKeyPressed()) {
                entity.setSprinting(false);
             }
 
@@ -127,7 +127,7 @@ public class ModifierControlledFlight extends Modifier {
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
          double dx = entity.posX - entity.xo;
          double dz = entity.posZ - entity.zo;
-         float f = Mth.sqrt_double(dx * dx + dz * dz) * 4.0F;
+         float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
          }
@@ -169,7 +169,7 @@ public class ModifierControlledFlight extends Modifier {
                scale = (1.0F - scale) / 2.0F;
             }
 
-            entity.motionY = Mth.sin(entity.ticksExisted / 10.0F) * 0.025F * scale;
+            entity.motionY = Mth.sin(entity.tickCount / 10.0F) * 0.025F * scale;
          }
       }
 

@@ -11,7 +11,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HealthBarRenderer {
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
    private final List<HealthBarRenderer.HealthTick> healthTicks = new ArrayList<>();
    private int health;
    private int prevHealth;
@@ -37,7 +37,7 @@ public class HealthBarRenderer {
       int a1 = Math.round(100.0F * opacity);
       int padY = 4;
       float lean = 6.0F;
-      float time = MC.thePlayer.ticksExisted + ClientRenderHandler.renderTick;
+      float time = MC.player.tickCount + ClientRenderHandler.renderTick;
       Tessellator tessellator = Tessellator.instance;
       float damage = SHRenderHelper.interpolate(this.damageTaken, this.prevDamageTaken);
       float total = SHRenderHelper.interpolate(this.totalAmount, this.prevTotalAmount);

@@ -111,11 +111,11 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
 
             Vec3 v;
             if (isFirstPerson) {
-               v = Vec3.createVectorHelper(offsets.x, -offsets.y, -offsets.z);
+               v = Vec3.create(offsets.x, -offsets.y, -offsets.z);
                v.xRot(-((float)Math.toRadians(pitch)));
                v.yRot(-((float)Math.toRadians(yaw)));
                v.y += 0.21F * scale;
-               Vec3 v1 = Vec3.createVectorHelper(offsets.x, -offsets.y + 0.2F * scale, -offsets.z - 0.2F * scale);
+               Vec3 v1 = Vec3.create(offsets.x, -offsets.y + 0.2F * scale, -offsets.z - 0.2F * scale);
                v1.xRot(-((float)Math.toRadians(pitch)));
                v1.yRot(-((float)Math.toRadians(yaw)));
                v1.y += 0.21F * scale;
@@ -141,7 +141,7 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
    }
 
    public void spawnCasing(LivingEntity entity, BulletCasing casing, Vec3 v, float scale) {
-      Random r = entity.level.rand;
+      Random r = entity.level.random;
       double mx = r.nextDouble() * 2.0 - 1.0;
       double my = r.nextDouble();
       double mz = r.nextDouble() * 2.0 - 1.0;
@@ -149,7 +149,7 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
          entity, casing.getTextureLocation(), v.x, v.y, v.z, mx, my, mz
       );
       particle.multiplyVelocity(scale).multipleParticleScaleBy(scale);
-      Minecraft.getMinecraft().effectRenderer.addEffect(particle);
+      Minecraft.getInstance().effectRenderer.addEffect(particle);
    }
 
    @Override

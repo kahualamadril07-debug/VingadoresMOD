@@ -11,8 +11,8 @@ public class WorldGenBigMoonshroom extends Feature {
       super(true);
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
-      int height = rand.nextInt(3) + 4;
+   public boolean generate(Level world, Random random, int x, int y, int z) {
+      int height = random.nextInt(3) + 4;
       boolean flag = true;
       if (y >= 1 && y + height + 1 < 256) {
          for (int y1 = y; y1 <= y + 1 + height; y1++) {

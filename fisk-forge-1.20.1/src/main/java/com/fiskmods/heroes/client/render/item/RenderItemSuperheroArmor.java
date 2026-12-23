@@ -16,7 +16,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum RenderItemSuperheroArmor implements IItemRenderer {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final RenderItem renderItem = RenderItem.getInstance();
 
    RenderItemSuperheroArmor() {
@@ -27,7 +27,7 @@ public enum RenderItemSuperheroArmor implements IItemRenderer {
       return type == ItemRenderType.INVENTORY
          && (iter = ItemHeroArmor.get(stack)) != null
          && ItemHeroArmor.isSurvival(stack)
-         && !FabricatorData.get(this.mc.thePlayer).isUnlocked(iter.hero);
+         && !FabricatorData.get(this.mc.player).isUnlocked(iter.hero);
    }
 
    public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {

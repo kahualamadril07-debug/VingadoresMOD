@@ -30,7 +30,7 @@ public class HeroEffectVibration extends AbstractHeroEffectOverlay {
             float spread = 0.075F;
             float a = 1.0F / layers;
             float t = 18.0F;
-            float ticks = entity.ticksExisted + ClientRenderHandler.renderTick;
+            float ticks = entity.tickCount + ClientRenderHandler.renderTick;
             if (pass == 1) {
                smear /= 2.0F;
                layers *= 3;

@@ -174,27 +174,27 @@ public class SHHelper {
    }
 
    public static Lightning createLightning(Vec3 color, long seed, float length, float scale) {
-      Random rand = new Random();
+      Random random = new Random();
       if (seed != 0L) {
-         rand.setSeed(seed);
+         random.setSeed(seed);
       }
 
-      Lightning lightning = new Lightning(rand.nextFloat() * length, scale, color)
-         .setRotation(rand.nextFloat() * 360.0F, rand.nextFloat() * 360.0F, rand.nextFloat() * 360.0F);
-      branchLightning(lightning, rand, length, scale, 0);
+      Lightning lightning = new Lightning(random.nextFloat() * length, scale, color)
+         .setRotation(random.nextFloat() * 360.0F, random.nextFloat() * 360.0F, random.nextFloat() * 360.0F);
+      branchLightning(lightning, random, length, scale, 0);
       return lightning;
    }
 
-   private static void branchLightning(Lightning parent, Random rand, float length, float scale, int branch) {
-      Lightning lightning = new Lightning(rand.nextFloat() * length, scale)
-         .setRotation(rand.nextFloat() * rand.nextFloat() * 90.0F, rand.nextFloat() * rand.nextFloat() * 90.0F, rand.nextFloat() * rand.nextFloat() * 90.0F);
+   private static void branchLightning(Lightning parent, Random random, float length, float scale, int branch) {
+      Lightning lightning = new Lightning(random.nextFloat() * length, scale)
+         .setRotation(random.nextFloat() * random.nextFloat() * 90.0F, random.nextFloat() * random.nextFloat() * 90.0F, random.nextFloat() * random.nextFloat() * 90.0F);
       parent.addChild(lightning);
-      if (branch < 10 && rand.nextDouble() < 1.0 - branch * 0.1) {
-         branchLightning(lightning, rand, length, scale, ++branch);
+      if (branch < 10 && random.nextDouble() < 1.0 - branch * 0.1) {
+         branchLightning(lightning, random, length, scale, ++branch);
       }
 
-      if (rand.nextDouble() < 0.1) {
-         branchLightning(parent, rand, length, scale, 7);
+      if (random.nextDouble() < 0.1) {
+         branchLightning(parent, random, length, scale, 7);
       }
    }
 
@@ -251,7 +251,7 @@ public class SHHelper {
             Vars.SCALE.set(player, getDefaultScale(player, HeroTracker.get(player))).sync();
             Vars.QR_TIMER.set(player, 0.0F).sync();
             float f = 16.0F;
-            Vec3 v = Vec3.createVectorHelper(Math.random() * 2.0 - 1.0, -Math.random(), Math.random() * 2.0 - 1.0).normalize();
+            Vec3 v = Vec3.create(Math.random() * 2.0 - 1.0, -Math.random(), Math.random() * 2.0 - 1.0).normalize();
             playerMP.mcServer
                .getConfigurationManager()
                .transferPlayerToDimension(

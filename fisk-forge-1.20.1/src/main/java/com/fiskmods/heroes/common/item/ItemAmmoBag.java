@@ -25,7 +25,7 @@ public class ItemAmmoBag extends Item implements IEquipmentItem {
 
    @SideOnly(Side.CLIENT)
    private double getDurabilityForDisplayClient(ItemStack stack) {
-      Player player = Minecraft.getMinecraft().thePlayer;
+      Player player = Minecraft.getInstance().player;
       return 1.0F - FiskServerUtils.getInventoryFullness(getActiveInventory(player, stack));
    }
 

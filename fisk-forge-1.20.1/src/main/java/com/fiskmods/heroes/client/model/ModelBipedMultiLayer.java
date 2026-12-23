@@ -110,7 +110,7 @@ public class ModelBipedMultiLayer extends ModelBiped {
          if (this.renderer.preRenderBody(entity, 1, f, f1, f2, f3, f4, scale)) {
             ResourceLocation lights = this.renderer.getLightsTexture(entity, this.armorSlot);
             if (lights != null) {
-               Minecraft.getMinecraft().getTextureManager().bindTexture(lights);
+               Minecraft.getInstance().getTextureManager().bindTexture(lights);
                this.renderBody(entity, 1, f, f1, f2, f3, f4, scale);
             }
 
@@ -151,7 +151,7 @@ public class ModelBipedMultiLayer extends ModelBiped {
          float alpha = -1.0F;
          float anim = 0.0F;
          if (entity instanceof LivingEntity && StatusEffect.has((LivingEntity)entity, StatEffect.TUTRIDIUM_POISON)) {
-            Function<Integer, Float> func = i -> new Random(100000 + (entity.ticksExisted + i) * 1000).nextFloat();
+            Function<Integer, Float> func = i -> new Random(100000 + (entity.tickCount + i) * 1000).nextFloat();
             anim = Math.abs(Mth.cos(SHRenderHelper.interpolate(func.apply(1), func.apply(0)) * 2.0F));
             if ((alpha = SHRenderHelper.getAlpha()) > 0.0F) {
                SHRenderHelper.setAlpha(alpha * (1.0F - anim / 2.0F));

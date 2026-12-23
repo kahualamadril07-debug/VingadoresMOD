@@ -19,7 +19,7 @@ public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> 
    public CraftingContainer craftMatrix = new CraftingContainer(this, 1, 3);
    public Container craftResult = new InventoryCraftResult();
 
-   public ContainerBulletPress(InventoryPlayer inventoryPlayer, TileEntityBulletPress tile) {
+   public ContainerBulletPress(Inventory inventoryPlayer, TileEntityBulletPress tile) {
       super(tile);
       this.addSlotToContainer(new SlotBulletPress(tile, inventoryPlayer.player, this.craftMatrix, this.craftResult, 0, 112, 22));
 

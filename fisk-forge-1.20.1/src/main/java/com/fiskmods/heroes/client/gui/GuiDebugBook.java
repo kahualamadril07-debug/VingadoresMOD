@@ -20,8 +20,8 @@ public class GuiDebugBook extends GuiSuperheroesBook {
    public GuiDebugBook(Player player, ItemStack stack) {
       super(player, stack, new Book(null).addPage(new Page("\\n\\n\\n\\n\\n       #c#lInvalid book")));
       String path = "";
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Path", 8)) {
-         path = stack.getTagCompound().getString("Path");
+      if (stack.hasTag() && stack.getTag().contains("Path", 8)) {
+         path = stack.getTag().getString("Path");
       }
 
       this.bookFile = new File(path);

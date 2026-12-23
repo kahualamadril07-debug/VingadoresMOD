@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface Effect {
-   Minecraft MC = Minecraft.getMinecraft();
+   Minecraft MC = Minecraft.getInstance();
 
    void doRender(Effect.Entry var1, LivingEntity var2, boolean var3, boolean var4, float var5);
 

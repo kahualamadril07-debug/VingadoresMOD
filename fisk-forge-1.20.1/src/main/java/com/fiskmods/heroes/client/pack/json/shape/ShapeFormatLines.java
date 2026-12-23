@@ -32,7 +32,7 @@ public enum ShapeFormatLines implements IShapeFormat {
          Vec3 prev = null;
 
          for (int j = 0; j < entry.data.length - 2; j += 3) {
-            Vec3 curr = Vec3.createVectorHelper(
+            Vec3 curr = Vec3.create(
                FiskMath.lerp(Mth.sin(i * f) * f1, entry.data[j], mult) * scale,
                FiskMath.lerp(Mth.cos(i * f) * f1, entry.data[j + 1], mult) * scale,
                entry.data[j + 2] * mult * scale

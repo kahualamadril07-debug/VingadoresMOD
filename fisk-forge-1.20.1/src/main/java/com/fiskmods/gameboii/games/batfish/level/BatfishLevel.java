@@ -23,8 +23,8 @@ public class BatfishLevel extends Level {
    public BatfishLevel reset() {
       super.reset();
       this.sections.forEach(t -> t.removeFrom(this));
-      new BatfishSection(this.rand, 0, true).addTo(this);
-      new BatfishSection(this.rand, -1, false).addTo(this);
+      new BatfishSection(this.random, 0, true).addTo(this);
+      new BatfishSection(this.random, -1, false).addTo(this);
       this.addObject(Batfish.INSTANCE.player);
       return this;
    }

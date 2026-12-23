@@ -16,18 +16,18 @@ public class CameraHandler {
    }
 
    public static void orient(GLProxy gl, float partialTicks) {
-      Minecraft mc = Minecraft.getMinecraft();
-      HeroIteration iter = HeroTracker.iter(mc.thePlayer);
+      Minecraft mc = Minecraft.getInstance();
+      HeroIteration iter = HeroTracker.iter(mc.player);
       FlightMouseManager.rotateCamera(gl, partialTicks);
       GunEffectManager.rotateCamera(gl, partialTicks);
       if (iter != null) {
-         HeroRenderer renderer = HeroRenderer.get(iter, mc.thePlayer);
+         HeroRenderer renderer = HeroRenderer.get(iter, mc.player);
 
-         for (RenderPropCameraShake shake : renderer.getProps(RenderPropCameraShake.class, mc.thePlayer)) {
+         for (RenderPropCameraShake shake : renderer.getProps(RenderPropCameraShake.class, mc.player)) {
             if (shake.factor > 0.0F) {
-               double vel = SHClientUtils.getMotion(mc.thePlayer).length();
+               double vel = SHClientUtils.getMotion(mc.player).length();
                float f = (float)(shake.factor * Math.pow(vel, shake.intensity));
-               RandFunc.INSTANCE.set(mc.thePlayer.ticksExisted);
+               RandFunc.INSTANCE.set(mc.player.tickCount);
                gl.rotate((1.0F - RandFunc.INSTANCE.next() * 2.0F) * f, 0.0, 0.0, 1.0);
                gl.rotate((1.0F - RandFunc.INSTANCE.next() * 2.0F) * f, 0.0, 1.0, 0.0);
                gl.rotate((1.0F - RandFunc.INSTANCE.next() * 2.0F) * f, 1.0, 0.0, 0.0);
@@ -35,8 +35,8 @@ public class CameraHandler {
          }
       }
 
-      float f = WallCrawling.getInvertTimer(mc.thePlayer);
-      float f1 = Vars.WEB_RAPPEL_TIMER.interpolate(mc.thePlayer, partialTicks);
+      float f = WallCrawling.getInvertTimer(mc.player);
+      float f1 = Vars.WEB_RAPPEL_TIMER.interpolate(mc.player, partialTicks);
       if (f != 0.0F) {
          gl.rotate(f * 180.0F, 0.0, 0.0, 1.0);
       }

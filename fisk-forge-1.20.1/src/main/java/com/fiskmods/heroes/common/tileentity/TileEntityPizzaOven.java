@@ -67,9 +67,9 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
                   CompoundTag nbt = new CompoundTag();
                   CompoundTag tag = new CompoundTag();
                   tag.putString("Name", entity.getName());
-                  tag.putString("Id", entity.getUniqueID().toString());
+                  tag.putString("Id", entity.getUUID().toString());
                   nbt.put("SkullOwner", tag);
-                  stack.setTagCompound(nbt);
+                  stack.setTag(nbt);
                   ((Player)entity).func_146097_a(stack, true, false);
                }
             }

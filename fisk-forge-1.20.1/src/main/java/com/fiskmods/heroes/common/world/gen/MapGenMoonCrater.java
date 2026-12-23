@@ -30,10 +30,10 @@ public class MapGenMoonCrater extends MapGenBase {
       double centerZ = chunkZ * 16 + 8;
       float f3 = 0.0F;
       float f4 = 0.0F;
-      Random rand = new Random(seed);
+      Random random = new Random(seed);
       if (arg1 <= 0) {
          int j1 = this.range * 16 - 16;
-         arg1 = j1 - rand.nextInt(j1 / 4);
+         arg1 = j1 - random.nextInt(j1 / 4);
       }
 
       boolean flag2 = false;
@@ -88,13 +88,13 @@ public class MapGenMoonCrater extends MapGenBase {
    }
 
    protected void func_151538_a(Level world, int cX, int cZ, int chunkX, int chunkZ, Block[] blocks) {
-      if (this.rand.nextInt(500) == 0) {
-         float size = 32.0F + this.rand.nextFloat() * 128.0F;
-         double x = cX * 16 + this.rand.nextInt(16);
-         double z = cZ * 16 + this.rand.nextInt(16);
-         double y = 100 - this.rand.nextInt((int)(size / 6.0F));
+      if (this.random.nextInt(500) == 0) {
+         float size = 32.0F + this.random.nextFloat() * 128.0F;
+         double x = cX * 16 + this.random.nextInt(16);
+         double z = cZ * 16 + this.random.nextInt(16);
+         double y = 100 - this.random.nextInt((int)(size / 6.0F));
          int k1 = 1;
-         this.generate(this.rand.nextLong(), chunkX, chunkZ, blocks, x, y, z, size, 0.0F, 0.0F, -1, -1, 0.125 + this.rand.nextDouble() / 4.0);
+         this.generate(this.random.nextLong(), chunkX, chunkZ, blocks, x, y, z, size, 0.0F, 0.0F, -1, -1, 0.125 + this.random.nextDouble() / 4.0);
       }
    }
 }

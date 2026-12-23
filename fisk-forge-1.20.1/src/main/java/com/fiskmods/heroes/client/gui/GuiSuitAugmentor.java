@@ -39,7 +39,7 @@ public class GuiSuitAugmentor extends GuiContainer {
    private int prevSuit;
    private final GuiSuitAugmentor.AugmentButton[] buttons = new GuiSuitAugmentor.AugmentButton[6];
 
-   public GuiSuitAugmentor(InventoryPlayer inventory, Level world, int x, int y, int z) {
+   public GuiSuitAugmentor(Inventory inventory, Level world, int x, int y, int z) {
       super(new ContainerSuitAugmentor(inventory, world, x, y, z));
       this.container = (ContainerSuitAugmentor)this.inventorySlots;
       this.ySize = 215;
@@ -103,7 +103,7 @@ public class GuiSuitAugmentor extends GuiContainer {
          && (hero = HeroTracker.getHeroFromArmor(suit)) != null) {
          for (int i = 0; i < hero.getAugmentSet().size(); i++) {
             GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-            if (b.selected && !b.upgrading && upgrade != null && upgrade.getMetadata() == b.level && b.level < b.entry.max) {
+            if (b.selected && !b.upgrading && upgrade != null && upgrade.getDamageValue() == b.level && b.level < b.entry.max) {
                b.allocating = true;
             }
          }
@@ -205,7 +205,7 @@ public class GuiSuitAugmentor extends GuiContainer {
 
             for (int i = 0; i < length; i++) {
                GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-               if (b.selected && upgrade.getMetadata() == b.level && b.entry != null && b.level < b.entry.max) {
+               if (b.selected && upgrade.getDamageValue() == b.level && b.entry != null && b.level < b.entry.max) {
                   selected = i;
                   GL11.glColor4f(0.8F, 0.9F, 1.0F, 1.0F);
                   break;
@@ -214,7 +214,7 @@ public class GuiSuitAugmentor extends GuiContainer {
 
             for (int i = 0; i < length; i++) {
                GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-               if (selected < 0 && upgrade.getMetadata() == b.level && b.entry != null && b.level < b.entry.max || i == selected) {
+               if (selected < 0 && upgrade.getDamageValue() == b.level && b.entry != null && b.level < b.entry.max || i == selected) {
                   this.drawTexturedModalRect(this.guiLeft + 16 + i * 21, this.guiTop + 89, 0, 215, 8, 16);
                   this.drawTexturedModalRect(this.guiLeft + 10 + i * 21, this.guiTop + 70, 176, 16, 20, 20);
                   max = Math.max(this.buttons.length - i - 1, max);
@@ -237,7 +237,7 @@ public class GuiSuitAugmentor extends GuiContainer {
             GuiSuitAugmentor.AugmentButton b = this.buttons[i];
             if (b.entry != null) {
                GL11.glPushMatrix();
-               b.draw(mouseX, mouseY, prevZ, upgrade != null && upgrade.getMetadata() == b.level && b.level < b.entry.max);
+               b.draw(mouseX, mouseY, prevZ, upgrade != null && upgrade.getDamageValue() == b.level && b.level < b.entry.max);
                GL11.glPopMatrix();
             }
          }
@@ -283,7 +283,7 @@ public class GuiSuitAugmentor extends GuiContainer {
             this.allocating = false;
             this.upgrading = true;
             this.animLevel = this.level;
-            SHNetworkManager.wrapper.sendToServer(new MessageSuitUpgrade(GuiSuitAugmentor.this.mc.thePlayer, this.index));
+            SHNetworkManager.wrapper.sendToServer(new MessageSuitUpgrade(GuiSuitAugmentor.this.mc.player, this.index));
             GuiSuitAugmentor.this.mc
                .getSoundHandler()
                .playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation(SHSounds.BLOCK_SUITAUGMENTOR_WHOOSH.toString()), 1.0F));

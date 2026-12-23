@@ -27,23 +27,23 @@ public class RenderGrappleRope extends Render {
       if (cable.isAlive()) {
          float f9 = player.getSwingProgress(partialTicks);
          float f10 = Mth.sin(Mth.sqrt(f9) * (float) Math.PI);
-         Vec3 vec3 = Vec3.createVectorHelper(-0.35, -0.1, 0.35);
+         Vec3 vec3 = Vec3.create(-0.35, -0.1, 0.35);
          vec3.xRot(-SHRenderHelper.interpolate(player.xRot, player.xRotO) * (float) Math.PI / 180.0F);
          vec3.yRot(-SHRenderHelper.interpolate(player.yRot, player.yRotO) * (float) Math.PI / 180.0F);
          vec3.yRot(f10 * 0.5F);
          double entityPosX = SHRenderHelper.interpolate(entity.posX, entity.xo);
          double entityPosY = SHRenderHelper.interpolate(entity.posY, entity.yo)
             + entity.height / 2.0F
-            - (entity == Minecraft.getMinecraft().thePlayer ? 1.62F : 0.0F);
+            - (entity == Minecraft.getInstance().player ? 1.62F : 0.0F);
          double entityPosZ = SHRenderHelper.interpolate(entity.posZ, entity.zo);
          double playerPosX = SHRenderHelper.interpolate(player.posX, player.xo) + vec3.x;
          double playerPosY = SHRenderHelper.interpolate(player.posY, player.yo) + vec3.y;
          double playerPosZ = SHRenderHelper.interpolate(player.posZ, player.zo) + vec3.z;
-         if (this.renderManager.options.thirdPersonView > 0 || player != Minecraft.getMinecraft().thePlayer) {
+         if (this.renderManager.options.thirdPersonView > 0 || player != Minecraft.getInstance().player) {
             float renderYawOffset = SHRenderHelper.interpolate(player.renderYawOffset, player.prevRenderYawOffset) * (float) Math.PI / 180.0F;
             double side = 0.3;
             double forward = 0.3;
-            double yOffset = (player == Minecraft.getMinecraft().thePlayer ? 0.0 : player.getEyeHeight()) - 0.3;
+            double yOffset = (player == Minecraft.getInstance().player ? 0.0 : player.getEyeHeight()) - 0.3;
             double d = Mth.sin(renderYawOffset);
             double d1 = Mth.cos(renderYawOffset);
             playerPosX = SHRenderHelper.interpolate(player.posX, player.xo) - d1 * side - d * forward;
@@ -51,8 +51,8 @@ public class RenderGrappleRope extends Render {
             playerPosZ = SHRenderHelper.interpolate(player.posZ, player.zo) - d * side + d1 * forward;
          }
 
-         Vec3 src = Vec3.createVectorHelper(entityPosX, entityPosY, entityPosZ);
-         Vec3 dst = Vec3.createVectorHelper(playerPosX, playerPosY, playerPosZ);
+         Vec3 src = Vec3.create(entityPosX, entityPosY, entityPosZ);
+         Vec3 dst = Vec3.create(playerPosX, playerPosY, playerPosZ);
          double width = 0.020833334F;
          double length = src.distanceTo(dst);
          byte segments = 24;

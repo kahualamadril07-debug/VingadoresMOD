@@ -13,11 +13,11 @@ public class EntitySHSparkFX extends EntityFX {
       this.motionY = motionY + (float)(Math.random() * 2.0 - 1.0) * 0.05F;
       this.motionZ = motionZ + (float)(Math.random() * 2.0 - 1.0) * 0.05F;
       this.particleRed = 1.0F;
-      this.particleGreen = 0.1F + this.rand.nextFloat() * 0.5F;
+      this.particleGreen = 0.1F + this.random.nextFloat() * 0.5F;
       this.particleBlue = 0.0F;
-      this.setParticleTextureIndex(this.rand.nextInt(3));
+      this.setParticleTextureIndex(this.random.nextInt(3));
       this.refreshDimensions(0.02F, 0.02F);
-      this.particleScale = this.particleScale * (this.rand.nextFloat() * 0.5F + 1.0F);
+      this.particleScale = this.particleScale * (this.random.nextFloat() * 0.5F + 1.0F);
    }
 
    public int getBrightnessForRender(float partialTicks) {

@@ -37,8 +37,8 @@ public class EntitySlimeArrow extends EntityTrickArrow {
    @Override
    protected void spawnTrailingParticles() {
       float f = 0.1F;
-      if (this.rand.nextFloat()
-         < Mth.sqrt_double(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ)
+      if (this.random.nextFloat()
+         < Mth.sqrt(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ)
          )
        {
          this.level
@@ -47,9 +47,9 @@ public class EntitySlimeArrow extends EntityTrickArrow {
                this.posX,
                this.posY,
                this.posZ,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f
             );
       }
    }
@@ -57,14 +57,14 @@ public class EntitySlimeArrow extends EntityTrickArrow {
    @Override
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       super.handlePostDamageEffects(entityHit);
-      if (this.rand.nextFloat() < 0.75) {
+      if (this.random.nextFloat() < 0.75) {
          entityHit.addPotionEffect(new MobEffectInstance(MobEffect.moveSlowdown.id, 60, 0));
       }
    }
 
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
-      float velocity = Mth.sqrt_double(
+      float velocity = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       boolean flag = true;
@@ -90,12 +90,12 @@ public class EntitySlimeArrow extends EntityTrickArrow {
                this.level
                   .spawnParticle(
                      this.getParticleName(),
-                     mop.hitVec.x + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.y + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     mop.hitVec.z + (this.rand.nextDouble() * 2.0 - 1.0) * f1,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2,
-                     (this.rand.nextDouble() * 2.0 - 1.0) * f2
+                     mop.hitVec.x + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.y + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     mop.hitVec.z + (this.random.nextDouble() * 2.0 - 1.0) * f1,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2,
+                     (this.random.nextDouble() * 2.0 - 1.0) * f2
                   );
             }
          }

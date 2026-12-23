@@ -64,7 +64,7 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }, () -> {
          this.loading = false;
          this.shouldUpdateFilteredPacks = true;
-      }, e -> Minecraft.getMinecraft().displayGuiScreen(new GuiMarketplaceError(this.parent, e)));
+      }, e -> Minecraft.getInstance().displayGuiScreen(new GuiMarketplaceError(this.parent, e)));
    }
 
    public void init() {
@@ -270,15 +270,15 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
 
    public void installFile() {
       if (this.marketplace.isInstalled(this.selectedPack.domain)) {
-         this.marketplace.uninstall(this.mc.thePlayer, this.selectedPack.domain);
+         this.marketplace.uninstall(this.mc.player, this.selectedPack.domain);
       } else {
-         this.marketplace.install(this.mc.thePlayer, this.selectedPack);
+         this.marketplace.install(this.mc.player, this.selectedPack);
       }
    }
 
    public void updateFile() {
       if (this.marketplace.isInstalled(this.selectedPack.domain)) {
-         this.marketplace.update(this.mc.thePlayer, this.selectedPack);
+         this.marketplace.update(this.mc.player, this.selectedPack);
       }
    }
 

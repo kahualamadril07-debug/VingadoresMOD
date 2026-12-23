@@ -117,7 +117,7 @@ public class RenderStickyWeb extends RenderWebProjectile {
 
             if (!isFirstPerson && render instanceof RendererLivingEntity) {
                GL11.glScalef(-1.0F, 1.0F, -1.0F);
-               SHReflection.rotateCorpse((RendererLivingEntity)render, web.hitEntity, web.hitEntity.ticksExisted + partialTicks, 0.0F, partialTicks);
+               SHReflection.rotateCorpse((RendererLivingEntity)render, web.hitEntity, web.hitEntity.tickCount + partialTicks, 0.0F, partialTicks);
                GL11.glScalef(-1.0F, 1.0F, -1.0F);
             }
 

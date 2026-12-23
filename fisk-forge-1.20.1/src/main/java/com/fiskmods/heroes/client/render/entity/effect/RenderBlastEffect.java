@@ -59,7 +59,7 @@ public class RenderBlastEffect extends Render {
          HeroIteration iter = HeroTracker.iter(caster);
          boolean isClientPlayer = anchor == caster && FiskHeroes.proxy.isClientPlayer(anchor);
          boolean isFirstPerson = isClientPlayer && this.renderManager.options.thirdPersonView == 0;
-         float time = entity.ticksExisted + partialTicks;
+         float time = entity.tickCount + partialTicks;
          float alpha = (float)Math.sin(Math.PI * time / this.maxTicks);
          float scale = isFirstPerson ? 1.0F : Vars.SCALE.interpolate(caster);
          double srcX = SHRenderHelper.interpolate(anchor.posX, anchor.lastTickPosX);
@@ -102,8 +102,8 @@ public class RenderBlastEffect extends Render {
 
          GL11.glPushMatrix();
          GL11.glTranslated(x - dstX, y - dstY, z - dstZ);
-         Vec3 src = Vec3.createVectorHelper(srcX, srcY, srcZ);
-         Vec3 dst = Vec3.createVectorHelper(dstX, dstY, dstZ);
+         Vec3 src = Vec3.create(srcX, srcY, srcZ);
+         Vec3 dst = Vec3.create(dstX, dstY, dstZ);
          double range = src.distanceTo(dst);
          scale /= 16.0F;
 

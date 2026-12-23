@@ -14,13 +14,13 @@ public class EntitySHMysterioSmokeFX extends EntitySHTexturedFX {
       this.motionX = this.motionX * 0.01 + motionX;
       this.motionY = this.motionY * 0.01 + motionY;
       this.motionZ = this.motionZ * 0.01 + motionZ;
-      this.particleScale = this.baseScale = 8.0F + this.rand.nextFloat() * 3.0F;
-      this.particleMaxAge = (int)(18.0F / (this.rand.nextFloat() * 0.2F + 0.8F)) + 4;
+      this.particleScale = this.baseScale = 8.0F + this.random.nextFloat() * 3.0F;
+      this.particleMaxAge = (int)(18.0F / (this.random.nextFloat() * 0.2F + 0.8F)) + 4;
       this.noClip = false;
       this.xo = x;
       this.yo = y;
       this.zo = z;
-      this.particleRed = this.particleRed - this.rand.nextFloat() * 0.1F;
+      this.particleRed = this.particleRed - this.random.nextFloat() * 0.1F;
       this.particleBlue = this.particleGreen = this.particleRed;
    }
 

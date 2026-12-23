@@ -47,7 +47,7 @@ public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTracked
    }
 
    public void tick() {
-      this.ticksExisted++;
+      this.tickCount++;
    }
 
    public boolean isInvisibleToPlayer(Player player) {

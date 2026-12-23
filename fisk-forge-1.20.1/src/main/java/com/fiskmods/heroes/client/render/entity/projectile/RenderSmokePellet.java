@@ -20,7 +20,7 @@ public class RenderSmokePellet extends Render {
    public void render(EntitySmokePellet entity, double x, double y, double z, float f, float partialTicks) {
       GL11.glPushMatrix();
       GL11.glTranslatef((float)x, (float)y + entity.height / 2.0F, (float)z);
-      float f1 = entity.ticksExisted + partialTicks;
+      float f1 = entity.tickCount + partialTicks;
       GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
       GL11.glRotatef(SHRenderHelper.interpolate(entity.yRot, entity.yRotO), 0.0F, 1.0F, 0.0F);
       GL11.glRotatef(SHRenderHelper.interpolate(entity.xRot, entity.xRotO) - f1 * 20.0F, 0.0F, 0.0F, 1.0F);

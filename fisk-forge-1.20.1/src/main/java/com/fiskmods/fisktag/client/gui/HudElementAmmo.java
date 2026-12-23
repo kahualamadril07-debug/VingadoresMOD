@@ -45,7 +45,7 @@ public class HudElementAmmo extends HudElement {
          return true;
       }
 
-      if (!FTHelper.isPlaying(this.mc.thePlayer)) {
+      if (!FTHelper.isPlaying(this.mc.player)) {
          return true;
       }
 
@@ -55,7 +55,7 @@ public class HudElementAmmo extends HudElement {
          }
 
          String s = EnumChatFormatting.ITALIC + I18n.format("gui.ingame.reload", new Object[]{this.reloadKey});
-         float t = this.mc.thePlayer.ticksExisted + FiskHeroes.proxy.getRenderTick();
+         float t = this.mc.player.tickCount + FiskHeroes.proxy.getRenderTick();
          int a = Math.max(Math.round(255.0F * this.reloadPrompt * Math.min(0.7F + Mth.sin(t / 5.0F * (float) Math.PI / 2.0F) * 0.3F, 1.0F)), 4)
             << 24;
          int x = width / 2;
@@ -65,13 +65,13 @@ public class HudElementAmmo extends HudElement {
          this.finishAlpha();
       }
 
-      ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      ItemStack stack = this.mc.player.getMainHandItem();
       FiskTagWeapon weapon;
       if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null) {
          int a1 = 100;
          int padY = 4;
          float lean = 3.5F;
-         float time = this.mc.thePlayer.ticksExisted + partialTicks;
+         float time = this.mc.player.tickCount + partialTicks;
          Tessellator tessellator = Tessellator.instance;
          boolean usesAmmo = weapon.usesAmmo();
          int ammo = IReloadableWeapon.getAmmo(stack);
@@ -102,9 +102,9 @@ public class HudElementAmmo extends HudElement {
          float cy = y + 4;
          float cs = 2.0F - Math.min(max / 20.0F, 1.5F);
          float ch = h - 8;
-         int c1 = ScoreTeam.optional(this.mc.thePlayer).map(FTTeam::getAmmoColor).orElseGet(() -> {
+         int c1 = ScoreTeam.optional(this.mc.player).map(FTTeam::getAmmoColor).orElseGet(() -> {
             WeaponRenderer renderer = WeaponRenderer.get(weapon);
-            return renderer != null ? renderer.getBeamColor(this.mc.thePlayer) : -1;
+            return renderer != null ? renderer.getBeamColor(this.mc.player) : -1;
          });
          int c2 = SHRenderHelper.getHalfShadowColor(c1);
          float cw;
@@ -233,7 +233,7 @@ public class HudElementAmmo extends HudElement {
             }
          }
 
-         float timer = Vars.RELOAD_TIMER.interpolate(this.mc.thePlayer);
+         float timer = Vars.RELOAD_TIMER.interpolate(this.mc.player);
          if (timer > 0.0F && timer < 1.0F) {
             int corners = 6;
             int curr = Mth.floor(timer * corners);
@@ -284,14 +284,14 @@ public class HudElementAmmo extends HudElement {
       if (!this.mc.isGamePaused()) {
          this.prevShootTimer = this.shootTimer;
          this.prevReloadTimer = this.reloadTimer;
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          boolean flag = false;
          FiskTagWeapon weapon;
          if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null && weapon.usesAmmo()) {
-            if (Vars.RELOAD_TIMER.get(this.mc.thePlayer) <= 0.0F && IReloadableWeapon.getAmmo(stack) <= 0) {
-               HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
+            if (Vars.RELOAD_TIMER.get(this.mc.player) <= 0.0F && IReloadableWeapon.getAmmo(stack) <= 0) {
+               HeroIteration iter = HeroTracker.iter(this.mc.player);
                KeyMapping key;
-               if (iter != null && (key = iter.hero.getKey(this.mc.thePlayer, "GUN_RELOAD")) != null) {
+               if (iter != null && (key = iter.hero.getKey(this.mc.player, "GUN_RELOAD")) != null) {
                   this.reloadKey = HudElementKeybinds.getButtonName(key.getKeyCode());
                   this.reloadPrompt = Math.min(this.reloadPrompt + 0.1F, 1.0F);
                   flag = true;

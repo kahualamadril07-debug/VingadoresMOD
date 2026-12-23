@@ -88,7 +88,7 @@ public class ParticleEmitter {
          if (s != null && s.startsWith("minecraft:")) {
             String s1 = s.substring(10);
             this.isRGB = PATTERN.matcher(s1).matches();
-            this.constructor = (w, x, y, z, mx, my, mz) -> Minecraft.getMinecraft().renderGlobal.doSpawnParticle(s1, x, y, z, mx, my, mz);
+            this.constructor = (w, x, y, z, mx, my, mz) -> Minecraft.getInstance().renderGlobal.doSpawnParticle(s1, x, y, z, mx, my, mz);
          } else {
             SHParticleType type = SHParticleType.valueOf(s);
             double dist = maxDist;

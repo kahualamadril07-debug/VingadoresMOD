@@ -73,8 +73,8 @@ public class StructureLocator extends Thread {
          }
       }
 
-      Vec3 vec = Vec3.createVectorHelper(x, 0.0, z);
-      Comparator<ChunkCoordIntPair> c = Comparator.comparingDouble(t -> Vec3.createVectorHelper(t.chunkXPos, 0.0, t.chunkZPos).distanceTo(vec));
+      Vec3 vec = Vec3.create(x, 0.0, z);
+      Comparator<ChunkCoordIntPair> c = Comparator.comparingDouble(t -> Vec3.create(t.chunkXPos, 0.0, t.chunkZPos).distanceTo(vec));
 
       for (StructureType type : StructureType.values()) {
          this.getStructures(world, type).sort(c);

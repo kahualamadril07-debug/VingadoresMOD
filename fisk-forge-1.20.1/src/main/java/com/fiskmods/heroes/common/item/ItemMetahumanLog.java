@@ -24,7 +24,7 @@ public class ItemMetahumanLog extends Item implements MessageItemTrigger.IItemDa
 
    @Override
    public void receive(Player sender, ItemStack stack, ByteBuf buf) {
-      stack.setTagCompound(ByteBufUtils.readTag(buf));
+      stack.setTag(ByteBufUtils.readTag(buf));
    }
 
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
@@ -33,8 +33,8 @@ public class ItemMetahumanLog extends Item implements MessageItemTrigger.IItemDa
    }
 
    public static Book getBook(ItemStack stack) {
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Book", 8)) {
-         String key = stack.getTagCompound().getString("Book");
+      if (stack.hasTag() && stack.getTag().contains("Book", 8)) {
+         String key = stack.getTag().getString("Book");
 
          for (Entry<String, BookContainer> e : BookHandler.INSTANCE.books.entrySet()) {
             if (e.getKey().equals(key)) {

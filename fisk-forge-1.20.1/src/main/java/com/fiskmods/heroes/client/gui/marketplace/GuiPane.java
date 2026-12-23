@@ -5,7 +5,7 @@ import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 
 public abstract class GuiPane<T extends GuiScreen> extends Gui {
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    protected final T parent;
    public final int width;
    protected int contentOffset;

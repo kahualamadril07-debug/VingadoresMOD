@@ -37,7 +37,7 @@ public enum ShapeFormatWireframe implements IShapeFormat {
 
             for (int j = 0; j < aint.length; j++) {
                int k = aint[j] * 3;
-               Vec3 curr = Vec3.createVectorHelper(
+               Vec3 curr = Vec3.create(
                   FiskMath.lerp(Mth.sin(i * f) * f1, entry.data[k], mult) * scale,
                   FiskMath.lerp(Mth.cos(i * f) * f1, entry.data[k + 1], mult) * scale,
                   entry.data[k + 2] * mult * scale

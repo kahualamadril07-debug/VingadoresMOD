@@ -179,7 +179,7 @@ public class EntityIronMan
 
          if (owner != null && Vars.FLYING.get(this) && Vars.SUIT_OPEN.get(this)) {
             double d = 1.0
-               - Mth.clamp_double(2.0 - this.distanceTo(owner.posX, owner.boundingBox.minY, owner.posZ) * 0.75, 0.0, 1.0);
+               - Mth.clamp(2.0 - this.distanceTo(owner.posX, owner.boundingBox.minY, owner.posZ) * 0.75, 0.0, 1.0);
             this.motionY *= d;
          }
 
@@ -248,7 +248,7 @@ public class EntityIronMan
    }
 
    public AABB getBoundingBox() {
-      if (this.ticksExisted > 10 && Vars.SUIT_OPEN.get(this)) {
+      if (this.tickCount > 10 && Vars.SUIT_OPEN.get(this)) {
          AABB aabb = this.boundingBox.copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
          aabb.maxY = aabb.minY;
          return aabb;
@@ -258,13 +258,13 @@ public class EntityIronMan
    }
 
    public void applyEntityCollision(Entity entity) {
-      if (this.ticksExisted > 10 && (!Vars.SUIT_OPEN.get(this) || entity != this.getOwner())) {
+      if (this.tickCount > 10 && (!Vars.SUIT_OPEN.get(this) || entity != this.getOwner())) {
          super.applyEntityCollision(entity);
       }
    }
 
    protected void collideWithEntity(Entity entity) {
-      if (this.ticksExisted > 10 && (!Vars.SUIT_OPEN.get(this) || entity != this.getOwner())) {
+      if (this.tickCount > 10 && (!Vars.SUIT_OPEN.get(this) || entity != this.getOwner())) {
          super.collideWithEntity(entity);
       }
    }
@@ -291,15 +291,15 @@ public class EntityIronMan
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(16, "");
+      this.entityData.addObject(16, "");
    }
 
    public String func_152113_b() {
-      return this.dataWatcher.getWatchableObjectString(16);
+      return this.entityData.getWatchableObjectString(16);
    }
 
    public void setOwner(String owner) {
-      this.dataWatcher.updateObject(16, owner);
+      this.entityData.updateObject(16, owner);
    }
 
    public void readAdditionalSaveData(CompoundTag nbt) {
@@ -358,7 +358,7 @@ public class EntityIronMan
       double d0 = target.posX - this.posX;
       double d1 = target.boundingBox.minY + target.height * 0.75F - (this.posY + this.getEyeHeight() - 0.1);
       double d2 = target.posZ - this.posZ;
-      double d3 = Mth.sqrt_double(d0 * d0 + d2 * d2);
+      double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
       if (d3 >= 1.0E-7) {
          float f2 = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
          float f3 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));

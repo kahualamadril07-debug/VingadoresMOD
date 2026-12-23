@@ -29,7 +29,7 @@ public enum RenderItemSmall implements IItemRenderer {
       t -> GL11.glTranslatef(0.5F, t == ItemRenderType.EQUIPPED ? 0.5F : 0.75F, 0.5F)
    );
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final RenderItem renderItem = RenderItem.getInstance();
    private final float scale;
    private final float[] offsets;
@@ -55,7 +55,7 @@ public enum RenderItemSmall implements IItemRenderer {
       LivingEntity entity = (LivingEntity)data[1];
       this.preRender.accept(type);
       if (stack.getItem().requiresMultipleRenderPasses()) {
-         int passes = stack.getItem().getRenderPasses(stack.getMetadata());
+         int passes = stack.getItem().getRenderPasses(stack.getDamageValue());
 
          for (int pass = 0; pass < passes; pass++) {
             SHRenderHelper.applyColorFromItemStack(stack, pass);

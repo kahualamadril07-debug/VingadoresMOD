@@ -17,23 +17,23 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.ReportedException;
 
 public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
-   public final Player thePlayer;
+   public final Player player;
    public final ItemStack containerItem;
    public final int itemSlot;
    protected ItemStack[] stacks = new ItemStack[this.getSizeInventory()];
    InventoryItemFactory<T> factory;
 
    protected InventoryItem(Player player, ItemStack stack, int slot) {
-      this.thePlayer = player;
+      this.player = player;
       this.containerItem = stack;
       this.itemSlot = slot;
       stack = this.getContainerItem();
       if (stack != null) {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
-         this.readFromNBT(stack.getTagCompound());
+         this.readFromNBT(stack.getTag());
       }
    }
 
@@ -45,19 +45,19 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
       this(player, null, slot);
    }
 
-   public AbstractContainerMenu createContainer(InventoryPlayer inventory) {
+   public AbstractContainerMenu createContainer(Inventory inventory) {
       return new ContainerItem<>(inventory, this, -33, i -> new int[]{44 + i * 18, 20});
    }
 
    @SideOnly(Side.CLIENT)
-   public abstract GuiContainer createGui(InventoryPlayer var1);
+   public abstract GuiContainer createGui(Inventory var1);
 
    public InventoryItemFactory<T> getFactory() {
       return this.factory;
    }
 
    public ItemStack getContainerItem() {
-      return this.containerItem == null ? FiskServerUtils.getStackInSlot(this.thePlayer, this.itemSlot) : this.containerItem;
+      return this.containerItem == null ? FiskServerUtils.getStackInSlot(this.player, this.itemSlot) : this.containerItem;
    }
 
    public ItemStack getFirstItemStack() {
@@ -116,7 +116,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
             CrashReport crash = CrashReport.makeCrashReport(throwable, "Adding item to quiver");
             CrashReportCategory category = crash.makeCategory("Item being added");
             category.addCrashSection("Item ID", Item.getIdFromItem(stack.getItem()));
-            category.addCrashSection("Item data", stack.getMetadata());
+            category.addCrashSection("Item data", stack.getDamageValue());
             category.addCrashSectionCallable("Item name", () -> stack.getHoverName());
             throw new ReportedException(crash);
          }
@@ -160,9 +160,9 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
          }
 
          if (this.stacks[slot] == null) {
-            this.stacks[slot] = new ItemStack(item, 0, stack.getMetadata());
-            if (stack.hasTagCompound()) {
-               this.stacks[slot].setTagCompound((CompoundTag)stack.getTagCompound().copy());
+            this.stacks[slot] = new ItemStack(item, 0, stack.getDamageValue());
+            if (stack.hasTag()) {
+               this.stacks[slot].setTag((CompoundTag)stack.getTag().copy());
             }
          }
 
@@ -192,7 +192,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
             && this.stacks[i].isStackable()
             && this.stacks[i].stackSize < this.stacks[i].getMaxStackSize()
             && this.stacks[i].stackSize < this.getInventoryStackLimit()
-            && (!this.stacks[i].getHasSubtypes() || this.stacks[i].getMetadata() == stack.getMetadata())
+            && (!this.stacks[i].getHasSubtypes() || this.stacks[i].getDamageValue() == stack.getDamageValue())
             && ItemStack.areItemStackTagsEqual(this.stacks[i], stack)) {
             return i;
          }
@@ -205,7 +205,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
       ListTag slots = nbt.getList("Slots", 10);
 
       for (int i = 0; i < Math.min(slots.size(), this.getSizeInventory()); i++) {
-         CompoundTag tag = slots.getCompoundTagAt(i);
+         CompoundTag tag = slots.getCompound(i);
          this.stacks[tag.getByte("Slot")] = ItemStack.loadItemStackFromNBT(tag);
       }
    }
@@ -264,8 +264,8 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
 
    public void markDirty() {
       ItemStack stack = this.getContainerItem();
-      if (stack != null && !this.thePlayer.level.isClientSide) {
-         this.save(stack.getTagCompound());
+      if (stack != null && !this.player.level.isClientSide) {
+         this.save(stack.getTag());
       }
    }
 

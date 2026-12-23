@@ -28,7 +28,7 @@ public class MessageTentacle {
          this.id = i & 1073741823;
          this.anchorSide = buf.readByte();
          if ((i >>> 31 & 1) == 1) {
-            this.anchorPoint = Vec3.createVectorHelper(buf.readFloat(), buf.readFloat(), buf.readFloat());
+            this.anchorPoint = Vec3.create(buf.readFloat(), buf.readFloat(), buf.readFloat());
          }
       }
 

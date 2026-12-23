@@ -45,14 +45,14 @@ public class RenderCreetleJar extends TileEntitySpecialRenderer {
          RenderManager.instance.renderEntityWithPosYaw(creetle, 0.0, 0.0, 0.0, yaw, partialTicks);
          GL11.glPopMatrix();
          if (Minecraft.isGuiEnabled() && tile.getCustomName() != null) {
-            MovingObjectPosition mop = Minecraft.getMinecraft().objectMouseOver;
+            MovingObjectPosition mop = Minecraft.getInstance().objectMouseOver;
             Render render = RenderManager.instance.getEntityRenderObject(creetle);
             if (render instanceof RendererLivingEntity
                && mop != null
                && mop.blockX == tile.x
                && mop.blockY == tile.y
                && mop.blockZ == tile.z) {
-               double dist = creetle.distanceToSqr(Minecraft.getMinecraft().thePlayer);
+               double dist = creetle.distanceToSqr(Minecraft.getInstance().player);
                float f = 0.02666667F;
                SHReflection.renderNametag((RendererLivingEntity)render, creetle, 0.0, 0.4, 0.0, tile.getCustomName(), f, dist);
             }

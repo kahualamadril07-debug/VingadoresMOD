@@ -23,34 +23,34 @@ public enum VillagerPizzaChef implements IVillageTradeHandler {
    VillagerPizzaChef() {
    }
 
-   public void manipulateTradesForVillager(Villager villager, MerchantRecipeList recipeList, Random rand) {
+   public void manipulateTradesForVillager(Villager villager, MerchantRecipeList recipeList, Random random) {
       VillagerRegistry.addEmeraldBuyRecipe(
-         villager, recipeList, rand, Item.getItemFromBlock(Blocks.brick_block), SHReflection.adjustProbability(villager, 0.5F), 2, 5
+         villager, recipeList, random, Item.getItemFromBlock(Blocks.brick_block), SHReflection.adjustProbability(villager, 0.5F), 2, 5
       );
-      VillagerRegistry.addEmeraldBuyRecipe(villager, recipeList, rand, ModItems.tomato, SHReflection.adjustProbability(villager, 0.8F), 18, 25);
-      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, rand, ModItems.tomato, SHReflection.adjustProbability(villager, 0.8F), 1, 3);
-      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, rand, ModItems.tomatoSauce, SHReflection.adjustProbability(villager, 0.3F), 1, 3);
-      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, rand, ModItems.pizzaDough, SHReflection.adjustProbability(villager, 0.4F), 1, 3);
+      VillagerRegistry.addEmeraldBuyRecipe(villager, recipeList, random, ModItems.tomato, SHReflection.adjustProbability(villager, 0.8F), 18, 25);
+      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, random, ModItems.tomato, SHReflection.adjustProbability(villager, 0.8F), 1, 3);
+      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, random, ModItems.tomatoSauce, SHReflection.adjustProbability(villager, 0.3F), 1, 3);
+      VillagerRegistry.addEmeraldSellRecipe(villager, recipeList, random, ModItems.pizzaDough, SHReflection.adjustProbability(villager, 0.4F), 1, 3);
       VillagerRegistry.addEmeraldSellRecipe(
-         villager, recipeList, rand, Item.getItemFromBlock(ModBlocks.pizzaOven), SHReflection.adjustProbability(villager, 0.3F), 1, 1
+         villager, recipeList, random, Item.getItemFromBlock(ModBlocks.pizzaOven), SHReflection.adjustProbability(villager, 0.3F), 1, 1
       );
 
-      for (int i = rand.nextInt(3); i >= 0; i--) {
-         this.addPizzaTrade(villager, recipeList, rand, rand.nextInt(4));
+      for (int i = random.nextInt(3); i >= 0; i--) {
+         this.addPizzaTrade(villager, recipeList, random, random.nextInt(4));
       }
 
-      if (rand.nextInt(200) == 0) {
+      if (random.nextInt(200) == 0) {
          ItemStack book = new ItemStack(Items.written_book);
-         book.setTagCompound(
+         book.setTag(
             SaveHelper.fromJson("{pages:[\"I'm being held against my will!\",\"At nightfall, burn the village.\"],title:\"Don't tell anyone\",author:Guiseppe}")
          );
          recipeList.add(new MerchantRecipe(new ItemStack(Items.writable_book), book));
       }
    }
 
-   public void addPizzaTrade(Villager villager, MerchantRecipeList recipeList, Random rand, int toppings) {
-      ItemStack out = ItemPizza.set(new ItemStack(ModBlocks.pizza), Pizza.generate(rand, toppings));
-      if (rand.nextInt(3) == 0) {
+   public void addPizzaTrade(Villager villager, MerchantRecipeList recipeList, Random random, int toppings) {
+      ItemStack out = ItemPizza.set(new ItemStack(ModBlocks.pizza), Pizza.generate(random, toppings));
+      if (random.nextInt(3) == 0) {
          String[] astring = new String[]{
             "di Venezia",
             "di Roma",
@@ -80,10 +80,10 @@ public enum VillagerPizzaChef implements IVillageTradeHandler {
             "degli Uomini",
             "degli Uccelli"
          };
-         out.setStackDisplayName("Pizza " + astring[rand.nextInt(astring.length)]);
+         out.setStackDisplayName("Pizza " + astring[random.nextInt(astring.length)]);
       }
 
-      int price = 4 + rand.nextInt(2 + toppings);
+      int price = 4 + random.nextInt(2 + toppings);
       recipeList.add(new MerchantRecipe(new ItemStack(ModItems.pizzaBottom), new ItemStack(Items.emerald, price), out));
    }
 }

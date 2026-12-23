@@ -44,7 +44,7 @@ public class RenderWebProjectile extends Render {
       float grapple = SHRenderHelper.interpolate(entity.grappleTimer, entity.prevGrappleTimer);
       float in = FiskMath.lerp(8.0F, -1.5F, grapple) / 16.0F;
       float w = FiskMath.lerp(2.0F, this.webSize, grapple) / 32.0F;
-      float alpha = 1.0F - (entity.ticksExisted + partialTicks - 20.0F) / (entity.getLifespan() - 20);
+      float alpha = 1.0F - (entity.tickCount + partialTicks - 20.0F) / (entity.getLifespan() - 20);
       Entity shooter = entity.getShooter();
       HeroIteration iter = HeroTracker.iter(shooter);
       TexturePair texture = HeroRenderProp.get(

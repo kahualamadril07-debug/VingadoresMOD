@@ -26,14 +26,14 @@ public class HudElementSpeedBars extends HudElement {
 
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      if (type == ElementType.HOTBAR && Vars.SPEEDING.get(this.mc.thePlayer)) {
-         HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
-         if (iter != null && iter.hero.getModifiers().contains(Modifier.SUPER_SPEED) && Vars.SPEED.get(this.mc.thePlayer) > 0) {
-            List<SpeedsterHelper.SpeedBar> list = SpeedsterHelper.getSpeedSettingList(this.mc.thePlayer);
+      if (type == ElementType.HOTBAR && Vars.SPEEDING.get(this.mc.player)) {
+         HeroIteration iter = HeroTracker.iter(this.mc.player);
+         if (iter != null && iter.hero.getModifiers().contains(Modifier.SUPER_SPEED) && Vars.SPEED.get(this.mc.player) > 0) {
+            List<SpeedsterHelper.SpeedBar> list = SpeedsterHelper.getSpeedSettingList(this.mc.player);
             Map<SpeedsterHelper.SpeedBar, Integer> map = new LinkedHashMap<>();
 
             for (SpeedsterHelper.SpeedBar bar : SpeedsterHelper.SpeedBar.values()) {
-               map.put(bar, SpeedsterHelper.getMaxSpeedSetting(this.mc.thePlayer, bar));
+               map.put(bar, SpeedsterHelper.getMaxSpeedSetting(this.mc.player, bar));
             }
 
             int cap = 10;
@@ -64,8 +64,8 @@ public class HudElementSpeedBars extends HudElement {
                      this.drawBar(
                         x1 - (SHClientConfig.hudAlign.left ? -column * 4 - 1 : (column + 1) * 4),
                         HudElementPowerIcons.yPos + 1 - (SHClientConfig.hudAlign.top ? 0 : (rows + 1) * 4),
-                        e.getKey().getColor(this.mc.thePlayer),
-                        index < Vars.SPEED.get(this.mc.thePlayer)
+                        e.getKey().getColor(this.mc.player),
+                        index < Vars.SPEED.get(this.mc.player)
                      );
                      index++;
                      if (++column >= cap && i < bars) {
@@ -79,7 +79,7 @@ public class HudElementSpeedBars extends HudElement {
                }
             }
 
-            String s = String.valueOf(Vars.SPEED.get(this.mc.thePlayer));
+            String s = String.valueOf(Vars.SPEED.get(this.mc.player));
             this.drawString(
                this.mc.font,
                s,
@@ -97,15 +97,15 @@ public class HudElementSpeedBars extends HudElement {
          }
 
          HudElementPowerIcons.yPos = HudElementPowerIcons.yPos - (SHClientConfig.hudAlign.top ? 0 : this.mc.font.FONT_HEIGHT);
-         int kmph = (int)Math.round(DataManager.getVelocity(this.mc.thePlayer));
-         float multiplier = kmph / SpeedsterHelper.getPlayerTopSpeed(this.mc.thePlayer);
+         int kmph = (int)Math.round(DataManager.getVelocity(this.mc.player));
+         float multiplier = kmph / SpeedsterHelper.getPlayerTopSpeed(this.mc.player);
          int barWidth = Math.min((int)(100.0F * multiplier), 100);
          String s = SHClientConfig.useMiles ? Math.round(kmph * 0.6213712F) + " mph" : kmph + " km/h";
          this.drawString(
             this.mc.font, s, SHClientConfig.hudAlign.left ? 4 : width - 4 - this.mc.font.getStringWidth(s), HudElementPowerIcons.yPos, -1
          );
          HudElementPowerIcons.yPos = HudElementPowerIcons.yPos + (SHClientConfig.hudAlign.top ? this.mc.font.FONT_HEIGHT + 3 : -3);
-         Vec3 color = SpeedsterHelper.getTrailLightning(this.mc.thePlayer).getVecColor(this.mc.thePlayer);
+         Vec3 color = SpeedsterHelper.getTrailLightning(this.mc.player).getVecColor(this.mc.player);
          float shadeFactor = 0.25F;
          GL11.glDisable(3553);
          SHRenderHelper.setGlColor(Vectors.multiply(color, shadeFactor));

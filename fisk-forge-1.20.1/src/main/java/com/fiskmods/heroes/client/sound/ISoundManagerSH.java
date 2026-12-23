@@ -7,6 +7,6 @@ public interface ISoundManagerSH {
    SoundSystem getSoundSystemSH();
 
    static ISoundManagerSH get() {
-      return (ISoundManagerSH)((ISoundHandlerSH)Minecraft.getMinecraft().getSoundHandler()).getSoundManagerSH();
+      return (ISoundManagerSH)((ISoundHandlerSH)Minecraft.getInstance().getSoundHandler()).getSoundManagerSH();
    }
 }

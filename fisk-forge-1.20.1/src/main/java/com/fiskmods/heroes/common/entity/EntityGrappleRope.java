@@ -37,7 +37,7 @@ public class EntityGrappleRope extends Entity {
    }
 
    public void tick() {
-      if (this.ticksExisted > 1) {
+      if (this.tickCount > 1) {
          this.discard();
       }
    }

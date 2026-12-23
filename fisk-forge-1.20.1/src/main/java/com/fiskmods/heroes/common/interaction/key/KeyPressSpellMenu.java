@@ -32,6 +32,6 @@ public class KeyPressSpellMenu extends KeyPressBase {
 
    @SideOnly(Side.CLIENT)
    private void openMenu(Player sender) {
-      Minecraft.getMinecraft().displayGuiScreen(new GuiSpellMenu(SpellSet.get(sender, HeroTracker.get(sender))));
+      Minecraft.getInstance().displayGuiScreen(new GuiSpellMenu(SpellSet.get(sender, HeroTracker.get(sender))));
    }
 }

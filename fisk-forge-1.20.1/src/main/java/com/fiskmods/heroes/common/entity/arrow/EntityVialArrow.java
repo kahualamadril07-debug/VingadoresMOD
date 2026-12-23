@@ -74,7 +74,7 @@ public class EntityVialArrow extends EntityTrickArrow {
                      (int)Math.round(this.posX),
                      (int)Math.round(this.posY),
                      (int)Math.round(this.posZ),
-                     potionDamage.getMetadata()
+                     potionDamage.getDamageValue()
                   );
             }
          }
@@ -82,8 +82,8 @@ public class EntityVialArrow extends EntityTrickArrow {
 
       ItemTrickArrow.setItem(this.getArrowItem(), null);
       this.setArrowId(0);
-      if (this.getArrowItem().hasTagCompound() && this.getArrowItem().getTagCompound().hasNoTags()) {
-         this.getArrowItem().setTagCompound(null);
+      if (this.getArrowItem().hasTag() && this.getArrowItem().getTag().hasNoTags()) {
+         this.getArrowItem().setTag(null);
       }
 
       super.onImpact(mop);

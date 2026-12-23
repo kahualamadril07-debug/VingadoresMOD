@@ -133,8 +133,8 @@ public class HeroRendererJS extends HeroRenderer {
             IChatComponent text2 = new ChatComponentText(this.caughtException.getLocalizedMessage());
             text1.getChatStyle().setColor(EnumChatFormatting.RED);
             text2.getChatStyle().setColor(EnumChatFormatting.RED);
-            this.mc.thePlayer.addChatComponentMessage(text1);
-            this.mc.thePlayer.addChatComponentMessage(text2);
+            this.mc.player.addChatComponentMessage(text1);
+            this.mc.player.addChatComponentMessage(text2);
             this.caughtException.printStackTrace();
             this.warnTimer = 0;
          }

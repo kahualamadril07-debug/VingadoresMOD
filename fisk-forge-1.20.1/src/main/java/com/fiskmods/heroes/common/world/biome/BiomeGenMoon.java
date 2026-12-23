@@ -31,20 +31,20 @@ public class BiomeGenMoon extends Biome {
       return new BiomeDecoratorEmpty();
    }
 
-   public void genTerrainBlocks(Level world, Random rand, Block[] blocks, byte[] metadata, int x, int z, double noise) {
+   public void genTerrainBlocks(Level world, Random random, Block[] blocks, byte[] metadata, int x, int z, double noise) {
       Block top = this.topBlock;
       Block filler = this.fillerBlock;
       boolean flag = true;
       byte meta = (byte)(this.topBlockMetadata & 0xFF);
       int layerRemaining = -1;
-      int maxLayers = (int)(noise / 3.0 + 3.0 + rand.nextDouble() * 2.0);
+      int maxLayers = (int)(noise / 3.0 + 3.0 + random.nextDouble() * 2.0);
       int chunkOffsetX = x & 15;
       int chunkOffsetZ = z & 15;
       int k1 = blocks.length / 256;
 
       for (int y = 255; y >= 0; y--) {
          int index = (chunkOffsetZ * 16 + chunkOffsetX) * k1 + y;
-         if (y <= rand.nextInt(5)) {
+         if (y <= random.nextInt(5)) {
             blocks[index] = Blocks.bedrock;
          } else {
             Block prev = blocks[index];

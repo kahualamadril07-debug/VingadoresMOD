@@ -16,7 +16,7 @@ public class GuiDisplayStand extends GuiContainer {
    private static final ResourceLocation TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/container/display_stand.png");
    private final TileEntityDisplayStand tileentity;
 
-   public GuiDisplayStand(InventoryPlayer inventoryPlayer, TileEntityDisplayStand tile) {
+   public GuiDisplayStand(Inventory inventoryPlayer, TileEntityDisplayStand tile) {
       super(new ContainerDisplayStand(inventoryPlayer, tile));
       this.tileentity = tile;
       this.ySize = 176;
@@ -38,7 +38,7 @@ public class GuiDisplayStand extends GuiContainer {
          30,
          this.guiLeft + 124 - mouseX,
          this.guiTop + 85 - 50 - mouseY,
-         this.mc.thePlayer
+         this.mc.player
       );
    }
 }

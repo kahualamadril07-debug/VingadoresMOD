@@ -162,11 +162,11 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public void startWatching(Player player) {
-      this.players.put(player.getUniqueID(), new ControlPoint.Entry(player));
+      this.players.put(player.getUUID(), new ControlPoint.Entry(player));
    }
 
    public void stopWatching(Player player) {
-      this.players.remove(player.getUniqueID());
+      this.players.remove(player.getUUID());
    }
 
    public void updatePlayers(int[] ids) {
@@ -210,11 +210,11 @@ public class ControlPoint implements IDispatchContext {
                   }
                }
 
-               ControlPoint.Entry e = this.players.get(player.getUniqueID());
+               ControlPoint.Entry e = this.players.get(player.getUUID());
                if (e != null) {
                   e.keepAlive();
                } else {
-                  this.players.put(player.getUniqueID(), e = new ControlPoint.Entry(player));
+                  this.players.put(player.getUUID(), e = new ControlPoint.Entry(player));
                   e.keepAlive();
                   FTNetworkManager.wrapper.sendTo(new MessageControlPoint.StartWatching(this.index, this.state), (ServerPlayer)player);
                }

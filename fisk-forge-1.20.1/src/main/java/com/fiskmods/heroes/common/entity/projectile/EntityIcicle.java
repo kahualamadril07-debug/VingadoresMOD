@@ -32,7 +32,7 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 200) {
+      if (this.tickCount > 200) {
          this.discard();
       }
    }
@@ -64,7 +64,7 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
          if (!this.level.isClientSide) {
             if (mop.typeOfHit == MovingObjectType.ENTITY) {
                this.level.setEntityState(this, (byte)17);
-               if (this.rand.nextBoolean()) {
+               if (this.random.nextBoolean()) {
                   mop.entityHit.hurtResistantTime = 0;
                }
 
@@ -79,12 +79,12 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
             this.handleHealthUpdate((byte)17);
          }
 
-         this.playSound(SHSounds.ENTITY_ICICLE_IMPACT.toString(), 1.0F, 0.9F + this.rand.nextFloat() * 0.1F);
+         this.playSound(SHSounds.ENTITY_ICICLE_IMPACT.toString(), 1.0F, 0.9F + this.random.nextFloat() * 0.1F);
       }
    }
 
    public void shatter() {
-      this.playSound(SHSounds.ENTITY_ICICLE_IMPACT.toString(), 1.0F, 0.9F + this.rand.nextFloat() * 0.1F);
+      this.playSound(SHSounds.ENTITY_ICICLE_IMPACT.toString(), 1.0F, 0.9F + this.random.nextFloat() * 0.1F);
       if (!this.level.isClientSide) {
          this.level.setEntityState(this, (byte)17);
          this.discard();

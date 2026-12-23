@@ -34,8 +34,8 @@ public class ArrowRendererTriple extends ArrowRenderer {
          } else {
             for (int l = 0; l < 3; l++) {
                GL11.glPushMatrix();
-               Random rand = new Random((l + 1) * 1000000000);
-               GL11.glTranslatef((rand.nextFloat() / 10.0F - 0.05F) * 0.5F, 0.0F, (rand.nextFloat() / 10.0F - 0.05F) * 0.5F);
+               Random random = new Random((l + 1) * 1000000000);
+               GL11.glTranslatef((random.nextFloat() / 10.0F - 0.05F) * 0.5F, 0.0F, (random.nextFloat() / 10.0F - 0.05F) * 0.5F);
                renderer.render(arrow, x, y, z, partialTicks, false);
                GL11.glPopMatrix();
             }

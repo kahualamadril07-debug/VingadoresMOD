@@ -85,7 +85,7 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
             ? ((LivingEntity)mop.entityHit).renderYawOffset
             : mop.entityHit.yRot;
          this.hitOffset = Vectors.yRot(
-            Vec3.createVectorHelper(mop.entityHit.posX, mop.entityHit.boundingBox.minY, mop.entityHit.posZ)
+            Vec3.create(mop.entityHit.posX, mop.entityHit.boundingBox.minY, mop.entityHit.posZ)
                .subtract(mop.hitVec),
             Math.toRadians(this.yawOffset)
          );

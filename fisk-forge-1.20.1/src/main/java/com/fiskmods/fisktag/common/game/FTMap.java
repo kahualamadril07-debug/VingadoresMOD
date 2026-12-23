@@ -53,7 +53,7 @@ public class FTMap {
          ListTag list = nbt.getList("Spawns", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            SpawnLocation spawn = new SpawnLocation(this, list.getCompoundTagAt(i));
+            SpawnLocation spawn = new SpawnLocation(this, list.getCompound(i));
             this.getSpawns(spawn.team).add(spawn);
          }
       }
@@ -62,7 +62,7 @@ public class FTMap {
          ListTag list = nbt.getList("Objectives", 10);
 
          for (int i = 0; i < list.size(); i++) {
-            this.objectives.add(new ObjectiveLocation(this, list.getCompoundTagAt(i)));
+            this.objectives.add(new ObjectiveLocation(this, list.getCompound(i)));
          }
       }
 
@@ -152,13 +152,13 @@ public class FTMap {
       return this.getSpawns(SpawnTeam.from(team));
    }
 
-   public SpawnLocation getRandomSpawn(SpawnTeam team, Random rand) {
+   public SpawnLocation getRandomSpawn(SpawnTeam team, Random random) {
       List<SpawnLocation> list = this.getSpawns(team);
-      return list.get(rand.nextInt(list.size()));
+      return list.get(random.nextInt(list.size()));
    }
 
-   public SpawnLocation getRandomSpawn(ScoreTeam team, Random rand) {
-      return this.getRandomSpawn(SpawnTeam.from(team), rand);
+   public SpawnLocation getRandomSpawn(ScoreTeam team, Random random) {
+      return this.getRandomSpawn(SpawnTeam.from(team), random);
    }
 
    public List<ObjectiveLocation> getObjectives() {

@@ -55,7 +55,7 @@ public class ModelPizza extends ModelBase {
             float maxU = array[i + 1];
             float minV = array[(i + 2) % array.length];
             float maxV = array[(i + 3) % array.length];
-            double d = Vec3.createVectorHelper(minU, 0.0, maxU).distanceTo(Vec3.createVectorHelper(minV, 0.0, maxV));
+            double d = Vec3.create(minU, 0.0, maxU).distanceTo(Vec3.create(minV, 0.0, maxV));
             float w1 = Math.min((float)d, 1.0F) * w;
             float wOffset = 0.0F;
             boolean cornerMinU = minU == 0.0F || minU == 1.0F;

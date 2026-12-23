@@ -42,9 +42,9 @@ public class EntityFireChargeArrow extends EntityTrickArrow {
                this.posX,
                this.posY,
                this.posZ,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               (this.rand.nextDouble() * 2.0 - 1.0) * f
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f,
+               (this.random.nextDouble() * 2.0 - 1.0) * f
             );
       }
    }
@@ -76,7 +76,7 @@ public class EntityFireChargeArrow extends EntityTrickArrow {
             && this.level.isEmptyBlock(x, y, z)
             && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
             if (!this.level.isClientSide) {
-               this.level.playSound(x + 0.5, y + 0.5, z + 0.5, "fire.ignite", 1.0F, this.rand.nextFloat() * 0.4F + 0.8F);
+               this.level.playSound(x + 0.5, y + 0.5, z + 0.5, "fire.ignite", 1.0F, this.random.nextFloat() * 0.4F + 0.8F);
                this.level.setBlock(x, y, z, Blocks.fire);
             }
 

@@ -75,7 +75,7 @@ public class Mocap {
 
       m.transform(p);
       m.pop();
-      Vec3 v = Vec3.createVectorHelper(p.x, p.y, p.z);
+      Vec3 v = Vec3.create(p.x, p.y, p.z);
       v.y = v.y - 1.41F * entity.height / 1.8F;
       if (!isClientPlayer && entity.isShiftKeyDown()) {
          v.y -= 2.0F * scale;

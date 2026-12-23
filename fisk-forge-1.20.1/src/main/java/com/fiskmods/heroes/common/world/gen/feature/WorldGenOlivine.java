@@ -28,20 +28,20 @@ public class WorldGenOlivine extends Feature {
       this.genMeta = meta;
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
-      float f = rand.nextFloat() * (float) Math.PI;
+   public boolean generate(Level world, Random random, int x, int y, int z) {
+      float f = random.nextFloat() * (float) Math.PI;
       double d0 = x + 8 + Mth.sin(f) * this.veinSize / 8.0F;
       double d1 = x + 8 - Mth.sin(f) * this.veinSize / 8.0F;
       double d2 = z + 8 + Mth.cos(f) * this.veinSize / 8.0F;
       double d3 = z + 8 - Mth.cos(f) * this.veinSize / 8.0F;
-      double d4 = y + rand.nextInt(3) - 2;
-      double d5 = y + rand.nextInt(3) - 2;
+      double d4 = y + random.nextInt(3) - 2;
+      double d5 = y + random.nextInt(3) - 2;
 
       for (int l = 0; l <= this.veinSize; l++) {
          double d6 = d0 + (d1 - d0) * l / this.veinSize;
          double d7 = d4 + (d5 - d4) * l / this.veinSize;
          double d8 = d2 + (d3 - d2) * l / this.veinSize;
-         double d9 = rand.nextDouble() * this.veinSize / 16.0;
+         double d9 = random.nextDouble() * this.veinSize / 16.0;
          double d10 = (Mth.sin(l * (float) Math.PI / this.veinSize) + 1.0F) * d9 + 1.0;
          double d11 = (Mth.sin(l * (float) Math.PI / this.veinSize) + 1.0F) * d9 + 1.0;
          int minX = Mth.floor(d6 - d10 / 2.0);
@@ -60,7 +60,7 @@ public class WorldGenOlivine extends Feature {
                      for (int z1 = minZ; z1 <= maxZ; z1++) {
                         double dz = (z1 + 0.5 - d8) / (d10 / 2.0);
                         if (dx * dx + dy * dy + dz * dz < 1.0
-                           && rand.nextFloat() * 25.0F < 1.0F
+                           && random.nextFloat() * 25.0F < 1.0F
                            && world.getBlockState(x1, y1, z1).isReplaceableOreGen(world, x1, y1, z1, this.terrainBlock)) {
                            world.setBlock(x1, y1, z1, this.genBlock, this.genMeta, 2);
                         }

@@ -16,7 +16,7 @@ public class WorldGenCrater extends Feature {
       this.blockToGenerate = block;
    }
 
-   public boolean generate(Level world, Random rand, int x, int y, int z) {
+   public boolean generate(Level world, Random random, int x, int y, int z) {
       x -= 8;
       z -= 8;
 
@@ -30,15 +30,15 @@ public class WorldGenCrater extends Feature {
 
       y -= 4;
       boolean[] aboolean = new boolean[2048];
-      int l = rand.nextInt(4) + 4;
+      int l = random.nextInt(4) + 4;
 
       for (int i1 = 0; i1 < l; i1++) {
-         double d0 = rand.nextDouble() * 6.0 + 3.0;
-         double d1 = rand.nextDouble() * 4.0 + 2.0;
-         double d2 = rand.nextDouble() * 6.0 + 3.0;
-         double d3 = rand.nextDouble() * (16.0 - d0 - 2.0) + 1.0 + d0 / 2.0;
-         double d4 = rand.nextDouble() * (8.0 - d1 - 4.0) + 2.0 + d1 / 2.0;
-         double d5 = rand.nextDouble() * (16.0 - d2 - 2.0) + 1.0 + d2 / 2.0;
+         double d0 = random.nextDouble() * 6.0 + 3.0;
+         double d1 = random.nextDouble() * 4.0 + 2.0;
+         double d2 = random.nextDouble() * 6.0 + 3.0;
+         double d3 = random.nextDouble() * (16.0 - d0 - 2.0) + 1.0 + d0 / 2.0;
+         double d4 = random.nextDouble() * (8.0 - d1 - 4.0) + 2.0 + d1 / 2.0;
+         double d5 = random.nextDouble() * (16.0 - d2 - 2.0) + 1.0 + d2 / 2.0;
 
          for (int k1 = 1; k1 < 15; k1++) {
             for (int l1 = 1; l1 < 15; l1++) {
@@ -121,7 +121,7 @@ public class WorldGenCrater extends Feature {
                            || j1 < 7 && aboolean[(var38 * 16 + j2) * 8 + j1 + 1]
                            || j1 > 0 && aboolean[(var38 * 16 + j2) * 8 + j1 - 1]
                      );
-                  if (flag && (j1 < 4 || rand.nextInt(2) != 0) && world.getBlockState(x + var38, y + j1, z + j2).defaultBlockState().isSolid()) {
+                  if (flag && (j1 < 4 || random.nextInt(2) != 0) && world.getBlockState(x + var38, y + j1, z + j2).defaultBlockState().isSolid()) {
                      world.setBlock(x + var38, y + j1, z + j2, Blocks.stone, 0, 2);
                   }
                }

@@ -15,14 +15,14 @@ public class ModelSphere extends ModelBase {
          float f = (float)i / equatorSegs;
 
          for (int j = 0; j < domeSegs; j++) {
-            Vec3 v = Vec3.createVectorHelper(0.0, radius, 0.0);
+            Vec3 v = Vec3.create(0.0, radius, 0.0);
             v.xRot((float)Math.toRadians((float)j / domeSegs * 180.0F));
             v.yRot((float)Math.toRadians(f * 360.0F));
             verts[i][j] = v;
          }
       }
 
-      Vec3 v0 = Vec3.createVectorHelper(0.0, -radius, 0.0);
+      Vec3 v0 = Vec3.create(0.0, -radius, 0.0);
 
       for (int i = 0; i < equatorSegs; i++) {
          float f0 = (float)i / equatorSegs;

@@ -21,7 +21,7 @@ public class ModifierEterniumWeakness extends Modifier {
 
    @Override
    public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
-      if (phase == Phase.END && enabled && !entity.level.isClientSide && entity.ticksExisted % 10 == 0) {
+      if (phase == Phase.END && enabled && !entity.level.isClientSide && entity.tickCount % 10 == 0) {
          boolean flag = false;
          if (entity instanceof Player) {
             Player player = (Player)entity;

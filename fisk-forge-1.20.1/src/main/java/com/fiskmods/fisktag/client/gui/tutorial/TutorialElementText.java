@@ -24,7 +24,7 @@ public class TutorialElementText extends TutorialElement {
    @Override
    public void render(Gui gui, int width, int height, float partialTicks) {
       float f = this.timer();
-      float t = MC.thePlayer.ticksExisted + partialTicks;
+      float t = MC.player.tickCount + partialTicks;
       float a = FiskMath.lerp(f, f * 0.9F + 0.1F * Mth.sin((float)(Math.PI * t / 10.0)), f);
       int x = width / 2;
       int y = height / 2 + 40;

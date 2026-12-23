@@ -98,7 +98,7 @@ public class NodeTree extends Gui implements FabricatorColors {
             }
          }
       } else {
-         Player player = Minecraft.getMinecraft().thePlayer;
+         Player player = Minecraft.getInstance().player;
          Map<String, Node> map = new HashMap<>();
          this.allNodes.clear();
 
@@ -408,7 +408,7 @@ public class NodeTree extends Gui implements FabricatorColors {
 
    public void drawTree(int mouseX, int mouseY, float z, float partialTicks, RenderItem itemRender, Minecraft mc, Font fontRenderer) {
       float f = GL11.glGetFloat(2849);
-      float ticks = mc.thePlayer.ticksExisted + partialTicks;
+      float ticks = mc.player.tickCount + partialTicks;
       float nav = 1.0F - FiskMath.curve(SHRenderHelper.interpolate(this.navTimer, this.prevNavTimer));
       float x = this.getX();
       float y = this.getY();

@@ -27,7 +27,7 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
    }
 
    public void tick() {
-      if (this.ticksExisted == 1) {
+      if (this.tickCount == 1) {
          SHMapData data = SHMapData.get(this.level);
          AABB aabb = this.boundingBox.expand(this.radius, this.radius, this.radius);
 
@@ -38,7 +38,7 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
          }
       }
 
-      if (this.ticksExisted > 30) {
+      if (this.tickCount > 30) {
          this.discard();
       }
    }

@@ -26,7 +26,7 @@ public class HudElementObjective extends HudElement implements FabricatorColors 
 
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      if (type == ElementType.ALL && this.currNode != null && this.lastTrigger != 0L && this.mc.thePlayer != null) {
+      if (type == ElementType.ALL && this.currNode != null && this.lastTrigger != 0L && this.mc.player != null) {
          double t = (Minecraft.getSystemTime() - this.lastTrigger) / 3000.0;
          if (t < 0.0 || t > 1.0) {
             this.lastTrigger = 0L;

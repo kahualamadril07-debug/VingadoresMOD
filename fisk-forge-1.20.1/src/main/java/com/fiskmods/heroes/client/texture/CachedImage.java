@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class CachedImage {
-   protected static Minecraft mc = Minecraft.getMinecraft();
+   protected static Minecraft mc = Minecraft.getInstance();
    protected static Map<String, CachedImage> cache = new HashMap<>();
    protected ResourceLocation location;
    protected int width;

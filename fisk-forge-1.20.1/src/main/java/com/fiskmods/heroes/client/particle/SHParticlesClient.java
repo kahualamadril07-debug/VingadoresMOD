@@ -12,7 +12,7 @@ public class SHParticlesClient {
    public static final int FX_LAYERS = 5;
    public static final int LAYER_SH = 4;
    @SideOnly(Side.CLIENT)
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
 
    public SHParticlesClient() {
    }
@@ -27,7 +27,7 @@ public class SHParticlesClient {
             particleSetting = 0;
          }
 
-         if (particleSetting == 1 && MC.theWorld.rand.nextInt(3) == 0) {
+         if (particleSetting == 1 && MC.theWorld.random.nextInt(3) == 0) {
             particleSetting = 2;
          }
 
@@ -65,7 +65,7 @@ public class SHParticlesClient {
    public static EntityFX spawnParticleClient(EntityFX particle, double maxDistance) {
       if (MC != null && MC.renderViewEntity != null && MC.effectRenderer != null && MC.theWorld != null && MC.theWorld.isClientSide) {
          int particleSetting = MC.gameSettings.particleSetting;
-         if (particleSetting == 1 && MC.theWorld.rand.nextInt(3) == 0) {
+         if (particleSetting == 1 && MC.theWorld.random.nextInt(3) == 0) {
             particleSetting = 2;
          }
 

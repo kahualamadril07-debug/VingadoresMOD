@@ -20,7 +20,7 @@ public class ModifierShield extends Modifier {
    public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          if (enabled && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
-            boolean flag = Minecraft.getMinecraft().gameSettings.keyBindUseItem.getIsKeyPressed();
+            boolean flag = Minecraft.getInstance().gameSettings.keyBindUseItem.getIsKeyPressed();
             if (!entry.get(PowerProperty.IS_TOGGLE)) {
                flag = hero.isKeyPressed(entity, "SHIELD");
                Vars.SHIELD.set(entity, flag).sync();

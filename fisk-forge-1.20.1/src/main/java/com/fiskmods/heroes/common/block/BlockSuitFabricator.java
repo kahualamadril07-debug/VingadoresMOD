@@ -173,8 +173,8 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
       }
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
-      return isFront(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, rand, fortune);
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
+      return isFront(metadata) ? Item.getItemById(0) : super.getCloneItemStack(metadata, random, fortune);
    }
 
    public void dropResources(Level world, int x, int y, int z, int metadata, float dropChance, int fortune) {

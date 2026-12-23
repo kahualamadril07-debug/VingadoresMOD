@@ -24,7 +24,7 @@ public class TileEntityPizzaBox extends TileEntityPizza {
                this.z + 0.5,
                SHSounds.BLOCK_PIZZABOX_OPEN.toString(),
                0.5F,
-               this.level.rand.nextFloat() * 0.1F + 0.9F
+               this.level.random.nextFloat() * 0.1F + 0.9F
             );
       }
 
@@ -43,7 +43,7 @@ public class TileEntityPizzaBox extends TileEntityPizza {
                   this.z + 0.5,
                   SHSounds.BLOCK_PIZZABOX_CLOSE.toString(),
                   0.5F,
-                  this.level.rand.nextFloat() * 0.1F + 0.9F
+                  this.level.random.nextFloat() * 0.1F + 0.9F
                );
          }
       }

@@ -12,7 +12,7 @@ public class TutorialElementShoot extends TutorialElementKeybind {
 
    @Override
    public boolean shouldTrigger(TutorialHandler handler) {
-      ItemStack stack = MC.thePlayer.getMainHandItem();
+      ItemStack stack = MC.player.getMainHandItem();
       return stack != null && ItemFTWeapon.get(stack) != null;
    }
 }

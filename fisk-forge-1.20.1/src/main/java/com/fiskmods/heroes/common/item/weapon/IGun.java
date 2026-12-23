@@ -36,8 +36,8 @@ public interface IGun extends IReloadableWeapon {
    }
 
    static Bullet getBulletType(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().contains("AmmoType", 99)
-         ? new Bullet(stack.getTagCompound().getShort("AmmoType") & 65535)
+      return stack.hasTag() && stack.getTag().contains("AmmoType", 99)
+         ? new Bullet(stack.getTag().getShort("AmmoType") & 65535)
          : null;
    }
 
@@ -46,15 +46,15 @@ public interface IGun extends IReloadableWeapon {
    }
 
    static ItemStack setBulletType(ItemStack stack, Bullet type) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       if (type == null) {
-         stack.getTagCompound().removeTag("AmmoType");
+         stack.getTag().remove("AmmoType");
          return stack;
       } else {
-         stack.getTagCompound().putShort("AmmoType", (short)type.hash);
+         stack.getTag().putShort("AmmoType", (short)type.hash);
          return stack;
       }
    }

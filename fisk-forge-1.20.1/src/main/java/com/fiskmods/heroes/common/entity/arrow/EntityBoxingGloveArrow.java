@@ -50,7 +50,7 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
       if (this.getArrowId() > 0) {
          int k = 2;
          if (k > 0) {
-            float velocity = Mth.sqrt_double(
+            float velocity = Mth.sqrt(
                this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
             );
             if (velocity > 0.0F) {
@@ -67,7 +67,7 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
          super.onImpactEntity(mop);
       } else {
          if (mop.entityHit != null) {
-            this.shootingEntity = this.getShooter();
+            this.owner = this.getShooter();
             float dmg = this.calculateDamage(mop.entityHit);
             if (dmg > 0.0F) {
                if (this.isBurningInternal() && this.canTargetEntity(mop.entityHit)) {
@@ -77,12 +77,12 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
                if (mop.entityHit.hurt(this.getDamageSource(mop.entityHit), dmg)) {
                   if (mop.entityHit instanceof LivingEntity) {
                      this.handlePostDamageEffects((LivingEntity)mop.entityHit);
-                     if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
-                        ((ServerPlayer)this.shootingEntity).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
+                     if (this.owner instanceof ServerPlayer && mop.entityHit != this.owner && mop.entityHit instanceof Player) {
+                        ((ServerPlayer)this.owner).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
                      }
                   }
 
-                  this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
+                  this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
                }
             }
          }

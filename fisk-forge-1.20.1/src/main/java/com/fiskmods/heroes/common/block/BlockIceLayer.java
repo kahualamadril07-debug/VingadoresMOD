@@ -69,7 +69,7 @@ public class BlockIceLayer extends Block implements EntityBlock {
       return side == 1 || super.skipRendering(world, x, y, z, side);
    }
 
-   public int quantityDropped(Random rand) {
+   public int quantityDropped(Random random) {
       return 0;
    }
 

@@ -14,8 +14,8 @@ public class SpodermenObject extends LivingLevelObject {
    public boolean unmasked;
    public boolean gunPointed;
 
-   public SpodermenObject(float x, float y, Random rand) {
-      super(x, y, 20, BatfishPlayer.Skin.SPODERMEN.height, rand);
+   public SpodermenObject(float x, float y, Random random) {
+      super(x, y, 20, BatfishPlayer.Skin.SPODERMEN.height, random);
    }
 
    @Override
@@ -27,7 +27,7 @@ public class SpodermenObject extends LivingLevelObject {
          y,
          scale,
          this.unmasked ? BatfishGraphics.robo_spodermen : BatfishPlayer.Skin.SPODERMEN.getResource(),
-         this.walkDelta > 0.01 ? 2 + (int)this.walkAmount % 2 : this.ticksExisted / 8 % 2,
+         this.walkDelta > 0.01 ? 2 + (int)this.walkAmount % 2 : this.tickCount / 8 % 2,
          this.gunPointed ? 1 : 0,
          20,
          20

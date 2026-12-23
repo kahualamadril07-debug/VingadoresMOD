@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class MCDisplayScreen implements IDisplayScreen {
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    protected DynamicTexture canvasTexture;
    protected ResourceLocation canvasLocation;
 

@@ -13,7 +13,7 @@ public class ItemUnstableQM extends BlockItem {
       this.setHasSubtypes(true);
    }
 
-   public int getMetadata(int damage) {
+   public int getDamageValue(int damage) {
       return damage;
    }
 

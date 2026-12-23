@@ -78,7 +78,7 @@ public class BulletPropellant extends BulletComponentRegistry.BulletComponent<Bu
    public void setupMuzzleFlash(IIcon[] icons) {
       icons[0] = Blocks.fire.getFireIcon(0);
       icons[1] = Blocks.fire.getFireIcon(1);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+      Minecraft.getInstance().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
    }
 
    @Override

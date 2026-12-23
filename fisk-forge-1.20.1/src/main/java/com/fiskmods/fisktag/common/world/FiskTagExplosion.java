@@ -51,7 +51,7 @@ public class FiskTagExplosion {
       int minZ = Mth.floor(z - size - 1.0);
       int maxZ = Mth.floor(z + size + 1.0);
       List<Entity> list = world.getEntities(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
-      Vec3 vec3 = Vec3.createVectorHelper(x, y, z);
+      Vec3 vec3 = Vec3.create(x, y, z);
 
       for (Entity entity : list) {
          double dist = entity.distanceTo(x, y, z) / size;
@@ -59,7 +59,7 @@ public class FiskTagExplosion {
             double dx = entity.posX - x;
             double dy = entity.posY + entity.getEyeHeight() - y;
             double dz = entity.posZ - z;
-            double d = Mth.sqrt_double(dx * dx + dy * dy + dz * dz);
+            double d = Mth.sqrt(dx * dx + dy * dy + dz * dz);
             if (d != 0.0) {
                int samples = Mth.clamp(Math.round(entity.width * entity.width * entity.height * 100.0F), 1, 200);
                int result = 0;
@@ -67,16 +67,16 @@ public class FiskTagExplosion {
 
                for (int i = 0; i < samples; i++) {
                   Vec3 src = vec3;
-                  Vec3 dst = Vec3.createVectorHelper(
-                     entity.boundingBox.minX + entity.width * world.rand.nextFloat(),
-                     entity.boundingBox.minY + entity.height * world.rand.nextFloat(),
-                     entity.boundingBox.minZ + entity.width * world.rand.nextFloat()
+                  Vec3 dst = Vec3.create(
+                     entity.boundingBox.minX + entity.width * world.random.nextFloat(),
+                     entity.boundingBox.minY + entity.height * world.random.nextFloat(),
+                     entity.boundingBox.minZ + entity.width * world.random.nextFloat()
                   );
                   if (samples > 10) {
                      src = src.addVector(
-                        (world.rand.nextFloat() * 2.0F - 1.0F) * f,
-                        (world.rand.nextFloat() * 2.0F - 1.0F) * f,
-                        (world.rand.nextFloat() * 2.0F - 1.0F) * f
+                        (world.random.nextFloat() * 2.0F - 1.0F) * f,
+                        (world.random.nextFloat() * 2.0F - 1.0F) * f,
+                        (world.random.nextFloat() * 2.0F - 1.0F) * f
                      );
                   }
 
@@ -101,7 +101,7 @@ public class FiskTagExplosion {
                   entity.motionY += dy * d2;
                   entity.motionZ += dz * d2;
                   if (entity instanceof Player) {
-                     map.put(entity, Vec3.createVectorHelper(dx * d1, dy * d1, dz * d1));
+                     map.put(entity, Vec3.create(dx * d1, dy * d1, dz * d1));
                   }
                }
             }
@@ -109,11 +109,11 @@ public class FiskTagExplosion {
       }
 
       world.playSound(
-         x, y, z, FiskTagSounds.EXPLODE.toString(), 4.0F, (1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F
+         x, y, z, FiskTagSounds.EXPLODE.toString(), 4.0F, (1.0F + (world.random.nextFloat() - world.random.nextFloat()) * 0.2F) * 0.7F
       );
       float range = 256.0F;
 
-      for (Player player : world.playerEntities) {
+      for (Player player : world.players()) {
          if (player.distanceToSqr(x, y, z) < range * range) {
             ByteBuf buf = Unpooled.buffer();
             Vec3 m = map.get(player);

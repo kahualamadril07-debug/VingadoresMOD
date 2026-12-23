@@ -13,7 +13,7 @@ public class GuiScreenReloading extends GuiScreen {
    private boolean locked = true;
 
    public GuiScreenReloading() {
-      this.prevGui = this.nextGui = Minecraft.getMinecraft().currentScreen;
+      this.prevGui = this.nextGui = Minecraft.getInstance().currentScreen;
    }
 
    public boolean isLocked() {

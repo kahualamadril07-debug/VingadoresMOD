@@ -130,7 +130,7 @@ public class ASMHooks {
       Player entityplayer = null;
       double d = -1.0;
 
-      for (Object obj : entity.level.playerEntities) {
+      for (Object obj : entity.level.players()) {
          Player player = (Player)obj;
          if (!player.getAbilities.invulnerable && player.isAlive()) {
             double d1 = player.distanceToSqr(x, y, z);
@@ -531,8 +531,8 @@ public class ASMHooks {
                d10 = 0.0;
             }
 
-            entity.distanceWalkedModified = (float)(entity.distanceWalkedModified + Mth.sqrt_double(d12 * d12 + d11 * d11) * 0.6);
-            entity.distanceWalkedOnStepModified = (float)(entity.distanceWalkedOnStepModified + Mth.sqrt_double(d12 * d12 + d10 * d10 + d11 * d11) * 0.6);
+            entity.distanceWalkedModified = (float)(entity.distanceWalkedModified + Mth.sqrt(d12 * d12 + d11 * d11) * 0.6);
+            entity.distanceWalkedOnStepModified = (float)(entity.distanceWalkedOnStepModified + Mth.sqrt(d12 * d12 + d10 * d10 + d11 * d11) * 0.6);
             if (entity.distanceWalkedOnStepModified > nextStepDistance && block.defaultBlockState() != Material.air) {
                nextStepDistance = (int)entity.distanceWalkedOnStepModified + 1;
             }
@@ -611,19 +611,19 @@ public class ASMHooks {
          if (p != null) {
             stack.setItem(ModItems.heroArmor[p.getValue()]);
             nbt.putShort("id", (short)Item.getIdFromItem(stack.getItem()));
-            if (!stack.hasTagCompound()) {
-               stack.setTagCompound(new CompoundTag());
+            if (!stack.hasTag()) {
+               stack.setTag(new CompoundTag());
             }
 
-            if (!stack.getTagCompound().contains("HeroType", 8)) {
-               stack.getTagCompound().putString("HeroType", p.getKey());
+            if (!stack.getTag().contains("HeroType", 8)) {
+               stack.getTag().putString("HeroType", p.getKey());
             }
          }
-      } else if (stack.getItem() instanceof ItemHeroArmor && stack.hasTagCompound() && stack.getTagCompound().contains("HeroType", 8)) {
-         String s = stack.getTagCompound().getString("HeroType");
+      } else if (stack.getItem() instanceof ItemHeroArmor && stack.hasTag() && stack.getTag().contains("HeroType", 8)) {
+         String s = stack.getTag().getString("HeroType");
          String s1 = Hero.REGISTRY.getRemap(s);
          if (!s.equals(s1) && !StringUtil.isNullOrEmpty(s1)) {
-            stack.getTagCompound().putString("HeroType", s1);
+            stack.getTag().putString("HeroType", s1);
          }
       }
    }
@@ -683,7 +683,7 @@ public class ASMHooks {
       MinecraftForge.EVENT_BUS.post(new EntityRemovedEvent(world, entity));
    }
 
-   public static ItemStack getMainHandItem(ItemStack result, InventoryPlayer inventory) {
+   public static ItemStack getMainHandItem(ItemStack result, Inventory inventory) {
       return result;
    }
 

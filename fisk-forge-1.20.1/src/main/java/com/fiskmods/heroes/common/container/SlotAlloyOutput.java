@@ -30,9 +30,9 @@ public class SlotAlloyOutput extends Slot {
       return super.decrStackSize(amount);
    }
 
-   public void onPickupFromSlot(Player thePlayer, ItemStack stack) {
+   public void onPickupFromSlot(Player player, ItemStack stack) {
       this.onCrafting(stack);
-      super.onPickupFromSlot(thePlayer, stack);
+      super.onPickupFromSlot(player, stack);
    }
 
    protected void onCrafting(ItemStack stack, int amount) {

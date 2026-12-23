@@ -12,7 +12,7 @@ public class ArrowTypeGrapple<T extends EntityTrickArrow> extends ArrowType<T> {
    }
 
    @Override
-   public void onShoot(LivingEntity shooter, IBlockSource source, T entity, ItemStack bow, ItemStack arrow, float f) {
+   public void onShoot(LivingEntity shooter, BlockSource source, T entity, ItemStack bow, ItemStack arrow, float f) {
       super.onShoot(shooter, source, entity, bow, arrow, f);
       if (entity instanceof EntityVineArrow && arrow.hasCustomHoverName() && arrow.getHoverName().equals("Snake Arrow")) {
          ((EntityVineArrow)entity).setIsSnake(true);
@@ -20,7 +20,7 @@ public class ArrowTypeGrapple<T extends EntityTrickArrow> extends ArrowType<T> {
    }
 
    @Override
-   public boolean canDispense(IBlockSource blockSource, ItemStack stack) {
+   public boolean canDispense(BlockSource blockSource, ItemStack stack) {
       return false;
    }
 }

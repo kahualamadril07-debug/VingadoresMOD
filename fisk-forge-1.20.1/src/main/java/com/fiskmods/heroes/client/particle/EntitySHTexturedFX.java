@@ -30,7 +30,7 @@ public abstract class EntitySHTexturedFX extends EntityFX {
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float rx, float rz, float ryz, float rxy, float rxz) {
-      Entity entity = Minecraft.getMinecraft().renderViewEntity;
+      Entity entity = Minecraft.getInstance().renderViewEntity;
       EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
       EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
       EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
@@ -45,7 +45,7 @@ public abstract class EntitySHTexturedFX extends EntityFX {
       GL11.glAlphaFunc(516, 0.003921569F);
       RenderHelper.disableStandardItemLighting();
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-      Minecraft.getMinecraft().getTextureManager().bindTexture(this.getTexture());
+      Minecraft.getInstance().getTextureManager().bindTexture(this.getTexture());
       tessellator.startDrawingQuads();
       tessellator.setBrightness(this.getBrightnessForRender(partialTicks));
       tessellator.setColorRGBA_F(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha);

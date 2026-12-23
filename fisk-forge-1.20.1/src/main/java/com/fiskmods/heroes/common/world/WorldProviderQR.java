@@ -32,7 +32,7 @@ public class WorldProviderQR extends WorldProvider {
 
    @SideOnly(Side.CLIENT)
    public Vec3 getFogColor(float f, float f1) {
-      return Vec3.createVectorHelper(0.2, 0.5, 0.3);
+      return Vec3.create(0.2, 0.5, 0.3);
    }
 
    public double getMovementFactor() {
@@ -63,7 +63,7 @@ public class WorldProviderQR extends WorldProvider {
 
    @SideOnly(Side.CLIENT)
    public Vec3 getSkyColor(Entity cameraEntity, float partialTicks) {
-      return Vec3.createVectorHelper(0.2, 0.25, 0.2);
+      return Vec3.create(0.2, 0.25, 0.2);
    }
 
    public boolean canCoordinateBeSpawn(int x, int z) {

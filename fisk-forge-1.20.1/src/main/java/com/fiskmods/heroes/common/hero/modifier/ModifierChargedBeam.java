@@ -72,7 +72,7 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
       Vec3 look = entity.getLookAngle();
 
       for (Entity target : targets) {
-         if (entity.ticksExisted % 6 == 0) {
+         if (entity.tickCount % 6 == 0) {
             target.hurtResistantTime = 0;
          }
 

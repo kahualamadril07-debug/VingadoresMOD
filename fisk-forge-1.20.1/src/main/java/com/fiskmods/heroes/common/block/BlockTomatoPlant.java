@@ -47,16 +47,16 @@ public class BlockTomatoPlant extends BlockCropsSH {
    }
 
    @Override
-   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random rand) {
-      return isBottom(metadata) && super.canGrow(world, x, y, z, metadata, rand);
+   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random random) {
+      return isBottom(metadata) && super.canGrow(world, x, y, z, metadata, random);
    }
 
    @Override
-   public void grow(Level world, int x, int y, int z, int metadata, Random rand) {
-      this.growTo(world, x, y, z, this.getStage(metadata) + 1, rand);
+   public void grow(Level world, int x, int y, int z, int metadata, Random random) {
+      this.growTo(world, x, y, z, this.getStage(metadata) + 1, random);
    }
 
-   protected void growTo(Level world, int x, int y, int z, int stage, Random rand) {
+   protected void growTo(Level world, int x, int y, int z, int stage, Random random) {
       if (stage > 7) {
          stage = 7;
       }
@@ -78,23 +78,23 @@ public class BlockTomatoPlant extends BlockCropsSH {
       return this.getStage(world.getBlockMetadata(x, y, z)) < 7;
    }
 
-   public boolean shouldFertilize(Level world, Random rand, int x, int y, int z) {
+   public boolean shouldFertilize(Level world, Random random, int x, int y, int z) {
       return true;
    }
 
-   public void fertilize(Level world, Random rand, int x, int y, int z) {
+   public void fertilize(Level world, Random random, int x, int y, int z) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (isBottom(metadata)) {
          int stage = this.getStage(metadata);
          if (stage < 2) {
             stage = 2;
          } else {
-            stage = Math.min(stage + Mth.getRandomIntegerInRange(world.rand, 1, 3), 7);
+            stage = Math.min(stage + Mth.getRandomIntegerInRange(world.random, 1, 3), 7);
          }
 
-         this.grow(world, x, y, z, stage, rand);
+         this.grow(world, x, y, z, stage, random);
       } else if (world.getBlockState(x, y - 1, z) == this) {
-         this.fertilize(world, rand, x, y - 1, z);
+         this.fertilize(world, random, x, y - 1, z);
       }
    }
 
@@ -144,7 +144,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
          : world.getBlockState(x, y - 1, z) == this;
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return this.getStage(metadata) >= 7 ? this.getCrop() : this.getSeed();
    }
 
@@ -169,10 +169,10 @@ public class BlockTomatoPlant extends BlockCropsSH {
       if (this.getStage(metadata) < 7) {
          ret.add(new ItemStack(this.getSeed()));
       } else {
-         int count = 1 + world.rand.nextInt(3);
+         int count = 1 + world.random.nextInt(3);
 
          for (int i = 0; i < count; i++) {
-            ret.add(new ItemStack(world.rand.nextInt(20) == 0 ? ModItems.rottenTomato : this.getCrop()));
+            ret.add(new ItemStack(world.random.nextInt(20) == 0 ? ModItems.rottenTomato : this.getCrop()));
          }
       }
 

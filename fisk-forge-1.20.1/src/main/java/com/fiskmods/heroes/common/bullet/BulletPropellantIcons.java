@@ -26,7 +26,7 @@ public class BulletPropellantIcons extends BulletPropellant {
    public void setupMuzzleFlash(IIcon[] icons) {
       icons[0] = this.flashIcons[0];
       icons[1] = this.flashIcons[1];
-      Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationItemsTexture);
+      Minecraft.getInstance().getTextureManager().bindTexture(TextureMap.locationItemsTexture);
    }
 
    @SideOnly(Side.CLIENT)

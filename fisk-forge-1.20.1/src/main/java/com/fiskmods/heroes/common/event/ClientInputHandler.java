@@ -51,7 +51,7 @@ import com.fiskmods.heroes.client.compat.input.Mouse;
 public enum ClientInputHandler {
    INSTANCE;
 
-   private Minecraft mc = Minecraft.getMinecraft();
+   private Minecraft mc = Minecraft.getInstance();
    public static boolean blockKeyPresses;
    private Hero currentHero;
    private long systemTime;
@@ -79,7 +79,7 @@ public enum ClientInputHandler {
          for (int i = 0; i < SHKeyBinds.KEY_MAPPINGS.length; i++) {
             if (SHKeyBinds.KEY_MAPPINGS[i].getIsKeyPressed() && !this.pressed[i]) {
                this.pressed[i] = true;
-               InteractionType.KEY_PRESS.interact(this.mc.thePlayer, false);
+               InteractionType.KEY_PRESS.interact(this.mc.player, false);
                break;
             }
          }
@@ -89,17 +89,17 @@ public enum ClientInputHandler {
    @SubscribeEvent
    public void onMouse(MouseEvent event) {
       if (this.mc.currentScreen == null) {
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          IntConsumer c = null;
          if (stack != null && stack.getItem() instanceof IScrollAction) {
             IScrollAction scrollAction = (IScrollAction)stack.getItem();
-            if (scrollAction.hasScrollAction(this.mc.thePlayer, stack)) {
-               c = ix -> scrollAction.onScroll(this.mc.thePlayer, stack, ix);
+            if (scrollAction.hasScrollAction(this.mc.player, stack)) {
+               c = ix -> scrollAction.onScroll(this.mc.player, stack, ix);
             }
          }
 
          if (this.currentHero != null && c == null) {
-            c = this.currentHero.onScrollWheel(this.mc.thePlayer);
+            c = this.currentHero.onScrollWheel(this.mc.player);
          }
 
          if (c == null) {
@@ -166,7 +166,7 @@ public enum ClientInputHandler {
    @SubscribeEvent
    public void onPlayerTick(PlayerTickEvent event) {
       Player player = event.player;
-      if (event.phase != Phase.START && player.level.isClientSide && player == this.mc.thePlayer) {
+      if (event.phase != Phase.START && player.level.isClientSide && player == this.mc.player) {
          HeroIteration iter = HeroTracker.iter(player);
          ItemStack stack = player.getMainHandItem();
          if (iter == null || !iter.hero.getFuncBoolean(player, "canAim", false)) {
@@ -216,33 +216,33 @@ public enum ClientInputHandler {
             for (int i = 0; i < SHKeyBinds.KEY_MAPPINGS.length; i++) {
                if (!SHKeyBinds.KEY_MAPPINGS[i].getIsKeyPressed()) {
                   if (this.timePressed[i] > 0) {
-                     InteractionType.KEY_RELEASE.interact(this.mc.thePlayer, this.timePressed[i], i, false);
+                     InteractionType.KEY_RELEASE.interact(this.mc.player, this.timePressed[i], i, false);
                   }
 
                   this.timePressed[i] = 0;
                   this.pressed[i] = false;
                } else if (++this.timePressed[i] == 10) {
-                  InteractionType.KEY_HOLD.interact(this.mc.thePlayer, false);
+                  InteractionType.KEY_HOLD.interact(this.mc.player, false);
                }
             }
          }
 
-         if (this.mc.thePlayer == null) {
+         if (this.mc.player == null) {
             blockKeyPresses = false;
             this.currentHero = null;
          } else {
-            this.currentHero = HeroTracker.get(this.mc.thePlayer);
-            blockKeyPresses = this.currentHero != null && StatusEffect.has(this.mc.thePlayer, StatEffect.TUTRIDIUM_POISON);
+            this.currentHero = HeroTracker.get(this.mc.player);
+            blockKeyPresses = this.currentHero != null && StatusEffect.has(this.mc.player, StatEffect.TUTRIDIUM_POISON);
             if (this.mc.theWorld != null && !this.mc.isGamePaused()) {
-               Vars.EQUIPPED_TACHYON_DEVICE_SLOT.set(this.mc.thePlayer, SpeedsterHelper.locateEquippedTachyonDevice(this.mc.thePlayer)).sync();
-               Vars.EQUIPPED_QUIVER_SLOT.set(this.mc.thePlayer, InventoryQuiver.FACTORY.locate(this.mc.thePlayer)).sync();
-               if (Modifier.PROPELLED_FLIGHT.test(this.mc.thePlayer)) {
+               Vars.EQUIPPED_TACHYON_DEVICE_SLOT.set(this.mc.player, SpeedsterHelper.locateEquippedTachyonDevice(this.mc.player)).sync();
+               Vars.EQUIPPED_QUIVER_SLOT.set(this.mc.player, InventoryQuiver.FACTORY.locate(this.mc.player)).sync();
+               if (Modifier.PROPELLED_FLIGHT.test(this.mc.player)) {
                   Vars.FLIGHT_ANIMATION
                      .set(
-                        this.mc.thePlayer,
+                        this.mc.player,
                         (byte)(
-                           !this.mc.thePlayer.onGround && !this.mc.thePlayer.getAbilities.flying
-                              ? (this.mc.thePlayer.zza < 0.0F ? -1 : 1)
+                           !this.mc.player.onGround && !this.mc.player.getAbilities.flying
+                              ? (this.mc.player.zza < 0.0F ? -1 : 1)
                               : 0
                         )
                      )
@@ -252,20 +252,20 @@ public enum ClientInputHandler {
          }
 
          this.systemTime = Minecraft.getSystemTime();
-      } else if (this.mc.thePlayer != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      } else if (this.mc.player != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
+         ItemStack stack = this.mc.player.getMainHandItem();
          if (stack != null
             && stack.getItem() instanceof IDualItem
             && ((IDualItem)stack.getItem()).isDual(stack)
-            && ((IDualItem)stack.getItem()).canSwingOffHand(this.mc.thePlayer, stack)) {
+            && ((IDualItem)stack.getItem()).canSwingOffHand(this.mc.player, stack)) {
             if (!this.mc.gameSettings.keyBindUseItem.getIsKeyPressed()) {
                this.rightClickPressed = false;
             } else if (!this.rightClickPressed) {
                if (this.mc.objectMouseOver == null || !(this.mc.objectMouseOver.entityHit instanceof HangingEntity)) {
-                  SHHelper.swingOffhandItem(this.mc.thePlayer);
-                  SHNetworkManager.wrapper.sendToServer(new MessageSwingOffhand(this.mc.thePlayer));
+                  SHHelper.swingOffhandItem(this.mc.player);
+                  SHNetworkManager.wrapper.sendToServer(new MessageSwingOffhand(this.mc.player));
                   if (this.mc.objectMouseOver != null && this.mc.objectMouseOver.typeOfHit == MovingObjectType.ENTITY) {
-                     this.mc.playerController.attackEntity(this.mc.thePlayer, this.mc.objectMouseOver.entityHit);
+                     this.mc.playerController.attackEntity(this.mc.player, this.mc.objectMouseOver.entityHit);
                   }
                }
 
@@ -277,16 +277,16 @@ public enum ClientInputHandler {
             this.leftClickPressed = false;
          } else if (!this.leftClickPressed) {
             float f = this.mc.playerController.getBlockReachDistance();
-            float reach = SHHelper.getReachDistance(this.mc.thePlayer, f);
+            float reach = SHHelper.getReachDistance(this.mc.player, f);
             if (reach - f > 0.0F) {
                MovingObjectPosition mop = FiskHeroes.proxy.getMouseOver(ClientRenderHandler.renderTick, reach);
                if (mop != null && mop.typeOfHit == MovingObjectType.ENTITY) {
                   Entity target = mop.entityHit;
                   if (target instanceof LivingEntity
-                     && target != this.mc.thePlayer
-                     && this.mc.thePlayer.getDistanceToEntity(target) > f
+                     && target != this.mc.player
+                     && this.mc.player.getDistanceToEntity(target) > f
                      && target.hurtResistantTime != ((LivingEntity)target).maxHurtResistantTime) {
-                     this.mc.playerController.attackEntity(this.mc.thePlayer, target);
+                     this.mc.playerController.attackEntity(this.mc.player, target);
                   }
                }
             }

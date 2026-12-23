@@ -65,8 +65,8 @@ public interface IBeamModifier {
                            float[] mot = emitter.motion.get(false);
                            float[] randOff = emitter.randOffset.get(false);
                            float[] randMot = emitter.randMotion.get(false);
-                           Vec3 offset = Vec3.createVectorHelper(off[0], off[1], off[2]);
-                           Vec3 motion = Vec3.createVectorHelper(mot[0], mot[1], mot[2]);
+                           Vec3 offset = Vec3.create(off[0], off[1], off[2]);
+                           Vec3 motion = Vec3.create(mot[0], mot[1], mot[2]);
 
                            for (int i = 0; i < amount; i++) {
                               Vec3 p = offset.addVector(

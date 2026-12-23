@@ -29,7 +29,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class HeroEffectJson implements HeroRenderer.Pass {
    private static final HashBiMap<String, Class<? extends HeroEffectJson>> REGISTRY = HashBiMap.create();
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    public final Conditionals conditionals = new Conditionals();
    public Set<SlotType> applicable;
    public String id;

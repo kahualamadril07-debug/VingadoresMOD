@@ -36,7 +36,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
    private final List<HeroIteration> iterations = new ArrayList<>();
    private GuiStringList<HeroIteration> iterationList;
 
-   public GuiSuitIterator(InventoryPlayer inventory, Level world, int x, int y, int z) {
+   public GuiSuitIterator(Inventory inventory, Level world, int x, int y, int z) {
       super(new ContainerSuitIterator(inventory, world, x, y, z));
       this.container = (ContainerSuitIterator)this.inventorySlots;
       this.ySize = 188;
@@ -49,7 +49,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
       }
 
       this.iterationList = new GuiStringList<>(this, this.iterations, this.guiLeft + 109, this.guiTop + 18, 52, 70)
-         .setFormat(HeroIteration::getLocalizedIterName, t -> t.isVanity() ? (t.hasVanity(this.mc.thePlayer) ? 16777045 : 6710886) : -1);
+         .setFormat(HeroIteration::getLocalizedIterName, t -> t.isVanity() ? (t.hasVanity(this.mc.player) ? 16777045 : 6710886) : -1);
       this.inventorySlots.removeCraftingFromCrafters(this);
       this.inventorySlots.onCraftGuiOpened(this);
    }
@@ -62,7 +62,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
    @Override
    public void elementClicked(int index, boolean doubleClick) {
       HeroIteration iter = this.iterations.get(index);
-      if (iter != null && (!iter.isVanity() || iter.hasVanity(this.mc.thePlayer))) {
+      if (iter != null && (!iter.isVanity() || iter.hasVanity(this.mc.player))) {
          this.updateIteration(iter.getId());
       }
    }
@@ -74,7 +74,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
    }
 
    private boolean isUnlocked(HeroIteration iter) {
-      return iter.isVanity() && !iter.hasVanity(this.mc.thePlayer);
+      return iter.isVanity() && !iter.hasVanity(this.mc.player);
    }
 
    private void updateIterations() {
@@ -88,7 +88,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
 
    private void updateIteration(int id) {
       this.container.updateIteration(id);
-      SHNetworkManager.wrapper.sendToServer(new MessageSuitIteration(this.mc.thePlayer, id));
+      SHNetworkManager.wrapper.sendToServer(new MessageSuitIteration(this.mc.player, id));
    }
 
    public void updateCraftingInventory(AbstractContainerMenu container, List list) {
@@ -134,7 +134,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          RenderHelper.enableStandardItemLighting();
          GL11.glTranslatef(0.0F, player.yOffset + 0.075F, 10.0F);
          GL11.glRotatef(10.0F, 1.0F, 0.0F, 0.0F);
-         GL11.glRotatef((this.mc.thePlayer.ticksExisted + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef((this.mc.player.tickCount + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
          RenderManager.instance.playerViewY = 180.0F;
          RenderManager.instance.renderEntityWithPosYaw(player, 0.0, 0.0, 0.0, 0.0F, 1.0F);
          GL11.glPopMatrix();

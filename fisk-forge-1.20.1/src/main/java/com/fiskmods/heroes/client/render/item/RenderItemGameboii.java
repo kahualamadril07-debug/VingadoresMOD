@@ -45,13 +45,13 @@ public enum RenderItemGameboii implements IItemRenderer {
    }
 
    public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-      Minecraft mc = Minecraft.getMinecraft();
+      Minecraft mc = Minecraft.getInstance();
       float scale = 0.0625F;
       if (type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
-         RenderPlayer render = (RenderPlayer)RenderManager.instance.getEntityRenderObject(mc.thePlayer);
+         RenderPlayer render = (RenderPlayer)RenderManager.instance.getEntityRenderObject(mc.player);
          float partialTicks = ClientRenderHandler.renderTick;
-         float pitch = mc.thePlayer.xRotO + (mc.thePlayer.xRot - mc.thePlayer.xRotO) * partialTicks;
-         float swing = mc.thePlayer.getSwingProgress(partialTicks);
+         float pitch = mc.player.xRotO + (mc.player.xRot - mc.player.xRotO) * partialTicks;
+         float swing = mc.player.getSwingProgress(partialTicks);
          float f = 1.6F;
          GL11.glPopMatrix();
          GL11.glPushMatrix();
@@ -78,7 +78,7 @@ public enum RenderItemGameboii implements IItemRenderer {
          GL11.glRotatef(swing * -85.0F, 0.0F, 0.0F, 1.0F);
          GL11.glTranslatef(-0.225F, 0.3F, 0.0F);
          GL11.glEnable(32826);
-         mc.getTextureManager().bindTexture(mc.thePlayer.getLocationSkin());
+         mc.getTextureManager().bindTexture(mc.player.getLocationSkin());
 
          for (int i = 0; i < 2; i++) {
             int j = i * 2 - 1;
@@ -88,7 +88,7 @@ public enum RenderItemGameboii implements IItemRenderer {
             GL11.glRotatef(-90.0F, 0.0F, 0.0F, 1.0F);
             GL11.glRotatef(59.0F, 0.0F, 0.0F, 1.0F);
             GL11.glRotatef(-65 * j, 0.0F, 1.0F, 0.0F);
-            render.renderFirstPersonArm(mc.thePlayer);
+            render.renderFirstPersonArm(mc.player);
             GL11.glPopMatrix();
          }
 
@@ -149,7 +149,7 @@ public enum RenderItemGameboii implements IItemRenderer {
          GL11.glPopMatrix();
       }
 
-      if (data.length > 1 && data[1] == mc.thePlayer && mc.currentScreen instanceof GuiGameboii) {
+      if (data.length > 1 && data[1] == mc.player && mc.currentScreen instanceof GuiGameboii) {
          IGame game = ((GuiGameboii)mc.currentScreen).game;
          scale = 16.0F;
          this.model.screen.postRender(1.0F);

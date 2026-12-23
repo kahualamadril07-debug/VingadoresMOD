@@ -275,7 +275,7 @@ public class RenderPropTentacles extends HeroRenderProp {
 
       public Tentacle() {
          this.offset = new Point3f();
-         this.direction = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+         this.direction = Vec3.create(0.0, 0.0, 0.0);
       }
 
       public Tentacle(RenderPropTentacles.Tentacle tentacle) {

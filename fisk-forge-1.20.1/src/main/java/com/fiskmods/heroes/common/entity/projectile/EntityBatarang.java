@@ -54,13 +54,13 @@ public class EntityBatarang extends EntityProjectile {
       super.tick();
       this.prevSpinTime = this.spinTime;
       if (this.spinTime == 0.0F) {
-         this.spinTime = this.spinTime + this.rand.nextFloat() * 100.0F;
+         this.spinTime = this.spinTime + this.random.nextFloat() * 100.0F;
          this.prevSpinTime = this.spinTime;
       }
 
       if (!this.inGround) {
          this.spinTime = this.spinTime
-            + Mth.sqrt_double(
+            + Mth.sqrt(
                this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
             );
       }
@@ -89,7 +89,7 @@ public class EntityBatarang extends EntityProjectile {
 
    @Override
    protected float calculateDamage(Entity entityHit) {
-      float velocity = Mth.sqrt_double(
+      float velocity = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       return Math.min(velocity / this.getVelocityFactor() / 0.96F, 1.0F);
@@ -109,7 +109,7 @@ public class EntityBatarang extends EntityProjectile {
                   ((ServerPlayer)this.getShooter()).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
                }
 
-               this.playSound("random.bowhit", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
+               this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
                if (!(mop.entityHit instanceof EnderMan)) {
                   this.discard();
                }

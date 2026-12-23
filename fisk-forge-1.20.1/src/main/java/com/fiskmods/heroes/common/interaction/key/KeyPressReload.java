@@ -55,7 +55,7 @@ public class KeyPressReload extends KeyPressBase {
                   sender,
                   (IDualOptionalItem.getIsDual(sender.getMainHandItem()) ? SHSounds.ITEM_GUN_RELOAD_DUAL : SHSounds.ITEM_GUN_RELOAD).toString(),
                   1.0F,
-                  1.0F / (sender.level.rand.nextFloat() * 0.1F + 0.9F)
+                  1.0F / (sender.level.random.nextFloat() * 0.1F + 0.9F)
                );
          }
 

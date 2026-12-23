@@ -51,7 +51,7 @@ public class GuiSuitFabricator extends GuiContainer {
       this.ySize = 182;
    }
 
-   public GuiSuitFabricator(InventoryPlayer inventoryPlayer, TileEntitySuitFabricator tileentity) {
+   public GuiSuitFabricator(Inventory inventoryPlayer, TileEntitySuitFabricator tileentity) {
       this(new ContainerSuitFabricator(inventoryPlayer, tileentity), tileentity);
    }
 
@@ -213,7 +213,7 @@ public class GuiSuitFabricator extends GuiContainer {
                RenderHelper.enableStandardItemLighting();
                GL11.glTranslatef(0.0F, player.yOffset + 0.075F, 10.0F);
                GL11.glRotatef(10.0F, 1.0F, 0.0F, 0.0F);
-               GL11.glRotatef((this.mc.thePlayer.ticksExisted + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
+               GL11.glRotatef((this.mc.player.tickCount + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
                RenderManager.instance.playerViewY = 180.0F;
                RenderManager.instance.renderEntityWithPosYaw(player, 0.0, 0.0, 0.0, 0.0F, 1.0F);
                GL11.glPopMatrix();

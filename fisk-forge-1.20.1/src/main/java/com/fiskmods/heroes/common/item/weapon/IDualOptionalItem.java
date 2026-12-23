@@ -8,15 +8,15 @@ public interface IDualOptionalItem extends IDualItem {
 
    @Override
    default boolean isDual(ItemStack stack) {
-      return stack.hasTagCompound() && stack.getTagCompound().getBoolean("Dual");
+      return stack.hasTag() && stack.getTag().getBoolean("Dual");
    }
 
    static ItemStack setDual(ItemStack stack) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putBoolean("Dual", true);
+      stack.getTag().putBoolean("Dual", true);
       return stack;
    }
 

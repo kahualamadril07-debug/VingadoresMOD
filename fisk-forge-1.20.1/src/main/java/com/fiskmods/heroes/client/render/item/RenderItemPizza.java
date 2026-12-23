@@ -43,7 +43,7 @@ public enum RenderItemPizza implements IItemRenderer {
          GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
       }
 
-      Minecraft.getMinecraft().getTextureManager().bindTexture(RenderPizza.TEXTURE);
+      Minecraft.getInstance().getTextureManager().bindTexture(RenderPizza.TEXTURE);
       RenderPizza.MODEL.render(0, 0.0625F);
    }
 }

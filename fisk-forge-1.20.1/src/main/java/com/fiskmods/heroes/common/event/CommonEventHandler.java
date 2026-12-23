@@ -161,7 +161,7 @@ public enum CommonEventHandler {
       ListTag list = compound.getList("TileEntities", 10);
       if (list != null) {
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag tag = list.getCompoundTagAt(i);
+            CompoundTag tag = list.getCompound(i);
             String id = tag.getString("id");
             if (id.equals("Suit Fabricator") || id.equals("cosmic_suit_fabricator")) {
                ItemStack[] inventory = new ItemStack[6];
@@ -169,7 +169,7 @@ public enum CommonEventHandler {
                   ListTag list1 = tag.getList("Items", 10);
 
                   for (int j = 0; j < list1.size(); j++) {
-                     CompoundTag tag1 = list1.getCompoundTagAt(j);
+                     CompoundTag tag1 = list1.getCompound(j);
                      byte slot = tag1.getByte("Slot");
                      if (slot >= 0 && slot < inventory.length) {
                         inventory[slot] = ItemStack.loadItemStackFromNBT(tag1);
@@ -236,9 +236,9 @@ public enum CommonEventHandler {
             if (StructureGenerator.canStructureGenerateAtCoords(event.world, chunk.getCenterXPos(), chunk.getCenterZPosition(), type)) {
                StructureType t = data.getStructureAtStrictly(event.world, chunk.chunkXPos, chunk.chunkZPos);
                if (t != type) {
-                  Random rand = StructureGenerator.getRandomForCoords(event.world, chunk.getCenterXPos(), chunk.getCenterZPosition());
+                  Random random = StructureGenerator.getRandomForCoords(event.world, chunk.getCenterXPos(), chunk.getCenterZPosition());
                   Structure structure = type.construct(event.world);
-                  int y = structure.getYGen(rand, chunk.getCenterXPos(), chunk.getCenterZPosition());
+                  int y = structure.getYGen(random, chunk.getCenterXPos(), chunk.getCenterZPosition());
                   data.putStructureAt(event.world, chunk.getCenterXPos(), y, chunk.getCenterZPosition(), type);
                   FiskHeroes.LOGGER.info("Regenerated {} structure data at [{} {} {}]", new Object[]{type.key, chunk.getCenterXPos(), y, chunk.getCenterZPosition()});
                }
@@ -310,7 +310,7 @@ public enum CommonEventHandler {
             double dx = x - player.posX;
             double dy = y - player.boundingBox.minY;
             double dz = z - player.posZ;
-            double d = -Mth.sqrt_double(dx * dx + dy * dy + dz * dz);
+            double d = -Mth.sqrt(dx * dx + dy * dy + dz * dz);
             d *= player.distanceTo(x, y, z) / 2.0;
             SHNetworkManager.wrapper.sendTo(new MessageApplyMotion(dx / d, dy / d, dz / d), (ServerPlayer)player);
          }
@@ -422,7 +422,7 @@ public enum CommonEventHandler {
 
          for (int i = 0; i < inventory.getSizeInventory(); i++) {
             ItemStack stack1 = inventory.getStackInSlot(i);
-            if (stack1 != null && stack1.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack1.getMetadata() == 1) {
+            if (stack1 != null && stack1.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack1.getDamageValue() == 1) {
                flag = false;
                break;
             }
@@ -444,7 +444,7 @@ public enum CommonEventHandler {
       } else if (stack.getItem() == ModItems.trickArrow
          && player instanceof ServerPlayer
          && !((ServerPlayer)player).getStatFile().hasAchievementUnlocked(SHAchievements.ALL_ARROWS)) {
-         ArrowType arrow = ArrowType.getArrowById(stack.getMetadata());
+         ArrowType arrow = ArrowType.getArrowById(stack.getDamageValue());
          if (arrow != null) {
             Map<ArrowType, Integer> map = SHPlayerData.getData(player).arrowCollection;
             int i = Math.min(map.getOrDefault(arrow, 0) + stack.stackSize, 32);
@@ -615,7 +615,7 @@ public enum CommonEventHandler {
       }
    }
 
-   private boolean pickupItem(InventoryPlayer inventory, ItemStack pickup, Hero hero) {
+   private boolean pickupItem(Inventory inventory, ItemStack pickup, Hero hero) {
       if (pickup != null && pickup.stackSize != 0 && pickup.getItem() != null) {
          try {
             if (pickup.isDamaged()) {
@@ -649,7 +649,7 @@ public enum CommonEventHandler {
             CrashReport report = CrashReport.makeCrashReport(t, "Adding item to inventory");
             CrashReportCategory category = report.makeCategory("Item being added");
             category.addCrashSection("Item ID", Item.getIdFromItem(pickup.getItem()));
-            category.addCrashSection("Item data", pickup.getMetadata());
+            category.addCrashSection("Item data", pickup.getDamageValue());
             category.addCrashSectionCallable("Item name", () -> pickup.getHoverName());
             throw new ReportedException(report);
          }
@@ -658,7 +658,7 @@ public enum CommonEventHandler {
       }
    }
 
-   private int storePartialItemStack(InventoryPlayer inventory, ItemStack pickup) {
+   private int storePartialItemStack(Inventory inventory, ItemStack pickup) {
       Item item = pickup.getItem();
       int count = pickup.stackSize;
       if (pickup.getMaxStackSize() == 1) {
@@ -684,9 +684,9 @@ public enum CommonEventHandler {
 
          ItemStack stack = inventory.mainInventory[slot];
          if (stack == null) {
-            stack = new ItemStack(item, 0, pickup.getMetadata());
-            if (pickup.hasTagCompound()) {
-               stack.setTagCompound((CompoundTag)pickup.getTagCompound().copy());
+            stack = new ItemStack(item, 0, pickup.getDamageValue());
+            if (pickup.hasTag()) {
+               stack.setTag((CompoundTag)pickup.getTag().copy());
             }
          }
 
@@ -711,7 +711,7 @@ public enum CommonEventHandler {
       }
    }
 
-   private int getFirstEmptyStack(InventoryPlayer inventory, ItemStack pickup) {
+   private int getFirstEmptyStack(Inventory inventory, ItemStack pickup) {
       for (int i = 0; i < inventory.mainInventory.length; i++) {
          ItemStack stack = inventory.mainInventory[i];
          if (i != inventory.currentItem && (pickup == null ? stack == null : this.canMergeStacks(inventory, stack, pickup))) {
@@ -722,13 +722,13 @@ public enum CommonEventHandler {
       return -1;
    }
 
-   private boolean canMergeStacks(InventoryPlayer inventory, ItemStack stack, ItemStack pickup) {
+   private boolean canMergeStacks(Inventory inventory, ItemStack stack, ItemStack pickup) {
       return stack != null
          && stack.getItem() == pickup.getItem()
          && stack.isStackable()
          && stack.stackSize < stack.getMaxStackSize()
          && stack.stackSize < inventory.getInventoryStackLimit()
-         && (!stack.getHasSubtypes() || stack.getMetadata() == pickup.getMetadata())
+         && (!stack.getHasSubtypes() || stack.getDamageValue() == pickup.getDamageValue())
          && ItemStack.areItemStackTagsEqual(stack, pickup);
    }
 }

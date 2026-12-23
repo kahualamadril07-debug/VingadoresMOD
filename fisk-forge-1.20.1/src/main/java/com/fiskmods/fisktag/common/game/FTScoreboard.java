@@ -52,7 +52,7 @@ public class FTScoreboard {
          this.gamemode = match.getGamemode();
          this.entries.values().forEach(FTScoreboard.Entry::eliminate);
          if (!this.gamemode.isTeamBased()) {
-            for (Player player : world.playerEntities) {
+            for (Player player : world.players()) {
                if (FTPlayerData.PlayerState.get(player).isPlaying()) {
                   this.updatePlayer(player, match, null);
                }

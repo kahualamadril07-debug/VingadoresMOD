@@ -33,7 +33,7 @@ public class Book {
       this.bookParser = parser;
 
       try {
-         this.font = Minecraft.getMinecraft().font;
+         this.font = Minecraft.getInstance().font;
          if (container != null) {
             try {
                this.parse(container.book, container.chapters);
@@ -55,9 +55,9 @@ public class Book {
 
       try {
          String filePath = String.format("%s:books/%s/%s.json", modid, "%s", name);
-         String lang = Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode();
+         String lang = Minecraft.getInstance().getLanguageManager().getCurrentLanguage().getLanguageCode();
          JsonBook jsonBook = null;
-         ResourceManager manager = Minecraft.getMinecraft().getResourceManager();
+         ResourceManager manager = Minecraft.getInstance().getResourceManager();
 
          for (int i = 0; i < 2; i++) {
             try {
@@ -76,7 +76,7 @@ public class Book {
             lang = "en_US";
          }
 
-         this.font = Minecraft.getMinecraft().font;
+         this.font = Minecraft.getInstance().font;
 
          try {
             List<JsonChapter> list = new ArrayList<>();

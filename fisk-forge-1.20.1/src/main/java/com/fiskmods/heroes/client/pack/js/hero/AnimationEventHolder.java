@@ -35,14 +35,14 @@ public class AnimationEventHolder extends InitializableResource {
 
    AnimationHolder getRandom(Entity entity) {
       Entry<AnimationHolder, Float>[] set = this.animations.entrySet().stream().filter(t -> HolderAccess.isActive(t.getKey(), entity)).toArray(Entry[]::new);
-      Random rand = entity.level.rand;
+      Random random = entity.level.random;
       float totalWeight = 0.0F;
 
       for (Entry<AnimationHolder, Float> e : set) {
          totalWeight += e.getValue();
       }
 
-      float random = rand.nextFloat() * totalWeight;
+      float random = random.nextFloat() * totalWeight;
 
       for (Entry<AnimationHolder, Float> e : set) {
          random -= e.getValue();

@@ -43,7 +43,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    }
 
    public String getDescriptionId(ItemStack stack) {
-      int i = Mth.clamp(stack.getMetadata(), 0, 15);
+      int i = Mth.clamp(stack.getDamageValue(), 0, 15);
       return super.getDescriptionId() + "." + ItemDye.dyeColorNames[i];
    }
 
@@ -82,7 +82,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          if (GuiScreen.isShiftKeyDown()) {
             list.add(I18n.format("tooltip.suitDrive.empty", new Object[0]));
             list.addAll(
-               Minecraft.getMinecraft()
+               Minecraft.getInstance()
                   .font
                   .listFormattedStringToWidth(
                      EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
@@ -114,7 +114,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconIndex(ItemStack stack) {
-      int i = Mth.clamp(stack.getMetadata(), 0, 15);
+      int i = Mth.clamp(stack.getDamageValue(), 0, 15);
       return !get(stack).isEmpty() ? this.iconsActive[i] : this.icons[i];
    }
 
@@ -142,12 +142,12 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    }
 
    public static List<String> get(ItemStack stack) {
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Suits", 9)) {
+      if (stack.hasTag() && stack.getTag().contains("Suits", 9)) {
          List<String> list = new ArrayList<>();
-         ListTag tagList = stack.getTagCompound().getList("Suits", 8);
+         ListTag tagList = stack.getTag().getList("Suits", 8);
 
          for (int i = 0; i < tagList.size(); i++) {
-            list.add(tagList.getStringTagAt(i));
+            list.add(tagList.getString(i));
          }
 
          return list;
@@ -161,26 +161,26 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    }
 
    public static ItemStack set(ItemStack stack, List<String> list) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       ListTag tagList = new ListTag();
       list.forEach(t -> tagList.add(new StringTag(t)));
-      stack.getTagCompound().put("Suits", tagList);
+      stack.getTag().put("Suits", tagList);
       return stack;
    }
 
    public static int getIndex(ItemStack stack) {
-      return stack.hasTagCompound() ? stack.getTagCompound().getByte("SuitIndex") : 0;
+      return stack.hasTag() ? stack.getTag().getByte("SuitIndex") : 0;
    }
 
    public static ItemStack setIndex(ItemStack stack, int index) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
-      stack.getTagCompound().putByte("SuitIndex", (byte)index);
+      stack.getTag().putByte("SuitIndex", (byte)index);
       return stack;
    }
 }

@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.compat.input.Mouse;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiScrollPane<T extends GuiPane> extends Gui {
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    private final int x;
    private final int y;
    private final int width;

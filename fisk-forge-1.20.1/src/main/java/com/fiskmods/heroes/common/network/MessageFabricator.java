@@ -41,8 +41,8 @@ public abstract class MessageFabricator {
 
       @SideOnly(Side.CLIENT)
       public void receiveClient() {
-         Minecraft mc = Minecraft.getMinecraft();
-         SHPlayerData.getData(mc.thePlayer).fabricator = this.fabricator;
+         Minecraft mc = Minecraft.getInstance();
+         SHPlayerData.getData(mc.player).fabricator = this.fabricator;
          if (mc.currentScreen instanceof IProgressMeter) {
             ((IProgressMeter)mc.currentScreen).doneLoading();
          }

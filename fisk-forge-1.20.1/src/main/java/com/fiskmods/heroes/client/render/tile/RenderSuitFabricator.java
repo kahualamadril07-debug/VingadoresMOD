@@ -117,7 +117,7 @@ public class RenderSuitFabricator extends TileEntitySpecialRenderer {
                   GL11.glPopMatrix();
                } else {
                   Tessellator tessellator = Tessellator.instance;
-                  float ticks = Minecraft.getMinecraft().thePlayer.ticksExisted + partialTicks;
+                  float ticks = Minecraft.getInstance().player.tickCount + partialTicks;
                   float t = tile.isPrinting && tile.printTime <= 1200 ? tile.getPrintProgress(partialTicks) : 1.0F;
                   int color = tile.isCosmic() ? 15428607 : 7851263;
                   int a0 = 127;
@@ -129,7 +129,7 @@ public class RenderSuitFabricator extends TileEntitySpecialRenderer {
                      a3 = (int)(a3 * (t1 * t1));
                   }
 
-                  double prog = Mth.clamp_double(maxY * t, 0.01, maxY - 0.0);
+                  double prog = Mth.clamp(maxY * t, 0.01, maxY - 0.0);
                   GL11.glPushMatrix();
                   GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
                   GL11.glPushMatrix();

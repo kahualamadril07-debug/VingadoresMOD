@@ -43,7 +43,7 @@ public class RecipeHandlerBulletPress extends TemplateRecipeHandler {
 
       public CachedBulletRecipe(ItemStack stack) {
          super(RecipeHandlerBulletPress.this);
-         this.result = new PositionedStack(new ItemStack(stack.getItem(), 8, stack.getMetadata()), 103, 25);
+         this.result = new PositionedStack(new ItemStack(stack.getItem(), 8, stack.getDamageValue()), 103, 25);
          this.ingredients = new ArrayList<>();
 
          for (BulletComponentRegistry.BulletComponent<?> c : Bullet.get(stack).getComponents()) {

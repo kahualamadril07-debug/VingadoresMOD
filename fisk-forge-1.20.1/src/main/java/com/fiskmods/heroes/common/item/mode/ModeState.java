@@ -36,7 +36,7 @@ public class ModeState<T extends Enum<T>> {
 
    @SideOnly(Side.CLIENT)
    private void initClient() {
-      this.hud = new HudElementItemModeDial(Minecraft.getMinecraft(), this);
+      this.hud = new HudElementItemModeDial(Minecraft.getInstance(), this);
       ClientProxy.guiOverlay.add(this.hud);
    }
 
@@ -69,7 +69,7 @@ public class ModeState<T extends Enum<T>> {
    }
 
    public int getIndex(ItemStack stack) {
-      return stack.hasTagCompound() ? this.clamp(stack.getTagCompound().getByte("Mode")) : 0;
+      return stack.hasTag() ? this.clamp(stack.getTag().getByte("Mode")) : 0;
    }
 
    public T get(int index) {
@@ -81,12 +81,12 @@ public class ModeState<T extends Enum<T>> {
    }
 
    public int set(ItemStack stack, int index) {
-      if (!stack.hasTagCompound()) {
-         stack.setTagCompound(new CompoundTag());
+      if (!stack.hasTag()) {
+         stack.setTag(new CompoundTag());
       }
 
       int var3;
-      stack.getTagCompound().putByte("Mode", (byte)(var3 = this.clamp(index)));
+      stack.getTag().putByte("Mode", (byte)(var3 = this.clamp(index)));
       return var3;
    }
 

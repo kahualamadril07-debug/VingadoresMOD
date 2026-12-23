@@ -164,7 +164,7 @@ public class HudElementScoreboard extends HudElement {
          boolean focusOnPlayer = true;
 
          for (int row = 0; row < entries.size(); row++) {
-            if (entries.get(row).name.equals(this.mc.thePlayer.getName())) {
+            if (entries.get(row).name.equals(this.mc.player.getName())) {
                focusOnPlayer = !entries.get(row).isEliminated();
                playerRow = row;
                break;
@@ -180,14 +180,14 @@ public class HudElementScoreboard extends HudElement {
       for (int row = min; row <= max; row++) {
          int left = 0;
          FTScoreboard.Entry e = row < entries.size() && row < max ? entries.get(row) : null;
-         boolean highlight = e != null && e.name.equals(this.mc.thePlayer.getName());
+         boolean highlight = e != null && e.name.equals(this.mc.player.getName());
 
          for (int col = 0; col < METRICS.length; col++) {
             int w = METRIC_W[col];
             this.renderGradientBackground(left, top, left + w, top + 13, 553648127, 150994943);
             if (highlight) {
                int hlColor = 16774182;
-               float f1 = 1.0F + 0.25F * (float)Math.sin((this.mc.thePlayer.ticksExisted + partialTicks) / 14.0F * Math.PI);
+               float f1 = 1.0F + 0.25F * (float)Math.sin((this.mc.player.tickCount + partialTicks) / 14.0F * Math.PI);
                if (e.isEliminated()) {
                   f1 *= 0.3F;
                }
@@ -230,7 +230,7 @@ public class HudElementScoreboard extends HudElement {
    public void tick() {
       if (!this.mc.isGamePaused()) {
          if (FTMapData.get(this.mc.theWorld).getActiveSession() == null) {
-            FTPlayerData.getData(this.mc.thePlayer).setViewingScoreboard(false);
+            FTPlayerData.getData(this.mc.player).setViewingScoreboard(false);
          } else {
             boolean flag = this.mc.gameSettings.keyBindPlayerList.getIsKeyPressed() && !(this.mc.currentScreen instanceof GuiSelectWeapon);
             this.prevOpen = this.open;
@@ -239,7 +239,7 @@ public class HudElementScoreboard extends HudElement {
                this.open = Math.round(this.open);
             }
 
-            FTPlayerData.getData(this.mc.thePlayer).setViewingScoreboard(flag);
+            FTPlayerData.getData(this.mc.player).setViewingScoreboard(flag);
          }
       }
    }

@@ -107,7 +107,7 @@ public class Bullet {
    }
 
    public static Bullet get(ItemStack stack) {
-      return new Bullet(stack.getMetadata());
+      return new Bullet(stack.getDamageValue());
    }
 
    public static Bullet fromCrafting(Container inventory) {

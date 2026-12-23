@@ -38,7 +38,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
       }
 
       if (this.fakePlayer != null) {
-         this.fakePlayer.ticksExisted++;
+         this.fakePlayer.tickCount++;
       }
 
       if (!(this instanceof IMultiTile) || SHTileHelper.getTileBase(this) == this) {
@@ -68,8 +68,8 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
       super.validate();
       if (this.internalProfile == null) {
          DimensionalCoords coords = new DimensionalCoords(this);
-         Random rand = new Random(coords.hashCode());
-         this.internalProfile = new GameProfile(new UUID(rand.nextLong(), rand.nextLong()), String.format("DisplayStand[%s]", coords));
+         Random random = new Random(coords.hashCode());
+         this.internalProfile = new GameProfile(new UUID(random.nextLong(), random.nextLong()), String.format("DisplayStand[%s]", coords));
       }
    }
 
@@ -92,7 +92,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
             this.owner = profile.getId();
          }
       } else if (entity != null) {
-         this.owner = entity.getUniqueID();
+         this.owner = entity.getUUID();
       }
    }
 
@@ -107,7 +107,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
             return this.owner.equals(profile.getId());
          }
       } else if (entity != null) {
-         return this.owner.equals(entity.getUniqueID());
+         return this.owner.equals(entity.getUUID());
       }
 
       return false;

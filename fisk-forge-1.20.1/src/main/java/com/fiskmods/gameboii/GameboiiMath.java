@@ -54,7 +54,7 @@ public class GameboiiMath {
       return value < min ? min : (value > max ? max : value);
    }
 
-   public static int getRandomIntegerInRange(Random rand, int min, int max) {
-      return min >= max ? min : rand.nextInt(max - min + 1) + min;
+   public static int getRandomIntegerInRange(Random random, int min, int max) {
+      return min >= max ? min : random.nextInt(max - min + 1) + min;
    }
 }

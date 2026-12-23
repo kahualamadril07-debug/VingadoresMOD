@@ -72,23 +72,23 @@ public class EntityProjectile extends EntityTrickArrow {
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       int k = this.getKnockbackStrength();
       if (k > 0) {
-         float f3 = Mth.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         float f3 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          if (f3 > 0.0F) {
             double knockback = k * 0.6F / f3;
             entityHit.push(this.motionX * knockback, 0.1, this.motionZ * knockback);
          }
       }
 
-      if (this.shootingEntity instanceof LivingEntity) {
-         EnchantmentHelper.func_151384_a(entityHit, this.shootingEntity);
-         EnchantmentHelper.func_151385_b((LivingEntity)this.shootingEntity, entityHit);
+      if (this.owner instanceof LivingEntity) {
+         EnchantmentHelper.func_151384_a(entityHit, this.owner);
+         EnchantmentHelper.func_151385_b((LivingEntity)this.owner, entityHit);
       }
    }
 
    @Override
    protected void onImpactEntity(MovingObjectPosition mop) {
       if (mop.entityHit != null && !(mop.entityHit instanceof HangingEntity)) {
-         this.shootingEntity = this.getShooter();
+         this.owner = this.getShooter();
          float dmg = this.calculateDamage(mop.entityHit);
          if (dmg > 0.0F) {
             if (this.isBurningInternal() && this.canTargetEntity(mop.entityHit)) {
@@ -98,8 +98,8 @@ public class EntityProjectile extends EntityTrickArrow {
             if (mop.entityHit.hurt(this.getDamageSource(mop.entityHit), dmg)) {
                if (mop.entityHit instanceof LivingEntity) {
                   this.handlePostDamageEffects((LivingEntity)mop.entityHit);
-                  if (this.shootingEntity instanceof ServerPlayer && mop.entityHit != this.shootingEntity && mop.entityHit instanceof Player) {
-                     ((ServerPlayer)this.shootingEntity).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
+                  if (this.owner instanceof ServerPlayer && mop.entityHit != this.owner && mop.entityHit instanceof Player) {
+                     ((ServerPlayer)this.owner).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
                   }
                }
 
@@ -128,7 +128,7 @@ public class EntityProjectile extends EntityTrickArrow {
       this.motionX = (float)(mop.hitVec.x - this.posX);
       this.motionY = (float)(mop.hitVec.y - this.posY);
       this.motionZ = (float)(mop.hitVec.z - this.posZ);
-      float f2 = Mth.sqrt_double(
+      float f2 = Mth.sqrt(
          this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       this.posX = this.posX - this.motionX / f2 * 0.05F;
@@ -157,8 +157,8 @@ public class EntityProjectile extends EntityTrickArrow {
       compound.putByte("shake", (byte)this.arrowShake);
       compound.putByte("inGround", (byte)(this.inGround ? 1 : 0));
       compound.putDouble("damage", this.getDamage());
-      if ((this.shooterName == null || this.shooterName.length() == 0) && this.shootingEntity instanceof Player) {
-         this.shooterName = this.shootingEntity.getName();
+      if ((this.shooterName == null || this.shooterName.length() == 0) && this.owner instanceof Player) {
+         this.shooterName = this.owner.getName();
       }
 
       compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);

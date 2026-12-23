@@ -23,12 +23,12 @@ public interface ScoreFormat {
 
       @Override
       public void draw(FiskTagMatch match, ScoreTeam team, int score, int color, boolean rightToLeft) {
-         Minecraft.getMinecraft().font.drawStringWithShadow(EnumChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
+         Minecraft.getInstance().font.drawStringWithShadow(EnumChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
       }
 
       @Override
       public int getWidth(int score) {
-         return Minecraft.getMinecraft().font.getStringWidth(EnumChatFormatting.BOLD + this.format.apply(score));
+         return Minecraft.getInstance().font.getStringWidth(EnumChatFormatting.BOLD + this.format.apply(score));
       }
    }
 }

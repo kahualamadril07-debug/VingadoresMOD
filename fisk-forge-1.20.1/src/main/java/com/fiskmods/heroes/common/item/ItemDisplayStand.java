@@ -25,7 +25,7 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
 
    public String getDescriptionId(ItemStack stack) {
       String s = super.getDescriptionId();
-      int meta = stack.getMetadata();
+      int meta = stack.getDamageValue();
       if (this.blockInstance == ModBlocks.woodDisplayStand) {
          return s + "." + RotatedPillarBlock.field_150096_a[Mth.clamp(meta, 0, RotatedPillarBlock.field_150096_a.length - 1)];
       } else if (meta != 16 && this.blockInstance != ModBlocks.glassDisplayStand) {
@@ -37,22 +37,22 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
    }
 
    public String getItemStackDisplayName(ItemStack stack) {
-      if (stack.hasTagCompound()) {
-         if (stack.getTagCompound().contains("Username", 10)) {
+      if (stack.hasTag()) {
+         if (stack.getTag().contains("Username", 10)) {
             return Language.translateToLocalFormatted(
-               super.getDescriptionId() + ".player.name", new Object[]{NBTUtil.readGameProfileFromNBT(stack.getTagCompound().getCompound("Username")).getName()}
+               super.getDescriptionId() + ".player.name", new Object[]{NBTUtil.readGameProfileFromNBT(stack.getTag().getCompound("Username")).getName()}
             );
          }
 
-         if (stack.getTagCompound().contains("Username", 8)) {
-            return Language.translateToLocalFormatted(super.getDescriptionId() + ".player.name", new Object[]{stack.getTagCompound().getString("Username")});
+         if (stack.getTag().contains("Username", 8)) {
+            return Language.translateToLocalFormatted(super.getDescriptionId() + ".player.name", new Object[]{stack.getTag().getString("Username")});
          }
       }
 
       return super.getItemStackDisplayName(stack);
    }
 
-   public int getMetadata(int metadata) {
+   public int getDamageValue(int metadata) {
       return metadata;
    }
 

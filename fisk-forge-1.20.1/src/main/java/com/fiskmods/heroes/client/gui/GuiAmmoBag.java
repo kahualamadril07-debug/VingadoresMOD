@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public class GuiAmmoBag extends GuiInventoryItem<InventoryAmmoBag> {
    private static final ResourceLocation TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/container/ammo_bag.png");
 
-   public GuiAmmoBag(InventoryPlayer inventoryPlayer, InventoryAmmoBag inventory) {
+   public GuiAmmoBag(Inventory inventoryPlayer, InventoryAmmoBag inventory) {
       super(inventoryPlayer, inventory);
       this.ySize -= 33;
    }

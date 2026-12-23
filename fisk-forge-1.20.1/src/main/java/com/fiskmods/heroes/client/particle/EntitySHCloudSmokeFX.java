@@ -14,9 +14,9 @@ public class EntitySHCloudSmokeFX extends EntitySHSmokeFX {
 
    public EntitySHCloudSmokeFX(Level world, ParticleColor[] color, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, x, y, z, motionX, motionY, motionZ);
-      this.particleScale = this.rand.nextFloat() * 4.0F + 2.0F;
-      this.particleMaxAge = (int)(14.0 / (this.rand.nextFloat() * 0.5 + 0.5)) + 2;
-      this.colors = new ParticleColors(color, this.rand);
+      this.particleScale = this.random.nextFloat() * 4.0F + 2.0F;
+      this.particleMaxAge = (int)(14.0 / (this.random.nextFloat() * 0.5 + 0.5)) + 2;
+      this.colors = new ParticleColors(color, this.random);
       this.noClip = false;
    }
 

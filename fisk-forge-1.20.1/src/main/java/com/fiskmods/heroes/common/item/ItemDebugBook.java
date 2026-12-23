@@ -13,8 +13,8 @@ public class ItemDebugBook extends ItemMetahumanLog {
    }
 
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
-      if (stack.hasTagCompound() && stack.getTagCompound().contains("Path", 8)) {
-         String s = stack.getTagCompound().getString("Path");
+      if (stack.hasTag() && stack.getTag().contains("Path", 8)) {
+         String s = stack.getTag().getString("Path");
          File file = new File(s);
          String[] astring = s.split("\\\\");
          if (astring != null) {
@@ -41,7 +41,7 @@ public class ItemDebugBook extends ItemMetahumanLog {
 
    @Override
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
-      player.openGui("fiskheroes", 4, world, 1, stack.hasTagCompound() && stack.getTagCompound().contains("Path", 8) ? 1 : 0, 0);
+      player.openGui("fiskheroes", 4, world, 1, stack.hasTag() && stack.getTag().contains("Path", 8) ? 1 : 0, 0);
       return stack;
    }
 }

@@ -110,7 +110,7 @@ public class Tournament {
    }
 
    public void update(Level world) {
-      int count = world.playerEntities.size();
+      int count = world.players().size();
       int prevCount = this.prevPlayerCount;
       this.prevPlayerCount = count;
       if (count >= 1) {
@@ -154,8 +154,8 @@ public class Tournament {
          } else {
             if (this.cooldown == 120) {
                FTMapData data = FTMapData.get(world);
-               this.nextGamemode = data.getRandomGamemode(world.rand, world.playerEntities.size());
-               this.nextMap = data.getRandomMap(this.nextGamemode, world.rand);
+               this.nextGamemode = data.getRandomGamemode(world.random, world.players().size());
+               this.nextMap = data.getRandomMap(this.nextGamemode, world.random);
                data.markDirty();
                if (this.nextMap != null && this.nextGamemode != null) {
                   FTNetworkManager.wrapper.sendToDimension(new MessageRoundStart(this.nextMap, this.nextGamemode), world.provider.dimensionId);
@@ -172,22 +172,22 @@ public class Tournament {
    }
 
    public void continueTournament(Level world) {
-      List<Player> list = new ArrayList<>(world.playerEntities);
+      List<Player> list = new ArrayList<>(world.players());
       FTMapData data = FTMapData.get(world);
       Gamemode gamemode = this.nextGamemode;
       FTMap map = this.nextMap;
       if (gamemode == null) {
-         gamemode = data.getRandomGamemode(world.rand, list.size());
+         gamemode = data.getRandomGamemode(world.random, list.size());
       }
 
       if (map == null) {
-         map = data.getRandomMap(gamemode, world.rand);
+         map = data.getRandomMap(gamemode, world.random);
       }
 
       if (gamemode.isTeamBased()) {
-         ScoreTeam team = world.rand.nextBoolean() ? ScoreTeam.RED : ScoreTeam.BLUE;
+         ScoreTeam team = world.random.nextBoolean() ? ScoreTeam.RED : ScoreTeam.BLUE;
          if (gamemode == Gamemode.JOHNWICK) {
-            int i = world.rand.nextInt(list.size());
+            int i = world.random.nextInt(list.size());
             Player wick = list.remove(i);
             list.forEach(team::join);
             team.swap().join(wick);
@@ -196,7 +196,7 @@ public class Tournament {
             }
          } else {
             while (!list.isEmpty()) {
-               team.join((LivingEntity)list.remove(world.rand.nextInt(list.size())));
+               team.join((LivingEntity)list.remove(world.random.nextInt(list.size())));
                team = team.swap();
             }
          }
@@ -208,7 +208,7 @@ public class Tournament {
 
    public void printScore(Level world) {
       if (!this.isInfinite) {
-         List<Player> list = new ArrayList<>(world.playerEntities);
+         List<Player> list = new ArrayList<>(world.players());
          list.sort(this.score.comparator().reversed());
          int maxLength = 0;
 

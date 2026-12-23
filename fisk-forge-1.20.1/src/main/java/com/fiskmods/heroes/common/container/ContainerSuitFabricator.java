@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 public class ContainerSuitFabricator extends ContainerBasic<TileEntitySuitFabricator> {
    private int lastPrintTime;
 
-   public ContainerSuitFabricator(InventoryPlayer inventory, TileEntitySuitFabricator tile) {
+   public ContainerSuitFabricator(Inventory inventory, TileEntitySuitFabricator tile) {
       super(tile);
 
       for (int i = 0; i < 10; i++) {

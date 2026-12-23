@@ -31,7 +31,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum EffectRenderHandler {
    INSTANCE;
 
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
    private final WeakHashMap<LivingEntity, List<Effect.Entry>> entries = new WeakHashMap<>();
 
    EffectRenderHandler() {
@@ -74,7 +74,7 @@ public enum EffectRenderHandler {
    }
 
    private void clearEffects(Entity entity) {
-      this.entries.entrySet().removeIf(t -> t.getKey().getUniqueID().equals(entity.getUniqueID()));
+      this.entries.entrySet().removeIf(t -> t.getKey().getUUID().equals(entity.getUUID()));
    }
 
    @SubscribeEvent
@@ -89,7 +89,7 @@ public enum EffectRenderHandler {
    @SubscribeEvent
    public void onEntityJoinWorld(EntityJoinWorldEvent event) {
       if (event.entity instanceof Player) {
-         this.entries.entrySet().removeIf(t -> t.getKey().getUniqueID().equals(event.entity.getUniqueID()));
+         this.entries.entrySet().removeIf(t -> t.getKey().getUUID().equals(event.entity.getUUID()));
       }
    }
 
@@ -107,7 +107,7 @@ public enum EffectRenderHandler {
             boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(anchor);
             boolean isFirstPerson = isClientPlayer && MC.gameSettings.thirdPersonView == 0;
             int i = anchor.getBrightnessForRender(event.partialTicks);
-            if (anchor.ticksExisted == 0) {
+            if (anchor.tickCount == 0) {
                anchor.lastTickPosX = anchor.posX;
                anchor.lastTickPosY = anchor.posY;
                anchor.lastTickPosZ = anchor.posZ;

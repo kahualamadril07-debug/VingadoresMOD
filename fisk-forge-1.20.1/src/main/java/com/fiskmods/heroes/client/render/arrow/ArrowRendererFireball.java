@@ -17,7 +17,7 @@ public class ArrowRendererFireball extends ArrowRendererItemBall {
       if (!inQuiver) {
          GL11.glPushMatrix();
          GL11.glTranslatef(0.0F, -0.65F, 0.0F);
-         RenderFireBlast.render(0.2F, arrow.ticksExisted + partialTicks);
+         RenderFireBlast.render(0.2F, arrow.tickCount + partialTicks);
          GL11.glPopMatrix();
       }
    }

@@ -30,14 +30,14 @@ public class EntityPulseArrow extends EntityTrickArrow {
 
    @Override
    protected void spawnTrailingParticles() {
-      if (this.rand.nextFloat() < 0.5) {
+      if (this.random.nextFloat() < 0.5) {
          float f = 0.05F;
          this.level
             .spawnParticle(
                this.getParticleName(),
-               this.posX + (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               this.posY + (this.rand.nextDouble() * 2.0 - 1.0) * f,
-               this.posZ + (this.rand.nextDouble() * 2.0 - 1.0) * f,
+               this.posX + (this.random.nextDouble() * 2.0 - 1.0) * f,
+               this.posY + (this.random.nextDouble() * 2.0 - 1.0) * f,
+               this.posZ + (this.random.nextDouble() * 2.0 - 1.0) * f,
                0.0,
                0.0,
                0.0

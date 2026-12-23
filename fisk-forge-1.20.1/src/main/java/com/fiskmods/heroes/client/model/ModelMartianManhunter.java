@@ -22,7 +22,7 @@ public class ModelMartianManhunter extends ModelBipedMultiLayer {
    public void renderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float f5) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
-         float opacity = SHClientUtils.getInvisibility(player, Minecraft.getMinecraft().thePlayer, HeroTracker.iter(player));
+         float opacity = SHClientUtils.getInvisibility(player, Minecraft.getInstance().player, HeroTracker.iter(player));
          float t = Vars.SHAPE_SHIFT_TIMER.get(player);
          if (pass != 2 && pass != 3 && (Vars.INVISIBLE.get(player) ? opacity < 1.0F : opacity < 0.4F)) {
             GL11.glDepthMask(false);
@@ -52,7 +52,7 @@ public class ModelMartianManhunter extends ModelBipedMultiLayer {
 
    private void renderNormal(Player player, int pass, float f, float f1, float f2, float f3, float f4, float f5) {
       if (pass != 2) {
-         Minecraft.getMinecraft().getTextureManager().bindTexture(GameProfileHelper.getSkinTexture(Vars.DISGUISE.get(player)));
+         Minecraft.getInstance().getTextureManager().bindTexture(GameProfileHelper.getSkinTexture(Vars.DISGUISE.get(player)));
          MODEL_PLAYER.aimedBow = this.aimedBow;
          MODEL_PLAYER.heldItemLeft = this.heldItemLeft;
          MODEL_PLAYER.heldItemRight = this.heldItemRight;

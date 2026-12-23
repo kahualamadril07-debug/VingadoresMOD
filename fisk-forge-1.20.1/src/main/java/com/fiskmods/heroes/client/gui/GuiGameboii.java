@@ -89,14 +89,14 @@ public class GuiGameboii extends GuiScreen {
    }
 
    public void tick() {
-      if (this.mc.thePlayer.isDead) {
-         this.mc.thePlayer.closeContainer();
+      if (this.mc.player.isDead) {
+         this.mc.player.closeContainer();
       } else {
          try {
             this.game.tick();
          } catch (Exception e) {
             e.printStackTrace();
-            this.mc.thePlayer.closeContainer();
+            this.mc.player.closeContainer();
          }
       }
    }

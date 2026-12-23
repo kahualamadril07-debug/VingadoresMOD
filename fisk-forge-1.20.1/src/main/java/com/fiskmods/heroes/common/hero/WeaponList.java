@@ -94,7 +94,7 @@ public class WeaponList implements Iterable<ItemStack> {
                   || other != null
                      && this.value != null
                      && other.getItem() == this.value.getItem()
-                     && (!this.value.getHasSubtypes() || other.getMaxDurability() > 0 || other.getMetadata() == this.value.getMetadata())
+                     && (!this.value.getHasSubtypes() || other.getMaxDurability() > 0 || other.getDamageValue() == this.value.getDamageValue())
             )
             && this.predicate.test(other);
       }

@@ -22,7 +22,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum ControlPointRenderer {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    ControlPointRenderer() {
    }
@@ -47,7 +47,7 @@ public enum ControlPointRenderer {
          for (ControlPoint point : match.controlPoints) {
             double x = point.coords.posX + 0.5;
             double z = point.coords.posZ + 0.5;
-            float t = (this.mc.thePlayer.ticksExisted + event.partialTicks + point.index * 200) / 20.0F;
+            float t = (this.mc.player.tickCount + event.partialTicks + point.index * 200) / 20.0F;
             float fade = SHRenderHelper.interpolate(point.captureFade, point.prevCaptureFade);
             int color = point.getColor(this.mc.theWorld);
             int color0 = color;
@@ -126,7 +126,7 @@ public enum ControlPointRenderer {
       float angle = (float)Math.toRadians(360.0F / corners);
       double x0 = (Mth.cos(angle) + 1.0F) / 2.0F;
       double z0 = Mth.sin(angle) / 2.0F;
-      r /= Mth.sqrt_double(x0 * x0 + z0 * z0);
+      r /= Mth.sqrt(x0 * x0 + z0 * z0);
       r += 0.01;
       int a1 = 80;
       int a2 = 100;

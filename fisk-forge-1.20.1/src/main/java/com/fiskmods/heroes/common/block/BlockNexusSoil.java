@@ -28,8 +28,8 @@ public class BlockNexusSoil extends BlockSH {
 
    public void entityInside(Level world, int x, int y, int z, Entity entity) {
       double d = 0.75;
-      entity.motionX = entity.motionX + (world.rand.nextFloat() * 2.0F - 1.0F) * d;
-      entity.motionZ = entity.motionZ + (world.rand.nextFloat() * 2.0F - 1.0F) * d;
+      entity.motionX = entity.motionX + (world.random.nextFloat() * 2.0F - 1.0F) * d;
+      entity.motionZ = entity.motionZ + (world.random.nextFloat() * 2.0F - 1.0F) * d;
       entity.motionY -= 100.0;
       entity.setInWeb();
       if (!world.isClientSide && world.isEmptyBlock(x, y + 1, z)) {
@@ -38,7 +38,7 @@ public class BlockNexusSoil extends BlockSH {
       }
    }
 
-   public int quantityDropped(Random rand) {
+   public int quantityDropped(Random random) {
       return 0;
    }
 }

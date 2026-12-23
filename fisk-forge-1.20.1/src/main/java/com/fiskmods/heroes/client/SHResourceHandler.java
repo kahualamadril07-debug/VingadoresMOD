@@ -112,7 +112,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
 
    public static void register() {
       FMLCommonHandler.instance().bus().register(INSTANCE);
-      ((IReloadableResourceManager)Minecraft.getMinecraft().getResourceManager()).registerReloadListener(INSTANCE);
+      ((IReloadableResourceManager)Minecraft.getInstance().getResourceManager()).registerReloadListener(INSTANCE);
    }
 
    @SubscribeEvent
@@ -177,7 +177,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
             this.currentDomain = "fiskheroes";
             this.loadV9Sounds(manager);
             this.loadSounds(manager);
-            this.loadQueue.forEach(Minecraft.getMinecraft().getTextureManager()::bindTexture);
+            this.loadQueue.forEach(Minecraft.getInstance().getTextureManager()::bindTexture);
             this.loadQueue.clear();
             this.logWarnings = false;
             this.currentDomain = null;
@@ -281,7 +281,7 @@ public enum SHResourceHandler implements IResourceManagerReloadListener {
    }
 
    public void clearTextures() {
-      Map map = SHReflection.mapTextureObjectsField.get(Minecraft.getMinecraft().getTextureManager());
+      Map map = SHReflection.mapTextureObjectsField.get(Minecraft.getInstance().getTextureManager());
 
       for (ResourceLocation location : this.resources) {
          map.remove(location);

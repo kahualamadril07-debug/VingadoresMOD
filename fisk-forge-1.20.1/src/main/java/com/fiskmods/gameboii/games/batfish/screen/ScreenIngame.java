@@ -91,14 +91,14 @@ public class ScreenIngame extends BatfishScreen {
             g2d.fillRect(0, 0, this.width, this.height);
          }
 
-         Random rand = new Random();
+         Random random = new Random();
 
          for (int var12 = 0; var12 < this.height; var12++) {
-            rand.setSeed(GameboiiMath.floor(heightPos / 64.0 * 9.0 * 8000.0 / 8.0 - var12) * 184594917L);
+            random.setSeed(GameboiiMath.floor(heightPos / 64.0 * 9.0 * 8000.0 / 8.0 - var12) * 184594917L);
 
             for (int x = 0; x < this.width; x++) {
-               if (rand.nextFloat() < 0.001) {
-                  int opacity = GameboiiMath.clamp((int)(Math.min(heightPos / 100.0, 1.0) * rand.nextInt(200) * rand.nextDouble()), 0, 255);
+               if (random.nextFloat() < 0.001) {
+                  int opacity = GameboiiMath.clamp((int)(Math.min(heightPos / 100.0, 1.0) * random.nextInt(200) * random.nextDouble()), 0, 255);
                   if (opacity > 0) {
                      g2d.setColor(new Color(opacity << 24 | 16777215, true));
                      g2d.fillRect(x - 1, var12 - 1, 2, 2 + GameboiiMath.floor(Math.max(p.motionY, 0.0F) * 0.5));

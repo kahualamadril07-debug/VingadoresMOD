@@ -56,7 +56,7 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
       LivingEntity entity, Hero hero, ModifierEntry entry, MovingObjectPosition mop, List<Entity> targets, float radius, double range, float progress
    ) {
       for (Entity target : targets) {
-         if (entity.ticksExisted % 4 == 0) {
+         if (entity.tickCount % 4 == 0) {
             target.hurtResistantTime = 0;
          }
 

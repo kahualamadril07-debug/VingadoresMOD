@@ -64,9 +64,9 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
       if (this.target != null) {
          int ticks = 60;
          this.target.motionX = this.target.motionZ = 0.0;
-         if (this.ticksExisted < ticks / 2.5F) {
-            this.target.motionY = this.target.motionY + (0.075 + 0.04 * FiskMath.curveCrests(Math.min(this.ticksExisted * 2.5F / ticks, 1.0F)));
-         } else if (this.ticksExisted < ticks - 5) {
+         if (this.tickCount < ticks / 2.5F) {
+            this.target.motionY = this.target.motionY + (0.075 + 0.04 * FiskMath.curveCrests(Math.min(this.tickCount * 2.5F / ticks, 1.0F)));
+         } else if (this.tickCount < ticks - 5) {
             this.target.motionY *= 0.9;
             this.target.motionY += 0.075;
          } else {
@@ -75,7 +75,7 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
          }
       }
 
-      if (this.ticksExisted > 60 || this.target != null && this.target.isDead) {
+      if (this.tickCount > 60 || this.target != null && this.target.isDead) {
          if (this.target != null && !this.target.isDead && !this.level.isClientSide) {
             if (this.target instanceof Creeper) {
                SHReflection.creeperExplode((Creeper)this.target);

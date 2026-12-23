@@ -34,7 +34,7 @@ public class HudElementHotbar extends HudElement {
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
          boolean flag = this.mc.playerController.shouldDrawHUD();
-         this.iter = HeroTracker.iter(this.mc.thePlayer);
+         this.iter = HeroTracker.iter(this.mc.player);
          if (flag) {
             this.renderArmorProtection(width, height);
          }
@@ -62,15 +62,15 @@ public class HudElementHotbar extends HudElement {
    }
 
    public void renderPowerHud(PowerHud hud, int width, int height, boolean flag) {
-      if (hud.shouldRender(this.mc.thePlayer)) {
+      if (hud.shouldRender(this.mc.player)) {
          switch (hud.getType()) {
             case CHARGE:
                this.mc.getTextureManager().bindTexture(hud.texture);
-               this.renderCharge((e, h) -> true, 0, 0, 128, 16, hud.getData(this.mc.thePlayer), width, height, flag);
+               this.renderCharge((e, h) -> true, 0, 0, 128, 16, hud.getData(this.mc.player), width, height, flag);
                break;
             case PROGRESS:
                this.mc.getTextureManager().bindTexture(hud.texture);
-               this.renderCooldown((e, h) -> true, 0, 0, 128, 16, hud.getData(this.mc.thePlayer), width, height, flag);
+               this.renderCooldown((e, h) -> true, 0, 0, 128, 16, hud.getData(this.mc.player), width, height, flag);
          }
       }
    }
@@ -79,11 +79,11 @@ public class HudElementHotbar extends HudElement {
       this.setupAlpha();
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       float amount;
-      if (this.iter != null && (amount = SHAttributes.getArmorProtection(this.mc.thePlayer, this.iter.hero)) > 0.0F) {
+      if (this.iter != null && (amount = SHAttributes.getArmorProtection(this.mc.player, this.iter.hero)) > 0.0F) {
          int barWidth = Math.round(amount * 79.0F);
          int left = width / 2 - 91;
          int top = height - GuiIngameForge.left_height;
-         if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
+         if (ForgeHooks.getArmorValue(this.mc.player) == 0) {
             top += 10;
          }
 
@@ -92,9 +92,9 @@ public class HudElementHotbar extends HudElement {
          if (barWidth > 0) {
             int barWidth1 = 0;
             if (this.iter != null
-               && this.iter.hero.hasEnabledModifier(this.mc.thePlayer, Modifier.METAL_SKIN)
-               && this.iter.hero.hasActiveModifier(this.mc.thePlayer, Modifier.FIRE_IMMUNITY)) {
-               barWidth1 = barWidth - Math.round(Vars.METAL_HEAT.interpolate(this.mc.thePlayer) * barWidth);
+               && this.iter.hero.hasEnabledModifier(this.mc.player, Modifier.METAL_SKIN)
+               && this.iter.hero.hasActiveModifier(this.mc.player, Modifier.FIRE_IMMUNITY)) {
+               barWidth1 = barWidth - Math.round(Vars.METAL_HEAT.interpolate(this.mc.player) * barWidth);
                if (barWidth1 > 0) {
                   barWidth -= barWidth1;
                }
@@ -115,13 +115,13 @@ public class HudElementHotbar extends HudElement {
 
    public void renderShrinkCooldown(int width, int height, boolean flag) {
       this.setupAlpha();
-      float t = Vars.QR_TIMER.get(this.mc.thePlayer);
+      float t = Vars.QR_TIMER.get(this.mc.player);
       if (t > 0.0F) {
          this.mc.getTextureManager().bindTexture(ICONS);
          if (flag) {
             int left = width / 2 - 91;
             int top = height - GuiIngameForge.left_height;
-            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.player) == 0) {
                top += 14;
             }
 
@@ -168,7 +168,7 @@ public class HudElementHotbar extends HudElement {
    }
 
    public void renderCharge(DataPredicate p, int u, int v, int uvWidth, int uvHeight, float t, int width, int height, boolean flag) {
-      if (t > 0.0F && p.test(this.mc.thePlayer, this.iter)) {
+      if (t > 0.0F && p.test(this.mc.player, this.iter)) {
          this.setupAlpha();
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          int left = width / 2 - 41;
@@ -176,7 +176,7 @@ public class HudElementHotbar extends HudElement {
          if (flag) {
             left -= 50;
             top -= 6;
-            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.player) == 0) {
                top += 10;
             }
          }
@@ -188,7 +188,7 @@ public class HudElementHotbar extends HudElement {
    }
 
    public void renderCooldown(DataPredicate p, int u, int v, int uvWidth, int uvHeight, float t, int width, int height, boolean flag) {
-      if (t > 0.0F && p.test(this.mc.thePlayer, this.iter)) {
+      if (t > 0.0F && p.test(this.mc.player, this.iter)) {
          this.setupAlpha();
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
          int left = width / 2 - 41;
@@ -196,7 +196,7 @@ public class HudElementHotbar extends HudElement {
          if (flag) {
             left -= 50;
             top -= 10;
-            if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
+            if (ForgeHooks.getArmorValue(this.mc.player) == 0) {
                top += 14;
             }
          }
@@ -220,7 +220,7 @@ public class HudElementHotbar extends HudElement {
          this.mc.getTextureManager().bindTexture(ICONS);
          int left = width / 2 - 91;
          int top = height - GuiIngameForge.left_height;
-         if (ForgeHooks.getArmorValue(this.mc.thePlayer) == 0) {
+         if (ForgeHooks.getArmorValue(this.mc.player) == 0) {
             top += 10;
          }
 
@@ -236,14 +236,14 @@ public class HudElementHotbar extends HudElement {
    public void tick() {
       if (!this.mc.isGamePaused()) {
          if (this.massWarningTimer == 0
-            && Modifier.SIZE_MANIPULATION.test(this.mc.thePlayer, this.iter)
-            && Vars.QR_TIMER.get(this.mc.thePlayer) > 0.8F
-            && Rule.ALLOW_QR.get(this.mc.thePlayer, this.iter)) {
+            && Modifier.SIZE_MANIPULATION.test(this.mc.player, this.iter)
+            && Vars.QR_TIMER.get(this.mc.player) > 0.8F
+            && Rule.ALLOW_QR.get(this.mc.player, this.iter)) {
             this.massWarningTimer = 15;
          }
 
          if (this.iter != null) {
-            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.tick(this.mc.thePlayer));
+            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.tick(this.mc.player));
          }
 
          if (this.massWarningTimer > 0) {

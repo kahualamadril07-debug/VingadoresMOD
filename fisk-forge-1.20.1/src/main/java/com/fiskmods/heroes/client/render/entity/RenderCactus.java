@@ -57,7 +57,7 @@ public class RenderCactus extends RenderLiving {
             this.rotateCorpse(entity, f4, f2, partialTicks);
             if (!entity.isInvisible()) {
                this.renderModel(entity);
-            } else if (!entity.isInvisibleToPlayer(Minecraft.getMinecraft().thePlayer)) {
+            } else if (!entity.isInvisibleToPlayer(Minecraft.getInstance().player)) {
                boolean inventoryTint = this.field_147909_c.useInventoryTint;
                this.field_147909_c.useInventoryTint = false;
                GL11.glPushMatrix();

@@ -20,7 +20,7 @@ public class ArrowRenderer extends FiskRegistryEntry<ArrowRenderer> {
    public static final FiskSimpleRegistry<ArrowRenderer> REGISTRY = new FiskSimpleRegistry<>("fiskheroes", "normal");
    public static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/heroes/arrow/arrow.png");
    protected static final ModelArrow MODEL = new ModelArrow();
-   protected static Minecraft mc = Minecraft.getMinecraft();
+   protected static Minecraft mc = Minecraft.getInstance();
    protected static ItemRenderer itemRenderer = new ItemRenderer(mc);
 
    public ArrowRenderer() {

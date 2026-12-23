@@ -212,17 +212,17 @@ public enum HeroPackEngine {
    }
 
    public boolean isSyncing(Entity entity) {
-      return this.syncing.contains(entity.getUniqueID());
+      return this.syncing.contains(entity.getUUID());
    }
 
    public void finishSyncing(Entity entity) {
-      this.syncing.remove(entity.getUniqueID());
+      this.syncing.remove(entity.getUUID());
    }
 
    @SubscribeEvent
    public void onServerConnectionFromClient(ServerConnectionFromClientEvent event) {
       if (this.lastPackData instanceof HeroPackSerializer) {
-         this.syncing.add(((NetHandlerPlayServer)event.handler).playerEntity.getUniqueID());
+         this.syncing.add(((NetHandlerPlayServer)event.handler).playerEntity.getUUID());
          NetworkDispatcher dispatcher = NetworkDispatcher.get(event.manager);
          MessageHeroPacks.sync(
             (HeroPackSerializer)this.lastPackData, HeroPackEngine.ResourceReloadScope.ALL, false, t -> SHNetworkManager.wrapper.sendTo(t, dispatcher)

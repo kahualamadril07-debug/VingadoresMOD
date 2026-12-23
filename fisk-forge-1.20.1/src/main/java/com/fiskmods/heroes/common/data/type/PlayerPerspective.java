@@ -46,9 +46,9 @@ public class PlayerPerspective {
    }
 
    public static void renderTick(Minecraft mc, float scale, float partialTicks) {
-      update(mc.thePlayer, scale, partialTicks);
+      update(mc.player, scale, partialTicks);
       boolean overrideCamDist = false;
-      if (!shouldOverrideView() && !SHHelper.shouldOverrideReachDistance(mc.thePlayer)) {
+      if (!shouldOverrideView() && !SHHelper.shouldOverrideReachDistance(mc.player)) {
          if (prevRenderer != null && mc.entityRenderer == renderer) {
             mc.entityRenderer = prevRenderer;
             overrideCamDist = true;

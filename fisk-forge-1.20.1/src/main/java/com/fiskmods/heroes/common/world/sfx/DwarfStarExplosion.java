@@ -34,7 +34,7 @@ public class DwarfStarExplosion {
       int minZ = Mth.floor(z - size - 1.0);
       int maxZ = Mth.floor(z + size + 1.0);
       List<Entity> list = world.getEntities(exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
-      Vec3 vec3 = Vec3.createVectorHelper(x, y, z);
+      Vec3 vec3 = Vec3.create(x, y, z);
 
       for (Entity entity : list) {
          double dist = entity.distanceTo(x, y, z) / size;
@@ -42,7 +42,7 @@ public class DwarfStarExplosion {
             double d5 = entity.posX - x;
             double d6 = entity.posY + entity.getEyeHeight() - y;
             double d7 = entity.posZ - z;
-            double d9 = Mth.sqrt_double(d5 * d5 + d6 * d6 + d7 * d7);
+            double d9 = Mth.sqrt(d5 * d5 + d6 * d6 + d7 * d7);
             if (d9 != 0.0) {
                double density = world.getBlockDensity(vec3, entity.boundingBox);
                double d11 = (1.0 - dist) * density;
@@ -67,16 +67,16 @@ public class DwarfStarExplosion {
                }
 
                if (entity instanceof Player) {
-                  map.put(entity, Vec3.createVectorHelper(d5 * d11, d6 * d11, d7 * d11));
+                  map.put(entity, Vec3.create(d5 * d11, d6 * d11, d7 * d11));
                }
             }
          }
       }
 
-      world.playSound(x, y, z, "random.explode", 3.0F, 0.8F + world.rand.nextFloat() * 0.2F);
+      world.playSound(x, y, z, "random.explode", 3.0F, 0.8F + world.random.nextFloat() * 0.2F);
       float range = 64.0F;
 
-      for (Player player : world.playerEntities) {
+      for (Player player : world.players()) {
          if (player.distanceToSqr(x, y, z) < range * range) {
             ByteBuf buf = Unpooled.buffer();
             Vec3 m = map.get(player);
@@ -104,12 +104,12 @@ public class DwarfStarExplosion {
       for (int i = 0; i < 100; i++) {
          SHParticleType.DWARF_STAR_ENERGY
             .spawn(
-               x + (world.rand.nextFloat() - 0.5F) * f,
-               y + (world.rand.nextFloat() - 0.5F) * f,
-               z + (world.rand.nextFloat() - 0.5F) * f,
-               (world.rand.nextFloat() - 0.5F) * f1,
-               (world.rand.nextFloat() - 0.5F) * f1,
-               (world.rand.nextFloat() - 0.5F) * f1
+               x + (world.random.nextFloat() - 0.5F) * f,
+               y + (world.random.nextFloat() - 0.5F) * f,
+               z + (world.random.nextFloat() - 0.5F) * f,
+               (world.random.nextFloat() - 0.5F) * f1,
+               (world.random.nextFloat() - 0.5F) * f1,
+               (world.random.nextFloat() - 0.5F) * f1
             );
       }
 

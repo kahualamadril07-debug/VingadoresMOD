@@ -34,7 +34,7 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
 
    public FiskHeroesCore() {
       super(new ModMetadata());
-      ModMetadata meta = this.getMetadata();
+      ModMetadata meta = this.getDamageValue();
       meta.modId = "fiskheroescore";
       meta.name = "Fisk's Superheroes Core";
       meta.parent = "fiskheroes";

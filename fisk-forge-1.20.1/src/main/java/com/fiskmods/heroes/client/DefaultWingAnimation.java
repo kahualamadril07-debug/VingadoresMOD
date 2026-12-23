@@ -24,7 +24,7 @@ public class DefaultWingAnimation {
       float drag = 0.0F;
       if (SHPredicates.GLIDING_FLIGHT2.test(entity)) {
          boost = Math.max(1.0F - timer, FiskMath.curve(Vars.GLIDING_TIMER.interpolate(entity)));
-         drag = Mth.sqrt_double(motion.x * motion.x + motion.z * motion.z);
+         drag = Mth.sqrt(motion.x * motion.x + motion.z * motion.z);
          drag = Mth.sqrt(FiskMath.curve(Math.min(drag / 2.0F, 1.0F)));
          int i = motion.y < 0.0 ? -1 : 1;
          descent = Math.min(i * (float)motion.y / 2.0F, 1.0F);

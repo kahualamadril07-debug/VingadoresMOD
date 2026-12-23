@@ -31,7 +31,7 @@ public class EntityCactusArrow extends EntityTrickArrow {
 
    public void explode() {
       if (!this.level.isClientSide) {
-         int j = 20 + this.rand.nextInt(2);
+         int j = 20 + this.random.nextInt(2);
 
          for (int i = 0; i < j; i++) {
             EntityCactusSpike entity = new EntityCactusSpike(this.level);
@@ -41,9 +41,9 @@ public class EntityCactusArrow extends EntityTrickArrow {
 
             float multiplier = 0.2F;
             float divider = 0.05F;
-            entity.motionX = (this.posX - this.xo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionY = (this.posY - this.yo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionZ = (this.posZ - this.zo) / divider + (this.rand.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionX = (this.posX - this.xo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionY = (this.posY - this.yo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionZ = (this.posZ - this.zo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
             entity.setPos(this.posX, this.posY, this.posZ);
             this.level.addFreshEntity(entity);
          }

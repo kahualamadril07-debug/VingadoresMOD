@@ -19,10 +19,10 @@ public enum RenderBlockRadiantOlivineSmear implements ISimpleBlockRenderingHandl
    }
 
    public boolean renderWorldBlock(BlockGetter world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
-      Random rand = new Random(x * 267744905 + z * 37129384 + y * 107244378);
+      Random random = new Random(x * 267744905 + z * 37129384 + y * 107244378);
       Tessellator tessellator = Tessellator.instance;
       int metadata = world.getBlockMetadata(x, y, z);
-      int rot = rand.nextInt(4);
+      int rot = random.nextInt(4);
       double d = 0.015625;
       IIcon icon = block.getIcon(0, metadata);
       tessellator.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));

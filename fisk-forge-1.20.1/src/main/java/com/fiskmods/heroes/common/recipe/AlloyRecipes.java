@@ -67,7 +67,7 @@ public enum AlloyRecipes {
          || stack1 != null
             && stack2 != null
             && stack2.getItem() == stack1.getItem()
-            && (stack2.getMetadata() == 32767 || stack2.getMetadata() == stack1.getMetadata())
+            && (stack2.getDamageValue() == 32767 || stack2.getDamageValue() == stack1.getDamageValue())
             && stack1.stackSize >= stack2.stackSize;
    }
 

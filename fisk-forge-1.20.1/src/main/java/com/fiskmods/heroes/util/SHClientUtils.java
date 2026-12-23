@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class SHClientUtils {
    private static final Map<Player, Vec3> PREV_MOTION = new WeakHashMap<>();
-   private static final Minecraft MC = Minecraft.getMinecraft();
+   private static final Minecraft MC = Minecraft.getInstance();
 
    public SHClientUtils() {
    }
@@ -42,7 +42,7 @@ public class SHClientUtils {
          }
       }
 
-      return player.getUniqueID().toString();
+      return player.getUUID().toString();
    }
 
    public static double getVelocity(LivingEntity entity) {
@@ -90,14 +90,14 @@ public class SHClientUtils {
    public static void updatePrevMotion(Player player) {
       PREV_MOTION.put(
          player,
-         Vec3.createVectorHelper(
+         Vec3.create(
             player.posX - player.xo, player.posY - player.yo, player.posZ - player.zo
          )
       );
    }
 
    public static Vec3 getCurrMotion(Entity entity) {
-      return Vec3.createVectorHelper(
+      return Vec3.create(
          entity.posX - entity.xo, entity.posY - entity.yo, entity.posZ - entity.zo
       );
    }
@@ -106,7 +106,7 @@ public class SHClientUtils {
       Vec3 curr = getCurrMotion(entity);
       if (entity instanceof Player) {
          Vec3 prev = PREV_MOTION.getOrDefault(entity, curr);
-         return Vec3.createVectorHelper(
+         return Vec3.create(
             SHRenderHelper.interpolate(curr.x, prev.x),
             SHRenderHelper.interpolate(curr.y, prev.y),
             SHRenderHelper.interpolate(curr.z, prev.z)
@@ -119,7 +119,7 @@ public class SHClientUtils {
    public static Vec3 getMotion(Player player) {
       Vec3 curr = getCurrMotion(player);
       Vec3 prev = PREV_MOTION.getOrDefault(player, curr);
-      return Vec3.createVectorHelper(
+      return Vec3.create(
          SHRenderHelper.interpolate(curr.x, prev.x),
          SHRenderHelper.interpolate(curr.y, prev.y),
          SHRenderHelper.interpolate(curr.z, prev.z)

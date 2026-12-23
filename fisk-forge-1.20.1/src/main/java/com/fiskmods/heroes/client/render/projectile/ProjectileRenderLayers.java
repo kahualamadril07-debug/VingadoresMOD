@@ -47,14 +47,14 @@ public enum ProjectileRenderLayers implements ProjectileRenderLayer {
    SHADING {
       @Override
       public void setupRenderLayer() {
-         Minecraft.getMinecraft().entityRenderer.enableLightmap(0.0);
+         Minecraft.getInstance().entityRenderer.enableLightmap(0.0);
          RenderHelper.enableStandardItemLighting();
       }
 
       @Override
       public void cleanRenderLayer() {
          RenderHelper.disableStandardItemLighting();
-         Minecraft.getMinecraft().entityRenderer.disableLightmap(0.0);
+         Minecraft.getInstance().entityRenderer.disableLightmap(0.0);
       }
 
       @Override

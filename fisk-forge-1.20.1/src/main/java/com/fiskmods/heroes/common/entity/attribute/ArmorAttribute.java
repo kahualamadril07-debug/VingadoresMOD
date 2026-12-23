@@ -100,7 +100,7 @@ public enum ArmorAttribute implements Attribute {
    }
 
    public Map<AttributePair, UUID> getGlobalUUIDs(LivingEntity entity) {
-      return this.globalUUIDs.computeIfAbsent(entity.getUniqueID(), k -> new HashMap<>());
+      return this.globalUUIDs.computeIfAbsent(entity.getUUID(), k -> new HashMap<>());
    }
 
    public UUID createUUID(LivingEntity entity, AttributePair pair) {

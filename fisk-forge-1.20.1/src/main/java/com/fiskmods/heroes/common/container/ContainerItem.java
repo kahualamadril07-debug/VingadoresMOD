@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
    public final T inventory;
 
-   public ContainerItem(InventoryPlayer inventoryPlayer, final T inventoryItem, int offset, Function<Integer, int[]> slotPos) {
+   public ContainerItem(Inventory inventoryPlayer, final T inventoryItem, int offset, Function<Integer, int[]> slotPos) {
       super(inventoryPlayer.player.level);
       this.inventory = inventoryItem;
 
@@ -27,7 +27,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
    }
 
    @Override
-   public Slot makeInventorySlot(InventoryPlayer inventoryPlayer, int index, int x, int y) {
+   public Slot makeInventorySlot(Inventory inventoryPlayer, int index, int x, int y) {
       return this.inventory.containerItem == null && index == this.inventory.itemSlot ? new Slot(inventoryPlayer, index, x, y) {
          public boolean canTakeStack(Player player) {
             return false;

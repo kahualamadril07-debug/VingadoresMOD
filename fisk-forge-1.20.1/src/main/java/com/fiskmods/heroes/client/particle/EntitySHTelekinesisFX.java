@@ -24,9 +24,9 @@ public class EntitySHTelekinesisFX extends EntityFX {
       this.origin = entity;
       this.rotation = vec3;
       this.direction = vec31;
-      this.colors = new ParticleColors(color, this.rand);
+      this.colors = new ParticleColors(color, this.random);
       this.refreshDimensions(0.05F, 0.05F);
-      this.particleScale = this.particleScale * (0.8F + this.rand.nextFloat() * 0.2F);
+      this.particleScale = this.particleScale * (0.8F + this.random.nextFloat() * 0.2F);
       this.particleMaxAge = (int)(6.0 / (Math.random() * 0.4 + 0.6));
       this.noClip = true;
       this.tick();

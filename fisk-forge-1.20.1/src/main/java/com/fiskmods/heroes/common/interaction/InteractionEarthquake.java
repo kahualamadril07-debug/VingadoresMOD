@@ -37,7 +37,7 @@ public class InteractionEarthquake extends InteractionBase {
          Hero hero = HeroTracker.get(sender);
          ModifierEntry e;
          if (hero != null && (e = hero.getEnabledModifier(sender, Modifier.EARTHQUAKE)) != null) {
-            Vec3 vec3 = Vec3.createVectorHelper(info.x + 0.5F, info.y + 0.5F, info.z + 0.5F);
+            Vec3 vec3 = Vec3.create(info.x + 0.5F, info.y + 0.5F, info.z + 0.5F);
             DamageProfile profile = e.get(PowerProperty.DAMAGE_PROFILE);
             float radius = e.get(PowerProperty.RADIUS);
             float knockback = e.get(PowerProperty.KNOCKBACK);

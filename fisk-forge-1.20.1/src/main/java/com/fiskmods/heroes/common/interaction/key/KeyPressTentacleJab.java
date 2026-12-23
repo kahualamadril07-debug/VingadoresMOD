@@ -40,8 +40,8 @@ public class KeyPressTentacleJab extends KeyPressBase {
       if (side.isServer()) {
          List<EntityTentacle> tentacles = ModifierTentacles.getTentacles(sender, Vars.TENTACLES.get(sender), EntityTentacle::isAvailable);
          if (!tentacles.isEmpty()) {
-            Random rand = new Random();
-            tentacles.get(rand.nextInt(tentacles.size())).startJab(this.type);
+            Random random = new Random();
+            tentacles.get(random.nextInt(tentacles.size())).startJab(this.type);
          }
       }
    }

@@ -147,7 +147,7 @@ public enum PizzaRecipes implements FlavorAttributes {
             || stack != null
                && stack1 != null
                && stack1.getItem() == stack.getItem()
-               && (stack1.getMetadata() == 32767 || stack1.getMetadata() == stack.getMetadata())) {
+               && (stack1.getDamageValue() == 32767 || stack1.getDamageValue() == stack.getDamageValue())) {
             return e.getValue();
          }
       }

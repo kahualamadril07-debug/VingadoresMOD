@@ -19,7 +19,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
    private int lastFuelAmount;
    private int lastBurnTime;
 
-   public ContainerAlloySmeltery(InventoryPlayer inventoryPlayer, TileEntityAlloySmeltery tile) {
+   public ContainerAlloySmeltery(Inventory inventoryPlayer, TileEntityAlloySmeltery tile) {
       super(tile);
       this.addSlotToContainer(new Slot(tile, 0, 67, 19));
       this.addSlotToContainer(new Slot(tile, 1, 85, 19));

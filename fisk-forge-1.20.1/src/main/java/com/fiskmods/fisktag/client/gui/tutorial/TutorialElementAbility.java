@@ -12,7 +12,7 @@ public class TutorialElementAbility extends TutorialElementKeybind {
 
    @Override
    public boolean shouldTrigger(TutorialHandler handler) {
-      HeroIteration iter = HeroTracker.iter(MC.thePlayer);
-      return iter != null && iter.hero.getFuncBoolean(MC.thePlayer, "fisktagScroll", false);
+      HeroIteration iter = HeroTracker.iter(MC.player);
+      return iter != null && iter.hero.getFuncBoolean(MC.player, "fisktagScroll", false);
    }
 }

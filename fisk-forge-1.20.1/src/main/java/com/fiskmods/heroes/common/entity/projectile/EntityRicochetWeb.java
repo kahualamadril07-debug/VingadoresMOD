@@ -35,12 +35,12 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
 
    @Override
    protected void defineSynchedData() {
-      this.dataWatcher.addObject(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
-      if (this.dataWatcher.getWatchableObjectByte(2) > 0) {
+      if (this.entityData.getWatchableObjectByte(2) > 0) {
          super.onImpactBlock(mop);
       } else {
          ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
@@ -60,13 +60,13 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
             this.posZ = mop.hitVec.z;
             this.arrowShake = 7;
             if (!this.level.isClientSide) {
-               this.dataWatcher.updateObject(2, (byte)1);
+               this.entityData.updateObject(2, (byte)1);
             } else {
                this.doParticles();
             }
          }
 
-         this.playSound(SHSounds.ENTITY_WEB_BOUNCE.toString(), 1.0F, 0.75F + this.rand.nextFloat() * 0.5F);
+         this.playSound(SHSounds.ENTITY_WEB_BOUNCE.toString(), 1.0F, 0.75F + this.random.nextFloat() * 0.5F);
       }
    }
 

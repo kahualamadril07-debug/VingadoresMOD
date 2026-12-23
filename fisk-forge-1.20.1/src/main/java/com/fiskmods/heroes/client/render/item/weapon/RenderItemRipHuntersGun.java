@@ -21,7 +21,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum RenderItemRipHuntersGun implements IItemRenderer {
    INSTANCE;
 
-   private static final Vec3 DEFAULT_COLOR = Vec3.createVectorHelper(0.0, 0.37, 1.0);
+   private static final Vec3 DEFAULT_COLOR = Vec3.create(0.0, 0.37, 1.0);
    private static final ResourceLocation TEXTURE = new ResourceLocation("fiskheroes", "textures/models/rip_hunters_gun.png");
    private static final ResourceLocation TEXTURE_LIGHTS = new ResourceLocation("fiskheroes", "textures/models/rip_hunters_gun_lights.png");
    private static final ModelRipHuntersGun MODEL = new ModelRipHuntersGun();
@@ -62,7 +62,7 @@ public enum RenderItemRipHuntersGun implements IItemRenderer {
          GL11.glScalef(scale, scale, scale);
       } else if (type == ItemRenderType.INVENTORY) {
          float scale = 0.7F;
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
          GL11.glTranslatef(0.0F, -0.5F, -0.5F);
          GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);

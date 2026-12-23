@@ -21,12 +21,12 @@ public class BlockFrostedIce extends BlockIce {
       return false;
    }
 
-   public void tick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random random) {
       int metadata = world.getBlockMetadata(x, y, z);
-      if (rand.nextInt(3) != 0 && (this.getNeighboringIce(world, x, y, z) >= 4 || world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) <= 11 - metadata)) {
-         world.scheduleTick(x, y, z, this, Mth.getRandomIntegerInRange(rand, 20, 40));
+      if (random.nextInt(3) != 0 && (this.getNeighboringIce(world, x, y, z) >= 4 || world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) <= 11 - metadata)) {
+         world.scheduleTick(x, y, z, this, Mth.getRandomIntegerInRange(random, 20, 40));
       } else {
-         this.tryMelt(world, x, y, z, rand, true);
+         this.tryMelt(world, x, y, z, random, true);
       }
    }
 
@@ -53,17 +53,17 @@ public class BlockFrostedIce extends BlockIce {
       return i;
    }
 
-   protected void tryMelt(Level world, int x, int y, int z, Random rand, boolean cascade) {
+   protected void tryMelt(Level world, int x, int y, int z, Random random, boolean cascade) {
       int metadata = world.getBlockMetadata(x, y, z);
       if (metadata < 3) {
          world.setBlockMetadataWithNotify(x, y, z, metadata + 1, 2);
-         world.scheduleTick(x, y, z, this, Mth.getRandomIntegerInRange(rand, 20, 40));
+         world.scheduleTick(x, y, z, this, Mth.getRandomIntegerInRange(random, 20, 40));
       } else {
          this.meltIntoWater(world, x, y, z);
          if (cascade) {
             for (ForgeDirection dir : ForgeDirection.values()) {
                if (world.getBlockState(x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ) == this) {
-                  this.tryMelt(world, x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ, rand, false);
+                  this.tryMelt(world, x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ, random, false);
                }
             }
          }

@@ -97,7 +97,7 @@ public class Sidebar extends Gui implements FabricatorColors {
                      this.selected.particles.add(new GuiParticle(-1, 10));
                   }
 
-                  Minecraft.getMinecraft()
+                  Minecraft.getInstance()
                      .getSoundHandler()
                      .playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation(SHSounds.BLOCK_SUITAUGMENTOR_INVEST.toString()), 1.0F));
                   return true;
@@ -132,7 +132,7 @@ public class Sidebar extends Gui implements FabricatorColors {
             this.showPreview = !this.showPreview;
             mc.getSoundHandler().playSound(PositionedSoundRecord.createPositionedSoundRecord(new ResourceLocation("gui.button.press"), 1.0F));
          } else if (this.unlockButton.isHovering && this.selected != null) {
-            FabricatorData.NodeEntry e = this.selected.entry.get(mc.thePlayer);
+            FabricatorData.NodeEntry e = this.selected.entry.get(mc.player);
             if (e != null && !e.isUnlocked()) {
                int sum = 0;
 
@@ -330,7 +330,7 @@ public class Sidebar extends Gui implements FabricatorColors {
          y += fontRenderer.FONT_HEIGHT;
       }
 
-      FabricatorData.NodeEntry e = this.selected.entry.get(mc.thePlayer);
+      FabricatorData.NodeEntry e = this.selected.entry.get(mc.player);
       if (e != null) {
          int left = x;
          boolean empty = true;
@@ -399,7 +399,7 @@ public class Sidebar extends Gui implements FabricatorColors {
             for (PriceType type : PriceType.values()) {
                int max = this.selected.entry.getPriceRequirement(type);
                if (max > 0) {
-                  icons.add(Triple.of(new Point(type.ordinal() * 9, 116), Math.min(type.get(mc.thePlayer), max), max));
+                  icons.add(Triple.of(new Point(type.ordinal() * 9, 116), Math.min(type.get(mc.player), max), max));
                }
             }
 
@@ -444,7 +444,7 @@ public class Sidebar extends Gui implements FabricatorColors {
             int bc0 = 4615027;
             int bc1 = 2107434;
             int tc = 4615027;
-            if (!this.parent.unlocking && e.canUnlock(mc.thePlayer)) {
+            if (!this.parent.unlocking && e.canUnlock(mc.player)) {
                float hover = this.unlockButton.getHoverTimer();
                bc1 = 11400191;
                bc0 = 11400191;
@@ -535,7 +535,7 @@ public class Sidebar extends Gui implements FabricatorColors {
          RenderHelper.enableStandardItemLighting();
          GL11.glTranslatef(0.0F, player.yOffset + 0.075F, 0.0F);
          GL11.glRotatef(10.0F, 1.0F, 0.0F, 0.0F);
-         GL11.glRotatef((mc.thePlayer.ticksExisted + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
+         GL11.glRotatef((mc.player.tickCount + partialTicks) * 2.0F, 0.0F, 1.0F, 0.0F);
          RenderManager.instance.playerViewY = 180.0F;
          RenderManager.instance.renderEntityWithPosYaw(player, 0.0, 0.0, 0.0, 0.0F, 1.0F);
          GL11.glPopMatrix();

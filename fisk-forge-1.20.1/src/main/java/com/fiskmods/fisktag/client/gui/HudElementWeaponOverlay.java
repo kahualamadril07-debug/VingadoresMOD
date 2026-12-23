@@ -31,7 +31,7 @@ public class HudElementWeaponOverlay extends HudElement {
 
    @Override
    public boolean preRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
-      ItemStack stack = this.mc.thePlayer.getMainHandItem();
+      ItemStack stack = this.mc.player.getMainHandItem();
       if ((type == ElementType.ALL || type == ElementType.HELMET || type == ElementType.CROSSHAIRS)
          && stack != null
          && stack.getItem() instanceof ItemFTWeapon) {
@@ -46,15 +46,15 @@ public class HudElementWeaponOverlay extends HudElement {
          }
 
          if (type == ElementType.ALL) {
-            GunEffectManager.GunEffectTimers t = GunEffectManager.getTimers(this.mc.thePlayer);
-            float recoil = t.getRecoil(this.mc.thePlayer, SplitShort.RIGHT);
-            float scope = Vars.SCOPE_TIMER.interpolate(this.mc.thePlayer);
-            renderer.setupRender(this.mc.thePlayer, GLProxy.NULL, "HUD", scope, recoil, false);
+            GunEffectManager.GunEffectTimers t = GunEffectManager.getTimers(this.mc.player);
+            float recoil = t.getRecoil(this.mc.player, SplitShort.RIGHT);
+            float scope = Vars.SCOPE_TIMER.interpolate(this.mc.player);
+            renderer.setupRender(this.mc.player, GLProxy.NULL, "HUD", scope, recoil, false);
          } else if (type == ElementType.HELMET && !renderer.getOverlays().isEmpty()) {
             Runnable draw = this.drawFromAspectRatio(width, height);
 
             for (WeaponOverlay overlay : renderer.getOverlays()) {
-               ResourceLocation texture = renderer.getResource(this.mc.thePlayer, stack, overlay.texture.get(0));
+               ResourceLocation texture = renderer.getResource(this.mc.player, stack, overlay.texture.get(0));
                if (texture != null) {
                   GL11.glDepthMask(false);
                   GL11.glDisable(2929);
@@ -80,14 +80,14 @@ public class HudElementWeaponOverlay extends HudElement {
 
             this.setupAlpha();
             OpenGlHelper.glBlendFunc(775, 769, 1, 0);
-            if (Vars.RECOIL.get(this.mc.thePlayer) > 0.0F
-               || Vars.RELOAD_TIMER.get(this.mc.thePlayer) > 0.0F
-               || weapon.isOutOfAmmo(this.mc.thePlayer, stack)) {
+            if (Vars.RECOIL.get(this.mc.player) > 0.0F
+               || Vars.RELOAD_TIMER.get(this.mc.player) > 0.0F
+               || weapon.isOutOfAmmo(this.mc.player, stack)) {
                f *= 0.3F;
             }
 
             GL11.glColor4f(f, f, f, 1.0F);
-            ResourceLocation texture = renderer.getResource(this.mc.thePlayer, stack, c.texture.get(0));
+            ResourceLocation texture = renderer.getResource(this.mc.player, stack, c.texture.get(0));
             if (texture != null && c.width > 0 && c.height > 0) {
                this.mc.getTextureManager().bindTexture(texture);
                renderer.drawCrosshair(width / 2, height / 2, this.zLevel, SHRenderHelper.interpolate(this.offset, this.prevOffset));
@@ -129,13 +129,13 @@ public class HudElementWeaponOverlay extends HudElement {
    @Override
    public void tick() {
       if (!this.mc.isGamePaused()) {
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          float target = 0.0F;
          WeaponRenderer renderer;
          FiskTagWeapon weapon;
          if (stack != null && (weapon = ItemFTWeapon.get(stack)) != null && (renderer = WeaponRenderer.get(weapon)) != null) {
             WeaponCrosshair c = renderer.getCrosshair();
-            float f = weapon.spread.get(this.mc.thePlayer);
+            float f = weapon.spread.get(this.mc.player);
             target = c.baseDistance + (f < 1.0F ? -c.compressionDistance * (1.0F - f) : c.dilationDistance * (f - 1.0F));
          }
 

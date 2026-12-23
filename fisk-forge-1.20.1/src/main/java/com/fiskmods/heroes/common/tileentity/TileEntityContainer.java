@@ -129,7 +129,7 @@ public abstract class TileEntityContainer extends TileEntitySH implements Contai
          this.setItemStacks(new ItemStack[this.getSizeInventory()]);
 
          for (int i = 0; i < nbttaglist.size(); i++) {
-            CompoundTag nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
+            CompoundTag nbttagcompound1 = nbttaglist.getCompound(i);
             byte slot = nbttagcompound1.getByte("Slot");
             if (slot >= 0 && slot < this.getItemStacks().length) {
                this.getItemStacks()[slot] = ItemStack.loadItemStackFromNBT(nbttagcompound1);

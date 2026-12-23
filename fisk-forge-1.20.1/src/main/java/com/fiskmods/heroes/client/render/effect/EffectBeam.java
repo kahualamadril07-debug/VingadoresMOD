@@ -68,7 +68,7 @@ public enum EffectBeam implements Effect {
       if (timer > 0.0F) {
          HeroIteration iter = HeroTracker.iter(anchor);
          float headYaw = SHRenderHelper.interpolate(anchor.rotationYawHead, anchor.prevRotationYawHead);
-         float time = anchor.ticksExisted + partialTicks;
+         float time = anchor.tickCount + partialTicks;
          double range = Vars.HEAT_VISION_LENGTH.interpolate(anchor);
          double yOffset = Vectors.getOffset(anchor);
          float pitch = SHRenderHelper.interpolate(anchor.xRot, anchor.xRotO);
@@ -153,19 +153,19 @@ public enum EffectBeam implements Effect {
             Vec3 src;
             Vec3 dst;
             if (isFirstPerson) {
-               dst = Vec3.createVectorHelper(0.0, 0.0, range);
+               dst = Vec3.create(0.0, 0.0, range);
                if (data.hasAnchor()) {
-                  src = Vec3.createVectorHelper(offset.x * scale, -offset.y * scale, -offset.z * scale);
+                  src = Vec3.create(offset.x * scale, -offset.y * scale, -offset.z * scale);
                } else {
-                  src = Vec3.createVectorHelper(offset.x * scale, offset.y * scale - 0.2F, offset.z * scale - 0.2F);
+                  src = Vec3.create(offset.x * scale, offset.y * scale - 0.2F, offset.z * scale - 0.2F);
                }
             } else {
-               dst = Vec3.createVectorHelper(0.0, 4.0F * scale * (1.0F - Math.abs(pitch) / 90.0F), range);
+               dst = Vec3.create(0.0, 4.0F * scale * (1.0F - Math.abs(pitch) / 90.0F), range);
                if (data.hasAnchor()) {
                   BodyPart part = HolderAccess.getAnchor(beam);
                   src = Mocap.orient(anchor, biped, part == null ? anchorPart : part, offset, m, 0.0F, scale, isClientPlayer);
                } else {
-                  src = Vec3.createVectorHelper(offset.x * scale, offset.y * scale, (offset.z + 4.0F) * scale);
+                  src = Vec3.create(offset.x * scale, offset.y * scale, (offset.z + 4.0F) * scale);
                   if (!isClientPlayer && anchor.isShiftKeyDown()) {
                      src.y -= 2.0F * scale;
                   }

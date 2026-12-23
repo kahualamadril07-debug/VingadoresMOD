@@ -34,7 +34,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum EliminationTagRenderer {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    EliminationTagRenderer() {
    }
@@ -66,7 +66,7 @@ public enum EliminationTagRenderer {
                for (EliminationTagRenderer.PlayerEntry e : list) {
                   ScoreTeam team;
                   if (e.entity != this.mc.renderViewEntity
-                     && !e.entity.isInvisibleToPlayer(this.mc.thePlayer)
+                     && !e.entity.isInvisibleToPlayer(this.mc.player)
                      && e.entity.isInRangeToRender3d(d0, d1, d2)
                      && (team = ScoreTeam.get(e.entity)) != null) {
                      Tessellator tessellator = Tessellator.instance;
@@ -90,7 +90,7 @@ public enum EliminationTagRenderer {
                      int a1 = 140;
                      int i = 0;
                      y += scale * (head + 2.0F);
-                     if (e.entity.isOnSameTeam(this.mc.thePlayer)) {
+                     if (e.entity.isOnSameTeam(this.mc.player)) {
                         y += 0.3F;
                      }
 

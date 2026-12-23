@@ -18,13 +18,13 @@ public class BatfishSection {
    public final Random random;
    public final int y;
 
-   public BatfishSection(Random rand, int index, boolean flag) {
+   public BatfishSection(Random random, int index, boolean flag) {
       int x = Engine.getWidth() / 3 / 2 - 10;
       int y = index * 160;
       this.y = y;
-      this.random = rand;
+      this.random = random;
       this.generator = flag;
-      this.prepareBoss = this.y >= 72000.0F && (!flag || rand.nextInt(1) == 0);
+      this.prepareBoss = this.y >= 72000.0F && (!flag || random.nextInt(1) == 0);
       this.objects.add(new SupportBeam(-x, y));
       this.objects.add(new SupportBeam(x, y));
       if (index > 0) {
@@ -34,9 +34,9 @@ public class BatfishSection {
          int i = 13;
          int left = -x1;
          int right = x1;
-         int mid = GameboiiMath.getRandomIntegerInRange(rand, left + padding, right - padding);
-         boolean wood = rand.nextBoolean();
-         boolean hasPowerup = rand.nextInt(10) == 0;
+         int mid = GameboiiMath.getRandomIntegerInRange(random, left + padding, right - padding);
+         boolean wood = random.nextBoolean();
+         boolean hasPowerup = random.nextInt(10) == 0;
          this.objects.add(new FloorObject(left, y, mid - left - i, wood, this.prepareBoss));
          this.objects.add(new FloorObject(mid + i, y, right - mid - i, wood, this.prepareBoss));
          this.objects.add(new FloorGap(mid - i, y, -1, wood, this.prepareBoss));
@@ -47,41 +47,41 @@ public class BatfishSection {
 
          if (this.prepareBoss) {
             this.generator = false;
-            this.objects.add(new SpodermenObject(this.getSafePosX(rand, left + 4, right - 4, mid, i), y, rand));
+            this.objects.add(new SpodermenObject(this.getSafePosX(random, left + 4, right - 4, mid, i), y, random));
             this.objects.add(new SupportBeam(-x, y + 160));
             this.objects.add(new SupportBeam(x, y + 160));
          } else {
-            float builders = rand.nextFloat() * rand.nextFloat() * 3.0F;
+            float builders = random.nextFloat() * random.nextFloat() * 3.0F;
 
             for (int j = 0; j <= builders; j++) {
-               this.objects.add(new BuilderObject(this.getSafePosX(rand, left + 4, right - 4, mid, i), y, rand));
+               this.objects.add(new BuilderObject(this.getSafePosX(random, left + 4, right - 4, mid, i), y, random));
             }
 
             int var18 = 0;
-            y -= 16 + rand.nextInt(8) * 8;
+            y -= 16 + random.nextInt(8) * 8;
 
             for (int j = 0; j < 3; j++) {
                for (int var19 = -2; var19 <= 2; var19++) {
-                  hasPowerup = this.spawnCoin(var18 + var19 * 8, y - 8 * (j + Math.abs(var19)), rand, hasPowerup);
+                  hasPowerup = this.spawnCoin(var18 + var19 * 8, y - 8 * (j + Math.abs(var19)), random, hasPowerup);
                }
             }
          }
       }
    }
 
-   private int getSafePosX(Random rand, int min, int max, int mid, int midR) {
+   private int getSafePosX(Random random, int min, int max, int mid, int midR) {
       int x = mid;
 
       while (x > mid - midR && x < mid + midR) {
-         x = GameboiiMath.getRandomIntegerInRange(rand, min, max);
+         x = GameboiiMath.getRandomIntegerInRange(random, min, max);
       }
 
       return x;
    }
 
-   private boolean spawnCoin(int x, int y, Random rand, boolean hasPowerup) {
-      if (hasPowerup && rand.nextInt(5) == 0) {
-         this.objects.add(new PowerupObject(x, y, rand));
+   private boolean spawnCoin(int x, int y, Random random, boolean hasPowerup) {
+      if (hasPowerup && random.nextInt(5) == 0) {
+         this.objects.add(new PowerupObject(x, y, random));
          return false;
       } else {
          this.objects.add(new CoinObject(x, y));

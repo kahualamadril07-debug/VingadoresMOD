@@ -54,7 +54,7 @@ public enum RenderItemHeatGun implements IItemRenderer {
          GL11.glScalef(scale, scale, scale);
       } else if (type == ItemRenderType.INVENTORY) {
          float scale = 1.4F;
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
          GL11.glTranslatef(0.0F, -0.1F, 0.0F);
          GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);

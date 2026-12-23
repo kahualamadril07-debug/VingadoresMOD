@@ -26,7 +26,7 @@ public class RenderEarthCrack extends Render {
       LivingEntity target = entity.target;
       if (target != null) {
          int hex = HeroRenderProp.getHex(HeroTracker.iter(entity.caster), entity.caster, RenderPropSpellcasting.class, t -> t.colorEarthCrack, 11757311);
-         Random rand = new Random();
+         Random random = new Random();
          Random randPrev = new Random();
          double entityX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
          double entityY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
@@ -35,14 +35,14 @@ public class RenderEarthCrack extends Render {
          double targetY = target.lastTickPosY + (target.posY - target.lastTickPosY) * partialTicks;
          double targetZ = target.lastTickPosZ + (target.posZ - target.lastTickPosZ) * partialTicks;
          long seed = -2743867098925L + 1047228 * entity.getId();
-         int ao = Minecraft.getMinecraft().gameSettings.ambientOcclusion;
+         int ao = Minecraft.getInstance().gameSettings.ambientOcclusion;
          int layers = 3 + ao * 4;
          int segments = 6;
          Vec3 src = Vectors.centerOf(entity);
-         Vec3 dst = Vec3.createVectorHelper(targetX, targetY, targetZ);
+         Vec3 dst = Vec3.create(targetX, targetY, targetZ);
          double d = src.distanceTo(dst);
-         float intensity = (float)(1.5 / d) * FiskMath.curveCrests(Math.min((entity.ticksExisted + partialTicks) / 60.0F * 2.5F, 1.0F));
-         float alpha = FiskMath.animate(entity.ticksExisted + partialTicks, 60.0F, 0.0F, 10.0F, 3.0F) / 2.0F;
+         float intensity = (float)(1.5 / d) * FiskMath.curveCrests(Math.min((entity.tickCount + partialTicks) / 60.0F * 2.5F, 1.0F));
+         float alpha = FiskMath.animate(entity.tickCount + partialTicks, 60.0F, 0.0F, 10.0F, 3.0F) / 2.0F;
          float[] color = SHRenderHelper.hexToRGB(hex);
          GL11.glPushMatrix();
          GL11.glTranslated(x - entityX, y - entityY, z - entityZ);
@@ -52,7 +52,7 @@ public class RenderEarthCrack extends Render {
          for (int i = 0; i < 3; i++) {
             dst = dst.addVector(0.0, target.height / 4.0F, 0.0);
             segments = 1 + Math.min(Mth.ceil(d / 3.0), 8);
-            this.renderLightning(rand, randPrev, entity.ticksExisted + i * 1000, layers, src, dst, segments, intensity, color, alpha, seed);
+            this.renderLightning(random, randPrev, entity.tickCount + i * 1000, layers, src, dst, segments, intensity, color, alpha, seed);
          }
 
          Tessellator tessellator = Tessellator.instance;
@@ -109,7 +109,7 @@ public class RenderEarthCrack extends Render {
    }
 
    private void renderLightning(
-      Random rand, Random randPrev, int ticks, int layers, Vec3 src, Vec3 dst, int segments, float intensity, float[] color, float alpha, long seed
+      Random random, Random randPrev, int ticks, int layers, Vec3 src, Vec3 dst, int segments, float intensity, float[] color, float alpha, long seed
    ) {
       Tessellator tessellator = Tessellator.instance;
 
@@ -127,7 +127,7 @@ public class RenderEarthCrack extends Render {
             opacity = alpha;
          }
 
-         rand.setSeed(seed + ticks / 2 * 10);
+         random.setSeed(seed + ticks / 2 * 10);
          randPrev.setSeed(seed + (ticks - 1) / 2 * 10);
          Vec3 src1 = src;
          Vec3 dst1 = dst;
@@ -136,21 +136,21 @@ public class RenderEarthCrack extends Render {
          SHRenderHelper.faceVec(dst1, src1);
          GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
          double length = src1.distanceTo(dst1);
-         src1 = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+         src1 = Vec3.create(0.0, 0.0, 0.0);
 
          for (int i = 0; i < segments; i++) {
             float f = (float)i / segments;
-            dst1 = Vec3.createVectorHelper(0.0, (i + 1) * length / segments, 0.0);
+            dst1 = Vec3.create(0.0, (i + 1) * length / segments, 0.0);
             if (i < segments - 1) {
                float angle = (float)Math.toRadians(90.0F * intensity) * (1.0F - f);
-               dst1.xRot((SHRenderHelper.interpolate(rand.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
-               dst1.yRot((SHRenderHelper.interpolate(rand.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
-               dst1.rotateAroundZ((SHRenderHelper.interpolate(rand.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
+               dst1.xRot((SHRenderHelper.interpolate(random.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
+               dst1.yRot((SHRenderHelper.interpolate(random.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
+               dst1.rotateAroundZ((SHRenderHelper.interpolate(random.nextFloat(), randPrev.nextFloat()) - 0.5F) * 2.0F * angle);
             } else {
-               dst1 = Vec3.createVectorHelper(0.0, length, 0.0);
+               dst1 = Vec3.create(0.0, length, 0.0);
             }
 
-            dst1.y = Mth.clamp_double(dst1.y, 0.0, length);
+            dst1.y = Mth.clamp(dst1.y, 0.0, length);
             double segmentLength = src1.distanceTo(dst1);
             tessellator.startDrawingQuads();
             tessellator.setColorRGBA_F(afloat[0], afloat[1], afloat[2], opacity);

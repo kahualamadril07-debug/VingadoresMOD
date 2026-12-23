@@ -20,7 +20,7 @@ public class RecipesDualItem implements Recipe {
          ItemStack stack = inventory.getStackInSlot(i);
          if (stack != null) {
             if (type != null && type != stack.getItem()
-               || stack.getMetadata() != 0
+               || stack.getDamageValue() != 0
                || !(stack.getItem() instanceof IDualOptionalItem)
                || ((IDualOptionalItem)stack.getItem()).isDual(stack)) {
                return false;

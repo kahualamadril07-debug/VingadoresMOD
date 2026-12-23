@@ -42,7 +42,7 @@ public class HudElementExperienceBar extends HudElement {
    public void tick() {
       this.prevDisplayTimer = this.displayTimer;
       if (!this.mc.isGamePaused()) {
-         Experience currXp = FTPlayerData.getData(this.mc.thePlayer).getExperience();
+         Experience currXp = FTPlayerData.getData(this.mc.player).getExperience();
          if (this.experience == null) {
             this.experience = new ExperienceImpl();
             this.experience.copyFrom(currXp);

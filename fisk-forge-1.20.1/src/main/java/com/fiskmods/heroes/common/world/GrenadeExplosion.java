@@ -54,7 +54,7 @@ public class GrenadeExplosion {
          int minZ = Mth.floor(z - size - 1.0);
          int maxZ = Mth.floor(z + size + 1.0);
          List<Entity> list = world.getEntities(affectsUser ? null : exploder, AABB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
-         Vec3 vec3 = Vec3.createVectorHelper(x, y, z);
+         Vec3 vec3 = Vec3.create(x, y, z);
 
          for (Entity entity : list) {
             double dist = entity.distanceTo(x, y, z) / size;
@@ -62,7 +62,7 @@ public class GrenadeExplosion {
                double d5 = entity.posX - x;
                double d6 = entity.posY + entity.getEyeHeight() - y;
                double d7 = entity.posZ - z;
-               double d9 = Mth.sqrt_double(d5 * d5 + d6 * d6 + d7 * d7);
+               double d9 = Mth.sqrt(d5 * d5 + d6 * d6 + d7 * d7);
                if (d9 != 0.0) {
                   double density = world.getBlockDensity(vec3, entity.boundingBox);
                   double d11 = (1.0 - dist) * density;
@@ -80,16 +80,16 @@ public class GrenadeExplosion {
                   entity.motionY += d6 * d8;
                   entity.motionZ += d7 * d8;
                   if (entity instanceof Player) {
-                     map.put(entity, Vec3.createVectorHelper(d5 * d11, d6 * d11, d7 * d11));
+                     map.put(entity, Vec3.create(d5 * d11, d6 * d11, d7 * d11));
                   }
                }
             }
          }
 
-         world.playSound(x, y, z, "random.explode", 4.0F, (1.0F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F) * 0.7F);
+         world.playSound(x, y, z, "random.explode", 4.0F, (1.0F + (world.random.nextFloat() - world.random.nextFloat()) * 0.2F) * 0.7F);
          float range = 64.0F;
 
-         for (Player player : world.playerEntities) {
+         for (Player player : world.players()) {
             if (player.distanceToSqr(x, y, z) < range * range) {
                ByteBuf buf = Unpooled.buffer();
                Vec3 m = map.get(player);

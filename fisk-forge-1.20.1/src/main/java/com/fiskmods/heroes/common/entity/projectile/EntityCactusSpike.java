@@ -27,7 +27,7 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
 
    public void tick() {
       super.tick();
-      if (this.ticksExisted > 200) {
+      if (this.tickCount > 200) {
          this.discard();
       }
    }
@@ -58,7 +58,7 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
       if (!SHHelper.shouldIgnoreCollision(this.level, mop)) {
          Entity entity = mop.entityHit;
          if (entity != null) {
-            if (this.rand.nextBoolean()) {
+            if (this.random.nextBoolean()) {
                entity.hurtResistantTime = 0;
             }
 

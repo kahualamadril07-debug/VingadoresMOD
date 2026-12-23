@@ -19,19 +19,19 @@ public class ItemMiniSuit extends ItemFlashRing {
 
    @Override
    public ItemStack onItemRightClick(ItemStack stack, Level world, Player player) {
-      if (!stack.hasTagCompound()) {
+      if (!stack.hasTag()) {
          Hero hero = Hero.REGISTRY.getValues().stream().filter(PREDICATE).findFirst().orElse(null);
-         stack.setTagCompound(new CompoundTag());
+         stack.setTag(new CompoundTag());
          if (hero != null) {
             setContainedArmor(stack, hero.getDefault().createArmorStacks());
          }
-      } else if (stack.getTagCompound().contains("Suit", 8)) {
-         HeroIteration iter = HeroIteration.lookup(stack.getTagCompound().getString("Suit"));
+      } else if (stack.getTag().contains("Suit", 8)) {
+         HeroIteration iter = HeroIteration.lookup(stack.getTag().getString("Suit"));
          if (iter != null) {
             setContainedArmor(stack, iter.createArmorStacks());
          }
 
-         stack.getTagCompound().removeTag("Suit");
+         stack.getTag().remove("Suit");
       }
 
       ItemStack[] armorFromNBT = getArmorFromNBT(stack);

@@ -18,7 +18,7 @@ public interface IDualItemRenderer extends IItemRenderer {
       if (data.length > 1 && data[1] instanceof LivingEntity) {
          entity = (LivingEntity)data[1];
       } else if (type == ItemRenderType.INVENTORY) {
-         entity = Minecraft.getMinecraft().thePlayer;
+         entity = Minecraft.getInstance().player;
       }
 
       boolean mirrored = type == SHEnumHelper.EQUIPPED_FIRST_PERSON_OFFHAND || type == SHEnumHelper.EQUIPPED_OFFHAND;

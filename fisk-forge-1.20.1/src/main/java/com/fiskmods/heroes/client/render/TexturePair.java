@@ -42,7 +42,7 @@ public interface TexturePair {
       if (this.getLights() != null) {
          GL11.glDisable(2896);
          SHRenderHelper.setLighting(15728880);
-         Minecraft.getMinecraft().getTextureManager().bindTexture(this.getLights());
+         Minecraft.getInstance().getTextureManager().bindTexture(this.getLights());
          render.run();
          SHRenderHelper.resetLighting();
          GL11.glEnable(2896);
@@ -54,7 +54,7 @@ public interface TexturePair {
       GL11.glEnable(3008);
       GL11.glBlendFunc(770, 771);
       if (this.getBase() != null) {
-         Minecraft.getMinecraft().getTextureManager().bindTexture(this.getBase());
+         Minecraft.getInstance().getTextureManager().bindTexture(this.getBase());
          render.run();
       }
 

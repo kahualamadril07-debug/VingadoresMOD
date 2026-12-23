@@ -35,7 +35,7 @@ public enum RenderItemDisplayHologram implements IItemRenderer {
          GL11.glScalef(1.3333334F, 1.3333334F, 1.3333334F);
          GL11.glTranslatef(0.0F, 0.5F, 0.0F);
          Block block = Block.getBlockFromItem(stack.getItem());
-         ((RenderBlocks)data[0]).renderBlockAsItem(block, stack.getMetadata(), 1.0F);
+         ((RenderBlocks)data[0]).renderBlockAsItem(block, stack.getDamageValue(), 1.0F);
       }
    }
 }

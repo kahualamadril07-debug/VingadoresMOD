@@ -105,7 +105,7 @@ public class GameProfileHelper {
 
       @SideOnly(Side.CLIENT)
       private void lookupTexture(Type type, SkinAvailableCallback callback) {
-         Minecraft mc = Minecraft.getMinecraft();
+         Minecraft mc = Minecraft.getInstance();
          Map map = mc.getSkinManager().loadSkinFromCache(this.profile);
          if (map.containsKey(type)) {
             mc.getSkinManager().loadSkin((MinecraftProfileTexture)map.get(type), type, callback);

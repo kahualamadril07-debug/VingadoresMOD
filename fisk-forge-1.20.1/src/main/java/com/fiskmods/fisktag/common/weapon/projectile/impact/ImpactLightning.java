@@ -75,11 +75,11 @@ public class ImpactLightning extends ImpactNormal {
          Vec3 src = Vectors.add(target, Vectors.multiply(direction, -0.5));
          float a = 90.0F;
 
-         for (int i = 0; i == 0 || i == 1 && world.rand.nextBoolean(); i++) {
+         for (int i = 0; i == 0 || i == 1 && world.random.nextBoolean(); i++) {
             Vec3 dir = Vectors.multiply(direction, -1.0);
-            dir.xRot((world.rand.nextFloat() * 2.0F - 1.0F) * a);
-            dir.yRot((world.rand.nextFloat() * 2.0F - 1.0F) * a);
-            dir.rotateAroundZ((world.rand.nextFloat() * 2.0F - 1.0F) * a);
+            dir.xRot((world.random.nextFloat() * 2.0F - 1.0F) * a);
+            dir.yRot((world.random.nextFloat() * 2.0F - 1.0F) * a);
+            dir.rotateAroundZ((world.random.nextFloat() * 2.0F - 1.0F) * a);
             dir = dir.normalize();
             Vec3 dst = Vectors.add(src, Vectors.multiply(dir, this.range));
             ProjectileRay ray = ProjectileRay.castTowards(projectile.ray.getShooter(), src, dst, this.speed, 0.0, this.hitRadius);

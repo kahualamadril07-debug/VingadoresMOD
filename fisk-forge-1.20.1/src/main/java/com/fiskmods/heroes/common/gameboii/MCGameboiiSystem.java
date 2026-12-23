@@ -14,14 +14,14 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.resources.ResourceLocation;
 
 public class MCGameboiiSystem extends GameboiiSystem {
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    public MCGameboiiSystem() {
    }
 
    @Override
    public void quit() {
-      this.mc.thePlayer.closeContainer();
+      this.mc.player.closeContainer();
    }
 
    @Override
@@ -44,7 +44,7 @@ public class MCGameboiiSystem extends GameboiiSystem {
    public ISoundDispatcher loadSoundData(Cartridge cartridge, String path) throws IOException {
       ResourceLocation location = new ResourceLocation("fiskheroes", cartridge.id + "." + path.replace('/', '.'));
       return (category, volume, pitch) -> {
-         MovingSoundGameboii sound = new MovingSoundGameboii(location, this.mc.thePlayer, category, volume, pitch);
+         MovingSoundGameboii sound = new MovingSoundGameboii(location, this.mc.player, category, volume, pitch);
          this.mc.getSoundHandler().playSound(sound);
          return sound;
       };

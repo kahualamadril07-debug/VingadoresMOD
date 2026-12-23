@@ -28,7 +28,7 @@ import com.fiskmods.heroes.client.compat.GL11;
 public enum BountyTagRenderer {
    INSTANCE;
 
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
 
    BountyTagRenderer() {
    }
@@ -38,8 +38,8 @@ public enum BountyTagRenderer {
       if (Minecraft.isGuiEnabled()) {
          FiskTagMatch match = FiskTagSession.get(this.mc.theWorld).map(FiskTagSession::getMatch).orElse(null);
          if (match != null && match.getGamemode() == Gamemode.BOUNTYHUNT) {
-            Entity target = FTPlayerData.getData(this.mc.thePlayer).getBountyEntity();
-            if (target != null && target.isAlive() && target != this.mc.renderViewEntity && !target.isInvisibleToPlayer(this.mc.thePlayer)) {
+            Entity target = FTPlayerData.getData(this.mc.player).getBountyEntity();
+            if (target != null && target.isAlive() && target != this.mc.renderViewEntity && !target.isInvisibleToPlayer(this.mc.player)) {
                double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.posX, event.partialTicks);
                double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.posY, event.partialTicks);
                double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.posZ, event.partialTicks);

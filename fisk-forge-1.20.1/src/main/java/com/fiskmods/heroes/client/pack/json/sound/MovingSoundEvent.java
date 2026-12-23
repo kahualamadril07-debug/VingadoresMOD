@@ -146,7 +146,7 @@ public class MovingSoundEvent extends MovingSound implements IDistantSound {
    }
 
    private void updatePosFromEntity() {
-      if (this.theEntity != Minecraft.getMinecraft().thePlayer) {
+      if (this.theEntity != Minecraft.getInstance().player) {
          if (this.event.scale && !Float.isInfinite(this.soundRange)) {
             float scale = Vars.SCALE.get(this.theEntity);
             this.soundRangeF = scale < 1.0F ? (float)Math.pow(scale, 0.6666666666666666) : scale;
@@ -157,7 +157,7 @@ public class MovingSoundEvent extends MovingSound implements IDistantSound {
             if (look != null) {
                Vec3 src = Vectors.getPosition(this.theEntity, 1.0F);
                Vec3 dst = Vectors.add(src, Vectors.multiply(look, Vars.HEAT_VISION_LENGTH.get(this.theEntity)));
-               Vec3 v = Vectors.nearestPointOnLine(src, dst, Minecraft.getMinecraft().thePlayer.getPosition(1.0F));
+               Vec3 v = Vectors.nearestPointOnLine(src, dst, Minecraft.getInstance().player.getPosition(1.0F));
                this.xPosF = (float)v.x;
                this.yPosF = (float)v.y;
                this.zPosF = (float)v.z;

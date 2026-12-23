@@ -64,7 +64,7 @@ public enum ClientEventHandlerFT {
    INSTANCE;
 
    public static final String SCROLL_ABILITY_FUNC = "fisktagScroll";
-   private final Minecraft mc = Minecraft.getMinecraft();
+   private final Minecraft mc = Minecraft.getInstance();
    private final List<Entity> loadedEntities = new ArrayList<>();
 
    ClientEventHandlerFT() {
@@ -74,14 +74,14 @@ public enum ClientEventHandlerFT {
       if (!FTHelper.isGameInProgress(this.mc.theWorld)) {
          return null;
       } else {
-         return hero != null && hero.getFuncBoolean(this.mc.thePlayer, "fisktagScroll", false) ? i -> {
-            int curr = this.mc.thePlayer.inventory.currentItem;
+         return hero != null && hero.getFuncBoolean(this.mc.player, "fisktagScroll", false) ? i -> {
+            int curr = this.mc.player.inventory.currentItem;
             curr = (curr + i) % 2;
             if (curr < 0) {
                curr = 1;
             }
 
-            this.mc.thePlayer.inventory.currentItem = curr;
+            this.mc.player.inventory.currentItem = curr;
             HudElementTutorial.get().get(TutorialElementAbility.class).ifPresent(TutorialElement::close);
          } : i -> {};
       }
@@ -89,7 +89,7 @@ public enum ClientEventHandlerFT {
 
    @SubscribeEvent
    public void onRenderTick(RenderTickEvent event) {
-      if (this.mc.renderViewEntity != null && SpectatorHandler.isSpectating(this.mc.thePlayer)) {
+      if (this.mc.renderViewEntity != null && SpectatorHandler.isSpectating(this.mc.player)) {
          if (event.phase == Phase.START) {
             this.mc.gameSettings.thirdPersonView = 0;
             SpectatorHandler.applyTransformation(this.mc.renderViewEntity, false);
@@ -102,28 +102,28 @@ public enum ClientEventHandlerFT {
    @SubscribeEvent
    public void onClientTick(ClientTickEvent event) {
       if (event.phase != Phase.START && !this.mc.isGamePaused() && this.mc.theWorld != null) {
-         if (SpectatorHandler.isSpectating(this.mc.thePlayer)) {
+         if (SpectatorHandler.isSpectating(this.mc.player)) {
             SpectatorHandler.update(this.mc);
          }
 
-         ItemStack stack = this.mc.thePlayer.getMainHandItem();
+         ItemStack stack = this.mc.player.getMainHandItem();
          FiskTagWeapon weapon;
          if (stack != null
             && (weapon = ItemFTWeapon.get(stack)) != null
             && this.mc.currentScreen == null
-            && FTHelper.hasNewWeaponControls(this.mc.thePlayer, stack)) {
+            && FTHelper.hasNewWeaponControls(this.mc.player, stack)) {
             boolean flag = IScopeWeapon.hasScope(stack) && this.mc.gameSettings.keyBindUseItem.getIsKeyPressed();
-            if (flag && weapon.usesAmmo() && (IReloadableWeapon.getAmmo(stack) <= 0 || Vars.RELOAD_TIMER.get(this.mc.thePlayer) > 0.0F)) {
+            if (flag && weapon.usesAmmo() && (IReloadableWeapon.getAmmo(stack) <= 0 || Vars.RELOAD_TIMER.get(this.mc.player) > 0.0F)) {
                flag = false;
             }
 
-            Vars.SCOPING.set(this.mc.thePlayer, flag).sync();
+            Vars.SCOPING.set(this.mc.player, flag).sync();
          }
 
          FiskTagSession session = FTMapData.get(this.mc.theWorld).getActiveSession();
          if (session != null) {
-            if (this.mc.thePlayer != null && this.mc.currentScreen == null) {
-               if (this.mc.thePlayer.getAbilities.instabuild || !GameSettings.isKeyDown(this.mc.gameSettings.keyBindInventory)) {
+            if (this.mc.player != null && this.mc.currentScreen == null) {
+               if (this.mc.player.getAbilities.instabuild || !GameSettings.isKeyDown(this.mc.gameSettings.keyBindInventory)) {
                   GuiSelectWeapon.INSTANCE.closed = false;
                } else if (!GuiSelectWeapon.INSTANCE.closed) {
                   this.mc.displayGuiScreen(GuiSelectWeapon.INSTANCE.init());
@@ -163,12 +163,12 @@ public enum ClientEventHandlerFT {
                   }
                }
 
-               if (this.mc.thePlayer != null) {
-                  HeroIteration iter = HeroTracker.iter(this.mc.thePlayer);
-                  if (iter != null && iter.hero.getFuncBoolean(this.mc.thePlayer, "fisktagScroll", false)) {
-                     this.mc.thePlayer.inventory.currentItem = Mth.clamp(this.mc.thePlayer.inventory.currentItem, 0, 1);
+               if (this.mc.player != null) {
+                  HeroIteration iter = HeroTracker.iter(this.mc.player);
+                  if (iter != null && iter.hero.getFuncBoolean(this.mc.player, "fisktagScroll", false)) {
+                     this.mc.player.inventory.currentItem = Mth.clamp(this.mc.player.inventory.currentItem, 0, 1);
                   } else {
-                     this.mc.thePlayer.inventory.currentItem = 0;
+                     this.mc.player.inventory.currentItem = 0;
                   }
                }
             }
@@ -178,10 +178,10 @@ public enum ClientEventHandlerFT {
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onRenderLivingPre(Pre event) {
-      if (this.mc.thePlayer != null && event.entity instanceof Player) {
+      if (this.mc.player != null && event.entity instanceof Player) {
          if (FTHelper.isGameInProgress(event.entity.level) && FTHelper.isFiskTagActive(event.entity.level)) {
             FTPlayerData.PlayerState state = FTPlayerData.PlayerState.get(event.entity);
-            if (state == FTPlayerData.PlayerState.SPECTATING || !state.isPlaying() && FTPlayerData.PlayerState.get(this.mc.thePlayer).isPlaying()) {
+            if (state == FTPlayerData.PlayerState.SPECTATING || !state.isPlaying() && FTPlayerData.PlayerState.get(this.mc.player).isPlaying()) {
                event.setCanceled(true);
             }
          }
@@ -199,10 +199,10 @@ public enum ClientEventHandlerFT {
 
    @SubscribeEvent
    public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
-      if (this.mc.thePlayer != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.level)) {
+      if (this.mc.player != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.level)) {
          FiskTagMatch match = FiskTagSession.get(event.entity.level).map(FiskTagSession::getMatch).orElse(null);
          if (match != null) {
-            if (SpectatorHandler.isSpectating(this.mc.thePlayer)) {
+            if (SpectatorHandler.isSpectating(this.mc.player)) {
                if (!FTPlayerData.PlayerState.get(event.entity).isPlaying()) {
                   event.setCanceled(true);
                   return;
@@ -214,7 +214,7 @@ public enum ClientEventHandlerFT {
                }
 
                ScoreTeam team = ScoreTeam.get(event.entity);
-               if (team != null && !team.isMember(this.mc.thePlayer)) {
+               if (team != null && !team.isMember(this.mc.player)) {
                   event.setCanceled(true);
                   return;
                }
@@ -223,7 +223,7 @@ public enum ClientEventHandlerFT {
 
          if (Minecraft.isGuiEnabled()
             && event.entity != RenderManager.instance.livingPlayer
-            && !event.entity.isInvisibleToPlayer(Minecraft.getMinecraft().thePlayer)
+            && !event.entity.isInvisibleToPlayer(Minecraft.getInstance().player)
             && event.entity.riddenByEntity == null) {
             float scale = 0.02666667F;
             double distSq = event.entity.distanceToSqr(RenderManager.instance.livingPlayer);
@@ -290,11 +290,11 @@ public enum ClientEventHandlerFT {
    @SubscribeEvent
    public void onGuiOpen(GuiOpenEvent event) {
       if (event.gui instanceof GuiGameOver && FTHelper.isFiskTagActive(this.mc.theWorld)) {
-         this.mc.thePlayer.respawnPlayer();
+         this.mc.player.respawnPlayer();
          event.setCanceled(true);
       } else if (event.gui instanceof InventoryEffectRenderer
          && FTHelper.isFiskTagActive(this.mc.theWorld)
-         && !this.mc.thePlayer.getAbilities.instabuild) {
+         && !this.mc.player.getAbilities.instabuild) {
          event.setCanceled(true);
       }
    }
@@ -319,7 +319,7 @@ public enum ClientEventHandlerFT {
 
    @SubscribeEvent
    public void onRenderHand(RenderHandEvent event) {
-      if (SpectatorHandler.isSpectating(this.mc.thePlayer)) {
+      if (SpectatorHandler.isSpectating(this.mc.player)) {
          event.setCanceled(true);
       }
    }

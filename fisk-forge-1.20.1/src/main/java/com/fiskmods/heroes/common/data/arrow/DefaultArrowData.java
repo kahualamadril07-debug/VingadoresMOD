@@ -19,7 +19,7 @@ public class DefaultArrowData implements IArrowData {
             this.arrowEntity.setArrowItem(arrow.getArrowItem());
             this.arrowEntity.setArrowId(arrow.getArrowId());
             this.arrowEntity.setHero(arrow.getHero());
-            this.arrowEntity.shootingEntity = arrow.shootingEntity;
+            this.arrowEntity.owner = arrow.owner;
             this.arrowEntity.canBePickedUp = arrow.canBePickedUp;
             if (arrow.getNoEntity()) {
                this.arrowEntity.setNoEntity();

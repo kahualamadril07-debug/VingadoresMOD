@@ -10,7 +10,7 @@ public class BlockLunarRock extends Block {
       super(Material.rock);
    }
 
-   public Item getCloneItemStack(int metadata, Random rand, int fortune) {
+   public Item getCloneItemStack(int metadata, Random random, int fortune) {
       return Item.getItemFromBlock(ModBlocks.cobbledLunarRock);
    }
 }

@@ -25,7 +25,7 @@ public class GuiDisplayHologram extends GuiContainer {
    private GuiButton scaleButton;
    private GuiButton animationButton;
 
-   public GuiDisplayHologram(InventoryPlayer inventoryPlayer, TileEntityDisplayHologram tile) {
+   public GuiDisplayHologram(Inventory inventoryPlayer, TileEntityDisplayHologram tile) {
       super(new ContainerDisplayHologram(inventoryPlayer, tile));
       this.tileentity = tile;
       this.ySize = 176;
@@ -63,7 +63,7 @@ public class GuiDisplayHologram extends GuiContainer {
          30,
          this.guiLeft + 124 - mouseX,
          this.guiTop + 85 - 50 - mouseY,
-         this.mc.thePlayer
+         this.mc.player
       );
    }
 

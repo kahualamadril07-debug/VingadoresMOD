@@ -46,7 +46,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
    public static float overrideGreen = 1.0F;
    public static float overrideBlue = 1.0F;
    public static float overrideAlpha = 1.0F;
-   protected final Minecraft mc = Minecraft.getMinecraft();
+   protected final Minecraft mc = Minecraft.getInstance();
    private final Map<ModelHolder, TblModelBase> modelOutlines = new HashMap<>();
    protected final JSWeaponRenderer js;
    public final String domain;
@@ -86,8 +86,8 @@ public class WeaponRenderer implements ResourceMap.Provider {
             IChatComponent text2 = new ChatComponentText(this.caughtException.getLocalizedMessage());
             text1.getChatStyle().setColor(EnumChatFormatting.RED);
             text2.getChatStyle().setColor(EnumChatFormatting.RED);
-            this.mc.thePlayer.addChatComponentMessage(text1);
-            this.mc.thePlayer.addChatComponentMessage(text2);
+            this.mc.player.addChatComponentMessage(text1);
+            this.mc.player.addChatComponentMessage(text2);
             this.caughtException.printStackTrace();
             this.warnTimer = 0;
          }

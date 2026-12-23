@@ -180,7 +180,7 @@ public class HeroEffectModel extends HeroEffectJson {
                if (in.peek() == JsonToken.NAME) {
                   String name = in.nextName();
                   if (name.equals("animation") && in.peek() == JsonToken.STRING) {
-                     animation = FskAnimation.read(Minecraft.getMinecraft().getResourceManager(), new ResourceLocation(in.nextString()), AnimationType.TBL);
+                     animation = FskAnimation.read(Minecraft.getInstance().getResourceManager(), new ResourceLocation(in.nextString()), AnimationType.TBL);
                      continue;
                   }
 

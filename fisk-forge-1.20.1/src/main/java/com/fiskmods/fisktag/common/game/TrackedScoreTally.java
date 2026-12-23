@@ -25,7 +25,7 @@ public class TrackedScoreTally implements ScoreTally {
    @Override
    public void readFromNBT(ListTag list) {
       for (int i = 0; i < list.size(); i++) {
-         CompoundTag tag = list.getCompoundTagAt(i);
+         CompoundTag tag = list.getCompound(i);
          this.score.put(tag.getString("Name"), tag.getInt("Amount"));
       }
    }

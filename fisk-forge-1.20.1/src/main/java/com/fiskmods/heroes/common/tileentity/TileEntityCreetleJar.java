@@ -36,7 +36,7 @@ public class TileEntityCreetleJar extends TileEntitySH {
          float range = 8.0F * (1.0F + this.getFoodLevel() / 8.0F);
          double maxDist = -1.0;
 
-         for (Player player1 : this.level.playerEntities) {
+         for (Player player1 : this.level.players()) {
             if (this.customName == null || this.customName.equals(player1.getName())) {
                double dist = player1.distanceToSqr(this.x + 0.5F, this.y + 0.5F, this.z + 0.5F);
                if (dist < range * range && (maxDist == -1.0 || dist < maxDist)) {
@@ -63,7 +63,7 @@ public class TileEntityCreetleJar extends TileEntitySH {
             }
          }
 
-         if (this.level.rand.nextInt(1000) < ++this.creetle.livingSoundTime) {
+         if (this.level.random.nextInt(1000) < ++this.creetle.livingSoundTime) {
             this.creetle.livingSoundTime = -this.creetle.getTalkInterval();
             this.creetle.playLivingSound();
          }

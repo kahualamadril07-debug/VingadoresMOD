@@ -34,10 +34,10 @@ public class RecipesChokutoKatana implements Recipe {
          ItemStack stack = inventory.getStackInSlot(i);
          if (stack != null) {
             ItemStack result = new ItemStack(
-               stack.getItem() == ModItems.katana ? ModItems.chokuto : ModItems.katana, stack.stackSize, stack.getMetadata()
+               stack.getItem() == ModItems.katana ? ModItems.chokuto : ModItems.katana, stack.stackSize, stack.getDamageValue()
             );
-            if (stack.hasTagCompound()) {
-               result.setTagCompound((CompoundTag)stack.getTagCompound().copy());
+            if (stack.hasTag()) {
+               result.setTag((CompoundTag)stack.getTag().copy());
             }
 
             return result;

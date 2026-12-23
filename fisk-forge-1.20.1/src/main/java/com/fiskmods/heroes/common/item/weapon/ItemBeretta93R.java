@@ -58,9 +58,9 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
       Vec3 v;
       if (isFirstPerson) {
          float f = Vars.SCOPE_TIMER.get(entity);
-         v = Vec3.createVectorHelper(m * 4.7 * (1.0F - f), 3.0 - f * 2.25, -16.0F - f * 2.0F);
+         v = Vec3.create(m * 4.7 * (1.0F - f), 3.0 - f * 2.25, -16.0F - f * 2.0F);
       } else {
-         v = Vec3.createVectorHelper(m * 0.5, 14.0, -3.0);
+         v = Vec3.create(m * 0.5, 14.0, -3.0);
       }
 
       return Pair.of(part, v);
@@ -87,11 +87,11 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
       if (Beretta93RMode.STATE.get(stack) == Beretta93RMode.SINGLE) {
          super.trigger(stack, entity, iter, cooldown, dual);
       } else {
-         if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new CompoundTag());
+         if (!stack.hasTag()) {
+            stack.setTag(new CompoundTag());
          }
 
-         int burst = stack.getTagCompound().getByte("Burst") & 255;
+         int burst = stack.getTag().getByte("Burst") & 255;
          if ((burst & 15) == 0 || (burst & 240) == 0) {
             int ammo = IReloadableWeapon.getAmmo(stack);
             if (ammo <= 0) {
@@ -105,11 +105,11 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
             if (Math.min(l, r) >= r / 2) {
                if (r >= cooldown && (burst & 15) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(l, 0).shortValue());
-                  stack.getTagCompound().putByte("Burst", (byte)(burst & 240 | 6));
+                  stack.getTag().putByte("Burst", (byte)(burst & 240 | 6));
                   this.shoot(entity, iter, stack, SplitShort.RIGHT);
                } else if (dual && l >= cooldown && (burst & 240) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(0, r).shortValue());
-                  stack.getTagCompound().putByte("Burst", (byte)(burst & 15 | 96));
+                  stack.getTag().putByte("Burst", (byte)(burst & 15 | 96));
                   this.shoot(entity, iter, stack, SplitShort.LEFT);
                }
             }
@@ -133,9 +133,9 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
    }
 
    public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean held) {
-      if (stack.hasTagCompound() && entity instanceof LivingEntity) {
+      if (stack.hasTag() && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
-         int burst = stack.getTagCompound().getByte("Burst");
+         int burst = stack.getTag().getByte("Burst");
          if (burst != 0) {
             HeroIteration iter;
             if (held && this.canUseGun(living, iter = HeroTracker.iter(entity))) {
@@ -145,7 +145,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
                burst = 0;
             }
 
-            stack.getTagCompound().putByte("Burst", (byte)burst);
+            stack.getTag().putByte("Burst", (byte)burst);
          }
       }
    }

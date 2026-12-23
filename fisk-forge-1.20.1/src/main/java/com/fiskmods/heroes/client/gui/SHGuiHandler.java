@@ -99,16 +99,16 @@ public class SHGuiHandler implements IGuiHandler {
                            if (dir != null && name != null) {
                               File file = new File(dir, name);
                               if (file != null && file.isFile() && file.exists()) {
-                                 if (!stack.hasTagCompound()) {
-                                    stack.setTagCompound(new CompoundTag());
+                                 if (!stack.hasTag()) {
+                                    stack.setTag(new CompoundTag());
                                  }
 
-                                 stack.getTagCompound().putString("Path", file.getPath());
-                                 MessageItemTrigger.IItemDataCallback.sendDataToServer(stack, buf -> ByteBufUtils.writeTag(buf, stack.getTagCompound()));
+                                 stack.getTag().putString("Path", file.getPath());
+                                 MessageItemTrigger.IItemDataCallback.sendDataToServer(stack, buf -> ByteBufUtils.writeTag(buf, stack.getTag()));
                               }
                            }
                         }).start();
-                        Minecraft mc = Minecraft.getMinecraft();
+                        Minecraft mc = Minecraft.getInstance();
                         if (mc.isSingleplayer() && !mc.getIntegratedServer().getPublic()) {
                            mc.getSoundHandler().pauseSounds();
                         }

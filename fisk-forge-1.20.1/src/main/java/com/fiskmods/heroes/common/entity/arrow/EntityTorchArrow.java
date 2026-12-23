@@ -36,16 +36,16 @@ public class EntityTorchArrow extends EntityTrickArrow {
    protected void spawnTrailingParticles() {
       if (this.dimension != ModDimensions.MOON_ID) {
          float f = 0.03F;
-         if (this.rand.nextFloat() < 0.5) {
+         if (this.random.nextFloat() < 0.5) {
             this.level
                .spawnParticle(
                   this.getParticleName(),
                   this.posX,
                   this.posY,
                   this.posZ,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f
+                  (this.random.nextDouble() * 2.0 - 1.0) * f,
+                  (this.random.nextDouble() * 2.0 - 1.0) * f,
+                  (this.random.nextDouble() * 2.0 - 1.0) * f
                );
          } else {
             this.level
@@ -54,9 +54,9 @@ public class EntityTorchArrow extends EntityTrickArrow {
                   this.posX,
                   this.posY,
                   this.posZ,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f,
-                  (this.rand.nextDouble() * 2.0 - 1.0) * f
+                  (this.random.nextDouble() * 2.0 - 1.0) * f,
+                  (this.random.nextDouble() * 2.0 - 1.0) * f,
+                  (this.random.nextDouble() * 2.0 - 1.0) * f
                );
          }
       }

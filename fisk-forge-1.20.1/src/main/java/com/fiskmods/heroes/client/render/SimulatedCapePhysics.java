@@ -40,15 +40,15 @@ public class SimulatedCapePhysics {
       for (SimulatedCapePhysics.Vert v : grid.verts.values()) {
          v.vel = v.prevPos.subtract(v.pos);
          Vectors.copyFrom(v.pos, v.prevPos);
-         Vec3 F = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+         Vec3 F = Vec3.create(0.0, 0.0, 0.0);
          F.y = g * m;
          F = Vectors.add(F, Vectors.multiply(v.vel, DAMPING));
-         float t = (Minecraft.getMinecraft().thePlayer.ticksExisted + ClientRenderHandler.renderTick) / 200.0F;
+         float t = (Minecraft.getInstance().player.tickCount + ClientRenderHandler.renderTick) / 200.0F;
          float f = 0.3F;
-         Vec3 m1 = SHClientUtils.getMotion(Minecraft.getMinecraft().thePlayer);
+         Vec3 m1 = SHClientUtils.getMotion(Minecraft.getInstance().player);
          m1.yRot(
             (float)Math.toRadians(
-               SHRenderHelper.interpolate(Minecraft.getMinecraft().thePlayer.renderYawOffset, Minecraft.getMinecraft().thePlayer.prevRenderYawOffset)
+               SHRenderHelper.interpolate(Minecraft.getInstance().player.renderYawOffset, Minecraft.getInstance().player.prevRenderYawOffset)
             )
          );
          F.x = F.x - m1.x * 3.0;
@@ -83,7 +83,7 @@ public class SimulatedCapePhysics {
       double dy = posY - y;
       double dz = posZ - z;
       double d = dx * dx + dy * dy + dz * dz;
-      Vec3 v = Vec3.createVectorHelper(dx, dy, dz).normalize();
+      Vec3 v = Vec3.create(dx, dy, dz).normalize();
       return Vectors.multiply(v, (Math.sqrt(d) - dist) * stiffness);
    }
 
@@ -233,10 +233,10 @@ public class SimulatedCapePhysics {
       public Map<SimulatedCapePhysics.Vert, SimulatedCapePhysics.Spring> siblings = new HashMap<>();
 
       public Vert(int x, int y, float d) {
-         this.pos = Vec3.createVectorHelper(x * d, y * d, 0.0);
+         this.pos = Vec3.create(x * d, y * d, 0.0);
          this.prevPos = Vectors.copy(this.pos);
-         this.vel = Vec3.createVectorHelper(0.0, 0.0, 0.0);
-         this.acc = Vec3.createVectorHelper(0.0, 0.0, 0.0);
+         this.vel = Vec3.create(0.0, 0.0, 0.0);
+         this.acc = Vec3.create(0.0, 0.0, 0.0);
          this.posX = x;
          this.posY = y;
       }

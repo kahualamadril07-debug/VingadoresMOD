@@ -16,21 +16,21 @@ public abstract class BlockCropsSH extends BlockCrops {
 
    public abstract int getStage(int var1);
 
-   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random rand) {
+   public boolean canGrow(Level world, int x, int y, int z, int metadata, Random random) {
       return this.getStage(metadata) < 7 && world.getBlockLightValue(x, y + 1, z) >= 9;
    }
 
-   public void grow(Level world, int x, int y, int z, int metadata, Random rand) {
+   public void grow(Level world, int x, int y, int z, int metadata, Random random) {
       world.setBlockMetadataWithNotify(x, y, z, metadata, 2);
    }
 
-   public void tick(Level world, int x, int y, int z, Random rand) {
+   public void tick(Level world, int x, int y, int z, Random random) {
       this.checkAndDropBlock(world, x, y, z);
       int metadata = world.getBlockMetadata(x, y, z);
-      if (this.canGrow(world, x, y, z, metadata, rand)) {
+      if (this.canGrow(world, x, y, z, metadata, random)) {
          float f = this.getFertility(world, x, y, z);
-         if (rand.nextInt((int)(this.growthDelay / f) + 1) == 0) {
-            this.grow(world, x, y, z, metadata, rand);
+         if (random.nextInt((int)(this.growthDelay / f) + 1) == 0) {
+            this.grow(world, x, y, z, metadata, random);
          }
       }
    }

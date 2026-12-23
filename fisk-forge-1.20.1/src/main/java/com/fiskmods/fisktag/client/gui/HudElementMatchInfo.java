@@ -124,10 +124,10 @@ public class HudElementMatchInfo extends HudElement {
          if (this.warningTime > 0) {
             if (timer <= 200) {
                if (this.warningTime % 20 == 0) {
-                  this.mc.thePlayer.playSound("note.hat", 1.0F, 0.5F + (float)Math.pow((200 - timer) / 200.0F, 1.5) * 0.4F);
+                  this.mc.player.playSound("note.hat", 1.0F, 0.5F + (float)Math.pow((200 - timer) / 200.0F, 1.5) * 0.4F);
                }
             } else if (this.warningTime % 10 == 0) {
-               this.mc.thePlayer.playSound("note.snare", 1.0F, 1.0F);
+               this.mc.player.playSound("note.snare", 1.0F, 1.0F);
             }
          }
       }

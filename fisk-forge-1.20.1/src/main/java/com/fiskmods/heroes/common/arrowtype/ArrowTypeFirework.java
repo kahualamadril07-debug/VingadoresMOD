@@ -25,7 +25,7 @@ public class ArrowTypeFirework extends ArrowType {
       try {
          CompoundTag nbt = (CompoundTag)JsonToNBT.func_150315_a("{Fireworks:{Flight:3b,Explosions:[{Type:0b,Colors:[15790320,11743532]}]}}");
          ItemStack firework = new ItemStack(Items.fireworks);
-         firework.setTagCompound(nbt);
+         firework.setTag(nbt);
          ItemTrickArrow.setItem(stack, firework);
       } catch (NBTException e) {
          e.printStackTrace();

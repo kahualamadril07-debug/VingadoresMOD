@@ -56,7 +56,7 @@ public class EntitySpellDuplicate
 
    public EntitySpellDuplicate(LivingEntity owner, LivingEntity target, float offset) {
       this(owner.level);
-      this.setOwner(owner.getUniqueID().toString());
+      this.setOwner(owner.getUUID().toString());
       this.setTarget(target);
       this.refreshDimensions(owner.width, owner.height);
       this.setPositionAndRotation(owner.posX, owner.posY, owner.posZ, owner.yRot, owner.xRot);
@@ -202,24 +202,24 @@ public class EntitySpellDuplicate
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.dataWatcher.addObject(16, "");
-      this.dataWatcher.addObject(17, 0.0F);
+      this.entityData.addObject(16, "");
+      this.entityData.addObject(17, 0.0F);
    }
 
    public String func_152113_b() {
-      return this.dataWatcher.getWatchableObjectString(16);
+      return this.entityData.getWatchableObjectString(16);
    }
 
    public void setOwner(String owner) {
-      this.dataWatcher.updateObject(16, owner);
+      this.entityData.updateObject(16, owner);
    }
 
    public float getRotationOffset() {
-      return this.dataWatcher.getWatchableObjectFloat(17);
+      return this.entityData.getWatchableObjectFloat(17);
    }
 
    public void setRotationOffset(float offset) {
-      this.dataWatcher.updateObject(17, Mth.wrapDegrees(offset));
+      this.entityData.updateObject(17, Mth.wrapDegrees(offset));
    }
 
    public float getMirroredRotation(float partialTicks) {

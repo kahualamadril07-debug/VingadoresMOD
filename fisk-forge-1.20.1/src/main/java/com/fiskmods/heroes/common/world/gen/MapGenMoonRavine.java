@@ -170,17 +170,17 @@ public class MapGenMoonRavine extends MapGenBase {
    }
 
    protected void func_151538_a(Level world, int chunkX, int chunkZ, int p_151538_4_, int p_151538_5_, Block[] blocks) {
-      if (this.rand.nextInt(200) == 0) {
-         double x = chunkX * 16 + this.rand.nextInt(16);
-         double y = this.rand.nextInt(this.rand.nextInt(90) + 8) + 40;
-         double z = chunkZ * 16 + this.rand.nextInt(16);
+      if (this.random.nextInt(200) == 0) {
+         double x = chunkX * 16 + this.random.nextInt(16);
+         double y = this.random.nextInt(this.random.nextInt(90) + 8) + 40;
+         double z = chunkZ * 16 + this.random.nextInt(16);
          byte b0 = 1;
 
          for (int i1 = 0; i1 < b0; i1++) {
-            float f = this.rand.nextFloat() * (float) Math.PI * 2.0F;
-            float f1 = (this.rand.nextFloat() - 0.5F) * 2.0F / 8.0F;
-            float width = (this.rand.nextFloat() * 2.0F + this.rand.nextFloat()) * 2.0F;
-            this.func_151540_a(this.rand.nextLong(), p_151538_4_, p_151538_5_, blocks, x, y, z, width, f, f1, 0, 0, 64.0);
+            float f = this.random.nextFloat() * (float) Math.PI * 2.0F;
+            float f1 = (this.random.nextFloat() - 0.5F) * 2.0F / 8.0F;
+            float width = (this.random.nextFloat() * 2.0F + this.random.nextFloat()) * 2.0F;
+            this.func_151540_a(this.random.nextLong(), p_151538_4_, p_151538_5_, blocks, x, y, z, width, f, f1, 0, 0, 64.0);
          }
       }
    }

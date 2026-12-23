@@ -78,7 +78,7 @@ public class CooldownContainer implements SaveHelper.ISerializableObject<Cooldow
                CooldownContainer cooldowns = new CooldownContainer();
 
                for (int i = 0; i < nbttaglist.size(); i++) {
-                  CompoundTag nbt = nbttaglist.getCompoundTagAt(i);
+                  CompoundTag nbt = nbttaglist.getCompound(i);
                   CooldownContainer.Cooldown key = CooldownContainer.Cooldown.find(nbt.getString("K"));
                   if (key != null) {
                      cooldowns.values.put(key, new CooldownContainer.CooldownEntry(key, nbt.getInt("V")));

@@ -62,7 +62,7 @@ public class SpellAtmospheric extends Spell {
          for (Entity entity : list) {
             if (this.canTarget(caster, entity)) {
                Vec3 vec3 = look.normalize();
-               Vec3 vec31 = Vec3.createVectorHelper(
+               Vec3 vec31 = Vec3.create(
                   entity.posX - caster.posX,
                   entity.boundingBox.minY + entity.getEyeHeight() - (caster.posY + caster.getEyeHeight()),
                   entity.posZ - caster.posZ
@@ -97,7 +97,7 @@ public class SpellAtmospheric extends Spell {
    @SideOnly(Side.CLIENT)
    private void spawnParticle(LivingEntity caster) {
       int hex = HeroRenderProp.getHex(HeroTracker.iter(caster), caster, RenderPropSpellcasting.class, t -> t.colorAtmosphere, 16744448);
-      Minecraft.getMinecraft()
+      Minecraft.getInstance()
          .effectRenderer
          .addEffect(
             new EntitySHSpellWaveFX(

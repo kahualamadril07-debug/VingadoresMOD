@@ -37,9 +37,9 @@ public class HudElementUtilityBelt extends HudElement {
       }
 
       HeroIteration iter;
-      if (Modifier.EQUIPMENT.test(this.mc.thePlayer, iter = HeroTracker.iter(this.mc.thePlayer))) {
-         EquipmentSet set = EquipmentSet.get(this.mc.thePlayer, iter.hero);
-         int slot = Vars.UTILITY_BELT_TYPE.get(this.mc.thePlayer);
+      if (Modifier.EQUIPMENT.test(this.mc.player, iter = HeroTracker.iter(this.mc.player))) {
+         EquipmentSet set = EquipmentSet.get(this.mc.player, iter.hero);
+         int slot = Vars.UTILITY_BELT_TYPE.get(this.mc.player);
          float angleIncr = 360.0F / set.size();
          float target = slot * angleIncr;
          if (set.size() > 1) {
@@ -73,18 +73,18 @@ public class HudElementUtilityBelt extends HudElement {
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         int slot = Vars.UTILITY_BELT_TYPE.get(this.mc.thePlayer);
+         int slot = Vars.UTILITY_BELT_TYPE.get(this.mc.player);
          HeroIteration iter;
          if ((slot >= 0 || ModifierEquipment.beltTimer > 0.0F || ModifierEquipment.prevBeltTimer > 0.0F)
-            && (iter = HeroTracker.iter(this.mc.thePlayer)) != null
-            && Modifier.EQUIPMENT.test(this.mc.thePlayer, iter)) {
-            ItemStack stack = this.mc.thePlayer.getMainHandItem();
+            && (iter = HeroTracker.iter(this.mc.player)) != null
+            && Modifier.EQUIPMENT.test(this.mc.player, iter)) {
+            ItemStack stack = this.mc.player.getMainHandItem();
             if (stack != null && stack.getItem() instanceof IGun) {
                return;
             }
 
-            Vec3 color = AbstractRenderPropColor.get(iter, this.mc.thePlayer, RenderPropEquipmentWheel.class, SHRenderHelper.BLACK);
-            EquipmentSet set = EquipmentSet.get(this.mc.thePlayer, iter.hero);
+            Vec3 color = AbstractRenderPropColor.get(iter, this.mc.player, RenderPropEquipmentWheel.class, SHRenderHelper.BLACK);
+            EquipmentSet set = EquipmentSet.get(this.mc.player, iter.hero);
             float timer = SHRenderHelper.interpolate(ModifierEquipment.beltTimer, ModifierEquipment.prevBeltTimer);
             if (timer > 0.0F) {
                float angleIncr = 360.0F / set.size();
@@ -182,7 +182,7 @@ public class HudElementUtilityBelt extends HudElement {
                   GL11.glTranslatef(width / 2, height / 2 + 25, 0.0F);
                   GL11.glColor4f(1.0F, 1.0F, 1.0F, alpha);
                   this.mc.getTextureManager().bindTexture(ICONS);
-                  this.drawTexturedModalRect(-9, -9, 0 + Equipment.get(this.mc.thePlayer, iter.hero).equipmentType.ordinal * 18, 65, 18, 18);
+                  this.drawTexturedModalRect(-9, -9, 0 + Equipment.get(this.mc.player, iter.hero).equipmentType.ordinal * 18, 65, 18, 18);
                   if (opacity > 3) {
                      String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
                      this.drawString(this.mc.font, s, 10 - this.mc.font.getStringWidth(s), 1, 16777215 | opacity << 24);
