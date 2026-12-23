@@ -10,6 +10,12 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.block\.material\.Material', 'com.fiskmods.heroes.common.compat.Material')
+add(r'net\.minecraft\.world\.level\.material\.Material', 'com.fiskmods.heroes.common.compat.Material')
+add(r'net\.minecraft\.block\.material\.', 'com.fiskmods.heroes.common.compat.')
+add(r'net\.minecraft\.world\.level\.material\.', 'net.minecraft.world.level.material.')
+add(r'net\.minecraft\.world\.level\.material\.MapColor', 'net.minecraft.world.level.material.MapColor')
+
 # --- rodada em cascata: entities/goals/attributes ---
 add(r'net\.minecraft\.entity\.monster\.EntityGolem', 'net.minecraft.world.entity.animal.AbstractGolem')
 add(r'net\.minecraft\.world\.entity\.monster\.EntityGolem', 'net.minecraft.world.entity.animal.AbstractGolem')

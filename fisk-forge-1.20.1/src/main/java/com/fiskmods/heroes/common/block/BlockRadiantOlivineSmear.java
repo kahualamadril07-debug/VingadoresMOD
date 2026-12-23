@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,7 +24,7 @@ public class BlockRadiantOlivineSmear extends Block {
    private int dropAmount = 1;
 
    public BlockRadiantOlivineSmear() {
-      super(Material.circuits);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.circuits));
       this.setLightLevel(0.75F);
    }
 

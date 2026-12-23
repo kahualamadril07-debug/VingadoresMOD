@@ -112,9 +112,9 @@ public class RenderPropParticles extends HeroRenderProp {
       Entity rope;
       float timer;
       if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.level.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = rope.posX - pos.x;
-         double dy = rope.posY + rope.height / 2.0F - pos.y;
-         double dz = rope.posZ - pos.z;
+         double dx = rope.getX() - pos.x;
+         double dy = rope.getY() + rope.height / 2.0F - pos.y;
+         double dz = rope.getZ() - pos.z;
          ModelHelper.rotateWebSwing(entity, motion, m, dx, dy, dz, timer, 1.0F);
       }
 

@@ -40,9 +40,9 @@ public class EntityBlazeArrow extends EntityTrickArrow implements IPiercingProje
       for (int i = 0; i < 3; i++) {
          SHParticleType.SHORT_FLAME
             .spawn(
-               this.posX,
-               this.posY,
-               this.posZ,
+               this.getX(),
+               this.getY(),
+               this.getZ(),
                (this.random.nextFloat() - 0.5F) * spread,
                (this.random.nextFloat() - 0.5F) * spread,
                (this.random.nextFloat() - 0.5F) * spread

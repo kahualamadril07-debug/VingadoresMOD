@@ -59,7 +59,7 @@ public class EntitySpellDuplicate
       this.setOwner(owner.getUUID().toString());
       this.setTarget(target);
       this.refreshDimensions(owner.width, owner.height);
-      this.setPositionAndRotation(owner.posX, owner.posY, owner.posZ, owner.yRot, owner.xRot);
+      this.setPositionAndRotation(owner.getX(), owner.getY(), owner.getZ(), owner.yRot, owner.xRot);
       this.setRotationOffset(offset);
    }
 
@@ -120,8 +120,8 @@ public class EntitySpellDuplicate
          float f2 = Mth.sin(rot);
          double cx = this.rotationCenter.getX();
          double cz = this.rotationCenter.getZ();
-         double d0 = (owner.posX - cx) * f1 + (owner.posZ - cz) * f2 + cx;
-         double d2 = (owner.posZ - cz) * f1 - (owner.posX - cx) * f2 + cz;
+         double d0 = (owner.getX() - cx) * f1 + (owner.getZ() - cz) * f2 + cx;
+         double d2 = (owner.getZ() - cz) * f1 - (owner.getX() - cx) * f2 + cz;
          this.xRot = owner.xRot;
          this.yRot = owner.yRot - offset;
          this.rotationYawHead = owner.rotationYawHead - offset;
@@ -130,7 +130,7 @@ public class EntitySpellDuplicate
          this.swingProgress = owner.swingProgress;
          this.setShiftKeyDown(owner.isShiftKeyDown());
          this.setSprinting(owner.isSprinting());
-         this.setPos(d0, owner.boundingBox.minY, d2);
+         this.setPos(d0, owner.getBoundingBox().minY, d2);
          if (this.target == null) {
             this.discard();
          } else if (this.target.isDead || owner.isDead || this.getDistanceToEntity(this.target) > 32.0F || !Modifier.SPELLCASTING.test(owner)) {

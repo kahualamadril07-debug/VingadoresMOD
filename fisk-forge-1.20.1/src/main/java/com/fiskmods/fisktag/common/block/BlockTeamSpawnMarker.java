@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import javax.annotation.Nonnull;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

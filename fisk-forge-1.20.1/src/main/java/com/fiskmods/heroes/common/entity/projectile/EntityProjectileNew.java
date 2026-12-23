@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -54,19 +54,19 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
 
    protected void shootFrom(Entity shooter) {
       this.moveTo(
-         shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ, shooter.yRot, shooter.xRot
+         shooter.getX(), shooter.getY() + shooter.getEyeHeight(), shooter.getZ(), shooter.yRot, shooter.xRot
       );
-      this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-      this.posY -= 0.1;
-      this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-      this.setPos(this.posX, this.posY, this.posZ);
+      this.posX = this.getX() - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+      this.getY() -= 0.1;
+      this.posZ = this.getZ() - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+      this.setPos(this.getX(), this.getY(), this.getZ());
       this.yOffset = 0.0F;
       this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
          * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
       this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
          * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
       this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
-      this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.getVelocityFactor(), this.getStrayFactor());
+      this.setThrowableHeading(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z, this.getVelocityFactor(), this.getStrayFactor());
    }
 
    public void setThrowableHeading(double x, double y, double z, float speed, float stray) {
@@ -106,7 +106,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          this.xRotO = this.xRot = (float)(Math.atan2(y, f) * 180.0 / Math.PI);
          this.xRotO = this.xRot;
          this.yRotO = this.yRot;
-         this.moveTo(this.posX, this.posY, this.posZ, this.yRot, this.xRot);
+         this.moveTo(this.getX(), this.getY(), this.getZ(), this.yRot, this.xRot);
          this.ticksInGround = 0;
       }
    }
@@ -156,15 +156,15 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       this.zTile = mop.blockZ;
       this.inTile = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
       this.inData = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
-      this.motionX = (float)(mop.hitVec.x - this.posX);
-      this.motionY = (float)(mop.hitVec.y - this.posY);
-      this.motionZ = (float)(mop.hitVec.z - this.posZ);
+      this.motionX = (float)(mop.hitVec.x - this.getX());
+      this.motionY = (float)(mop.hitVec.y - this.getY());
+      this.motionZ = (float)(mop.hitVec.z - this.getZ());
       float velocity = Mth.sqrt(
-         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
+         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
       );
-      this.posX = this.posX - this.motionX / velocity * 0.05;
-      this.posY = this.posY - this.motionY / velocity * 0.05;
-      this.posZ = this.posZ - this.motionZ / velocity * 0.05;
+      this.posX = this.getX() - this.getDeltaMovement().x / velocity * 0.05;
+      this.posY = this.getY() - this.getDeltaMovement().y / velocity * 0.05;
+      this.posZ = this.getZ() - this.getDeltaMovement().z / velocity * 0.05;
       this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
       this.inGround = true;
       this.arrowShake = 7;
@@ -179,16 +179,16 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    public void tick() {
       super.tick();
       if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
-         float f = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.yRotO = this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.xRotO = this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
+         float f = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
+         this.yRotO = this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
+         this.xRotO = this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, f) * 180.0 / Math.PI);
       }
 
       Block block = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
       if (block.defaultBlockState() != Material.air) {
          block.setBlockBoundsBasedOnState(this.level, this.xTile, this.yTile, this.zTile);
          AABB aabb = block.getCollisionShape(this.level, this.xTile, this.yTile, this.zTile);
-         if (aabb != null && aabb.isVecInside(Vec3.create(this.posX, this.posY, this.posZ))) {
+         if (aabb != null && aabb.isVecInside(Vec3.create(this.getX(), this.getY(), this.getZ()))) {
             this.inGround = true;
          }
       }
@@ -206,34 +206,34 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
             }
          } else {
             this.inGround = false;
-            this.motionX = this.motionX * (this.random.nextFloat() * 0.2F);
-            this.motionY = this.motionY * (this.random.nextFloat() * 0.2F);
-            this.motionZ = this.motionZ * (this.random.nextFloat() * 0.2F);
+            this.motionX = this.getDeltaMovement().x * (this.random.nextFloat() * 0.2F);
+            this.motionY = this.getDeltaMovement().y * (this.random.nextFloat() * 0.2F);
+            this.motionZ = this.getDeltaMovement().z * (this.random.nextFloat() * 0.2F);
             this.ticksInGround = 0;
             this.ticksInAir = 0;
          }
       } else {
          this.ticksInAir++;
-         Vec3 vec31 = Vec3.create(this.posX, this.posY, this.posZ);
+         Vec3 vec31 = Vec3.create(this.getX(), this.getY(), this.getZ());
          Vec3 vec3 = Vec3.create(
-            this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
+            this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z
          );
          MovingObjectPosition mop = this.level.rayTraceBlocks(vec31, vec3, false, true, false);
-         vec31 = Vec3.create(this.posX, this.posY, this.posZ);
-         vec3 = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+         vec31 = Vec3.create(this.getX(), this.getY(), this.getZ());
+         vec3 = Vec3.create(this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z);
          if (mop != null) {
             vec3 = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
 
          List<Entity> list = this.level
-            .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+            .getEntities(this, this.getBoundingBox().addCoord(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z).expand(1.0, 1.0, 1.0));
          Entity entity = null;
          double d0 = 0.0;
 
          for (Entity entity1 : list) {
             if (entity1.canBeCollidedWith() && (entity1 != this.owner || this.ticksInAir >= 5)) {
                float f1 = 0.3F;
-               AABB aabb = entity1.boundingBox.expand(f1, f1, f1);
+               AABB aabb = entity1.getBoundingBox().expand(f1, f1, f1);
                MovingObjectPosition mop1 = aabb.calculateIntercept(vec31, vec3);
                if (mop1 != null) {
                   double d1 = vec31.distanceTo(mop1.hitVec);
@@ -264,16 +264,16 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
          }
 
          if (!this.inGround) {
-            this.posX = this.posX + this.motionX;
-            this.posY = this.posY + this.motionY;
-            this.posZ = this.posZ + this.motionZ;
+            this.posX = this.getX() + this.getDeltaMovement().x;
+            this.posY = this.getY() + this.getDeltaMovement().y;
+            this.posZ = this.getZ() + this.getDeltaMovement().z;
          } else {
             this.motionX = this.motionY = this.motionZ = 0.0;
          }
 
-         float f2 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-         this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-         this.xRot = (float)(Math.atan2(this.motionY, f2) * 180.0 / Math.PI);
+         float f2 = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
+         this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
+         this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, f2) * 180.0 / Math.PI);
 
          while (this.xRot - this.xRotO < -180.0F) {
             this.xRotO -= 360.0F;
@@ -301,12 +301,12 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
                this.level
                   .spawnParticle(
                      "bubble",
-                     this.posX - this.motionX * f4,
-                     this.posY - this.motionY * f4,
-                     this.posZ - this.motionZ * f4,
-                     this.motionX,
-                     this.motionY,
-                     this.motionZ
+                     this.getX() - this.getDeltaMovement().x * f4,
+                     this.getY() - this.getDeltaMovement().y * f4,
+                     this.getZ() - this.getDeltaMovement().z * f4,
+                     this.getDeltaMovement().x,
+                     this.getDeltaMovement().y,
+                     this.getDeltaMovement().z
                   );
             }
 
@@ -317,11 +317,11 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
             this.extinguish();
          }
 
-         this.motionX *= f3;
-         this.motionY *= f3;
-         this.motionZ *= f3;
-         this.motionY = this.motionY - ASMHooks.getEntityGravity(f1, this);
-         this.setPos(this.posX, this.posY, this.posZ);
+         this.getDeltaMovement().x *= f3;
+         this.getDeltaMovement().y *= f3;
+         this.getDeltaMovement().z *= f3;
+         this.motionY = this.getDeltaMovement().y - ASMHooks.getEntityGravity(f1, this);
+         this.setPos(this.getX(), this.getY(), this.getZ());
          this.doBlockCollisions();
       }
    }

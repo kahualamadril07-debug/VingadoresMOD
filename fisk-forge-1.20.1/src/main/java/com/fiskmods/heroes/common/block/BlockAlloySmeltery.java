@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

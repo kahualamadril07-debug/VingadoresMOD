@@ -44,21 +44,21 @@ public class PlayerSize {
 
    public void apply(Player player) {
       float h0 = player.height;
-      double x0 = player.posX;
-      double z0 = player.posZ;
+      double x0 = player.getX();
+      double z0 = player.getZ();
       SHReflection.refreshDimensions(player, 0.6F * this.width, 1.8F * this.height);
       float dh = player.height - h0;
-      player.setPos(x0, player.posY - dh / 2.0F, z0);
+      player.setPos(x0, player.getY() - dh / 2.0F, z0);
       if (player.onGround) {
          player.move(0.0, dh / 2.0F, 0.0);
       } else {
-         AABB aabb = player.boundingBox.copy();
+         AABB aabb = player.getBoundingBox().copy();
          aabb.maxY -= dh / 2.0F;
          if (!WorldHelper.getCollisions(player, aabb).isEmpty()) {
             player.move(0.0, dh / 2.0F, 0.0);
          }
 
-         aabb = player.boundingBox.copy();
+         aabb = player.getBoundingBox().copy();
          aabb.minY -= dh / 2.0F;
          if (!WorldHelper.getCollisions(player, aabb).isEmpty()) {
             player.move(0.0, -dh / 2.0F, 0.0);

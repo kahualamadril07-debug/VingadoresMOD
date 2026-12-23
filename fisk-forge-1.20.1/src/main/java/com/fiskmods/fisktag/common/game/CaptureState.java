@@ -110,9 +110,9 @@ public class CaptureState {
       } else {
          FiskTagConfig.dispatchSound(
             world,
-            this.point.coords.posX + 0.5,
-            this.point.coords.posY + 0.5,
-            this.point.coords.posZ + 0.5,
+            this.point.coords.getX() + 0.5,
+            this.point.coords.getY() + 0.5,
+            this.point.coords.getZ() + 0.5,
             this.captureTeam != null ? SoundTrigger.POINT_CONTEST : SoundTrigger.POINT_CAPTURE
          );
       }

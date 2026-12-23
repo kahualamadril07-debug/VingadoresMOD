@@ -9,7 +9,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.I18n;

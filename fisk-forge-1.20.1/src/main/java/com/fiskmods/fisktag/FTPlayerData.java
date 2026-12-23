@@ -183,9 +183,9 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
          this.setState(FTPlayerData.PlayerState.INACTIVE);
       } else if (this.state == FTPlayerData.PlayerState.SPECTATING) {
          ChunkPosition coords = data.mapCoords;
-         AABB aabb = match.getMap().getBounds().offset(coords.posX, coords.posY, coords.posZ);
+         AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
          aabb.maxY = 256.0;
-         if (!aabb.intersectsWith(this.player.boundingBox)) {
+         if (!aabb.intersectsWith(this.player.getBoundingBox())) {
             session.respawn(this.player, FiskTagMatch.MatchState.UNKNOWN);
          }
       } else if (this.state == FTPlayerData.PlayerState.PLAYING) {

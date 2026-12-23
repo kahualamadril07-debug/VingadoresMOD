@@ -47,16 +47,16 @@ public class SpellDrones extends SpellTargeted {
          float f = this.dist;
 
          do {
-            entity.moveTo(target.posX + v.x * f, target.posY + 1.0, target.posZ + v.z * f, 0.0F, 0.0F);
+            entity.moveTo(target.getX() + v.x * f, target.getY() + 1.0, target.getZ() + v.z * f, 0.0F, 0.0F);
             f -= 0.5F;
          } while (
             f > 0.5F
                && (
                   !entity.level
                         .isEmptyBlock(
-                           Mth.floor(entity.posX),
-                           Mth.floor(entity.posY),
-                           Mth.floor(entity.posZ)
+                           Mth.floor(entity.getX()),
+                           Mth.floor(entity.getY()),
+                           Mth.floor(entity.getZ())
                         )
                      || !entity.canEntityBeSeen(target)
                )

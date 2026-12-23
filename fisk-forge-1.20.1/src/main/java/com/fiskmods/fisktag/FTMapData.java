@@ -133,9 +133,9 @@ public class FTMapData extends WorldSavedData {
 
       if (this.mapCoords != null) {
          CompoundTag tag = new CompoundTag();
-         tag.putInt("x", this.mapCoords.posX);
-         tag.putInt("y", this.mapCoords.posY);
-         tag.putInt("z", this.mapCoords.posZ);
+         tag.putInt("x", this.mapCoords.getX());
+         tag.putInt("y", this.mapCoords.getY());
+         tag.putInt("z", this.mapCoords.getZ());
          nbt.put("MapCoords", tag);
       }
 

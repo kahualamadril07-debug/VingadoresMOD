@@ -175,7 +175,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                this.blocks
                   .sort(
                      Comparator.comparingDouble(
-                        t -> Vec3.create(t.posX + 0.5, t.posY + 0.5, t.posZ + 0.5).distanceTo(center)
+                        t -> Vec3.create(t.getX() + 0.5, t.getY() + 0.5, t.getZ() + 0.5).distanceTo(center)
                      )
                   );
             }
@@ -183,7 +183,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             if (!this.level.isClientSide && this.blocks != null && !this.blocks.isEmpty()) {
                DimensionalCoords coords = this.blocks.get(0);
                int j = Mth.ceil(
-                  Math.pow(Vec3.create(coords.posX + 0.5, coords.posY + 0.5, coords.posZ + 0.5).distanceTo(center), 3.0)
+                  Math.pow(Vec3.create(coords.getX() + 0.5, coords.getY() + 0.5, coords.getZ() + 0.5).distanceTo(center), 3.0)
                      * this.radius
                      / 10.0
                );
@@ -192,21 +192,21 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                   coords = this.blocks.get(0);
                   FallingBlockEntity entity = new FallingBlockEntity(
                      this.level,
-                     coords.posX + 0.5,
-                     coords.posY + 0.5,
-                     coords.posZ + 0.5,
-                     this.level.getBlockState(coords.posX, coords.posY, coords.posZ),
-                     this.level.getBlockMetadata(coords.posX, coords.posY, coords.posZ)
+                     coords.getX() + 0.5,
+                     coords.getY() + 0.5,
+                     coords.getZ() + 0.5,
+                     this.level.getBlockState(coords.getX(), coords.getY(), coords.getZ()),
+                     this.level.getBlockMetadata(coords.getX(), coords.getY(), coords.getZ())
                   );
                   double d = 12.5 * entity.distanceTo(this.x + 0.5, this.y + 0.5, this.z + 0.5) / this.gravity;
-                  entity.motionX = entity.motionX - (entity.posX - this.x - 0.5) / d;
-                  entity.motionY = entity.motionY - (entity.posY - this.y - 0.5) / d;
-                  entity.motionZ = entity.motionZ - (entity.posZ - this.z - 0.5) / d;
-                  entity.motionY += 0.5;
+                  entity.motionX = entity.getDeltaMovement().x - (entity.getX() - this.x - 0.5) / d;
+                  entity.motionY = entity.getDeltaMovement().y - (entity.getY() - this.y - 0.5) / d;
+                  entity.motionZ = entity.getDeltaMovement().z - (entity.getZ() - this.z - 0.5) / d;
+                  entity.getDeltaMovement().y += 0.5;
                   entity.fallTime = -100;
                   entity.shouldDropItem = false;
                   this.level.addFreshEntity(entity);
-                  this.level.setBlock(coords.posX, coords.posY, coords.posZ, Blocks.air);
+                  this.level.setBlock(coords.getX(), coords.getY(), coords.getZ(), Blocks.air);
                   this.blocks.remove(coords);
                }
             }
@@ -217,9 +217,9 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
          double dist = entity.distanceTo(this.x + 0.5, this.y + 0.5, this.z + 0.5);
          if (dist < r) {
             double d = 12.5 * dist / this.gravity;
-            entity.motionX = entity.motionX - (entity.posX - this.x - 0.5) / d;
-            entity.motionY = entity.motionY - (entity.posY - this.y - 0.5) / d;
-            entity.motionZ = entity.motionZ - (entity.posZ - this.z - 0.5) / d;
+            entity.motionX = entity.getDeltaMovement().x - (entity.getX() - this.x - 0.5) / d;
+            entity.motionY = entity.getDeltaMovement().y - (entity.getY() - this.y - 0.5) / d;
+            entity.motionZ = entity.getDeltaMovement().z - (entity.getZ() - this.z - 0.5) / d;
          }
 
          if (dist <= Math.min(this.radius / 5, 1) && entity instanceof FallingBlockEntity) {

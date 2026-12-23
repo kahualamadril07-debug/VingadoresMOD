@@ -48,7 +48,7 @@ public class TileEntityBulletPress extends TileEntitySH {
                .contract(f * 3.0F, 0.0, f * 3.0F);
 
             for (LivingEntity entity : this.level.getEntitiesOfClass(LivingEntity.class, aabb)) {
-               if (entity.boundingBox.minY >= aabb.minY && entity.boundingBox.maxY <= aabb.maxY) {
+               if (entity.getBoundingBox().minY >= aabb.minY && entity.getBoundingBox().maxY <= aabb.maxY) {
                   entity.hurt(ModDamageSources.BULLET_PRESS, 1.0F + entity.getHealth() + entity.getAbsorptionAmount());
                }
             }

@@ -177,9 +177,9 @@ public enum ClientRenderHandler {
                for (int j = 0; j < i; j++) {
                   SHParticleType.QUANTUM_PARTICLE
                      .spawn(
-                        this.mc.player.posX + (random.nextDouble() * 2.0 - 1.0) * spread,
-                        this.mc.player.posY + (random.nextDouble() * 2.0 - 1.0) * spread,
-                        this.mc.player.posZ + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        this.mc.player.getX() + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        this.mc.player.getY() + (random.nextDouble() * 2.0 - 1.0) * spread,
+                        this.mc.player.getZ() + (random.nextDouble() * 2.0 - 1.0) * spread,
                         (random.nextDouble() * 2.0 - 1.0) * f,
                         (random.nextDouble() * 2.0 - 1.0) * f,
                         (random.nextDouble() * 2.0 - 1.0) * f
@@ -373,13 +373,13 @@ public enum ClientRenderHandler {
                   GL11.glTranslatef(0.0F, 0.0F, 0.125F);
                   double d3 = player.field_71091_bM
                      + (player.field_71094_bP - player.field_71091_bM) * event.partialRenderTick
-                     - (player.xo + (player.posX - player.xo) * event.partialRenderTick);
+                     - (player.xo + (player.getX() - player.xo) * event.partialRenderTick);
                   double d4 = player.field_71096_bN
                      + (player.field_71095_bQ - player.field_71096_bN) * event.partialRenderTick
-                     - (player.yo + (player.posY - player.yo) * event.partialRenderTick);
+                     - (player.yo + (player.getY() - player.yo) * event.partialRenderTick);
                   double d0 = player.field_71097_bO
                      + (player.field_71085_bR - player.field_71097_bO) * event.partialRenderTick
-                     - (player.zo + (player.posZ - player.zo) * event.partialRenderTick);
+                     - (player.zo + (player.getZ() - player.zo) * event.partialRenderTick);
                   float f4 = player.prevRenderYawOffset + (player.renderYawOffset - player.prevRenderYawOffset) * event.partialRenderTick;
                   double d1 = Mth.sin(f4 * (float) Math.PI / 180.0F);
                   double d2 = -Mth.cos(f4 * (float) Math.PI / 180.0F);

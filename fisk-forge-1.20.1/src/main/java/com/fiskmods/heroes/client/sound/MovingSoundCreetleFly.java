@@ -27,9 +27,9 @@ public class MovingSoundCreetleFly extends MovingSound implements IDistantSound 
 
    public void update() {
       if (!this.creetle.isDead && this.creetle.flying()) {
-         this.xPosF = (float)this.creetle.posX;
-         this.yPosF = (float)this.creetle.posY;
-         this.zPosF = (float)this.creetle.posZ;
+         this.xPosF = (float)this.creetle.getX();
+         this.yPosF = (float)this.creetle.getY();
+         this.zPosF = (float)this.creetle.getZ();
          this.pitch = this.creetle.getSoundPitch() * this.defPitch * TickrateHandler.clientTickrate / 20.0F;
       } else {
          this.donePlaying = true;

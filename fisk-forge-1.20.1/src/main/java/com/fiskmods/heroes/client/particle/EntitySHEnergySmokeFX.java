@@ -36,23 +36,23 @@ public class EntitySHEnergySmokeFX extends EntityFX {
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.motionY = this.motionY + (0.014 - this.random.nextFloat() * 0.02);
-      this.move(this.motionX, this.motionY, this.motionZ);
+      this.motionY = this.getDeltaMovement().y + (0.014 - this.random.nextFloat() * 0.02);
+      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.9;
-      this.motionX *= d;
-      this.motionY *= d;
-      this.motionZ *= d;
+      this.getDeltaMovement().x *= d;
+      this.getDeltaMovement().y *= d;
+      this.getDeltaMovement().z *= d;
       if (this.onGround) {
-         this.motionX *= 0.7;
-         this.motionZ *= 0.7;
+         this.getDeltaMovement().x *= 0.7;
+         this.getDeltaMovement().z *= 0.7;
       }
    }
 }

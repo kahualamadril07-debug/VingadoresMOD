@@ -329,4 +329,14 @@ public class EntityFX {
    public float getBlueColorF() { return particleBlue; }
    public Object getBrightness(Object... args) { return null; }
    public Object getBrightnessForRender(Object... args) { return null; }
+   public Object level = null;
+   public net.minecraft.world.phys.Vec3 getDeltaMovement() {
+      return new net.minecraft.world.phys.Vec3(motionX, motionY, motionZ);
+   }
+
+   public void setDeltaMovement(net.minecraft.world.phys.Vec3 v) {
+      this.motionX = v.x;
+      this.motionY = v.y;
+      this.motionZ = v.z;
+   }
 }

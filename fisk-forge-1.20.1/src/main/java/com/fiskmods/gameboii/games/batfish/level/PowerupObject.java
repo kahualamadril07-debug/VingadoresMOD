@@ -43,13 +43,13 @@ public class PowerupObject extends LevelObject {
    public static void doBoost(BatfishPlayer player, float speed) {
       Level level = player.level;
       if (level != null) {
-         Comparator<LevelObject> c = Comparator.comparing(t -> t.posY - player.posY);
-         player.motionY += speed;
+         Comparator<LevelObject> c = Comparator.comparing(t -> t.getY() - player.getY());
+         player.getDeltaMovement().y += speed;
 
          for (LevelObject obj : level.objects.stream().filter(t -> t instanceof FloorGap).sorted(c).collect(Collectors.toList())) {
-            if (player.posY <= obj.boundingBox.minY) {
-               player.motionX = (float)(player.motionX * 0.5);
-               player.motionX = player.motionX + (obj.posX - player.posX) / Math.max((obj.boundingBox.minY - player.posY) / player.motionY, 1.0F);
+            if (player.getY() <= obj.getBoundingBox().minY) {
+               player.motionX = (float)(player.getDeltaMovement().x * 0.5);
+               player.motionX = player.getDeltaMovement().x + (obj.getX() - player.getX()) / Math.max((obj.getBoundingBox().minY - player.getY()) / player.getDeltaMovement().y, 1.0F);
                break;
             }
          }

@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.function.BiFunction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

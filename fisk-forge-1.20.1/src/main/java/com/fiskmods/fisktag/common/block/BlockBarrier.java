@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public class BlockBarrier extends Block {
    public BlockBarrier() {
-      super(Material.rock);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.rock));
       this.setLightOpacity(0);
       this.setBlockUnbreakable();
       this.setResistance(6000000.0F);

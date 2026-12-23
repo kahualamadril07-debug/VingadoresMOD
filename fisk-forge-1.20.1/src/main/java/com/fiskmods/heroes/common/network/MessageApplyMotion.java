@@ -24,18 +24,18 @@ public class MessageApplyMotion extends AbstractMessage<MessageApplyMotion> {
    }
 
    public void toBytes(ByteBuf buf) {
-      buf.writeFloat((float)this.motionX);
-      buf.writeFloat((float)this.motionY);
-      buf.writeFloat((float)this.motionZ);
+      buf.writeFloat((float)this.getDeltaMovement().x);
+      buf.writeFloat((float)this.getDeltaMovement().y);
+      buf.writeFloat((float)this.getDeltaMovement().z);
    }
 
    @Override
    public void receive() {
       LivingEntity entity = this.getPlayer();
       if (entity != null) {
-         entity.motionX = entity.motionX + this.motionX;
-         entity.motionY = entity.motionY + this.motionY;
-         entity.motionZ = entity.motionZ + this.motionZ;
+         entity.motionX = entity.getDeltaMovement().x + this.getDeltaMovement().x;
+         entity.motionY = entity.getDeltaMovement().y + this.getDeltaMovement().y;
+         entity.motionZ = entity.getDeltaMovement().z + this.getDeltaMovement().z;
       }
    }
 }

@@ -36,10 +36,10 @@ public class ModifierFlameBlast extends Modifier {
                }
             } else if (entry.get(PowerProperty.DAMAGE_PROFILE).apply(mop.entityHit, entity, ModDamageSources.BURN, true)
                && mop.entityHit instanceof LivingEntity) {
-               double d0 = entity.posX - mop.entityHit.posX;
+               double d0 = entity.getX() - mop.entityHit.getX();
 
                double d1;
-               for (d1 = entity.posZ - mop.entityHit.posZ; d0 * d0 + d1 * d1 < 1.0E-4; d1 = (Math.random() - Math.random()) * 0.01) {
+               for (d1 = entity.getZ() - mop.entityHit.getZ(); d0 * d0 + d1 * d1 < 1.0E-4; d1 = (Math.random() - Math.random()) * 0.01) {
                   d0 = (Math.random() - Math.random()) * 0.01;
                }
 

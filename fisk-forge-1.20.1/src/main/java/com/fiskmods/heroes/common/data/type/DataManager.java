@@ -21,14 +21,14 @@ public class DataManager {
 
    public static double getVelocity(Player player) {
       if (player.tickCount == 0) {
-         player.lastTickPosX = player.posX;
-         player.lastTickPosY = player.posY;
-         player.lastTickPosZ = player.posZ;
+         player.lastTickPosX = player.getX();
+         player.lastTickPosY = player.getY();
+         player.lastTickPosZ = player.getZ();
       }
 
-      double diffX = player.posX - player.lastTickPosX;
-      double diffY = player.posY - player.lastTickPosY;
-      double diffZ = player.posZ - player.lastTickPosZ;
+      double diffX = player.getX() - player.lastTickPosX;
+      double diffY = player.getY() - player.lastTickPosY;
+      double diffZ = player.getZ() - player.lastTickPosZ;
       double blocksMoved = Math.sqrt(diffX * diffX + diffY * diffY + diffZ * diffZ);
       return blocksMoved / 50.0 * 60.0 * 60.0;
    }

@@ -20,20 +20,20 @@ public abstract class MovingLevelObject extends LevelObject {
    public void tick() {
       super.tick();
       if (this.level != null) {
-         float mx = GameboiiMath.clamp(this.motionX, -0.01F, 0.01F);
-         float my = GameboiiMath.clamp(this.motionY, -0.01F, 0.01F);
-         this.move(this.motionX, this.motionY);
+         float mx = GameboiiMath.clamp(this.getDeltaMovement().x, -0.01F, 0.01F);
+         float my = GameboiiMath.clamp(this.getDeltaMovement().y, -0.01F, 0.01F);
+         this.move(this.getDeltaMovement().x, this.getDeltaMovement().y);
 
-         for (LevelObject obj : this.level.getIntersectingObjects(this, this.boundingBox.addCoord(mx, my))) {
+         for (LevelObject obj : this.level.getIntersectingObjects(this, this.getBoundingBox().addCoord(mx, my))) {
             this.onCollideWith(obj);
             obj.onCollideWith(this);
          }
 
          if (this.hasGravity()) {
             float f = 0.9F;
-            this.motionY = (float)(this.motionY - 1.5);
-            this.motionX *= f;
-            this.motionY *= f;
+            this.motionY = (float)(this.getDeltaMovement().y - 1.5);
+            this.getDeltaMovement().x *= f;
+            this.getDeltaMovement().y *= f;
          }
       }
    }
@@ -43,72 +43,72 @@ public abstract class MovingLevelObject extends LevelObject {
    }
 
    public void move(float x, float y) {
-      List<BoundingBox> list = this.level.getCollisions(this, this.boundingBox.addCoord(x, y));
+      List<BoundingBox> list = this.level.getCollisions(this, this.getBoundingBox().addCoord(x, y));
       float x1 = x;
       float y1 = y;
 
       for (BoundingBox element : list) {
-         y = element.calculateYOffset(this.boundingBox, y);
+         y = element.calculateYOffset(this.getBoundingBox(), y);
       }
 
-      this.boundingBox.offset(0.0F, y);
+      this.getBoundingBox().offset(0.0F, y);
 
       for (BoundingBox element : list) {
-         x = element.calculateXOffset(this.boundingBox, x);
+         x = element.calculateXOffset(this.getBoundingBox(), x);
       }
 
-      this.boundingBox.offset(x, 0.0F);
+      this.getBoundingBox().offset(x, 0.0F);
       if (this.stepHeight > 0.0F && y1 != y && y1 < 0.0F && x != x1) {
          float x2 = x;
          float y2 = y;
          x = x1;
          y = this.stepHeight;
-         BoundingBox bb = this.boundingBox.copy();
-         list = this.level.getCollisions(this, this.boundingBox.addCoord(x, y));
+         BoundingBox bb = this.getBoundingBox().copy();
+         list = this.level.getCollisions(this, this.getBoundingBox().addCoord(x, y));
 
          for (BoundingBox element : list) {
-            y = element.calculateYOffset(this.boundingBox, y);
+            y = element.calculateYOffset(this.getBoundingBox(), y);
          }
 
-         this.boundingBox.offset(0.0F, y);
+         this.getBoundingBox().offset(0.0F, y);
          x /= 1.3F;
 
          for (BoundingBox element : list) {
-            x = element.calculateXOffset(this.boundingBox, x);
+            x = element.calculateXOffset(this.getBoundingBox(), x);
          }
 
-         this.boundingBox.offset(x, 0.0F);
+         this.getBoundingBox().offset(x, 0.0F);
          y = -this.stepHeight;
 
          for (BoundingBox element : list) {
-            y = element.calculateYOffset(this.boundingBox, y);
+            y = element.calculateYOffset(this.getBoundingBox(), y);
          }
 
-         this.boundingBox.offset(0.0F, y);
+         this.getBoundingBox().offset(0.0F, y);
          if (x2 * x2 >= x * x) {
             x = x2;
             y = y2;
-            this.boundingBox.setBB(bb);
+            this.getBoundingBox().setBB(bb);
          }
       }
 
       this.onGround = y1 != y && y1 < 0.0F;
       this.isCollidedHorizontally = x1 != x;
       this.isCollidedVertically = y1 != y;
-      if (Math.abs(this.boundingBox.minX - Math.round(this.boundingBox.minX)) < 0.001) {
-         this.boundingBox.minX = Math.round(this.boundingBox.minX);
+      if (Math.abs(this.getBoundingBox().minX - Math.round(this.getBoundingBox().minX)) < 0.001) {
+         this.getBoundingBox().minX = Math.round(this.getBoundingBox().minX);
       }
 
-      if (Math.abs(this.boundingBox.maxX - Math.round(this.boundingBox.maxX)) < 0.001) {
-         this.boundingBox.maxX = Math.round(this.boundingBox.maxX);
+      if (Math.abs(this.getBoundingBox().maxX - Math.round(this.getBoundingBox().maxX)) < 0.001) {
+         this.getBoundingBox().maxX = Math.round(this.getBoundingBox().maxX);
       }
 
-      if (Math.abs(this.boundingBox.minY - Math.round(this.boundingBox.minY)) < 0.001) {
-         this.boundingBox.minY = Math.round(this.boundingBox.minY);
+      if (Math.abs(this.getBoundingBox().minY - Math.round(this.getBoundingBox().minY)) < 0.001) {
+         this.getBoundingBox().minY = Math.round(this.getBoundingBox().minY);
       }
 
-      if (Math.abs(this.boundingBox.maxY - Math.round(this.boundingBox.maxY)) < 0.001) {
-         this.boundingBox.maxY = Math.round(this.boundingBox.maxY);
+      if (Math.abs(this.getBoundingBox().maxY - Math.round(this.getBoundingBox().maxY)) < 0.001) {
+         this.getBoundingBox().maxY = Math.round(this.getBoundingBox().maxY);
       }
 
       if (x1 != x) {
@@ -119,8 +119,8 @@ public abstract class MovingLevelObject extends LevelObject {
          this.motionY = 0.0F;
       }
 
-      this.posX = (this.boundingBox.minX + this.boundingBox.maxX) / 2.0F;
-      this.posY = this.boundingBox.maxY;
+      this.posX = (this.getBoundingBox().minX + this.getBoundingBox().maxX) / 2.0F;
+      this.posY = this.getBoundingBox().maxY;
    }
 
    public void setPos(float x, float y) {

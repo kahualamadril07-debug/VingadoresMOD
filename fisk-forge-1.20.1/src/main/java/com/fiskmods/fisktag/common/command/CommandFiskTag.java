@@ -111,7 +111,7 @@ public class CommandFiskTag extends CommandBase {
                   data.mapCoords = coords;
                   data.markDirty();
                   notifyOperators(
-                     sender, this, "commands.fisktag.setup.location.success", new Object[]{coords.posX, coords.posY, coords.posZ}
+                     sender, this, "commands.fisktag.setup.location.success", new Object[]{coords.getX(), coords.getY(), coords.getZ()}
                   );
                   return;
                }

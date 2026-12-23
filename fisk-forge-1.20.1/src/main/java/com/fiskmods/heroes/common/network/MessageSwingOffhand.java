@@ -36,7 +36,7 @@ public class MessageSwingOffhand extends AbstractMessage<MessageSwingOffhand> {
             SHNetworkManager.wrapper
                .sendToAllAround(
                   new MessageSwingOffhand(player),
-                  new TargetPoint(player.dimension, player.posX, player.posY, player.posZ, 64.0)
+                  new TargetPoint(player.dimension, player.getX(), player.getY(), player.getZ(), 64.0)
                );
          }
       }

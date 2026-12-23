@@ -115,12 +115,12 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public double posX() {
-      return this.entity.posX;
+      return this.entity.getX();
    }
 
    @Override
    public double posY() {
-      return this.entity.boundingBox.minY;
+      return this.entity.getBoundingBox().minY;
    }
 
    @Override
@@ -130,37 +130,37 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public double posZ() {
-      return this.entity.posZ;
+      return this.entity.getZ();
    }
 
    @Override
    public JSVector3 pos() {
-      return JSVector3.wrap(this.posX(), this.posY(), this.posZ());
+      return JSVector3.wrap(this.getX()(), this.getY()(), this.getZ()());
    }
 
    @Override
    public JSVector3 eyePos() {
-      return JSVector3.wrap(this.entity.posX, this.entity.posY + this.entity.getEyeHeight(), this.entity.posZ);
+      return JSVector3.wrap(this.entity.getX(), this.entity.getY() + this.entity.getEyeHeight(), this.entity.getZ());
    }
 
    @Override
    public double motionX() {
-      return this.entity.motionX;
+      return this.entity.getDeltaMovement().x;
    }
 
    @Override
    public double motionY() {
-      return this.entity.motionY;
+      return this.entity.getDeltaMovement().y;
    }
 
    @Override
    public double motionZ() {
-      return this.entity.motionZ;
+      return this.entity.getDeltaMovement().z;
    }
 
    @Override
    public JSVector3 motion() {
-      return JSVector3.wrap(this.motionX(), this.motionY(), this.motionZ());
+      return JSVector3.wrap(this.getDeltaMovement().x(), this.getDeltaMovement().y(), this.getDeltaMovement().z());
    }
 
    @Override

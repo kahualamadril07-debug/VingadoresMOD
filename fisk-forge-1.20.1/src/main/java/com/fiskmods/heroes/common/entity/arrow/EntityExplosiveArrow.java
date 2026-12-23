@@ -38,7 +38,7 @@ public class EntityExplosiveArrow extends EntityTrickArrow {
       if (!this.level.isClientSide) {
          this.level
             .explode(
-               this.getShooter(), this.posX, this.posY, this.posZ, Rule.RADIUS_EXPLOSIVEARROW.getHero(this.getShooter()), false
+               this.getShooter(), this.getX(), this.getY(), this.getZ(), Rule.RADIUS_EXPLOSIVEARROW.getHero(this.getShooter()), false
             );
          this.discard();
       }

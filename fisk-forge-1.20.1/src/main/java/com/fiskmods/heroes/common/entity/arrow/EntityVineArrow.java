@@ -35,11 +35,11 @@ public class EntityVineArrow extends EntityGrappleArrow {
       super.tick();
       this.update();
       if (this.getIsSnake()) {
-         for (Entity entity : this.level.getEntities(this, this.boundingBox)) {
+         for (Entity entity : this.level.getEntities(this, this.getBoundingBox())) {
             if (entity instanceof LivingEntity) {
-               AABB aabb = entity.boundingBox.copy();
+               AABB aabb = entity.getBoundingBox().copy();
                aabb.maxY = aabb.minY + this.height;
-               if (aabb.intersectsWith(this.boundingBox)) {
+               if (aabb.intersectsWith(this.getBoundingBox())) {
                   entity.hurt(ModDamageSources.SNAKE, Rule.DMG_SNAKE.get());
                }
             }

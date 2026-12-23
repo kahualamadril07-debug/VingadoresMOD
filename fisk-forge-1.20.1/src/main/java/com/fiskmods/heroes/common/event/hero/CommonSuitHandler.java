@@ -102,7 +102,7 @@ public enum CommonSuitHandler {
             double w = entity.width / scale * defScale;
             double h = entity.height / scale * defScale;
             w = (w - entity.width) / 2.0;
-            AABB aabb = entity.boundingBox.copy().expand(w, 0.0, w).addCoord(0.0, Math.max(h - entity.height, 0.0), 0.0);
+            AABB aabb = entity.getBoundingBox().copy().expand(w, 0.0, w).addCoord(0.0, Math.max(h - entity.height, 0.0), 0.0);
             if (WorldHelper.getCollisions(entity, aabb).isEmpty()) {
                scale = defScale;
                Vars.SCALE.set(entity, defScale);
@@ -331,16 +331,16 @@ public enum CommonSuitHandler {
             if (entity.isSprinting() && (e = iter.hero.getEnabledModifier(entity, Modifier.LEAPING)) != null) {
                Leaping leaping = e.get(PowerProperty.LEAP_AMOUNT);
                entity.moveFlying(entity.xxa, entity.zza, leaping.getForward() * scale);
-               entity.motionY = entity.motionY + leaping.getUp() * scale;
+               entity.motionY = entity.getDeltaMovement().y + leaping.getUp() * scale;
                if (!entity.level.isClientSide) {
                   e.dispatchSoundAtEntity(entity, SoundTrigger.LEAP);
                }
             }
 
-            entity.motionY = entity.motionY + 0.15 * (ArmorAttribute.JUMP_HEIGHT.get(entity, iter.hero, 1.0F) - 1.0F);
+            entity.motionY = entity.getDeltaMovement().y + 0.15 * (ArmorAttribute.JUMP_HEIGHT.get(entity, iter.hero, 1.0F) - 1.0F);
          }
 
-         entity.motionY += 0.185 * (scale - 1.0F);
+         entity.getDeltaMovement().y += 0.185 * (scale - 1.0F);
          if (Vars.TICKS_SINCE_SWINGING.get(entity) < 5 && SHPredicates.WEB_SWINGING_ANY.test(entity, iter)) {
             int id = Vars.WEB_ROPE_ID.get(entity);
             AnimationEntry entry = null;
@@ -362,7 +362,7 @@ public enum CommonSuitHandler {
                      SHNetworkManager.wrapper
                         .sendToAllAround(
                            new MessagePlayAnimation(entity, entry),
-                           new TargetPoint(entity.dimension, entity.posX, entity.posY, entity.posZ, 256.0)
+                           new TargetPoint(entity.dimension, entity.getX(), entity.getY(), entity.getZ(), 256.0)
                         );
                   }
                }

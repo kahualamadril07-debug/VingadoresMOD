@@ -39,12 +39,12 @@ public class DwarfStarExplosion {
       for (Entity entity : list) {
          double dist = entity.distanceTo(x, y, z) / size;
          if (dist <= 1.0) {
-            double d5 = entity.posX - x;
-            double d6 = entity.posY + entity.getEyeHeight() - y;
-            double d7 = entity.posZ - z;
+            double d5 = entity.getX() - x;
+            double d6 = entity.getY() + entity.getEyeHeight() - y;
+            double d7 = entity.getZ() - z;
             double d9 = Mth.sqrt(d5 * d5 + d6 * d6 + d7 * d7);
             if (d9 != 0.0) {
-               double density = world.getBlockDensity(vec3, entity.boundingBox);
+               double density = world.getBlockDensity(vec3, entity.getBoundingBox());
                double d11 = (1.0 - dist) * density;
                d5 /= d9;
                d6 /= d9;
@@ -60,9 +60,9 @@ public class DwarfStarExplosion {
                d5 *= 2.0;
                d7 *= 2.0;
                double d8 = EnchantmentProtection.func_92092_a(entity, d11);
-               entity.motionX += d5 * d8;
-               entity.motionZ += d7 * d8;
-               if ((entity.motionY += d6 * d8) >= -0.5) {
+               entity.getDeltaMovement().x += d5 * d8;
+               entity.getDeltaMovement().z += d7 * d8;
+               if ((entity.getDeltaMovement().y += d6 * d8) >= -0.5) {
                   entity.fallDistance = 0.0F;
                }
 
@@ -116,9 +116,9 @@ public class DwarfStarExplosion {
       world.spawnParticle("largeexplode", x, y, z, 0.0, 0.0, 0.0);
       if (buf.isReadable()) {
          Player player = FiskHeroes.proxy.getPlayer();
-         player.motionX = player.motionX + buf.readFloat();
-         player.motionZ = player.motionZ + buf.readFloat();
-         if ((player.motionY = player.motionY + buf.readFloat()) >= -0.5) {
+         player.motionX = player.getDeltaMovement().x + buf.readFloat();
+         player.motionZ = player.getDeltaMovement().z + buf.readFloat();
+         if ((player.motionY = player.getDeltaMovement().y + buf.readFloat()) >= -0.5) {
             player.fallDistance = 0.0F;
          }
       }

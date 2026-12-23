@@ -588,6 +588,8 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockPumpkin', 'net.minecraft.world.level.block.PumpkinBlock'),
     (r'net\.minecraft\.world\.level\.block\.BlockSapling', 'net.minecraft.world.level.block.SaplingBlock'),
     (r'net\.minecraft\.network\.S2BPacketChangeGameState', 'net.minecraft.network.protocol.game.ClientboundGameEventPacket'),
+    (r'net\.minecraft\.world\.level\.material\.Material', 'com.fiskmods.heroes.common.compat.Material'),
+    (r'net\.minecraft\.world\.level\.material\.MapColor', 'net.minecraft.world.level.material.MapColor'),
     (r'net\.minecraft\.world\.entity\.animal\.EntityCow', 'net.minecraft.world.entity.animal.Cow'),
     (r'net\.minecraft\.world\.entity\.animal\.EntityPig', 'net.minecraft.world.entity.animal.Pig'),
     (r'net\.minecraft\.world\.entity\.animal\.EntityBat', 'net.minecraft.world.entity.ambient.Bat'),
@@ -627,7 +629,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockLeaves', 'net.minecraft.world.level.block.LeavesBlock'),
     (r'net\.minecraft\.world\.level\.block\.BlockHopper', 'net.minecraft.world.level.block.HopperBlock'),
     (r'net\.minecraft\.world\.level\.block\.BlockGravel', 'net.minecraft.world.level.block.GravelBlock'),
-    (r'net\.minecraft\.world\.level\.material\.Material', 'net.minecraft.world.level.material.Material'),
     (r'net\.minecraft\.network\.S12PacketEntityVelocity', 'net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket'),
     (r'net\.minecraft\.network\.S18PacketEntityTeleport', 'net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket'),
     (r'net\.minecraft\.util\.EntityDamageSourceIndirect', 'net.minecraft.world.damagesource.IndirectEntityDamageSource'),
@@ -843,6 +844,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.crash\.CrashReportCategory', 'net.minecraft.CrashReportCategory'),
     (r'net\.minecraft\.util\.MovingObjectPosition', 'com.fiskmods.heroes.util.MovingObjectPosition'),
     (r'net\.minecraft\.scoreboard\.ScoreObjective', 'net.minecraft.world.scores.Objective'),
+    (r'net\.minecraft\.block\.material\.Material', 'com.fiskmods.heroes.common.compat.Material'),
     (r'net\.minecraft\.entity\.item\.EntityXPOrb', 'net.minecraft.world.entity.ExperienceOrb'),
     (r'net\.minecraft\.world\.server\.ChunkCache', 'net.minecraft.server.level.ServerChunkCache'),
     (r'net\.minecraft\.entity\.player\.IInvBasic', 'net.minecraft.world.ContainerListener'),
@@ -863,7 +865,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.block\.BlockPressurePlate', 'net.minecraft.world.level.block.PressurePlateBlock'),
     (r'net\.minecraft\.block\.BlockRedstoneTorch', 'net.minecraft.world.level.block.RedstoneTorchBlock'),
     (r'net\.minecraft\.block\.BlockRedstoneDiode', 'net.minecraft.world.level.block.DiodeBlock'),
-    (r'net\.minecraft\.block\.material\.Material', 'net.minecraft.world.level.material.Material'),
     (r'net\.minecraft\.block\.material\.MapColor', 'net.minecraft.world.level.material.MapColor'),
     (r'net\.minecraft\.world\.storage\.WorldInfo', 'net.minecraft.world.level.storage.LevelData'),
     (r'net\.minecraft\.world\.explode\.Explosion', 'net.minecraft.world.level.Explosion'),
@@ -1189,6 +1190,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.pathfinder\.', 'net.minecraft.world.level.pathfinder.'),
     (r'net\.minecraft\.client\.renderer\.entity\.', 'net.minecraft.client.renderer.entity.'),
     (r'net\.minecraftforge\.fml\.common\.event\.', 'net.minecraftforge.fml.event.lifecycle.'),
+    (r'net\.minecraft\.world\.level\.material\.', 'net.minecraft.world.level.material.'),
     (r'net\.minecraftforge\.event\.terraingen\.', 'net.minecraftforge.event.level.'),
     (r'net\.minecraft\.client\.gui\.inventory\.', 'com.fiskmods.heroes.client.compat.'),
     (r'net\.minecraft\.entity\.ai\.attributes\.', 'net.minecraft.world.entity.ai.attributes.'),
@@ -1215,12 +1217,12 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.client\.particle\.', 'net.minecraft.client.particle.'),
     (r'net\.minecraft\.client\.settings\.', 'net.minecraft.client.'),
     (r'net\.minecraft\.world\.inventory\.', 'net.minecraft.world.inventory.'),
+    (r'net\.minecraft\.block\.material\.', 'com.fiskmods.heroes.common.compat.'),
     (r'cpw\.mods\.fml\.common\.network\.', 'com.fiskmods.heroes.common.network.'),
     (r'net\.minecraft\.world\.levelgen\.', 'net.minecraft.world.level.levelgen.'),
     (r'net\.minecraft\.client\.network\.', 'net.minecraft.client.multiplayer.'),
     (r'net\.minecraft\.entity\.passive\.', 'net.minecraft.world.entity.animal.'),
     (r'net\.minecraft\.entity\.monster\.', 'net.minecraft.world.entity.monster.'),
-    (r'net\.minecraft\.block\.material\.', 'net.minecraft.world.level.material.'),
     (r'net\.minecraft\.client\.entity\.', 'net.minecraft.client.player.'),
     (r'net\.minecraft\.item\.crafting\.', 'net.minecraft.world.item.crafting.'),
     (r'net\.minecraft\.entity\.effect\.', 'net.minecraft.world.entity.'),
@@ -1778,6 +1780,12 @@ def apply_code(code, srg_tab):
     code = re.sub(r'([\w.()]+?)\.registerExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.register(\1, ', code)
     code = re.sub(r'([\w.()]+?)\.removeExtendedProperties\(', r'com.fiskmods.heroes.common.compat.ExtendedEntityProps.remove(\1, ', code)
     # 3.6 contextuais (prefixo especifico)
+    # super(Material.X) em subclasses de Block vanilla -> super(compat.Material.props(Material.X))
+    # (aplicado DEPOIS que o extends foi traduzido; heuristicamente: classes cujo extends e Block)
+    if re.search(r'extends\s+Block\b', code) or re.search(r'extends\s+net\.minecraft\.world\.level\.block\.Block\b', code):
+        code = re.sub(r'super\(Material\.(\w+)\)', r'super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.\1))', code)
+    code = re.sub(r'\.defaultBlockState\(\)\s*!=\s*Material\.air', ' != net.minecraft.world.level.block.Blocks.AIR', code)
+    code = re.sub(r'\.defaultBlockState\(\)\s*==\s*Material\.air', ' == net.minecraft.world.level.block.Blocks.AIR', code)
     code = re.sub(r'Attributes\.movementSpeed\b', 'Attributes.MOVEMENT_SPEED', code)
     code = re.sub(r'Attributes\.knockbackResistance\b', 'Attributes.KNOCKBACK_RESISTANCE', code)
     code = re.sub(r'Attributes\.maxHealth\b', 'Attributes.MAX_HEALTH', code)
@@ -1786,6 +1794,14 @@ def apply_code(code, srg_tab):
     code = re.sub(r'Attributes\.followRange\b', 'Attributes.FOLLOW_RANGE', code)
     code = re.sub(r'Attributes\.spawnReinforcementsChance\b', 'Attributes.SPAWN_REINFORCEMENTS_CHANCE', code)
     code = re.sub(r'\.addTask\(', '.addGoal(', code)
+    # leitura de campos 1.7.10 em vanilla 1.20.1 (lookahead negativo p/ nao pegar escrita nem ==)
+    code = re.sub(r'\.posX\b(?!\s*=[^=])', '.getX()', code)
+    code = re.sub(r'\.posY\b(?!\s*=[^=])', '.getY()', code)
+    code = re.sub(r'\.posZ\b(?!\s*=[^=])', '.getZ()', code)
+    code = re.sub(r'\.motionX\b(?!\s*=[^=])', '.getDeltaMovement().x', code)
+    code = re.sub(r'\.motionY\b(?!\s*=[^=])', '.getDeltaMovement().y', code)
+    code = re.sub(r'\.motionZ\b(?!\s*=[^=])', '.getDeltaMovement().z', code)
+    code = re.sub(r'\.boundingBox\b(?!\s*=[^=])', '.getBoundingBox()', code)
     code = re.sub(r'\.addObject\(', '.define(', code)
     # 4. membros vanilla 1.7.10 -> 1.20.1 (palavra inteira, so codigo)
     def mem_sub(m):

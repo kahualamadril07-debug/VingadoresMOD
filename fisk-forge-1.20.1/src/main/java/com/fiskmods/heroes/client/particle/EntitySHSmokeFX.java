@@ -21,31 +21,31 @@ public abstract class EntitySHSmokeFX extends EntityFX {
    }
 
    protected void refreshDimensions(float width, float height) {
-      double x = this.posX;
-      double y = this.posY;
-      double z = this.posZ;
+      double x = this.getX();
+      double y = this.getY();
+      double z = this.getZ();
       super.refreshDimensions(width, height);
       this.setPos(x, y, z);
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.motionY += 0.004;
-      this.move(this.motionX, this.motionY, this.motionZ);
+      this.getDeltaMovement().y += 0.004;
+      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.9;
-      this.motionX *= d;
-      this.motionY *= d;
-      this.motionZ *= d;
+      this.getDeltaMovement().x *= d;
+      this.getDeltaMovement().y *= d;
+      this.getDeltaMovement().z *= d;
       if (this.onGround) {
-         this.motionX *= 0.7;
-         this.motionZ *= 0.7;
+         this.getDeltaMovement().x *= 0.7;
+         this.getDeltaMovement().z *= 0.7;
       }
    }
 }

@@ -45,8 +45,8 @@ public enum ControlPointRenderer {
          );
 
          for (ControlPoint point : match.controlPoints) {
-            double x = point.coords.posX + 0.5;
-            double z = point.coords.posZ + 0.5;
+            double x = point.coords.getX() + 0.5;
+            double z = point.coords.getZ() + 0.5;
             float t = (this.mc.player.tickCount + event.partialTicks + point.index * 200) / 20.0F;
             float fade = SHRenderHelper.interpolate(point.captureFade, point.prevCaptureFade);
             int color = point.getColor(this.mc.theWorld);
@@ -58,8 +58,8 @@ public enum ControlPointRenderer {
                color = SHRenderHelper.blend(color0, color1, fade);
             }
 
-            this.drawBeam(point, color, color0, color1, fade, x, point.coords.posY, z, t, event.partialTicks);
-            this.drawCircle(point, color, color0, color1, fade, x, point.coords.posY, z, point.info.getRange(), t, event.partialTicks);
+            this.drawBeam(point, color, color0, color1, fade, x, point.coords.getY(), z, t, event.partialTicks);
+            this.drawCircle(point, color, color0, color1, fade, x, point.coords.getY(), z, point.info.getRange(), t, event.partialTicks);
          }
 
          GL11.glAlphaFunc(516, 0.1F);
@@ -79,7 +79,7 @@ public enum ControlPointRenderer {
                );
                float scale = Mth.sqrt(dist * 8.0F) / 150.0F * (1.0F + (fov - 1.0F) / 2.0F);
                GL11.glPushMatrix();
-               GL11.glTranslated(point.coords.posX + 0.5, point.coords.posY + 1.5, point.coords.posZ + 0.5);
+               GL11.glTranslated(point.coords.getX() + 0.5, point.coords.getY() + 1.5, point.coords.getZ() + 0.5);
                GL11.glNormal3f(0.0F, 1.0F, 0.0F);
                GL11.glRotatef(-RenderManager.instance.playerViewY, 0.0F, 1.0F, 0.0F);
                GL11.glRotatef(RenderManager.instance.playerViewX, 1.0F, 0.0F, 0.0F);
@@ -112,9 +112,9 @@ public enum ControlPointRenderer {
    }
 
    private float distanceTo(ControlPoint point, Entity entity, float partialTicks) {
-      float dx = (float)(point.coords.posX + 0.5 - FiskMath.lerp(entity.xo, entity.posX, partialTicks));
-      float dy = (float)(point.coords.posY + 1.5 - FiskMath.lerp(entity.yo, entity.posY, partialTicks) - entity.getEyeHeight());
-      float dz = (float)(point.coords.posZ + 0.5 - FiskMath.lerp(entity.zo, entity.posZ, partialTicks));
+      float dx = (float)(point.coords.getX() + 0.5 - FiskMath.lerp(entity.xo, entity.getX(), partialTicks));
+      float dy = (float)(point.coords.getY() + 1.5 - FiskMath.lerp(entity.yo, entity.getY(), partialTicks) - entity.getEyeHeight());
+      float dz = (float)(point.coords.getZ() + 0.5 - FiskMath.lerp(entity.zo, entity.getZ(), partialTicks));
       return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 

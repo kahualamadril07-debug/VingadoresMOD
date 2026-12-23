@@ -35,9 +35,9 @@ public class EntityPulseArrow extends EntityTrickArrow {
          this.level
             .spawnParticle(
                this.getParticleName(),
-               this.posX + (this.random.nextDouble() * 2.0 - 1.0) * f,
-               this.posY + (this.random.nextDouble() * 2.0 - 1.0) * f,
-               this.posZ + (this.random.nextDouble() * 2.0 - 1.0) * f,
+               this.getX() + (this.random.nextDouble() * 2.0 - 1.0) * f,
+               this.getY() + (this.random.nextDouble() * 2.0 - 1.0) * f,
+               this.getZ() + (this.random.nextDouble() * 2.0 - 1.0) * f,
                0.0,
                0.0,
                0.0

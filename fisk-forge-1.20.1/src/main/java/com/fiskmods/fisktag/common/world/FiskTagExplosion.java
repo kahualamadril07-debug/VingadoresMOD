@@ -56,9 +56,9 @@ public class FiskTagExplosion {
       for (Entity entity : list) {
          double dist = entity.distanceTo(x, y, z) / size;
          if (dist <= 1.0) {
-            double dx = entity.posX - x;
-            double dy = entity.posY + entity.getEyeHeight() - y;
-            double dz = entity.posZ - z;
+            double dx = entity.getX() - x;
+            double dy = entity.getY() + entity.getEyeHeight() - y;
+            double dz = entity.getZ() - z;
             double d = Mth.sqrt(dx * dx + dy * dy + dz * dz);
             if (d != 0.0) {
                int samples = Mth.clamp(Math.round(entity.width * entity.width * entity.height * 100.0F), 1, 200);
@@ -68,9 +68,9 @@ public class FiskTagExplosion {
                for (int i = 0; i < samples; i++) {
                   Vec3 src = vec3;
                   Vec3 dst = Vec3.create(
-                     entity.boundingBox.minX + entity.width * world.random.nextFloat(),
-                     entity.boundingBox.minY + entity.height * world.random.nextFloat(),
-                     entity.boundingBox.minZ + entity.width * world.random.nextFloat()
+                     entity.getBoundingBox().minX + entity.width * world.random.nextFloat(),
+                     entity.getBoundingBox().minY + entity.height * world.random.nextFloat(),
+                     entity.getBoundingBox().minZ + entity.width * world.random.nextFloat()
                   );
                   if (samples > 10) {
                      src = src.addVector(
@@ -94,12 +94,12 @@ public class FiskTagExplosion {
                      }
                   }
 
-                  double density = world.getBlockDensity(vec3, entity.boundingBox);
+                  double density = world.getBlockDensity(vec3, entity.getBoundingBox());
                   double d1 = (1.0 - dist) * density;
                   double d2 = EnchantmentProtection.func_92092_a(entity, d1);
-                  entity.motionX += dx * d2;
-                  entity.motionY += dy * d2;
-                  entity.motionZ += dz * d2;
+                  entity.getDeltaMovement().x += dx * d2;
+                  entity.getDeltaMovement().y += dy * d2;
+                  entity.getDeltaMovement().z += dz * d2;
                   if (entity instanceof Player) {
                      map.put(entity, Vec3.create(dx * d1, dy * d1, dz * d1));
                   }
@@ -143,9 +143,9 @@ public class FiskTagExplosion {
       FTExplosionRenderer.addExplosion(x, y, z, radius, world.getEntityByID(id));
       if (buf.isReadable()) {
          Player player = FiskHeroes.proxy.getPlayer();
-         player.motionX = player.motionX + buf.readFloat();
-         player.motionZ = player.motionZ + buf.readFloat();
-         if ((player.motionY = player.motionY + buf.readFloat()) >= -0.5) {
+         player.motionX = player.getDeltaMovement().x + buf.readFloat();
+         player.motionZ = player.getDeltaMovement().z + buf.readFloat();
+         if ((player.motionY = player.getDeltaMovement().y + buf.readFloat()) >= -0.5) {
             player.fallDistance = 0.0F;
          }
       }

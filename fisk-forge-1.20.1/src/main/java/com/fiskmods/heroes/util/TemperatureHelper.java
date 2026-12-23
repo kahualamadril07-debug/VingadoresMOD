@@ -27,9 +27,9 @@ public class TemperatureHelper {
    public static float getCurrentBiomeTemperature(LivingEntity entity) {
       return getCurrentBiomeTemperature(
          entity.level,
-         Mth.floor(entity.posX),
-         Mth.floor(entity.boundingBox.minY),
-         Mth.floor(entity.posZ)
+         Mth.floor(entity.getX()),
+         Mth.floor(entity.getBoundingBox().minY),
+         Mth.floor(entity.getZ())
       );
    }
 

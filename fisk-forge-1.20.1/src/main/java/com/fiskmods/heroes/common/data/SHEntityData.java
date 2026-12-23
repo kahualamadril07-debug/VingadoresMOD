@@ -48,9 +48,9 @@ public class SHEntityData implements IExtendedEntityProperties {
          IArrowData data = iter.next();
          EntityTrickArrow arrow = data.getEntity(this.living.level);
          if (arrow != null) {
-            arrow.posX = arrow.xo = this.living.posX;
-            arrow.posY = arrow.yo = this.living.boundingBox.minY + this.living.height / 2.0F;
-            arrow.posZ = arrow.zo = this.living.posZ;
+            arrow.posX = arrow.xo = this.living.getX();
+            arrow.posY = arrow.yo = this.living.getBoundingBox().minY + this.living.height / 2.0F;
+            arrow.posZ = arrow.zo = this.living.getZ();
             arrow.inEntityUpdate(this.living);
             if (!arrow.isAlive()) {
                iter.remove();

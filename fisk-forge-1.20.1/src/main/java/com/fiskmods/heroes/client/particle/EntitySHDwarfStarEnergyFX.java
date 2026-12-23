@@ -56,11 +56,11 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       if (this.random.nextFloat() < 0.03F) {
          float f = 0.9F;
          float f1 = 0.15F;
-         double mx = this.motionX * f + (this.random.nextFloat() - 0.5F) * f1;
-         double my = this.motionY * f + (this.random.nextFloat() - 0.5F) * f1 - 0.2;
-         double mz = this.motionZ * f + (this.random.nextFloat() - 0.5F) * f1;
+         double mx = this.getDeltaMovement().x * f + (this.random.nextFloat() - 0.5F) * f1;
+         double my = this.getDeltaMovement().y * f + (this.random.nextFloat() - 0.5F) * f1 - 0.2;
+         double mz = this.getDeltaMovement().z * f + (this.random.nextFloat() - 0.5F) * f1;
          EntitySHDwarfStarEnergyFX particle = new EntitySHDwarfStarEnergyFX(
-            this.level, this.posX, this.posY, this.posZ, mx, my, mz
+            this.level, this.getX(), this.getY(), this.getZ(), mx, my, mz
          );
          particle.particleAlpha = this.particleAlpha * 0.6F;
          particle.particleScale = this.particleScale * 0.8F;
@@ -68,13 +68,13 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       }
 
       if (this.random.nextFloat() < 0.01F) {
-         this.level.spawnParticle("explode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+         this.level.spawnParticle("explode", this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
       }
 
       float f = 0.75F;
-      this.motionX *= f;
-      this.motionY *= f;
-      this.motionZ *= f;
+      this.getDeltaMovement().x *= f;
+      this.getDeltaMovement().y *= f;
+      this.getDeltaMovement().z *= f;
       super.tick();
    }
 }

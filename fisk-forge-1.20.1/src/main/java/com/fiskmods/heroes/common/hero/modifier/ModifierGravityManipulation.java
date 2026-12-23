@@ -53,7 +53,7 @@ public class ModifierGravityManipulation extends Modifier {
                   }
 
                   if (mop.entityHit != null) {
-                     mop.hitVec.y = mop.entityHit.boundingBox.minY;
+                     mop.hitVec.y = mop.entityHit.getBoundingBox().minY;
                   } else if (mop.sideHit > 1 || mop.sideHit == 0) {
                      ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
                      mop.hitVec.x = mop.hitVec.x + dir.offsetX * 0.1;

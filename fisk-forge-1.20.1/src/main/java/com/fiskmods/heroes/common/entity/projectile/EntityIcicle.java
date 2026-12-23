@@ -96,7 +96,7 @@ public class EntityIcicle extends ThrowableProjectile implements IPiercingProjec
       if (b == 17 && this.level.isClientSide) {
          for (int i = 0; i < 8; i++) {
             EntityFX fx = new EntityDiggingFX(
-               this.level, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.ice, 0, 0
+               this.level, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0, Blocks.ice, 0, 0
             );
             fx.setRBGColorF(1.0F, 1.0F, 1.0F);
             SHParticlesClient.spawnParticleClient(fx, 16.0);

@@ -30,7 +30,7 @@ public class FloorGap extends LevelObject {
    @Override
    public void tick() {
       super.tick();
-      if (this.isBossFloor && Batfish.INSTANCE.player.boundingBox.minY >= this.boundingBox.minY) {
+      if (this.isBossFloor && Batfish.INSTANCE.player.getBoundingBox().minY >= this.getBoundingBox().minY) {
          Batfish.INSTANCE.player.onBossFloor = true;
       }
    }
@@ -39,14 +39,14 @@ public class FloorGap extends LevelObject {
    public void onCollideWith(LevelObject obj) {
       if (obj instanceof BatfishPlayer && this.canCollideWith(obj)) {
          BatfishPlayer player = (BatfishPlayer)obj;
-         player.motionY = player.motionY - (obj.boundingBox.minY - this.boundingBox.maxY);
+         player.motionY = player.getDeltaMovement().y - (obj.getBoundingBox().minY - this.getBoundingBox().maxY);
          player.onBossFloor = true;
       }
    }
 
    @Override
    public boolean canCollideWith(LevelObject obj) {
-      return this.isBossFloor && obj.boundingBox.minY >= this.boundingBox.minY;
+      return this.isBossFloor && obj.getBoundingBox().minY >= this.getBoundingBox().minY;
    }
 
    @Override

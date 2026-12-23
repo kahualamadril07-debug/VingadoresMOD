@@ -77,24 +77,24 @@ public class ModifierTelekinesis extends Modifier {
             if (grabbed != null) {
                double d = FiskMath.lerp(2.0F * scale, range, Vars.GRAB_DISTANCE.get(entity) * scale);
                Vec3 v = Vectors.getOffsetCoords(entity, 0.0, 0.0, d).subtract(Vectors.centerOf(grabbed));
-               grabbed.motionX = grabbed.motionX * 0.2 - v.x * 0.2;
-               grabbed.motionY = grabbed.motionY * 0.2 - v.y * 0.2;
-               grabbed.motionZ = grabbed.motionZ * 0.2 - v.z * 0.2;
+               grabbed.motionX = grabbed.getDeltaMovement().x * 0.2 - v.x * 0.2;
+               grabbed.motionY = grabbed.getDeltaMovement().y * 0.2 - v.y * 0.2;
+               grabbed.motionZ = grabbed.getDeltaMovement().z * 0.2 - v.z * 0.2;
                if (entity.isShiftKeyDown()) {
                   Telekinesis perms = entry.get(PowerProperty.TELEKINESIS);
                   if (perms.throwables && grabbed instanceof ThrowableProjectile) {
                      SHReflection.onImpact((ThrowableProjectile)grabbed, new MovingObjectPosition(grabbed, Vectors.centerOf(grabbed)));
                   } else if (perms.creepers && grabbed instanceof Creeper) {
-                     grabbed.motionX = grabbed.motionX + (Math.random() - 0.5) * 0.7;
-                     grabbed.motionY = grabbed.motionY + (Math.random() - 0.5) * 0.7;
-                     grabbed.motionZ = grabbed.motionZ + (Math.random() - 0.5) * 0.7;
+                     grabbed.motionX = grabbed.getDeltaMovement().x + (Math.random() - 0.5) * 0.7;
+                     grabbed.motionY = grabbed.getDeltaMovement().y + (Math.random() - 0.5) * 0.7;
+                     grabbed.motionZ = grabbed.getDeltaMovement().z + (Math.random() - 0.5) * 0.7;
                      if (Math.random() < 0.1) {
                         SHReflection.creeperExplode((Creeper)grabbed);
                      }
                   } else if (perms.chickens && grabbed instanceof Chicken) {
-                     grabbed.motionX = grabbed.motionX + (Math.random() - 0.5) * 0.2;
-                     grabbed.motionY = grabbed.motionY + (Math.random() - 0.5) * 0.2;
-                     grabbed.motionZ = grabbed.motionZ + (Math.random() - 0.5) * 0.2;
+                     grabbed.motionX = grabbed.getDeltaMovement().x + (Math.random() - 0.5) * 0.2;
+                     grabbed.motionY = grabbed.getDeltaMovement().y + (Math.random() - 0.5) * 0.2;
+                     grabbed.motionZ = grabbed.getDeltaMovement().z + (Math.random() - 0.5) * 0.2;
                      if ((((Chicken)grabbed).timeUntilNextEgg -= 400) <= 0) {
                         grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                      }
@@ -116,9 +116,9 @@ public class ModifierTelekinesis extends Modifier {
                               stack1.stackSize -= j1;
                               ItemEntity entityitem = new ItemEntity(
                                  entity.level,
-                                 (float)grabbed.posX + f,
-                                 (float)grabbed.posY + f1,
-                                 (float)grabbed.posZ + f2,
+                                 (float)grabbed.getX() + f,
+                                 (float)grabbed.getY() + f1,
+                                 (float)grabbed.getZ() + f2,
                                  new ItemStack(stack1.getItem(), j1, stack1.getDamageValue())
                               );
                               float f3 = 0.05F;
@@ -160,12 +160,12 @@ public class ModifierTelekinesis extends Modifier {
                for (Entity target : entity.level
                   .getEntities(
                      entity,
-                     entity.boundingBox
+                     entity.getBoundingBox()
                         .addCoord(look.x * range, look.y * range, look.z * range)
                         .expand(1.0, 1.0, 1.0)
                   )) {
                   if (canGrab.canGrab(target)) {
-                     AABB aabb = target.boundingBox.expand(border, border, border);
+                     AABB aabb = target.getBoundingBox().expand(border, border, border);
                      MovingObjectPosition mop = aabb.calculateIntercept(src, dest);
                      if (aabb.isVecInside(src)) {
                         if (newLength >= 0.0) {

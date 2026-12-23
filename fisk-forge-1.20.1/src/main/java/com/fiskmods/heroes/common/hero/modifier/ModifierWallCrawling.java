@@ -61,13 +61,13 @@ public class ModifierWallCrawling extends Modifier {
       int side = WallCrawling.getCrawlSide(entity);
       entity.level.theProfiler.startSection("move");
       entity.yOffset2 *= 0.4F;
-      double d3 = entity.posX;
-      double d4 = entity.posY;
-      double d5 = entity.posZ;
+      double d3 = entity.getX();
+      double d4 = entity.getY();
+      double d5 = entity.getZ();
       double x0 = x;
       double y0 = y;
       double z0 = z;
-      AABB aabb0 = entity.boundingBox.copy();
+      AABB aabb0 = entity.getBoundingBox().copy();
       boolean flag = entity.onGround && entity.isShiftKeyDown() && entity instanceof Player;
       if (side == 0 && y < 0.0) {
          y = 0.0;
@@ -79,13 +79,13 @@ public class ModifierWallCrawling extends Modifier {
          z = 0.0;
       }
 
-      List<AABB> list = entity.level.getCollisions(entity, entity.boundingBox.addCoord(x, y, z));
+      List<AABB> list = entity.level.getCollisions(entity, entity.getBoundingBox().addCoord(x, y, z));
 
       for (AABB aabb : list) {
-         y = aabb.calculateYOffset(entity.boundingBox, y);
+         y = aabb.calculateYOffset(entity.getBoundingBox(), y);
       }
 
-      entity.boundingBox.offset(0.0, y, 0.0);
+      entity.getBoundingBox().offset(0.0, y, 0.0);
       if (!entity.field_70135_K && y0 != y) {
          z = 0.0;
          y = 0.0;
@@ -95,10 +95,10 @@ public class ModifierWallCrawling extends Modifier {
       boolean flag1 = entity.onGround || y0 != y && y0 > 0.0;
 
       for (AABB aabb : list) {
-         x = aabb.calculateXOffset(entity.boundingBox, x);
+         x = aabb.calculateXOffset(entity.getBoundingBox(), x);
       }
 
-      entity.boundingBox.offset(x, 0.0, 0.0);
+      entity.getBoundingBox().offset(x, 0.0, 0.0);
       if (!entity.field_70135_K && x0 != x) {
          z = 0.0;
          y = 0.0;
@@ -106,10 +106,10 @@ public class ModifierWallCrawling extends Modifier {
       }
 
       for (AABB aabb : list) {
-         z = aabb.calculateZOffset(entity.boundingBox, z);
+         z = aabb.calculateZOffset(entity.getBoundingBox(), z);
       }
 
-      entity.boundingBox.offset(0.0, 0.0, z);
+      entity.getBoundingBox().offset(0.0, 0.0, z);
       if (!entity.field_70135_K && z0 != z) {
          z = 0.0;
          y = 0.0;
@@ -121,8 +121,8 @@ public class ModifierWallCrawling extends Modifier {
             double d10 = y;
             y = entity.stepHeight;
 
-            for (AABB aabb : entity.level.getCollisions(entity, entity.boundingBox.addCoord(x0, y, z0))) {
-               y = aabb.calculateYOffset(entity.boundingBox, y);
+            for (AABB aabb : entity.level.getCollisions(entity, entity.getBoundingBox().addCoord(x0, y, z0))) {
+               y = aabb.calculateYOffset(entity.getBoundingBox(), y);
             }
 
             if (!entity.field_70135_K && y0 != y) {
@@ -130,7 +130,7 @@ public class ModifierWallCrawling extends Modifier {
                y = 0.0;
                x = 0.0;
             } else if (y < entity.stepHeight) {
-               entity.boundingBox.offset(0.0, y, 0.0);
+               entity.getBoundingBox().offset(0.0, y, 0.0);
             } else {
                y = d10;
             }
@@ -141,15 +141,15 @@ public class ModifierWallCrawling extends Modifier {
             x = x0;
             y = -entity.stepHeight;
             z = z0;
-            AABB prevAABB = entity.boundingBox.copy();
-            entity.boundingBox.setBB(aabb0);
-            list = entity.level.getCollisions(entity, entity.boundingBox.addCoord(x0, y, z0));
+            AABB prevAABB = entity.getBoundingBox().copy();
+            entity.getBoundingBox().setBB(aabb0);
+            list = entity.level.getCollisions(entity, entity.getBoundingBox().addCoord(x0, y, z0));
 
             for (AABB aabb : list) {
-               y = aabb.calculateYOffset(entity.boundingBox, y);
+               y = aabb.calculateYOffset(entity.getBoundingBox(), y);
             }
 
-            entity.boundingBox.offset(0.0, y, 0.0);
+            entity.getBoundingBox().offset(0.0, y, 0.0);
             if (!entity.field_70135_K && y0 != y) {
                z = 0.0;
                y = 0.0;
@@ -157,10 +157,10 @@ public class ModifierWallCrawling extends Modifier {
             }
 
             for (AABB aabb : list) {
-               x = aabb.calculateXOffset(entity.boundingBox, x);
+               x = aabb.calculateXOffset(entity.getBoundingBox(), x);
             }
 
-            entity.boundingBox.offset(x, 0.0, 0.0);
+            entity.getBoundingBox().offset(x, 0.0, 0.0);
             if (!entity.field_70135_K && x0 != x) {
                z = 0.0;
                y = 0.0;
@@ -168,10 +168,10 @@ public class ModifierWallCrawling extends Modifier {
             }
 
             for (AABB aabb : list) {
-               z = aabb.calculateZOffset(entity.boundingBox, z);
+               z = aabb.calculateZOffset(entity.getBoundingBox(), z);
             }
 
-            entity.boundingBox.offset(0.0, 0.0, z);
+            entity.getBoundingBox().offset(0.0, 0.0, z);
             if (!entity.field_70135_K && z0 != z) {
                z = 0.0;
                y = 0.0;
@@ -186,26 +186,26 @@ public class ModifierWallCrawling extends Modifier {
                y = entity.stepHeight;
 
                for (AABB aabb : list) {
-                  y = aabb.calculateYOffset(entity.boundingBox, y);
+                  y = aabb.calculateYOffset(entity.getBoundingBox(), y);
                }
 
-               entity.boundingBox.offset(0.0, y, 0.0);
+               entity.getBoundingBox().offset(0.0, y, 0.0);
             }
 
             if (d12 * d12 + d11 * d11 >= x * x + z * z) {
                x = d12;
                y = d10;
                z = d11;
-               entity.boundingBox.setBB(prevAABB);
+               entity.getBoundingBox().setBB(prevAABB);
             }
          }
       }
 
       entity.level.theProfiler.endSection();
       entity.level.theProfiler.startSection("rest");
-      entity.posX = (entity.boundingBox.minX + entity.boundingBox.maxX) / 2.0;
-      entity.posY = entity.boundingBox.minY + entity.yOffset - entity.yOffset2;
-      entity.posZ = (entity.boundingBox.minZ + entity.boundingBox.maxZ) / 2.0;
+      entity.posX = (entity.getBoundingBox().minX + entity.getBoundingBox().maxX) / 2.0;
+      entity.posY = entity.getBoundingBox().minY + entity.yOffset - entity.yOffset2;
+      entity.posZ = (entity.getBoundingBox().minZ + entity.getBoundingBox().maxZ) / 2.0;
       entity.isCollidedHorizontally = x0 != x || z0 != z;
       entity.isCollidedVertically = y0 != y;
       if (side == 0) {
@@ -234,9 +234,9 @@ public class ModifierWallCrawling extends Modifier {
          entity.motionZ = 0.0;
       }
 
-      double d12 = entity.posX - d3;
-      double d10 = entity.posY - d4;
-      double d11 = entity.posZ - d5;
+      double d12 = entity.getX() - d3;
+      double d10 = entity.getY() - d4;
+      double d11 = entity.getZ() - d5;
       if (SHReflection.canTriggerWalking(entity) && !flag && entity.ridingEntity == null) {
          entity.distanceWalkedModified = entity.distanceWalkedModified + Mth.sqrt(d12 * d12 + d11 * d11) * 0.6F;
          entity.distanceWalkedOnStepModified = entity.distanceWalkedOnStepModified + Mth.sqrt(d12 * d12 + d10 * d10 + d11 * d11) * 0.6F;
@@ -258,29 +258,29 @@ public class ModifierWallCrawling extends Modifier {
          int fy;
          int fz;
          if (side == 0) {
-            fx = Mth.floor(entity.posX);
-            fy = Mth.floor(entity.boundingBox.maxY) + 1;
-            fz = Mth.floor(entity.posZ);
+            fx = Mth.floor(entity.getX());
+            fy = Mth.floor(entity.getBoundingBox().maxY) + 1;
+            fz = Mth.floor(entity.getZ());
          } else if (side == 2) {
-            fx = Mth.floor(entity.posX);
-            fy = Mth.floor(entity.boundingBox.minY);
-            fz = Mth.floor(entity.boundingBox.maxZ) + 1;
+            fx = Mth.floor(entity.getX());
+            fy = Mth.floor(entity.getBoundingBox().minY);
+            fz = Mth.floor(entity.getBoundingBox().maxZ) + 1;
          } else if (side == 3) {
-            fx = Mth.floor(entity.posX);
-            fy = Mth.floor(entity.boundingBox.minY);
-            fz = Mth.floor(entity.boundingBox.minZ) - 1;
+            fx = Mth.floor(entity.getX());
+            fy = Mth.floor(entity.getBoundingBox().minY);
+            fz = Mth.floor(entity.getBoundingBox().minZ) - 1;
          } else if (side == 4) {
-            fx = Mth.floor(entity.boundingBox.maxX) + 1;
-            fy = Mth.floor(entity.boundingBox.minY);
-            fz = Mth.floor(entity.posZ);
+            fx = Mth.floor(entity.getBoundingBox().maxX) + 1;
+            fy = Mth.floor(entity.getBoundingBox().minY);
+            fz = Mth.floor(entity.getZ());
          } else if (side == 5) {
-            fx = Mth.floor(entity.boundingBox.minX) - 1;
-            fy = Mth.floor(entity.boundingBox.minY);
-            fz = Mth.floor(entity.posZ);
+            fx = Mth.floor(entity.getBoundingBox().minX) - 1;
+            fy = Mth.floor(entity.getBoundingBox().minY);
+            fz = Mth.floor(entity.getZ());
          } else {
-            fx = Mth.floor(entity.posX);
-            fy = Mth.floor(entity.boundingBox.minY) - 1;
-            fz = Mth.floor(entity.posZ);
+            fx = Mth.floor(entity.getX());
+            fy = Mth.floor(entity.getBoundingBox().minY) - 1;
+            fz = Mth.floor(entity.getZ());
          }
 
          float friction = 0.91F;
@@ -314,9 +314,9 @@ public class ModifierWallCrawling extends Modifier {
                float cosYaw = Mth.cos(entity.yRot * (float) Math.PI / 180.0F);
                float sinPitch = Mth.sin(pitch);
                float cosPitch = Mth.cos(pitch);
-               entity.motionX += strafe * cosYaw - cosPitch * forward * sinYaw;
-               entity.motionZ += cosPitch * forward * cosYaw + strafe * sinYaw;
-               entity.motionY -= sinPitch * forward * 1.5F;
+               entity.getDeltaMovement().x += strafe * cosYaw - cosPitch * forward * sinYaw;
+               entity.getDeltaMovement().z += cosPitch * forward * cosYaw + strafe * sinYaw;
+               entity.getDeltaMovement().y -= sinPitch * forward * 1.5F;
             }
          }
 
@@ -325,31 +325,31 @@ public class ModifierWallCrawling extends Modifier {
             friction *= entity.level.getBlockState(fx, fy, fz).slipperiness;
          }
 
-         move(entity, entity.motionX, entity.motionY, entity.motionZ);
+         move(entity, entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z);
          if (entity.level.isClientSide
             && (
-               !entity.level.hasChunkAt((int)entity.posX, 0, (int)entity.posZ)
-                  || !entity.level.getChunkAt((int)entity.posX, (int)entity.posZ).isChunkLoaded
+               !entity.level.hasChunkAt((int)entity.getX(), 0, (int)entity.getZ())
+                  || !entity.level.getChunkAt((int)entity.getX(), (int)entity.getZ()).isChunkLoaded
             )) {
-            if (entity.posY > 0.0) {
+            if (entity.getY() > 0.0) {
                entity.motionY = -0.1;
             } else {
                entity.motionY = 0.0;
             }
          } else {
             double d = 0.08;
-            entity.motionX = entity.motionX - dir.offsetX * d;
-            entity.motionY = entity.motionY - dir.offsetY * d;
-            entity.motionZ = entity.motionZ - dir.offsetZ * d;
+            entity.motionX = entity.getDeltaMovement().x - dir.offsetX * d;
+            entity.motionY = entity.getDeltaMovement().y - dir.offsetY * d;
+            entity.motionZ = entity.getDeltaMovement().z - dir.offsetZ * d;
          }
 
-         entity.motionY *= side == 0 ? 0.98 : friction;
-         entity.motionX *= friction;
-         entity.motionZ *= friction;
+         entity.getDeltaMovement().y *= side == 0 ? 0.98 : friction;
+         entity.getDeltaMovement().x *= friction;
+         entity.getDeltaMovement().z *= friction;
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
-         double dx = entity.posX - entity.xo;
-         double dy = entity.posY - entity.yo;
-         double dz = entity.posZ - entity.zo;
+         double dx = entity.getX() - entity.xo;
+         double dy = entity.getY() - entity.yo;
+         double dz = entity.getZ() - entity.zo;
          f3 = Math.min(Mth.sqrt(dx * dx + dy * dy + dz * dz) * 4.0F, 1.0F);
          entity.limbSwingAmount = entity.limbSwingAmount + (f3 - entity.limbSwingAmount) * 0.4F;
          entity.limbSwing = entity.limbSwing + entity.limbSwingAmount;

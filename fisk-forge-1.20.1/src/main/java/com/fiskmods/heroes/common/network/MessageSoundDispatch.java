@@ -81,16 +81,16 @@ public abstract class MessageSoundDispatch<T extends MessageSoundDispatch<T>> ex
       }
 
       public void toBytes(ByteBuf buf) {
-         buf.writeFloat((float)this.posX);
-         buf.writeFloat((float)this.posY);
-         buf.writeFloat((float)this.posZ);
+         buf.writeFloat((float)this.getX());
+         buf.writeFloat((float)this.getY());
+         buf.writeFloat((float)this.getZ());
          this.data.toBytes(buf);
       }
 
       @Override
       public void receive() {
          if (this.data.target != null) {
-            this.data.dispatch(this.getWorld(), this.posX, this.posY, this.posZ);
+            this.data.dispatch(this.getWorld(), this.getX(), this.getY(), this.getZ());
          }
       }
    }

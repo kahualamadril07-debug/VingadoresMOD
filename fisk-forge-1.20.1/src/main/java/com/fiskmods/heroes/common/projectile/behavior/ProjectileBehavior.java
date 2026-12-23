@@ -36,7 +36,7 @@ public interface ProjectileBehavior {
       public boolean handleEntityCollision(SimulatedProjectile projectile, Entity entity, Vec3 hitVec, Vec3 direction, int sideHit) {
          double[] motion = null;
          if (!entity.level.isClientSide && (entity instanceof LivingEntity || entity instanceof EntityDragonPart)) {
-            motion = new double[]{entity.motionX, entity.motionY, entity.motionZ};
+            motion = new double[]{entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z};
          }
 
          if (!(entity instanceof EntityDragonPart)) {

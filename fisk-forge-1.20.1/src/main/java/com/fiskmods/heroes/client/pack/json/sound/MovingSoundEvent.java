@@ -166,8 +166,8 @@ public class MovingSoundEvent extends MovingSound implements IDistantSound {
          }
       }
 
-      this.xPosF = (float)this.theEntity.posX;
-      this.yPosF = (float)this.theEntity.posY;
-      this.zPosF = (float)this.theEntity.posZ;
+      this.xPosF = (float)this.theEntity.getX();
+      this.yPosF = (float)this.theEntity.getY();
+      this.zPosF = (float)this.theEntity.getZ();
    }
 }

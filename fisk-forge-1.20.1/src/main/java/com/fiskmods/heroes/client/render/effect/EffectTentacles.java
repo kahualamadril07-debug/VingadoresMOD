@@ -53,14 +53,14 @@ public enum EffectTentacles implements Effect {
             }
 
             if (anchor.tickCount == 0) {
-               anchor.lastTickPosX = anchor.posX;
-               anchor.lastTickPosY = anchor.posY;
-               anchor.lastTickPosZ = anchor.posZ;
+               anchor.lastTickPosX = anchor.getX();
+               anchor.lastTickPosY = anchor.getY();
+               anchor.lastTickPosZ = anchor.getZ();
             }
 
-            double x = anchor.lastTickPosX + (anchor.posX - anchor.lastTickPosX) * partialTicks;
-            double y = anchor.lastTickPosY + (anchor.posY - anchor.lastTickPosY) * partialTicks;
-            double z = anchor.lastTickPosZ + (anchor.posZ - anchor.lastTickPosZ) * partialTicks;
+            double x = anchor.lastTickPosX + (anchor.getX() - anchor.lastTickPosX) * partialTicks;
+            double y = anchor.lastTickPosY + (anchor.getY() - anchor.lastTickPosY) * partialTicks;
+            double z = anchor.lastTickPosZ + (anchor.getZ() - anchor.lastTickPosZ) * partialTicks;
             float timer = FiskMath.curve(Vars.TENTACLE_EXTEND_TIMER.interpolate(anchor, partialTicks));
             GL11.glPushMatrix();
             GL11.glTranslated(-x, -y, -z);

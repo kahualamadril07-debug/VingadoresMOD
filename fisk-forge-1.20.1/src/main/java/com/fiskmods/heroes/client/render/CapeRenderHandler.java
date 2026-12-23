@@ -70,9 +70,9 @@ public class CapeRenderHandler {
          if (entity instanceof LivingEntity) {
             float scale = Vars.SCALE.interpolate(entity);
             double yOffset = Vectors.getOffset((LivingEntity)entity) - 0.21F * entity.height / 1.8F;
-            double srcX = SHRenderHelper.interpolate(entity.posX, entity.lastTickPosX);
-            double srcY = SHRenderHelper.interpolate(entity.posY, entity.lastTickPosY) + yOffset;
-            double srcZ = SHRenderHelper.interpolate(entity.posZ, entity.lastTickPosZ);
+            double srcX = SHRenderHelper.interpolate(entity.getX(), entity.lastTickPosX);
+            double srcY = SHRenderHelper.interpolate(entity.getY(), entity.lastTickPosY) + yOffset;
+            double srcZ = SHRenderHelper.interpolate(entity.getZ(), entity.lastTickPosZ);
             Matrix m = new Matrix();
             Mocap.setup((LivingEntity)entity, m, scale, srcX, srcY, srcZ, ClientRenderHandler.renderTick);
             AxisAngle4d a = m.getAngle();

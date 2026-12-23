@@ -20,7 +20,7 @@ public class EntitySHTelekinesisFX extends EntityFX {
    private final Vec3 direction;
 
    public EntitySHTelekinesisFX(Level world, Entity entity, ParticleColor[] color, Vec3 vec3, Vec3 vec31) {
-      super(world, entity.posX, entity.posY, entity.posZ, 0.0, 0.0, 0.0);
+      super(world, entity.getX(), entity.getY(), entity.getZ(), 0.0, 0.0, 0.0);
       this.origin = entity;
       this.rotation = vec3;
       this.direction = vec31;
@@ -47,13 +47,13 @@ public class EntitySHTelekinesisFX extends EntityFX {
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       float f5 = (this.particleAge + ClientRenderHandler.renderTick) / 20.0F;
-      double x = this.origin.posX;
-      double y = this.origin.boundingBox.minY + this.origin.height / 2.0F;
-      double z = this.origin.posZ;
+      double x = this.origin.getX();
+      double y = this.origin.getBoundingBox().minY + this.origin.height / 2.0F;
+      double z = this.origin.getZ();
       float f7 = 0.4F;
       this.rotation.xRot((float)(this.direction.x * f7));
       this.rotation.yRot((float)(this.direction.y * f7));

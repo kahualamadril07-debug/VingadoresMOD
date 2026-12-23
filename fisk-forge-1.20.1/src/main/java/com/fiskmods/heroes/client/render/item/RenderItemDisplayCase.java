@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.item.ItemDisplayCase;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.Tessellator;

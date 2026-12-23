@@ -41,14 +41,14 @@ public class EntityCactusArrow extends EntityTrickArrow {
 
             float multiplier = 0.2F;
             float divider = 0.05F;
-            entity.motionX = (this.posX - this.xo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionY = (this.posY - this.yo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.motionZ = (this.posZ - this.zo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
-            entity.setPos(this.posX, this.posY, this.posZ);
+            entity.motionX = (this.getX() - this.xo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionY = (this.getY() - this.yo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.motionZ = (this.getZ() - this.zo) / divider + (this.random.nextDouble() * 2.0 - 1.0) * multiplier;
+            entity.setPos(this.getX(), this.getY(), this.getZ());
             this.level.addFreshEntity(entity);
          }
 
-         this.level.explode(this.getShooter(), this.posX, this.posY, this.posZ, 1.999F, false);
+         this.level.explode(this.getShooter(), this.getX(), this.getY(), this.getZ(), 1.999F, false);
          this.discard();
       }
    }

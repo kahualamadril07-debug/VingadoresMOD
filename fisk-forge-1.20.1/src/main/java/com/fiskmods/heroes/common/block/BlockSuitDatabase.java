@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public class BlockSuitDatabase extends Block implements EntityBlock {
    private IIcon iconBottom;
 
    public BlockSuitDatabase() {
-      super(Material.iron);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.iron));
    }
 
    public boolean use(Level world, int x, int y, int z, Player player, int side, float hitX, float hitY, float hitZ) {

@@ -58,7 +58,7 @@ public class ProjectileBehaviorFT implements ProjectileBehavior {
          && this.weapon.getScope().allowHeadshots
          && FTHelper.isFiskTagActive(entity.level)
          && FTHelper.isGameInProgress(entity.level)
-         && hitVec.y > entity.posY + entity.getEyeHeight()
+         && hitVec.y > entity.getY() + entity.getEyeHeight()
          && shooter instanceof Player) {
          Player player = (Player)shooter;
          if (!(entity instanceof LivingEntity) || !player.isOnSameTeam((LivingEntity)entity)) {

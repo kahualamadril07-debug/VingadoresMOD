@@ -148,9 +148,9 @@ public class FiskServerUtils {
    public static boolean isEntityLookingAt(LivingEntity observer, Entity entity, double accuracy) {
       Vec3 look = observer.getLookAngle().normalize();
       Vec3 diff = Vec3.create(
-         entity.posX - observer.posX,
-         entity.boundingBox.minY + entity.height / 2.0F - (observer.posY + observer.getEyeHeight()),
-         entity.posZ - observer.posZ
+         entity.getX() - observer.getX(),
+         entity.getBoundingBox().minY + entity.height / 2.0F - (observer.getY() + observer.getEyeHeight()),
+         entity.getZ() - observer.getZ()
       );
       double d0 = diff.length();
       double d1 = look.dot(diff.normalize());

@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 
 public class BlockSH extends Block {
    public BlockSH(Material material) {

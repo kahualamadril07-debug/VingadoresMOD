@@ -17,6 +17,6 @@ public class StructurePoint extends ChunkPosition {
       }
 
       StructurePoint chunkcoordinates = (StructurePoint)obj;
-      return this.posX == chunkcoordinates.posX && this.posZ == chunkcoordinates.posZ;
+      return this.getX() == chunkcoordinates.getX() && this.getZ() == chunkcoordinates.getZ();
    }
 }

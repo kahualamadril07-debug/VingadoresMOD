@@ -16,25 +16,25 @@ public class EntitySHThickSmokeFX extends EntitySHSmokeFX {
 
    @Override
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
       this.particleAlpha = 1.0F;
-      this.motionY = this.motionY + 0.002 / this.particleScale * this.random.nextFloat();
-      this.move(this.motionX, this.motionY, this.motionZ);
+      this.motionY = this.getDeltaMovement().y + 0.002 / this.particleScale * this.random.nextFloat();
+      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
       this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
       double d = 0.95;
-      this.motionX *= d;
-      this.motionY *= d;
-      this.motionZ *= d;
+      this.getDeltaMovement().x *= d;
+      this.getDeltaMovement().y *= d;
+      this.getDeltaMovement().z *= d;
       this.particleScale = this.particleScale - this.particleScale / this.particleMaxAge;
       if (this.onGround) {
-         this.motionX *= 0.7;
-         this.motionZ *= 0.7;
+         this.getDeltaMovement().x *= 0.7;
+         this.getDeltaMovement().z *= 0.7;
       }
    }
 }

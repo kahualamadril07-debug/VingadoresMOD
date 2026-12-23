@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 
 public class BlockIceLayer extends Block implements EntityBlock {
    public BlockIceLayer() {
-      super(Material.packedIce);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.packedIce));
       this.slipperiness = 0.98F;
    }
 

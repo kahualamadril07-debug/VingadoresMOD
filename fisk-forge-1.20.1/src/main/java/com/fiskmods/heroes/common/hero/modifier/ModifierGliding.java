@@ -33,20 +33,20 @@ public class ModifierGliding extends Modifier {
          if (enabled) {
             if (controlled) {
                if (Vars.JETPACKING.get(entity)) {
-                  if (entity.motionY < 0.0) {
-                     entity.motionY += 0.16F;
+                  if (entity.getDeltaMovement().y < 0.0) {
+                     entity.getDeltaMovement().y += 0.16F;
                   } else {
-                     entity.motionY += 0.1F;
+                     entity.getDeltaMovement().y += 0.1F;
                   }
 
                   entity.fallDistance = 0.0F;
                } else if (gliding && !Vars.GLIDE_FLYING.get(entity)) {
                   float scale = Vars.SCALE.get(entity);
                   float f = Math.max(scale, 1.0F);
-                  if (entity.motionY < -0.11F * f) {
-                     entity.motionY += 0.11F * f;
-                  } else if (entity.motionY > 0.001F * f) {
-                     entity.motionY -= 0.001F * f;
+                  if (entity.getDeltaMovement().y < -0.11F * f) {
+                     entity.getDeltaMovement().y += 0.11F * f;
+                  } else if (entity.getDeltaMovement().y > 0.001F * f) {
+                     entity.getDeltaMovement().y -= 0.001F * f;
                   } else {
                      if (scale < 1.0F) {
                         scale = (1.0F - scale) / 2.0F;
@@ -69,7 +69,7 @@ public class ModifierGliding extends Modifier {
                   Vars.GLIDING.set(entity, false).sync();
                } else if (FiskHeroes.proxy.getMovementInput().jump() && !this.prevJumping) {
                   if (this.flyToggleTimer > 0
-                     || !gliding && (entity.motionY < 0.0 || entity.isInWater()) && entry.get(PowerProperty.CAN_JUMP_ACTIVATE)) {
+                     || !gliding && (entity.getDeltaMovement().y < 0.0 || entity.isInWater()) && entry.get(PowerProperty.CAN_JUMP_ACTIVATE)) {
                      Vars.GLIDING.set(entity, !gliding).sync();
                   }
 
@@ -126,7 +126,7 @@ public class ModifierGliding extends Modifier {
          ModifierEntry e = iter != null ? iter.hero.getEnabledModifier(entity, Modifier.GLIDING) : null;
          boolean powered = e != null && e.get(PowerProperty.IS_POWERED);
          flight |= powered;
-         double prevMY = entity.motionY;
+         double prevMY = entity.getDeltaMovement().y;
          float speed = 1.0F;
          float lift = 1.0F;
          float gravity = 1.0F;
@@ -149,12 +149,12 @@ public class ModifierGliding extends Modifier {
                d1 += (1.0F - cosPitch) * 0.1;
             }
 
-            entity.motionX = entity.motionX * d + look.x * d1;
-            entity.motionY = entity.motionY * d + look.y * d1;
-            entity.motionZ = entity.motionZ * d + look.z * d1;
+            entity.motionX = entity.getDeltaMovement().x * d + look.x * d1;
+            entity.motionY = entity.getDeltaMovement().y * d + look.y * d1;
+            entity.motionZ = entity.getDeltaMovement().z * d + look.z * d1;
          }
 
-         double vel = Math.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
+         double vel = Math.sqrt(entity.getDeltaMovement().x * entity.getDeltaMovement().x + entity.getDeltaMovement().z * entity.getDeltaMovement().z);
          if (stall > 0.0F) {
             double v0 = Math.min(vel / 2.0, 1.0);
             lift = (float)(lift * (1.0 - (1.0 - v0) * stall));
@@ -165,37 +165,37 @@ public class ModifierGliding extends Modifier {
             entity.fallDistance = 0.0F;
          }
 
-         entity.motionY -= 0.08 - cosPitch * cosPitch * (0.08 - 0.02 * gravity);
+         entity.getDeltaMovement().y -= 0.08 - cosPitch * cosPitch * (0.08 - 0.02 * gravity);
          if (cosPitch > 0.0F) {
-            if (entity.motionY < 0.0) {
-               double d = entity.motionY * -0.1 * cosPitch;
-               entity.motionY += d * cosPitch;
-               entity.motionX = entity.motionX + look.x * d;
-               entity.motionZ = entity.motionZ + look.z * d;
+            if (entity.getDeltaMovement().y < 0.0) {
+               double d = entity.getDeltaMovement().y * -0.1 * cosPitch;
+               entity.getDeltaMovement().y += d * cosPitch;
+               entity.motionX = entity.getDeltaMovement().x + look.x * d;
+               entity.motionZ = entity.getDeltaMovement().z + look.z * d;
             }
 
             if (pitch < 0.0F) {
                double d = vel * Mth.sin(pitch) * 0.04 * lift;
-               entity.motionY -= d * 3.2;
-               entity.motionX = entity.motionX + look.x * d / cosPitch * speed;
-               entity.motionZ = entity.motionZ + look.z * d / cosPitch * speed;
+               entity.getDeltaMovement().y -= d * 3.2;
+               entity.motionX = entity.getDeltaMovement().x + look.x * d / cosPitch * speed;
+               entity.motionZ = entity.getDeltaMovement().z + look.z * d / cosPitch * speed;
             }
 
-            entity.motionX = entity.motionX + (look.x / cosPitch * vel - entity.motionX) * 0.1 * speed;
-            entity.motionZ = entity.motionZ + (look.z / cosPitch * vel - entity.motionZ) * 0.1 * speed;
+            entity.motionX = entity.getDeltaMovement().x + (look.x / cosPitch * vel - entity.getDeltaMovement().x) * 0.1 * speed;
+            entity.motionZ = entity.getDeltaMovement().z + (look.z / cosPitch * vel - entity.getDeltaMovement().z) * 0.1 * speed;
          }
 
-         entity.motionX *= 0.99;
-         entity.motionY *= 0.98;
-         entity.motionZ *= 0.99;
-         entity.move(entity.motionX, entity.motionY, entity.motionZ);
+         entity.getDeltaMovement().x *= 0.99;
+         entity.getDeltaMovement().y *= 0.98;
+         entity.getDeltaMovement().z *= 0.99;
+         entity.move(entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z);
          if (iter != null) {
             SHHelper.doFlightCollision(entity, iter.hero, e, Vars.GLIDING, vel);
          }
 
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
-         double dx = entity.posX - entity.xo;
-         double dz = entity.posZ - entity.zo;
+         double dx = entity.getX() - entity.xo;
+         double dz = entity.getZ() - entity.zo;
          float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;

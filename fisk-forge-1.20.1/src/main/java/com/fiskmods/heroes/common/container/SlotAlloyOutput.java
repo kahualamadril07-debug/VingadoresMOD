@@ -62,7 +62,7 @@ public class SlotAlloyOutput extends Slot {
             this.player
                .level
                .addFreshEntity(
-                  new ExperienceOrb(this.player.level, this.player.posX, this.player.posY + 0.5, this.player.posZ + 0.5, k)
+                  new ExperienceOrb(this.player.level, this.player.getX(), this.player.getY() + 0.5, this.player.getZ() + 0.5, k)
                );
          }
       }

@@ -35,7 +35,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
@@ -127,10 +127,10 @@ public class ASMHooksClient {
    public static int getBrightnessY(Entity entity) {
       if (DataVar.isTracking(entity)) {
          if (Vars.INTANGIBLE.get(entity)) {
-            int x = Mth.floor(entity.posX);
-            int z = Mth.floor(entity.posZ);
-            int y = Mth.floor(entity.boundingBox.minY);
-            int maxY = Mth.ceil(entity.boundingBox.maxY);
+            int x = Mth.floor(entity.getX());
+            int z = Mth.floor(entity.getZ());
+            int y = Mth.floor(entity.getBoundingBox().minY);
+            int maxY = Mth.ceil(entity.getBoundingBox().maxY);
             Block block = entity.level.getBlockState(x, y, z);
 
             while (block.getLightOpacity(entity.level, x, y, z) > 0 && y < maxY) {
@@ -141,12 +141,12 @@ public class ASMHooksClient {
          }
 
          if (Vars.SCALE.get(entity) < 1.0F || Vars.GLIDING.get(entity) || Vars.SHADOWFORM.get(entity)) {
-            return Mth.floor(entity.boundingBox.minY);
+            return Mth.floor(entity.getBoundingBox().minY);
          }
       }
 
-      double d0 = (entity.boundingBox.maxY - entity.boundingBox.minY) * 0.66;
-      return Mth.floor(entity.posY - entity.yOffset + d0);
+      double d0 = (entity.getBoundingBox().maxY - entity.getBoundingBox().minY) * 0.66;
+      return Mth.floor(entity.getY() - entity.yOffset + d0);
    }
 
    public static float getShadowHeight(float result, Entity entity) {

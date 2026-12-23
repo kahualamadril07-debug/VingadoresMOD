@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.command.IEntitySelector;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -89,11 +89,11 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
    }
 
    public AABB getCollisionBox(Entity entity) {
-      return entity.boundingBox;
+      return entity.getBoundingBox();
    }
 
    public AABB getBoundingBox() {
-      return this.boundingBox;
+      return this.getBoundingBox();
    }
 
    public boolean canBePushed() {
@@ -122,9 +122,9 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
 
          if (this.getEntityToAttack() == null) {
             if (++this.idlingTick > Rule.TICKS_CACTUSLIFESPAN.get() && !this.level.isClientSide) {
-               int x = Mth.floor(this.posX);
-               int y = Mth.floor(this.posY);
-               int z = Mth.floor(this.posZ);
+               int x = Mth.floor(this.getX());
+               int y = Mth.floor(this.getY());
+               int z = Mth.floor(this.getZ());
                if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
                   for (int i = 0; i < this.getCactusSize(); i++) {
                      this.level.setBlock(x, y + i, z, Blocks.cactus);
@@ -140,18 +140,18 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
          }
       }
 
-      if (this.motionX * this.motionX + this.motionZ * this.motionZ > 2.5E-7 && this.random.nextInt(5) == 0) {
-         int i = Mth.floor(this.posX);
-         int j = Mth.floor(this.posY - 0.2 - this.yOffset);
-         int k = Mth.floor(this.posZ);
+      if (this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z > 2.5E-7 && this.random.nextInt(5) == 0) {
+         int i = Mth.floor(this.getX());
+         int j = Mth.floor(this.getY() - 0.2 - this.yOffset);
+         int k = Mth.floor(this.getZ());
          Block block = this.level.getBlockState(i, j, k);
          if (block.defaultBlockState() != Material.air) {
             this.level
                .spawnParticle(
                   "blockcrack_" + Block.getIdFromBlock(block) + "_" + this.level.getBlockMetadata(i, j, k),
-                  this.posX + (this.random.nextFloat() - 0.5) * this.width,
-                  this.boundingBox.minY + 0.1,
-                  this.posZ + (this.random.nextFloat() - 0.5) * this.width,
+                  this.getX() + (this.random.nextFloat() - 0.5) * this.width,
+                  this.getBoundingBox().minY + 0.1,
+                  this.getZ() + (this.random.nextFloat() - 0.5) * this.width,
                   4.0 * (this.random.nextFloat() - 0.5),
                   0.5,
                   (this.random.nextFloat() - 0.5) * 4.0
@@ -207,7 +207,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
             EntityCactus entity = new EntityCactus(this.level);
             entity.setCactusSize(1);
             entity.setDonatorSummoned(this.isDonatorSummoned());
-            entity.moveTo(this.posX + f, this.posY + 0.5, this.posZ + f1, this.random.nextFloat() * 360.0F, 0.0F);
+            entity.moveTo(this.getX() + f, this.getY() + 0.5, this.getZ() + f1, this.random.nextFloat() * 360.0F, 0.0F);
             this.level.addFreshEntity(entity);
          }
       }
@@ -226,7 +226,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
    public void setCactusSize(int size) {
       this.entityData.updateObject(16, size);
       this.refreshDimensions(1.0F, size);
-      this.setPos(this.posX, this.posY, this.posZ);
+      this.setPos(this.getX(), this.getY(), this.getZ());
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(size, 3) * 5);
       this.setHealth(this.getMaxHealth());
       this.experienceValue = Math.min(size, 3);

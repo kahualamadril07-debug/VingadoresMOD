@@ -97,9 +97,9 @@ public enum EffectRenderHandler {
    public void onRenderWorldLast(RenderWorldLastEvent event) {
       MC.entityRenderer.enableLightmap(event.partialTicks);
       RenderHelper.enableStandardItemLighting();
-      double d0 = MC.renderViewEntity.xo + (MC.renderViewEntity.posX - MC.renderViewEntity.xo) * event.partialTicks;
-      double d1 = MC.renderViewEntity.yo + (MC.renderViewEntity.posY - MC.renderViewEntity.yo) * event.partialTicks;
-      double d2 = MC.renderViewEntity.zo + (MC.renderViewEntity.posZ - MC.renderViewEntity.zo) * event.partialTicks;
+      double d0 = MC.renderViewEntity.xo + (MC.renderViewEntity.getX() - MC.renderViewEntity.xo) * event.partialTicks;
+      double d1 = MC.renderViewEntity.yo + (MC.renderViewEntity.getY() - MC.renderViewEntity.yo) * event.partialTicks;
+      double d2 = MC.renderViewEntity.zo + (MC.renderViewEntity.getZ() - MC.renderViewEntity.zo) * event.partialTicks;
 
       for (Entry<LivingEntity, List<Effect.Entry>> e : Maps.newHashMap(this.entries).entrySet()) {
          LivingEntity anchor = e.getKey();
@@ -108,14 +108,14 @@ public enum EffectRenderHandler {
             boolean isFirstPerson = isClientPlayer && MC.gameSettings.thirdPersonView == 0;
             int i = anchor.getBrightnessForRender(event.partialTicks);
             if (anchor.tickCount == 0) {
-               anchor.lastTickPosX = anchor.posX;
-               anchor.lastTickPosY = anchor.posY;
-               anchor.lastTickPosZ = anchor.posZ;
+               anchor.lastTickPosX = anchor.getX();
+               anchor.lastTickPosY = anchor.getY();
+               anchor.lastTickPosZ = anchor.getZ();
             }
 
-            double d3 = anchor.lastTickPosX + (anchor.posX - anchor.lastTickPosX) * event.partialTicks;
-            double d4 = anchor.lastTickPosY + (anchor.posY - anchor.lastTickPosY) * event.partialTicks;
-            double d5 = anchor.lastTickPosZ + (anchor.posZ - anchor.lastTickPosZ) * event.partialTicks;
+            double d3 = anchor.lastTickPosX + (anchor.getX() - anchor.lastTickPosX) * event.partialTicks;
+            double d4 = anchor.lastTickPosY + (anchor.getY() - anchor.lastTickPosY) * event.partialTicks;
+            double d5 = anchor.lastTickPosZ + (anchor.getZ() - anchor.lastTickPosZ) * event.partialTicks;
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, i % 65536, i / 65536.0F);
             GL11.glPushMatrix();
             GL11.glTranslatef(

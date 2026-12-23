@@ -45,7 +45,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       this.modifierEntry = entry;
       this.radius = entry.get(PowerProperty.RADIUS);
       this.duration = entry.get(PowerProperty.DURATION);
-      this.moveTo(entity.posX, entity.boundingBox.minY, entity.posZ, entity.yRot, entity.xRot);
+      this.moveTo(entity.getX(), entity.getBoundingBox().minY, entity.getZ(), entity.yRot, entity.xRot);
    }
 
    @SideOnly(Side.CLIENT)
@@ -64,11 +64,11 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
 
    @SideOnly(Side.CLIENT)
    public int getBrightnessForRender(float partialTicks) {
-      int x = Mth.floor(this.posX);
-      int z = Mth.floor(this.posZ);
+      int x = Mth.floor(this.getX());
+      int z = Mth.floor(this.getZ());
       if (this.level.hasChunkAt(x, 0, z)) {
          ASMHooksClient.preserveLightValues = true;
-         int y = Mth.floor(this.boundingBox.minY);
+         int y = Mth.floor(this.getBoundingBox().minY);
          int i = this.level.getSkyBlockTypeBrightness(EnumSkyBlock.Sky, x, y, z);
          ASMHooksClient.preserveLightValues = false;
          return Mth.ceil(FiskMath.lerp(i, Math.min(i, 2), Math.min(this.getCastTimer(partialTicks) * 2.0F, 1.0F))) << 20;
@@ -166,7 +166,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
          }
       } else if (this.radius > 0.0F) {
          if (this.dome == null) {
-            this.dome = new ShadowDome(this.posX, this.posY, this.posZ, 0.0F, 0.0F);
+            this.dome = new ShadowDome(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
          }
 
          float f = Math.min(this.getCastTimer() * 2.0F, 1.0F);

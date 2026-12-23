@@ -171,8 +171,8 @@ public enum CommonEventHandlerFT {
 
                if (Vars.SCOPING.get(player)) {
                   float f = 0.6F;
-                  player.motionX *= f;
-                  player.motionZ *= f;
+                  player.getDeltaMovement().x *= f;
+                  player.getDeltaMovement().z *= f;
                }
             }
 

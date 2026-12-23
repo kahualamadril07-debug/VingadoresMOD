@@ -26,7 +26,7 @@ public class EntityGrappleRope extends Entity {
       this.entity = entity;
       this.player = player;
       this.moveTo(
-         entity.posX, entity.posY + entity.height / 2.0F, entity.posZ, entity.yRot, entity.xRot
+         entity.getX(), entity.getY() + entity.height / 2.0F, entity.getZ(), entity.yRot, entity.xRot
       );
    }
 

@@ -20,9 +20,9 @@ public class Tbl5Box {
       Tbl5Box b = new Tbl5Box();
       b.texOffX = this.texOffX;
       b.texOffY = this.texOffY;
-      b.posX = this.posX;
-      b.posY = this.posY;
-      b.posZ = this.posZ;
+      b.posX = this.getX();
+      b.posY = this.getY();
+      b.posZ = this.getZ();
       b.dimX = this.dimX;
       b.dimY = this.dimY;
       b.dimZ = this.dimZ;
@@ -33,7 +33,7 @@ public class Tbl5Box {
    }
 
    void invert() {
-      this.posX = -(this.dimX + this.posX);
+      this.posX = -(this.dimX + this.getX());
    }
 
    void inflate(float amount) {

@@ -13,7 +13,7 @@ public class DataVarShadowform extends DataVarInvisible {
    protected void onValueChanged(Entity entity, Boolean prev, Boolean value, SoundTrigger[] triggers, Modifier[] modifiers) {
       super.onValueChanged(entity, prev, value, triggers, modifiers);
       if (value && entity.onGround && entity.isAlive()) {
-         entity.motionY += 0.55;
+         entity.getDeltaMovement().y += 0.55;
       }
    }
 }

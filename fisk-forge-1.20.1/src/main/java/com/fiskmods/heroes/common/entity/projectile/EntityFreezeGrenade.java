@@ -64,7 +64,7 @@ public class EntityFreezeGrenade extends ThrowableProjectile {
          }
 
          FreezeExplosion.create(
-            this.level, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, 3.0F, true, true
+            this.level, this.getThrower(), this.damageProfile, this.getX(), this.getY(), this.getZ(), 3.0F, true, true
          );
          this.discard();
       }

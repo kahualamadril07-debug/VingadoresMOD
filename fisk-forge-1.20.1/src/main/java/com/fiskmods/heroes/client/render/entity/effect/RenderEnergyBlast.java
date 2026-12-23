@@ -44,12 +44,12 @@ public class RenderEnergyBlast extends Render {
          float time = entity.tickCount + partialTicks;
          float alpha = (float)Math.sin(Math.PI * time / 3.0);
          float scale = isFirstPerson ? 1.0F : Vars.SCALE.interpolate(caster);
-         double srcX = SHRenderHelper.interpolate(caster.posX, caster.lastTickPosX);
-         double srcY = SHRenderHelper.interpolate(caster.posY, caster.lastTickPosY) + Vectors.getOffset(caster);
-         double srcZ = SHRenderHelper.interpolate(caster.posZ, caster.lastTickPosZ);
-         double dstX = SHRenderHelper.interpolate(entity.posX, entity.lastTickPosX);
-         double dstY = SHRenderHelper.interpolate(entity.posY, entity.lastTickPosY);
-         double dstZ = SHRenderHelper.interpolate(entity.posZ, entity.lastTickPosZ);
+         double srcX = SHRenderHelper.interpolate(caster.getX(), caster.lastTickPosX);
+         double srcY = SHRenderHelper.interpolate(caster.getY(), caster.lastTickPosY) + Vectors.getOffset(caster);
+         double srcZ = SHRenderHelper.interpolate(caster.getZ(), caster.lastTickPosZ);
+         double dstX = SHRenderHelper.interpolate(entity.getX(), entity.lastTickPosX);
+         double dstY = SHRenderHelper.interpolate(entity.getY(), entity.lastTickPosY);
+         double dstZ = SHRenderHelper.interpolate(entity.getZ(), entity.lastTickPosZ);
          float pitch = 0.0F;
          float yaw = 0.0F;
          float yawOffset;

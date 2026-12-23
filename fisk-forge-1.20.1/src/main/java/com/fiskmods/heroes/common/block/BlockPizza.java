@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 
 public class BlockPizza extends Block implements EntityBlock {
    public BlockPizza() {
-      super(Material.cake);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.cake));
       float f = 0.0625F;
       this.setBlockBounds(f * 1.5F, 0.0F, f * 1.5F, f * 14.5F, f, f * 14.5F);
    }

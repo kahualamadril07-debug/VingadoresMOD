@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.IIcon;
@@ -19,7 +19,7 @@ public class BlockWeaponCrate extends Block {
    private IIcon iconSide;
 
    public BlockWeaponCrate() {
-      super(Material.iron);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.iron));
       this.setHarvestLevel("pickaxe", 2);
    }
 

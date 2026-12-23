@@ -20,15 +20,15 @@ public class EntitySHChainFX extends EntitySHCloudSmokeFX {
    private final float progress;
 
    public EntitySHChainFX(Level world, LivingEntity caster, Entity grabbed, Vec3 src, float progress, ParticleColor[] color) {
-      super(world, color, caster.posX, caster.boundingBox.minY + caster.height / 2.0F, caster.posZ, 0.0, 0.0, 0.0);
+      super(world, color, caster.getX(), caster.getBoundingBox().minY + caster.height / 2.0F, caster.getZ(), 0.0, 0.0, 0.0);
       this.caster = caster;
       this.grabbed = grabbed;
       this.srcVec = src;
       this.progress = progress;
       this.particleScale = (float)(this.particleScale * 0.35);
-      this.motionX *= 0.25;
-      this.motionY *= 0.25;
-      this.motionZ *= 0.25;
+      this.getDeltaMovement().x *= 0.25;
+      this.getDeltaMovement().y *= 0.25;
+      this.getDeltaMovement().z *= 0.25;
       this.particleMaxAge /= 2;
    }
 

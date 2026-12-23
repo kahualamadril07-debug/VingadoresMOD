@@ -24,7 +24,7 @@ public class ModifierFireWeakness extends Modifier {
          boolean flag = entity.isBurning();
          float radius;
          if (!flag && (radius = entry.get(PowerProperty.RADIUS)) > 0.0F) {
-            AABB aabb = entity.boundingBox.expand(radius, radius, radius);
+            AABB aabb = entity.getBoundingBox().expand(radius, radius, radius);
             flag = entity.level.func_147470_e(aabb);
             if (!flag) {
                for (Entity target : entity.level.selectEntitiesWithinAABB(Entity.class, aabb, IEntitySelector.selectAnything)) {

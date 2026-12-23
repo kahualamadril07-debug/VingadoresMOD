@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.render.block.RenderBlockRandomized;
 import com.fiskmods.heroes.client.sound.SHSounds;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -28,9 +28,9 @@ public class BlockNexusSoil extends BlockSH {
 
    public void entityInside(Level world, int x, int y, int z, Entity entity) {
       double d = 0.75;
-      entity.motionX = entity.motionX + (world.random.nextFloat() * 2.0F - 1.0F) * d;
-      entity.motionZ = entity.motionZ + (world.random.nextFloat() * 2.0F - 1.0F) * d;
-      entity.motionY -= 100.0;
+      entity.motionX = entity.getDeltaMovement().x + (world.random.nextFloat() * 2.0F - 1.0F) * d;
+      entity.motionZ = entity.getDeltaMovement().z + (world.random.nextFloat() * 2.0F - 1.0F) * d;
+      entity.getDeltaMovement().y -= 100.0;
       entity.setInWeb();
       if (!world.isClientSide && world.isEmptyBlock(x, y + 1, z)) {
          world.setBlock(x, y + 1, z, Blocks.fire);

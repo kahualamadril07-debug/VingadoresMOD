@@ -91,13 +91,13 @@ public class SHEntityRenderer extends EntityRenderer {
                this.mc.renderViewEntity,
                this.mc
                   .renderViewEntity
-                  .boundingBox
+                  .getBoundingBox()
                   .addCoord(vec31.x * dist, vec31.y * dist, vec31.z * dist)
                   .expand(f1, f1, f1)
             )) {
             if (entity.canBeCollidedWith()) {
                float f2 = entity.getCollisionBorderSize();
-               AABB aabb = entity.boundingBox.expand(f2, f2, f2);
+               AABB aabb = entity.getBoundingBox().expand(f2, f2, f2);
                MovingObjectPosition mop = aabb.calculateIntercept(vec3, vec32);
                if (aabb.isVecInside(vec3)) {
                   if (0.0 < d2 || d2 == 0.0) {

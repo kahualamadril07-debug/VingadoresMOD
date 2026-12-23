@@ -365,14 +365,14 @@ public class ModelHelper {
       Entity rope;
       float timer;
       if (id > -1 && (timer = SHClientUtils.getWebSwingTimer(player)) > 0.0F && (rope = player.level.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = SHRenderHelper.interpolate(rope.posX, rope.xo)
-            - SHRenderHelper.interpolate(player.posX, player.xo);
-         double dy = SHRenderHelper.interpolate(rope.posY, rope.yo)
+         double dx = SHRenderHelper.interpolate(rope.getX(), rope.xo)
+            - SHRenderHelper.interpolate(player.getX(), player.xo);
+         double dy = SHRenderHelper.interpolate(rope.getY(), rope.yo)
             + rope.height / 2.0F
-            - SHRenderHelper.interpolate(player.posY, player.yo)
+            - SHRenderHelper.interpolate(player.getY(), player.yo)
             - Vectors.getOffset(player);
-         double dz = SHRenderHelper.interpolate(rope.posZ, rope.zo)
-            - SHRenderHelper.interpolate(player.posZ, player.zo);
+         double dz = SHRenderHelper.interpolate(rope.getZ(), rope.zo)
+            - SHRenderHelper.interpolate(player.getZ(), player.zo);
          rotateWebSwing(player, motion, GLProxy.RENDER, dx, dy, dz, timer, partialTicks);
       }
 

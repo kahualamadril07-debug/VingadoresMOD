@@ -61,9 +61,9 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
          for (int i = 0; i < 5; i++) {
             SHParticleType.CRYO_SMOKE
                .spawn(
-                  this.posX,
-                  this.posY,
-                  this.posZ,
+                  this.getX(),
+                  this.getY(),
+                  this.getZ(),
                   (this.random.nextFloat() - 0.5F) * spread,
                   (this.random.nextFloat() - 0.5F) * spread,
                   (this.random.nextFloat() - 0.5F) * spread
@@ -85,7 +85,7 @@ public class EntityColdBall extends ThrowableProjectile implements INonSolid {
          }
 
          FreezeExplosion.create(
-            this.level, this.getThrower(), this.damageProfile, this.posX, this.posY, this.posZ, this.radius, true, true
+            this.level, this.getThrower(), this.damageProfile, this.getX(), this.getY(), this.getZ(), this.radius, true, true
          );
          this.discard();
       }

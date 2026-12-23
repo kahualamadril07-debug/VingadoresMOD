@@ -20,7 +20,7 @@ public class RenderEnergyBolt extends Render {
    public void renderBolt(EntityEnergyBolt entity, double x, double y, double z, float f, float partialTicks) {
       Tessellator tessellator = Tessellator.instance;
       Vec3 src = Vec3.create(entity.lastTickPosX, entity.lastTickPosY, entity.lastTickPosZ);
-      Vec3 dst = Vec3.create(entity.posX, entity.posY, entity.posZ);
+      Vec3 dst = Vec3.create(entity.getX(), entity.getY(), entity.getZ());
       Vec3 color = entity.getColor();
       int ao = Minecraft.getInstance().gameSettings.ambientOcclusion;
       int layers = 10 + ao * 20;

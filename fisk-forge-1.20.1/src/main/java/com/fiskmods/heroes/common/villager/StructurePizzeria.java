@@ -53,7 +53,7 @@ public class StructurePizzeria extends Village {
             return true;
          }
 
-         this.boundingBox.offset(0, this.field_143015_k - this.boundingBox.maxY + 7 - 1, 0);
+         this.getBoundingBox().offset(0, this.field_143015_k - this.getBoundingBox().maxY + 7 - 1, 0);
       }
 
       this.fillWithBlocks(world, bb, 0, 1, 0, 10, 5, 11, Blocks.air, Blocks.air, false);

@@ -43,7 +43,7 @@ public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
       if (sender != null && (!this.context.side.isClient() || sender != FiskHeroes.proxy.getPlayer())) {
          try {
             BlockEntity tile = this.getWorld(this.coords.dimension)
-               .getBlockEntity(this.coords.posX, this.coords.posY, this.coords.posZ);
+               .getBlockEntity(this.coords.getX(), this.coords.getY(), this.coords.getZ());
             if (tile instanceof MessageTileTrigger.ITileDataCallback) {
                ((MessageTileTrigger.ITileDataCallback)tile).receive(sender, Unpooled.copiedBuffer(this.data));
                if (this.context.side.isServer()) {

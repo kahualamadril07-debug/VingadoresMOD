@@ -41,16 +41,16 @@ public abstract class LivingLevelObject extends MovingLevelObject {
       this.aiStep();
       if (!this.hasGravity()) {
          float f = 0.8F;
-         this.motionX *= f;
-         this.motionY *= f;
+         this.getDeltaMovement().x *= f;
+         this.getDeltaMovement().y *= f;
       } else if (this.onGround) {
-         this.motionX = (float)(this.motionX * 0.75);
+         this.motionX = (float)(this.getDeltaMovement().x * 0.75);
       } else {
-         this.motionX = (float)(this.motionX * 0.8);
+         this.motionX = (float)(this.getDeltaMovement().x * 0.8);
       }
 
       float prev = this.walkAmount;
-      this.walkAmount = this.walkAmount + Math.abs(this.xo - this.posX) / 4.0F;
+      this.walkAmount = this.walkAmount + Math.abs(this.xo - this.getX()) / 4.0F;
       this.walkAmount %= 2.0F;
       this.walkDelta = Math.abs(this.walkAmount - prev);
    }

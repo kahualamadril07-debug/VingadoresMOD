@@ -117,7 +117,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
                .trigger(
                   this.player,
                   JSPlayer.wrap(this.player),
-                  JSLocation.wrap(this.player.level, (int)this.player.posX, (int)this.player.posY, (int)this.player.posZ)
+                  JSLocation.wrap(this.player.level, (int)this.player.getX(), (int)this.player.getY(), (int)this.player.getZ())
                );
          }
       }

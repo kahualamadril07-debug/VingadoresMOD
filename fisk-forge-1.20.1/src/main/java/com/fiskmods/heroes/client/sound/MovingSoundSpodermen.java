@@ -23,9 +23,9 @@ public class MovingSoundSpodermen extends MovingSound {
 
    public void update() {
       if (!this.theEntity.isDead && HeroTracker.get(this.theEntity) == Heroes.spodermen) {
-         this.xPosF = (float)this.theEntity.posX;
-         this.yPosF = (float)this.theEntity.posY;
-         this.zPosF = (float)this.theEntity.posZ;
+         this.xPosF = (float)this.theEntity.getX();
+         this.yPosF = (float)this.theEntity.getY();
+         this.zPosF = (float)this.theEntity.getZ();
          this.pitch = this.defPitch * TickrateHandler.clientTickrate / 20.0F;
       } else {
          this.donePlaying = true;

@@ -18,17 +18,17 @@ public class JSCoords {
 
    @Accessor.Desc("Gets the x-component of these coordinates.")
    public int x() {
-      return this.coords.posX;
+      return this.coords.getX();
    }
 
    @Accessor.Desc("Gets the y-component of these coordinates.")
    public int y() {
-      return this.coords.posY;
+      return this.coords.getY();
    }
 
    @Accessor.Desc("Gets the z-component of these coordinates.")
    public int z() {
-      return this.coords.posZ;
+      return this.coords.getZ();
    }
 
    @Accessor.Desc("Gets the dimension id of these coordinates.")

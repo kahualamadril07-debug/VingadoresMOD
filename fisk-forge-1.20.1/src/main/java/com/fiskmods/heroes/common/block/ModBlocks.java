@@ -27,7 +27,7 @@ import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
 import net.minecraftforge.fml.registry.GameRegistry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BlockItem;
 

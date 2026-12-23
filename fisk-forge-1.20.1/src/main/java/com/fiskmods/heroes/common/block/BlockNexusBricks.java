@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.texture.TextureHelper;
 import com.fiskmods.heroes.client.texture.TextureNexusBricks;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 
 public class BlockNexusBricks extends BlockSH {

@@ -26,8 +26,8 @@ public class BuilderObject extends LivingLevelObject {
    @Override
    public void tick() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.xo = this.posX;
-         this.yo = this.posY;
+         this.xo = this.getX();
+         this.yo = this.getY();
       } else {
          super.tick();
       }
@@ -35,16 +35,16 @@ public class BuilderObject extends LivingLevelObject {
 
    @Override
    public void aiStep() {
-      if (this.level != null && Batfish.INSTANCE.player.posY > this.posY - 20.0F) {
+      if (this.level != null && Batfish.INSTANCE.player.getY() > this.getY() - 20.0F) {
          this.panic = true;
       }
 
       if (this.panic) {
-         if (this.posX == this.xo) {
+         if (this.getX() == this.xo) {
             this.facing = !this.facing;
          }
 
-         this.motionX = this.motionX + 1 * (this.facing ? -1 : 1);
+         this.motionX = this.getDeltaMovement().x + 1 * (this.facing ? -1 : 1);
       }
    }
 

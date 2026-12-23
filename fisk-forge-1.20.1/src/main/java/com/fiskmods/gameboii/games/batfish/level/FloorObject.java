@@ -29,7 +29,7 @@ public class FloorObject extends LevelObject {
 
    @Override
    public void onCollideWith(LevelObject obj) {
-      if (obj instanceof BatfishPlayer && obj.boundingBox.maxY <= this.boundingBox.minY) {
+      if (obj instanceof BatfishPlayer && obj.getBoundingBox().maxY <= this.getBoundingBox().minY) {
          BatfishPlayer player = (BatfishPlayer)obj;
          if (!player.isInvulnerable()) {
             boolean blade = player.hasPowerup(PowerupObject.Type.BLADE);
@@ -44,16 +44,16 @@ public class FloorObject extends LevelObject {
                }
 
                this.destroy();
-               float left = this.posX - this.width / 2;
-               float right = this.posX + this.width / 2;
-               float mid = obj.posX;
+               float left = this.getX() - this.width / 2;
+               float right = this.getX() + this.width / 2;
+               float mid = obj.getX();
                int i = 13;
-               this.level.define(new FloorObject(left, this.posY, (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
-               this.level.define(new FloorObject(mid + i, this.posY, (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
-               this.level.define(new FloorGap(mid - i, this.posY, -1, this.isWood, this.isBossFloor));
-               this.level.define(new FloorGap(mid - i, this.posY, 1, this.isWood, this.isBossFloor));
+               this.level.define(new FloorObject(left, this.getY(), (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
+               this.level.define(new FloorObject(mid + i, this.getY(), (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
+               this.level.define(new FloorGap(mid - i, this.getY(), -1, this.isWood, this.isBossFloor));
+               this.level.define(new FloorGap(mid - i, this.getY(), 1, this.isWood, this.isBossFloor));
             } else {
-               Engine.displayScreen(new ScreenGameOver(player.posY, player.currentCoins));
+               Engine.displayScreen(new ScreenGameOver(player.getY(), player.currentCoins));
                player.reset();
             }
          }

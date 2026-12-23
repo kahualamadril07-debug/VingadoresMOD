@@ -132,7 +132,7 @@ public class SoundDispatcher {
                .sendToAllAround(
                   message,
                   new TargetPoint(
-                     entity.dimension, entity.posX, entity.posY, entity.posZ, range.distance * Vars.SCALE.get(entity)
+                     entity.dimension, entity.getX(), entity.getY(), entity.getZ(), range.distance * Vars.SCALE.get(entity)
                   )
                );
          }

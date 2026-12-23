@@ -1,12 +1,12 @@
 package com.fiskmods.heroes.common.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.level.BlockGetter;
 
 public abstract class BlockCompressedSH extends Block {
    public BlockCompressedSH() {
-      super(Material.iron);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.iron));
       this.setStepSound(Block.soundTypeMetal);
    }
 

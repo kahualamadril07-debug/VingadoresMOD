@@ -19,9 +19,9 @@ public class RenderPropCloud extends AbstractRenderPropCloud {
       if (phase == Phase.END && this.cloudHolder != null && (slot < 0 || slot == iter.hero.getCorePieceOfSet()) && this.isActive(entity)) {
          JsonCloud cloud = HolderAccess.get(this.cloudHolder);
          if (cloud != null) {
-            double x = entity.posX;
-            double y = entity.boundingBox.minY + entity.height / 2.0F;
-            double z = entity.posZ;
+            double x = entity.getX();
+            double y = entity.getBoundingBox().minY + entity.height / 2.0F;
+            double z = entity.getZ();
             double spread = 0.2F;
             double m = 1.0;
             double m1 = 0.0;
@@ -39,9 +39,9 @@ public class RenderPropCloud extends AbstractRenderPropCloud {
                   x + (Math.random() * 2.0 - 1.0) * spread,
                   y + (Math.random() * 2.0 - 1.0) * spread,
                   z + (Math.random() * 2.0 - 1.0) * spread,
-                  entity.motionX * m + (Math.random() * 2.0 - 1.0) * m1,
-                  entity.motionY * m + (Math.random() * 2.0 - 1.0) * m1,
-                  entity.motionZ * m + (Math.random() * 2.0 - 1.0) * m1
+                  entity.getDeltaMovement().x * m + (Math.random() * 2.0 - 1.0) * m1,
+                  entity.getDeltaMovement().y * m + (Math.random() * 2.0 - 1.0) * m1,
+                  entity.getDeltaMovement().z * m + (Math.random() * 2.0 - 1.0) * m1
                );
                SHParticlesClient.spawnParticleClient(particle);
             }

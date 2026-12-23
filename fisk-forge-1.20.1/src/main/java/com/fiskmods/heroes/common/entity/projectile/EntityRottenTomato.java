@@ -49,7 +49,7 @@ public class EntityRottenTomato extends ThrowableProjectile {
       if (b == 17 && this.level.isClientSide) {
          for (int i = 0; i < 8; i++) {
             SHParticlesClient.spawnParticleClient(
-               new EntityBreakingFX(this.level, this.posX, this.posY, this.posZ, ModItems.rottenTomato), 16.0
+               new EntityBreakingFX(this.level, this.getX(), this.getY(), this.getZ(), ModItems.rottenTomato), 16.0
             );
          }
       }

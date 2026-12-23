@@ -43,9 +43,9 @@ public class InteractionIcicleShoot extends InteractionBase {
             for (int i = 0; i <= j; i++) {
                EntityIcicle entity = new EntityIcicle(sender.level, sender, profile);
                if (i > 0) {
-                  entity.motionX = entity.motionX + (Math.random() - 0.5) * spread;
-                  entity.motionY = entity.motionY + (Math.random() - 0.5) * spread;
-                  entity.motionZ = entity.motionZ + (Math.random() - 0.5) * spread;
+                  entity.motionX = entity.getDeltaMovement().x + (Math.random() - 0.5) * spread;
+                  entity.motionY = entity.getDeltaMovement().y + (Math.random() - 0.5) * spread;
+                  entity.motionZ = entity.getDeltaMovement().z + (Math.random() - 0.5) * spread;
                }
 
                sender.level.addFreshEntity(entity);

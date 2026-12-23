@@ -8,9 +8,9 @@ public class EntitySHSubatomicChargeFX extends EntitySHFX {
 
    public EntitySHSubatomicChargeFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, x, y, z, motionX, motionY, motionZ);
-      this.motionX = this.motionX * 0.01F + motionX;
-      this.motionY = this.motionY * 0.01F + motionY;
-      this.motionZ = this.motionZ * 0.01F + motionZ;
+      this.motionX = this.getDeltaMovement().x * 0.01F + motionX;
+      this.motionY = this.getDeltaMovement().y * 0.01F + motionY;
+      this.motionZ = this.getDeltaMovement().z * 0.01F + motionZ;
       this.flameScale = this.particleScale;
       this.particleRed = 1.0F;
       this.particleGreen = 1.0F;
@@ -35,17 +35,17 @@ public class EntitySHSubatomicChargeFX extends EntitySHFX {
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       if (this.particleAge++ >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.move(this.motionX, this.motionY, this.motionZ);
-      this.motionX *= 0.96F;
-      this.motionY *= 0.96F;
-      this.motionZ *= 0.96F;
+      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
+      this.getDeltaMovement().x *= 0.96F;
+      this.getDeltaMovement().y *= 0.96F;
+      this.getDeltaMovement().z *= 0.96F;
       if (this.onGround) {
          this.discard();
       }

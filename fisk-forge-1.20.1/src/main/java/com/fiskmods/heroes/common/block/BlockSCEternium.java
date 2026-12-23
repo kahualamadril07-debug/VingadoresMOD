@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.world.level.BlockGetter;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 
 public class BlockSCEternium extends Block {
    public BlockSCEternium() {
-      super(Material.rock);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.rock));
       this.setHarvestLevel("pickaxe", 3);
       this.setHardness(20.0F);
       this.setResistance(6000.0F);

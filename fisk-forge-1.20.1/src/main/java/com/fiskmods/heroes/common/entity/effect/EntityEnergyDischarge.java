@@ -32,8 +32,8 @@ public class EntityEnergyDischarge extends EntityLightningCast {
                }
 
                SHParticleType.FIREWORK_BACKGROUND
-                  .spawn(this.posX, this.posY, this.posZ, color.x, color.y, color.z);
-               this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+                  .spawn(this.getX(), this.getY(), this.getZ(), color.x, color.y, color.z);
+               this.level.spawnParticle("largeexplode", this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
             }
          } else if ((this.doExplosion & 2) == 2) {
             this.playSound("random.explode", 6.0F, 0.6F + this.random.nextFloat() * 0.2F);

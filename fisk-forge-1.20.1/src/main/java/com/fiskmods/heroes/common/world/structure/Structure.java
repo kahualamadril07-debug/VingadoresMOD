@@ -73,7 +73,7 @@ public abstract class Structure {
             this.maxY = Math.max(this.maxY, y);
             StructurePoint p = new StructurePoint(x, y, z);
             if (this.coverage.contains(p)) {
-               this.coverage.stream().filter(p::equals).forEach(p1 -> p1.posY = Math.min(p1.posY, y));
+               this.coverage.stream().filter(p::equals).forEach(p1 -> p1.posY = Math.min(p1.getY(), y));
             } else {
                this.coverage.add(p);
             }

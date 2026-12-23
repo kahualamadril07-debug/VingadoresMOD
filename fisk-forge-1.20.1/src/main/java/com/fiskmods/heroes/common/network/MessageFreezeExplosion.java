@@ -40,9 +40,9 @@ public class MessageFreezeExplosion extends AbstractMessage<MessageFreezeExplosi
       this.posY = buf.readFloat();
       this.posZ = buf.readFloat();
       this.explosionSize = buf.readFloat();
-      int x = (int)this.posX;
-      int y = (int)this.posY;
-      int z = (int)this.posZ;
+      int x = (int)this.getX();
+      int y = (int)this.getY();
+      int z = (int)this.getZ();
       int size = buf.readInt();
       this.affectedBlocks = new ArrayList(size);
 
@@ -59,14 +59,14 @@ public class MessageFreezeExplosion extends AbstractMessage<MessageFreezeExplosi
    }
 
    public void toBytes(ByteBuf buf) {
-      buf.writeFloat((float)this.posX);
-      buf.writeFloat((float)this.posY);
-      buf.writeFloat((float)this.posZ);
+      buf.writeFloat((float)this.getX());
+      buf.writeFloat((float)this.getY());
+      buf.writeFloat((float)this.getZ());
       buf.writeFloat(this.explosionSize);
       buf.writeInt(this.affectedBlocks.size());
-      int x = (int)this.posX;
-      int y = (int)this.posY;
-      int z = (int)this.posZ;
+      int x = (int)this.getX();
+      int y = (int)this.getY();
+      int z = (int)this.getZ();
 
       for (ChunkPosition pos : this.affectedBlocks) {
          int x1 = pos.chunkPosX - x;
@@ -77,19 +77,19 @@ public class MessageFreezeExplosion extends AbstractMessage<MessageFreezeExplosi
          buf.writeByte(z1);
       }
 
-      buf.writeFloat(this.motionX);
-      buf.writeFloat(this.motionY);
-      buf.writeFloat(this.motionZ);
+      buf.writeFloat(this.getDeltaMovement().x);
+      buf.writeFloat(this.getDeltaMovement().y);
+      buf.writeFloat(this.getDeltaMovement().z);
    }
 
    @Override
    public void receive() {
       Player player = FiskHeroes.proxy.getPlayer();
-      FreezeExplosion explosion = new FreezeExplosion(player.level, null, this.posX, this.posY, this.posZ, this.explosionSize, null);
+      FreezeExplosion explosion = new FreezeExplosion(player.level, null, this.getX(), this.getY(), this.getZ(), this.explosionSize, null);
       explosion.affectedBlockPositions = this.affectedBlocks;
       explosion.doExplosionB(true);
-      player.motionX = player.motionX + this.motionX;
-      player.motionY = player.motionY + this.motionY;
-      player.motionZ = player.motionZ + this.motionZ;
+      player.motionX = player.getDeltaMovement().x + this.getDeltaMovement().x;
+      player.motionY = player.getDeltaMovement().y + this.getDeltaMovement().y;
+      player.motionZ = player.getDeltaMovement().z + this.getDeltaMovement().z;
    }
 }

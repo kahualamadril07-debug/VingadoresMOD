@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -204,13 +204,13 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    public void tick() {
-      this.xo = this.lastTickPosX = this.posX;
-      this.yo = this.lastTickPosY = this.posY;
-      this.zo = this.lastTickPosZ = this.posZ;
+      this.xo = this.lastTickPosX = this.getX();
+      this.yo = this.lastTickPosY = this.getY();
+      this.zo = this.lastTickPosZ = this.getZ();
       super.tick();
       if ((this.getJabbing() & 3) == 2) {
-         Vec3 src = Vec3.create(this.posX, this.posY, this.posZ);
-         Vec3 dst = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+         Vec3 src = Vec3.create(this.getX(), this.getY(), this.getZ());
+         Vec3 dst = Vec3.create(this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z);
          MovingObjectPosition mop = this.level.rayTraceBlocks(Vectors.copy(src), Vectors.copy(dst), false, false, false);
          if (mop != null) {
             dst = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
@@ -220,13 +220,13 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             Entity entity = null;
             LivingEntity caster = this.getCaster();
             List<Entity> list = this.level
-               .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+               .getEntities(this, this.getBoundingBox().addCoord(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z).expand(1.0, 1.0, 1.0));
             float f = this.isGrabbing() ? 0.6F : 0.3F;
             double d = 0.0;
 
             for (Entity entity1 : list) {
                if (entity1 != caster && this.canImpact(entity1)) {
-                  AABB aabb = entity1.boundingBox.expand(f, f, f);
+                  AABB aabb = entity1.getBoundingBox().expand(f, f, f);
                   MovingObjectPosition mop1 = aabb.calculateIntercept(src, dst);
                   if (mop1 != null) {
                      double d1 = src.distanceTo(mop1.hitVec);
@@ -248,12 +248,12 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          }
       }
 
-      this.posX = this.posX + this.motionX;
-      this.posY = this.posY + this.motionY;
-      this.posZ = this.posZ + this.motionZ;
-      float f1 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-      this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
-      this.xRot = (float)(Math.atan2(this.motionY, f1) * 180.0 / Math.PI);
+      this.posX = this.getX() + this.getDeltaMovement().x;
+      this.posY = this.getY() + this.getDeltaMovement().y;
+      this.posZ = this.getZ() + this.getDeltaMovement().z;
+      float f1 = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
+      this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
+      this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, f1) * 180.0 / Math.PI);
 
       while (this.xRot - this.xRotO < -180.0F) {
          this.xRotO -= 360.0F;
@@ -280,22 +280,22 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             this.level
                .spawnParticle(
                   "bubble",
-                  this.posX - this.motionX * f4,
-                  this.posY - this.motionY * f4,
-                  this.posZ - this.motionZ * f4,
-                  this.motionX,
-                  this.motionY,
-                  this.motionZ
+                  this.getX() - this.getDeltaMovement().x * f4,
+                  this.getY() - this.getDeltaMovement().y * f4,
+                  this.getZ() - this.getDeltaMovement().z * f4,
+                  this.getDeltaMovement().x,
+                  this.getDeltaMovement().y,
+                  this.getDeltaMovement().z
                );
          }
 
          f2 = 0.8F;
       }
 
-      this.motionX *= f2;
-      this.motionY *= f2;
-      this.motionZ *= f2;
-      this.setPos(this.posX, this.posY, this.posZ);
+      this.getDeltaMovement().x *= f2;
+      this.getDeltaMovement().y *= f2;
+      this.getDeltaMovement().z *= f2;
+      this.setPos(this.getX(), this.getY(), this.getZ());
    }
 
    public void setInPortal() {
@@ -373,9 +373,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
                Vec3 src = Vectors.centerOf(caster);
                float f = this.climbTolerance * this.climbTolerance;
                float f1 = 6.0F;
-               src.x = src.x + (caster.posX - this.casterPrevX) * f1;
-               src.y = src.y + (caster.posY - this.casterPrevY) * f1 / 2.0;
-               src.z = src.z + (caster.posZ - this.casterPrevZ) * f1;
+               src.x = src.x + (caster.getX() - this.casterPrevX) * f1;
+               src.y = src.y + (caster.getY() - this.casterPrevY) * f1 / 2.0;
+               src.z = src.z + (caster.getZ() - this.casterPrevZ) * f1;
                if (this.anchorPoint == null
                   || this.isAnchored() && this.anchorPoint.distanceToSqr(src) > f && this.anchorPoint.distanceToSqr(Vectors.centerOf(caster)) > f) {
                   MovingObjectPosition mop = this.findAnchorPoint(src, this.climbRange);
@@ -397,9 +397,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
                v.xRot(-((float)Math.toRadians(caster.xRot)));
                v.yRot(-((float)Math.toRadians(caster.yRot)));
                v = v.addVector(
-                  this.hookedEntity.posX,
-                  this.hookedEntity.boundingBox.minY + (this.hookedEntity.height - this.height) / 2.0F,
-                  this.hookedEntity.posZ
+                  this.hookedEntity.getX(),
+                  this.hookedEntity.getBoundingBox().minY + (this.hookedEntity.height - this.height) / 2.0F,
+                  this.hookedEntity.getZ()
                );
             } else {
                if (this.isStriking()) {
@@ -410,10 +410,10 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
                   this.setAnchorPoint(null);
                   if ((jab & 3) == 2) {
                      double range = this.reachRange * Vars.SCALE.get(caster);
-                     if (Vectors.centerOf(caster).distanceToSqr(this.posX, this.posY, this.posZ) > range * range) {
+                     if (Vectors.centerOf(caster).distanceToSqr(this.getX(), this.getY(), this.getZ()) > range * range) {
                         jab = this.setJabbing(0);
                      }
-                  } else if (!this.isStriking() && v.distanceToSqr(this.posX, this.posY, this.posZ) < 1.0) {
+                  } else if (!this.isStriking() && v.distanceToSqr(this.getX(), this.getY(), this.getZ()) < 1.0) {
                      jab = this.setJabbing(2 | jab & 12);
                   }
                }
@@ -424,12 +424,12 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             boolean charging = (jab & 3) == 1;
             float f = charging ? 0.2F : 0.2F;
             float f1 = 0.4F;
-            this.motionX *= f1;
-            this.motionY *= f1;
-            this.motionZ *= f1;
-            this.motionX = this.motionX + (v.x - this.posX) * f;
-            this.motionY = this.motionY + (v.y - this.posY) * f;
-            this.motionZ = this.motionZ + (v.z - this.posZ) * f;
+            this.getDeltaMovement().x *= f1;
+            this.getDeltaMovement().y *= f1;
+            this.getDeltaMovement().z *= f1;
+            this.motionX = this.getDeltaMovement().x + (v.x - this.getX()) * f;
+            this.motionY = this.getDeltaMovement().y + (v.y - this.getY()) * f;
+            this.motionZ = this.getDeltaMovement().z + (v.z - this.getZ()) * f;
          }
 
          if (this.anchorSide != -1) {
@@ -448,9 +448,9 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
          this.grabTimer = Mth.clamp(this.grabTimer, 0.0F, 1.0F);
          this.strikeTimer = Mth.clamp(this.strikeTimer, 0.0F, 1.0F);
          this.anchorTimer = Mth.clamp(this.anchorTimer, 0.0F, 1.0F);
-         this.casterPrevX = caster.posX;
-         this.casterPrevY = caster.posY;
-         this.casterPrevZ = caster.posZ;
+         this.casterPrevX = caster.getX();
+         this.casterPrevY = caster.getY();
+         this.casterPrevZ = caster.getZ();
       }
    }
 
@@ -586,7 +586,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
             f = 1.5F + f * 2.0F;
          }
 
-         v = v.addVector(-this.posX, -this.posY, -this.posZ).normalize();
+         v = v.addVector(-this.getX(), -this.getY(), -this.getZ()).normalize();
          this.motionX = v.x * f;
          this.motionY = v.y * f;
          this.motionZ = v.z * f;

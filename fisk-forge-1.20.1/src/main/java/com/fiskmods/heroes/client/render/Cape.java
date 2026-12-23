@@ -54,7 +54,7 @@ public class Cape {
       if (entity instanceof LivingEntity) {
          double yOffset = Vectors.getOffset(entity) - 0.21F * entity.height / 1.8F;
          Matrix m = new Matrix();
-         Mocap.setup(entity, m, scale, entity.posX, entity.posY + yOffset, entity.posZ, 1.0F);
+         Mocap.setup(entity, m, scale, entity.getX(), entity.getY() + yOffset, entity.getZ(), 1.0F);
          AxisAngle4d a = m.getAngle();
          bodyAngle = Mth.wrapDegrees((float)Math.toDegrees(a.angle * a.x) - 180.0F);
       }

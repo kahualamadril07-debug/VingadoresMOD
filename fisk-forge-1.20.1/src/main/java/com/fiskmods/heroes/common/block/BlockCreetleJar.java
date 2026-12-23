@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 
 public class BlockCreetleJar extends Block implements EntityBlock {
    public BlockCreetleJar() {
-      super(Material.glass);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.glass));
       this.setBlockBoundsForItemRender();
    }
 
@@ -76,7 +76,7 @@ public class BlockCreetleJar extends Block implements EntityBlock {
                   Vec3 pos = Vec3.create((world.random.nextFloat() - 0.5) * 0.3, -world.random.nextFloat() * 0.6 - 0.3, 0.6);
                   pos.xRot(player.xRot * (float) Math.PI / 180.0F);
                   pos.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
-                  pos = pos.addVector(creetle.posX, creetle.posY + creetle.getEyeHeight(), creetle.posZ);
+                  pos = pos.addVector(creetle.getX(), creetle.getY() + creetle.getEyeHeight(), creetle.getZ());
                   world.spawnParticle(s, pos.x, pos.y, pos.z, mot.x, mot.y + 0.05, mot.z);
                }
             }

@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.world.GrenadeExplosion;
 import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -101,7 +101,7 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          this.prevSpinX = this.spinX;
          this.prevSpinY = this.spinY;
          float vel = Mth.sqrt(
-            this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
+            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
          );
          this.spinX = this.spinX - Mth.cos(this.angle) * vel;
          this.spinY = this.spinY - Mth.sin(this.angle) * vel;
@@ -117,9 +117,9 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          this.level,
          this.getThrower(),
          this,
-         this.posX,
-         this.posY,
-         this.posZ,
+         this.getX(),
+         this.getY(),
+         this.getZ(),
          this.radius,
          this.damageProfile,
          this.affectsUser
@@ -153,7 +153,7 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
          this.explode();
       } else {
          float velocity = Mth.sqrt(
-            this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
+            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
          );
          float f = 0.3F;
          if (velocity > 0.1F) {
@@ -164,9 +164,9 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
             }
 
             if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null) {
-               this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
-               this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
-               this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
+               this.motionX = this.getDeltaMovement().x * ((1 - Math.abs(dir.offsetX) * 2) * f);
+               this.motionY = this.getDeltaMovement().y * ((1 - Math.abs(dir.offsetY) * 2) * f);
+               this.motionZ = this.getDeltaMovement().z * ((1 - Math.abs(dir.offsetZ) * 2) * f);
                this.angle = this.angle + (velocity * this.random.nextFloat() + 1.0F);
             }
          } else {

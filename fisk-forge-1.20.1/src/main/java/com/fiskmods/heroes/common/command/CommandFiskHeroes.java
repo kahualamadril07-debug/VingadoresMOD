@@ -163,8 +163,8 @@ public class CommandFiskHeroes extends CommandSH {
                if (arg.equals("locate") ? args.length == 3 || args.length == 4 : args.length == 3 || args.length == 5) {
                   StructureType type = StructureType.get(args[2]);
                   boolean targetAll = arg.equals("locate") && args[2].equals("*");
-                  int x = sender.getCommandSenderPosition().posX;
-                  int z = sender.getCommandSenderPosition().posZ;
+                  int x = sender.getCommandSenderPosition().getX();
+                  int z = sender.getCommandSenderPosition().getZ();
                   if (!arg.equals("locate") && args.length == 5) {
                      x = Mth.floor(clamp_coord(sender, x, args[3]));
                      z = Mth.floor(clamp_coord(sender, z, args[4]));

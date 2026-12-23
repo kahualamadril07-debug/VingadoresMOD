@@ -41,9 +41,9 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
          for (int i = -r; i <= r; i++) {
             for (int j = -r; j <= r; j++) {
                for (int k = -r; k <= r; k++) {
-                  int x = Mth.floor(this.posX) + i;
-                  int y = Mth.floor(this.posY) + j;
-                  int z = Mth.floor(this.posZ) + k;
+                  int x = Mth.floor(this.getX()) + i;
+                  int y = Mth.floor(this.getY()) + j;
+                  int z = Mth.floor(this.getZ()) + k;
                   if (!this.level.isEmptyBlock(x, y - 1, z) && this.level.isEmptyBlock(x, y, z) && this.random.nextInt(200) == 0) {
                      this.level
                         .spawnParticle(
@@ -75,19 +75,19 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
                .selectEntitiesWithinAABB(
                   LivingEntity.class,
                   AABB.getBoundingBox(
-                     this.posX - this.radius,
-                     this.posY - this.radius / 2.0F,
-                     this.posZ - this.radius,
-                     this.posX + this.radius,
-                     this.posY + this.radius / 2.0F,
-                     this.posZ + this.radius
+                     this.getX() - this.radius,
+                     this.getY() - this.radius / 2.0F,
+                     this.getZ() - this.radius,
+                     this.getX() + this.radius,
+                     this.getY() + this.radius / 2.0F,
+                     this.getZ() + this.radius
                   ),
                   IEntitySelector.selectAnything
                )) {
                if (entity.onGround && !Modifier.EARTHQUAKE.test(entity)) {
-                  entity.motionX = entity.motionX + (this.random.nextDouble() - 0.5) * this.knockback;
-                  entity.motionZ = entity.motionZ + (this.random.nextDouble() - 0.5) * this.knockback;
-                  entity.motionY = entity.motionY + this.random.nextDouble() * this.knockback * 0.5;
+                  entity.motionX = entity.getDeltaMovement().x + (this.random.nextDouble() - 0.5) * this.knockback;
+                  entity.motionZ = entity.getDeltaMovement().z + (this.random.nextDouble() - 0.5) * this.knockback;
+                  entity.motionY = entity.getDeltaMovement().y + this.random.nextDouble() * this.knockback * 0.5;
                   entity.hurtResistantTime = 0;
                   this.damageProfile.apply(entity, this.casterEntity, ModDamageSources.TREMOR.apply(this.casterEntity), false);
                }

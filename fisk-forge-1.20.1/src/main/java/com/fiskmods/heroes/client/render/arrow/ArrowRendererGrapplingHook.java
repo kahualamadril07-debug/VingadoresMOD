@@ -51,12 +51,12 @@ public class ArrowRendererGrapplingHook extends ArrowRenderer {
             vec3.xRot(-SHRenderHelper.interpolate(shooter.xRot, shooter.xRotO) * (float) Math.PI / 180.0F);
             vec3.yRot(-SHRenderHelper.interpolate(shooter.yRot, shooter.yRotO) * (float) Math.PI / 180.0F);
             vec3.yRot(f10 * 0.5F);
-            double entityPosX = SHRenderHelper.interpolate(arrow.posX, arrow.xo);
-            double entityPosY = SHRenderHelper.interpolate(arrow.posY, arrow.yo);
-            double entityPosZ = SHRenderHelper.interpolate(arrow.posZ, arrow.zo);
-            double playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.xo) + vec3.x;
-            double playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.yo) + vec3.y;
-            double playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.zo) + vec3.z;
+            double entityPosX = SHRenderHelper.interpolate(arrow.getX(), arrow.xo);
+            double entityPosY = SHRenderHelper.interpolate(arrow.getY(), arrow.yo);
+            double entityPosZ = SHRenderHelper.interpolate(arrow.getZ(), arrow.zo);
+            double playerPosX = SHRenderHelper.interpolate(shooter.getX(), shooter.xo) + vec3.x;
+            double playerPosY = SHRenderHelper.interpolate(shooter.getY(), shooter.yo) + vec3.y;
+            double playerPosZ = SHRenderHelper.interpolate(shooter.getZ(), shooter.zo) + vec3.z;
             if (renderManager.options.thirdPersonView > 0 || shooter != Minecraft.getInstance().player) {
                float renderYawOffset = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset) * (float) Math.PI / 180.0F;
                double side = 0.3;
@@ -64,9 +64,9 @@ public class ArrowRendererGrapplingHook extends ArrowRenderer {
                double yOffset = (shooter == Minecraft.getInstance().player ? 0.0 : shooter.getEyeHeight()) - 0.3;
                double d = Mth.sin(renderYawOffset);
                double d1 = Mth.cos(renderYawOffset);
-               playerPosX = SHRenderHelper.interpolate(shooter.posX, shooter.xo) - d1 * side - d * forward;
-               playerPosY = SHRenderHelper.interpolate(shooter.posY, shooter.yo) + yOffset - 0.45;
-               playerPosZ = SHRenderHelper.interpolate(shooter.posZ, shooter.zo) - d * side + d1 * forward;
+               playerPosX = SHRenderHelper.interpolate(shooter.getX(), shooter.xo) - d1 * side - d * forward;
+               playerPosY = SHRenderHelper.interpolate(shooter.getY(), shooter.yo) + yOffset - 0.45;
+               playerPosZ = SHRenderHelper.interpolate(shooter.getZ(), shooter.zo) - d * side + d1 * forward;
             }
 
             Vec3 src = Vec3.create(entityPosX, entityPosY, entityPosZ);

@@ -32,7 +32,7 @@ public class EntitySmokePellet extends ThrowableProjectile {
             this.posX = mop.hitVec.x;
             this.posY = mop.hitVec.y;
             this.posZ = mop.hitVec.z;
-            SmokeExplosion.execute(this.level, this.posX, this.posY, this.posZ);
+            SmokeExplosion.execute(this.level, this.getX(), this.getY(), this.getZ());
             this.discard();
          }
       }

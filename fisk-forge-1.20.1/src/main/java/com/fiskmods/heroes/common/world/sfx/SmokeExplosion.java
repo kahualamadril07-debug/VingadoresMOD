@@ -25,9 +25,9 @@ public class SmokeExplosion {
 
       for (LivingEntity entity : list) {
          if (HeroTracker.has(entity)) {
-            double dx = entity.posX - x;
-            double dz = entity.posZ - z;
-            double dy = (entity.posY + entity.height / 2.0F - y) * 2.0;
+            double dx = entity.getX() - x;
+            double dz = entity.getZ() - z;
+            double dy = (entity.getY() + entity.height / 2.0F - y) * 2.0;
             float dist = Mth.sqrt(dx * dx + dy * dy + dz * dz) / r;
             if (dist <= 1.0F) {
                StatusEffect.add(entity, StatEffect.STEALTH, Mth.ceil(100.0F + dist * 60.0F), 0);

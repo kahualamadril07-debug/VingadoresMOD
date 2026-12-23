@@ -49,11 +49,11 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
 
       f1 = 1.0F - f1;
       if (f1 < 1.0F) {
-         this.moveTo(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, entity.yRot, entity.xRot);
-         this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
-         this.posY -= 0.1;
-         this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
-         this.setPos(this.posX, this.posY, this.posZ);
+         this.moveTo(entity.getX(), entity.getY() + entity.getEyeHeight(), entity.getZ(), entity.yRot, entity.xRot);
+         this.posX = this.getX() - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
+         this.getY() -= 0.1;
+         this.posZ = this.getZ() - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F * f1;
+         this.setPos(this.getX(), this.getY(), this.getZ());
          float f = 0.4F;
          this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
             * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
@@ -62,7 +62,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
             * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
             * f;
          this.motionY = -Mth.sin((this.xRot + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
-         this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.func_70182_d(), f1);
+         this.setThrowableHeading(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z, this.func_70182_d(), f1);
       }
    }
 
@@ -126,7 +126,7 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
                   );
             }
          } else if (!this.level.isClientSide) {
-            this.level.explode(this.getThrower(), this.posX, this.posY, this.posZ, 1.25F, false);
+            this.level.explode(this.getThrower(), this.getX(), this.getY(), this.getZ(), 1.25F, false);
          }
 
          this.discard();

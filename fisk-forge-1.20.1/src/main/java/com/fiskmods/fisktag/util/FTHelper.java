@@ -113,7 +113,7 @@ public class FTHelper {
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;
          playermp.playerNetServerHandler
-            .setPlayerLocation(coords.posX + 0.5, coords.posY, coords.posZ + 0.5, player.yRot, player.xRot);
+            .setPlayerLocation(coords.getX() + 0.5, coords.getY(), coords.getZ() + 0.5, player.yRot, player.xRot);
       }
    }
 
@@ -123,7 +123,7 @@ public class FTHelper {
 
    public static void setPlayerOnMap(Player player, FTMap map) {
       ChunkPosition coords = new ChunkPosition(FTMapData.get(player.level).mapCoords);
-      coords.posY = coords.posY + map.getRoofHeight();
+      coords.posY = coords.getY() + map.getRoofHeight();
       setPlayerPos(player, coords);
    }
 

@@ -23,7 +23,7 @@ public class ModifierPropelledFlight extends Modifier {
                Vars.JETPACKING.set(entity, FiskHeroes.proxy.getMovementInput().jump() && !player.getAbilities.flying).sync();
             }
 
-            if (this.applyMotion(entity) || entity.motionY >= 0.0) {
+            if (this.applyMotion(entity) || entity.getDeltaMovement().y >= 0.0) {
                entity.fallDistance = 0.0F;
             }
          }
@@ -36,10 +36,10 @@ public class ModifierPropelledFlight extends Modifier {
       if (Vars.HOVERING.get(entity)) {
          float scale = Vars.SCALE.get(entity);
          float f = Math.max(scale, 1.0F);
-         if (entity.motionY < -0.15F * f) {
-            entity.motionY += 0.15F * f;
-         } else if (entity.motionY > 0.05F * f) {
-            entity.motionY -= 0.05F * f;
+         if (entity.getDeltaMovement().y < -0.15F * f) {
+            entity.getDeltaMovement().y += 0.15F * f;
+         } else if (entity.getDeltaMovement().y > 0.05F * f) {
+            entity.getDeltaMovement().y -= 0.05F * f;
          } else {
             if (scale < 1.0F) {
                scale = (1.0F - scale) / 2.0F;
@@ -50,10 +50,10 @@ public class ModifierPropelledFlight extends Modifier {
 
          return true;
       } else if (Vars.JETPACKING.get(entity)) {
-         if (entity.motionY < 0.0) {
-            entity.motionY += 0.18F;
+         if (entity.getDeltaMovement().y < 0.0) {
+            entity.getDeltaMovement().y += 0.18F;
          } else {
-            entity.motionY += 0.12F;
+            entity.getDeltaMovement().y += 0.12F;
          }
 
          entity.moveFlying(entity.xxa, entity.zza, 0.15F);

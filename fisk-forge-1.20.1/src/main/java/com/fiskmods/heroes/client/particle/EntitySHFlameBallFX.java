@@ -9,9 +9,9 @@ public class EntitySHFlameBallFX extends EntitySHFX {
 
    public EntitySHFlameBallFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, x, y, z, motionX, motionY, motionZ);
-      this.motionX = this.motionX * 0.01 + motionX;
-      this.motionY = this.motionY * 0.01 + motionY;
-      this.motionZ = this.motionZ * 0.01 + motionZ;
+      this.motionX = this.getDeltaMovement().x * 0.01 + motionX;
+      this.motionY = this.getDeltaMovement().y * 0.01 + motionY;
+      this.motionZ = this.getDeltaMovement().z * 0.01 + motionZ;
       this.particleScale = this.baseScale = 1.3F + this.random.nextFloat() * 0.5F;
       this.particleMaxAge = (int)(3.0F / (this.random.nextFloat() * 0.8F + 0.2F)) + 4;
       this.noClip = false;
@@ -45,20 +45,20 @@ public class EntitySHFlameBallFX extends EntitySHFX {
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
-      this.zo = this.posZ;
+      this.xo = this.getX();
+      this.yo = this.getY();
+      this.zo = this.getZ();
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.move(this.motionX, this.motionY, this.motionZ);
-      this.motionX *= 0.96;
-      this.motionY *= 0.96;
-      this.motionZ *= 0.96;
+      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
+      this.getDeltaMovement().x *= 0.96;
+      this.getDeltaMovement().y *= 0.96;
+      this.getDeltaMovement().z *= 0.96;
       if (this.onGround) {
-         this.motionX *= 0.7;
-         this.motionZ *= 0.7;
+         this.getDeltaMovement().x *= 0.7;
+         this.getDeltaMovement().z *= 0.7;
       }
    }
 }

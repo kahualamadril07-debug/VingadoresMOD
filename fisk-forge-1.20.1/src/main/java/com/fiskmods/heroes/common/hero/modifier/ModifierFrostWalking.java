@@ -17,14 +17,14 @@ public class ModifierFrostWalking extends Modifier {
    @Override
    public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled && !entity.level.isClientSide && entity.onGround && !entity.isInWater()) {
-         int x = Mth.floor(entity.posX);
-         int y = Mth.floor(entity.posY + 0.5) - 1;
-         int z = Mth.floor(entity.posZ);
+         int x = Mth.floor(entity.getX());
+         int y = Mth.floor(entity.getY() + 0.5) - 1;
+         int z = Mth.floor(entity.getZ());
          int r = Mth.floor(entry.get(PowerProperty.RADIUS));
 
          for (int x1 = -r; x1 <= r; x1++) {
             for (int z1 = -r; z1 <= r; z1++) {
-               if (entity.distanceTo(x + x1 + 0.5, entity.posY, z + z1 + 0.5) <= r) {
+               if (entity.distanceTo(x + x1 + 0.5, entity.getY(), z + z1 + 0.5) <= r) {
                   Block block = entity.level.getBlockState(x + x1, y, z + z1);
                   if (block == Blocks.water || block == ModBlocks.frostedIce) {
                      entity.level.setBlock(x + x1, y, z + z1, ModBlocks.frostedIce, 0, 2);

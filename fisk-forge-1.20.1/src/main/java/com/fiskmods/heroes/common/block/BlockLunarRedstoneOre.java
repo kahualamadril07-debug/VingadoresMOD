@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +19,7 @@ public class BlockLunarRedstoneOre extends Block {
    private Random random = new Random();
 
    public BlockLunarRedstoneOre(boolean lit) {
-      super(Material.rock);
+      super(com.fiskmods.heroes.common.compat.Material.props(com.fiskmods.heroes.common.compat.Material.rock));
       this.setHarvestLevel("pickaxe", 1);
       if (lit) {
          this.setTickRandomly(true);

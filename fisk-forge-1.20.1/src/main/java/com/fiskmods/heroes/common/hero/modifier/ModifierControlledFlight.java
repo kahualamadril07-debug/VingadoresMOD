@@ -35,7 +35,7 @@ public class ModifierControlledFlight extends Modifier {
          boolean flying = Vars.FLYING.get(entity);
          boolean canBoost = entry.get(PowerProperty.CAN_BOOST);
          BarrelRoll roll = BarrelRoll.get(entry);
-         if (flying && (!canBoost || !entity.isSprinting()) || entity.motionY >= 0.0) {
+         if (flying && (!canBoost || !entity.isSprinting()) || entity.getDeltaMovement().y >= 0.0) {
             entity.fallDistance = 0.0F;
          }
 
@@ -72,9 +72,9 @@ public class ModifierControlledFlight extends Modifier {
 
          if (Vars.FLIGHT_DIVING.get(entity)) {
             float f = 1.0F + 0.0989F * entry.get(PowerProperty.DIVE_SPEED_RETENTION);
-            entity.motionX *= f;
-            entity.motionZ *= f;
-            double vel = Math.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
+            entity.getDeltaMovement().x *= f;
+            entity.getDeltaMovement().z *= f;
+            double vel = Math.sqrt(entity.getDeltaMovement().x * entity.getDeltaMovement().x + entity.getDeltaMovement().z * entity.getDeltaMovement().z);
             SHHelper.doFlightCollision(entity, hero, entry, Vars.FLIGHT_DIVING, vel);
          }
 
@@ -125,8 +125,8 @@ public class ModifierControlledFlight extends Modifier {
          }
 
          entity.prevLimbSwingAmount = entity.limbSwingAmount;
-         double dx = entity.posX - entity.xo;
-         double dz = entity.posZ - entity.zo;
+         double dx = entity.getX() - entity.xo;
+         double dz = entity.getZ() - entity.zo;
          float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;
@@ -155,15 +155,15 @@ public class ModifierControlledFlight extends Modifier {
       f = (float)(f * Math.pow(scale, 0.25));
       if (forward != 0.0F) {
          float pitch = Mth.sin(-((float)Math.toRadians(entity.xRot)));
-         entity.motionY = entity.motionY + (Math.abs(pitch) * pitch * forward * f + 0.08 * Math.min(g, 1.0F));
-         entity.motionY *= 0.95;
+         entity.motionY = entity.getDeltaMovement().y + (Math.abs(pitch) * pitch * forward * f + 0.08 * Math.min(g, 1.0F));
+         entity.getDeltaMovement().y *= 0.95;
          forward *= 1.0F - Math.abs(pitch * pitch);
       } else {
          float f1 = Math.max(scale, 1.0F);
-         if (entity.motionY < -0.11F * f1) {
-            entity.motionY += 0.15F * f1;
-         } else if (entity.motionY > 0.001F * f1) {
-            entity.motionY -= 0.001F * f1;
+         if (entity.getDeltaMovement().y < -0.11F * f1) {
+            entity.getDeltaMovement().y += 0.15F * f1;
+         } else if (entity.getDeltaMovement().y > 0.001F * f1) {
+            entity.getDeltaMovement().y -= 0.001F * f1;
          } else {
             if (scale < 1.0F) {
                scale = (1.0F - scale) / 2.0F;
@@ -174,11 +174,11 @@ public class ModifierControlledFlight extends Modifier {
       }
 
       entity.moveFlying(strafe, forward, f);
-      entity.move(entity.motionX, entity.motionY, entity.motionZ);
-      entity.motionY -= 0.08 * g;
-      entity.motionX *= 0.91;
-      entity.motionZ *= 0.91;
-      entity.motionY *= 0.98;
+      entity.move(entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z);
+      entity.getDeltaMovement().y -= 0.08 * g;
+      entity.getDeltaMovement().x *= 0.91;
+      entity.getDeltaMovement().z *= 0.91;
+      entity.getDeltaMovement().y *= 0.98;
    }
 
    public static void handleBoost(LivingEntity entity, Hero hero, ModifierEntry e, float strafe, float forward) {
@@ -190,24 +190,24 @@ public class ModifierControlledFlight extends Modifier {
       }
 
       speed *= Math.pow(Vars.SCALE.get(entity).floatValue(), 0.25);
-      if (entity.motionY > -5.0 * speed) {
+      if (entity.getDeltaMovement().y > -5.0 * speed) {
          entity.fallDistance = 0.0F;
       }
 
-      entity.motionX = entity.motionX * drag + look.x * speed;
-      entity.motionY = entity.motionY * drag + look.y * speed;
-      entity.motionZ = entity.motionZ * drag + look.z * speed;
-      double vel = Math.sqrt(entity.motionX * entity.motionX + entity.motionZ * entity.motionZ);
+      entity.motionX = entity.getDeltaMovement().x * drag + look.x * speed;
+      entity.motionY = entity.getDeltaMovement().y * drag + look.y * speed;
+      entity.motionZ = entity.getDeltaMovement().z * drag + look.z * speed;
+      double vel = Math.sqrt(entity.getDeltaMovement().x * entity.getDeltaMovement().x + entity.getDeltaMovement().z * entity.getDeltaMovement().z);
       float pitch = entity.xRot * 0.01745329F;
       float cosPitch = Mth.cos(pitch);
       float sinPitch = Mth.sin(pitch);
       if (cosPitch > 0.0F) {
-         entity.motionX = entity.motionX + (look.x / cosPitch * vel - entity.motionX) * 0.1;
-         entity.motionZ = entity.motionZ + (look.z / cosPitch * vel - entity.motionZ) * 0.1;
+         entity.motionX = entity.getDeltaMovement().x + (look.x / cosPitch * vel - entity.getDeltaMovement().x) * 0.1;
+         entity.motionZ = entity.getDeltaMovement().z + (look.z / cosPitch * vel - entity.getDeltaMovement().z) * 0.1;
       }
 
       if (sinPitch > 0.0F) {
-         entity.motionY = entity.motionY + (look.y / sinPitch * Math.abs(entity.motionY) - entity.motionY) * 0.1;
+         entity.motionY = entity.getDeltaMovement().y + (look.y / sinPitch * Math.abs(entity.getDeltaMovement().y) - entity.getDeltaMovement().y) * 0.1;
       }
 
       float rollTimer = Vars.BARREL_ROLL_TIMER.get(entity);
@@ -215,20 +215,20 @@ public class ModifierControlledFlight extends Modifier {
          BarrelRoll roll = e != null ? BarrelRoll.get(e) : BarrelRoll.NULL;
          rollTimer = Mth.sin(rollTimer * (float) Math.PI);
          float f6 = 1.0F - roll.drag * Math.abs(rollTimer);
-         entity.motionX *= f6;
-         entity.motionY *= f6;
-         entity.motionZ *= f6;
+         entity.getDeltaMovement().x *= f6;
+         entity.getDeltaMovement().y *= f6;
+         entity.getDeltaMovement().z *= f6;
          float amt = roll.speed * rollTimer * (float)vel;
-         float yaw = (float)(Math.atan2(entity.motionZ, entity.motionX) * 180.0 / Math.PI) - 90.0F;
-         entity.motionX = entity.motionX + amt * Mth.cos(yaw * (float) Math.PI / 180.0F);
-         entity.motionZ = entity.motionZ + amt * Mth.sin(yaw * (float) Math.PI / 180.0F);
+         float yaw = (float)(Math.atan2(entity.getDeltaMovement().z, entity.getDeltaMovement().x) * 180.0 / Math.PI) - 90.0F;
+         entity.motionX = entity.getDeltaMovement().x + amt * Mth.cos(yaw * (float) Math.PI / 180.0F);
+         entity.motionZ = entity.getDeltaMovement().z + amt * Mth.sin(yaw * (float) Math.PI / 180.0F);
       }
 
-      entity.move(entity.motionX, entity.motionY, entity.motionZ);
-      entity.motionY = entity.motionY + ASMHooks.getEntityAcceleration(0.0, entity);
-      entity.motionX *= 0.99;
-      entity.motionY *= 0.98;
-      entity.motionZ *= 0.99;
+      entity.move(entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z);
+      entity.motionY = entity.getDeltaMovement().y + ASMHooks.getEntityAcceleration(0.0, entity);
+      entity.getDeltaMovement().x *= 0.99;
+      entity.getDeltaMovement().y *= 0.98;
+      entity.getDeltaMovement().z *= 0.99;
       SHHelper.doFlightCollision(entity, hero, e, Vars.FLYING, vel);
    }
 }

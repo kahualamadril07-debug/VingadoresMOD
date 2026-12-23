@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 
 public class BlockDisplayStandGlass extends BlockDisplayStand {
    public BlockDisplayStandGlass(boolean top) {

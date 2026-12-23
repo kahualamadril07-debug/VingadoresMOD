@@ -68,7 +68,7 @@ public class InteractionGroundSmash extends InteractionBase {
                            FallingBlockEntity entity = new FallingBlockEntity(
                               sender.level, info.x + x + 0.5F, info.y + y + 0.5F, info.z + z + 0.5F, block, metadata
                            );
-                           entity.motionY += 0.5;
+                           entity.getDeltaMovement().y += 0.5;
                            entity.fallTime = -100;
                            entity.shouldDropItem = false;
                            CompoundTag nbt = new CompoundTag();

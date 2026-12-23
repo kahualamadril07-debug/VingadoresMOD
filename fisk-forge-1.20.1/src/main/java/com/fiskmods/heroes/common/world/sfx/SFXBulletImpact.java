@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.particle.SHParticleType;
 import com.fiskmods.heroes.common.BlockPos;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Material;
+import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 

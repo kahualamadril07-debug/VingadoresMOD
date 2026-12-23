@@ -42,8 +42,8 @@ public class EntitySHBulletSparkFX extends EntityFX {
       }
 
       float f1 = 0.97F;
-      this.motionX *= f1;
-      this.motionY *= f1;
-      this.motionZ *= f1;
+      this.getDeltaMovement().x *= f1;
+      this.getDeltaMovement().y *= f1;
+      this.getDeltaMovement().z *= f1;
    }
 }

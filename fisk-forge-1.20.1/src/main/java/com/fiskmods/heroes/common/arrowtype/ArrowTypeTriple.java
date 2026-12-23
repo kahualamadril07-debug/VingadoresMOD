@@ -33,10 +33,10 @@ public class ArrowTypeTriple<T extends EntityTrickArrow> extends ArrowType<T> {
       for (int i = 0; i < 3; i++) {
          entity = super.shoot(world, shooter, source, bow, arrow, f);
          if (entity != null && i > 0) {
-            entity.motionX = entity.motionX + (random.nextDouble() - 0.5) * this.spread;
-            entity.motionZ = entity.motionZ + (random.nextDouble() - 0.5) * this.spread;
+            entity.motionX = entity.getDeltaMovement().x + (random.nextDouble() - 0.5) * this.spread;
+            entity.motionZ = entity.getDeltaMovement().z + (random.nextDouble() - 0.5) * this.spread;
             if (!horizontal) {
-               entity.motionY = entity.motionY + (random.nextDouble() - 0.5) * this.spread;
+               entity.motionY = entity.getDeltaMovement().y + (random.nextDouble() - 0.5) * this.spread;
             }
          }
       }

@@ -49,9 +49,9 @@ public enum EliminationTagRenderer {
             if (!list.isEmpty()) {
                int maxRed = list.stream().filter(t -> ScoreTeam.RED.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
                int maxBlue = list.stream().filter(t -> ScoreTeam.BLUE.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
-               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.posX, event.partialTicks);
-               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.posY, event.partialTicks);
-               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.posZ, event.partialTicks);
+               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.getX(), event.partialTicks);
+               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.getY(), event.partialTicks);
+               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.getZ(), event.partialTicks);
                float zLevel = -0.1F;
                GL11.glPushMatrix();
                GL11.glEnable(3042);
@@ -70,9 +70,9 @@ public enum EliminationTagRenderer {
                      && e.entity.isInRangeToRender3d(d0, d1, d2)
                      && (team = ScoreTeam.get(e.entity)) != null) {
                      Tessellator tessellator = Tessellator.instance;
-                     double x = FiskMath.lerp(e.entity.xo, e.entity.posX, event.partialTicks);
-                     double y = FiskMath.lerp(e.entity.yo, e.entity.posY, event.partialTicks) + e.entity.height + 0.3F;
-                     double z = FiskMath.lerp(e.entity.zo, e.entity.posZ, event.partialTicks);
+                     double x = FiskMath.lerp(e.entity.xo, e.entity.getX(), event.partialTicks);
+                     double y = FiskMath.lerp(e.entity.yo, e.entity.getY(), event.partialTicks) + e.entity.height + 0.3F;
+                     double z = FiskMath.lerp(e.entity.zo, e.entity.getZ(), event.partialTicks);
                      float dist = this.distanceTo(x, y, z, this.mc.renderViewEntity, event.partialTicks);
                      float fov = FiskMath.lerp(
                         SHReflection.fovModifierHandPrevField.get(this.mc.entityRenderer),
@@ -218,9 +218,9 @@ public enum EliminationTagRenderer {
    }
 
    private float distanceTo(double x, double y, double z, Entity entity2, float partialTicks) {
-      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.posX, partialTicks));
-      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.posY, partialTicks) - entity2.getEyeHeight());
-      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.posZ, partialTicks));
+      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.getX(), partialTicks));
+      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.getY(), partialTicks) - entity2.getEyeHeight());
+      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.getZ(), partialTicks));
       return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 

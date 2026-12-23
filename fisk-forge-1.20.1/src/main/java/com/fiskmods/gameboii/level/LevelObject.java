@@ -34,8 +34,8 @@ public abstract class LevelObject {
    }
 
    public void tick() {
-      this.xo = this.posX;
-      this.yo = this.posY;
+      this.xo = this.getX();
+      this.yo = this.getY();
    }
 
    public void onCollideWith(LevelObject obj) {
@@ -46,7 +46,7 @@ public abstract class LevelObject {
    }
 
    public void addCollisionBoxes(List<BoundingBox> list, BoundingBox colliding) {
-      this.addCollisionBox(this.boundingBox, list, colliding);
+      this.addCollisionBox(this.getBoundingBox(), list, colliding);
    }
 
    protected void addCollisionBox(BoundingBox box, List<BoundingBox> list, BoundingBox colliding) {
@@ -69,7 +69,7 @@ public abstract class LevelObject {
 
    public void refreshDimensions(int w, int h) {
       this.boundingBox = BoundingBox.getBoundingBox(-w / 2, -h, w / 2, 0.0F);
-      this.boundingBox.offset(this.posX, this.posY);
+      this.getBoundingBox().offset(this.getX(), this.getY());
       this.width = w;
       this.height = h;
    }
@@ -78,8 +78,8 @@ public abstract class LevelObject {
    }
 
    public float distanceToSq(float x, float y) {
-      x -= this.posX;
-      y -= this.posY;
+      x -= this.getX();
+      y -= this.getY();
       return x * x + y * y;
    }
 

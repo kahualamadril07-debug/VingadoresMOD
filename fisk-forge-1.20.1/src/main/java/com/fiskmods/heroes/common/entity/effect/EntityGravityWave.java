@@ -29,7 +29,7 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
    public void tick() {
       if (this.tickCount == 1) {
          SHMapData data = SHMapData.get(this.level);
-         AABB aabb = this.boundingBox.expand(this.radius, this.radius, this.radius);
+         AABB aabb = this.getBoundingBox().expand(this.radius, this.radius, this.radius);
 
          for (Entity entity : this.level.getEntities(this, aabb)) {
             if (this.includeCaster || entity != this.casterEntity && entity.riddenByEntity != this.casterEntity) {

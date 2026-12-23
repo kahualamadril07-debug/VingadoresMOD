@@ -58,7 +58,7 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
                   user,
                   cloud.color,
                   new Vec3Container(
-                     () -> this.dest.posX + 0.5, () -> this.dest.posY + user.height / 2.0, () -> this.dest.posZ + 0.5
+                     () -> this.dest.getX() + 0.5, () -> this.dest.getY() + user.height / 2.0, () -> this.dest.getZ() + 0.5
                   )
                );
             }

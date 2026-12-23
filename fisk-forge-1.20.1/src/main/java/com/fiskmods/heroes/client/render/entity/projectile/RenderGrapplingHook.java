@@ -46,12 +46,12 @@ public class RenderGrapplingHook extends Render {
                vec3 = Vec3.create(0.0, 0.0, 0.0);
             }
 
-            double entityPosX = SHRenderHelper.interpolate(entity.posX, entity.xo);
-            double entityPosY = SHRenderHelper.interpolate(entity.posY, entity.yo);
-            double entityPosZ = SHRenderHelper.interpolate(entity.posZ, entity.zo);
-            double targetPosX = SHRenderHelper.interpolate(target.posX, target.xo) + vec3.x;
-            double targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + vec3.y;
-            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo) + vec3.z;
+            double entityPosX = SHRenderHelper.interpolate(entity.getX(), entity.xo);
+            double entityPosY = SHRenderHelper.interpolate(entity.getY(), entity.yo);
+            double entityPosZ = SHRenderHelper.interpolate(entity.getZ(), entity.zo);
+            double targetPosX = SHRenderHelper.interpolate(target.getX(), target.xo) + vec3.x;
+            double targetPosY = SHRenderHelper.interpolate(target.getY(), target.yo) + vec3.y;
+            double targetPosZ = SHRenderHelper.interpolate(target.getZ(), target.zo) + vec3.z;
             if (target == shooter) {
                if (renderManager.options.thirdPersonView > 0 || target != Minecraft.getInstance().player) {
                   float renderYawOffset = SHRenderHelper.interpolate(shooter.renderYawOffset, shooter.prevRenderYawOffset) * (float) Math.PI / 180.0F;
@@ -60,12 +60,12 @@ public class RenderGrapplingHook extends Render {
                   double yOffset = (target == Minecraft.getInstance().player ? 0.0 : target.getEyeHeight()) - 0.3;
                   double d = Mth.sin(renderYawOffset);
                   double d1 = Mth.cos(renderYawOffset);
-                  targetPosX = SHRenderHelper.interpolate(target.posX, target.xo) - d1 * side - d * forward;
-                  targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + yOffset - 0.45;
-                  targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo) - d * side + d1 * forward;
+                  targetPosX = SHRenderHelper.interpolate(target.getX(), target.xo) - d1 * side - d * forward;
+                  targetPosY = SHRenderHelper.interpolate(target.getY(), target.yo) + yOffset - 0.45;
+                  targetPosZ = SHRenderHelper.interpolate(target.getZ(), target.zo) - d * side + d1 * forward;
                }
             } else {
-               targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
+               targetPosY = SHRenderHelper.interpolate(target.getY(), target.yo) + target.height / 2.0F;
                if (target instanceof Player) {
                   targetPosY += Vectors.getOffset((Player)target) - Vars.SCALE.get(target) * 1.62F;
                }

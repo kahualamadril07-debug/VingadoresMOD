@@ -174,9 +174,9 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
                this.setShooting(false);
             }
 
-            int x = Mth.floor(this.posX);
-            int y = Mth.floor(this.posY);
-            int z = Mth.floor(this.posZ);
+            int x = Mth.floor(this.getX());
+            int y = Mth.floor(this.getY());
+            int z = Mth.floor(this.getZ());
             Block block = Blocks.air;
             double d = 0.0;
 
@@ -188,17 +188,17 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
             d = y + block.getBlockBoundsMaxY();
             if (!target.isInvisible()) {
-               if (this.posY < target.posY) {
-                  this.motionY += 0.05;
-               } else if (this.posY - target.posY > 2.0 && this.posY > d + 2.0) {
-                  this.motionY -= 0.03;
+               if (this.getY() < target.getY()) {
+                  this.getDeltaMovement().y += 0.05;
+               } else if (this.getY() - target.getY() > 2.0 && this.getY() > d + 2.0) {
+                  this.getDeltaMovement().y -= 0.03;
                }
             }
 
-            if (this.posY < d + 2.0) {
-               this.motionY += 0.01;
+            if (this.getY() < d + 2.0) {
+               this.getDeltaMovement().y += 0.01;
             } else {
-               this.motionY -= 0.01;
+               this.getDeltaMovement().y -= 0.01;
             }
 
             if (this.isShooting() && this.tickCount % 3 == 0) {
@@ -219,16 +219,16 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
          super.aiStep();
          if (target != null && !target.isInvisible()) {
             double d = 4.0;
-            double d0 = target.posX - target.motionX * d - this.posX;
-            double d1 = target.boundingBox.minY - target.motionY * d + target.height / 2.0F - this.posY - this.getEyeHeight();
-            double d2 = target.posZ - target.motionZ * d - this.posZ;
+            double d0 = target.getX() - target.getDeltaMovement().x * d - this.getX();
+            double d1 = target.getBoundingBox().minY - target.getDeltaMovement().y * d + target.height / 2.0F - this.getY() - this.getEyeHeight();
+            double d2 = target.getZ() - target.getDeltaMovement().z * d - this.getZ();
             double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
             float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
             float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
             this.xRot = Mth.wrapDegrees(f1);
             this.renderYawOffset = this.yRot = Mth.wrapDegrees(f);
             if (this.isCollidedHorizontally) {
-               this.motionY += 0.1;
+               this.getDeltaMovement().y += 0.1;
             }
 
             if (this.getDistanceToEntity(target) > 6.0F) {
