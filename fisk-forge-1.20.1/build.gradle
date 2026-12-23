@@ -1,0 +1,37 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '2.4.0'
+group = 'com.fiskmods.heroes'
+base { archivesName = 'FiskHeroes-1.20.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+        }
+        client { mods { fiskheroes { source sourceSets.main } } }
+        server { mods { fiskheroes { source sourceSets.main } } }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.32'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [version: version]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}

@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved (mod original: FiskFille)"
+
+[[mods]]
+modId="fiskheroes"
+version="${version}"
+displayName="Fisk's Superheroes (port 1.20.1)"
+authors="FiskFille (original), port automatizado"
+description='''Port fiel do FiskHeroes 2.4.0 para Forge 1.20.1 — sem mudancas de conteudo.'''
