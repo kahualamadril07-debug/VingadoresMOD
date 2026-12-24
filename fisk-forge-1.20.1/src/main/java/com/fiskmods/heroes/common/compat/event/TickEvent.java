@@ -6,6 +6,7 @@ import net.minecraft.world.entity.player.Player;
 /** Espelho fiel de cpw.mods.fml.common.gameevent.TickEvent (1.7.10). */
 public class TickEvent {
    public enum Type { WORLD, PLAYER, CLIENT, SERVER, RENDER }
+   public enum Phase { START, END }
    public final Type type;
    public final boolean isClient;
 
@@ -27,5 +28,10 @@ public class TickEvent {
 
    public static class ServerTickEvent extends TickEvent {
       public ServerTickEvent() { super(Type.SERVER, false); }
+   }
+
+   public static class RenderTickEvent extends TickEvent {
+      public final Phase phase;
+      public RenderTickEvent(Phase phase) { super(Type.RENDER, true); this.phase = phase; }
    }
 }

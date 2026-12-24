@@ -31,7 +31,7 @@ import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Post;
 import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Pre;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.fiskmods.heroes.client.compat.GL11;

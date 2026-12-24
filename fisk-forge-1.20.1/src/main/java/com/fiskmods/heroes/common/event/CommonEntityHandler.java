@@ -73,7 +73,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
+import com.fiskmods.heroes.common.compat.event.EntityInteractEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.LoadFromFile;
 
 public enum CommonEntityHandler {

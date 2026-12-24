@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Post;
 import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)

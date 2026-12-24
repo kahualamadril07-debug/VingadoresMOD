@@ -7,7 +7,7 @@ import java.util.function.BiPredicate;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {

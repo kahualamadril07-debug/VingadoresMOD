@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.EnumPlantType;
+import com.fiskmods.heroes.common.compat.EnumPlantType;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 
 public abstract class BlockCropsSH extends BlockCrops {

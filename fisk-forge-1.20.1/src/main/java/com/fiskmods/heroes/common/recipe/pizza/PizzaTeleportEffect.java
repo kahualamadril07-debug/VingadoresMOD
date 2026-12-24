@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.compat.event.EnderTeleportEvent;
 
 public class PizzaTeleportEffect implements PizzaEffect {

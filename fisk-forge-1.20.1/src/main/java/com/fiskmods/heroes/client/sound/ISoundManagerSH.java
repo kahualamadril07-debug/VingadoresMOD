@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.sound;
 
 import net.minecraft.client.Minecraft;
-import paulscode.sound.SoundSystem;
+import com.fiskmods.heroes.client.compat.SoundSystem;
 
 public interface ISoundManagerSH {
    SoundSystem getSoundSystemSH();

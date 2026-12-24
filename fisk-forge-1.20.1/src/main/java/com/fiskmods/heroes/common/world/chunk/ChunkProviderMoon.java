@@ -24,7 +24,7 @@ import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.compat.event.TerrainGen;
 import com.fiskmods.heroes.common.compat.event.ChunkProviderEvent.ReplaceBiomeBlocks;
 import com.fiskmods.heroes.common.compat.event.InitMapGenEvent.EventType;

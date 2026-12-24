@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.Achievement;
-import net.minecraftforge.common.AchievementPage;
+import com.fiskmods.heroes.common.compat.AchievementPage;
 
 public class SHAchievements {
    public static final AchievementPage PAGE = new AchievementPage("Fisk's Superheroes", new Achievement[0]);

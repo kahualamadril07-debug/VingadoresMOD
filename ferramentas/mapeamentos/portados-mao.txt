@@ -76,3 +76,5 @@ com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
 mods/battlegear2/
 com/fiskmods/heroes/util/function/TriFunction.java
+com/fiskmods/heroes/common/compat/event/
+com/fiskmods/heroes/client/compat/event/

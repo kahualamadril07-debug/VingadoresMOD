@@ -7,7 +7,7 @@ import com.fiskmods.fisktag.common.interaction.FTInteractions;
 import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.fisktag.common.network.FTNetworkManager;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 
 public class CommonProxyFT {
    public CommonProxyFT() {

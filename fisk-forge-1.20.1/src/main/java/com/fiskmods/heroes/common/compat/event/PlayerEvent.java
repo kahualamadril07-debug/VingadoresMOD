@@ -25,4 +25,14 @@ public class PlayerEvent {
    public static class PlayerRespawnEvent extends PlayerEvent {
       public PlayerRespawnEvent(Player player) { super(player); }
    }
+
+   public static class StartTracking extends PlayerEvent {
+      public final net.minecraft.world.entity.Entity target;
+      public StartTracking(Player player, net.minecraft.world.entity.Entity target) { super(player); this.target = target; }
+   }
+
+   public static class StopTracking extends PlayerEvent {
+      public final net.minecraft.world.entity.Entity target;
+      public StopTracking(Player player, net.minecraft.world.entity.Entity target) { super(player); this.target = target; }
+   }
 }

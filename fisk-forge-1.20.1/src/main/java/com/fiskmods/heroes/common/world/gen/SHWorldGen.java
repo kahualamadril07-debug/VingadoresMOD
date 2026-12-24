@@ -21,7 +21,7 @@ import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.LevelData;
-import net.minecraftforge.common.MinecraftForge;
+import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.config.Configuration;
 import com.fiskmods.heroes.common.compat.event.TerrainGen;
 import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;

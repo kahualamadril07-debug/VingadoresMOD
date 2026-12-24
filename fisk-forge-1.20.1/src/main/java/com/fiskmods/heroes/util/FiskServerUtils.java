@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.ModContainer;
+import com.fiskmods.heroes.common.compat.ModList;
+import com.fiskmods.heroes.common.compat.ModContainer;
 import java.util.List;
 import java.util.Random;
 import javax.vecmath.Point3f;
