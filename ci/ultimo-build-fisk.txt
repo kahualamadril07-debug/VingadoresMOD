@@ -2,58 +2,6 @@ To honour the JVM settings for this build a single-use Daemon process will be fo
 Daemon will be stopped at the end of the build 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:17: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:96: error: cannot find symbol
-   public static float getInventoryFullness(Container inventory) {
-                                            ^
-  symbol:   class Container
-  location: class FiskServerUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:60: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:85: error: cannot find symbol
-   public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
-                                          ^
-  symbol:   class Container
-  location: class SHHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/ModelRenderer.java:314: error: variable isHidden is already defined in class ModelRenderer
-   public boolean isHidden = false;
-                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:48: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.FMLLaunchHandler;
-                                        ^
-  symbol:   class FMLLaunchHandler
-  location: package com.fiskmods.heroes.common.compat
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassTransformer.java:8: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.IClassTransformer;
-                                        ^
-  symbol:   class IClassTransformer
-  location: package com.fiskmods.heroes.common.compat
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassTransformer.java:16: error: cannot find symbol
-public abstract class SHClassTransformer implements IClassTransformer, Opcodes {
-                                                    ^
-  symbol: class IClassTransformer
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:3: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.FMLLaunchHandler;
-                                        ^
-  symbol:   class FMLLaunchHandler
-  location: package com.fiskmods.heroes.common.compat
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:37: error: cannot find symbol
-import net.minecraft.world.level.block.BlockBasePressurePlate;
-                                      ^
-  symbol:   class BlockBasePressurePlate
-  location: package net.minecraft.world.level.block
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:58: error: cannot find symbol
-import net.minecraft.server.players.PlayerManager;
-                                   ^
-  symbol:   class PlayerManager
-  location: package net.minecraft.server.players
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:88: error: cannot find symbol
    public static void unpressPressurePlate(BlockBasePressurePlate block, Level world, int x, int y, int z) {
                                            ^
@@ -450,16 +398,6 @@ public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegi
   location: class RecipeHandlerBulletComponent<T>.ComponentPair
   where T is a type-variable:
     T extends BulletComponent<T> declared in class RecipeHandlerBulletComponent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/bullet/Bullet.java:14: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/bullet/Bullet.java:113: error: cannot find symbol
-   public static Bullet fromCrafting(Container inventory) {
-                                     ^
-  symbol:   class Container
-  location: class Bullet
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerAlloySmeltery.java:3: error: package codechicken.nei does not exist
 import codechicken.nei.NEIServerUtils;
                       ^
@@ -723,15 +661,6 @@ import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
    IEntityAdditionalSpawnData,
    ^
   symbol: class IEntityAdditionalSpawnData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:7: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:12: error: cannot find symbol
-public abstract class TileEntityContainer extends TileEntitySH implements Container {
-                                                                          ^
-  symbol: class Container
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:165: error: cannot find symbol
    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
                             ^
@@ -843,35 +772,14 @@ import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
 public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEntity, IEntityAdditionalSpawnData, INonBreathing {
                                                                                     ^
   symbol: class IEntityAdditionalSpawnData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:6: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:12: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:12: error: no interface expected here
 public class ContainerBasic<T extends BlockEntity> extends Container {
                                                            ^
-  symbol: class Container
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitFabricator.java:44: error: cannot find symbol
    public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                 ^
   symbol:   class CraftingContainerListener
   location: class ContainerSuitFabricator
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:16: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:26: error: cannot find symbol
-   public Container input = new SimpleContainer("Augment", true, 2);
-          ^
-  symbol:   class Container
-  location: class ContainerSuitAugmentor
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:53: error: cannot find symbol
-   public void onCraftMatrixChanged(Container inventory) {
-                                    ^
-  symbol:   class Container
-  location: class ContainerSuitAugmentor
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:70: error: cannot find symbol
    public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                 ^
@@ -882,82 +790,11 @@ import net.minecraft.world.inventory.Container;
                                      ^
   symbol:   class IInvBasic
   location: class ContainerSuitAugmentor
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSuitCore.java:6: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSuitCore.java:13: error: cannot find symbol
-   public SlotSuitCore(Container inventory, int index, int x, int y) {
-                       ^
-  symbol:   class Container
-  location: class SlotSuitCore
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:12: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:19: error: cannot find symbol
-public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
-                                                                           ^
-  symbol: class Container
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:48: error: cannot find symbol
-   public Container createContainer(Inventory inventory) {
-          ^
-  symbol:   class Container
-  location: class InventoryItem<T>
-  where T is a type-variable:
-    T extends InventoryItem<T> declared in class InventoryItem
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSpecial.java:4: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSpecial.java:11: error: cannot find symbol
-   public SlotSpecial(Container inventory, int index, int x, int y, Predicate<ItemStack> predicate) {
-                      ^
-  symbol:   class Container
-  location: class SlotSpecial
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:10: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:31: error: cannot find symbol
    public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                 ^
   symbol:   class CraftingContainerListener
   location: class ContainerAlloySmeltery
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:112: error: cannot find symbol
-      public Fuel(Container inventory, int index, int xPosition, int yPosition) {
-                  ^
-  symbol:   class Container
-  location: class ContainerAlloySmeltery.Fuel
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotAlloyOutput.java:7: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotAlloyOutput.java:16: error: cannot find symbol
-   public SlotAlloyOutput(Player player, Container inventory, int slotIndex, int xPosition, int yPosition) {
-                                         ^
-  symbol:   class Container
-  location: class SlotAlloyOutput
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:10: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:20: error: cannot find symbol
-   public Container craftResult = new InventoryCraftResult();
-          ^
-  symbol:   class Container
-  location: class ContainerBulletPress
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:34: error: cannot find symbol
-   public void onCraftMatrixChanged(Container inventory) {
-                                    ^
-  symbol:   class Container
-  location: class ContainerBulletPress
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerItem.java:83: error: cannot find symbol
    public static boolean isInstance(Container container, int slot) {
                                     ^
@@ -965,60 +802,15 @@ import net.minecraft.world.inventory.Container;
   location: class ContainerItem<T>
   where T is a type-variable:
     T extends InventoryItem<T> declared in class ContainerItem
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:19: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:26: error: cannot find symbol
 public class ContainerSuitIterator extends ContainerBasic implements TileEntityContainer.ITileContainerListener, IInvBasic {
                                                                                                                  ^
   symbol: class IInvBasic
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:27: error: cannot find symbol
-   public Container input = new SimpleContainer("Iterate", true, 4);
-          ^
-  symbol:   class Container
-  location: class ContainerSuitIterator
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:64: error: cannot find symbol
-   public void onCraftMatrixChanged(Container inventory) {
-                                    ^
-  symbol:   class Container
-  location: class ContainerSuitIterator
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:82: error: cannot find symbol
    public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                 ^
   symbol:   class CraftingContainerListener
   location: class ContainerSuitIterator
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotArmor.java:6: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotArmor.java:16: error: cannot find symbol
-   public SlotArmor(Container inventory, int armorIndex, int index, int x, int y, Player player) {
-                    ^
-  symbol:   class Container
-  location: class SlotArmor
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:6: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:15: error: cannot find symbol
-   private final Container craftMatrix;
-                 ^
-  symbol:   class Container
-  location: class SlotBulletPress
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:18: error: cannot find symbol
-   public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
-                                                                     ^
-  symbol:   class Container
-  location: class SlotBulletPress
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:18: error: cannot find symbol
-   public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
-                                                                                       ^
-  symbol:   class Container
-  location: class SlotBulletPress
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/StatStringFormatAllSuits.java:19: error: cannot find symbol
 public enum StatStringFormatAllSuits implements IStatStringFormat {
                                                 ^
@@ -1087,11 +879,6 @@ import net.minecraftforge.event.TickEvent.WorldTickEvent;
                                          ^
   symbol:   class WorldTickEvent
   location: class TickEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:65: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:92: error: cannot find symbol
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
                                              ^
@@ -1644,11 +1431,6 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureType.java:5: error: package net.minecraftforge.common.config does not exist
 import net.minecraftforge.common.config.Configuration;
                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/Structure.java:8: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureType.java:27: error: cannot find symbol
    public void init(Configuration config) {
                     ^
@@ -1944,11 +1726,6 @@ import net.minecraftforge.registries.RecipeSorter.Category;
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/potion/PotionHelperSH.java:3: error: package codechicken.nei.recipe does not exist
 import codechicken.nei.recipe.BrewingRecipeHandler;
                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:29: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:13: error: cannot find symbol
 public class BlockMoonshroom extends BlockBush implements IGrowable {
                                      ^
@@ -1985,29 +1762,9 @@ public class BlockDwarfStar extends BlockRotatedPillar {
 public class BlockFrostedIce extends BlockIce {
                                      ^
   symbol: class BlockIce
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockAlloySmeltery.java:16: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockSuitFabricator.java:18: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/ModBlocks.java:27: error: package net.minecraftforge.fml.registry does not exist
 import net.minecraftforge.fml.registry.GameRegistry;
                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroTracker.java:10: error: cannot find symbol
-import net.minecraft.world.inventory.Container;
-                                    ^
-  symbol:   class Container
-  location: package net.minecraft.world.inventory
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroTracker.java:46: error: cannot find symbol
-   public static Hero getPartialHero(Container inventory) {
-                                     ^
-  symbol:   class Container
-  location: class HeroTracker
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
    public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
                                            ^
@@ -6616,21 +6373,6 @@ public class FTMapData extends WorldSavedData {
     (actual and formal argument lists differ in length)
   where T is a type-variable:
     T extends BlockEntity declared in method <T>getBlockEntity(BlockPos,BlockEntityType<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:212: error: cannot find symbol
-      if (tile instanceof Container) {
-                          ^
-  symbol:   class Container
-  location: class FiskServerUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:213: error: cannot find symbol
-         Container inventory = (Container)tile;
-         ^
-  symbol:   class Container
-  location: class FiskServerUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:213: error: cannot find symbol
-         Container inventory = (Container)tile;
-                                ^
-  symbol:   class Container
-  location: class FiskServerUtils
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:222: error: cannot find symbol
                while (stack.stackSize > 0) {
                            ^
@@ -8443,12 +8185,6 @@ public class FTMapData extends WorldSavedData {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:142: error: incompatible types: Object cannot be converted to ModelRenderer
          this.renderPart(this.bipedRightArm, scale, anim);
                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:171: error: bad operand type Object for unary operator '!'
-      if (anchor.showModel && !anchor.isHidden) {
-                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:182: error: bad operand type Object for unary operator '!'
-         if (r.showModel && !r.isHidden) {
-                            ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:197: error: incompatible types: Object cannot be converted to float
             GL11.glTranslatef(anchor.offsetX, anchor.offsetY, anchor.offsetZ);
                                     ^
@@ -8590,9 +8326,6 @@ public class FTMapData extends WorldSavedData {
                                                                                                                        ^
   symbol:   variable delegate
   location: class Item
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/CubeOffset.java:38: error: bad operand type Object for unary operator '!'
-      if (!r.isHidden && r.showModel) {
-          ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/ModelHolder.java:129: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
       this.value = JsonModel.read(manager, new ResourceLocation(this.key));
                                            ^
@@ -8669,19 +8402,17 @@ public class FTMapData extends WorldSavedData {
                        ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:120: error: cannot find symbol
       if (FMLLaunchHandler.side().isClient()) {
-          ^
-  symbol:   variable FMLLaunchHandler
-  location: class SHLoadingPlugin
+                                 ^
+  symbol:   method isClient()
+  location: class Side
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:143: error: cannot find symbol
       Launch.classLoader.addClassLoaderExclusion("jdk.nashorn.");
                         ^
   symbol:   method addClassLoaderExclusion(String)
   location: variable classLoader of type ClassLoader
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:99: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:99: error: incomparable types: com.fiskmods.heroes.common.network.Side and com.fiskmods.heroes.common.compat.FMLLaunchHandler.Side
       return this.sideOnly != null && this.sideOnly != FMLLaunchHandler.side();
-                                                       ^
-  symbol:   variable FMLLaunchHandler
-  location: class SHClassVisitor
+                                                    ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:71: error: level has private access in Entity
       List<Entity> list = owner.level.selectEntitiesWithinAABB(clazz, aabb, selector);
                                ^
@@ -10444,16 +10175,6 @@ public class MessageHookEntity extends AbstractMessage<MessageHookEntity> {
                                                                                                         ^
   symbol:   variable dimension
   location: class Entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/quiver/Quiver.java:30: error: cannot find symbol
-      for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-                                         ^
-  symbol:   method getContainerSize()
-  location: variable inventory of type InventoryQuiver
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/quiver/Quiver.java:31: error: cannot find symbol
-         ItemStack arrow = inventory.getItem(slot);
-                                    ^
-  symbol:   method getItem(int)
-  location: variable inventory of type InventoryQuiver
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/quiver/Quiver.java:33: error: cannot find symbol
             this.map.put(slot, Pair.of(ItemTrickArrow.getType(arrow), (arrow.stackSize - 1) / 21 + 1));
                                                                             ^
@@ -13570,6 +13291,253 @@ public class EntitySlimeArrow extends EntityTrickArrow {
             this.arrowShake = 7;
                 ^
   symbol: variable arrowShake
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:90: error: level has private access in Entity
+               this.level
+                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:91: error: cannot find symbol
+                  .spawnParticle(
+                  ^
+  symbol:   method spawnParticle(String,double,double,double,double,double,double)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:104: error: incompatible types: String cannot be converted to SoundEvent
+      this.playSound("mob.slime.small", 1.0F, 1.0F);
+                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:13: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+public class EntityTorchArrow extends EntityTrickArrow {
+       ^
+  return type String is not compatible with Component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:37: error: cannot find symbol
+      if (this.dimension != ModDimensions.MOON_ID) {
+              ^
+  symbol: variable dimension
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:40: error: level has private access in Entity
+            this.level
+                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:41: error: cannot find symbol
+               .spawnParticle(
+               ^
+  symbol:   method spawnParticle(String,double,double,double,double,double,double)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:51: error: level has private access in Entity
+            this.level
+                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:52: error: cannot find symbol
+               .spawnParticle(
+               ^
+  symbol:   method spawnParticle(String,double,double,double,double,double,double)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:73: error: cannot find symbol
+         ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
+                                            ^
+  symbol:   method getOrientation(Direction)
+  location: class ForgeDirection
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:74: error: cannot find symbol
+         boolean moon = this.dimension == ModDimensions.MOON_ID;
+                            ^
+  symbol: variable dimension
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: level has private access in Entity
+         if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: method getBlockState in class Level cannot be applied to given types;
+         if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                                ^
+  required: BlockPos
+  found:    int,int,int
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: cannot find symbol
+         if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                                                                 ^
+  symbol:   variable pumpkin
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:83: error: level has private access in Entity
+         } else if (!this.level.isEmptyBlock(x, y, z)) {
+                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:83: error: method isEmptyBlock in interface LevelReader cannot be applied to given types;
+         } else if (!this.level.isEmptyBlock(x, y, z)) {
+                               ^
+  required: BlockPos
+  found:    int,int,int
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:84: error: level has private access in Entity
+            Block block = this.level.getBlockState(x, y, z);
+                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:84: error: method getBlockState in class Level cannot be applied to given types;
+            Block block = this.level.getBlockState(x, y, z);
+                                    ^
+  required: BlockPos
+  found:    int,int,int
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: cannot find symbol
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                ^
+  symbol:   variable snow_layer
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: level has private access in Entity
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: cannot find symbol
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                          ^
+  symbol:   method getBlockMetadata(int,int,int)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: level has private access in Entity
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                                                                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: no suitable method found for canBeReplaced(Level,int,int,int)
+            if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                                                                         ^
+    method BlockBehaviour.canBeReplaced(BlockState,BlockPlaceContext) is not applicable
+      (actual and formal argument lists differ in length)
+    method BlockBehaviour.canBeReplaced(BlockState,Fluid) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:89: error: level has private access in Entity
+               block = this.level.getBlockState(x, y, z);
+                           ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:89: error: method getBlockState in class Level cannot be applied to given types;
+               block = this.level.getBlockState(x, y, z);
+                                 ^
+  required: BlockPos
+  found:    int,int,int
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:90: error: level has private access in Entity
+               flag = this.level.isEmptyBlock(x, y, z)
+                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:90: error: method isEmptyBlock in interface LevelReader cannot be applied to given types;
+               flag = this.level.isEmptyBlock(x, y, z)
+                                ^
+  required: BlockPos
+  found:    int,int,int
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: cannot find symbol
+                  || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                    ^
+  symbol:   variable snow_layer
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: level has private access in Entity
+                  || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                                        ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: cannot find symbol
+                  || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                                              ^
+  symbol:   method getBlockMetadata(int,int,int)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:92: error: level has private access in Entity
+                  || block.canBeReplaced(this.level, x, y, z);
+                                             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:92: error: no suitable method found for canBeReplaced(Level,int,int,int)
+                  || block.canBeReplaced(this.level, x, y, z);
+                          ^
+    method BlockBehaviour.canBeReplaced(BlockState,BlockPlaceContext) is not applicable
+      (actual and formal argument lists differ in length)
+    method BlockBehaviour.canBeReplaced(BlockState,Fluid) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:98: error: incompatible types: Direction cannot be converted to int
+         if (flag && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
+                                                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:99: error: level has private access in Entity
+            if (!this.level.isClientSide) {
+                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:100: error: cannot find symbol
+               Block block = moon ? ModBlocks.torchUnlit : Blocks.torch;
+                                                                 ^
+  symbol:   variable torch
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:103: error: cannot find symbol
+                  block = Blocks.lit_pumpkin;
+                                ^
+  symbol:   variable lit_pumpkin
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:104: error: level has private access in Entity
+                  metadata = this.level.getBlockMetadata(x, y, z);
+                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:104: error: cannot find symbol
+                  metadata = this.level.getBlockMetadata(x, y, z);
+                                       ^
+  symbol:   method getBlockMetadata(int,int,int)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:113: error: cannot find symbol
+                     (block.stepSound.getVolume() + 1.0F) / 2.0F,
+                           ^
+  symbol:   variable stepSound
+  location: variable block of type Block
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:114: error: cannot find symbol
+                     block.stepSound.getFrequency() * 0.8F
+                          ^
+  symbol:   variable stepSound
+  location: variable block of type Block
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:107: error: level has private access in Entity
+               this.level
+                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:112: error: cannot find symbol
+                     block.stepSound.getPlaceSound(),
+                          ^
+  symbol:   variable stepSound
+  location: variable block of type Block
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:116: error: level has private access in Entity
+               this.level.setBlock(x, y, z, block, metadata, 3);
+                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:116: error: no suitable method found for setBlock(int,int,int,Block,int,int)
+               this.level.setBlock(x, y, z, block, metadata, 3);
+                         ^
+    method Level.setBlock(BlockPos,BlockState,int) is not applicable
+      (actual and formal argument lists differ in length)
+    method Level.setBlock(BlockPos,BlockState,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGlitchArrow.java:8: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+public class EntityGlitchArrow extends EntityTrickArrow implements INonSolid {
+       ^
+  return type String is not compatible with Component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGlitchArrow.java:28: error: cannot find symbol
+      this.noClip = true;
+          ^
+  symbol: variable noClip
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:22: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+public class EntityGrappleArrow extends EntityTrickArrow {
+       ^
+  return type String is not compatible with Component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:44: error: cannot find symbol
+      this.ignoreFrustumCheck = true;
+          ^
+  symbol: variable ignoreFrustumCheck
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:45: error: cannot find symbol
+      this.renderDistanceWeight = 20.0;
+          ^
+  symbol: variable renderDistanceWeight
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:50: error: cannot find symbol
+         if (heldItem == null || heldItem.getItem() != ModItems.compoundBow || player.swingProgress > 0.0F) {
+                                                                                     ^
+  symbol:   variable swingProgress
+  location: variable player of type Player
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:52: error: level has private access in Entity
+            player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:52: error: incompatible types: String cannot be converted to BlockPos
+            player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+                                                                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:57: error: cannot find symbol
+            Vec3 v = Vec3.create(
+                         ^
+  symbol:   method create(double,double,double)
+  location: class Vec3
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:63: error: cannot find symbol
+            v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
+                                                 ^
+  symbol: method getDistanceToEntity(Player)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:64: error: cannot find symbol
+            e.motionX = e.getDeltaMovement().x * d + v.x;
+             ^
+  symbol:   variable motionX
+  location: variable e of type Entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:65: error: cannot find symbol
+            e.motionY = e.getDeltaMovement().y * d + v.y;
+             ^
+  symbol:   variable motionY
+  location: variable e of type Entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:66: error: cannot find symbol
+            e.motionZ = e.getDeltaMovement().z * d + v.z;
+             ^
+  symbol:   variable motionZ
+  location: variable e of type Entity
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:42: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
          return READER.read(manager, new ResourceLocation(key));
                                      ^
@@ -13762,7 +13730,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798080546811.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798082549714.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -13771,7 +13739,10 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava'.
 > Compilation failed; see the compiler output below.
-  Note: Recompile with -Xlint:deprecation for details./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:536: error: incomparable types: BlockState and Material
+  Note: Recompile with -Xlint:deprecation for details./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:99: error: incomparable types: com.fiskmods.heroes.common.network.Side and com.fiskmods.heroes.common.compat.FMLLaunchHandler.Side
+        return this.sideOnly != null && this.sideOnly != FMLLaunchHandler.side();
+                                                      ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:536: error: incomparable types: BlockState and Material
               if (entity.distanceWalkedOnStepModified > nextStepDistance && block.defaultBlockState() != Material.air) {
                                                                                                       ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:148: error: incomparable types: BlockState and Material
@@ -14110,52 +14081,28 @@ Execution failed for task ':compileJava'.
       constructor AttributeModifier.AttributeModifier(UUID,String,double,Operation) is not applicable
         (argument mismatch; int cannot be converted to Operation)
       constructor AttributeModifier.AttributeModifier(UUID,Supplier<String>,double,Operation) is not applicable
-        (argument mismatch; String cannot be converted to Supplier<String>)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:17: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:96: error: cannot find symbol
-     public static float getInventoryFullness(Container inventory) {
-                                              ^
-    symbol:   class Container
-    location: class FiskServerUtils
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:60: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:85: error: cannot find symbol
-     public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
-                                            ^
-    symbol:   class Container
-    location: class SHHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:48: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.FMLLaunchHandler;
-                                          ^
-    symbol:   class FMLLaunchHandler
-    location: package com.fiskmods.heroes.common.compat
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassTransformer.java:8: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.IClassTransformer;
-                                          ^
-    symbol:   class IClassTransformer
-    location: package com.fiskmods.heroes.common.compat
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:3: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.FMLLaunchHandler;
-                                          ^
-    symbol:   class FMLLaunchHandler
-    location: package com.fiskmods.heroes.common.compat
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:37: error: cannot find symbol
-  import net.minecraft.world.level.block.BlockBasePressurePlate;
-                                        ^
-    symbol:   class BlockBasePressurePlate
-    location: package net.minecraft.world.level.block
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:58: error: cannot find symbol
-  import net.minecraft.server.players.PlayerManager;
-                                     ^
-    symbol:   class PlayerManager
-    location: package net.minecraft.server.players
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:88: error: cannot find symbol
+        (argument mismatch; String cannot be converted to Supplier<String>)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: no suitable method found for canBeReplaced(Level,int,int,int)
+              if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                                                                           ^
+      method BlockBehaviour.canBeReplaced(BlockState,BlockPlaceContext) is not applicable
+        (actual and formal argument lists differ in length)
+      method BlockBehaviour.canBeReplaced(BlockState,Fluid) is not applicable
+        (actual and formal argument lists differ in length)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:92: error: no suitable method found for canBeReplaced(Level,int,int,int)
+                    || block.canBeReplaced(this.level, x, y, z);
+                            ^
+      method BlockBehaviour.canBeReplaced(BlockState,BlockPlaceContext) is not applicable
+        (actual and formal argument lists differ in length)
+      method BlockBehaviour.canBeReplaced(BlockState,Fluid) is not applicable
+        (actual and formal argument lists differ in length)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:116: error: no suitable method found for setBlock(int,int,int,Block,int,int)
+                 this.level.setBlock(x, y, z, block, metadata, 3);
+                           ^
+      method Level.setBlock(BlockPos,BlockState,int) is not applicable
+        (actual and formal argument lists differ in length)
+      method Level.setBlock(BlockPos,BlockState,int,int) is not applicable
+        (actual and formal argument lists differ in length)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:88: error: cannot find symbol
      public static void unpressPressurePlate(BlockBasePressurePlate block, Level world, int x, int y, int z) {
                                              ^
     symbol:   class BlockBasePressurePlate
@@ -14425,16 +14372,6 @@ Execution failed for task ':compileJava'.
     location: class RecipeHandlerBulletComponent<T>.ComponentPair
     where T is a type-variable:
       T extends BulletComponent<T> declared in class RecipeHandlerBulletComponent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/bullet/Bullet.java:14: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/bullet/Bullet.java:113: error: cannot find symbol
-     public static Bullet fromCrafting(Container inventory) {
-                                       ^
-    symbol:   class Container
-    location: class Bullet
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerAlloySmeltery.java:92: error: cannot find symbol
      private class AlloyPair extends CachedRecipe {
                                      ^
@@ -14565,11 +14502,6 @@ Execution failed for task ':compileJava'.
                                                ^
     symbol:   class EnderTeleportEvent
     location: package net.minecraftforge.event.entity.living
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:7: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:165: error: cannot find symbol
      public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
                               ^
@@ -14625,31 +14557,11 @@ Execution failed for task ':compileJava'.
             ^
     symbol:   class IEntityLivingData
     location: class EntityCreetle
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:6: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitFabricator.java:44: error: cannot find symbol
      public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                   ^
     symbol:   class CraftingContainerListener
     location: class ContainerSuitFabricator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:16: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:26: error: cannot find symbol
-     public Container input = new SimpleContainer("Augment", true, 2);
-            ^
-    symbol:   class Container
-    location: class ContainerSuitAugmentor
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:53: error: cannot find symbol
-     public void onCraftMatrixChanged(Container inventory) {
-                                      ^
-    symbol:   class Container
-    location: class ContainerSuitAugmentor
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitAugmentor.java:70: error: cannot find symbol
      public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                   ^
@@ -14660,78 +14572,11 @@ Execution failed for task ':compileJava'.
                                        ^
     symbol:   class IInvBasic
     location: class ContainerSuitAugmentor
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSuitCore.java:6: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSuitCore.java:13: error: cannot find symbol
-     public SlotSuitCore(Container inventory, int index, int x, int y) {
-                         ^
-    symbol:   class Container
-    location: class SlotSuitCore
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:12: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:48: error: cannot find symbol
-     public Container createContainer(Inventory inventory) {
-            ^
-    symbol:   class Container
-    location: class InventoryItem<T>
-    where T is a type-variable:
-      T extends InventoryItem<T> declared in class InventoryItem
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSpecial.java:4: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotSpecial.java:11: error: cannot find symbol
-     public SlotSpecial(Container inventory, int index, int x, int y, Predicate<ItemStack> predicate) {
-                        ^
-    symbol:   class Container
-    location: class SlotSpecial
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:10: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:31: error: cannot find symbol
      public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                   ^
     symbol:   class CraftingContainerListener
     location: class ContainerAlloySmeltery
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerAlloySmeltery.java:112: error: cannot find symbol
-        public Fuel(Container inventory, int index, int xPosition, int yPosition) {
-                    ^
-    symbol:   class Container
-    location: class ContainerAlloySmeltery.Fuel
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotAlloyOutput.java:7: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotAlloyOutput.java:16: error: cannot find symbol
-     public SlotAlloyOutput(Player player, Container inventory, int slotIndex, int xPosition, int yPosition) {
-                                           ^
-    symbol:   class Container
-    location: class SlotAlloyOutput
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:10: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:20: error: cannot find symbol
-     public Container craftResult = new InventoryCraftResult();
-            ^
-    symbol:   class Container
-    location: class ContainerBulletPress
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBulletPress.java:34: error: cannot find symbol
-     public void onCraftMatrixChanged(Container inventory) {
-                                      ^
-    symbol:   class Container
-    location: class ContainerBulletPress
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerItem.java:83: error: cannot find symbol
      public static boolean isInstance(Container container, int slot) {
                                       ^
@@ -14739,56 +14584,11 @@ Execution failed for task ':compileJava'.
     location: class ContainerItem<T>
     where T is a type-variable:
       T extends InventoryItem<T> declared in class ContainerItem
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:19: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:27: error: cannot find symbol
-     public Container input = new SimpleContainer("Iterate", true, 4);
-            ^
-    symbol:   class Container
-    location: class ContainerSuitIterator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:64: error: cannot find symbol
-     public void onCraftMatrixChanged(Container inventory) {
-                                      ^
-    symbol:   class Container
-    location: class ContainerSuitIterator
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:82: error: cannot find symbol
      public void onCraftGuiOpened(CraftingContainerListener icrafting) {
                                   ^
     symbol:   class CraftingContainerListener
     location: class ContainerSuitIterator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotArmor.java:6: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotArmor.java:16: error: cannot find symbol
-     public SlotArmor(Container inventory, int armorIndex, int index, int x, int y, Player player) {
-                      ^
-    symbol:   class Container
-    location: class SlotArmor
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:6: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:15: error: cannot find symbol
-     private final Container craftMatrix;
-                   ^
-    symbol:   class Container
-    location: class SlotBulletPress
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:18: error: cannot find symbol
-     public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
-                                                                       ^
-    symbol:   class Container
-    location: class SlotBulletPress
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/SlotBulletPress.java:18: error: cannot find symbol
-     public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
-                                                                                         ^
-    symbol:   class Container
-    location: class SlotBulletPress
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/SHAchievements.java:13: error: cannot find symbol
   import net.minecraftforge.common.AchievementPage;
                                   ^
@@ -14834,11 +14634,6 @@ Execution failed for task ':compileJava'.
                                            ^
     symbol:   class WorldTickEvent
     location: class TickEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:65: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:92: error: cannot find symbol
   import net.minecraftforge.event.entity.living.EnderTeleportEvent;
                                                ^
@@ -15219,11 +15014,6 @@ Execution failed for task ':compileJava'.
                         ^
     symbol:   class LivingUpdateEvent
     location: class DataEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/Structure.java:8: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureType.java:27: error: cannot find symbol
      public void init(Configuration config) {
                       ^
@@ -15404,11 +15194,6 @@ Execution failed for task ':compileJava'.
                                                                 ^
     symbol:   class Category
     location: class SHRecipes
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:29: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:8: error: cannot find symbol
   import net.minecraftforge.common.EnumPlantType;
                                   ^
@@ -15419,26 +15204,6 @@ Execution failed for task ':compileJava'.
             ^
     symbol:   class EnumPlantType
     location: class BlockCropsSH
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockAlloySmeltery.java:16: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockSuitFabricator.java:18: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroTracker.java:10: error: cannot find symbol
-  import net.minecraft.world.inventory.Container;
-                                      ^
-    symbol:   class Container
-    location: package net.minecraft.world.inventory
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroTracker.java:46: error: cannot find symbol
-     public static Hero getPartialHero(Container inventory) {
-                                       ^
-    symbol:   class Container
-    location: class HeroTracker
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
      public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
                                              ^
@@ -16989,21 +16754,6 @@ Execution failed for task ':compileJava'.
                                                 ^
     symbol:   variable height
     location: variable entity of type Entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:212: error: cannot find symbol
-        if (tile instanceof Container) {
-                            ^
-    symbol:   class Container
-    location: class FiskServerUtils
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:213: error: cannot find symbol
-           Container inventory = (Container)tile;
-           ^
-    symbol:   class Container
-    location: class FiskServerUtils
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:213: error: cannot find symbol
-           Container inventory = (Container)tile;
-                                  ^
-    symbol:   class Container
-    location: class FiskServerUtils
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/FiskServerUtils.java:222: error: cannot find symbol
                  while (stack.stackSize > 0) {
                              ^
@@ -17707,16 +17457,6 @@ Execution failed for task ':compileJava'.
                                                                                           ^
     symbol:   variable prevRenderYawOffset
     location: variable living of type LivingEntity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:120: error: cannot find symbol
-        if (FMLLaunchHandler.side().isClient()) {
-            ^
-    symbol:   variable FMLLaunchHandler
-    location: class SHLoadingPlugin
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassVisitor.java:99: error: cannot find symbol
-        return this.sideOnly != null && this.sideOnly != FMLLaunchHandler.side();
-                                                         ^
-    symbol:   variable FMLLaunchHandler
-    location: class SHClassVisitor
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:104: error: cannot find symbol
               entity.velocityChanged = true;
                     ^
@@ -19468,7 +19208,67 @@ Execution failed for task ':compileJava'.
            entityHit.addPotionEffect(new MobEffectInstance(MobEffect.moveSlowdown.id, 60, 0));
                                                                     ^
     symbol:   variable moveSlowdown
-    location: class MobEffectNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
+    location: class MobEffect
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: cannot find symbol
+           if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                                                                   ^
+    symbol:   variable pumpkin
+    location: class Blocks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: cannot find symbol
+              if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                  ^
+    symbol:   variable snow_layer
+    location: class Blocks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: cannot find symbol
+                    || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                      ^
+    symbol:   variable snow_layer
+    location: class Blocks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:100: error: cannot find symbol
+                 Block block = moon ? ModBlocks.torchUnlit : Blocks.torch;
+                                                                   ^
+    symbol:   variable torch
+    location: class Blocks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:103: error: cannot find symbol
+                    block = Blocks.lit_pumpkin;
+                                  ^
+    symbol:   variable lit_pumpkin
+    location: class Blocks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:113: error: cannot find symbol
+                       (block.stepSound.getVolume() + 1.0F) / 2.0F,
+                             ^
+    symbol:   variable stepSound
+    location: variable block of type Block
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:114: error: cannot find symbol
+                       block.stepSound.getFrequency() * 0.8F
+                            ^
+    symbol:   variable stepSound
+    location: variable block of type Block
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:112: error: cannot find symbol
+                       block.stepSound.getPlaceSound(),
+                            ^
+    symbol:   variable stepSound
+    location: variable block of type Block
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:50: error: cannot find symbol
+           if (heldItem == null || heldItem.getItem() != ModItems.compoundBow || player.swingProgress > 0.0F) {
+                                                                                       ^
+    symbol:   variable swingProgress
+    location: variable player of type Player
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:64: error: cannot find symbol
+              e.motionX = e.getDeltaMovement().x * d + v.x;
+               ^
+    symbol:   variable motionX
+    location: variable e of type Entity
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:65: error: cannot find symbol
+              e.motionY = e.getDeltaMovement().y * d + v.y;
+               ^
+    symbol:   variable motionY
+    location: variable e of type Entity
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:66: error: cannot find symbol
+              e.motionZ = e.getDeltaMovement().z * d + v.z;
+               ^
+    symbol:   variable motionZ
+    location: variable e of type EntityNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
         List<Entity> list = world.getEntities(null, aabb, null);
                                  ^
     both method getEntities(Entity,AABB,Predicate<? super Entity>) in Level and method <T>getEntities(EntityTypeTest<Entity,T>,AABB,Predicate<? super T>) in Level match
@@ -19502,6 +19302,18 @@ Execution failed for task ':compileJava'.
     return type String is not compatible with Component
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:15: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
   public class EntitySlimeArrow extends EntityTrickArrow {
+         ^
+    return type String is not compatible with Component
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:13: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+  public class EntityTorchArrow extends EntityTrickArrow {
+         ^
+    return type String is not compatible with Component
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGlitchArrow.java:8: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+  public class EntityGlitchArrow extends EntityTrickArrow implements INonSolid {
+         ^
+    return type String is not compatible with Component
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:22: error: getName() in EntityTrickArrow cannot implement getName() in Nameable
+  public class EntityGrappleArrow extends EntityTrickArrow {
          ^
     return type String is not compatible with Component/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:83: error: level has private access in Entity
         if (entity instanceof Player && entity.level.isClientSide && !FiskHeroes.proxy.isClientPlayer(entity)) {
@@ -20384,7 +20196,58 @@ Execution failed for task ':compileJava'.
                                            ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:79: error: level has private access in Entity
               && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
-                     ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
+                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:90: error: level has private access in Entity
+                 this.level
+                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:40: error: level has private access in Entity
+              this.level
+                  ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:51: error: level has private access in Entity
+              this.level
+                  ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: level has private access in Entity
+           if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                            ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:83: error: level has private access in Entity
+           } else if (!this.level.isEmptyBlock(x, y, z)) {
+                           ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:84: error: level has private access in Entity
+              Block block = this.level.getBlockState(x, y, z);
+                                ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: level has private access in Entity
+              if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                      ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: level has private access in Entity
+              if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                                                                                              ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:89: error: level has private access in Entity
+                 block = this.level.getBlockState(x, y, z);
+                             ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:90: error: level has private access in Entity
+                 flag = this.level.isEmptyBlock(x, y, z)
+                            ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: level has private access in Entity
+                    || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                                          ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:92: error: level has private access in Entity
+                    || block.canBeReplaced(this.level, x, y, z);
+                                               ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:99: error: level has private access in Entity
+              if (!this.level.isClientSide) {
+                       ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:104: error: level has private access in Entity
+                    metadata = this.level.getBlockMetadata(x, y, z);
+                                   ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:107: error: level has private access in Entity
+                 this.level
+                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:116: error: level has private access in Entity
+                 this.level.setBlock(x, y, z, block, metadata, 3);
+                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:52: error: level has private access in Entity
+              player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+                    ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
      DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),
                      ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:18: error: ArmorAttribute is abstract; cannot be instantiated
@@ -20460,11 +20323,7 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:700: error: discard() in EntityTentacle cannot override discard() in Entity
      public void discard() {
                  ^
-    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/transformers/SHClassTransformer.java:16: error: cannot find symbol
-  public abstract class SHClassTransformer implements IClassTransformer, Opcodes {
-                                                      ^
-    symbol: class IClassTransformer
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:25: error: cannot find symbol
+    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:25: error: cannot find symbol
   public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnData {
                                                           ^
     symbol: class IEntityAdditionalSpawnData
@@ -20540,10 +20399,6 @@ Execution failed for task ':compileJava'.
      IEntityAdditionalSpawnData,
      ^
     symbol: class IEntityAdditionalSpawnData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:12: error: cannot find symbol
-  public abstract class TileEntityContainer extends TileEntitySH implements Container {
-                                                                            ^
-    symbol: class Container
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:55: error: cannot find symbol
      IRangedAttackMob,
      ^
@@ -20576,14 +20431,6 @@ Execution failed for task ':compileJava'.
   public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEntity, IEntityAdditionalSpawnData, INonBreathing {
                                                                                       ^
     symbol: class IEntityAdditionalSpawnData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:12: error: cannot find symbol
-  public class ContainerBasic<T extends BlockEntity> extends Container {
-                                                             ^
-    symbol: class Container
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:19: error: cannot find symbol
-  public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
-                                                                             ^
-    symbol: class Container
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerSuitIterator.java:26: error: cannot find symbol
   public class ContainerSuitIterator extends ContainerBasic implements TileEntityContainer.ITileContainerListener, IInvBasic {
                                                                                                                    ^
@@ -21483,7 +21330,27 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:84: error: cannot find symbol
               this.arrowShake = 7;
                   ^
-    symbol: variable arrowShake/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityProjectileNew.java:24: error: interface expected here
+    symbol: variable arrowShake
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:37: error: cannot find symbol
+        if (this.dimension != ModDimensions.MOON_ID) {
+                ^
+    symbol: variable dimension
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:74: error: cannot find symbol
+           boolean moon = this.dimension == ModDimensions.MOON_ID;
+                              ^
+    symbol: variable dimension
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGlitchArrow.java:28: error: cannot find symbol
+        this.noClip = true;
+            ^
+    symbol: variable noClip
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:44: error: cannot find symbol
+        this.ignoreFrustumCheck = true;
+            ^
+    symbol: variable ignoreFrustumCheck
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:45: error: cannot find symbol
+        this.renderDistanceWeight = 20.0;
+            ^
+    symbol: variable renderDistanceWeight/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityProjectileNew.java:24: error: interface expected here
   public class EntityProjectileNew extends Entity implements Projectile, IEntityAdditionalSpawnData {
                                                              ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: interface expected here
@@ -22697,7 +22564,16 @@ Execution failed for task ':compileJava'.
                                                                                                                                     ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:68: error: incompatible types: possible lossy conversion from double to float
            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
-                                                                                                                         ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                                                                                                                         ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:104: error: incompatible types: String cannot be converted to SoundEvent
+        this.playSound("mob.slime.small", 1.0F, 1.0F);
+                       ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:98: error: incompatible types: Direction cannot be converted to int
+           if (flag && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
+                                                                                    ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:52: error: incompatible types: String cannot be converted to BlockPos
+              player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
+                                                                                              ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
         this.registryName = this.isDefault() ? hero.getRegistryName() : new ResourceLocation(s + "_" + key);
                                                                         ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:165: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
@@ -23623,7 +23499,13 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerPizzaOven.java:115: error: cannot find symbol
         this.drawProgressBar(127, 36, 166, 0, 14, 14, 48, 7);
             ^
-    symbol: method drawProgressBar(int,int,int,int,int,int,int,int)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:94: error: unexpected type
+    symbol: method drawProgressBar(int,int,int,int,int,int,int,int)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:63: error: cannot find symbol
+              v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
+                                                   ^
+    symbol: method getDistanceToEntity(Player)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/container/ContainerBasic.java:12: error: no interface expected here
+  public class ContainerBasic<T extends BlockEntity> extends Container {
+                                                             ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:94: error: unexpected type
         this.getY() -= 0.1;
                  ^
     required: variable
@@ -24121,6 +24003,36 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:79: error: method isEmptyBlock in interface LevelReader cannot be applied to given types;
               && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
                            ^
+    required: BlockPos
+    found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: method getBlockState in class Level cannot be applied to given types;
+           if (!moon && this.level.getBlockState(x, y, z) == Blocks.pumpkin) {
+                                  ^
+    required: BlockPos
+    found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:83: error: method isEmptyBlock in interface LevelReader cannot be applied to given types;
+           } else if (!this.level.isEmptyBlock(x, y, z)) {
+                                 ^
+    required: BlockPos
+    found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:84: error: method getBlockState in class Level cannot be applied to given types;
+              Block block = this.level.getBlockState(x, y, z);
+                                      ^
+    required: BlockPos
+    found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:89: error: method getBlockState in class Level cannot be applied to given types;
+                 block = this.level.getBlockState(x, y, z);
+                                   ^
+    required: BlockPos
+    found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:90: error: method isEmptyBlock in interface LevelReader cannot be applied to given types;
+                 flag = this.level.isEmptyBlock(x, y, z)
+                                  ^
     required: BlockPos
     found:    int,int,int
     reason: actual and formal argument lists differ in length/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:221: error: bad operand types for binary operator '!='
@@ -26156,6 +26068,11 @@ Execution failed for task ':compileJava'.
                ^
     symbol:   method bindTexture(ResourceLocation)
     location: variable manager of type TextureManager
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:120: error: cannot find symbol
+        if (FMLLaunchHandler.side().isClient()) {
+                                   ^
+    symbol:   method isClient()
+    location: class Side
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/SHLoadingPlugin.java:143: error: cannot find symbol
         Launch.classLoader.addClassLoaderExclusion("jdk.nashorn.");
                           ^
@@ -26731,16 +26648,6 @@ Execution failed for task ':compileJava'.
                                   ^
     symbol:   method create(float,float,float)
     location: class Vec3
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/quiver/Quiver.java:30: error: cannot find symbol
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-                                           ^
-    symbol:   method getContainerSize()
-    location: variable inventory of type InventoryQuiver
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/quiver/Quiver.java:31: error: cannot find symbol
-           ItemStack arrow = inventory.getItem(slot);
-                                      ^
-    symbol:   method getItem(int)
-    location: variable inventory of type InventoryQuiver
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowType.java:48: error: cannot find symbol
         REGISTRY.define(id, key, value);
                 ^
@@ -27230,13 +27137,47 @@ Execution failed for task ':compileJava'.
            ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
                                               ^
     symbol:   method getOrientation(Direction)
-    location: class ForgeDirection/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:171: error: bad operand type Object for unary operator '!'
-        if (anchor.showModel && !anchor.isHidden) {
-                                ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:182: error: bad operand type Object for unary operator '!'
-           if (r.showModel && !r.isHidden) {
-                              ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
+    location: class ForgeDirection
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntitySlimeArrow.java:91: error: cannot find symbol
+                    .spawnParticle(
+                    ^
+    symbol:   method spawnParticle(String,double,double,double,double,double,double)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:41: error: cannot find symbol
+                 .spawnParticle(
+                 ^
+    symbol:   method spawnParticle(String,double,double,double,double,double,double)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:52: error: cannot find symbol
+                 .spawnParticle(
+                 ^
+    symbol:   method spawnParticle(String,double,double,double,double,double,double)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:73: error: cannot find symbol
+           ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);
+                                              ^
+    symbol:   method getOrientation(Direction)
+    location: class ForgeDirection
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:85: error: cannot find symbol
+              if ((block != Blocks.snow_layer || (this.level.getBlockMetadata(x, y, z) & 7) >= 1) && !block.canBeReplaced(this.level, x, y, z)) {
+                                                            ^
+    symbol:   method getBlockMetadata(int,int,int)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:91: error: cannot find symbol
+                    || block == Blocks.snow_layer && (this.level.getBlockMetadata(x, y, z) & 7) < 1
+                                                                ^
+    symbol:   method getBlockMetadata(int,int,int)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:104: error: cannot find symbol
+                    metadata = this.level.getBlockMetadata(x, y, z);
+                                         ^
+    symbol:   method getBlockMetadata(int,int,int)
+    location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:57: error: cannot find symbol
+              Vec3 v = Vec3.create(
+                           ^
+    symbol:   method create(double,double,double)
+    location: class Vec3/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
@@ -27245,9 +27186,6 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                                                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/CubeOffset.java:38: error: bad operand type Object for unary operator '!'
-        if (!r.isHidden && r.showModel) {
-            ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/hero/effect/js/HeroEffectChest.java:223: error: bad operand type Object for unary operator '-'
                  GL11.glTranslatef(-r.offsetX, -r.offsetY, -r.offsetZ);
                                    ^
@@ -27394,10 +27332,7 @@ Execution failed for task ':compileJava'.
      public static <T extends Enum<?>> T addEnum(Class<T> enumType, String enumName, Object... paramValues) {
                                          ^
     where T is a type-variable:
-      T extends Enum<?> declared in method <T>addEnum(Class<T>,String,Object...)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/ModelRenderer.java:314: error: variable isHidden is already defined in class ModelRenderer
-     public boolean isHidden = false;
-                    ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/GuiButton.java:60: error: variable id is already defined in class GuiButton
+      T extends Enum<?> declared in method <T>addEnum(Class<T>,String,Object...)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/GuiButton.java:60: error: variable id is already defined in class GuiButton
      public int id = 0;
                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/GuiButton.java:63: error: variable width is already defined in class GuiButton
@@ -27499,5 +27434,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 35s
+BUILD FAILED in 22s
 1 actionable task: 1 executed
