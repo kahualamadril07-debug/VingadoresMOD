@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementScoreEvent extends HudElement {

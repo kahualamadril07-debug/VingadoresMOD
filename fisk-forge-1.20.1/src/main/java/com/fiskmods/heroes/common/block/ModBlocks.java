@@ -24,7 +24,7 @@ import com.fiskmods.heroes.common.tileentity.TileEntityPizzaOven;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
 import com.fiskmods.heroes.common.tileentity.TileEntitySuitFabricator;
 import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
-import net.minecraftforge.fml.registry.GameRegistry;
+import com.fiskmods.heroes.common.compat.GameRegistry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import com.fiskmods.heroes.common.compat.Material;

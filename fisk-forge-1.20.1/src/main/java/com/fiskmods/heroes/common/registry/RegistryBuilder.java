@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.registry;
 
-import net.minecraftforge.fml.registry.GameRegistry;
+import com.fiskmods.heroes.common.compat.GameRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.registries.ForgeRegistries;
+import com.fiskmods.heroes.common.compat.ForgeRegistries;
 
 public class RegistryBuilder {
    public static List<Item> exceptions = new ArrayList<>();

@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementEnergyCharge extends HudElement {

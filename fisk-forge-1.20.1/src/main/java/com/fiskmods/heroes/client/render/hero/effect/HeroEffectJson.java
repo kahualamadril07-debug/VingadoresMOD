@@ -13,7 +13,7 @@ import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;

@@ -24,7 +24,7 @@ import com.fiskmods.heroes.client.render.hero.property.PropAccess;
 import com.fiskmods.heroes.common.PrioritizedExecutor;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.List;

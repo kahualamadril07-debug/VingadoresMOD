@@ -21,10 +21,10 @@ import com.fiskmods.heroes.client.hud.HudElementUtilityBelt;
 import com.fiskmods.heroes.client.hud.HudLayout;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.Post;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Post;
 
 public class GuiOverlay extends HudLayout {
    public static HudElementObjective hudObjective;

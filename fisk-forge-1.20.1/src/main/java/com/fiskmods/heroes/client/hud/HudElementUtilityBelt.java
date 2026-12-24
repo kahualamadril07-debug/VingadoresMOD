@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementUtilityBelt extends HudElement {

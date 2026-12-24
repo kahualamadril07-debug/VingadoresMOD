@@ -26,11 +26,11 @@ import net.minecraft.world.scores.Scoreboard;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
-import net.minecraftforge.client.MinecraftForgeClient;
+import com.fiskmods.heroes.client.compat.MinecraftForgeClient;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
-import net.minecraftforge.client.event.RenderPlayerEvent.Post;
-import net.minecraftforge.client.event.RenderPlayerEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Pre;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,7 +57,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
    }
 
    protected void doRenderSuper(EntityDisplayStandBaseClient entity, double x, double y, double z, float f, float partialTicks) {
-      if (!MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.RenderLivingEvent.Pre(entity, this, x, y, z))) {
+      if (!MinecraftForge.EVENT_BUS.post(new com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre(entity, this, x, y, z))) {
          GL11.glPushMatrix();
          GL11.glDisable(2884);
          this.mainModel.swingProgress = this.getSwingProgress(entity, partialTicks);
@@ -143,12 +143,12 @@ public class RenderDisplayMannequin extends RenderPlayer {
          GL11.glEnable(2884);
          GL11.glPopMatrix();
          this.passSpecialRender(entity, x, y, z);
-         MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.RenderLivingEvent.Post(entity, this, x, y, z));
+         MinecraftForge.EVENT_BUS.post(new com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Post(entity, this, x, y, z));
       }
    }
 
    protected void renderEquippedItems(EntityDisplayStandBaseClient entity, float partialTicks) {
-      net.minecraftforge.client.event.RenderPlayerEvent.Specials.Pre event = new net.minecraftforge.client.event.RenderPlayerEvent.Specials.Pre(
+      com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Pre event = new com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Pre(
          entity, this, partialTicks
       );
       if (!MinecraftForge.EVENT_BUS.post(event)) {
@@ -268,7 +268,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             GL11.glPopMatrix();
          }
 
-         MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.RenderPlayerEvent.Specials.Post(entity, this, partialTicks));
+         MinecraftForge.EVENT_BUS.post(new com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Post(entity, this, partialTicks));
       }
    }
 

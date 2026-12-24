@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.world.sfx.SFXBulletImpact;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.level.block.Block;

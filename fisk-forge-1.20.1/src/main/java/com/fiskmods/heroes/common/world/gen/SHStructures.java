@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.world.gen;
 
 import com.fiskmods.heroes.common.world.structure.StructureGenerator;
-import net.minecraftforge.fml.IWorldGenerator;
-import net.minecraftforge.fml.registry.GameRegistry;
+import com.fiskmods.heroes.common.compat.IWorldGenerator;
+import com.fiskmods.heroes.common.compat.GameRegistry;
 import java.util.Random;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.client.compat.WorldType;

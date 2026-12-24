@@ -11,7 +11,7 @@ import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementRoundAnnouncement extends HudElement {

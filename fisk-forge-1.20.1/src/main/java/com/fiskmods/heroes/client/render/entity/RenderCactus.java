@@ -12,8 +12,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RenderLivingEvent.Post;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre;
 import net.minecraftforge.common.MinecraftForge;
 import com.fiskmods.heroes.client.compat.GL11;
 

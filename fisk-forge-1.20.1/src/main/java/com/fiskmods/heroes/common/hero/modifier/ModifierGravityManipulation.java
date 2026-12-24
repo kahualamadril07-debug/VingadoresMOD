@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.function.IntConsumer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

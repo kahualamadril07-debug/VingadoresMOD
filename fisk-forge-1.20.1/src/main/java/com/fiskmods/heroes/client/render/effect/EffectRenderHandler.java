@@ -5,8 +5,8 @@ import com.fiskmods.heroes.common.event.EntityRemovedEvent;
 import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
 import com.google.common.collect.Maps;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.ArrayList;
@@ -22,9 +22,9 @@ import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.level.WorldEvent.Load;
+import com.fiskmods.heroes.common.compat.event.WorldEvent.Load;
 import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)

@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.StructureBoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureComponent;
 import com.fiskmods.heroes.common.compat.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Village;
-import net.minecraftforge.common.ChestGenHooks;
+import com.fiskmods.heroes.common.compat.ChestGenHooks;
 
 public class StructurePizzeria extends Village {
    private boolean hasMadeChest;

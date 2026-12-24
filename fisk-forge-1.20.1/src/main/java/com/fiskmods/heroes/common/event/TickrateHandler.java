@@ -2,9 +2,9 @@ package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterHelper;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.ServerTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ServerTickEvent;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.lang.reflect.Field;

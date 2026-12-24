@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.server.packs.resources.ResourceManager;

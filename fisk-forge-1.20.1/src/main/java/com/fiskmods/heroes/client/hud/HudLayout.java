@@ -3,16 +3,16 @@ package com.fiskmods.heroes.client.hud;
 import com.fiskmods.heroes.client.gui.GuiGameboii;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.InputEvent.KeyInputEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.InputEvent.KeyInputEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Gui;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.Post;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Pre;
 
 public abstract class HudLayout extends Gui {
    protected Minecraft mc = Minecraft.getInstance();

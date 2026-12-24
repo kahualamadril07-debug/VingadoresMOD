@@ -23,7 +23,7 @@ import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Render;
 import com.fiskmods.heroes.client.compat.RenderManager;
@@ -33,8 +33,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraftforge.client.event.RenderLivingEvent.Post;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ClientSuitHandler {
@@ -99,7 +99,7 @@ public enum ClientSuitHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
-   public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
+   public void onRenderLivingSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Pre event) {
       if (DisplayEntity.isInanimate(event.entity)) {
          event.setCanceled(true);
       } else {
@@ -161,7 +161,7 @@ public enum ClientSuitHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-   public void onRenderLivingSpecialsPost(net.minecraftforge.client.event.RenderLivingEvent.Specials.Post event) {
+   public void onRenderLivingSpecialsPost(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Post event) {
       GL11.glPopMatrix();
    }
 

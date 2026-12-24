@@ -20,7 +20,7 @@ import java.util.Random;
 import java.util.Map.Entry;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.Material;
-import net.minecraft.world.item.enchantment.EnchantmentProtection;
+import com.fiskmods.heroes.common.compat.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.LivingEntity;

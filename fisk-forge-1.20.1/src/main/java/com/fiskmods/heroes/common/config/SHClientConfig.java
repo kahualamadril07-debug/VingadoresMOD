@@ -6,8 +6,8 @@ import com.fiskmods.heroes.client.keybinds.SHKeyBinds;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
-import net.minecraftforge.common.config.Configuration;
-import net.minecraftforge.common.config.Property;
+import com.fiskmods.heroes.common.config.Configuration;
+import com.fiskmods.heroes.common.config.Property;
 
 public class SHClientConfig {
    public static int heroRendererTimeout;

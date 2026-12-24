@@ -7,15 +7,15 @@ import net.minecraft.world.entity.monster.Slime;
 @Accessor
 public class JSSlime extends JSEntityLiving {
    public static final JSSlime NULL = new JSSlime.Null();
-   private final EntitySlime entity;
+   private final Slime entity;
 
-   protected JSSlime(EntitySlime entity) {
+   protected JSSlime(Slime entity) {
       super(entity);
       this.entity = entity;
    }
 
    public static JSSlime wrap(Entity entity) {
-      return entity instanceof EntitySlime ? new JSSlime((EntitySlime)entity) : NULL;
+      return entity instanceof Slime ? new JSSlime((Slime)entity) : NULL;
    }
 
    @Override

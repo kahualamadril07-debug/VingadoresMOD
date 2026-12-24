@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 
 public class HudElementExperienceBar extends HudElement {
    public static final ResourceLocation ICONS = new ResourceLocation("fisktag", "textures/gui/tutorial.png");

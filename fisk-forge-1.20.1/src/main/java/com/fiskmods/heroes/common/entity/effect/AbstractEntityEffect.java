@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.entity.effect;
 
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;

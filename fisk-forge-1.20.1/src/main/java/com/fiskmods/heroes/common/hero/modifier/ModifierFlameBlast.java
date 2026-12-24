@@ -11,7 +11,7 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.Griefing;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import net.minecraft.world.entity.LivingEntity;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;

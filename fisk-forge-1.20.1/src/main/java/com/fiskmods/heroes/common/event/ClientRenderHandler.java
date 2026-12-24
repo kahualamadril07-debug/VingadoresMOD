@@ -42,9 +42,9 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.client.compat.FMLClientHandler;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.RenderTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.RenderTickEvent;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -61,12 +61,12 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.FOVUpdateEvent;
-import net.minecraftforge.client.event.RenderBlockOverlayEvent;
-import net.minecraftforge.client.event.EntityViewRenderEvent.FogColors;
-import net.minecraftforge.client.event.RenderBlockOverlayEvent.OverlayType;
-import net.minecraftforge.client.event.RenderPlayerEvent.Post;
-import net.minecraftforge.client.event.RenderPlayerEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.FOVUpdateEvent;
+import com.fiskmods.heroes.client.compat.event.RenderBlockOverlayEvent;
+import com.fiskmods.heroes.client.compat.event.EntityViewRenderEvent.FogColors;
+import com.fiskmods.heroes.client.compat.event.RenderBlockOverlayEvent.OverlayType;
+import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Pre;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ClientRenderHandler {
@@ -298,7 +298,7 @@ public enum ClientRenderHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
-   public void onRenderPlayerSpecialsPre(net.minecraftforge.client.event.RenderPlayerEvent.Specials.Pre event) {
+   public void onRenderPlayerSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Pre event) {
       AbstractClientPlayer player = (AbstractClientPlayer)event.entityPlayer;
       ModelBiped model = event.renderer.modelBipedMain;
       HeroIteration iter = HeroTracker.iter(player);
@@ -420,7 +420,7 @@ public enum ClientRenderHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
-   public void onRenderPlayerSpecialsPost(net.minecraftforge.client.event.RenderPlayerEvent.Specials.Post event) {
+   public void onRenderPlayerSpecialsPost(com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Post event) {
       SHRenderHooks.renderItemIn3rdPerson(event.entityPlayer, event.renderer.modelBipedMain, event.partialRenderTick);
       EquipmentRenderer.render(event.entityPlayer, HeroTracker.iter(event.entity), event.renderer.modelBipedMain, event.partialRenderTick);
    }

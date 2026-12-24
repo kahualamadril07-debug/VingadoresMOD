@@ -23,10 +23,10 @@ import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.TerrainGen;
-import net.minecraftforge.event.level.DecorateBiomeEvent.Post;
-import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
-import net.minecraftforge.event.level.PopulateChunkEvent.Populate.EventType;
+import com.fiskmods.heroes.common.compat.event.TerrainGen;
+import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post;
+import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Pre;
+import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Populate.EventType;
 
 public class ChunkProviderQR implements ChunkSource {
    private Level level;

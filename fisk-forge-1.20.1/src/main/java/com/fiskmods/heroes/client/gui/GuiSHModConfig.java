@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import net.minecraftforge.common.config.ConfigElement;
+import com.fiskmods.heroes.common.config.ConfigElement;
 
 public class GuiSHModConfig extends GuiConfig {
    public GuiSHModConfig(GuiScreen parent) {

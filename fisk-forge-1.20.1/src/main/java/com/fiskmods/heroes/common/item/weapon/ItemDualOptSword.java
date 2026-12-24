@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.common.item.weapon;
 
 import com.fiskmods.heroes.common.item.IBattlegearSheathed;
-import net.minecraftforge.fml.Optional.Interface;
-import net.minecraftforge.fml.Optional.InterfaceList;
+import com.fiskmods.heroes.common.compat.Optional.Interface;
+import com.fiskmods.heroes.common.compat.Optional.InterfaceList;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;

@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.pack.js.hero;
 
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.LivingEntity;

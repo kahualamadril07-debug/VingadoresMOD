@@ -31,7 +31,7 @@ import com.fiskmods.heroes.common.entity.projectile.EntityStickyWeb;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrowingStar;
 import com.fiskmods.heroes.common.entity.projectile.EntityThrownShield;
 import com.fiskmods.heroes.common.entity.projectile.EntityWebRope;
-import net.minecraftforge.fml.registry.EntityRegistry;
+import com.fiskmods.heroes.common.compat.EntityRegistry;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;

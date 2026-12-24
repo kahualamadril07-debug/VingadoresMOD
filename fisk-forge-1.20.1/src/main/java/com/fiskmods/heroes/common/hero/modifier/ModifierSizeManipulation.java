@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.WorldHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.Arrays;
 import java.util.function.IntConsumer;
 import net.minecraft.world.entity.LivingEntity;

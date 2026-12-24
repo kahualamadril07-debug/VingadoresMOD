@@ -6,8 +6,8 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.WorldTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.WorldTickEvent;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Map.Entry;
@@ -15,8 +15,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.StartTracking;
+import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.StartTracking;
 
 public enum DataEventHandler {
    INSTANCE;

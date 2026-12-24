@@ -40,13 +40,13 @@ import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event.Result;
-import net.minecraftforge.event.PlayerEvent.ItemCraftedEvent;
-import net.minecraftforge.event.PlayerEvent.ItemPickupEvent;
-import net.minecraftforge.event.PlayerEvent.ItemSmeltedEvent;
-import net.minecraftforge.event.PlayerEvent.PlayerChangedDimensionEvent;
-import net.minecraftforge.event.PlayerEvent.PlayerLoggedOutEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.WorldTickEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemCraftedEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemPickupEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemSmeltedEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerChangedDimensionEvent;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerLoggedOutEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.WorldTickEvent;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -84,24 +84,24 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.util.FakePlayer;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
-import net.minecraftforge.event.AnvilUpdateEvent;
+import com.fiskmods.heroes.common.compat.event.AnvilUpdateEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
-import net.minecraftforge.event.entity.living.EnderTeleportEvent;
+import com.fiskmods.heroes.common.compat.event.EnderTeleportEvent;
 import net.minecraftforge.event.entity.player.AchievementEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed;
-import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
-import net.minecraftforge.event.entity.player.PlayerEvent.StartTracking;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.BreakSpeed;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.Clone;
+import com.fiskmods.heroes.common.compat.event.PlayerEvent.StartTracking;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent.Finish;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent.Tick;
-import net.minecraftforge.event.level.BlockEvent.BreakEvent;
-import net.minecraftforge.event.level.BlockEvent.PlaceEvent;
-import net.minecraftforge.event.level.ChunkDataEvent.Load;
-import net.minecraftforge.event.level.ExplosionEvent.Detonate;
+import com.fiskmods.heroes.common.compat.event.BlockEvent.BreakEvent;
+import com.fiskmods.heroes.common.compat.event.BlockEvent.PlaceEvent;
+import com.fiskmods.heroes.common.compat.event.ChunkDataEvent.Load;
+import com.fiskmods.heroes.common.compat.event.ExplosionEvent.Detonate;
 
 public enum CommonEventHandler {
    INSTANCE;
@@ -248,7 +248,7 @@ public enum CommonEventHandler {
    }
 
    @SubscribeEvent
-   public void onWorldLoad(net.minecraftforge.event.level.WorldEvent.Load event) {
+   public void onWorldLoad(com.fiskmods.heroes.common.compat.event.WorldEvent.Load event) {
       if (!event.world.isClientSide && !event.world.getGameRules().hasRule("doWeatherCycle")) {
          event.world.getGameRules().addGameRule("doWeatherCycle", "true");
       }

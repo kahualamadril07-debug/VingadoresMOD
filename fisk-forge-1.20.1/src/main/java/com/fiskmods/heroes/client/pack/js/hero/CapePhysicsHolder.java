@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.entity.AccessorType;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.function.Function;
 import net.minecraft.world.entity.LivingEntity;
 

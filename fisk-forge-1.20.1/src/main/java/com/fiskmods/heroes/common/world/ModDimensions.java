@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.world;
 
-import net.minecraftforge.common.DimensionManager;
+import com.fiskmods.heroes.common.compat.DimensionManager;
 
 public class ModDimensions {
    private static int nextId = 2593;

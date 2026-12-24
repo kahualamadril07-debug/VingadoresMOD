@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.EnderTeleportEvent;
+import com.fiskmods.heroes.common.compat.event.EnderTeleportEvent;
 
 public class PizzaTeleportEffect implements PizzaEffect {
    public final float range;

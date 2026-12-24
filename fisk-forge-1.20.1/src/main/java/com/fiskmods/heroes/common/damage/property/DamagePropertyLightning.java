@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraftforge.event.ForgeEventFactory;
+import com.fiskmods.heroes.common.compat.event.ForgeEventFactory;
 
 public class DamagePropertyLightning extends DamageProperty<Float> {
    public DamagePropertyLightning() {

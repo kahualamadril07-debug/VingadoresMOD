@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.lib.gui.GuiDraw;
-import codechicken.nei.PositionedStack;
-import codechicken.nei.recipe.TemplateRecipeHandler;
-import codechicken.nei.recipe.TemplateRecipeHandler.CachedRecipe;
+import com.fiskmods.heroes.client.compat.GuiDraw;
+import com.fiskmods.heroes.common.compat.PositionedStack;
+import com.fiskmods.heroes.common.compat.TemplateRecipeHandler;
+import com.fiskmods.heroes.common.compat.TemplateRecipeHandler.CachedRecipe;
 import com.fiskmods.heroes.common.bullet.Bullet;
 import com.fiskmods.heroes.common.bullet.BulletComponentRegistry;
 import com.fiskmods.heroes.common.item.ModItems;

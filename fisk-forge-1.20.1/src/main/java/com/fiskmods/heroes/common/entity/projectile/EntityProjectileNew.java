@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.heroes.asm.ASMHooks;
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;

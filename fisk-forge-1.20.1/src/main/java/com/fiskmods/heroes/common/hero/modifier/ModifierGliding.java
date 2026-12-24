@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.hero.power.prop.Gliding;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.SHHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

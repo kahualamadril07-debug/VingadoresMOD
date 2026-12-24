@@ -13,7 +13,7 @@ import com.fiskmods.fisktag.client.render.world.LaserImpactRenderer;
 import com.fiskmods.fisktag.common.event.ClientEventHandlerFT;
 import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.heroes.client.compat.RenderingRegistry;
-import net.minecraftforge.client.MinecraftForgeClient;
+import com.fiskmods.heroes.client.compat.MinecraftForgeClient;
 
 public class ClientProxyFT extends CommonProxyFT {
    public static final GuiOverlayFT GUI_OVERLAY = new GuiOverlayFT();

@@ -10,7 +10,7 @@ import com.fiskmods.heroes.client.render.hero.JSHeroRenderer;
 import com.fiskmods.heroes.common.Matrix;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;

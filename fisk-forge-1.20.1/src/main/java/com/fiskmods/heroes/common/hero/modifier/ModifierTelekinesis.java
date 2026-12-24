@@ -25,7 +25,7 @@ import com.fiskmods.heroes.common.hero.power.prop.Grabbables;
 import com.fiskmods.heroes.common.hero.power.prop.Telekinesis;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;

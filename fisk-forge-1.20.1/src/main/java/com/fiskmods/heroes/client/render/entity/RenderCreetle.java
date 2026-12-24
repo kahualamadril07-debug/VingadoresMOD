@@ -18,7 +18,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
-import net.minecraftforge.client.MinecraftForgeClient;
+import com.fiskmods.heroes.client.compat.MinecraftForgeClient;
 import com.fiskmods.heroes.common.compat.ItemRenderType;
 import com.fiskmods.heroes.common.compat.IItemRenderer.ItemRendererHelper;
 import com.fiskmods.heroes.client.compat.GL11;

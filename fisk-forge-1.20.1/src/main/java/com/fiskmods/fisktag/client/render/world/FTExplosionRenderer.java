@@ -6,8 +6,8 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.client.model.ModelSphere;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -15,7 +15,7 @@ import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum FTExplosionRenderer {

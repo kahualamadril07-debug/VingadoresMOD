@@ -20,7 +20,7 @@ import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.common.network.ByteBufUtils;
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;

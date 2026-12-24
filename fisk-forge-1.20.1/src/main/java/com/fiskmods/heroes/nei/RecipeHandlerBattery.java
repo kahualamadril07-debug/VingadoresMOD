@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.nei.recipe.ShapedRecipeHandler;
+import com.fiskmods.heroes.common.compat.ShapedRecipeHandler;
 import com.fiskmods.heroes.common.item.ItemSubatomicBattery;
 import com.fiskmods.heroes.common.item.ItemTachyonDevice;
 import net.minecraft.world.item.ItemStack;

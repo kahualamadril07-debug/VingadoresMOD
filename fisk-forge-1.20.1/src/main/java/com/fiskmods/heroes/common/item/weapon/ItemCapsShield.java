@@ -21,7 +21,7 @@ import com.fiskmods.heroes.common.shield.ShieldInfo;
 import com.fiskmods.heroes.common.shield.ShieldInfoProvider;
 import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.Optional.Interface;
+import com.fiskmods.heroes.common.compat.Optional.Interface;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;

@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.item.IScrollAction;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import com.fiskmods.heroes.common.quiver.QuiverHelper;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.fml.Optional.Interface;
+import com.fiskmods.heroes.common.compat.Optional.Interface;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;

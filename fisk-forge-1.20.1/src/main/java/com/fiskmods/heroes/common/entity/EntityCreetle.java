@@ -30,7 +30,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.ForgeEventFactory;
+import com.fiskmods.heroes.common.compat.event.ForgeEventFactory;
 
 public class EntityCreetle extends Monster {
    public float flightTimer;

@@ -1,9 +1,9 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.nei.api.API;
-import codechicken.nei.api.IConfigureNEI;
-import codechicken.nei.recipe.ICraftingHandler;
-import codechicken.nei.recipe.IUsageHandler;
+import com.fiskmods.heroes.common.compat.api.API;
+import com.fiskmods.heroes.common.compat.api.IConfigureNEI;
+import com.fiskmods.heroes.common.compat.ICraftingHandler;
+import com.fiskmods.heroes.common.compat.IUsageHandler;
 import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

@@ -1,10 +1,10 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.nei.NEIServerUtils;
-import codechicken.nei.PositionedStack;
-import codechicken.nei.recipe.TemplateRecipeHandler;
-import codechicken.nei.recipe.TemplateRecipeHandler.CachedRecipe;
-import codechicken.nei.recipe.TemplateRecipeHandler.RecipeTransferRect;
+import com.fiskmods.heroes.common.compat.NEIServerUtils;
+import com.fiskmods.heroes.common.compat.PositionedStack;
+import com.fiskmods.heroes.common.compat.TemplateRecipeHandler;
+import com.fiskmods.heroes.common.compat.TemplateRecipeHandler.CachedRecipe;
+import com.fiskmods.heroes.common.compat.TemplateRecipeHandler.RecipeTransferRect;
 import com.fiskmods.heroes.client.gui.GuiAlloySmeltery;
 import com.fiskmods.heroes.common.recipe.AlloyRecipes;
 import java.awt.Rectangle;

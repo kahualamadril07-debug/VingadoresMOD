@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.item.weapon.ItemCapsShield;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.common.network.ByteBufUtils;
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.world.level.block.Block;

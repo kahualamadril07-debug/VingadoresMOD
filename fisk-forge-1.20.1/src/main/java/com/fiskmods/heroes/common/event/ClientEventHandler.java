@@ -24,8 +24,8 @@ import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.RewardHelper;
 import com.fiskmods.heroes.client.compat.event.ConfigChangedEvent.OnConfigChangedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.ArrayList;
@@ -55,14 +55,14 @@ import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.GuiOpenEvent;
-import net.minecraftforge.client.event.GuiScreenEvent.InitGuiEvent.Post;
-import net.minecraftforge.client.event.TextureStitchEvent.Pre;
-import net.minecraftforge.client.event.sound.PlaySoundEvent17;
-import net.minecraftforge.client.event.sound.PlaySoundSourceEvent;
-import net.minecraftforge.client.event.sound.PlayStreamingSourceEvent;
+import com.fiskmods.heroes.client.compat.event.GuiOpenEvent;
+import com.fiskmods.heroes.client.compat.event.GuiScreenEvent.InitGuiEvent.Post;
+import com.fiskmods.heroes.client.compat.event.TextureStitchEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.sound.PlaySoundEvent17;
+import com.fiskmods.heroes.client.compat.event.sound.PlaySoundSourceEvent;
+import com.fiskmods.heroes.client.compat.event.sound.PlayStreamingSourceEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.event.level.WorldEvent.Load;
+import com.fiskmods.heroes.common.compat.event.WorldEvent.Load;
 
 public enum ClientEventHandler {
    INSTANCE;
@@ -178,7 +178,7 @@ public enum ClientEventHandler {
    }
 
    @SubscribeEvent
-   public void onDrawScreenPost(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post event) {
+   public void onDrawScreenPost(com.fiskmods.heroes.client.compat.event.GuiScreenEvent.DrawScreenEvent.Post event) {
       if (event.gui instanceof CreativeModeInventoryScreen) {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (b.isMouseOver() && b instanceof GuiSuitFilterButton) {

@@ -13,7 +13,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.util.WorldHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;

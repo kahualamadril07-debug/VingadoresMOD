@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.Triple;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;

@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.nei.PositionedStack;
-import codechicken.nei.recipe.ShapedRecipeHandler;
-import codechicken.nei.recipe.ShapedRecipeHandler.CachedShapedRecipe;
+import com.fiskmods.heroes.common.compat.PositionedStack;
+import com.fiskmods.heroes.common.compat.ShapedRecipeHandler;
+import com.fiskmods.heroes.common.compat.ShapedRecipeHandler.CachedShapedRecipe;
 import com.fiskmods.heroes.common.BlockStack;
 import com.fiskmods.heroes.common.item.ItemDisplayCase;
 import com.fiskmods.heroes.common.item.ModItems;

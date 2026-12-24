@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.nei;
 
-import codechicken.nei.recipe.ShapelessRecipeHandler;
-import codechicken.nei.recipe.ShapelessRecipeHandler.CachedShapelessRecipe;
+import com.fiskmods.heroes.common.compat.ShapelessRecipeHandler;
+import com.fiskmods.heroes.common.compat.ShapelessRecipeHandler.CachedShapelessRecipe;
 import com.fiskmods.heroes.common.arrowtype.ArrowTypeManager;
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
 import java.util.ArrayList;

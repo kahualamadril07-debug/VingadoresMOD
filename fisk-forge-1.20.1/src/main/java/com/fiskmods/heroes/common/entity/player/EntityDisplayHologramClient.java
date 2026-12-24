@@ -15,7 +15,7 @@ import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.common.tileentity.TileEntityDisplayHologram;
 import com.fiskmods.heroes.util.SHHelper;
 import com.mojang.authlib.GameProfile;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.player.RemotePlayer;

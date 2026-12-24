@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.hud.HudElement;
 import com.fiskmods.heroes.common.data.var.Vars;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class HudElementHealth extends HudElement {

@@ -6,7 +6,7 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import com.fiskmods.heroes.common.world.GrenadeExplosion;
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.Material;

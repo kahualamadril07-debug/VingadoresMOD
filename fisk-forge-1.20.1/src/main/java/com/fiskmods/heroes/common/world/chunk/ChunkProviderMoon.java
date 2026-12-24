@@ -25,11 +25,11 @@ import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.TerrainGen;
-import net.minecraftforge.event.level.ChunkProviderEvent.ReplaceBiomeBlocks;
-import net.minecraftforge.event.level.InitMapGenEvent.EventType;
-import net.minecraftforge.event.level.PopulateChunkEvent.Post;
-import net.minecraftforge.event.level.PopulateChunkEvent.Pre;
+import com.fiskmods.heroes.common.compat.event.TerrainGen;
+import com.fiskmods.heroes.common.compat.event.ChunkProviderEvent.ReplaceBiomeBlocks;
+import com.fiskmods.heroes.common.compat.event.InitMapGenEvent.EventType;
+import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Post;
+import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Pre;
 
 public class ChunkProviderMoon implements ChunkSource {
    private Level level;

@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.gameboii.GameboiiColor;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.ItemCompoundBow;
 import com.fiskmods.heroes.common.recipe.pizza.PizzaRecipes;
-import net.minecraftforge.fml.registry.GameRegistry;
+import com.fiskmods.heroes.common.compat.GameRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
@@ -17,10 +17,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraftforge.registries.RecipeSorter;
-import net.minecraftforge.registries.ShapedOreRecipe;
-import net.minecraftforge.registries.ShapelessOreRecipe;
-import net.minecraftforge.registries.RecipeSorter.Category;
+import com.fiskmods.heroes.common.compat.RecipeSorter;
+import com.fiskmods.heroes.common.compat.ShapedOreRecipe;
+import com.fiskmods.heroes.common.compat.ShapelessOreRecipe;
+import com.fiskmods.heroes.common.compat.RecipeSorter.Category;
 
 public class SHRecipes {
    public static final String STONE = "stone";

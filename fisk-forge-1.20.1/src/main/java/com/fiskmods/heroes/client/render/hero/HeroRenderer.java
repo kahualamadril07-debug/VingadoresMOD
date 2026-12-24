@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.entity.player.DisplayEntity;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;

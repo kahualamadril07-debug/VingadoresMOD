@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.villager;
 
-import net.minecraftforge.fml.registry.VillagerRegistry;
+import com.fiskmods.heroes.common.compat.VillagerRegistry;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.resources.ResourceLocation;

@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public abstract class HudElement extends Gui {

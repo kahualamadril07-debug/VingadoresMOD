@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.entity;
 
-import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
+import com.fiskmods.heroes.common.compat.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;

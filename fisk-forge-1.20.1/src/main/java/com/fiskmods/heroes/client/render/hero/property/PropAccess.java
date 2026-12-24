@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.cloud.JsonCloud;
 import com.fiskmods.heroes.client.pack.json.trail.JsonTrail;
 import com.fiskmods.heroes.client.render.equipment.EquipmentRenderer;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.List;
 import java.util.Map;
 import javax.vecmath.Point3f;

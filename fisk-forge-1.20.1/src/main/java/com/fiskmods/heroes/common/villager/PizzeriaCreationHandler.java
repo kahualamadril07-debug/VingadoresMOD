@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.villager;
 
-import net.minecraftforge.fml.registry.VillagerRegistry.IVillageCreationHandler;
+import com.fiskmods.heroes.common.compat.VillagerRegistry.IVillageCreationHandler;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.util.Mth;

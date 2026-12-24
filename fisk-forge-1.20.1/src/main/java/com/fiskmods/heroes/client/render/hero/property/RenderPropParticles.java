@@ -21,7 +21,7 @@ import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.Vectors;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.List;
 import javax.vecmath.Point3f;

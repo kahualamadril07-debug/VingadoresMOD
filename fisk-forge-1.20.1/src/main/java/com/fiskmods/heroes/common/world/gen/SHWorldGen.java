@@ -5,9 +5,9 @@ import com.fiskmods.heroes.common.config.SHWorldConfig;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenHeartShapedHerb;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenOlivine;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenTutridium;
-import net.minecraftforge.fml.IWorldGenerator;
+import com.fiskmods.heroes.common.compat.IWorldGenerator;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.registry.GameRegistry;
+import com.fiskmods.heroes.common.compat.GameRegistry;
 import java.util.Random;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -22,11 +22,11 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.config.Configuration;
-import net.minecraftforge.event.level.TerrainGen;
-import net.minecraftforge.event.level.DecorateBiomeEvent.Decorate.EventType;
-import net.minecraftforge.event.level.OreGenEvent.Post;
-import net.minecraftforge.event.level.OreGenEvent.Pre;
+import com.fiskmods.heroes.common.config.Configuration;
+import com.fiskmods.heroes.common.compat.event.TerrainGen;
+import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;
+import com.fiskmods.heroes.common.compat.event.OreGenEvent.Post;
+import com.fiskmods.heroes.common.compat.event.OreGenEvent.Pre;
 
 public enum SHWorldGen implements IWorldGenerator {
    INSTANCE;

@@ -4,15 +4,15 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Gui;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.Post;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Post;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Pre;
 
 @SideOnly(Side.CLIENT)
 public class GuiOverlayFT extends Gui {

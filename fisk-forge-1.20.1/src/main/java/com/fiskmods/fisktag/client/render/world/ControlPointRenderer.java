@@ -16,7 +16,7 @@ import com.fiskmods.heroes.client.compat.RenderManager;
 import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
-import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ControlPointRenderer {

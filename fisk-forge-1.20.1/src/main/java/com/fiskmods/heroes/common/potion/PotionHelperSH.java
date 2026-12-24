@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.potion;
 
-import codechicken.nei.recipe.BrewingRecipeHandler;
+import com.fiskmods.heroes.common.compat.BrewingRecipeHandler;
 import com.fiskmods.heroes.SHReflection;
 import java.util.ArrayList;
 import java.util.HashMap;

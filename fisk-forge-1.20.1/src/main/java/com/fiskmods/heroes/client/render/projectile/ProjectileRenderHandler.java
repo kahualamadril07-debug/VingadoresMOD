@@ -28,7 +28,7 @@ import com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ProjectileRenderHandler {

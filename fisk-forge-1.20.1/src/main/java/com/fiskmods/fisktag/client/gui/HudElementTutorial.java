@@ -10,7 +10,7 @@ import com.fiskmods.fisktag.common.proxy.ClientProxyFT;
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.hud.HudElement;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType;
+import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 
 public class HudElementTutorial extends HudElement {
    private final TutorialHandler handler = new TutorialHandler(t -> {

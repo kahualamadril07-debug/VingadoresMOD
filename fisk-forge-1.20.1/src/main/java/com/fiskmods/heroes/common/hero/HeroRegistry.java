@@ -15,7 +15,7 @@ import com.google.common.collect.ImmutableSet;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModContainer;
 import com.fiskmods.heroes.common.compat.ASMDataTable.ASMData;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
+import com.fiskmods.heroes.common.compat.FMLConstructModEvent;
 import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;

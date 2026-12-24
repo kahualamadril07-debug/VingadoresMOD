@@ -15,7 +15,7 @@ import io.netty.buffer.Unpooled;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.world.item.enchantment.EnchantmentProtection;
+import com.fiskmods.heroes.common.compat.EnchantmentProtection;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;

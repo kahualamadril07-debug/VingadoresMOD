@@ -31,9 +31,9 @@ import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.RenderTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
+import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
+import com.fiskmods.heroes.common.compat.event.TickEvent.RenderTickEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
@@ -54,10 +54,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.DrawBlockHighlightEvent;
-import net.minecraftforge.client.event.GuiOpenEvent;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
+import com.fiskmods.heroes.client.compat.event.DrawBlockHighlightEvent;
+import com.fiskmods.heroes.client.compat.event.GuiOpenEvent;
+import com.fiskmods.heroes.client.compat.event.RenderHandEvent;
+import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public enum ClientEventHandlerFT {
@@ -198,7 +198,7 @@ public enum ClientEventHandlerFT {
    }
 
    @SubscribeEvent
-   public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
+   public void onRenderLivingSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Pre event) {
       if (this.mc.player != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.level)) {
          FiskTagMatch match = FiskTagSession.get(event.entity.level).map(FiskTagSession::getMatch).orElse(null);
          if (match != null) {

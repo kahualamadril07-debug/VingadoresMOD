@@ -32,7 +32,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
-import com.fiskmods.heroes.client.compat.RenderWorldLastEvent;
+import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
 import com.fiskmods.heroes.common.compat.ForgeDirection;
 import com.fiskmods.heroes.client.compat.GL11;
 
