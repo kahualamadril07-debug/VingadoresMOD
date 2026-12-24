@@ -21,8 +21,8 @@ public class AlignedPosition {
    }
 
    public void addText(Font fontRenderer, String s, int color) {
-      int x = this.getX()();
-      int y = this.getY()();
+      int x = this.posX();
+      int y = this.posY();
       this.renderQueue.add(() -> fontRenderer.drawString(s, x, y, color));
       this.offsetX = this.offsetX + fontRenderer.getStringWidth(s);
    }

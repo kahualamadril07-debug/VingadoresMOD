@@ -250,7 +250,7 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public JSVector3 pos() {
-      return JSVector3.wrap(this.getX()(), this.getY()(), this.getZ()());
+      return JSVector3.wrap(this.posX(), this.posY(), this.posZ());
    }
 
    @Override
@@ -275,7 +275,7 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public JSVector3 motion() {
-      return JSVector3.wrap(this.getDeltaMovement().x(), this.getDeltaMovement().y(), this.getDeltaMovement().z());
+      return JSVector3.wrap(this.motionX(), this.motionY(), this.motionZ());
    }
 
    @Override
