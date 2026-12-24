@@ -298,7 +298,7 @@ public enum ClientRenderHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
-   public void onRenderPlayerSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Pre event) {
+   public void onRenderPlayerSpecialsPre(net.minecraftforge.client.event.RenderPlayerEvent.Specials.Pre event) {
       AbstractClientPlayer player = (AbstractClientPlayer)event.entityPlayer;
       ModelBiped model = event.renderer.modelBipedMain;
       HeroIteration iter = HeroTracker.iter(player);
@@ -420,7 +420,7 @@ public enum ClientRenderHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
-   public void onRenderPlayerSpecialsPost(com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Specials.Post event) {
+   public void onRenderPlayerSpecialsPost(net.minecraftforge.client.event.RenderPlayerEvent.Specials.Post event) {
       SHRenderHooks.renderItemIn3rdPerson(event.entityPlayer, event.renderer.modelBipedMain, event.partialRenderTick);
       EquipmentRenderer.render(event.entityPlayer, HeroTracker.iter(event.entity), event.renderer.modelBipedMain, event.partialRenderTick);
    }

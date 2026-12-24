@@ -178,7 +178,7 @@ public enum ClientEventHandler {
    }
 
    @SubscribeEvent
-   public void onDrawScreenPost(com.fiskmods.heroes.client.compat.event.GuiScreenEvent.DrawScreenEvent.Post event) {
+   public void onDrawScreenPost(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post event) {
       if (event.gui instanceof CreativeModeInventoryScreen) {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (b.isMouseOver() && b instanceof GuiSuitFilterButton) {
