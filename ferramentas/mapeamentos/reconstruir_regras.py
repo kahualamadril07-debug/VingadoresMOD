@@ -10,6 +10,15 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraftforge\.event\.world\.ChunkEvent\.Load', 'com.fiskmods.heroes.common.compat.event.ChunkEvent.Load')
+add(r'net\.minecraftforge\.event\.world\.ChunkEvent', 'com.fiskmods.heroes.common.compat.event.ChunkEvent')
+add(r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent\.Post', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post')
+add(r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent\.Pre', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Pre')
+add(r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent')
+add(r'net\.minecraftforge\.event\.level\.ChunkEvent', 'com.fiskmods.heroes.common.compat.event.ChunkEvent')
+add(r'net\.minecraftforge\.event\.level\.', 'com.fiskmods.heroes.common.compat.event.')
+add(r'net\.minecraftforge\.event\.world\.', 'com.fiskmods.heroes.common.compat.event.')
+
 add(r'net\.minecraftforge\.common\.MinecraftForge', 'com.fiskmods.heroes.common.compat.MinecraftForge')
 add(r'cpw\.mods\.fml\.common\.eventhandler\.EventBus', 'com.fiskmods.heroes.common.compat.EventBus')
 add(r'cpw\.mods\.fml\.common\.eventhandler\.SubscribeEvent', 'com.fiskmods.heroes.common.compat.SubscribeEvent')

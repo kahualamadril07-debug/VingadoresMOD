@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level();
+package com.fiskmods.gameboii.games.batfish.level;
 
 import com.fiskmods.gameboii.Engine;
 import com.fiskmods.gameboii.ISaveObject;

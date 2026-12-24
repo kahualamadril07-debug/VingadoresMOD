@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.level();
+package com.fiskmods.gameboii.level;
 
 import com.fiskmods.gameboii.graphics.Draw;
 import com.fiskmods.gameboii.graphics.screen.Screen;

@@ -445,11 +445,13 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.entity\.ai\.attributes\.IAttributeInstance', 'com.fiskmods.heroes.common.compat.IAttributeInstance'),
     (r'cpw\.mods\.fml\.common\.network\.simpleimpl\.SimpleNetworkWrapper', 'com.fiskmods.heroes.common.network.CustomNetworkWrapper'),
     (r'net\.minecraft\.world\.entity\.boss\.enderdragon\.EnderDragonPart', 'com.fiskmods.heroes.common.compat.EnderDragonPart'),
+    (r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent\.Post', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post'),
     (r'net\.minecraft\.client\.resources\.ResourcePackRepository\.Entry', 'com.fiskmods.heroes.client.compat.ResourcePackRepository.Entry'),
     (r'net\.minecraftforge\.client\.event\.RenderGameOverlayEvent\.Post', 'com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Post'),
     (r'net\.minecraftforge\.client\.event\.RenderGameOverlayEvent\.Text', 'com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Text'),
     (r'net\.minecraft\.network\.play\.server\.S35PacketUpdateTileEntity', 'net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket'),
     (r'net\.minecraft\.network\.play\.server\.S22PacketMultiBlockChange', 'net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket'),
+    (r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent\.Pre', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Pre'),
     (r'net\.minecraft\.client\.gui\.inventory\.InventoryEffectRenderer', 'com.fiskmods.heroes.client.compat.InventoryEffectRenderer'),
     (r'net\.minecraftforge\.event\.entity\.player\.EntityInteractEvent', 'com.fiskmods.heroes.common.compat.event.EntityInteractEvent'),
     (r'net\.minecraftforge\.client\.event\.RenderGameOverlayEvent\.Pre', 'com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.Pre'),
@@ -499,6 +501,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraftforge\.client\.IResourceManagerReloadListener', 'net.minecraft.server.packs.resources.ResourceManagerReloadListener'),
     (r'net\.minecraft\.entity\.boss\.enderdragon\.EntityDragonPart', 'com.fiskmods.heroes.common.compat.EnderDragonPart'),
     (r'net\.minecraft\.entity\.ai\.EntityAINearestAttackableTarget', 'net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal'),
+    (r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent'),
     (r'net\.minecraftforge\.client\.event\.RenderLivingEvent\.Pre', 'com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre'),
     (r'net\.minecraftforge\.client\.event\.RenderPlayerEvent\.Pre', 'com.fiskmods.heroes.client.compat.event.RenderPlayerEvent.Pre'),
     (r'net\.minecraftforge\.client\.event\.RenderGameOverlayEvent', 'com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent'),
@@ -641,6 +644,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.client\.entity\.AbstractClientPlayer', 'net.minecraft.client.player.AbstractClientPlayer'),
     (r'net\.minecraft\.client\.entity\.EntityClientPlayerMP', 'net.minecraft.client.player.LocalPlayer'),
     (r'net\.minecraft\.entity\.ai\.EntityAIRestrictOpenDoor', 'net.minecraft.world.entity.ai.goal.RestrictOpenDoorGoal'),
+    (r'net\.minecraftforge\.event\.world\.ChunkEvent\.Load', 'com.fiskmods.heroes.common.compat.event.ChunkEvent.Load'),
     (r'cpw\.mods\.fml\.common\.eventhandler\.EventPriority', 'com.fiskmods.heroes.common.compat.EventPriority'),
     (r'net\.minecraft\.client\.renderer\.entity\.RenderPig', 'com.fiskmods.heroes.client.compat.RenderPig'),
     (r'net\.minecraft\.client\.renderer\.entity\.RenderCow', 'com.fiskmods.heroes.client.compat.RenderCow'),
@@ -872,6 +876,8 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockSand', 'net.minecraft.world.level.block.SandBlock'),
     (r'net\.minecraft\.network\.S06PacketUpdateHealth', 'net.minecraft.network.protocol.game.ClientboundSetHealthPacket'),
     (r'net\.minecraft\.util\.ChatComponentTranslation', 'com.fiskmods.heroes.common.compat.ChatComponentTranslation'),
+    (r'net\.minecraftforge\.event\.world\.ChunkEvent', 'com.fiskmods.heroes.common.compat.event.ChunkEvent'),
+    (r'net\.minecraftforge\.event\.level\.ChunkEvent', 'com.fiskmods.heroes.common.compat.event.ChunkEvent'),
     (r'net\.minecraft\.entity\.item\.EntityItemFrame', 'net.minecraft.world.entity.decoration.ItemFrame'),
     (r'net\.minecraftforge\.client\.model\.obj\.Face', 'com.fiskmods.heroes.client.compat.Face'),
     (r'net\.minecraft\.client\.audio\.ITickableSound', 'com.fiskmods.heroes.client.compat.ITickableSound'),
@@ -1456,10 +1462,10 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.entity\.projectile\.', 'net.minecraft.world.entity.projectile.'),
     (r'net\.minecraft\.server\.management\.', 'net.minecraft.server.players.'),
     (r'net\.minecraftforge\.event\.level\.', 'com.fiskmods.heroes.common.compat.event.'),
+    (r'net\.minecraftforge\.event\.world\.', 'com.fiskmods.heroes.common.compat.event.'),
     (r'cpw\.mods\.fml\.common\.gameevent\.', 'com.fiskmods.heroes.common.compat.event.'),
     (r'cpw\.mods\.fml\.common\.discovery\.', 'com.fiskmods.heroes.common.compat.'),
     (r'net\.minecraftforge\.common\.util\.', 'net.minecraftforge.common.util.'),
-    (r'net\.minecraftforge\.event\.world\.', 'net.minecraftforge.event.level.'),
     (r'net\.minecraftforge\.fml\.common\.', 'com.fiskmods.heroes.common.compat.'),
     (r'cpw\.mods\.fml\.common\.registry\.', 'com.fiskmods.heroes.common.compat.'),
     (r'cpw\.mods\.fml\.client\.registry\.', 'com.fiskmods.heroes.client.compat.'),
@@ -2016,6 +2022,13 @@ def apply_segment(code, srg_tab):
     return '\n'.join(partes)
 
 def apply_code(code, srg_tab):
+    # blindagem: linhas package/import e caminhos de pacote NAO recebem renomes
+    _blind = []
+    def _bl(m):
+        _blind.append(m.group(0))
+        return f'__BLIND{len(_blind)-1}__'
+    code = re.sub(r'^\s*(?:package|import)\s+[^;]+;', _bl, code, flags=re.M)
+    code = re.sub(r'\b(?:net|cpw|com|org|mods|it|javax|io)(\.[A-Za-z_$][\w$]*)+\.(?=[A-Za-z_$])', _bl, code)
     def srg_sub(m):
         whole = m.group(0)
         if whole in srg_tab:
@@ -2085,6 +2098,8 @@ def apply_code(code, srg_tab):
             return w
         return v
     code = MEM_PAT.sub(mem_sub, code)
+    for _i, _b in enumerate(_blind):
+        code = code.replace(f'__BLIND{_i}__', _b)
     return code
 
 def translate_file(src, srg_tab):

@@ -226,7 +226,7 @@ public enum CommonEventHandler {
    }
 
    @SubscribeEvent
-   public void onChunkLoad(net.minecraftforge.event.level().ChunkEvent.Load event) {
+   public void onChunkLoad(net.minecraftforge.event.world.ChunkEvent.Load event) {
       LevelData info = event.world.getLevelData();
       if (event.world.provider.isSurfaceWorld() && info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled()) {
          ChunkCoordIntPair chunk = event.getChunk().getChunkCoordIntPair();
@@ -248,7 +248,7 @@ public enum CommonEventHandler {
    }
 
    @SubscribeEvent
-   public void onWorldLoad(com.fiskmods.heroes.common.compat.event.WorldEvent.Load event) {
+   public void onWorldLoad(net.minecraftforge.event.world.WorldEvent.Load event) {
       if (!event.world.isClientSide && !event.world.getGameRules().hasRule("doWeatherCycle")) {
          event.world.getGameRules().addGameRule("doWeatherCycle", "true");
       }
