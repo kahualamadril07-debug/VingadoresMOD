@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.network.MessageData;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.compat.event.TickEvent.WorldTickEvent;
 import java.util.Collection;

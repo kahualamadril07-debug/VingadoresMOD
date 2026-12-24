@@ -81,14 +81,14 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
       if (!player.getAbilities.instabuild) {
          if (result.length > 0) {
             for (int i = 1; i < result.length; i++) {
-               player.inventory.addItemStackToInventory(result[i]);
+               player.getInventory().addItemStackToInventory(result[i]);
             }
 
             if (--stack.stackSize <= 0) {
                return result[0];
             }
 
-            player.inventory.addItemStackToInventory(result[0]);
+            player.getInventory().addItemStackToInventory(result[0]);
          } else {
             stack.stackSize--;
          }

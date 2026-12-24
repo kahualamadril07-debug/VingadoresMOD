@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.sound;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.common.event.TickrateHandler;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.ITickableSound;
+import com.fiskmods.heroes.client.compat.ITickableSound;
 import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
 import net.minecraft.resources.ResourceLocation;
 

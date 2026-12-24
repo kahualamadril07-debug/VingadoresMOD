@@ -53,7 +53,7 @@ public interface BatfishDialogue {
    }
 
    static void armSpodermen(boolean armed) {
-      Level level = Batfish.INSTANCE.player.level;
+      Level level = Batfish.INSTANCE.player.level();
       if (level != null) {
          for (LevelObject obj : level.objects) {
             if (obj instanceof SpodermenObject) {
@@ -64,7 +64,7 @@ public interface BatfishDialogue {
    }
 
    static void unmaskSpodermen(ScreenDialogue screen) {
-      Level level = Batfish.INSTANCE.player.level;
+      Level level = Batfish.INSTANCE.player.level();
       if (level != null) {
          for (LevelObject obj : new ArrayList<>(level.objects)) {
             if (obj instanceof SpodermenObject) {

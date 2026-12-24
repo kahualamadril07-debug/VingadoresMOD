@@ -133,7 +133,7 @@ public class FTHelper {
       }
 
       SHPlayerData.getData(player).updateWornSuit();
-      player.inventory.clearInventory(null, -1);
+      player.getInventory().clearInventory(null, -1);
       player.inventoryContainer.detectAndSendChanges();
       if (player instanceof ServerPlayer) {
          ServerPlayer playermp = (ServerPlayer)player;

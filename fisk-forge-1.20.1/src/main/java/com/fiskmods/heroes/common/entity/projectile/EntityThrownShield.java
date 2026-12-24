@@ -64,7 +64,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    public boolean getShouldReturn() {
@@ -104,7 +104,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       }
 
       if ((this.throwerName == null || this.throwerName.length() == 0) && this.thrower != null && this.thrower instanceof Player) {
-         this.throwerName = this.thrower.getName();
+         this.throwerName = this.thrower.getName().getString();
       }
 
       nbt.putString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
@@ -152,10 +152,10 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
          );
          if (!this.level.isClientSide && dist <= Mth.clamp(velocity * 3.0F, 1.0, 5.0)) {
-            if (player.inventory.getMainHandItem() == null) {
+            if (player.getInventory().getMainHandItem() == null) {
                player.setItemSlot(0, this.shieldItem);
                this.shieldItem = null;
-            } else if (player.inventory.addItemStackToInventory(this.shieldItem)) {
+            } else if (player.getInventory().addItemStackToInventory(this.shieldItem)) {
                this.shieldItem = null;
             }
 
@@ -386,10 +386,10 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          if (this.getThrower() instanceof Player) {
             Player player = (Player)this.getThrower();
             if (this.getDistanceToEntity(player) <= 5.0F) {
-               if (player.inventory.getMainHandItem() == null) {
+               if (player.getInventory().getMainHandItem() == null) {
                   player.setItemSlot(0, this.shieldItem);
                   this.shieldItem = null;
-               } else if (player.inventory.addItemStackToInventory(this.shieldItem)) {
+               } else if (player.getInventory().addItemStackToInventory(this.shieldItem)) {
                   this.shieldItem = null;
                }
             }

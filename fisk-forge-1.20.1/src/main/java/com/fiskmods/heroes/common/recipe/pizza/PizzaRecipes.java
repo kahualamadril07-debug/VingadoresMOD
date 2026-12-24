@@ -75,13 +75,13 @@ public enum PizzaRecipes implements FlavorAttributes {
       this.addIngredient(Items.slime_ball, 2176, 33280, 0).add(128, JUMP).add(2048, SLOWNESS);
       this.addIngredient(Items.magma_cream, 260, 1024, 0).add(4, IGNITE_5).add(256, FIRE);
       this.addIngredient(Blocks.glass, 32768, 0, 512).add(32768, WEAKNESS).add(32768, DMG_4);
-      this.addIngredient(new ItemStack(Items.skull, 1, 1), 32784, 4, 65536).add(16, WITHER);
-      this.addIngredient(new ItemStack(Items.golden_apple, 1, 1), 33, 16, 0).add(32, REGEN_V_ULT).add(32, RESISTANCE_ULT).add(32, FIRE_ULT);
+      this.addIngredient(new ItemStack(Items.skull, 1), 32784, 4, 65536).add(16, WITHER);
+      this.addIngredient(new ItemStack(Items.golden_apple, 1), 33, 16, 0).add(32, REGEN_V_ULT).add(32, RESISTANCE_ULT).add(32, FIRE_ULT);
       this.addIngredient(Items.record_11, 32784, 4096, 8).add(16, BLINDNESS);
       this.addIngredient(Items.blaze_powder, 516, 1024, 64).add(4, STRENGTH).add(4, IGNITE_5);
-      this.addIngredient(new ItemStack(Items.fish, 1, 0), 130, 1, 131072);
-      this.addIngredient(new ItemStack(Items.fish, 1, 2), 135168, 256, 1).add(4096, HEAL_05);
-      this.addIngredient(new ItemStack(Items.fish, 1, 3), 65664, 4, 0).add(65536, POISON).add(128, WATERBREATH);
+      this.addIngredient(new ItemStack(Items.fish, 1), 130, 1, 131072);
+      this.addIngredient(new ItemStack(Items.fish, 1), 135168, 256, 1).add(4096, HEAL_05);
+      this.addIngredient(new ItemStack(Items.fish, 1), 65664, 4, 0).add(65536, POISON).add(128, WATERBREATH);
       this.addIngredient(Blocks.red_mushroom, 65664, 2, 8).add(65536, POISON).add(128, NAUSEA);
       this.addIngredient(Blocks.brown_mushroom, 8192, 69632, 2048);
       this.addIngredient(Items.fireworks, 64, 131072, 32768).add(64, FLASHBANG_).add(64, EXPLODE_01);
@@ -107,7 +107,7 @@ public enum PizzaRecipes implements FlavorAttributes {
       this.addIngredient(Blocks.deadbush, 512, 0, 0);
       this.addIngredient(Items.golden_carrot, 262176, 2, 4096).add(262144, SATUR_50).add(32, NIGHTVIS);
       this.addIngredient(Items.fermented_spider_eye, 73728, 1, 0).add(65536, POISON).add(8192, INVIS);
-      this.addIngredient(new ItemStack(Items.dye, 1, 0), 131200, 1, 2).add(128, BLINDNESS);
+      this.addIngredient(new ItemStack(Items.dye, 1), 131200, 1, 2).add(128, BLINDNESS);
       this.addIngredient(Items.spider_eye, 65538, 256, 8).add(65536, POISON);
       this.addIngredient(ModItems.tomato, 8193, 49152, 262144);
       this.addIngredient(ModItems.rottenTomato, 136, 262146, 65536).add(8, HUNGER_II).add(128, NAUSEA);
@@ -115,7 +115,7 @@ public enum PizzaRecipes implements FlavorAttributes {
       this.addIngredient(ModItems.eterniumShard, 32800, 16, 0).add(32, REGEN_II);
       this.addIngredient(Items.egg, 262400, 16896, 128);
       this.addIngredient(Items.ender_eye, 18, 0, 8192).add(2, BLINDNESS).add(16, TELEPORT_100);
-      this.addIngredient(new ItemStack(Items.dye, 1, 4), 512, 128, 0);
+      this.addIngredient(new ItemStack(Items.dye, 1), 512, 128, 0);
       this.addIngredient(Items.quartz, 32768, 16, 16384);
       this.addIngredient(Blocks.wool, 512, 131072, 4).add(4, IGNITE_3);
       this.addIngredient(Items.clay_ball, 131584, 0, 256).add(512, FOOD_N1);
@@ -127,11 +127,11 @@ public enum PizzaRecipes implements FlavorAttributes {
    }
 
    public PizzaIngredient addIngredient(Item item, int flavor, int mask, int amplifier) {
-      return this.addIngredient(new ItemStack(item, 1, 32767), flavor, mask, amplifier);
+      return this.addIngredient(new ItemStack(item, 1), flavor, mask, amplifier);
    }
 
    public PizzaIngredient addIngredient(Block block, int flavor, int mask, int amplifier) {
-      return this.addIngredient(new ItemStack(block, 1, 32767), flavor, mask, amplifier);
+      return this.addIngredient(new ItemStack(block, 1), flavor, mask, amplifier);
    }
 
    public PizzaIngredient addIngredient(ItemStack stack, int flavor, int mask, int amplifier) {

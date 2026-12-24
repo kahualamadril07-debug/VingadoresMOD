@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.SoundHandler;
+import com.fiskmods.heroes.client.compat.SoundHandler;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;

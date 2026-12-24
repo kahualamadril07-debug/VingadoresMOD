@@ -95,7 +95,7 @@ public enum RenderItemMiniSuit implements IItemRenderer {
             HeroIteration iter = null;
 
             for (int i = 0; i < armorFromNBT.length; i++) {
-               ClientRenderHandler.fakePlayer.inventory.armorInventory[i] = armorFromNBT[3 - i];
+               ClientRenderHandler.fakePlayer.getInventory().armorInventory[i] = armorFromNBT[3 - i];
                if (iter == null) {
                   iter = HeroTracker.getHeroIterFromArmor(stack);
                }

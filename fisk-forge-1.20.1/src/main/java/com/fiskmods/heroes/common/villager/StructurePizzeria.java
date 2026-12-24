@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.structure.StructureBoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructureComponent;
+import com.fiskmods.heroes.common.compat.StructureBoundingBox;
+import com.fiskmods.heroes.common.compat.StructureComponent;
 import com.fiskmods.heroes.common.compat.StructureStart;
-import net.minecraft.world.level.levelgen.structure.StructureVillagePieces.Village;
+import com.fiskmods.heroes.common.compat.StructureVillagePieces.Village;
 import com.fiskmods.heroes.common.compat.ChestGenHooks;
 
 public class StructurePizzeria extends Village {

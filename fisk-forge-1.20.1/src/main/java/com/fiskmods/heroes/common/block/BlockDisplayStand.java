@@ -218,7 +218,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
                ItemStack displayCase = tile.getItem(5);
                if (ItemStack.areItemStackTagsEqual(heldItem, displayCase)) {
                   tile.setItem(5, null);
-                  if (!player.getAbilities.instabuild && !player.inventory.addItemStackToInventory(displayCase)) {
+                  if (!player.getAbilities.instabuild && !player.getInventory().addItemStackToInventory(displayCase)) {
                      player.dropPlayerItemWithRandomChoice(displayCase, false);
                   }
                } else {
@@ -228,7 +228,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
                   if (!player.getAbilities.instabuild) {
                      if (--heldItem.stackSize <= 0) {
                         player.setItemSlot(0, displayCase);
-                     } else if (!player.inventory.addItemStackToInventory(displayCase)) {
+                     } else if (!player.getInventory().addItemStackToInventory(displayCase)) {
                         player.dropPlayerItemWithRandomChoice(displayCase, false);
                      }
                   }

@@ -77,9 +77,9 @@ public class GuiSuitAugmentor extends GuiContainer {
       for (GuiSuitAugmentor.AugmentButton b : this.buttons) {
          b.level = c.get(b.index);
          if (b.entry != null) {
-            b.defaulted = b.level == 0;
+            b.defaulted = b.level() == 0;
             GuiSuitAugmentor.AugmentButton var6 = b;
-            var6.level = var6.level + b.entry.min;
+            var6.level = var6.level() + b.entry.min;
          }
       }
    }
@@ -103,7 +103,7 @@ public class GuiSuitAugmentor extends GuiContainer {
          && (hero = HeroTracker.getHeroFromArmor(suit)) != null) {
          for (int i = 0; i < hero.getAugmentSet().size(); i++) {
             GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-            if (b.selected && !b.upgrading && upgrade != null && upgrade.getDamageValue() == b.level && b.level < b.entry.max) {
+            if (b.selected && !b.upgrading && upgrade != null && upgrade.getDamageValue() == b.level() && b.level() < b.entry.max) {
                b.allocating = true;
             }
          }
@@ -156,12 +156,12 @@ public class GuiSuitAugmentor extends GuiContainer {
          if (b.selected && b.entry != null) {
             List<String> list = new ArrayList<>();
             String var17 = I18n.format("attribute.name." + b.entry.attribute.getAttributeUnlocalizedName(), new Object[0]);
-            if (b.level > 0) {
+            if (b.level() > 0) {
                if (b.defaulted) {
                   var17 = var17 + EnumChatFormatting.GRAY;
                }
 
-               var17 = var17 + " " + I18n.format("enchantment.level." + b.level, new Object[0]);
+               var17 = var17 + " " + I18n.format("enchantment.level." + b.level(), new Object[0]);
             }
 
             list.add(EnumChatFormatting.GOLD + var17);
@@ -205,7 +205,7 @@ public class GuiSuitAugmentor extends GuiContainer {
 
             for (int i = 0; i < length; i++) {
                GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-               if (b.selected && upgrade.getDamageValue() == b.level && b.entry != null && b.level < b.entry.max) {
+               if (b.selected && upgrade.getDamageValue() == b.level() && b.entry != null && b.level() < b.entry.max) {
                   selected = i;
                   GL11.glColor4f(0.8F, 0.9F, 1.0F, 1.0F);
                   break;
@@ -214,7 +214,7 @@ public class GuiSuitAugmentor extends GuiContainer {
 
             for (int i = 0; i < length; i++) {
                GuiSuitAugmentor.AugmentButton b = this.buttons[i];
-               if (selected < 0 && upgrade.getDamageValue() == b.level && b.entry != null && b.level < b.entry.max || i == selected) {
+               if (selected < 0 && upgrade.getDamageValue() == b.level() && b.entry != null && b.level() < b.entry.max || i == selected) {
                   this.drawTexturedModalRect(this.guiLeft + 16 + i * 21, this.guiTop + 89, 0, 215, 8, 16);
                   this.drawTexturedModalRect(this.guiLeft + 10 + i * 21, this.guiTop + 70, 176, 16, 20, 20);
                   max = Math.max(this.buttons.length - i - 1, max);
@@ -237,7 +237,7 @@ public class GuiSuitAugmentor extends GuiContainer {
             GuiSuitAugmentor.AugmentButton b = this.buttons[i];
             if (b.entry != null) {
                GL11.glPushMatrix();
-               b.draw(mouseX, mouseY, prevZ, upgrade != null && upgrade.getDamageValue() == b.level && b.level < b.entry.max);
+               b.draw(mouseX, mouseY, prevZ, upgrade != null && upgrade.getDamageValue() == b.level() && b.level() < b.entry.max);
                GL11.glPopMatrix();
             }
          }
@@ -282,7 +282,7 @@ public class GuiSuitAugmentor extends GuiContainer {
             this.allocAnim = this.prevAllocAnim = 0.0F;
             this.allocating = false;
             this.upgrading = true;
-            this.animLevel = this.level;
+            this.animLevel = this.level();
             SHNetworkManager.wrapper.sendToServer(new MessageSuitUpgrade(GuiSuitAugmentor.this.mc.player, this.index));
             GuiSuitAugmentor.this.mc
                .getSoundHandler()
@@ -293,7 +293,7 @@ public class GuiSuitAugmentor extends GuiContainer {
                .getSoundHandler()
                .playSound(
                   PositionedSoundRecord.createPositionedSoundRecord(
-                     new ResourceLocation(SHSounds.BLOCK_SUITAUGMENTOR_INVEST.toString()), 0.5F + this.allocAnim / 3.0F + (this.level - 1) / 20.0F
+                     new ResourceLocation(SHSounds.BLOCK_SUITAUGMENTOR_INVEST.toString()), 0.5F + this.allocAnim / 3.0F + (this.level() - 1) / 20.0F
                   )
                );
          }
@@ -323,7 +323,7 @@ public class GuiSuitAugmentor extends GuiContainer {
             float f1 = Mth.sin((float)(f * 20.0F * Math.PI));
             float f2 = 1.0F + f / 5.0F + f1 / 40.0F;
             GL11.glScalef(f2, f2, f2);
-            this.draw(this.level, highlight);
+            this.draw(this.level(), highlight);
          } else if (this.upgrading) {
             float f = SHRenderHelper.interpolate(this.upgradeAnim, this.prevUpgradeAnim);
             float f1 = Mth.sin((float)(f * Math.PI));
@@ -333,9 +333,9 @@ public class GuiSuitAugmentor extends GuiContainer {
             GL11.glRotatef(180.0F * f, 0.0F, 1.0F, 0.0F);
             this.draw(this.animLevel, highlight);
             GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
-            this.draw(this.level, highlight);
+            this.draw(this.level(), highlight);
          } else {
-            this.draw(this.level, highlight);
+            this.draw(this.level(), highlight);
          }
       }
 

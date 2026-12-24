@@ -251,7 +251,7 @@ public class ASMHooksClient {
          }
 
          Slot slot = SHReflection.slotField.get(gui);
-         if (slot != null && !(slot.inventory instanceof Inventory)) {
+         if (slot != null && !(slot.getInventory() instanceof Inventory)) {
             ItemStack stack = slot.getStack();
             HeroIteration iter;
             if (stack != null && (iter = ItemHeroArmor.get(stack)) != null && iter.hero.getIterations().size() > 1) {

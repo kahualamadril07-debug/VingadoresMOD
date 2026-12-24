@@ -35,7 +35,7 @@ public class BlockDisplayStandWool extends BlockDisplayStand {
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List list) {
       for (int i = 0; i < ItemDye.dyeIcons.length; i++) {
-         list.add(new ItemStack(item, 1, i));
+         list.add(new ItemStack(item, 1));
       }
    }
 }

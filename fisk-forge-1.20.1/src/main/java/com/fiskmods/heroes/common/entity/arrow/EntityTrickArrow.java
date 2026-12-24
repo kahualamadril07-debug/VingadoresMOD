@@ -31,7 +31,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
-import net.minecraft.ReportedException;
+import com.fiskmods.heroes.common.compat.ReportedException;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;
@@ -139,7 +139,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(17, "");
+      this.entityData.addObject(17, "");
    }
 
    public EntityTrickArrow setArrowItem(ItemStack stack) {
@@ -214,7 +214,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    public void onCollideWithPlayer(Player player) {
       if (!this.level.isClientSide && this.inGround && this.arrowShake <= 0) {
          boolean flag = this.canBePickedUp == 1 || this.canBePickedUp == 2 && player.getAbilities.instabuild;
-         if (this.canBePickedUp == 1 && !player.inventory.addItemStackToInventory(this.arrowItem)) {
+         if (this.canBePickedUp == 1 && !player.getInventory().addItemStackToInventory(this.arrowItem)) {
             flag = false;
          }
 
@@ -630,7 +630,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       compound.putDouble("damage", this.getDamage());
       compound.putString("hero", this.getHero());
       if ((this.shooterName == null || this.shooterName.length() == 0) && this.owner instanceof Player) {
-         this.shooterName = this.owner.getName();
+         this.shooterName = this.owner.getName().getString();
       }
 
       compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);
@@ -692,13 +692,13 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       }
    }
 
-   public String getName() {
+   public String getCommandSenderName() {
       if (this.getArrowItem() != null) {
          return this.getArrowItem().hasCustomHoverName()
             ? String.format("%s[%s]%s", EnumChatFormatting.AQUA, this.getArrowItem().getHoverName(), EnumChatFormatting.RESET)
             : this.getArrowItem().getItem().getItemStackDisplayName(this.getArrowItem());
       } else {
-         return super.getName();
+         return super.getName().getString();
       }
    }
 }

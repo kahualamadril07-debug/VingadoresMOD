@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.item.ItemPizza;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
 import com.fiskmods.heroes.common.tileentity.TileEntityPizzaBox;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
@@ -102,8 +102,8 @@ public class BlockPizzaBox extends BlockPizza {
 
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List list) {
-      list.add(new ItemStack(item, 1, 0));
-      list.add(new ItemStack(item, 1, 8));
+      list.add(new ItemStack(item, 1));
+      list.add(new ItemStack(item, 1));
    }
 
    @Override

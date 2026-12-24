@@ -53,7 +53,7 @@ public class InventoryItemFactory<T extends InventoryItem> {
    }
 
    public byte locate(Player player, Predicate<T> pred) {
-      Inventory inventory = player.inventory;
+      Inventory inventory = player.getInventory();
       byte slot = -1;
 
       for (byte b = 0; b < inventory.mainInventory.length; b++) {
@@ -81,11 +81,11 @@ public class InventoryItemFactory<T extends InventoryItem> {
    }
 
    public void openGui(Player player) {
-      ItemStack stack = player.inventory.getMainHandItem();
+      ItemStack stack = player.getInventory().getMainHandItem();
       if (stack != null && !stack.hasTag()) {
          stack.setTag(new CompoundTag());
       }
 
-      player.openGui("fiskheroes", 0, player.level, this.id, player.inventory.currentItem, 0);
+      player.openGui("fiskheroes", 0, player.level, this.id, player.getInventory().currentItem, 0);
    }
 }

@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.gui.nodes.Node;
 import com.fiskmods.heroes.client.texture.TextureHelper;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;

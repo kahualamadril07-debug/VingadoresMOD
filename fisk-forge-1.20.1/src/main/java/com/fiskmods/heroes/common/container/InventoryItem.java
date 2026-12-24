@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.ReportedException;
+import com.fiskmods.heroes.common.compat.ReportedException;
 
 public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
    public final Player player;

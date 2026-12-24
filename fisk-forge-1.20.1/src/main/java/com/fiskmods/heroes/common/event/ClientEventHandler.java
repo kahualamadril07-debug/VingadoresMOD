@@ -23,7 +23,7 @@ import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import com.fiskmods.heroes.util.RewardHelper;
 import com.fiskmods.heroes.client.compat.event.ConfigChangedEvent.OnConfigChangedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent;
@@ -300,7 +300,7 @@ public enum ClientEventHandler {
             }
 
             Slot slot = SHReflection.slotField.get(this.mc.currentScreen);
-            if (slot != null && !(slot.inventory instanceof Inventory)) {
+            if (slot != null && !(slot.getInventory() instanceof Inventory)) {
                ItemStack stack = slot.getStack();
                HeroIteration iter;
                int n;

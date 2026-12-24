@@ -78,3 +78,4 @@ mods/battlegear2/
 com/fiskmods/heroes/util/function/TriFunction.java
 com/fiskmods/heroes/common/compat/event/
 com/fiskmods/heroes/client/compat/event/
+mods/battlegear2/api/

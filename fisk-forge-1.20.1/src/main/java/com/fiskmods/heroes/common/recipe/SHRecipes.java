@@ -110,20 +110,20 @@ public class SHRecipes {
             'B',
             Items.blaze_powder,
             'P',
-            new ItemStack(Items.potionitem, 1, 8226)
+            new ItemStack(Items.potionitem, 1)
          }
       );
       addOreRecipe(new ItemStack(ModItems.vibraniumDisc, 4), "VV", "VV", 'V', "ingotVibraniumAlloy");
       addOreRecipe(ModItems.gunBase, "BB ", " WI", 'B', "blockIron", 'W', Blocks.iron_bars, 'I', "ingotIron");
-      addOreRecipe(ModItems.rifleBase, "I  ", "II ", " BC", 'I', "ingotIron", 'C', new ItemStack(ModItems.subatomicBattery, 1, 1000), 'B', "blockIron");
-      addOreRecipe(new ItemStack(ModItems.swordBlade, 1, 0), "  T", " T ", "T  ", 'T', "ingotTitanium");
-      addOreRecipe(new ItemStack(ModItems.swordBlade, 1, 1), "  T", " TT", "T  ", 'T', "ingotTitanium");
-      addOreRecipe(ModItems.tachyonBattery, "DID", "ICI", "DID", 'D', "gemDiamond", 'I', "ingotIron", 'C', new ItemStack(ModBlocks.unstableQuantumMatter, 1, 1));
+      addOreRecipe(ModItems.rifleBase, "I  ", "II ", " BC", 'I', "ingotIron", 'C', new ItemStack(ModItems.subatomicBattery, 1), 'B', "blockIron");
+      addOreRecipe(new ItemStack(ModItems.swordBlade, 1), "  T", " T ", "T  ", 'T', "ingotTitanium");
+      addOreRecipe(new ItemStack(ModItems.swordBlade, 1), "  T", " TT", "T  ", 'T', "ingotTitanium");
+      addOreRecipe(ModItems.tachyonBattery, "DID", "ICI", "DID", 'D', "gemDiamond", 'I', "ingotIron", 'C', new ItemStack(ModBlocks.unstableQuantumMatter, 1));
       addOreRecipe(
-         new ItemStack(ModItems.tachyonPrototype, 1, 1000), "IBI", "BCB", "IBI", 'I', "ingotIron", 'B', Blocks.iron_bars, 'C', ModItems.tachyonBattery
+         new ItemStack(ModItems.tachyonPrototype, 1), "IBI", "BCB", "IBI", 'I', "ingotIron", 'B', Blocks.iron_bars, 'C', ModItems.tachyonBattery
       );
-      addOreRecipe(new ItemStack(ModItems.tachyonDevice, 1, 1000), "GIG", "ICI", "GIG", 'G', "ingotGold", 'I', "ingotIron", 'C', ModItems.tachyonBattery);
-      addOreRecipe(new ItemStack(ModItems.displayCase, 2), "SSS", "G G", "GSG", 'S', new ItemStack(Blocks.stone_slab, 1, 0), 'G', "blockGlassWhite");
+      addOreRecipe(new ItemStack(ModItems.tachyonDevice, 1), "GIG", "ICI", "GIG", 'G', "ingotGold", 'I', "ingotIron", 'C', ModItems.tachyonBattery);
+      addOreRecipe(new ItemStack(ModItems.displayCase, 2), "SSS", "G G", "GSG", 'S', new ItemStack(Blocks.stone_slab, 1), 'G', "blockGlassWhite");
       addOreRecipe(
          ModItems.subatomicBattery,
          "ISI",
@@ -132,7 +132,7 @@ public class SHRecipes {
          'I',
          "ingotIron",
          'S',
-         new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2),
+         new ItemStack(ModBlocks.unstableQuantumMatter, 1),
          'D',
          "ingotDwarfStarAlloy"
       );
@@ -140,27 +140,27 @@ public class SHRecipes {
       addOreRecipe(ModItems.tutridiumShovel, "T", "O", "S", 'T', "gemTutridium", 'O', Blocks.obsidian, 'S', Items.diamond_shovel);
       addOreRecipe(ModItems.electromagnet, "BBB", "VDV", "RRR", 'B', "blockIron", 'V', "ingotVibraniumAlloy", 'D', "ingotDwarfStarAlloy", 'R', "dustRedstone");
       addShapelessOreRecipe(ModItems.handle, "stickWood", "dyeBlack");
-      addShapelessOreRecipe(new ItemStack(ModItems.vibraniumDisc, 1, 1), new ItemStack(ModItems.vibraniumDisc, 1, 0), "dyeRed");
-      addShapelessOreRecipe(new ItemStack(ModItems.vibraniumDisc, 1, 2), new ItemStack(ModItems.vibraniumDisc, 1, 0), "dyeBlue");
+      addShapelessOreRecipe(new ItemStack(ModItems.vibraniumDisc, 1), new ItemStack(ModItems.vibraniumDisc, 1), "dyeRed");
+      addShapelessOreRecipe(new ItemStack(ModItems.vibraniumDisc, 1), new ItemStack(ModItems.vibraniumDisc, 1), "dyeBlue");
       addShapelessOreRecipe(ModItems.metahumanLog, Items.book, "dyeCyan", "dustRedstone");
       GameRegistry.addShapelessRecipe(
          new ItemStack(ModItems.tachyonPrototype, 1),
-         new Object[]{new ItemStack(ModItems.tachyonPrototype, 1, 1000), new ItemStack(ModBlocks.unstableQuantumMatter, 1, 1)}
+         new Object[]{new ItemStack(ModItems.tachyonPrototype, 1), new ItemStack(ModBlocks.unstableQuantumMatter, 1)}
       );
       GameRegistry.addShapelessRecipe(
          new ItemStack(ModItems.tachyonDevice, 1),
-         new Object[]{new ItemStack(ModItems.tachyonDevice, 1, 1000), new ItemStack(ModBlocks.unstableQuantumMatter, 1, 1)}
+         new Object[]{new ItemStack(ModItems.tachyonDevice, 1), new ItemStack(ModBlocks.unstableQuantumMatter, 1)}
       );
       addOreRecipe(ModItems.suitDrive, "tTt", "tRt", " I ", 't', "nuggetTitanium", 'T', "ingotTitanium", 'R', "dustRedstone", 'I', "ingotIron");
       addOreRecipe(ModItems.iridescentGold, "gGg", "GSG", "gGg", 'g', "nuggetGold", 'G', "ingotGold", 'S', ModItems.creetleShell);
       addOreRecipe(ModItems.suitCore, "tDt", "DTD", "tDt", 't', "nuggetTitanium", 'D', "gemDiamond", 'T', "gemTutridiumAny");
       GameRegistry.addRecipe(
          new ItemStack(ModBlocks.glassDisplayStand, 1),
-         new Object[]{" # ", " # ", "---", '#', Blocks.glass, '-', new ItemStack(Blocks.stone_slab, 1, 0)}
+         new Object[]{" # ", " # ", "---", '#', Blocks.glass, '-', new ItemStack(Blocks.stone_slab, 1)}
       );
       GameRegistry.addRecipe(
-         new ItemStack(ModBlocks.clayDisplayStand, 1, 16),
-         new Object[]{" # ", " # ", "---", '#', Blocks.hardened_clay, '-', new ItemStack(Blocks.stone_slab, 1, 0)}
+         new ItemStack(ModBlocks.clayDisplayStand, 1),
+         new Object[]{" # ", " # ", "---", '#', Blocks.hardened_clay, '-', new ItemStack(Blocks.stone_slab, 1)}
       );
       addOreRecipe(
          ModBlocks.displayHologram,
@@ -169,17 +169,17 @@ public class SHRecipes {
          'r',
          "dustRedstone",
          'V',
-         new ItemStack(ModItems.vibraniumDisc, 1, 0),
+         new ItemStack(ModItems.vibraniumDisc, 1),
          'I',
          "ingotIron",
          'Q',
-         new ItemStack(ModBlocks.unstableQuantumMatter, 1, 0)
+         new ItemStack(ModBlocks.unstableQuantumMatter, 1)
       );
 
       for (int i = 0; i < RotatedPillarBlock.field_150096_a.length; i++) {
          GameRegistry.addRecipe(
-            new ItemStack(ModBlocks.woodDisplayStand, 1, i),
-            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.planks, 1, i), '-', new ItemStack(Blocks.stone_slab, 1, 0)}
+            new ItemStack(ModBlocks.woodDisplayStand, 1),
+            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.planks, 1), '-', new ItemStack(Blocks.stone_slab, 1)}
          );
       }
 
@@ -204,14 +204,14 @@ public class SHRecipes {
 
       for (int i = 0; i < 16; i++) {
          GameRegistry.addRecipe(
-            new ItemStack(ModBlocks.displayStand, 1, i),
-            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.wool, 1, i), '-', new ItemStack(Blocks.stone_slab, 1, 0)}
+            new ItemStack(ModBlocks.displayStand, 1),
+            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.wool, 1), '-', new ItemStack(Blocks.stone_slab, 1)}
          );
          GameRegistry.addRecipe(
-            new ItemStack(ModBlocks.clayDisplayStand, 1, i),
-            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.stained_hardened_clay, 1, i), '-', new ItemStack(Blocks.stone_slab, 1, 0)}
+            new ItemStack(ModBlocks.clayDisplayStand, 1),
+            new Object[]{" # ", " # ", "---", '#', new ItemStack(Blocks.stained_hardened_clay, 1), '-', new ItemStack(Blocks.stone_slab, 1)}
          );
-         addShapelessOreRecipe(new ItemStack(ModItems.suitDrive, 1, i), new ItemStack(ModItems.suitDrive, 1, 32767), dyes[i]);
+         addShapelessOreRecipe(new ItemStack(ModItems.suitDrive, 1), new ItemStack(ModItems.suitDrive, 1), dyes[i]);
       }
 
       dyes = new String[]{"dyeBlack", "dyeCyan", "dyeLime", "dyeOrange", "dyePurple", "dyeRed", "dyeWhite", "dyeYellow"};
@@ -236,21 +236,21 @@ public class SHRecipes {
 
       for (int i = 0; i < materials.length; i++) {
          addOreRecipe(
-            new ItemStack(ModItems.suitUpgrade, 1, i + 1),
+            new ItemStack(ModItems.suitUpgrade, 1),
             "III",
             "UTU",
             "III",
             'I',
             materials[i],
             'U',
-            new ItemStack(ModItems.suitUpgrade, 1, i),
+            new ItemStack(ModItems.suitUpgrade, 1),
             'T',
             "gemTutridiumAny"
          );
       }
 
       addOreRecipe(
-         ModBlocks.treadmill, "IDI", "BQI", "IDI", 'I', "ingotIron", 'D', "gemDiamond", 'B', "blockIron", 'Q', new ItemStack(Blocks.stone_slab, 1, 7)
+         ModBlocks.treadmill, "IDI", "BQI", "IDI", 'I', "ingotIron", 'D', "gemDiamond", 'B', "blockIron", 'Q', new ItemStack(Blocks.stone_slab, 1)
       );
       addOreRecipe(ModBlocks.suitFabricator, "GTG", "tWt", "tTt", 'G', "gemTutridium", 'T', "blockTitanium", 't', "ingotTitanium", 'W', "blockGlassColorless");
       addOreRecipe(
@@ -275,7 +275,7 @@ public class SHRecipes {
          "ITI",
          "ICI",
          'S',
-         new ItemStack(Blocks.stone_slab, 1, 0),
+         new ItemStack(Blocks.stone_slab, 1),
          'G',
          "gemTutridium",
          'I',
@@ -333,8 +333,8 @@ public class SHRecipes {
 
       for (int i = 0; i < 3; i++) {
          GameRegistry.addRecipe(
-            new ItemStack(ModBlocks.unstableQuantumMatterBricks, 4, i),
-            new Object[]{"#U", "U#", '#', ModBlocks.quantumMatter, 'U', new ItemStack(ModBlocks.unstableQuantumMatter, 1, i)}
+            new ItemStack(ModBlocks.unstableQuantumMatterBricks, 4),
+            new Object[]{"#U", "U#", '#', ModBlocks.quantumMatter, 'U', new ItemStack(ModBlocks.unstableQuantumMatter, 1)}
          );
       }
 
@@ -342,9 +342,9 @@ public class SHRecipes {
       GameRegistry.addRecipe(new ItemStack(ModBlocks.compactedLunarSoil, 1), new Object[]{"##", "##", '#', ModBlocks.lunarSoil});
       GameRegistry.addRecipe(new ItemStack(ModBlocks.cobbledLunarRockSlab, 6), new Object[]{"###", '#', ModBlocks.cobbledLunarRock});
       GameRegistry.addRecipe(new ItemStack(ModBlocks.cobbledLunarRockStairs, 4), new Object[]{"#  ", "## ", "###", '#', ModBlocks.cobbledLunarRock});
-      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 4, 0), new Object[]{"##", "##", '#', ModBlocks.lunarRock});
-      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 4, 1), new Object[]{"##", "##", '#', new ItemStack(ModBlocks.lunarRockBricks)});
-      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 1, 2), new Object[]{"#", "#", '#', ModBlocks.lunarRockBrickSlab});
+      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 4), new Object[]{"##", "##", '#', ModBlocks.lunarRock});
+      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 4), new Object[]{"##", "##", '#', new ItemStack(ModBlocks.lunarRockBricks)});
+      GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBricks, 1), new Object[]{"#", "#", '#', ModBlocks.lunarRockBrickSlab});
       GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBrickSlab, 6), new Object[]{"###", '#', new ItemStack(ModBlocks.lunarRockBricks)});
       GameRegistry.addRecipe(new ItemStack(ModBlocks.lunarRockBrickStairs, 4), new Object[]{"#  ", "## ", "###", '#', new ItemStack(ModBlocks.lunarRockBricks)});
       GameRegistry.addShapelessRecipe(new ItemStack(ModBlocks.moonshroomBricks, 4), new Object[]{ModBlocks.moonshroomStem});
@@ -418,17 +418,17 @@ public class SHRecipes {
          "RVR",
          " B ",
          'R',
-         new ItemStack(ModItems.vibraniumDisc, 1, 1),
+         new ItemStack(ModItems.vibraniumDisc, 1),
          'W',
-         new ItemStack(ModItems.vibraniumDisc, 1, 0),
+         new ItemStack(ModItems.vibraniumDisc, 1),
          'B',
-         new ItemStack(ModItems.vibraniumDisc, 1, 2),
+         new ItemStack(ModItems.vibraniumDisc, 1),
          'V',
          "ingotVibraniumAlloy"
       );
-      addOreRecipe(new ItemStack(ModItems.katana), "B", "H", "G", 'B', new ItemStack(ModItems.swordBlade, 1, 0), 'H', ModItems.handle, 'G', "nuggetGold");
-      addOreRecipe(new ItemStack(ModItems.scimitar), "B", "S", 'B', new ItemStack(ModItems.swordBlade, 1, 1), 'S', "stickWood");
-      addOreRecipe(new ItemStack(ModItems.scimitar), " B", "S ", 'B', new ItemStack(ModItems.swordBlade, 1, 1), 'S', "stickWood");
+      addOreRecipe(new ItemStack(ModItems.katana), "B", "H", "G", 'B', new ItemStack(ModItems.swordBlade, 1), 'H', ModItems.handle, 'G', "nuggetGold");
+      addOreRecipe(new ItemStack(ModItems.scimitar), "B", "S", 'B', new ItemStack(ModItems.swordBlade, 1), 'S', "stickWood");
+      addOreRecipe(new ItemStack(ModItems.scimitar), " B", "S ", 'B', new ItemStack(ModItems.swordBlade, 1), 'S', "stickWood");
       GameRegistry.addShapelessRecipe(new ItemStack(ModItems.chokuto), new Object[]{ModItems.katana});
       GameRegistry.addRecipe(new ItemStack(ModItems.tacticalTonfa), new Object[]{"HHO", "  H", 'H', ModItems.handle, 'O', Blocks.obsidian});
       addOreRecipe(ModItems.boStaff, "  H", " I ", "H  ", 'H', ModItems.handle, 'I', "ingotIron");
@@ -441,7 +441,7 @@ public class SHRecipes {
          " GI",
          " BI",
          'C',
-         new ItemStack(ModItems.subatomicBattery, 1, 1000),
+         new ItemStack(ModItems.subatomicBattery, 1),
          'I',
          "ingotIron",
          'G',
@@ -463,7 +463,7 @@ public class SHRecipes {
          'B',
          Blocks.stone_button,
          'C',
-         new ItemStack(ModItems.subatomicBattery, 1, 1000)
+         new ItemStack(ModItems.subatomicBattery, 1)
       );
       addOreRecipe(
          ModItems.grapplingGun,
@@ -481,9 +481,9 @@ public class SHRecipes {
          'B',
          Blocks.stone_button,
          'W',
-         new ItemStack(Blocks.planks, 1, 1)
+         new ItemStack(Blocks.planks, 1)
       );
-      GameRegistry.addShapelessRecipe(new ItemStack(ModItems.quiver, 1, 1), new Object[]{new ItemStack(ModItems.quiver, 1, 0), Blocks.hopper});
+      GameRegistry.addShapelessRecipe(new ItemStack(ModItems.quiver, 1), new Object[]{new ItemStack(ModItems.quiver, 1), Blocks.hopper});
       GameRegistry.addShapelessRecipe(
          new ItemStack(ModItems.compoundBow), new Object[]{ItemCompoundBow.setBroken(new ItemStack(ModItems.compoundBow), true), Items.string}
       );
@@ -506,9 +506,9 @@ public class SHRecipes {
       addArrowRecipe(1, ArrowTypeManager.BOXING_GLOVE, ArrowTypeManager.NORMAL, Blocks.wool, Items.leather);
       addArrowRecipe(1, ArrowTypeManager.TORCH, ArrowTypeManager.NORMAL, Blocks.torch);
       addArrowRecipe(2, ArrowTypeManager.VIBRANIUM, 2, ArrowTypeManager.NORMAL, "ingotVibraniumAlloy");
-      addArrowRecipe(1, ArrowTypeManager.PHANTOM, ArrowTypeManager.NORMAL, 3, new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2));
-      addArrowRecipe(1, ArrowTypeManager.PUFFERFISH, ArrowTypeManager.NORMAL, new ItemStack(Items.fish, 1, 3));
-      addArrowRecipe(1, ArrowTypeManager.EXPL_PUFFERF, ArrowTypeManager.EXPLOSIVE, new ItemStack(Items.fish, 1, 3));
+      addArrowRecipe(1, ArrowTypeManager.PHANTOM, ArrowTypeManager.NORMAL, 3, new ItemStack(ModBlocks.unstableQuantumMatter, 1));
+      addArrowRecipe(1, ArrowTypeManager.PUFFERFISH, ArrowTypeManager.NORMAL, new ItemStack(Items.fish, 1));
+      addArrowRecipe(1, ArrowTypeManager.EXPL_PUFFERF, ArrowTypeManager.EXPLOSIVE, new ItemStack(Items.fish, 1));
       addArrowRecipe(1, ArrowTypeManager.EXPL_PUFFERF, ArrowTypeManager.PUFFERFISH, 2, Items.gunpowder);
       addArrowRecipe(1, ArrowTypeManager.VINE, ArrowTypeManager.NORMAL, 2, Blocks.vine, Items.string);
       addArrowRecipe(2, ArrowTypeManager.SMOKE_BOMB, 2, ArrowTypeManager.NORMAL, "ingotIron", Blocks.furnace, Items.coal);
@@ -519,7 +519,7 @@ public class SHRecipes {
       addArrowRecipe(1, ArrowTypeManager.EXCESSIVE, ArrowTypeManager.NORMAL, Items.golden_sword);
       addArrowRecipe(1, ArrowTypeManager.GROSS, ArrowTypeManager.NORMAL, 2, Items.nether_wart);
       addArrowRecipe(1, ArrowTypeManager.GLITCH, ArrowTypeManager.PHANTOM, Items.ender_pearl);
-      addArrowRecipe(1, ArrowTypeManager.GLITCH, ArrowTypeManager.ENDER_PEARL, 3, new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2));
+      addArrowRecipe(1, ArrowTypeManager.GLITCH, ArrowTypeManager.ENDER_PEARL, 3, new ItemStack(ModBlocks.unstableQuantumMatter, 1));
       addArrowRecipe(1, ArrowTypeManager.BLAZE, ArrowTypeManager.NORMAL, Items.blaze_powder);
       addArrowRecipe(1, ArrowTypeManager.PULSE, ArrowTypeManager.NORMAL, Blocks.redstone_torch);
       addArrowRecipe(1, ArrowTypeManager.DETONATOR, ArrowTypeManager.NORMAL, Blocks.tnt, "dustRedstone");

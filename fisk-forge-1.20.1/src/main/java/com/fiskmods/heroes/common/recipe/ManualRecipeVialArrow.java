@@ -16,7 +16,7 @@ public enum ManualRecipeVialArrow implements IManualRecipe {
    @Override
    public void putStacks(ItemStack output, ItemStack[] stacks) {
       stacks[0] = ArrowTypeManager.NORMAL.makeItem();
-      stacks[1] = new ItemStack(Items.potionitem, 1, 0);
+      stacks[1] = new ItemStack(Items.potionitem, 1);
       stacks[1].setStackDisplayName(I18n.format("book.metahumanLog.potionAny", new Object[0]));
       ItemStack potion = stacks[1].copy();
       potion.setMetadata(potion.getDamageValue() | 16384);

@@ -38,10 +38,10 @@ public class CommandSpeedXP extends CommandSH {
       if (level) {
          if (negative) {
             DataManager.addSpeedExperienceLevel(player, -amount);
-            notifyOperators(commandSender, this, "commands.speedxp.success.negative.levels", new Object[]{amount, player.getName()});
+            notifyOperators(commandSender, this, "commands.speedxp.success.negative.levels", new Object[]{amount, player.getName().getString()});
          } else {
             DataManager.addSpeedExperienceLevel(player, amount);
-            notifyOperators(commandSender, this, "commands.speedxp.success.levels", new Object[]{amount, player.getName()});
+            notifyOperators(commandSender, this, "commands.speedxp.success.levels", new Object[]{amount, player.getName().getString()});
          }
       } else {
          if (negative) {
@@ -49,7 +49,7 @@ public class CommandSpeedXP extends CommandSH {
          }
 
          DataManager.addSpeedExperience(player, amount);
-         notifyOperators(commandSender, this, "commands.speedxp.success", new Object[]{amount, player.getName()});
+         notifyOperators(commandSender, this, "commands.speedxp.success", new Object[]{amount, player.getName().getString()});
       }
    }
 

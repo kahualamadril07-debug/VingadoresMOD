@@ -51,7 +51,7 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
             for (int i = 0; i < 4; i++) {
                ItemStack stack = tile.getItem(12 + i);
                if (stack != null) {
-                  if (!player.inventory.addItemStackToInventory(stack)) {
+                  if (!player.getInventory().addItemStackToInventory(stack)) {
                      player.dropPlayerItemWithRandomChoice(stack, false);
                   }
 

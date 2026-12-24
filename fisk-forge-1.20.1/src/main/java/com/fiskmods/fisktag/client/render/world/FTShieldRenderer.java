@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import com.fiskmods.heroes.client.compat.RenderHelper;

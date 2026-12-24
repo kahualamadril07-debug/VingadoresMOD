@@ -63,10 +63,10 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
 
             for (LivingEntity entity : this.level.getEntitiesOfClass(LivingEntity.class, aabb)) {
                if (entity.hurt(DamageSource.inFire, 4.0F) && entity.getHealth() <= 0.0F && entity instanceof Player) {
-                  ItemStack stack = new ItemStack(Items.skull, 1, 3);
+                  ItemStack stack = new ItemStack(Items.skull, 1);
                   CompoundTag nbt = new CompoundTag();
                   CompoundTag tag = new CompoundTag();
-                  tag.putString("Name", entity.getName());
+                  tag.putString("Name", entity.getName().getString());
                   tag.putString("Id", entity.getUUID().toString());
                   nbt.put("SkullOwner", tag);
                   stack.setTag(nbt);
@@ -101,7 +101,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
             }
 
             if (this.cookTime == 600) {
-               this.setItem(0, new ItemStack(Items.coal, 1, 1));
+               this.setItem(0, new ItemStack(Items.coal, 1));
                dirty = true;
             }
          }

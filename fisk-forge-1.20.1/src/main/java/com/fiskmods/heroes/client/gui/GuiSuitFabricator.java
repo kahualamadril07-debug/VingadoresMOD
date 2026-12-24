@@ -201,7 +201,7 @@ public class GuiSuitFabricator extends GuiContainer {
                float scale = 20.0F;
 
                for (int i = 0; i < 4; i++) {
-                  player.inventory.armorInventory[3 - i] = iter.createArmor(i);
+                  player.getInventory().armorInventory[3 - i] = iter.createArmor(i);
                }
 
                player.setup(iter, DisplayEntity.Type.FABRICATOR_PREVIEW);

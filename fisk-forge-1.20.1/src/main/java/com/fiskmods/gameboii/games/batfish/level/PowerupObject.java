@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.games.batfish.BatfishGraphics;
 import com.fiskmods.gameboii.games.batfish.BatfishSounds;
@@ -41,7 +41,7 @@ public class PowerupObject extends LevelObject {
    }
 
    public static void doBoost(BatfishPlayer player, float speed) {
-      Level level = player.level;
+      Level level = player.level();
       if (level != null) {
          Comparator<LevelObject> c = Comparator.comparing(t -> t.getY() - player.getY());
          player.getDeltaMovement().y += speed;

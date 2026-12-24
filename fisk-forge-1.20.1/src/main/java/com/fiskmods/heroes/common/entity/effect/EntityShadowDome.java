@@ -83,9 +83,9 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
    }
 
    protected void defineSynchedData() {
-      this.entityData.define(2, 0.0F);
-      this.entityData.define(3, (byte)0);
-      this.entityData.define(4, "");
+      this.entityData.addObject(2, 0.0F);
+      this.entityData.addObject(3, (byte)0);
+      this.entityData.addObject(4, "");
    }
 
    public String getCasterUUID() {

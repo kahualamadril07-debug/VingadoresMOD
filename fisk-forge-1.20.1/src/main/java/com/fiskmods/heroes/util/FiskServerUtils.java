@@ -81,7 +81,7 @@ public class FiskServerUtils {
 
       Item item = (Item)Item.itemRegistry.getObject(s);
       if (item != null) {
-         ItemStack stack = new ItemStack(item, 1, meta);
+         ItemStack stack = new ItemStack(item, 1);
          stack.setTag(tag);
          return stack;
       } else {
@@ -90,7 +90,7 @@ public class FiskServerUtils {
    }
 
    public static ItemStack getStackInSlot(Player player, int slot) {
-      return slot >= 0 && slot < player.inventory.getContainerSize() ? player.inventory.getItem(slot) : null;
+      return slot >= 0 && slot < player.getInventory().getContainerSize() ? player.getInventory().getItem(slot) : null;
    }
 
    public static float getInventoryFullness(Container inventory) {

@@ -159,7 +159,7 @@ public class CommandSuit extends CommandSH {
                ItemEntity entityitem = player.dropPlayerItemWithRandomChoice(stack, false);
                if (entityitem != null) {
                   entityitem.delayBeforeCanPickup = 0;
-                  entityitem.setOwner(player.getName());
+                  entityitem.setOwner(player.getName().getString());
                }
             }
          }
@@ -182,7 +182,7 @@ public class CommandSuit extends CommandSH {
                   ItemEntity entityitem = player.dropPlayerItemWithRandomChoice(stack.copy(), false);
                   if (entityitem != null) {
                      entityitem.delayBeforeCanPickup = 0;
-                     entityitem.setOwner(player.getName());
+                     entityitem.setOwner(player.getName().getString());
                   }
                } else {
                   player.setItemSlot(0, stack);
@@ -192,7 +192,7 @@ public class CommandSuit extends CommandSH {
             }
          }
 
-         notifyOperators(sender, this, "commands.suit.success", new Object[]{SHFormatHelper.formatHero(iter), player.getName()});
+         notifyOperators(sender, this, "commands.suit.success", new Object[]{SHFormatHelper.formatHero(iter), player.getName().getString()});
       } else {
          throw new WrongUsageException("commands.suit.usage", new Object[0]);
       }

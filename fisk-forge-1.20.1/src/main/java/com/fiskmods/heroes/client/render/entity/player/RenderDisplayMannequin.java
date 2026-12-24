@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.client.player.AbstractClientPlayer;
 import com.fiskmods.heroes.client.compat.RenderBlocks;
 import com.fiskmods.heroes.client.compat.RenderPlayer;
-import net.minecraft.client.renderer.blockentity.TileEntitySkullRenderer;
+import com.fiskmods.heroes.client.compat.TileEntitySkullRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -153,7 +153,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
       );
       if (!MinecraftForge.EVENT_BUS.post(event)) {
          GL11.glColor3f(1.0F, 1.0F, 1.0F);
-         ItemStack helmet = entity.inventory.armorItemInSlot(3);
+         ItemStack helmet = entity.getInventory().armorItemInSlot(3);
          if (helmet != null && event.renderHelmet) {
             GL11.glPushMatrix();
             this.modelBipedMain.bipedHead.postRender(0.0625F);
@@ -189,7 +189,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
             GL11.glPopMatrix();
          }
 
-         ItemStack heldItem = entity.inventory.getMainHandItem();
+         ItemStack heldItem = entity.getInventory().getMainHandItem();
          if (heldItem != null && event.renderItem) {
             GL11.glPushMatrix();
             this.modelBipedMain.bipedRightArm.postRender(0.0625F);
@@ -277,7 +277,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
          Scoreboard scoreboard = entity.getWorldScoreboard();
          Objective scoreobjective = scoreboard.getObjectiveInDisplaySlot(2);
          if (scoreobjective != null) {
-            Score score = scoreboard.getValueFromObjective(entity.getName(), scoreobjective);
+            Score score = scoreboard.getValueFromObjective(entity.getName().getString(), scoreobjective);
             if (entity.isSleeping()) {
                this.renderLivingLabel(entity, score.getScorePoints() + " " + scoreobjective.getHoverName(), x, y - 1.5, z, 64);
             } else {
@@ -297,7 +297,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
 
    protected void rotateCorpse(EntityDisplayStandBaseClient entity, float f, float f1, float partialTicks) {
       GL11.glRotatef(180.0F - f1, 0.0F, 1.0F, 0.0F);
-      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getName());
+      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getName().getString());
       if ((s.equals("Dinnerbone") || s.equals("Grumm")) && (!(entity instanceof Player) || !entity.getHideCape())) {
          GL11.glTranslatef(0.0F, entity.height + 0.1F, 0.0F);
          GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);

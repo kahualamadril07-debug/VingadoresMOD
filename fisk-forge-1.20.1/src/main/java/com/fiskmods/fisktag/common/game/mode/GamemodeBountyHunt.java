@@ -52,7 +52,7 @@ public class GamemodeBountyHunt extends Gamemode {
       List<Player> enemies;
       if (team != null && !(enemies = team.getMembers(player.level)).isEmpty()) {
          Player target = enemies.get(player.getRNG().nextInt(enemies.size()));
-         data.setBountyTarget(target.getName());
+         data.setBountyTarget(target.getName().getString());
       } else {
          data.setBountyTarget(null);
       }

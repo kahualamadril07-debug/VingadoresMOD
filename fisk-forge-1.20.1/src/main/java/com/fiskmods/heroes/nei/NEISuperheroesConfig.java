@@ -27,7 +27,7 @@ public class NEISuperheroesConfig implements IConfigureNEI {
       registerHandler(new RecipeHandlerBulletComponent.Propellant());
 
       for (Item item : RegistryBuilder.exceptions) {
-         API.hideItem(new ItemStack(item, 1, 32767));
+         API.hideItem(new ItemStack(item, 1));
       }
 
       RegistryBuilder.exceptions = null;

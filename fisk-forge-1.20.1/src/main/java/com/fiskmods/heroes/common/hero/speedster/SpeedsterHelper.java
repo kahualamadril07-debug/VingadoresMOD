@@ -266,7 +266,7 @@ public class SpeedsterHelper {
    }
 
    public static byte locateEquippedTachyonDevice(Player player) {
-      Inventory inventory = player.inventory;
+      Inventory inventory = player.getInventory();
       byte slot = -1;
 
       for (byte b = 0; b < inventory.mainInventory.length; b++) {

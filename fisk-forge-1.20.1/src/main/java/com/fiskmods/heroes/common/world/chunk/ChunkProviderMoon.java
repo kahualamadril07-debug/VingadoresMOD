@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.world.gen.MapGenMoonCrater;
 import com.fiskmods.heroes.common.world.gen.MapGenMoonRavine;
 import com.fiskmods.heroes.common.world.gen.SHWorldGen;
 import com.fiskmods.heroes.common.world.gen.feature.WorldGenMoonshrooms;
-import net.minecraftforge.eventbus.api.Event.Result;
+import com.fiskmods.heroes.common.compat.Event.Result;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;

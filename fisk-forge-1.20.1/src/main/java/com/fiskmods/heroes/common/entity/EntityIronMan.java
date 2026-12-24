@@ -134,7 +134,7 @@ public class EntityIronMan
                   if (player.isAlive() && FiskMath.containsAABB(aabb, player.getBoundingBox())) {
                      for (int i = 1; i <= 4; i++) {
                         if (this.getItemBySlot(i) != null) {
-                           if (player.getItemBySlot(i) != null && !player.inventory.addItemStackToInventory(player.getItemBySlot(i))) {
+                           if (player.getItemBySlot(i) != null && !player.getInventory().addItemStackToInventory(player.getItemBySlot(i))) {
                               player.entityDropItem(player.getItemBySlot(i), 0.0F);
                            }
 
@@ -238,9 +238,9 @@ public class EntityIronMan
       return true;
    }
 
-   public String getName() {
+   public String getCommandSenderName() {
       Hero hero;
-      return this.hasCustomName() ? this.getName() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getName());
+      return this.hasCustomName() ? this.getName() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getName().getString());
    }
 
    public AABB getCollisionBox(Entity entity) {
@@ -291,7 +291,7 @@ public class EntityIronMan
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(16, "");
+      this.entityData.addObject(16, "");
    }
 
    public String func_152113_b() {

@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.games.batfish.Batfish;
 import com.fiskmods.gameboii.level.Level;
@@ -25,7 +25,7 @@ public class BatfishLevel extends Level {
       this.sections.forEach(t -> t.removeFrom(this));
       new BatfishSection(this.random, 0, true).addTo(this);
       new BatfishSection(this.random, -1, false).addTo(this);
-      this.define(Batfish.INSTANCE.player);
+      this.addObject(Batfish.INSTANCE.player);
       return this;
    }
 

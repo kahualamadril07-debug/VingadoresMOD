@@ -55,7 +55,7 @@ public abstract class TileEntityContainer extends TileEntitySH implements Contai
          }
       }
 
-      return this.inventory;
+      return this.getInventory();
    }
 
    public void setItemStacks(ItemStack[] stacks) {

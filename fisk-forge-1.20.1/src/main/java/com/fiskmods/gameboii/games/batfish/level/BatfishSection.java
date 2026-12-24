@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.Engine;
 import com.fiskmods.gameboii.GameboiiMath;
@@ -94,12 +94,12 @@ public class BatfishSection {
       int h = Engine.getHeight();
       int minY = ScreenIngame.getScreenPosY(h, p.getY(), this.y);
       if (minY >= 0 && this.generator) {
-         new BatfishSection(this.random, this.y / 160 + 1, !this.prepareBoss).addTo((BatfishLevel)p.level);
+         new BatfishSection(this.random, this.y / 160 + 1, !this.prepareBoss).addTo((BatfishLevel)p.level());
          this.generator = false;
       }
 
       if (minY > h * 1.5 && !this.prepareBoss) {
-         this.removeFrom(p.level);
+         this.removeFrom(p.level());
       }
    }
 

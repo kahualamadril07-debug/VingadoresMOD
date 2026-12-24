@@ -95,7 +95,7 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public String getName() {
-      return this.entity.getName();
+      return this.entity.getName().getString();
    }
 
    @Override

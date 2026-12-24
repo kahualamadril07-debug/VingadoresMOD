@@ -89,7 +89,7 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       }
 
       if ((this.throwerName == null || this.throwerName.length() == 0) && this.thrower != null && this.thrower instanceof Player) {
-         this.throwerName = this.thrower.getName();
+         this.throwerName = this.thrower.getName().getString();
       }
 
       nbt.putString("ThrowerName", this.throwerName == null ? "" : this.throwerName);

@@ -41,9 +41,9 @@ public class BlockUnstableQM extends BlockSH {
 
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List subItems) {
-      subItems.add(new ItemStack(item, 1, 0));
-      subItems.add(new ItemStack(item, 1, 1));
-      subItems.add(new ItemStack(item, 1, 2));
+      subItems.add(new ItemStack(item, 1));
+      subItems.add(new ItemStack(item, 1));
+      subItems.add(new ItemStack(item, 1));
    }
 
    @SideOnly(Side.CLIENT)

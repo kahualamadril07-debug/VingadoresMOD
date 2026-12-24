@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.sound;
 
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
-import net.minecraft.client.sounds.PositionedSound;
+import com.fiskmods.heroes.client.compat.PositionedSound;
 import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
 import net.minecraft.resources.ResourceLocation;
 

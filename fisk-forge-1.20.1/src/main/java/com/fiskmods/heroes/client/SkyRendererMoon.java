@@ -8,7 +8,7 @@ import com.fiskmods.heroes.client.compat.GLAllocation;
 import com.fiskmods.heroes.client.compat.RenderHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.IRenderHandler;
+import com.fiskmods.heroes.client.compat.IRenderHandler;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class SkyRendererMoon extends IRenderHandler {

@@ -122,7 +122,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
 
             if (result != null && (stack == null || stack != null && stack.getItem() == Items.wooden_shovel)) {
                result = result.copy();
-               if (!player.inventory.addItemStackToInventory(result)) {
+               if (!player.getInventory().addItemStackToInventory(result)) {
                   player.dropPlayerItemWithRandomChoice(result, false);
                }
 

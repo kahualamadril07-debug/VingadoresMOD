@@ -136,7 +136,7 @@ public class HudElementDeathMessages extends HudElement {
 
       private void render(ElementType type, int mouseX, int mouseY, float partialTicks) {
          Tessellator tessellator = Tessellator.instance;
-         String s = this.target.getName();
+         String s = this.target.getName().getString();
          int x = -HudElementDeathMessages.this.mc.font.getStringWidth(s);
          float f = this.getTimer();
          int transparency = Math.round(255.0F * f) & 0xFF;
@@ -197,7 +197,7 @@ public class HudElementDeathMessages extends HudElement {
             tessellator.draw();
          }
 
-         x -= gap + HudElementDeathMessages.this.mc.font.getStringWidth(s = this.attacker.getName());
+         x -= gap + HudElementDeathMessages.this.mc.font.getStringWidth(s = this.attacker.getName().getString());
          if (transparency > 4) {
             HudElementDeathMessages.this.drawString(HudElementDeathMessages.this.mc.font, s, x, 0, this.getColor(this.attacker) | transparency << 24);
          }

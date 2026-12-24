@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.GuiIngameForge;
+import com.fiskmods.heroes.client.compat.GuiIngameForge;
 import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.common.compat.ForgeHooks;
 import com.fiskmods.heroes.client.compat.GL11;

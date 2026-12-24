@@ -58,8 +58,8 @@ public class ItemAmmoBag extends Item implements IEquipmentItem {
    public static InventoryAmmoBag getActiveInventory(Player player, ItemStack stack) {
       if (player.openContainer instanceof ContainerItem) {
          ContainerItem container = (ContainerItem)player.openContainer;
-         if (container.inventory instanceof InventoryAmmoBag && ((InventoryAmmoBag)container.inventory).getContainerItem() == stack) {
-            return (InventoryAmmoBag)container.inventory;
+         if (container.getInventory() instanceof InventoryAmmoBag && ((InventoryAmmoBag)container.getInventory()).getContainerItem() == stack) {
+            return (InventoryAmmoBag)container.getInventory();
          }
       }
 

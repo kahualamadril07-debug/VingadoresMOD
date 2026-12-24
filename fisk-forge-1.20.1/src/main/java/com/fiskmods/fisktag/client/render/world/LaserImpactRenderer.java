@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.util.ArrayList;

@@ -69,7 +69,7 @@ public class ContainerBasic<T extends BlockEntity> extends Container {
                && dstStack.getItem() == stackToMove.getItem()
                && (!stackToMove.getHasSubtypes() || stackToMove.getDamageValue() == dstStack.getDamageValue())
                && ItemStack.areItemStackTagsEqual(stackToMove, dstStack)) {
-               int maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(dstStack.getMaxStackSize(), slot.getSlotStackLimit()));
+               int maxStackSize = Math.min(slot.getInventory().getMaxStackSize(), Math.min(dstStack.getMaxStackSize(), slot.getSlotStackLimit()));
                int combinedStackSize = dstStack.stackSize + stackToMove.stackSize;
                if (combinedStackSize <= maxStackSize) {
                   stackToMove.stackSize = 0;
@@ -103,11 +103,11 @@ public class ContainerBasic<T extends BlockEntity> extends Container {
             Slot slot = (Slot)this.inventorySlots.get(id);
             ItemStack dstStack = slot.getStack();
             if ((!check || slot.isItemValid(stackToMove)) && dstStack == null) {
-               int maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(stackToMove.getMaxStackSize(), slot.getSlotStackLimit()));
+               int maxStackSize = Math.min(slot.getInventory().getMaxStackSize(), Math.min(stackToMove.getMaxStackSize(), slot.getSlotStackLimit()));
                ItemStack stack1 = stackToMove.copy();
                stack1.stackSize = Math.min(maxStackSize, stack1.stackSize);
                slot.putStack(stack1);
-               maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(slot.getStack().getMaxStackSize(), slot.getSlotStackLimit()));
+               maxStackSize = Math.min(slot.getInventory().getMaxStackSize(), Math.min(slot.getStack().getMaxStackSize(), slot.getSlotStackLimit()));
                stackToMove.stackSize = Math.max(stackToMove.stackSize - stack1.stackSize, 0);
                slot.onSlotChanged();
                success = true;

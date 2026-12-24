@@ -18,8 +18,8 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.event.GrenadeExplodeEvent;
 import com.fiskmods.heroes.util.FiskServerUtils;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerChangedDimensionEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerLoggedInEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerLoggedOutEvent;
@@ -262,7 +262,7 @@ public enum CommonEventHandlerFT {
          if (stack.getItem() instanceof ArmorItem) {
             event.player.setItemSlot(4 - ((ArmorItem)stack.getItem()).armorType, stack);
          } else if (event.player instanceof Player) {
-            event.player.inventory.setItem(0, stack);
+            event.player.getInventory().setItem(0, stack);
          } else {
             event.player.setItemSlot(0, stack);
          }

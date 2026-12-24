@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.level;
+package com.fiskmods.gameboii.level();
 
 import com.fiskmods.gameboii.GameboiiMath;
 import com.fiskmods.gameboii.engine.BoundingBox;
@@ -19,12 +19,12 @@ public abstract class MovingLevelObject extends LevelObject {
    @Override
    public void onUpdate() {
       super.onUpdate();
-      if (this.level != null) {
+      if (this.level() != null) {
          float mx = GameboiiMath.clamp(this.getDeltaMovement().x, -0.01F, 0.01F);
          float my = GameboiiMath.clamp(this.getDeltaMovement().y, -0.01F, 0.01F);
          this.move(this.getDeltaMovement().x, this.getDeltaMovement().y);
 
-         for (LevelObject obj : this.level.getIntersectingObjects(this, this.getBoundingBox().addCoord(mx, my))) {
+         for (LevelObject obj : this.level().getIntersectingObjects(this, this.getBoundingBox().addCoord(mx, my))) {
             this.onCollideWith(obj);
             obj.onCollideWith(this);
          }
@@ -43,7 +43,7 @@ public abstract class MovingLevelObject extends LevelObject {
    }
 
    public void move(float x, float y) {
-      List<BoundingBox> list = this.level.getCollisions(this, this.getBoundingBox().addCoord(x, y));
+      List<BoundingBox> list = this.level().getCollisions(this, this.getBoundingBox().addCoord(x, y));
       float x1 = x;
       float y1 = y;
 
@@ -64,7 +64,7 @@ public abstract class MovingLevelObject extends LevelObject {
          x = x1;
          y = this.stepHeight;
          BoundingBox bb = this.getBoundingBox().copy();
-         list = this.level.getCollisions(this, this.getBoundingBox().addCoord(x, y));
+         list = this.level().getCollisions(this, this.getBoundingBox().addCoord(x, y));
 
          for (BoundingBox element : list) {
             y = element.calculateYOffset(this.getBoundingBox(), y);

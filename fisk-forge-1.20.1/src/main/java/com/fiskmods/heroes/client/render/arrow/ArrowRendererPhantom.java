@@ -23,7 +23,7 @@ public class ArrowRendererPhantom extends ArrowRenderer {
 
       for (int i = 0; i < 3; i++) {
          GL11.glTranslatef(1.0F, 0.0F, 0.0F);
-         itemRenderer.renderItem(mc.player, new ItemStack(ModBlocks.unstableQuantumMatter, 1, 2), 0);
+         itemRenderer.renderItem(mc.player, new ItemStack(ModBlocks.unstableQuantumMatter, 1), 0);
       }
 
       SHRenderHelper.setLighting(15728880);

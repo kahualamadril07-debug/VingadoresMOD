@@ -292,7 +292,7 @@ public class SHHelper {
    }
 
    public static BlockStack getSmeltingResult(Block block, int metadata) {
-      return BlockStack.fromItemStack(FurnaceRecipes.instance().getSmeltingResult(new ItemStack(block, 1, metadata == -1 ? 32767 : metadata)));
+      return BlockStack.fromItemStack(FurnaceRecipes.instance().getSmeltingResult(new ItemStack(block, 1)));
    }
 
    public static boolean canPlayerSeeMartianInvis(Player clientPlayer) {

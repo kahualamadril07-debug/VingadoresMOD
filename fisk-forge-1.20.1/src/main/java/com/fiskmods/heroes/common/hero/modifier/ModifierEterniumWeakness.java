@@ -26,7 +26,7 @@ public class ModifierEterniumWeakness extends Modifier {
          if (entity instanceof Player) {
             Player player = (Player)entity;
 
-            for (ItemStack stack : player.inventory.mainInventory) {
+            for (ItemStack stack : player.getInventory().mainInventory) {
                if (stack != null && SHHelper.isPoisonEternium(stack.getItem())) {
                   flag = true;
                   break;

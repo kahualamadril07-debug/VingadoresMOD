@@ -14,7 +14,7 @@ public class MessageUpdateArmor extends AbstractMessage<MessageUpdateArmor> {
 
    public MessageUpdateArmor(Player player) {
       this.id = player.getId();
-      this.armor = player.inventory.armorInventory;
+      this.armor = player.getInventory().armorInventory;
    }
 
    public void fromBytes(ByteBuf buf) {
@@ -37,7 +37,7 @@ public class MessageUpdateArmor extends AbstractMessage<MessageUpdateArmor> {
    public void receive() {
       Player player = this.getPlayer(this.id);
       if (player != null) {
-         player.inventory.armorInventory = this.armor;
+         player.getInventory().armorInventory = this.armor;
       }
    }
 }

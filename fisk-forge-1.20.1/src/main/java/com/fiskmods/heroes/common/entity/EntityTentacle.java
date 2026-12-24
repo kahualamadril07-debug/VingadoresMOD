@@ -532,7 +532,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
    }
 
    protected void defineSynchedData() {
-      this.entityData.define(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    public void startJab(int type) {
@@ -767,7 +767,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 
       if (this.casterEntity != null && this.casterEntity instanceof Player) {
          if (this.casterName == null || this.casterName.length() == 0) {
-            this.casterName = this.casterEntity.getName();
+            this.casterName = this.casterEntity.getName().getString();
          }
 
          nbt.putBoolean("IsLifting", Vars.TENTACLE_LIFT.get(this.casterEntity));

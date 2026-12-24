@@ -27,7 +27,7 @@ public class Bullet {
    }
 
    public ItemStack create(int stackSize) {
-      return new ItemStack(ModItems.bullet, stackSize, this.hash);
+      return new ItemStack(ModItems.bullet, stackSize);
    }
 
    public ItemStack create() {

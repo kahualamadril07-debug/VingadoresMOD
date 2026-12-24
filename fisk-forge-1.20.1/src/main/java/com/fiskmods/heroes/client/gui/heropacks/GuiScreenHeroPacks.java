@@ -35,7 +35,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Util;
-import net.minecraft.util.Util.EnumOS;
+import net.minecraft.Util.OperatingSystem;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.fiskmods.heroes.client.compat.Sys;

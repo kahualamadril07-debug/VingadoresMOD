@@ -73,4 +73,5 @@ public class GuiButton {
    public Object initGui(Object... args) { return null; }
    public Object mouseClicked(Object... args) { return null; }
    public Object updateScreen(Object... args) { return null; }
+   public net.minecraft.world.level.Level level() { return this.level instanceof net.minecraft.world.level.Level ? (net.minecraft.world.level.Level) this.level : null; }
 }

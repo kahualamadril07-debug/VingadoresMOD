@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileTracker;
 import com.fiskmods.heroes.common.projectile.ProjectileTrail;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.Vectors;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;

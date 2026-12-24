@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.item.IBattlegearSheathed;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import mods.battlegear2.api.RenderPlayerEventChild.PlayerElementType;
 import mods.battlegear2.api.RenderPlayerEventChild.PreRenderSheathed;
 import net.minecraft.world.entity.player.Player;

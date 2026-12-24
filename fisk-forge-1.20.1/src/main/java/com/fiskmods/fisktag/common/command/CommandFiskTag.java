@@ -302,7 +302,7 @@ public class CommandFiskTag extends CommandBase {
 
                      FTPlayerData.getData(player).setState(FTPlayerData.PlayerState.PLAYING);
                      session.respawn(player, FiskTagMatch.MatchState.UNKNOWN);
-                     notifyOperators(sender, this, "commands.fisktag.join.success", new Object[]{sender.getName()});
+                     notifyOperators(sender, this, "commands.fisktag.join.success", new Object[]{sender.getName().getString()});
                      return;
                   }
 

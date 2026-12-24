@@ -144,7 +144,7 @@ public class Book {
 
          Item item = (Item)Item.itemRegistry.getObject(id);
          if (item != null) {
-            return new ItemStack(item, 1, metadata);
+            return new ItemStack(item, 1);
          }
       }
 

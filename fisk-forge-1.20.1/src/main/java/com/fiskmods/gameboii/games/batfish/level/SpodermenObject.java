@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.Engine;
 import com.fiskmods.gameboii.games.batfish.Batfish;
@@ -55,8 +55,8 @@ public class SpodermenObject extends LivingLevelObject {
          mask.motionX = mask.getDeltaMovement().x + (this.facing ? -1 : 1) * 6;
          mask.getDeltaMovement().y += 3.0F;
          ship.motionY = (float)(ship.getDeltaMovement().y + 0.2);
-         this.level.define(mask);
-         this.level.define(ship);
+         this.level().addObject(mask);
+         this.level().addObject(ship);
          this.unmasked = true;
       }
    }

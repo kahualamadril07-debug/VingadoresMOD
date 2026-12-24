@@ -48,8 +48,8 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(16, 0);
-      this.entityData.define(17, (byte)0);
+      this.entityData.addObject(16, 0);
+      this.entityData.addObject(17, (byte)0);
    }
 
    protected void applyEntityAttributes() {

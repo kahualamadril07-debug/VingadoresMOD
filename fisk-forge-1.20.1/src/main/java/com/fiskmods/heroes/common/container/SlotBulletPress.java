@@ -59,7 +59,7 @@ public class SlotBulletPress extends Slot {
                ItemStack stack2 = stack1.getItem().getContainerItem(stack1);
                if (stack2 != null && stack2.isItemStackDamageable() && stack2.getDamageValue() > stack2.getMaxDurability()) {
                   MinecraftForge.EVENT_BUS.post(new PlayerDestroyItemEvent(this.player, stack2));
-               } else if (!stack1.getItem().doesContainerItemLeaveCraftingGrid(stack1) || !this.player.inventory.addItemStackToInventory(stack2)) {
+               } else if (!stack1.getItem().doesContainerItemLeaveCraftingGrid(stack1) || !this.player.getInventory().addItemStackToInventory(stack2)) {
                   if (this.craftMatrix.getItem(i) == null) {
                      this.craftMatrix.setItem(i, stack2);
                   } else {

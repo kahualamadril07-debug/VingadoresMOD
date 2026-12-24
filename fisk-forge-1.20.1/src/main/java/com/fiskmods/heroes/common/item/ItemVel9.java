@@ -45,7 +45,7 @@ public class ItemVel9 extends Item {
             return new ItemStack(Items.glass_bottle);
          }
 
-         player.inventory.addItemStackToInventory(new ItemStack(Items.glass_bottle));
+         player.getInventory().addItemStackToInventory(new ItemStack(Items.glass_bottle));
       }
 
       return stack;

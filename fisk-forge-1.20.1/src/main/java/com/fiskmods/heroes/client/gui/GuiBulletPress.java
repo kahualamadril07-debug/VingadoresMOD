@@ -31,7 +31,7 @@ public class GuiBulletPress extends GuiContainer {
       String s = I18n.format("gui.bullet_press", new Object[0]);
       this.font.drawString(s, (this.xSize - this.font.getStringWidth(s)) / 2, 6, 4210752);
       this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
-      if (this.mc.player.inventory.getItemStack() == null) {
+      if (this.mc.player.getInventory().getItemStack() == null) {
          mouseX -= this.guiLeft;
          mouseY -= this.guiTop;
          s = null;

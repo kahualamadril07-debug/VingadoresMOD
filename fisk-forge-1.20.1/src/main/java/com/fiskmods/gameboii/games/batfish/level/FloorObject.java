@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.Engine;
 import com.fiskmods.gameboii.games.batfish.BatfishGraphics;
@@ -48,10 +48,10 @@ public class FloorObject extends LevelObject {
                float right = this.getX() + this.width / 2;
                float mid = obj.getX();
                int i = 13;
-               this.level.define(new FloorObject(left, this.getY(), (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
-               this.level.define(new FloorObject(mid + i, this.getY(), (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
-               this.level.define(new FloorGap(mid - i, this.getY(), -1, this.isWood, this.isBossFloor));
-               this.level.define(new FloorGap(mid - i, this.getY(), 1, this.isWood, this.isBossFloor));
+               this.level().addObject(new FloorObject(left, this.getY(), (int)Math.ceil(mid - left - i), this.isWood, this.isBossFloor));
+               this.level().addObject(new FloorObject(mid + i, this.getY(), (int)Math.ceil(right - mid - i), this.isWood, this.isBossFloor));
+               this.level().addObject(new FloorGap(mid - i, this.getY(), -1, this.isWood, this.isBossFloor));
+               this.level().addObject(new FloorGap(mid - i, this.getY(), 1, this.isWood, this.isBossFloor));
             } else {
                Engine.displayScreen(new ScreenGameOver(player.getY(), player.currentCoins));
                player.reset();

@@ -346,7 +346,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          Player player = players.get(i);
          boolean victory = i == 0;
          if (victory) {
-            IChatComponent c = new ChatComponentText(player.getName());
+            IChatComponent c = new ChatComponentText(player.getName().getString());
             c = new ChatComponentTranslation("fisktag.ingame.win.player", new Object[]{c});
             c.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
             FTHelper.broadcastChatMessage(world, c);
@@ -405,9 +405,9 @@ public class ServerFiskTagMatch extends FiskTagMatch {
 
       Vars.WEAPON_ANIMATION_TIMER.set(player, 0.0F);
       Vars.WEAPON_ANIMATION_SPIN_TIMER.set(player, 0.0F);
-      player.inventory.setItem(0, equipment.getValue());
-      player.inventory.currentItem = 0;
-      player.inventory.markDirty();
+      player.getInventory().setItem(0, equipment.getValue());
+      player.getInventory().currentItem = 0;
+      player.getInventory().markDirty();
       if (equipment.getKey() != null) {
          for (int i = 0; i < 4; i++) {
             player.setItemSlot(4 - i, equipment.getKey().createArmor(i));

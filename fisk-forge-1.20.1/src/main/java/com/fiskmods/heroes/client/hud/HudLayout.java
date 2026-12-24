@@ -1,8 +1,8 @@
 package com.fiskmods.heroes.client.hud;
 
 import com.fiskmods.heroes.client.gui.GuiGameboii;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.InputEvent.KeyInputEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;

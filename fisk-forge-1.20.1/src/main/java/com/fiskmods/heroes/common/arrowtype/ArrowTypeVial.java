@@ -44,7 +44,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
    @Override
    public void getListItems(Item item, CreativeModeTab tab, List list) {
       ItemStack stack = new ItemStack(item, 1, getIdFromArrow(this));
-      ItemTrickArrow.setItem(stack, new ItemStack(Items.potionitem, 1, 16384));
+      ItemTrickArrow.setItem(stack, new ItemStack(Items.potionitem, 1));
       list.add(stack);
    }
 

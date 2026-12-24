@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.npc.MerchantRecipe;
-import net.minecraft.world.entity.npc.MerchantRecipeList;
+import com.fiskmods.heroes.common.compat.MerchantRecipe;
+import com.fiskmods.heroes.common.compat.MerchantRecipeList;
 
 public enum VillagerPizzaChef implements IVillageTradeHandler {
    INSTANCE;

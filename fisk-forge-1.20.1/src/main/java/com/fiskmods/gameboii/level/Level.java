@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.level;
+package com.fiskmods.gameboii.level();
 
 import com.fiskmods.gameboii.engine.BoundingBox;
 import com.fiskmods.gameboii.engine.Point2f;

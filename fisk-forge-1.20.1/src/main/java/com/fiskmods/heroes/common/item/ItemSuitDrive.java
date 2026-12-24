@@ -126,7 +126,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
    @SideOnly(Side.CLIENT)
    public void getSubItems(Item item, CreativeModeTab tabs, List list) {
       for (int i = 0; i < 16; i++) {
-         list.add(new ItemStack(item, 1, i));
+         list.add(new ItemStack(item, 1));
       }
    }
 

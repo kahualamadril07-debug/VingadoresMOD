@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.Engine;
 import com.fiskmods.gameboii.ISaveObject;
@@ -121,7 +121,7 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
 
    @Override
    public void aiStep() {
-      if (this.level != null) {
+      if (this.level() != null) {
          if (this.onBossFloor) {
             this.skinAvailable[BatfishPlayer.Skin.SPODERMEN.ordinal()] = true;
          }

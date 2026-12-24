@@ -79,11 +79,11 @@ public class RenderSuitFabricator extends TileEntitySpecialRenderer {
                flag = true;
 
                for (int i = 0; i < 4; i++) {
-                  player.inventory.armorInventory[3 - i] = iter.createArmor(i);
+                  player.getInventory().armorInventory[3 - i] = iter.createArmor(i);
                }
             } else {
                for (int i = 0; i < 4; i++) {
-                  if ((player.inventory.armorInventory[3 - i] = tile.getItem(12 + i)) != null) {
+                  if ((player.getInventory().armorInventory[3 - i] = tile.getItem(12 + i)) != null) {
                      flag = true;
                   }
                }

@@ -94,7 +94,7 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
                player.setItemSlot(0, stack);
                tile.setItem(side, heldItem);
                if (heldItem != null) {
-                  tile.lastInteraction = player.getName();
+                  tile.lastInteraction = player.getName().getString();
                }
 
                tile.sendBlockUpdated();

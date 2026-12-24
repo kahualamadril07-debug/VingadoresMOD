@@ -20,7 +20,7 @@ public class ItemSubatomicBattery extends Item implements IItemListEntry {
 
    public void getSubItems(Item item, CreativeModeTab tab, List list) {
       list.add(new ItemStack(item));
-      list.add(new ItemStack(item, 1, 1000));
+      list.add(new ItemStack(item, 1));
    }
 
    public static float getCharge(ItemStack stack) {
@@ -29,7 +29,7 @@ public class ItemSubatomicBattery extends Item implements IItemListEntry {
 
    @Override
    public void getListItems(Item item, CreativeModeTab tab, List list) {
-      list.add(new ItemStack(item, 1, 1000));
+      list.add(new ItemStack(item, 1));
    }
 
    @Override

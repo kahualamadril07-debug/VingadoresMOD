@@ -229,14 +229,14 @@ public class CommandFiskHeroes extends CommandSH {
                         }
                      }
 
-                     notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.all", new Object[]{player.getName()});
+                     notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.all", new Object[]{player.getName().getString()});
                      return;
                   }
 
                   FabricatorData.NodeEntry e = node.get(player);
                   if (give == e.isUnlocked()) {
                      throw new CommandException(
-                        "commands.fiskheroes.fabricator." + (give ? "alreadyHave" : "dontHave"), new Object[]{player.getName(), args[2]}
+                        "commands.fiskheroes.fabricator." + (give ? "alreadyHave" : "dontHave"), new Object[]{player.getName().getString(), args[2]}
                      );
                   }
 
@@ -259,7 +259,7 @@ public class CommandFiskHeroes extends CommandSH {
                      component = node.getHoverName();
                   }
 
-                  notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.one", new Object[]{component, player.getName()});
+                  notifyOperators(sender, this, "commands.fiskheroes.fabricator." + arg + ".success.one", new Object[]{component, player.getName().getString()});
                   return;
                }
             }

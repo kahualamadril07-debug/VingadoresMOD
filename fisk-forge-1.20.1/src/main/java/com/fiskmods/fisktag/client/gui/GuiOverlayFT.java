@@ -2,8 +2,8 @@ package com.fiskmods.fisktag.client.gui;
 
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.network.Side;

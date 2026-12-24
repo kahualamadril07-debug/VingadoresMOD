@@ -57,7 +57,7 @@ public class ScreenIngame extends BatfishScreen {
 
    @Override
    public void update() {
-      this.level.onUpdate();
+      this.level().onUpdate();
       if (this.dialoguePrompt) {
          Batfish.INSTANCE.player.startDialogue(BatfishDialogue.PRO_1, true);
          this.dialoguePrompt = false;
@@ -108,7 +108,7 @@ public class ScreenIngame extends BatfishScreen {
          }
       }
 
-      for (LevelObject obj : this.level.objects.stream().sorted(RENDER_ORDER).collect(Collectors.toList())) {
+      for (LevelObject obj : this.level().objects.stream().sorted(RENDER_ORDER).collect(Collectors.toList())) {
          int x = getScreenPosX(this.width, GameboiiMath.interpolate(obj.getX(), obj.xo) - obj.width / 2.0F);
          int y = getScreenPosY(this.height, altitude, GameboiiMath.interpolate(obj.getY(), obj.yo));
          obj.draw(g2d, this, x, y, this.width, this.height, 3);

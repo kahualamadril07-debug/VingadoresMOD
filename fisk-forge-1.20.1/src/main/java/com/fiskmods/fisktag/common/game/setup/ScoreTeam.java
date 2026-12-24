@@ -73,7 +73,7 @@ public enum ScoreTeam {
    public boolean join(LivingEntity entity) {
       PlayerTeam team = this.get(entity.level);
       return team != null && !team.isSameTeam(entity.getTeam())
-         ? entity.level.getScoreboard().func_151392_a(entity.getName(), this.key)
+         ? entity.level.getScoreboard().func_151392_a(entity.getName().getString(), this.key)
          : false;
    }
 

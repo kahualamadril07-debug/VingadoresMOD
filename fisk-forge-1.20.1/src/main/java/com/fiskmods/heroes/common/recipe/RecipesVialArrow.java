@@ -68,7 +68,7 @@ public class RecipesVialArrow implements Recipe {
 
    public ItemStack getRecipeOutput() {
       ItemStack stack = ArrowTypeManager.VIAL.makeItem();
-      ItemTrickArrow.setItem(stack, new ItemStack(Items.potionitem, 1, 8192));
+      ItemTrickArrow.setItem(stack, new ItemStack(Items.potionitem, 1));
       return stack;
    }
 }

@@ -37,7 +37,7 @@ public class BlockLunarBricks extends Block {
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List list) {
       for (int i = 0; i < TEXTURE_NAMES.length; i++) {
-         list.add(new ItemStack(item, 1, i));
+         list.add(new ItemStack(item, 1));
       }
    }
 

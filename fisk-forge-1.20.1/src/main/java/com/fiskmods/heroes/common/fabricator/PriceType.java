@@ -30,23 +30,23 @@ public enum PriceType {
    }
 
    private static int getItems(Player player, Item item) {
-      return Stream.of(player.inventory.mainInventory).filter(t -> t != null && t.getItem() == item).mapToInt(t -> t.stackSize).sum();
+      return Stream.of(player.getInventory().mainInventory).filter(t -> t != null && t.getItem() == item).mapToInt(t -> t.stackSize).sum();
    }
 
    private static void consumeItems(Player player, int amount, Item item) {
       if (!player.level.isClientSide) {
-         for (int i = 0; i < player.inventory.mainInventory.length && amount > 0; i++) {
-            ItemStack stack = player.inventory.mainInventory[i];
+         for (int i = 0; i < player.getInventory().mainInventory.length && amount > 0; i++) {
+            ItemStack stack = player.getInventory().mainInventory[i];
             if (stack != null && stack.getItem() == item) {
                int j = Math.min(amount, stack.stackSize);
                amount -= j;
                if ((stack.stackSize -= j) <= 0) {
-                  player.inventory.mainInventory[i] = null;
+                  player.getInventory().mainInventory[i] = null;
                }
             }
          }
 
-         player.inventory.markDirty();
+         player.getInventory().markDirty();
       }
    }
 

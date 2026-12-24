@@ -25,7 +25,7 @@ public class BlockStack {
    }
 
    public static ItemStack toItemStackSafe(BlockStack stack) {
-      return stack != null && stack.block != null && stack.block != Blocks.air ? new ItemStack(stack.block, 1, stack.metadata) : null;
+      return stack != null && stack.block != null && stack.block != Blocks.air ? new ItemStack(stack.block, 1) : null;
    }
 
    public static String toStringSafe(BlockStack stack) {

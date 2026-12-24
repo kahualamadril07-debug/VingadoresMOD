@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterHelper;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ServerTickEvent;

@@ -34,7 +34,7 @@ public class ItemSwordBlade extends Item implements IItemListEntry {
    @SideOnly(Side.CLIENT)
    public void getSubItems(Item item, CreativeModeTab tab, List list) {
       for (int i = 0; i < NAMES.length; i++) {
-         list.add(new ItemStack(item, 1, i));
+         list.add(new ItemStack(item, 1));
       }
    }
 

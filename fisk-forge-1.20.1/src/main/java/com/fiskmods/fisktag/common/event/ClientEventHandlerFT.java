@@ -29,8 +29,8 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.ClientTickEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.compat.event.TickEvent.RenderTickEvent;
@@ -41,7 +41,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.EntityFX;
-import net.minecraft.client.renderer.InventoryEffectRenderer;
+import com.fiskmods.heroes.client.compat.InventoryEffectRenderer;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.client.compat.RenderManager;
@@ -75,13 +75,13 @@ public enum ClientEventHandlerFT {
          return null;
       } else {
          return hero != null && hero.getFuncBoolean(this.mc.player, "fisktagScroll", false) ? i -> {
-            int curr = this.mc.player.inventory.currentItem;
+            int curr = this.mc.player.getInventory().currentItem;
             curr = (curr + i) % 2;
             if (curr < 0) {
                curr = 1;
             }
 
-            this.mc.player.inventory.currentItem = curr;
+            this.mc.player.getInventory().currentItem = curr;
             HudElementTutorial.get().get(TutorialElementAbility.class).ifPresent(TutorialElement::close);
          } : i -> {};
       }
@@ -166,9 +166,9 @@ public enum ClientEventHandlerFT {
                if (this.mc.player != null) {
                   HeroIteration iter = HeroTracker.iter(this.mc.player);
                   if (iter != null && iter.hero.getFuncBoolean(this.mc.player, "fisktagScroll", false)) {
-                     this.mc.player.inventory.currentItem = Mth.clamp(this.mc.player.inventory.currentItem, 0, 1);
+                     this.mc.player.getInventory().currentItem = Mth.clamp(this.mc.player.getInventory().currentItem, 0, 1);
                   } else {
-                     this.mc.player.inventory.currentItem = 0;
+                     this.mc.player.getInventory().currentItem = 0;
                   }
                }
             }

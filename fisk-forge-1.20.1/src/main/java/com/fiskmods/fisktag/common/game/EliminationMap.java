@@ -83,15 +83,15 @@ public class EliminationMap {
    }
 
    public Collection<EliminationMap.Elimination> get(Entity entity) {
-      return this.get(entity.getName());
+      return this.get(entity.getName().getString());
    }
 
    public void put(Entity owner, Entity target) {
-      this.put(owner.getName(), new EliminationMap.Elimination(target.getName()));
+      this.put(owner.getName().getString(), new EliminationMap.Elimination(target.getName().getString()));
    }
 
    public boolean isEliminated(Entity entity) {
-      return this.isEliminated(entity.getName());
+      return this.isEliminated(entity.getName().getString());
    }
 
    public ListTag save() {

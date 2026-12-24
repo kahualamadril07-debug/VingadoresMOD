@@ -339,4 +339,5 @@ public class EntityFX {
       this.motionY = v.y;
       this.motionZ = v.z;
    }
+   public net.minecraft.world.entity.player.Inventory getInventory() { return this.inventory instanceof net.minecraft.world.entity.player.Inventory ? (net.minecraft.world.entity.player.Inventory) this.inventory : new net.minecraft.world.entity.player.Inventory(null); }
 }

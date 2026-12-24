@@ -122,7 +122,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          float scale = 30.0F;
 
          for (int i = 0; i < 4; i++) {
-            player.inventory.armorInventory[i] = this.container.input.getItem(3 - i);
+            player.getInventory().armorInventory[i] = this.container.input.getItem(3 - i);
          }
 
          player.setup(DisplayEntity.Type.ITERATOR_PREVIEW);

@@ -38,15 +38,15 @@ public interface ScoreTally {
    }
 
    default int get(Entity entity) {
-      return this.get(entity.getName());
+      return this.get(entity.getName().getString());
    }
 
    default void put(Entity entity, int value) {
-      this.put(entity.getName(), value);
+      this.put(entity.getName().getString(), value);
    }
 
    default void add(Entity entity, int amount) {
-      this.add(entity.getName(), amount);
+      this.add(entity.getName().getString(), amount);
    }
 
    default Comparator<Entity> comparator() {

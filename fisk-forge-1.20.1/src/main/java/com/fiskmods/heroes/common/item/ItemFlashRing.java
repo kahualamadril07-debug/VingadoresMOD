@@ -101,7 +101,7 @@ public class ItemFlashRing extends ItemUntextured implements IItemListEntry {
    public void swapArmor(Player player, ItemStack stack, int slot) {
       if (stack != null) {
          ItemStack armor = ItemStack.copyItemStack(player.getCurrentArmor(slot));
-         if (armor != null && !player.inventory.addItemStackToInventory(armor)) {
+         if (armor != null && !player.getInventory().addItemStackToInventory(armor)) {
             player.entityDropItem(armor, 0.0F);
          }
 

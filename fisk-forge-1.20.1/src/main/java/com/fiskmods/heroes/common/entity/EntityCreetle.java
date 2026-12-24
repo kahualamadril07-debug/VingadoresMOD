@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileSimulator;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehaviorBullet;
 import com.fiskmods.heroes.common.world.sfx.SFXGunShoot;
-import net.minecraftforge.eventbus.api.Event.Result;
+import com.fiskmods.heroes.common.compat.Event.Result;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobType;
@@ -54,8 +54,8 @@ public class EntityCreetle extends Monster {
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(12, (byte)0);
-      this.entityData.define(13, (byte)1);
+      this.entityData.addObject(12, (byte)0);
+      this.entityData.addObject(13, (byte)1);
    }
 
    public void refreshDimensions(int size) {

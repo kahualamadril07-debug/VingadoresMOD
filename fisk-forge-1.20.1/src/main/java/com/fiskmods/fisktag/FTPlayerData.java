@@ -162,7 +162,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
             this.player.setHealth(0.0F);
 
             for (Objective obj : this.player.level.getScoreboard().func_96520_a(ObjectiveCriteria.deathCount)) {
-               Score score = this.player.getWorldScoreboard().getValueFromObjective(this.player.getName(), obj);
+               Score score = this.player.getWorldScoreboard().getValueFromObjective(this.player.getName().getString(), obj);
                score.func_96648_a();
             }
 
@@ -357,7 +357,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
                }
 
                for (Objective objective : c) {
-                  Score score = living.level.getScoreboard().getValueFromObjective(living.getName(), objective);
+                  Score score = living.level.getScoreboard().getValueFromObjective(living.getName().getString(), objective);
                   score.decreaseScore(1);
                }
 
@@ -445,7 +445,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
    }
 
    public boolean isBountyTarget(Entity entity) {
-      return Objects.equals(entity.getName(), this.bountyTarget);
+      return Objects.equals(entity.getName().getString(), this.bountyTarget);
    }
 
    public boolean hasBountyTarget() {

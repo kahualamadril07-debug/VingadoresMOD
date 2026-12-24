@@ -164,7 +164,7 @@ public class HudElementScoreboard extends HudElement {
          boolean focusOnPlayer = true;
 
          for (int row = 0; row < entries.size(); row++) {
-            if (entries.get(row).name.equals(this.mc.player.getName())) {
+            if (entries.get(row).name.equals(this.mc.player.getName().getString())) {
                focusOnPlayer = !entries.get(row).isEliminated();
                playerRow = row;
                break;
@@ -180,7 +180,7 @@ public class HudElementScoreboard extends HudElement {
       for (int row = min; row <= max; row++) {
          int left = 0;
          FTScoreboard.Entry e = row < entries.size() && row < max ? entries.get(row) : null;
-         boolean highlight = e != null && e.name.equals(this.mc.player.getName());
+         boolean highlight = e != null && e.name.equals(this.mc.player.getName().getString());
 
          for (int col = 0; col < METRICS.length; col++) {
             int w = METRIC_W[col];

@@ -34,7 +34,7 @@ public class ItemDisplayCase extends ItemUntextured {
             EnumChatFormatting.DARK_GRAY
                + Language.translateToLocalFormatted(
                   "tooltip.displayCase." + s,
-                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1, stack.metadata).getHoverName() + EnumChatFormatting.DARK_GRAY}
+                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1).getHoverName() + EnumChatFormatting.DARK_GRAY}
                )
          );
       }

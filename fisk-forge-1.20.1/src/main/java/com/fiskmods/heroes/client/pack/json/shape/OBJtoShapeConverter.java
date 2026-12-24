@@ -4,10 +4,10 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileWriter;
-import net.minecraftforge.client.model.obj.Face;
-import net.minecraftforge.client.model.obj.GroupObject;
-import net.minecraftforge.client.model.obj.Vertex;
-import net.minecraftforge.client.model.obj.WavefrontObject;
+import com.fiskmods.heroes.client.compat.Face;
+import com.fiskmods.heroes.client.compat.GroupObject;
+import com.fiskmods.heroes.client.compat.Vertex;
+import com.fiskmods.heroes.client.compat.WavefrontObject;
 
 public class OBJtoShapeConverter {
    public OBJtoShapeConverter() {

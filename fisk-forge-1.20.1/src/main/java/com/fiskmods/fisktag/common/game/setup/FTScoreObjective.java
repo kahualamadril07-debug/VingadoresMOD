@@ -45,7 +45,7 @@ public enum FTScoreObjective {
    }
 
    public Score getScore(Entity entity) {
-      return this.getScore(entity.level, entity.getName());
+      return this.getScore(entity.level, entity.getName().getString());
    }
 
    public int points(Entity entity) {

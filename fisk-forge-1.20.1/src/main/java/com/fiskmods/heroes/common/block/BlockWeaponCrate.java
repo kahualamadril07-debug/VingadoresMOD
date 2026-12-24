@@ -59,8 +59,8 @@ public class BlockWeaponCrate extends Block {
       DROPS.put(new ItemStack(ModItems.beretta93r), 1.5F);
       DROPS.put(new ItemStack(ModItems.gunBase), 1.0F);
       DROPS.put(new ItemStack(ModItems.handle), 2.0F);
-      DROPS.put(new ItemStack(ModItems.swordBlade, 1, 0), 1.0F);
-      DROPS.put(new ItemStack(ModItems.swordBlade, 1, 1), 1.0F);
+      DROPS.put(new ItemStack(ModItems.swordBlade, 1), 1.0F);
+      DROPS.put(new ItemStack(ModItems.swordBlade, 1), 1.0F);
       DROPS.put(new ItemStack(ModItems.rifleBase), 0.75F);
    }
 }

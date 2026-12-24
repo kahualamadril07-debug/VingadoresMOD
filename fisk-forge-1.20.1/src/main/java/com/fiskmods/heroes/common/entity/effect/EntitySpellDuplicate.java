@@ -163,9 +163,9 @@ public class EntitySpellDuplicate
       }
    }
 
-   public String getName() {
+   public String getCommandSenderName() {
       LivingEntity owner = this.getOwner();
-      return owner != null ? owner.getName() : super.getName();
+      return owner != null ? owner.getName().getString() : super.getName().getString();
    }
 
    public AABB getCollisionBox(Entity entity) {
@@ -202,8 +202,8 @@ public class EntitySpellDuplicate
 
    public void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(16, "");
-      this.entityData.define(17, 0.0F);
+      this.entityData.addObject(16, "");
+      this.entityData.addObject(17, 0.0F);
    }
 
    public String func_152113_b() {

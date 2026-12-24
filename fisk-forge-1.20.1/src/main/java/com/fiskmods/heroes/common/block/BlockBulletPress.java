@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.block;
 
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;

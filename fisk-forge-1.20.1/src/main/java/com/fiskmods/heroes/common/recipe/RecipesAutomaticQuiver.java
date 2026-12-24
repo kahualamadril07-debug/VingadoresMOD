@@ -53,6 +53,6 @@ public class RecipesAutomaticQuiver implements Recipe {
    }
 
    public ItemStack getRecipeOutput() {
-      return new ItemStack(ModItems.quiver, 1, 1);
+      return new ItemStack(ModItems.quiver, 1);
    }
 }

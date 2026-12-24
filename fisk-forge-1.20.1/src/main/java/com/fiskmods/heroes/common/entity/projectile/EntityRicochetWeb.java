@@ -35,7 +35,7 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
 
    @Override
    protected void defineSynchedData() {
-      this.entityData.define(2, (byte)0);
+      this.entityData.addObject(2, (byte)0);
    }
 
    @Override

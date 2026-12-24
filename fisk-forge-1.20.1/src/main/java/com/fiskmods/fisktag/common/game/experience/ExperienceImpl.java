@@ -15,7 +15,7 @@ public class ExperienceImpl implements Experience {
 
    @Override
    public int getLevel() {
-      return Math.min(this.level, 85);
+      return Math.min(this.level(), 85);
    }
 
    @Override
@@ -32,7 +32,7 @@ public class ExperienceImpl implements Experience {
          level = 85;
       }
 
-      if (this.level != level) {
+      if (this.level() != level) {
          this.level = level;
          this.isDirty = true;
       }

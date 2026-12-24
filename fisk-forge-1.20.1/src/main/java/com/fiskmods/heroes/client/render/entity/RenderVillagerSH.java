@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.model.entity.ModelVillagerSH;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBase;
-import net.minecraft.client.renderer.entity.RenderVillager;
+import com.fiskmods.heroes.client.compat.RenderVillager;
 
 @SideOnly(Side.CLIENT)
 public class RenderVillagerSH extends RenderVillager {

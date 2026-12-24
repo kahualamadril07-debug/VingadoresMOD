@@ -48,8 +48,8 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
 import com.google.common.collect.Lists;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import com.fiskmods.heroes.common.compat.event.TickEvent.PlayerTickEvent;
 import java.util.ArrayList;
@@ -124,8 +124,8 @@ public enum CommonEntityHandler {
                }
 
                if (!player.getAbilities.instabuild && --stack.stackSize == 0) {
-                  player.inventory.setItem(player.inventory.currentItem, jar);
-               } else if (!player.inventory.addItemStackToInventory(jar)) {
+                  player.getInventory().setItem(player.getInventory().currentItem, jar);
+               } else if (!player.getInventory().addItemStackToInventory(jar)) {
                   player.dropPlayerItemWithRandomChoice(jar, false);
                }
             }

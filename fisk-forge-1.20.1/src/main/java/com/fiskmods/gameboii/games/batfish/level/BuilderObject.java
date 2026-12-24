@@ -1,4 +1,4 @@
-package com.fiskmods.gameboii.games.batfish.level;
+package com.fiskmods.gameboii.games.batfish.level();
 
 import com.fiskmods.gameboii.games.batfish.Batfish;
 import com.fiskmods.gameboii.games.batfish.BatfishGraphics;
@@ -35,7 +35,7 @@ public class BuilderObject extends LivingLevelObject {
 
    @Override
    public void aiStep() {
-      if (this.level != null && Batfish.INSTANCE.player.getY() > this.getY() - 20.0F) {
+      if (this.level() != null && Batfish.INSTANCE.player.getY() > this.getY() - 20.0F) {
          this.panic = true;
       }
 

@@ -22,7 +22,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
    private int statusIconIndex = -1;
 
    public static void register(int id, String key, StatEffect value) {
-      REGISTRY.define(id, key, value);
+      REGISTRY.addObject(id, key, value);
    }
 
    public static StatEffect getEffectFromName(String key) {

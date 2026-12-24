@@ -523,7 +523,7 @@ public class Sidebar extends Gui implements FabricatorColors {
       EntityRenderItemPlayer player = ClientRenderHandler.fakePlayer;
       if (player != null) {
          for (int i = 0; i < 4; i++) {
-            player.inventory.armorInventory[i] = iter.createArmor(3 - i);
+            player.getInventory().armorInventory[i] = iter.createArmor(3 - i);
          }
 
          player.setup(iter, DisplayEntity.Type.DATABASE_PREVIEW);

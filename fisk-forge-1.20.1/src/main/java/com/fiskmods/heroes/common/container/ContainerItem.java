@@ -28,7 +28,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
 
    @Override
    public Slot makeInventorySlot(Inventory inventoryPlayer, int index, int x, int y) {
-      return this.inventory.containerItem == null && index == this.inventory.itemSlot ? new Slot(inventoryPlayer, index, x, y) {
+      return this.getInventory().containerItem == null && index == this.getInventory().itemSlot ? new Slot(inventoryPlayer, index, x, y) {
          public boolean canTakeStack(Player player) {
             return false;
          }
@@ -37,7 +37,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
 
    @Override
    public boolean canInteractWith(Player player) {
-      return this.inventory.stillValid(player);
+      return this.getInventory().stillValid(player);
    }
 
    public ItemStack transferStackInSlot(Player player, int slotId) {
@@ -46,20 +46,20 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
       if (slot != null && slot.getHasStack()) {
          ItemStack stack1 = slot.getStack();
          stack = stack1.copy();
-         if (this.inventory.factory.matches(stack)) {
+         if (this.getInventory().factory.matches(stack)) {
             return null;
          }
 
-         if (slotId < this.inventory.getContainerSize()) {
-            if (!this.mergeItemStack(stack1, this.inventory.getContainerSize(), this.inventorySlots.size(), true)) {
+         if (slotId < this.getInventory().getContainerSize()) {
+            if (!this.mergeItemStack(stack1, this.getInventory().getContainerSize(), this.inventorySlots.size(), true)) {
                return null;
             }
          } else {
-            if (!this.inventory.isItemValid(stack1)) {
+            if (!this.getInventory().isItemValid(stack1)) {
                return null;
             }
 
-            if (!this.mergeItemStack(stack1, 0, this.inventory.getContainerSize(), false)) {
+            if (!this.mergeItemStack(stack1, 0, this.getInventory().getContainerSize(), false)) {
                return null;
             }
          }
@@ -81,6 +81,6 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
    }
 
    public static boolean isInstance(Container container, int slot) {
-      return container instanceof ContainerItem && ((ContainerItem)container).inventory.itemSlot == slot;
+      return container instanceof ContainerItem && ((ContainerItem)container).getInventory().itemSlot == slot;
    }
 }

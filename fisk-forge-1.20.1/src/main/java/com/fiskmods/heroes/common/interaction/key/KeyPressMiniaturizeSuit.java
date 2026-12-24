@@ -37,7 +37,7 @@ public class KeyPressMiniaturizeSuit extends KeyPressBase {
          stack.setTag(new CompoundTag());
          ItemFlashRing.setContainedArmor(stack, sender.getItemBySlot(4), sender.getItemBySlot(3), sender.getItemBySlot(2), sender.getItemBySlot(1));
 
-         for (int i = 0; i < sender.inventory.armorInventory.length; i++) {
+         for (int i = 0; i < sender.getInventory().armorInventory.length; i++) {
             sender.setItemSlot(i + 1, null);
          }
 

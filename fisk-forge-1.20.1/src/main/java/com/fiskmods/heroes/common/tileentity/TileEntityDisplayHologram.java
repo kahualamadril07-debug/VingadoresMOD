@@ -165,7 +165,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
       boolean flag = this.isRedstonePowered();
       ItemStack[] stacks = new ItemStack[this.getContainerSize()];
-      System.arraycopy(this.inventory, 0, stacks, 0, this.inventory.length);
+      System.arraycopy(this.getInventory(), 0, stacks, 0, this.getInventory().length);
       super.onDataPacket(net, pkt);
       if (flag != this.isRedstonePowered()) {
          this.sendBlockUpdated();
@@ -191,7 +191,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
          }
 
          for (int i = 0; i < stacks.length; i++) {
-            if (!ItemStack.areItemStacksEqual(stacks[i], this.inventory[i])) {
+            if (!ItemStack.areItemStacksEqual(stacks[i], this.getInventory()[i])) {
                System.arraycopy(stacks, 0, this.transitionInventory, 0, stacks.length);
                this.isTransitioning = true;
                break;

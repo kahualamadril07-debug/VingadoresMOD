@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.sound;
 
 import java.util.Locale;
-import net.minecraft.world.level.block.Block.SoundType;
+import net.minecraft.world.level.block.SoundType;
 
 public enum SHSounds {
    BLOCK_BULLETPRESS_PRESS,

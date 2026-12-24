@@ -336,7 +336,7 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
       compound.putByte("shake", (byte)this.arrowShake);
       compound.putByte("inGround", (byte)(this.inGround ? 1 : 0));
       if ((this.shooterName == null || this.shooterName.length() == 0) && this.owner instanceof Player) {
-         this.shooterName = this.owner.getName();
+         this.shooterName = this.owner.getName().getString();
       }
 
       compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);

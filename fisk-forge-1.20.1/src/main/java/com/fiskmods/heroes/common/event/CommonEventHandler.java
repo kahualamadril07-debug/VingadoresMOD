@@ -37,9 +37,9 @@ import com.fiskmods.heroes.util.SHHelper;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event.Result;
+import com.fiskmods.heroes.common.compat.EventPriority;
+import com.fiskmods.heroes.common.compat.SubscribeEvent;
+import com.fiskmods.heroes.common.compat.Event.Result;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemCraftedEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemPickupEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.ItemSmeltedEvent;
@@ -75,7 +75,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.ChatStyle;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
-import net.minecraft.ReportedException;
+import com.fiskmods.heroes.common.compat.ReportedException;
 import net.minecraft.world.level.ChunkPos;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
@@ -226,7 +226,7 @@ public enum CommonEventHandler {
    }
 
    @SubscribeEvent
-   public void onChunkLoad(net.minecraftforge.event.level.ChunkEvent.Load event) {
+   public void onChunkLoad(net.minecraftforge.event.level().ChunkEvent.Load event) {
       LevelData info = event.world.getLevelData();
       if (event.world.provider.isSurfaceWorld() && info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled()) {
          ChunkCoordIntPair chunk = event.getChunk().getChunkCoordIntPair();
@@ -573,9 +573,9 @@ public enum CommonEventHandler {
             && (
                event.item.getOwner() == null
                   || event.item.lifespan - event.item.age <= 200
-                  || event.item.getOwner().equals(player.getName())
+                  || event.item.getOwner().equals(player.getName().getString())
             )
-            && (event.getResult() == Result.ALLOW || i <= 0 || this.pickupItem(player.inventory, stack, hero))) {
+            && (event.getResult() == Result.ALLOW || i <= 0 || this.pickupItem(player.getInventory(), stack, hero))) {
             if (stack.getItem() == Item.getItemFromBlock(Blocks.log)) {
                player.triggerAchievement(AchievementList.mineWood);
             }

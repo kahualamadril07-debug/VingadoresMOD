@@ -396,7 +396,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
             model.heldItemRight = usingItem && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemRight;
             model.heldItemLeft = usingItem && IDualItem.test(heldItem) && heldItem.getItemUseAction() == UseAnim.block ? 3 : model.heldItemLeft;
             if (FiskHeroes.isBattlegearLoaded) {
-               ItemStack offhand = ((InventoryPlayerBattle)player.inventory).getCurrentOffhandWeapon();
+               ItemStack offhand = ((InventoryPlayerBattle)player.getInventory()).getCurrentOffhandWeapon();
                if (offhand != null) {
                   model.heldItemLeft = 1;
                   if (player.getItemInUseCount() > 0 && player.getUseItem() == offhand) {
@@ -407,7 +407,7 @@ public class ItemHeroArmor extends ArmorItem implements ISpecialArmor, ITachyonC
                         model.aimedBow = true;
                      }
 
-                     heldItem = player.inventory.getMainHandItem();
+                     heldItem = player.getInventory().getMainHandItem();
                      model.heldItemRight = heldItem != null ? 1 : 0;
                   } else if (((IBattlePlayer)player).isBlockingWithShield()) {
                      model.heldItemLeft = 3;

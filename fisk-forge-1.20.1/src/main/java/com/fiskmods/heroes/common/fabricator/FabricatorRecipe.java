@@ -97,7 +97,7 @@ public class FabricatorRecipe {
       }
 
       public ItemStack createStack(int stackSize) {
-         ItemStack stack = new ItemStack(this.item, stackSize, this.metadata < 0 ? 0 : this.metadata);
+         ItemStack stack = new ItemStack(this.item, stackSize);
          stack.setTag(this.tag);
          return stack;
       }

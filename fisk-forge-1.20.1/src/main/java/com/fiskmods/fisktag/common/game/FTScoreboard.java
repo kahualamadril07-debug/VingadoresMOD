@@ -66,7 +66,7 @@ public class FTScoreboard {
    }
 
    private void updatePlayer(Player player, FiskTagMatch match, ScoreTeam team) {
-      String name = player.getName();
+      String name = player.getName().getString();
       FTScoreboard.Entry e = this.entries.get(name);
       int kills = FTScoreObjective.KILLS.points(player);
       int deaths = FTScoreObjective.DEATHS.points(player);
@@ -128,7 +128,7 @@ public class FTScoreboard {
          buf.writeShort(this.kills);
          buf.writeShort(this.deaths);
          buf.writeInt(this.score);
-         buf.writeByte(this.level);
+         buf.writeByte(this.level());
          buf.writeBoolean(this.isEliminated);
       }
 
@@ -162,7 +162,7 @@ public class FTScoreboard {
       }
 
       public int getLevel() {
-         return this.level;
+         return this.level();
       }
 
       public boolean isEliminated() {

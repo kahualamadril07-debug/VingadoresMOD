@@ -45,7 +45,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    public IIcon icon;
 
    public static void register(int id, String key, ArrowType value) {
-      REGISTRY.define(id, key, value);
+      REGISTRY.addObject(id, key, value);
    }
 
    public static ArrowType getArrowFromName(String key) {

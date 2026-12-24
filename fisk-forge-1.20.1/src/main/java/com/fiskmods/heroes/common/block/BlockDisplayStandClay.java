@@ -35,10 +35,10 @@ public class BlockDisplayStandClay extends BlockDisplayStand {
 
    @SideOnly(Side.CLIENT)
    public void getSubBlocks(Item item, CreativeModeTab tab, List list) {
-      list.add(new ItemStack(item, 1, 16));
+      list.add(new ItemStack(item, 1));
 
       for (int i = 0; i < ItemDye.dyeIcons.length; i++) {
-         list.add(new ItemStack(item, 1, i));
+         list.add(new ItemStack(item, 1));
       }
    }
 }

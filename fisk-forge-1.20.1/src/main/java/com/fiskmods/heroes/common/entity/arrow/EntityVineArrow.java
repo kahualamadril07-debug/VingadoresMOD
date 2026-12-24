@@ -95,7 +95,7 @@ public class EntityVineArrow extends EntityGrappleArrow {
    @Override
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(20, (byte)0);
+      this.entityData.addObject(20, (byte)0);
    }
 
    public boolean getIsSnake() {

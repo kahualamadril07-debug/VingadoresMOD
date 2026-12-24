@@ -52,14 +52,14 @@ public class ItemQuiver extends Item implements IEquipmentItem {
             && !ContainerItem.isInstance(player.openContainer, slot)) {
             InventoryQuiver quiver = InventoryQuiver.FACTORY.create(player, slot);
 
-            for (int i = 0; i < player.inventory.mainInventory.length; i++) {
-               ItemStack invStack = player.inventory.mainInventory[i];
+            for (int i = 0; i < player.getInventory().mainInventory.length; i++) {
+               ItemStack invStack = player.getInventory().mainInventory[i];
                if (invStack != null && quiver.isItemValidForSlot(0, invStack)) {
                   ItemStack stack1 = invStack.copy();
                   stack1.stackSize = 1;
                   if (quiver.addItemStackToInventory(stack1)) {
                      if (--invStack.stackSize <= 0) {
-                        player.inventory.mainInventory[i] = null;
+                        player.getInventory().mainInventory[i] = null;
                      }
                      break;
                   }
@@ -80,8 +80,8 @@ public class ItemQuiver extends Item implements IEquipmentItem {
 
    @SideOnly(Side.CLIENT)
    public void getSubItems(Item item, CreativeModeTab tab, List list) {
-      list.add(new ItemStack(item, 1, 0));
-      list.add(new ItemStack(item, 1, 1));
+      list.add(new ItemStack(item, 1));
+      list.add(new ItemStack(item, 1));
    }
 
    @SideOnly(Side.CLIENT)

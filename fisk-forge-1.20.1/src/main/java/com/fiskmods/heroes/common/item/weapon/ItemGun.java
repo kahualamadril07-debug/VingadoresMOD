@@ -256,7 +256,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       }
 
       InventoryAmmoBag inventory = InventoryAmmoBag.getInventory(player);
-      int size = player.inventory.mainInventory.length;
+      int size = player.getInventory().mainInventory.length;
       int padding = 0;
       if (inventory != null) {
          padding = inventory.getContainerSize();
@@ -264,7 +264,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       }
 
       for (int i = 0; i < size; i++) {
-         ItemStack stack1 = padding > 0 ? inventory.getItem(i) : player.inventory.mainInventory[i];
+         ItemStack stack1 = padding > 0 ? inventory.getItem(i) : player.getInventory().mainInventory[i];
          if (stack1 != null && stack1.getItem() == ModItems.bullet && (type == null || type.equals(Bullet.get(stack1)))) {
             type = Bullet.get(stack1);
             int toAdd = Math.min(stack1.stackSize, diff);
@@ -273,7 +273,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
                   if (padding > 0) {
                      inventory.setItem(i, null);
                   } else {
-                     player.inventory.mainInventory[i] = null;
+                     player.getInventory().mainInventory[i] = null;
                   }
                }
 
@@ -292,7 +292,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
 
          if (padding > 0) {
             if (--padding <= 0) {
-               size = player.inventory.mainInventory.length;
+               size = player.getInventory().mainInventory.length;
                i = 0;
             }
          }
@@ -317,8 +317,8 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
          return true;
       }
 
-      for (int i = 0; i < player.inventory.mainInventory.length; i++) {
-         ItemStack stack = player.inventory.mainInventory[i];
+      for (int i = 0; i < player.getInventory().mainInventory.length; i++) {
+         ItemStack stack = player.getInventory().mainInventory[i];
          if (stack != null && stack.getItem() == ModItems.bullet && (preferred == null || preferred.equals(Bullet.get(stack)))) {
             return true;
          }

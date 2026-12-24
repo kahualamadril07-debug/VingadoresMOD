@@ -40,7 +40,7 @@ public class SHGuiHandler implements IGuiHandler {
       BlockEntity tile = world.getBlockEntity(x, y, z);
       switch (id) {
          case 0:
-            return InventoryItemFactory.get(x).create(player, y).createContainer(player.inventory);
+            return InventoryItemFactory.get(x).create(player, y).createContainer(player.getInventory());
          case 1:
          case 4:
          case 5:
@@ -49,19 +49,19 @@ public class SHGuiHandler implements IGuiHandler {
          default:
             return null;
          case 2:
-            return new ContainerDisplayStand(player.inventory, (TileEntityDisplayStand)tile);
+            return new ContainerDisplayStand(player.getInventory(), (TileEntityDisplayStand)tile);
          case 3:
-            return new ContainerSuitFabricator(player.inventory, (TileEntitySuitFabricator)tile);
+            return new ContainerSuitFabricator(player.getInventory(), (TileEntitySuitFabricator)tile);
          case 6:
-            return new ContainerSuitIterator(player.inventory, world, x, y, z);
+            return new ContainerSuitIterator(player.getInventory(), world, x, y, z);
          case 7:
-            return new ContainerAlloySmeltery(player.inventory, (TileEntityAlloySmeltery)tile);
+            return new ContainerAlloySmeltery(player.getInventory(), (TileEntityAlloySmeltery)tile);
          case 8:
-            return new ContainerSuitAugmentor(player.inventory, world, x, y, z);
+            return new ContainerSuitAugmentor(player.getInventory(), world, x, y, z);
          case 11:
-            return new ContainerBulletPress(player.inventory, (TileEntityBulletPress)tile);
+            return new ContainerBulletPress(player.getInventory(), (TileEntityBulletPress)tile);
          case 12:
-            return new ContainerDisplayHologram(player.inventory, (TileEntityDisplayHologram)tile);
+            return new ContainerDisplayHologram(player.getInventory(), (TileEntityDisplayHologram)tile);
       }
    }
 
@@ -69,13 +69,13 @@ public class SHGuiHandler implements IGuiHandler {
       BlockEntity tile = world.getBlockEntity(x, y, z);
       switch (id) {
          case 0:
-            return InventoryItemFactory.get(x).create(player, y).createGui(player.inventory);
+            return InventoryItemFactory.get(x).create(player, y).createGui(player.getInventory());
          case 1:
             return new GuiDisguise();
          case 2:
-            return new GuiDisplayStand(player.inventory, (TileEntityDisplayStand)tile);
+            return new GuiDisplayStand(player.getInventory(), (TileEntityDisplayStand)tile);
          case 3:
-            return new GuiSuitFabricator(player.inventory, (TileEntitySuitFabricator)tile);
+            return new GuiSuitFabricator(player.getInventory(), (TileEntitySuitFabricator)tile);
          case 4:
             ItemStack stack = player.getMainHandItem();
             switch (x) {
@@ -117,28 +117,28 @@ public class SHGuiHandler implements IGuiHandler {
                      case 1:
                         return new GuiDebugBook(player, stack);
                      default:
-                        return new GuiSuitIterator(player.inventory, world, x, y, z);
+                        return new GuiSuitIterator(player.getInventory(), world, x, y, z);
                   }
                case 2:
                   return new GuiSuperheroesBook(player, stack, ItemCactusJournal.getBook(stack));
             }
          case 6:
-            return new GuiSuitIterator(player.inventory, world, x, y, z);
+            return new GuiSuitIterator(player.getInventory(), world, x, y, z);
          case 5:
          default:
             return null;
          case 7:
-            return new GuiAlloySmeltery(player.inventory, (TileEntityAlloySmeltery)tile);
+            return new GuiAlloySmeltery(player.getInventory(), (TileEntityAlloySmeltery)tile);
          case 8:
-            return new GuiSuitAugmentor(player.inventory, world, x, y, z);
+            return new GuiSuitAugmentor(player.getInventory(), world, x, y, z);
          case 9:
             return new GuiHeroTree((TileEntitySuitDatabase)tile);
          case 10:
             return new GuiSuitDownload((TileEntitySuitDatabase)tile);
          case 11:
-            return new GuiBulletPress(player.inventory, (TileEntityBulletPress)tile);
+            return new GuiBulletPress(player.getInventory(), (TileEntityBulletPress)tile);
          case 12:
-            return new GuiDisplayHologram(player.inventory, (TileEntityDisplayHologram)tile);
+            return new GuiDisplayHologram(player.getInventory(), (TileEntityDisplayHologram)tile);
       }
    }
 }

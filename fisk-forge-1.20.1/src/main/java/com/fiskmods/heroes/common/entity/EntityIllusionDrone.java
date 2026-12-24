@@ -53,8 +53,8 @@ public class EntityIllusionDrone extends FlyingMob implements Enemy, OwnableEnti
 
    protected void defineSynchedData() {
       super.defineSynchedData();
-      this.entityData.define(16, "");
-      this.entityData.define(17, (byte)0);
+      this.entityData.addObject(16, "");
+      this.entityData.addObject(17, (byte)0);
    }
 
    public String func_152113_b() {

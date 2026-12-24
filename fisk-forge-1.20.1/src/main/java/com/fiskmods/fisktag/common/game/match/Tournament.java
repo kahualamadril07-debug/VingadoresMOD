@@ -227,7 +227,7 @@ public class Tournament {
 
             IChatComponent points = new ChatComponentText(p);
             IChatComponent line = new ChatComponentText(s);
-            IChatComponent name = new ChatComponentText(player.getName());
+            IChatComponent name = new ChatComponentText(player.getName().getString());
             IChatComponent c = new ChatComponentTranslation("#%s - %s%s - %s", new Object[]{i + 1, line, points, name});
             points.getChatStyle().setColor(EnumChatFormatting.YELLOW);
             line.getChatStyle().setColor(EnumChatFormatting.DARK_GRAY);

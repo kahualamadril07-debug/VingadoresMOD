@@ -25,13 +25,13 @@ public class FTBroadcastData {
    public void toBytes(ByteBuf buf) {
       buf.writeByte(this.state.ordinal());
       buf.writeByte(this.spawnProtection);
-      buf.writeByte(this.level);
+      buf.writeByte(this.level());
    }
 
    public void accept(Player player) {
       FTPlayerData data = FTPlayerData.getData(player);
       data.setState(this.state);
       data.spawnProtection = this.spawnProtection;
-      data.getExperience().setLevel(this.level);
+      data.getExperience().setLevel(this.level());
    }
 }
