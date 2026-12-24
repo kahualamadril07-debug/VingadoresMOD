@@ -44,7 +44,7 @@ import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import com.fiskmods.heroes.client.compat.GuiContainer;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -165,9 +165,9 @@ public enum ClientEventHandler {
          if (text != null) {
             SHReflection.splashTextField.set(event.gui, text);
          }
-      } else if (event.gui instanceof GuiContainerCreative) {
+      } else if (event.gui instanceof CreativeModeInventoryScreen) {
          List<GuiButton> buttonList = SHReflection.buttonListField.get(event.gui);
-         buttonList.add(new GuiSuitFilterButton((GuiContainerCreative)event.gui));
+         buttonList.add(new GuiSuitFilterButton((CreativeModeInventoryScreen)event.gui));
       } else if (event.gui instanceof GuiOptions) {
          List<GuiButton> buttonList = SHReflection.buttonListField.get(event.gui);
          buttonList.add(new GuiHeroPackButton(event.gui.width / 2 - 155, event.gui.height / 6 + 48 - 6));
@@ -179,7 +179,7 @@ public enum ClientEventHandler {
 
    @SubscribeEvent
    public void onDrawScreenPost(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post event) {
-      if (event.gui instanceof GuiContainerCreative) {
+      if (event.gui instanceof CreativeModeInventoryScreen) {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (b.isMouseOver() && b instanceof GuiSuitFilterButton) {
                SHReflection.drawHoveringText(
@@ -221,7 +221,7 @@ public enum ClientEventHandler {
             return;
          }
 
-         ISound sound = event.sound;
+         SoundInstance sound = event.sound;
          if (sound.getClass() == PositionedSoundRecord.class) {
             float pitchMultiplier = TickrateHandler.clientTickrate / 20.0F;
             if (sound.getSoundLocation().toString().equals(SHSounds.RANDOM_BATFISH.toString())) {
@@ -294,8 +294,8 @@ public enum ClientEventHandler {
    @SubscribeEvent
    public void onItemTooltip(ItemTooltipEvent event) {
       if (event.itemStack.getItem() instanceof ItemHeroArmor) {
-         if (this.mc.currentScreen instanceof GuiContainerCreative) {
-            if (((GuiContainerCreative)this.mc.currentScreen).func_147056_g() != FiskHeroes.TAB_SUITS.getTabIndex()) {
+         if (this.mc.currentScreen instanceof CreativeModeInventoryScreen) {
+            if (((CreativeModeInventoryScreen)this.mc.currentScreen).func_147056_g() != FiskHeroes.TAB_SUITS.getTabIndex()) {
                return;
             }
 

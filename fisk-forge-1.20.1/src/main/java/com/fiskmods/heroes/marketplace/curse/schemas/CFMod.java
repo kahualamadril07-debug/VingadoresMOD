@@ -24,7 +24,7 @@ public class CFMod {
    }
 
    public static CFMod query(int id) throws MarketplaceException {
-      return CurseForge.query(CFMod.AbstractContainerMenu.class, "/v1/mods/" + id, t -> t.data != null && t.data.id != 0).data;
+      return CurseForge.query(CFMod.Container.class, "/v1/mods/" + id, t -> t.data != null && t.data.id != 0).data;
    }
 
    public String getWebsiteUrl() {
@@ -58,10 +58,10 @@ public class CFMod {
       return "CFModResponse [id=" + this.id + ", downloadCount=" + this.downloadCount + ", name=" + this.name + ", summary=" + this.summary + "]";
    }
 
-   private static class AbstractContainerMenu {
+   private static class Container {
       private CFMod data;
 
-      private AbstractContainerMenu() {
+      private Container() {
       }
    }
 

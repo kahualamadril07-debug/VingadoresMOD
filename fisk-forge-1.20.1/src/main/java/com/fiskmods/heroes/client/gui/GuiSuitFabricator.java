@@ -45,7 +45,7 @@ public class GuiSuitFabricator extends GuiContainer {
    private GuiButton printButton;
    private ItemStack hoveredMissingStack;
 
-   protected GuiSuitFabricator(AbstractContainerMenu container, TileEntitySuitFabricator tileentity) {
+   protected GuiSuitFabricator(Container container, TileEntitySuitFabricator tileentity) {
       super(container);
       this.tile = tileentity;
       this.ySize = 182;
@@ -100,7 +100,7 @@ public class GuiSuitFabricator extends GuiContainer {
             Map<FabricatorRecipe.RecipeStack, Integer> map = new HashMap<>(iter.hero.getRecipe().items);
 
             for (int i = 0; i < 10 && !map.isEmpty(); i++) {
-               ItemStack stack = this.tile.getStackInSlot(i);
+               ItemStack stack = this.tile.getItem(i);
                if (stack != null) {
                   Iterator<Entry<FabricatorRecipe.RecipeStack, Integer>> iterator = map.entrySet().iterator();
 
@@ -230,7 +230,7 @@ public class GuiSuitFabricator extends GuiContainer {
    public void render(int mouseX, int mouseY, float partialTicks) {
       this.hoveredMissingStack = null;
       super.render(mouseX, mouseY, partialTicks);
-      ItemStack stack = this.tile.getStackInSlot(10);
+      ItemStack stack = this.tile.getItem(10);
       if (this.hoveredMissingStack != null) {
          this.drawHoveringText(
             Arrays.asList(this.hoveredMissingStack.getHoverName(), EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),

@@ -15,7 +15,7 @@ import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -49,13 +49,13 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
             TileEntitySuitFabricator tile = (TileEntitySuitFabricator)tileentity;
 
             for (int i = 0; i < 4; i++) {
-               ItemStack stack = tile.getStackInSlot(12 + i);
+               ItemStack stack = tile.getItem(12 + i);
                if (stack != null) {
                   if (!player.inventory.addItemStackToInventory(stack)) {
                      player.dropPlayerItemWithRandomChoice(stack, false);
                   }
 
-                  tile.setInventorySlotContents(12 + i, null);
+                  tile.setItem(12 + i, null);
                   tile.sendBlockUpdated();
                   world.updateNeighborsAt(x, y, z, this);
                   return true;
@@ -169,7 +169,7 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
          BlockEntity tile = isVertical(metadata) ? world.getBlockEntity(x, y - 1, z) : world.getBlockEntity(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1]);
          return tile instanceof TileEntitySuitFabricator ? TileEntitySuitFabricator.calcRedstoneFromProgress(((TileEntitySuitFabricator)tile).printTime) : 0;
       } else {
-         return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
+         return Container.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
       }
    }
 

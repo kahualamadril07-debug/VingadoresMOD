@@ -23,7 +23,7 @@ public class CFFile implements FileInfo {
    }
 
    public static CFFile query(int modid, int fileid) throws MarketplaceException {
-      return CurseForge.query(CFFile.AbstractContainerMenu.class, "/v1/mods/" + modid + "/files/" + fileid, t -> t.data != null && t.data.id != 0).data;
+      return CurseForge.query(CFFile.Container.class, "/v1/mods/" + modid + "/files/" + fileid, t -> t.data != null && t.data.id != 0).data;
    }
 
    @Override
@@ -80,10 +80,10 @@ public class CFFile implements FileInfo {
          + "]";
    }
 
-   private static class AbstractContainerMenu {
+   private static class Container {
       private CFFile data;
 
-      private AbstractContainerMenu() {
+      private Container() {
       }
    }
 }

@@ -16,8 +16,8 @@ public class RecipesFireworkArrow implements Recipe {
       int arrow = 0;
       int firework = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (ArrowTypeManager.NORMAL.matches(stack)) {
                arrow++;
@@ -38,8 +38,8 @@ public class RecipesFireworkArrow implements Recipe {
       ItemStack arrow = null;
       ItemStack firework = null;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == Items.fireworks) {
                firework = stack;

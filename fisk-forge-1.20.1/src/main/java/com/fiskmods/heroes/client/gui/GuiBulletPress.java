@@ -36,7 +36,7 @@ public class GuiBulletPress extends GuiContainer {
          mouseY -= this.guiTop;
          s = null;
          if (new Rectangle(69, 42, 30, 11).contains(mouseX, mouseY)) {
-            BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(1));
+            BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getItem(1));
             if (casing != null) {
                s = I18n.format(
                   "gui.bullet_press.tolerance",
@@ -46,7 +46,7 @@ public class GuiBulletPress extends GuiContainer {
          }
 
          if (new Rectangle(69, 53, 30, 11).contains(mouseX, mouseY)) {
-            BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(2));
+            BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getItem(2));
             if (propellant != null) {
                s = I18n.format(
                   "gui.bullet_press.power",
@@ -66,8 +66,8 @@ public class GuiBulletPress extends GuiContainer {
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       this.mc.getTextureManager().bindTexture(TEXTURE);
       this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
-      BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(1));
-      BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getStackInSlot(2));
+      BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getItem(1));
+      BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getItem(2));
       if (casing != null) {
          EnumChatFormatting c = ItemBullet.BAR_COLORS[casing.tolerance - 1];
          SHRenderHelper.setChatColor(c, false);

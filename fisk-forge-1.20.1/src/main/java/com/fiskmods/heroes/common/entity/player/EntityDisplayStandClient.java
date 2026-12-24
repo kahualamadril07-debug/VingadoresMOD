@@ -30,7 +30,7 @@ public class EntityDisplayStandClient extends EntityDisplayStandBaseClient<TileE
 
    @Override
    public <U> U get(DataVar<U> data) {
-      ItemStack stack = this.displayStand.getStackInSlot(4);
+      ItemStack stack = this.displayStand.getItem(4);
       if (stack != null) {
          if (data == Vars.EQUIPPED_QUIVER && stack.getItem() == ModItems.quiver) {
             return (U)(new Quiver(this, stack));

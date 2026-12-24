@@ -27,8 +27,8 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
    public Quiver(Player player, ItemStack quiver) {
       InventoryQuiver inventory = InventoryQuiver.FACTORY.create(player, quiver);
 
-      for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
-         ItemStack arrow = inventory.getStackInSlot(slot);
+      for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+         ItemStack arrow = inventory.getItem(slot);
          if (arrow != null) {
             this.map.put(slot, Pair.of(ItemTrickArrow.getType(arrow), (arrow.stackSize - 1) / 21 + 1));
          }

@@ -15,8 +15,8 @@ public class RecipesChokutoKatana implements Recipe {
    public boolean matches(CraftingContainer inventory, Level world) {
       Item type = null;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (type != null || stack.getItem() != ModItems.katana && stack.getItem() != ModItems.chokuto) {
                return false;
@@ -30,8 +30,8 @@ public class RecipesChokutoKatana implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             ItemStack result = new ItemStack(
                stack.getItem() == ModItems.katana ? ModItems.chokuto : ModItems.katana, stack.stackSize, stack.getDamageValue()

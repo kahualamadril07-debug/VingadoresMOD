@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.bullet.BulletTip;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
@@ -38,13 +38,13 @@ public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> 
          stack = bullet.create(8);
       }
 
-      this.craftResult.setInventorySlotContents(0, stack);
+      this.craftResult.setItem(0, stack);
    }
 
    public void onContainerClosed(Player player) {
       super.onContainerClosed(player);
       if (!this.level.isClientSide) {
-         for (int i = 0; i < this.craftMatrix.getSizeInventory(); i++) {
+         for (int i = 0; i < this.craftMatrix.getContainerSize(); i++) {
             ItemStack stack = this.craftMatrix.getStackInSlotOnClosing(i);
             if (stack != null) {
                player.dropPlayerItemWithRandomChoice(stack, false);

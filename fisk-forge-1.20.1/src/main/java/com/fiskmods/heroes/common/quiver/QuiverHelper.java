@@ -17,7 +17,7 @@ public class QuiverHelper {
    }
 
    public static ItemStack getEquippedQuiver(Player player) {
-      return FiskServerUtils.getStackInSlot(player, Vars.EQUIPPED_QUIVER_SLOT.get(player));
+      return FiskServerUtils.getItem(player, Vars.EQUIPPED_QUIVER_SLOT.get(player));
    }
 
    public static InventoryQuiver getQuiverInventory(Player player) {
@@ -28,7 +28,7 @@ public class QuiverHelper {
       InventoryQuiver inventory = getQuiverInventory(player);
       if (inventory != null) {
          int slot = Vars.SELECTED_ARROW.get(player);
-         return inventory.getStackInSlot(slot) != null ? inventory.getStackInSlot(slot) : inventory.getFirstItemStack();
+         return inventory.getItem(slot) != null ? inventory.getItem(slot) : inventory.getFirstItemStack();
       } else {
          return null;
       }

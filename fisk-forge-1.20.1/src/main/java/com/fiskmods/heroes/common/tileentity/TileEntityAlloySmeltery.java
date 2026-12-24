@@ -29,9 +29,9 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
 
    public void updateEntity() {
       if (!this.level.isClientSide) {
-         ItemStack input1 = this.getStackInSlot(0);
-         ItemStack input2 = this.getStackInSlot(1);
-         ItemStack fuel = this.getStackInSlot(3);
+         ItemStack input1 = this.getItem(0);
+         ItemStack input2 = this.getItem(1);
+         ItemStack fuel = this.getItem(3);
          if (this.fuelAmount == 0 && fuel != null && fuel.getItem() == Items.blaze_powder) {
             fuel = this.shrink(fuel, 3, 1);
             this.fuelAmount = 8;
@@ -46,12 +46,12 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
          if (this.fuelAmount > 0 && input1 != null && input2 != null) {
             AlloyRecipes.AlloyRecipe alloy = AlloyRecipes.INSTANCE.getAlloy(input1, input2);
             if (alloy != null) {
-               ItemStack output = this.getStackInSlot(2);
+               ItemStack output = this.getItem(2);
                if ((
                      output == null
                         || output.isItemEqual(alloy.output)
                            && ItemStack.areItemStackTagsEqual(output, alloy.output)
-                           && output.stackSize + alloy.output.stackSize < Math.min(this.getInventoryStackLimit(), output.getMaxStackSize())
+                           && output.stackSize + alloy.output.stackSize < Math.min(this.getMaxStackSize(), output.getMaxStackSize())
                   )
                   && ++this.burnTime >= 200) {
                   if (input1.isItemEqual(alloy.input1)) {
@@ -63,7 +63,7 @@ public class TileEntityAlloySmeltery extends TileEntityContainer implements Tile
                   }
 
                   if (output == null) {
-                     this.setInventorySlotContents(2, alloy.output.copy());
+                     this.setItem(2, alloy.output.copy());
                   } else {
                      output.stackSize = output.stackSize + alloy.output.stackSize;
                   }

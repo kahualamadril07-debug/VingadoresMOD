@@ -10,6 +10,16 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.inventory\.IInventory', 'net.minecraft.world.inventory.Container')
+add(r'net\.minecraft\.world\.inventory\.IInventory', 'net.minecraft.world.inventory.Container')
+add(r'cpw\.mods\.fml\.relauncher\.FMLLaunchHandler', 'com.fiskmods.heroes.common.compat.FMLLaunchHandler')
+add(r'cpw\.mods\.fml\.relauncher\.IFMLLoadingPlugin', 'com.fiskmods.heroes.common.compat.IFMLLoadingPlugin')
+add(r'net\.minecraft\.launchwrapper\.Launch', 'com.fiskmods.heroes.common.compat.Launch')
+add(r'net\.minecraft\.launchwrapper\.', 'com.fiskmods.heroes.common.compat.')
+add(r'cpw\.mods\.fml\.relauncher\.', 'com.fiskmods.heroes.common.compat.')
+add(r'net\.minecraft\.client\.gui\.inventory\.GuiContainerCreative', 'net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen')
+add(r'net\.minecraft\.client\.gui\.screens\.inventory\.GuiContainerCreative', 'net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen')
+
 add(r'net\.minecraft\.client\.resources\.sounds\.', 'net.minecraft.client.resources.sounds.')
 add(r'net\.minecraft\.client\.resources\.model\.', 'net.minecraft.client.resources.model.')
 add(r'net\.minecraft\.client\.resources\.language\.', 'net.minecraft.client.resources.language.')

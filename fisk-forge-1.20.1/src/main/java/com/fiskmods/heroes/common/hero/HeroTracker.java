@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.ItemStack;
 
 public class HeroTracker {
@@ -47,7 +47,7 @@ public class HeroTracker {
       Hero hero = null;
 
       for (int i = 0; i < 4; i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             Hero hero1 = getHeroFromArmor(stack);
             if (hero1 == null || hero != hero1 && hero != null) {

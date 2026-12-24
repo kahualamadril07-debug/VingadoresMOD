@@ -91,15 +91,15 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
       SHNetworkManager.wrapper.sendToServer(new MessageSuitIteration(this.mc.player, id));
    }
 
-   public void updateCraftingInventory(AbstractContainerMenu container, List list) {
+   public void updateCraftingInventory(Container container, List list) {
       this.updateIterations();
    }
 
-   public void sendSlotContents(AbstractContainerMenu container, int slot, ItemStack stack) {
+   public void sendSlotContents(Container container, int slot, ItemStack stack) {
       this.updateIterations();
    }
 
-   public void sendProgressBarUpdate(AbstractContainerMenu container, int id, int value) {
+   public void sendProgressBarUpdate(Container container, int id, int value) {
       if (id == 0) {
          this.updateIterations();
       }
@@ -122,7 +122,7 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          float scale = 30.0F;
 
          for (int i = 0; i < 4; i++) {
-            player.inventory.armorInventory[i] = this.container.input.getStackInSlot(3 - i);
+            player.inventory.armorInventory[i] = this.container.input.getItem(3 - i);
          }
 
          player.setup(DisplayEntity.Type.ITERATOR_PREVIEW);

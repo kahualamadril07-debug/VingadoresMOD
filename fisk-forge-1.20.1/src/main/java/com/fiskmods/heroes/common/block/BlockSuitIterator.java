@@ -56,10 +56,10 @@ public class BlockSuitIterator extends Block {
                      } while (iter.isVanity());
 
                      for (int i = 0; i < 4; i++) {
-                        ItemStack stack = tile.getStackInSlot(i);
+                        ItemStack stack = tile.getItem(i);
                         if (stack != null) {
                            stack = ItemHeroArmor.set(stack, iter, false).copy();
-                           tile.setInventorySlotContents(i, stack);
+                           tile.setItem(i, stack);
                         }
                      }
 

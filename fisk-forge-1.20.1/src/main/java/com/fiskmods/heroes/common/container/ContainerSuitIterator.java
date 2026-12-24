@@ -15,8 +15,8 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.AbstractContainerMenuListener;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.ContainerListener;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -98,7 +98,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
       }
 
       if (!this.level.isClientSide && this.input instanceof SimpleContainer) {
-         for (int i = 0; i < this.input.getSizeInventory(); i++) {
+         for (int i = 0; i < this.input.getContainerSize(); i++) {
             ItemStack stack = this.input.getStackInSlotOnClosing(i);
             if (stack != null) {
                player.dropPlayerItemWithRandomChoice(stack, false);
@@ -123,14 +123,14 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
             return null;
          }
 
-         if (slotId < this.input.getSizeInventory()) {
-            if (!this.mergeItemStack(stack1, this.input.getSizeInventory(), this.inventorySlots.size(), true)) {
+         if (slotId < this.input.getContainerSize()) {
+            if (!this.mergeItemStack(stack1, this.input.getContainerSize(), this.inventorySlots.size(), true)) {
                return null;
             }
          } else {
             boolean flag = true;
 
-            for (int i = 0; i < this.input.getSizeInventory(); i++) {
+            for (int i = 0; i < this.input.getContainerSize(); i++) {
                Slot slot1 = (Slot)this.inventorySlots.get(i);
                if (slot1 != null && slot1.isItemValid(stack1) && this.mergeItemStack(stack1, i, i + 1, false)) {
                   flag = false;
@@ -165,7 +165,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
          HeroIteration iter = hero.getIteration(this.iterationId = id);
 
          for (int i = 0; i < 4; i++) {
-            ItemStack stack = this.input.getStackInSlot(i);
+            ItemStack stack = this.input.getItem(i);
             if (stack != null) {
                ItemHeroArmor.set(stack, iter, false);
             }

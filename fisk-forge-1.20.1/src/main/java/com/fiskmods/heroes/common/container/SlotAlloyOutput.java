@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.recipe.AlloyRecipes;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
@@ -27,7 +27,7 @@ public class SlotAlloyOutput extends Slot {
          this.removeCount = this.removeCount + Math.min(amount, this.getStack().stackSize);
       }
 
-      return super.decrStackSize(amount);
+      return super.removeItem(amount);
    }
 
    public void onPickupFromSlot(Player player, ItemStack stack) {

@@ -3,13 +3,13 @@ package com.fiskmods.heroes.common.container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
 
-public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu {
+public class ContainerBasic<T extends BlockEntity> extends Container {
    protected final T tileentity;
    protected final Level level;
 
@@ -42,7 +42,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
    public boolean canInteractWith(Player player) {
       if (this.tileentity != null) {
          return this.tileentity instanceof Container
-            ? ((Container)this.tileentity).isUseableByPlayer(player)
+            ? ((Container)this.tileentity).stillValid(player)
             : player.distanceToSqr(this.tileentity.x + 0.5, this.tileentity.y + 0.5, this.tileentity.z + 0.5) <= 64.0;
       } else {
          return true;
@@ -69,7 +69,7 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
                && dstStack.getItem() == stackToMove.getItem()
                && (!stackToMove.getHasSubtypes() || stackToMove.getDamageValue() == dstStack.getDamageValue())
                && ItemStack.areItemStackTagsEqual(stackToMove, dstStack)) {
-               int maxStackSize = Math.min(slot.inventory.getInventoryStackLimit(), Math.min(dstStack.getMaxStackSize(), slot.getSlotStackLimit()));
+               int maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(dstStack.getMaxStackSize(), slot.getSlotStackLimit()));
                int combinedStackSize = dstStack.stackSize + stackToMove.stackSize;
                if (combinedStackSize <= maxStackSize) {
                   stackToMove.stackSize = 0;
@@ -103,11 +103,11 @@ public class ContainerBasic<T extends BlockEntity> extends AbstractContainerMenu
             Slot slot = (Slot)this.inventorySlots.get(id);
             ItemStack dstStack = slot.getStack();
             if ((!check || slot.isItemValid(stackToMove)) && dstStack == null) {
-               int maxStackSize = Math.min(slot.inventory.getInventoryStackLimit(), Math.min(stackToMove.getMaxStackSize(), slot.getSlotStackLimit()));
+               int maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(stackToMove.getMaxStackSize(), slot.getSlotStackLimit()));
                ItemStack stack1 = stackToMove.copy();
                stack1.stackSize = Math.min(maxStackSize, stack1.stackSize);
                slot.putStack(stack1);
-               maxStackSize = Math.min(slot.inventory.getInventoryStackLimit(), Math.min(slot.getStack().getMaxStackSize(), slot.getSlotStackLimit()));
+               maxStackSize = Math.min(slot.inventory.getMaxStackSize(), Math.min(slot.getStack().getMaxStackSize(), slot.getSlotStackLimit()));
                stackToMove.stackSize = Math.max(stackToMove.stackSize - stack1.stackSize, 0);
                slot.onSlotChanged();
                success = true;

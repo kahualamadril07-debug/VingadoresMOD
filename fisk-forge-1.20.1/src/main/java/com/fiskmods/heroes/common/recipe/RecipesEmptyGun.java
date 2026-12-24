@@ -15,8 +15,8 @@ public class RecipesEmptyGun implements Recipe {
    public boolean matches(CraftingContainer inventory, Level world) {
       boolean flag = false;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (flag || !(stack.getItem() instanceof IGun) || IReloadableWeapon.getAmmo(stack) <= 0) {
                return false;
@@ -30,8 +30,8 @@ public class RecipesEmptyGun implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             return IReloadableWeapon.setAmmo(IGun.setBulletType(stack.copy(), null), 0);
          }

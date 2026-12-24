@@ -66,7 +66,7 @@ public class InventoryAmmoBag extends InventoryItem<InventoryAmmoBag> {
 
    public static byte pack(Player player) {
       byte slot = FACTORY.locate(player);
-      return slot == -1 ? -1 : pack(FiskServerUtils.getStackInSlot(player, slot), slot);
+      return slot == -1 ? -1 : pack(FiskServerUtils.getItem(player, slot), slot);
    }
 
    public static boolean hasEquipped(Entity entity) {
@@ -75,7 +75,7 @@ public class InventoryAmmoBag extends InventoryItem<InventoryAmmoBag> {
 
    public static ItemStack getEquipped(Player player) {
       byte slot = Vars.EQUIPPED_AMMO_BAG.get(player);
-      return slot == -1 ? null : FiskServerUtils.getStackInSlot(player, slot & 127);
+      return slot == -1 ? null : FiskServerUtils.getItem(player, slot & 127);
    }
 
    public static InventoryAmmoBag getInventory(Player player) {

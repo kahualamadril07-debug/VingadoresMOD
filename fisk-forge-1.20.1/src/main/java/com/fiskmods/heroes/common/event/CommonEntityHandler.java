@@ -124,7 +124,7 @@ public enum CommonEntityHandler {
                }
 
                if (!player.getAbilities.instabuild && --stack.stackSize == 0) {
-                  player.inventory.setInventorySlotContents(player.inventory.currentItem, jar);
+                  player.inventory.setItem(player.inventory.currentItem, jar);
                } else if (!player.inventory.addItemStackToInventory(jar)) {
                   player.dropPlayerItemWithRandomChoice(jar, false);
                }

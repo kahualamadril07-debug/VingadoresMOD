@@ -85,8 +85,8 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             type = this.getType();
             this.level.explode(null, this.x + 0.5, this.y + 0.5, this.z + 0.5, this.radius, true);
 
-            for (int i = 0; i < this.getSizeInventory(); i++) {
-               this.setInventorySlotContents(i, null);
+            for (int i = 0; i < this.getContainerSize(); i++) {
+               this.setItem(i, null);
             }
 
             if (this.lastInteraction != null) {
@@ -103,7 +103,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
             boolean flag = false;
 
             for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-               ItemStack stack = this.getStackInSlot(dir.ordinal());
+               ItemStack stack = this.getItem(dir.ordinal());
                if (stack != null && stack.getItem() instanceof ItemSubatomicBattery && ItemSubatomicBattery.getCharge(stack) < 1.0F) {
                   flag = true;
                   if (!this.level.isClientSide) {

@@ -62,7 +62,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -194,28 +194,28 @@ public enum CommonEventHandler {
 
                for (ItemStack stack : inventory) {
                   if (stack != null) {
-                     chest.setInventorySlotContents(index, inventory[index]);
+                     chest.setItem(index, inventory[index]);
                      index++;
                   }
                }
 
                if (id.equals("Suit Fabricator")) {
-                  chest.setInventorySlotContents(index, new ItemStack(Blocks.iron_block, 4));
-                  chest.setInventorySlotContents(++index, new ItemStack(Blocks.stone_slab, 2));
-                  chest.setInventorySlotContents(++index, new ItemStack(Blocks.stone));
-                  chest.setInventorySlotContents(++index, new ItemStack(Blocks.crafting_table));
-                  chest.setInventorySlotContents(++index, new ItemStack(ModItems.tutridiumGem));
+                  chest.setItem(index, new ItemStack(Blocks.iron_block, 4));
+                  chest.setItem(++index, new ItemStack(Blocks.stone_slab, 2));
+                  chest.setItem(++index, new ItemStack(Blocks.stone));
+                  chest.setItem(++index, new ItemStack(Blocks.crafting_table));
+                  chest.setItem(++index, new ItemStack(ModItems.tutridiumGem));
                } else {
-                  chest.setInventorySlotContents(index, new ItemStack(ModItems.tutridiumGem, 4));
-                  chest.setInventorySlotContents(++index, new ItemStack(Items.gold_ingot, 2));
-                  chest.setInventorySlotContents(++index, new ItemStack(ModBlocks.tutridiumBlock));
-                  chest.setInventorySlotContents(++index, new ItemStack(ModBlocks.superchargedEternium));
-                  chest.setInventorySlotContents(++index, new ItemStack(ModItems.eterniumShard));
+                  chest.setItem(index, new ItemStack(ModItems.tutridiumGem, 4));
+                  chest.setItem(++index, new ItemStack(Items.gold_ingot, 2));
+                  chest.setItem(++index, new ItemStack(ModBlocks.tutridiumBlock));
+                  chest.setItem(++index, new ItemStack(ModBlocks.superchargedEternium));
+                  chest.setItem(++index, new ItemStack(ModItems.eterniumShard));
                }
 
                ItemStack stack = new ItemStack(Items.paper);
                stack.setStackDisplayName("Sorry about the mess -Fisk");
-               chest.setInventorySlotContents(++index, stack);
+               chest.setItem(++index, stack);
                event.getChunk().setBlockTileEntityInChunk(x, y, z, chest);
                if (event.getChunk().isChunkLoaded) {
                   event.world.addTileEntity(chest);
@@ -405,8 +405,8 @@ public enum CommonEventHandler {
          Container inventory = event.craftMatrix;
          boolean flag = true;
 
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack1 = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack1 = inventory.getItem(i);
             if (stack1 != null && (stack1.getItem() == ModItems.gameboiiCartridge || stack1.getItem() == ModItems.gameboii)) {
                flag = false;
                break;
@@ -420,8 +420,8 @@ public enum CommonEventHandler {
          Container inventory = event.craftMatrix;
          boolean flag = true;
 
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack1 = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack1 = inventory.getItem(i);
             if (stack1 != null && stack1.getItem() == Item.getItemFromBlock(ModBlocks.unstableQuantumMatter) && stack1.getDamageValue() == 1) {
                flag = false;
                break;
@@ -434,8 +434,8 @@ public enum CommonEventHandler {
       } else if (stack.getItem() == ModItems.displayCase) {
          Container inventory = event.craftMatrix;
 
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack1 = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack1 = inventory.getItem(i);
             if (stack1 != null && stack1.getItem() == ModItems.displayCase) {
                player.triggerAchievement(SHAchievements.DISPLAY_CASE);
                break;
@@ -695,8 +695,8 @@ public enum CommonEventHandler {
             newCount = stack.getMaxStackSize() - stack.stackSize;
          }
 
-         if (newCount > inventory.getInventoryStackLimit() - stack.stackSize) {
-            newCount = inventory.getInventoryStackLimit() - stack.stackSize;
+         if (newCount > inventory.getMaxStackSize() - stack.stackSize) {
+            newCount = inventory.getMaxStackSize() - stack.stackSize;
          }
 
          inventory.mainInventory[slot] = stack;
@@ -727,7 +727,7 @@ public enum CommonEventHandler {
          && stack.getItem() == pickup.getItem()
          && stack.isStackable()
          && stack.stackSize < stack.getMaxStackSize()
-         && stack.stackSize < inventory.getInventoryStackLimit()
+         && stack.stackSize < inventory.getMaxStackSize()
          && (!stack.getHasSubtypes() || stack.getDamageValue() == pickup.getDamageValue())
          && ItemStack.areItemStackTagsEqual(stack, pickup);
    }

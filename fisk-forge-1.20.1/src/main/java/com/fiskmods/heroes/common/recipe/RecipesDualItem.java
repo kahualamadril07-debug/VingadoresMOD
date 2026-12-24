@@ -16,8 +16,8 @@ public class RecipesDualItem implements Recipe {
       Item type = null;
       int count = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (type != null && type != stack.getItem()
                || stack.getDamageValue() != 0
@@ -34,8 +34,8 @@ public class RecipesDualItem implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             return IDualOptionalItem.setDual(new ItemStack(stack.getItem()));
          }

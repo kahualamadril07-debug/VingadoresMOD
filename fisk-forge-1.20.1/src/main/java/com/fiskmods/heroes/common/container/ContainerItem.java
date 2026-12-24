@@ -14,7 +14,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
       super(inventoryPlayer.player.level);
       this.inventory = inventoryItem;
 
-      for (int i = 0; i < inventoryItem.getSizeInventory(); i++) {
+      for (int i = 0; i < inventoryItem.getContainerSize(); i++) {
          int[] pos = slotPos.apply(i);
          this.addSlotToContainer(new Slot(inventoryItem, i, pos[0], pos[1]) {
             public boolean isItemValid(ItemStack stack) {
@@ -37,7 +37,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
 
    @Override
    public boolean canInteractWith(Player player) {
-      return this.inventory.isUseableByPlayer(player);
+      return this.inventory.stillValid(player);
    }
 
    public ItemStack transferStackInSlot(Player player, int slotId) {
@@ -50,8 +50,8 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
             return null;
          }
 
-         if (slotId < this.inventory.getSizeInventory()) {
-            if (!this.mergeItemStack(stack1, this.inventory.getSizeInventory(), this.inventorySlots.size(), true)) {
+         if (slotId < this.inventory.getContainerSize()) {
+            if (!this.mergeItemStack(stack1, this.inventory.getContainerSize(), this.inventorySlots.size(), true)) {
                return null;
             }
          } else {
@@ -59,7 +59,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
                return null;
             }
 
-            if (!this.mergeItemStack(stack1, 0, this.inventory.getSizeInventory(), false)) {
+            if (!this.mergeItemStack(stack1, 0, this.inventory.getContainerSize(), false)) {
                return null;
             }
          }
@@ -80,7 +80,7 @@ public class ContainerItem<T extends InventoryItem<T>> extends ContainerBasic {
       return stack;
    }
 
-   public static boolean isInstance(AbstractContainerMenu container, int slot) {
+   public static boolean isInstance(Container container, int slot) {
       return container instanceof ContainerItem && ((ContainerItem)container).inventory.itemSlot == slot;
    }
 }

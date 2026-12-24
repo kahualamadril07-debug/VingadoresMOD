@@ -308,7 +308,7 @@ public class SpeedsterHelper {
    }
 
    public static ItemStack getEquippedTachyonDevice(Player player) {
-      return FiskServerUtils.getStackInSlot(player, Vars.EQUIPPED_TACHYON_DEVICE_SLOT.get(player));
+      return FiskServerUtils.getItem(player, Vars.EQUIPPED_TACHYON_DEVICE_SLOT.get(player));
    }
 
    public static boolean hasTachyonDevice(LivingEntity entity) {

@@ -12,8 +12,8 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.AbstractContainerMenuListener;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.ContainerListener;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -52,7 +52,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
 
    public void onCraftMatrixChanged(Container inventory) {
       if (inventory == this.input) {
-         ItemStack suit = this.input.getStackInSlot(0);
+         ItemStack suit = this.input.getItem(0);
          Hero hero = suit != null ? HeroTracker.getHeroFromArmor(suit) : null;
          this.upgradesHash = suit != null ? ItemHeroArmor.getUpgrades(suit).hashCode() : 0;
          this.suitHash = hero != null ? hero.getName().hashCode() : 0;
@@ -91,7 +91,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
    public void onContainerClosed(Player player) {
       super.onContainerClosed(player);
       if (!this.level.isClientSide) {
-         for (int i = 0; i < this.input.getSizeInventory(); i++) {
+         for (int i = 0; i < this.input.getContainerSize(); i++) {
             ItemStack stack = this.input.getStackInSlotOnClosing(i);
             if (stack != null) {
                player.dropPlayerItemWithRandomChoice(stack, false);
@@ -156,8 +156,8 @@ public class ContainerSuitAugmentor extends ContainerBasic {
    }
 
    public void upgradeSuit(int index) {
-      ItemStack suit = this.input.getStackInSlot(0);
-      ItemStack upgrade = this.input.getStackInSlot(1);
+      ItemStack suit = this.input.getItem(0);
+      ItemStack upgrade = this.input.getItem(1);
       Hero hero;
       if (suit != null && upgrade != null && (hero = HeroTracker.getHeroFromArmor(suit)) != null && index < Math.min(6, hero.getAugmentSet().size())) {
          AugmentContainer upgrades = ItemHeroArmor.getUpgrades(suit);
@@ -165,7 +165,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
          if (i == upgrade.getDamageValue() - hero.getAugmentSet().get(index).min) {
             ItemHeroArmor.setUpgrades(suit, upgrades.set(index, i + 1));
             this.upgradesHash = upgrades.hashCode();
-            this.input.decrStackSize(1, 1);
+            this.input.removeItem(1, 1);
             this.detectAndSendChanges();
          }
       }

@@ -259,19 +259,19 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       int size = player.inventory.mainInventory.length;
       int padding = 0;
       if (inventory != null) {
-         padding = inventory.getSizeInventory();
+         padding = inventory.getContainerSize();
          size = Math.max(padding, size);
       }
 
       for (int i = 0; i < size; i++) {
-         ItemStack stack1 = padding > 0 ? inventory.getStackInSlot(i) : player.inventory.mainInventory[i];
+         ItemStack stack1 = padding > 0 ? inventory.getItem(i) : player.inventory.mainInventory[i];
          if (stack1 != null && stack1.getItem() == ModItems.bullet && (type == null || type.equals(Bullet.get(stack1)))) {
             type = Bullet.get(stack1);
             int toAdd = Math.min(stack1.stackSize, diff);
             if (!player.getAbilities.instabuild) {
                if ((stack1.stackSize -= toAdd) <= 0) {
                   if (padding > 0) {
-                     inventory.setInventorySlotContents(i, null);
+                     inventory.setItem(i, null);
                   } else {
                      player.inventory.mainInventory[i] = null;
                   }

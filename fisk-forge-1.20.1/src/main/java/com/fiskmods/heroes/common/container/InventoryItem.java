@@ -9,7 +9,7 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
@@ -20,7 +20,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    public final Player player;
    public final ItemStack containerItem;
    public final int itemSlot;
-   protected ItemStack[] stacks = new ItemStack[this.getSizeInventory()];
+   protected ItemStack[] stacks = new ItemStack[this.getContainerSize()];
    InventoryItemFactory<T> factory;
 
    protected InventoryItem(Player player, ItemStack stack, int slot) {
@@ -45,7 +45,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
       this(player, null, slot);
    }
 
-   public AbstractContainerMenu createContainer(Inventory inventory) {
+   public Container createContainer(Inventory inventory) {
       return new ContainerItem<>(inventory, this, -33, i -> new int[]{44 + i * 18, 20});
    }
 
@@ -57,7 +57,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    }
 
    public ItemStack getContainerItem() {
-      return this.containerItem == null ? FiskServerUtils.getStackInSlot(this.player, this.itemSlot) : this.containerItem;
+      return this.containerItem == null ? FiskServerUtils.getItem(this.player, this.itemSlot) : this.containerItem;
    }
 
    public ItemStack getFirstItemStack() {
@@ -171,8 +171,8 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
             i = this.stacks[slot].getMaxStackSize() - this.stacks[slot].stackSize;
          }
 
-         if (i > this.getInventoryStackLimit() - this.stacks[slot].stackSize) {
-            i = this.getInventoryStackLimit() - this.stacks[slot].stackSize;
+         if (i > this.getMaxStackSize() - this.stacks[slot].stackSize) {
+            i = this.getMaxStackSize() - this.stacks[slot].stackSize;
          }
 
          if (i == 0) {
@@ -191,7 +191,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
             && this.stacks[i].getItem() == stack.getItem()
             && this.stacks[i].isStackable()
             && this.stacks[i].stackSize < this.stacks[i].getMaxStackSize()
-            && this.stacks[i].stackSize < this.getInventoryStackLimit()
+            && this.stacks[i].stackSize < this.getMaxStackSize()
             && (!this.stacks[i].getHasSubtypes() || this.stacks[i].getDamageValue() == stack.getDamageValue())
             && ItemStack.areItemStackTagsEqual(this.stacks[i], stack)) {
             return i;
@@ -204,7 +204,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    public void readFromNBT(CompoundTag nbt) {
       ListTag slots = nbt.getList("Slots", 10);
 
-      for (int i = 0; i < Math.min(slots.size(), this.getSizeInventory()); i++) {
+      for (int i = 0; i < Math.min(slots.size(), this.getContainerSize()); i++) {
          CompoundTag tag = slots.getCompound(i);
          this.stacks[tag.getByte("Slot")] = ItemStack.loadItemStackFromNBT(tag);
       }
@@ -213,7 +213,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    public CompoundTag save(CompoundTag nbt) {
       ListTag slots = new ListTag();
 
-      for (int i = 0; i < this.getSizeInventory(); i++) {
+      for (int i = 0; i < this.getContainerSize(); i++) {
          if (this.stacks[i] != null) {
             CompoundTag tag = this.stacks[i].save(new CompoundTag());
             tag.putByte("Slot", (byte)i);
@@ -230,13 +230,13 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    }
 
    public ItemStack decrStackSize(int slot, int amount) {
-      ItemStack stack = this.getStackInSlot(slot);
+      ItemStack stack = this.getItem(slot);
       if (stack != null) {
          if (stack.stackSize > amount) {
             stack = stack.splitStack(amount);
             this.markDirty();
          } else {
-            this.setInventorySlotContents(slot, null);
+            this.setItem(slot, null);
          }
       }
 
@@ -244,15 +244,15 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    }
 
    public ItemStack getStackInSlotOnClosing(int slot) {
-      ItemStack stack = this.getStackInSlot(slot);
-      this.setInventorySlotContents(slot, null);
+      ItemStack stack = this.getItem(slot);
+      this.setItem(slot, null);
       return stack;
    }
 
    public void setInventorySlotContents(int slot, ItemStack stack) {
       this.stacks[slot] = stack;
-      if (stack != null && stack.stackSize > this.getInventoryStackLimit()) {
-         stack.stackSize = this.getInventoryStackLimit();
+      if (stack != null && stack.stackSize > this.getMaxStackSize()) {
+         stack.stackSize = this.getMaxStackSize();
       }
 
       this.markDirty();

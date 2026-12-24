@@ -215,16 +215,16 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
          if (heldItem != null && heldItem.getItem() == ModItems.displayCase) {
             if (!world.isClientSide) {
-               ItemStack displayCase = tile.getStackInSlot(5);
+               ItemStack displayCase = tile.getItem(5);
                if (ItemStack.areItemStackTagsEqual(heldItem, displayCase)) {
-                  tile.setInventorySlotContents(5, null);
+                  tile.setItem(5, null);
                   if (!player.getAbilities.instabuild && !player.inventory.addItemStackToInventory(displayCase)) {
                      player.dropPlayerItemWithRandomChoice(displayCase, false);
                   }
                } else {
                   ItemStack stack = heldItem.copy();
                   stack.stackSize = 1;
-                  tile.setInventorySlotContents(5, stack);
+                  tile.setItem(5, stack);
                   if (!player.getAbilities.instabuild) {
                      if (--heldItem.stackSize <= 0) {
                         player.setItemSlot(0, displayCase);
@@ -476,7 +476,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       if (tile != null) {
          ItemDisplayCase.DisplayCase casing = tile.getCasing();
          if (side != 0 && side != 1) {
-            if (tile.getStackInSlot(5) != null) {
+            if (tile.getItem(5) != null) {
                int metadata = world.getBlockMetadata(x, y, z);
                int rotation = metadata % 8;
                int[] sides = new int[]{3, 4, 2, 5};

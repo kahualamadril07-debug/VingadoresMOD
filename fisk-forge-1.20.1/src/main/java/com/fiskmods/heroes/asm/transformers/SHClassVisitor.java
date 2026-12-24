@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.asm.transformers;
 
-import net.minecraftforge.api.distmarker.FMLLaunchHandler;
+import com.fiskmods.heroes.common.compat.FMLLaunchHandler;
 import com.fiskmods.heroes.common.network.Side;
 import java.io.DataOutputStream;
 import java.io.File;

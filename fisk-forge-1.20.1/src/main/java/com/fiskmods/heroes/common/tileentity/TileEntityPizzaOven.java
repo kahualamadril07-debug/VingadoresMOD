@@ -49,8 +49,8 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    }
 
    public void updateEntity() {
-      ItemStack input = this.getStackInSlot(0);
-      ItemStack fuel = this.getStackInSlot(1);
+      ItemStack input = this.getItem(0);
+      ItemStack fuel = this.getItem(1);
       boolean prevBurning = this.isBurning();
       boolean dirty = false;
       if (this.burnTime > 0) {
@@ -91,17 +91,17 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
          this.cookTime++;
          if (!this.level.isClientSide) {
             if (this.cookTime == 400) {
-               this.setInventorySlotContents(0, this.createPizza());
+               this.setItem(0, this.createPizza());
 
                for (int slot : INGREDIENTS) {
-                  this.setInventorySlotContents(slot, null);
+                  this.setItem(slot, null);
                }
 
                dirty = true;
             }
 
             if (this.cookTime == 600) {
-               this.setInventorySlotContents(0, new ItemStack(Items.coal, 1, 1));
+               this.setItem(0, new ItemStack(Items.coal, 1, 1));
                dirty = true;
             }
          }
@@ -169,7 +169,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    }
 
    public boolean hasResult() {
-      ItemStack result = this.getStackInSlot(0);
+      ItemStack result = this.getItem(0);
       return result != null && result.getItem() != ModItems.pizzaBottom;
    }
 
@@ -182,7 +182,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    }
 
    public boolean addFuel(ItemStack stack) {
-      ItemStack fuel = this.getStackInSlot(1);
+      ItemStack fuel = this.getItem(1);
       if (fuel == null || fuel.stackSize < 8 && stack.isItemEqual(fuel) && ItemStack.areItemStackTagsEqual(stack, fuel)) {
          if (!this.level.isClientSide) {
             if (fuel == null) {
@@ -192,7 +192,7 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
                fuel.stackSize++;
             }
 
-            this.setInventorySlotContents(1, fuel);
+            this.setItem(1, fuel);
             this.markDirty();
          }
 
@@ -203,11 +203,11 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
    }
 
    public boolean addBottom(ItemStack stack) {
-      if (this.getStackInSlot(0) == null) {
+      if (this.getItem(0) == null) {
          if (!this.level.isClientSide) {
             stack = stack.copy();
             stack.stackSize = 1;
-            this.setInventorySlotContents(0, stack);
+            this.setItem(0, stack);
             this.markDirty();
          }
 
@@ -219,13 +219,13 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
 
    public boolean addIngredient(ItemStack stack) {
       ItemStack input;
-      if (!this.isCooked() && (input = this.getStackInSlot(0)) != null && input.getItem() == ModItems.pizzaBottom) {
+      if (!this.isCooked() && (input = this.getItem(0)) != null && input.getItem() == ModItems.pizzaBottom) {
          for (int slot : INGREDIENTS) {
-            if (this.getStackInSlot(slot) == null) {
+            if (this.getItem(slot) == null) {
                if (!this.level.isClientSide) {
                   stack = stack.copy();
                   stack.stackSize = 1;
-                  this.setInventorySlotContents(slot, stack);
+                  this.setItem(slot, stack);
                   this.markDirty();
                }
 
@@ -247,9 +247,9 @@ public class TileEntityPizzaOven extends TileEntityContainer implements TileEnti
          return false;
       } else if (slot == 1) {
          ItemStack stack1;
-         return stack.getItem() == Items.coal && ((stack1 = this.getStackInSlot(slot)) == null || stack1.stackSize < 8);
+         return stack.getItem() == Items.coal && ((stack1 = this.getItem(slot)) == null || stack1.stackSize < 8);
       } else {
-         return slot >= 2 && PizzaRecipes.INSTANCE.get(stack) == null ? false : !this.isCooked() && this.getStackInSlot(slot) == null;
+         return slot >= 2 && PizzaRecipes.INSTANCE.get(stack) == null ? false : !this.isCooked() && this.getItem(slot) == null;
       }
    }
 

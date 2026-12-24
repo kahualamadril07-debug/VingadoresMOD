@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -107,7 +107,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
             int slot = 0;
 
             for (int i = TileEntityPizzaOven.INGREDIENTS.length - 1; i >= 0; i--) {
-               ItemStack stack1 = tile.getStackInSlot(TileEntityPizzaOven.INGREDIENTS[i]);
+               ItemStack stack1 = tile.getItem(TileEntityPizzaOven.INGREDIENTS[i]);
                if (stack1 != null) {
                   result = stack1;
                   slot = TileEntityPizzaOven.INGREDIENTS[i];
@@ -117,7 +117,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
 
             if (result == null || tile.hasResult()) {
                slot = 0;
-               result = tile.getStackInSlot(0);
+               result = tile.getItem(0);
             }
 
             if (result != null && (stack == null || stack != null && stack.getItem() == Items.wooden_shovel)) {
@@ -140,7 +140,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
                      player.hurt(ModDamageSources.HOT_OVEN, 2.0F);
                   }
 
-                  tile.setInventorySlotContents(slot, null);
+                  tile.setItem(slot, null);
                   tile.markDirty();
                }
 
@@ -293,7 +293,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
    }
 
    public int getComparatorInputOverride(Level world, int x, int y, int z, int metadata) {
-      return AbstractContainerMenu.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
+      return Container.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
    }
 
    @SideOnly(Side.CLIENT)

@@ -28,7 +28,7 @@ public enum TachyonPrototypeRenderer implements EquipmentRenderer {
       if (player instanceof EntityDisplayStandBaseClient) {
          TileEntityDisplayStandBase tile = ((EntityDisplayStandBaseClient)player).displayStand;
          if (tile instanceof TileEntityDisplayStand) {
-            ItemStack stack = tile.getStackInSlot(4);
+            ItemStack stack = tile.getItem(4);
             return stack != null && stack.getItem() == ModItems.tachyonPrototype;
          }
       } else if (player instanceof EntityDisplayHologramClient) {

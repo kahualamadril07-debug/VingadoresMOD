@@ -20,7 +20,7 @@ public class ContainerDisplayHologram extends ContainerBasic<TileEntityDisplayHo
       }
 
       for (int i = 0; i < 4; i++) {
-         this.addSlotToContainer(new SlotArmor(inventoryPlayer, i, inventoryPlayer.getSizeInventory() - 1 - i, 152, 18 + i * 18, inventoryPlayer.player));
+         this.addSlotToContainer(new SlotArmor(inventoryPlayer, i, inventoryPlayer.getContainerSize() - 1 - i, 152, 18 + i * 18, inventoryPlayer.player));
       }
 
       this.addSlotToContainer(new Slot(tile, 4, 46, 36));

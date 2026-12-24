@@ -76,13 +76,13 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
                   ItemHeroArmor.setSurvival(stack, true);
                }
 
-               this.setInventorySlotContents(12 + i, stack);
+               this.setItem(12 + i, stack);
             }
 
             Map<FabricatorRecipe.RecipeStack, Integer> map = new HashMap<>(iter.hero.getRecipe().items);
 
             for (int i = 9; i >= 0 && !map.isEmpty(); i--) {
-               ItemStack stack = this.getStackInSlot(i);
+               ItemStack stack = this.getItem(i);
                if (stack != null) {
                   Iterator<Entry<FabricatorRecipe.RecipeStack, Integer>> iterator = map.entrySet().iterator();
 
@@ -97,16 +97,16 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
                         }
 
                         if ((stack.stackSize -= num) <= 0) {
-                           this.setInventorySlotContents(i, null);
+                           this.setItem(i, null);
                         }
                      }
                   }
                }
             }
 
-            ItemStack stack = this.getStackInSlot(11);
+            ItemStack stack = this.getItem(11);
             if (stack != null && --stack.stackSize <= 0) {
-               this.setInventorySlotContents(11, null);
+               this.setItem(11, null);
             }
 
             this.markDirty();
@@ -162,7 +162,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
 
    public void cycleIndex() {
       if (!this.isPrinting) {
-         ItemStack stack = this.getStackInSlot(10);
+         ItemStack stack = this.getItem(10);
          if (stack != null && stack.getItem() == ModItems.suitDrive) {
             Hero[] array = ItemSuitDrive.getHeroes(stack).toArray(Hero[]::new);
             if (array.length > 0) {
@@ -175,7 +175,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
 
    public boolean hasFinishedOutput() {
       for (int i = 0; i < 4; i++) {
-         if (this.getStackInSlot(12 + i) != null) {
+         if (this.getItem(12 + i) != null) {
             return true;
          }
       }
@@ -186,12 +186,12 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
    public boolean canPrint() {
       HeroIteration iter;
       if (!this.hasFinishedOutput() && (iter = this.getResult()) != null && iter.hero.getRecipe() != null && (this.isCosmic() || !iter.hero.isCosmic())) {
-         ItemStack stack = this.getStackInSlot(11);
+         ItemStack stack = this.getItem(11);
          if (stack != null && stack.getItem() == ModItems.suitCore) {
             Map<FabricatorRecipe.RecipeStack, Integer> map = new HashMap<>(iter.hero.getRecipe().items);
 
             for (int i = 0; i < 10 && !map.isEmpty(); i++) {
-               if ((stack = this.getStackInSlot(i)) != null) {
+               if ((stack = this.getItem(i)) != null) {
                   Iterator<Entry<FabricatorRecipe.RecipeStack, Integer>> iterator = map.entrySet().iterator();
 
                   while (iterator.hasNext()) {
@@ -218,7 +218,7 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
    }
 
    public HeroIteration getResult() {
-      ItemStack stack = this.getStackInSlot(10);
+      ItemStack stack = this.getItem(10);
       if (stack != null && stack.getItem() == ModItems.suitDrive) {
          Hero[] array = ItemSuitDrive.getHeroes(stack).toArray(Hero[]::new);
          return array.length > 0 ? array[Math.abs(ItemSuitDrive.getIndex(stack)) % array.length].getDefault() : null;

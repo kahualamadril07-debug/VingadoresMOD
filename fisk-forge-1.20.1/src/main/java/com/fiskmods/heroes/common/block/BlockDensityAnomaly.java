@@ -89,10 +89,10 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
          TileEntityDensityAnomaly tile = (TileEntityDensityAnomaly)world.getBlockEntity(x, y, z);
          ItemStack heldItem = player.getMainHandItem();
          if (player.mayBuild(x, y, z, side, heldItem) && tile.draining == tile.prevDraining && !world.isClientSide) {
-            ItemStack stack = tile.getStackInSlot(side);
+            ItemStack stack = tile.getItem(side);
             if (heldItem == null && stack != null || heldItem != null && tile.canInsertItem(side, heldItem, side)) {
                player.setItemSlot(0, stack);
-               tile.setInventorySlotContents(side, heldItem);
+               tile.setItem(side, heldItem);
                if (heldItem != null) {
                   tile.lastInteraction = player.getName();
                }

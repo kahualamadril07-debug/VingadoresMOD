@@ -42,7 +42,7 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
          i = 0;
       }
 
-      return this.getStackInSlot(i);
+      return this.getItem(i);
    }
 
    public void consumeArrowItemStack() {

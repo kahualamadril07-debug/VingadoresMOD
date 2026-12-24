@@ -45,7 +45,7 @@ public class HudElementQuiver extends HudElement {
          RenderHelper.enableGUIStandardItemLighting();
 
          for (int slot = 0; slot < 5; slot++) {
-            ItemStack stack = this.quiver.getStackInSlot(slot);
+            ItemStack stack = this.quiver.getItem(slot);
             if (stack != null) {
                this.renderItem.renderItemAndEffectIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);
                this.renderItem.renderItemOverlayIntoGUI(this.mc.font, this.mc.getTextureManager(), stack, x + 3, y + 3 + 20 * slot);

@@ -78,15 +78,15 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
 
       if (this.fakePlayer != null) {
          for (int i = 0; i < 4; i++) {
-            this.fakePlayer.setItemSlot(4 - i, this.getStackInSlot(i));
+            this.fakePlayer.setItemSlot(4 - i, this.getItem(i));
          }
       }
 
       super.updateEntity();
       if (this.fakePlayer != null) {
-         this.fakePlayer.setItemSlot(0, this.getStackInSlot(6));
+         this.fakePlayer.setItemSlot(0, this.getItem(6));
          if (!this.level.isClientSide && SHTileHelper.getTileBase(this) == this) {
-            ItemStack equipped = this.getStackInSlot(4);
+            ItemStack equipped = this.getItem(4);
             if (equipped != null && equipped.getItem() == ModItems.tachyonPrototype && this.fakePlayer.tickCount % 20 == 0) {
                Hero hero = HeroTracker.get(this.fakePlayer);
                if (hero != null && hero.getEnabledModifier(this.fakePlayer, Modifier.SUPER_SPEED, PowerProperty.CAN_USE_TACHYONS.isValue(true)) != null) {
@@ -94,7 +94,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
                   boolean shouldDrain = false;
                   if (charge > 0) {
                      for (int i = 0; i < 4; i++) {
-                        ItemStack stack = this.getStackInSlot(i);
+                        ItemStack stack = this.getItem(i);
                         if (stack != null && ItemTachyonDevice.setCharge(stack, ItemTachyonDevice.getCharge(stack) + 1)) {
                            shouldDrain = true;
                         }
@@ -128,7 +128,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
          }
 
          TrailHandler.tickLightning(this.fakePlayer);
-         ItemStack equipped = this.getStackInSlot(4);
+         ItemStack equipped = this.getItem(4);
          if (equipped != null && equipped.getItem() == ModItems.tachyonPrototype && ItemTachyonDevice.getCharge(equipped) > 0) {
             HeroIteration iter = HeroTracker.iter(this.fakePlayer);
             if (iter != null
@@ -142,7 +142,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
    }
 
    public ItemDisplayCase.DisplayCase getCasing() {
-      return ItemDisplayCase.getCasing(this.getStackInSlot(5));
+      return ItemDisplayCase.getCasing(this.getItem(5));
    }
 
    public boolean setColor(int color) {
@@ -244,7 +244,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
 
    @Override
    public boolean isItemValidForSlot(int slot, ItemStack stack) {
-      if (!BlockDisplayStand.isTop(this.getBlockMetadata()) && (slot == 6 || this.getStackInSlot(slot) == null)) {
+      if (!BlockDisplayStand.isTop(this.getBlockMetadata()) && (slot == 6 || this.getItem(slot) == null)) {
          switch (slot) {
             case 4:
                return stack.getItem() instanceof IEquipmentItem && ((IEquipmentItem)stack.getItem()).canEquip(stack, this);

@@ -85,7 +85,7 @@ public class GuiSuitAugmentor extends GuiContainer {
    }
 
    private void updateAugmentEntries() {
-      ItemStack suit = this.container.input.getStackInSlot(0);
+      ItemStack suit = this.container.input.getItem(0);
       Hero hero;
       if (suit != null && (hero = HeroTracker.getHeroFromArmor(suit)) != null) {
          hero.getAugmentSet().forEach(t -> this.buttons[t.index].entry = t);
@@ -98,8 +98,8 @@ public class GuiSuitAugmentor extends GuiContainer {
       ItemStack suit;
       Hero hero;
       if (id == 0
-         && (upgrade = this.container.input.getStackInSlot(1)) != null
-         && (suit = this.container.input.getStackInSlot(0)) != null
+         && (upgrade = this.container.input.getItem(1)) != null
+         && (suit = this.container.input.getItem(0)) != null
          && (hero = HeroTracker.getHeroFromArmor(suit)) != null) {
          for (int i = 0; i < hero.getAugmentSet().size(); i++) {
             GuiSuitAugmentor.AugmentButton b = this.buttons[i];
@@ -114,7 +114,7 @@ public class GuiSuitAugmentor extends GuiContainer {
       String s = I18n.format("gui.suit_augmentor", new Object[0]);
       this.font.drawString(s, (this.xSize - this.font.getStringWidth(s)) / 2, 6, 4210752);
       this.font.drawString(I18n.format("container.inventory", new Object[0]), 8, this.ySize - 94, 4210752);
-      ItemStack suit = this.container.input.getStackInSlot(0);
+      ItemStack suit = this.container.input.getItem(0);
       Map<ArmorAttribute, IAttributeEntry> map = new HashMap<>();
       Hero hero;
       if (suit != null && (hero = HeroTracker.getHeroFromArmor(suit)) != null) {
@@ -194,10 +194,10 @@ public class GuiSuitAugmentor extends GuiContainer {
       GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       this.mc.getTextureManager().bindTexture(TEXTURES);
       this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
-      ItemStack suit = this.container.input.getStackInSlot(0);
+      ItemStack suit = this.container.input.getItem(0);
       Hero hero;
       if (suit != null && (hero = HeroTracker.getHeroFromArmor(suit)) != null && !hero.getAugmentSet().isEmpty()) {
-         ItemStack upgrade = this.container.input.getStackInSlot(1);
+         ItemStack upgrade = this.container.input.getItem(1);
          int length = hero.getAugmentSet().size();
          if (upgrade != null) {
             int max = -1;

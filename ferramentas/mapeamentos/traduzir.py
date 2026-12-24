@@ -118,7 +118,32 @@ CLASS_RENAMES_EXTRA = {
     'EnderDragonPart': 'EnderDragonPart',
     'EnumHelper': 'EnumHelper',
 }
+MOJ_CLASSES = set()
+try:
+    for _ln in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'client-1.20.1.txt'), errors='ignore'):
+        if not _ln.startswith(' ') and ' -> ' in _ln:
+            MOJ_CLASSES.add(_ln.split(' -> ')[0].strip())
+except Exception:
+    pass
+
+def import_valido(txt):
+    # import net.minecraft.x.Y; -> True se a classe existe no MojMap 1.20.1
+    m = re.match(r'^\s*import\s+(?:static\s+)?([\w.]+?)(?:\.[A-Z]\w*)?\s*(?:\.[A-Z]\w*)*\s*;?\s*$', txt)
+    if not m:
+        return False
+    nome = txt.strip().rstrip(';').split()[-1]
+    if not nome.startswith('net.minecraft.'):
+        return False
+    if nome in MOJ_CLASSES:
+        return True
+    parts = nome.rsplit('.', 1)
+    if len(parts) == 2 and parts[0] + '$' + parts[1] in MOJ_CLASSES:
+        return True
+    return False
+
 CLASS_RENAMES = {
+    'ISound': 'SoundInstance',
+    'GuiContainerCreative': 'CreativeModeInventoryScreen',
     # entidades
     'EntityLivingBase': 'LivingEntity',
     'EntityLiving': 'Mob',
@@ -359,7 +384,6 @@ CLASS_RENAMES = {
     'EntityRenderer': 'EntityRenderer',
     'ItemRenderer': 'ItemRenderer',
     'TileEntity': 'BlockEntity',
-    'Container': 'AbstractContainerMenu',
     'InventoryBasic': 'SimpleContainer',
     'IInventory': 'Container',
     'Slot': 'Slot',
@@ -390,6 +414,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.client\.resources\.sounds\.SoundInstance\.AttenuationType', 'net.minecraft.client.resources.sounds.SoundInstance.Attenuation'),
     (r'net\.minecraft\.server\.packs\.resources\.SimpleReloadableResourceManager', 'net.minecraft.server.packs.resources.ReloadableResourceManager'),
     (r'net\.minecraft\.client\.renderer\.tileentity\.TileEntitySpecialRenderer', 'com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer'),
+    (r'net\.minecraft\.client\.gui\.screens\.inventory\.GuiContainerCreative', 'net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen'),
     (r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\.Start', 'com.fiskmods.heroes.common.compat.StructureStart'),
     (r'net\.minecraftforge\.client\.registry\.ISimpleBlockRenderingHandler', 'com.fiskmods.heroes.client.compat.ISimpleBlockRenderingHandler'),
     (r'net\.minecraftforge\.fml\.common\.event\.FMLPostInitializationEvent', 'net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent'),
@@ -420,11 +445,11 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.play\.server\.S3FPacketCustomPayload', 'net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket'),
     (r'net\.minecraft\.network\.play\.client\.C17PacketCustomPayload', 'net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket'),
     (r'net\.minecraftforge\.fml\.common\.event\.FMLConstructionEvent', 'net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent'),
+    (r'net\.minecraft\.client\.gui\.inventory\.GuiContainerCreative', 'net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen'),
     (r'net\.minecraftforge\.common\.crafting\.TemplateRecipeHandler', 'com.fiskmods.heroes.common.compat.TemplateRecipeHandler'),
     (r'net\.minecraft\.world\.entity\.projectile\.EntityWitherSkull', 'net.minecraft.world.entity.projectile.WitherSkull'),
     (r'cpw\.mods\.fml\.common\.network\.simpleimpl\.IMessageHandler', 'com.fiskmods.heroes.common.network.IMessageHandler'),
     (r'net\.minecraft\.world\.entity\.ai\.goal\.EntityAIArrowAttack', 'net.minecraft.world.entity.ai.goal.RangedAttackGoal'),
-    (r'net\.minecraft\.client\.gui\.inventory\.GuiContainerCreative', 'com.fiskmods.heroes.client.compat.GuiContainer'),
     (r'net\.minecraft\.util\.MovingObjectPosition\.MovingObjectType', 'com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType'),
     (r'net\.minecraft\.world\.entity\.ai\.attributes\.IAttribute\b', 'com.fiskmods.heroes.common.compat.IAttribute'),
     (r'net\.minecraft\.world\.entity\.monster\.EntityVillagerGolem', 'net.minecraft.world.entity.animal.IronGolem'),
@@ -717,6 +742,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockSand', 'net.minecraft.world.level.block.SandBlock'),
     (r'net\.minecraft\.network\.S06PacketUpdateHealth', 'net.minecraft.network.protocol.game.ClientboundSetHealthPacket'),
     (r'net\.minecraft\.util\.ChatComponentTranslation', 'com.fiskmods.heroes.common.compat.ChatComponentTranslation'),
+    (r'cpw\.mods\.fml\.relauncher\.IFMLLoadingPlugin', 'com.fiskmods.heroes.common.compat.IFMLLoadingPlugin'),
     (r'net\.minecraft\.entity\.passive\.EntityAnimal', 'net.minecraft.world.entity.animal.Animal'),
     (r'net\.minecraft\.entity\.passive\.EntityOzelot', 'net.minecraft.world.entity.animal.Cat'),
     (r'net\.minecraft\.entity\.passive\.EntityRabbit', 'net.minecraft.world.entity.animal.Rabbit'),
@@ -749,6 +775,8 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.NetHandlerPlayServer', 'net.minecraft.server.network.ServerGamePacketListenerImpl'),
     (r'net\.minecraft\.network\.NetHandlerPlayClient', 'net.minecraft.client.multiplayer.ClientPacketListener'),
     (r'net\.minecraft\.network\.S23PacketBlockChange', 'net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket'),
+    (r'net\.minecraft\.world\.inventory\.IInventory', 'net.minecraft.world.inventory.Container'),
+    (r'cpw\.mods\.fml\.relauncher\.FMLLaunchHandler', 'com.fiskmods.heroes.common.compat.FMLLaunchHandler'),
     (r'net\.minecraft\.entity\.monster\.EntityGolem', 'net.minecraft.world.entity.animal.AbstractGolem'),
     (r'net\.minecraft\.entity\.passive\.EntityHorse', 'net.minecraft.world.entity.animal.horse.Horse'),
     (r'net\.minecraft\.entity\.passive\.EntitySheep', 'net.minecraft.world.entity.animal.Sheep'),
@@ -970,12 +998,13 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.util\.ResourceLocation', 'net.minecraft.resources.ResourceLocation'),
     (r'net\.minecraft\.scoreboard\.Scoreboard', 'net.minecraft.world.scores.Scoreboard'),
     (r'net\.minecraft\.pathfinding\.PathPoint', 'net.minecraft.world.level.pathfinder.Node'),
+    (r'net\.minecraft\.inventory\.IInventory', 'net.minecraft.world.inventory.Container'),
+    (r'net\.minecraft\.launchwrapper\.Launch', 'com.fiskmods.heroes.common.compat.Launch'),
     (r'net\.minecraft\.client\.audio\.ISound', 'net.minecraft.client.resources.sounds.SoundInstance'),
     (r'net\.minecraft\.world\.biome\.Biome\b', 'net.minecraft.world.level.biome.Biome'),
     (r'net\.minecraft\.entity\.EntityTracker', 'net.minecraft.server.level.ChunkMap'),
     (r'net\.minecraft\.network\.PacketBuffer', 'net.minecraft.network.FriendlyByteBuf'),
     (r'net\.minecraft\.util\.StringTranslate', 'net.minecraft.locale.Language'),
-    (r'net\.minecraft\.inventory\.IInventory', 'net.minecraft.world.Container'),
     (r'net\.minecraft\.world\.item\.ItemSlab', 'net.minecraft.world.item.BlockItem'),
     (r'net\.minecraft\.world\.item\.ItemSoup', 'net.minecraft.world.item.Item'),
     (r'net\.minecraft\.util\.IProgressUpdate', 'com.fiskmods.heroes.common.compat.IProgressUpdate'),
@@ -1245,6 +1274,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.entity\.effect\.', 'net.minecraft.world.entity.'),
     (r'net\.minecraft\.entity\.player\.', 'net.minecraft.world.entity.player.'),
     (r'net\.minecraft\.world\.storage\.', 'net.minecraft.world.level.storage.'),
+    (r'net\.minecraft\.launchwrapper\.', 'com.fiskmods.heroes.common.compat.'),
     (r'cpw\.mods\.fml\.common\.event\.', 'net.minecraftforge.fml.event.lifecycle.'),
     (r'net\.minecraft\.world\.server\.', 'net.minecraft.server.level.'),
     (r'net\.minecraft\.client\.model\.', 'com.fiskmods.heroes.client.compat.'),
@@ -1265,7 +1295,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.creativetab\.', 'net.minecraft.world.item.'),
     (r'net\.minecraft\.enchantment\.', 'net.minecraft.world.item.enchantment.'),
     (r'net\.minecraft\.pathfinding\.', 'net.minecraft.world.level.pathfinder.'),
-    (r'cpw\.mods\.fml\.relauncher\.', 'net.minecraftforge.api.distmarker.'),
+    (r'cpw\.mods\.fml\.relauncher\.', 'com.fiskmods.heroes.common.compat.'),
     (r'net\.minecraft\.world\.gen\.', 'net.minecraft.world.level.levelgen.'),
     (r'net\.minecraftforge\.event\.', 'net.minecraftforge.event.'),
     (r'net\.minecraft\.entity\.ai\.', 'net.minecraft.world.entity.ai.goal.'),
@@ -1767,8 +1797,9 @@ def apply_segment(code, srg_tab):
                     return CLASS_RENAMES.get(w, w)
                 cls_pat = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CLASS_RENAMES if CLASS_RENAMES[k]) + r')\b')
                 txt = cls_pat.sub(cls_sub, txt)
-                # 2a passada: regras de pacote que miram o nome JA renomeado
-                txt = aplica_pacotes(txt)
+                # 2a passada: SO se o import atual nao aponta p/ classe valida 1.20.1
+                if not import_valido(txt):
+                    txt = aplica_pacotes(txt)
             partes.append(txt)
         else:
             partes.append(apply_code(txt, srg_tab))
@@ -1817,6 +1848,13 @@ def apply_code(code, srg_tab):
     code = re.sub(r'\.motionY\b' + LK, '.getDeltaMovement().y', code)
     code = re.sub(r'\.motionZ\b' + LK, '.getDeltaMovement().z', code)
     code = re.sub(r'\.boundingBox\b' + LK, '.getBoundingBox()', code)
+    # familia de metodos IInventory 1.7.10 -> Container 1.20.1 (so chamadas)
+    code = re.sub(r'\.getSizeInventory\(\)', '.getContainerSize()', code)
+    code = re.sub(r'\.getStackInSlot\(', '.getItem(', code)
+    code = re.sub(r'\.setInventorySlotContents\(', '.setItem(', code)
+    code = re.sub(r'\.decrStackSize\(', '.removeItem(', code)
+    code = re.sub(r'\.getInventoryStackLimit\(\)', '.getMaxStackSize()', code)
+    code = re.sub(r'\.isUseableByPlayer\(', '.stillValid(', code)
     code = re.sub(r'\.addObject\(', '.define(', code)
     # 4. membros vanilla 1.7.10 -> 1.20.1 (palavra inteira, so codigo)
     def mem_sub(m):

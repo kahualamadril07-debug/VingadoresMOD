@@ -15,8 +15,8 @@ public class RecipesPizzaBox implements Recipe {
    }
 
    public boolean matches(CraftingContainer inventory, Level world) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack == null || stack.getItem() != (i == 4 ? Item.getItemFromBlock(ModBlocks.pizza) : Items.paper)) {
             return false;
          }
@@ -27,7 +27,7 @@ public class RecipesPizzaBox implements Recipe {
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
       ItemStack stack = new ItemStack(ModBlocks.boxedPizza);
-      Pizza pizza = ItemPizza.get(inventory.getStackInSlot(4));
+      Pizza pizza = ItemPizza.get(inventory.getItem(4));
       if (pizza != null) {
          ItemPizza.set(stack, pizza);
       }

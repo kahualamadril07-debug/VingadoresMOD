@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -31,7 +31,7 @@ public class SlotBulletPress extends Slot {
          this.amountCrafted = this.amountCrafted + Math.min(amount, this.getStack().stackSize);
       }
 
-      return super.decrStackSize(amount);
+      return super.removeItem(amount);
    }
 
    protected void onCrafting(ItemStack stack, int amount) {
@@ -51,17 +51,17 @@ public class SlotBulletPress extends Slot {
          this.tileentity.press();
       }
 
-      for (int i = 0; i < this.craftMatrix.getSizeInventory(); i++) {
-         ItemStack stack1 = this.craftMatrix.getStackInSlot(i);
+      for (int i = 0; i < this.craftMatrix.getContainerSize(); i++) {
+         ItemStack stack1 = this.craftMatrix.getItem(i);
          if (stack1 != null) {
-            this.craftMatrix.decrStackSize(i, 1);
+            this.craftMatrix.removeItem(i, 1);
             if (stack1.getItem().hasContainerItem(stack1)) {
                ItemStack stack2 = stack1.getItem().getContainerItem(stack1);
                if (stack2 != null && stack2.isItemStackDamageable() && stack2.getDamageValue() > stack2.getMaxDurability()) {
                   MinecraftForge.EVENT_BUS.post(new PlayerDestroyItemEvent(this.player, stack2));
                } else if (!stack1.getItem().doesContainerItemLeaveCraftingGrid(stack1) || !this.player.inventory.addItemStackToInventory(stack2)) {
-                  if (this.craftMatrix.getStackInSlot(i) == null) {
-                     this.craftMatrix.setInventorySlotContents(i, stack2);
+                  if (this.craftMatrix.getItem(i) == null) {
+                     this.craftMatrix.setItem(i, stack2);
                   } else {
                      this.player.dropPlayerItemWithRandomChoice(stack2, false);
                   }

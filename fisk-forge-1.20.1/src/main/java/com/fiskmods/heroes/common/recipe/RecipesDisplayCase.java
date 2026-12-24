@@ -18,14 +18,14 @@ public class RecipesDisplayCase implements Recipe {
    }
 
    public boolean matches(CraftingContainer inventory, Level world) {
-      int width = (int)Math.sqrt(inventory.getSizeInventory());
+      int width = (int)Math.sqrt(inventory.getContainerSize());
       ItemStack bottom = null;
       Integer[] casingPos = null;
       List<Integer[]> blocks = new ArrayList<>();
 
       try {
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
             int row = i % width;
             int column = i / width;
             if (stack != null) {
@@ -68,11 +68,11 @@ public class RecipesDisplayCase implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      int width = (int)Math.sqrt(inventory.getSizeInventory());
+      int width = (int)Math.sqrt(inventory.getContainerSize());
 
       try {
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
             int row = i % width;
             int column = i / width;
             if (stack != null && stack.getItem() == ModItems.displayCase) {

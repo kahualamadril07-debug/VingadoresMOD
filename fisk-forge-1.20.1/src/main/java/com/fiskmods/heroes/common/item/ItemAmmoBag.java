@@ -42,8 +42,8 @@ public class ItemAmmoBag extends Item implements IEquipmentItem {
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       InventoryAmmoBag inventory = getActiveInventory(player, stack);
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack1 = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack1 = inventory.getItem(i);
          if (stack1 != null) {
             list.add(String.format("%sx %s", stack1.stackSize, stack1.getHoverName()));
          }

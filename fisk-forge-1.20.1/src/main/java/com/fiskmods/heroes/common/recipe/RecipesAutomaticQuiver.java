@@ -16,8 +16,8 @@ public class RecipesAutomaticQuiver implements Recipe {
       int quiver = 0;
       int hopper = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.quiver && stack.getDamageValue() == 0) {
                quiver++;
@@ -35,8 +35,8 @@ public class RecipesAutomaticQuiver implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null && stack.getItem() == ModItems.quiver) {
             stack = stack.copy();
             stack.stackSize = 1;

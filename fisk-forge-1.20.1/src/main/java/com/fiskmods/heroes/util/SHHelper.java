@@ -57,7 +57,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.FurnaceRecipes;
@@ -84,10 +84,10 @@ public class SHHelper {
 
    public static ItemStack[] getEquipment(Container inventory, int slotOffset) {
       return new ItemStack[]{
-         inventory.getStackInSlot(slotOffset),
-         inventory.getStackInSlot(slotOffset + 1),
-         inventory.getStackInSlot(slotOffset + 2),
-         inventory.getStackInSlot(slotOffset + 3)
+         inventory.getItem(slotOffset),
+         inventory.getItem(slotOffset + 1),
+         inventory.getItem(slotOffset + 2),
+         inventory.getItem(slotOffset + 3)
       };
    }
 

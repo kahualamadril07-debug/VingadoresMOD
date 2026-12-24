@@ -42,7 +42,7 @@ import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.GuiContainer;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.client.compat.EntityRenderer;
 import com.fiskmods.heroes.client.compat.RenderPlayer;
 import net.minecraft.client.KeyMapping;
@@ -237,7 +237,7 @@ public class ASMHooksClient {
       return entity.yOffset - 1.62F;
    }
 
-   public static int handleCreativeTabScroll(int scroll, GuiContainerCreative gui) {
+   public static int handleCreativeTabScroll(int scroll, CreativeModeInventoryScreen gui) {
       if (scroll != 0 && gui.func_147056_g() == FiskHeroes.TAB_SUITS.getTabIndex()) {
          if (HeroPackLoader.INSTANCE.getVisiblePacks() > 1) {
             for (GuiButton b : SHReflection.buttonListField.get(gui)) {
@@ -318,7 +318,7 @@ public class ASMHooksClient {
          : result;
    }
 
-   public static float getSoundRange(float result, ISound sound) {
+   public static float getSoundRange(float result, SoundInstance sound) {
       return sound instanceof IDistantSound ? ((IDistantSound)sound).getSoundRange() : result;
    }
 

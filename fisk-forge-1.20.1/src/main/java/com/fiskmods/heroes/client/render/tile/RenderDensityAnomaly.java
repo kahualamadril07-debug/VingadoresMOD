@@ -58,7 +58,7 @@ public class RenderDensityAnomaly extends TileEntitySpecialRenderer {
       f = 0.5F - f;
 
       for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-         ItemStack stack = tile.getStackInSlot(dir.ordinal());
+         ItemStack stack = tile.getItem(dir.ordinal());
          if (stack != null) {
             int passes = stack.getItem().requiresMultipleRenderPasses() ? stack.getItem().getRenderPasses(stack.getDamageValue()) : 1;
             this.bindTexture(TextureMap.locationItemsTexture);

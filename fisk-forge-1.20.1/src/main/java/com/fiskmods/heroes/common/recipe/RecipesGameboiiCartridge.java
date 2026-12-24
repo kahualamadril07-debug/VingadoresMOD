@@ -17,8 +17,8 @@ public class RecipesGameboiiCartridge implements Recipe {
       int console = 0;
       int game = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.gameboii) {
                gameboii = stack;
@@ -40,8 +40,8 @@ public class RecipesGameboiiCartridge implements Recipe {
       ItemStack console = null;
       ItemStack game = null;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.gameboii) {
                console = stack;

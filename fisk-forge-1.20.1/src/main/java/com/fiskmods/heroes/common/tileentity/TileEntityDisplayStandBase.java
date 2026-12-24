@@ -119,12 +119,12 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
 
          for (int i = 0; i < 4; i++) {
             ItemStack stack1 = player.getCurrentArmor(i);
-            ItemStack stack2 = this.getStackInSlot(3 - i);
+            ItemStack stack2 = this.getItem(3 - i);
             if (!ItemStack.areItemStacksEqual(stack1, stack2)) {
                HeroIteration iter = HeroTracker.getHeroIterFromArmor(stack2);
                if (iter == null || !ItemHeroArmor.isSurvival(stack2) || FabricatorData.get(player).isUnlocked(iter.hero)) {
                   player.setItemSlot(1 + i, ItemStack.copyItemStack(stack2));
-                  this.setInventorySlotContents(3 - i, ItemStack.copyItemStack(stack1));
+                  this.setItem(3 - i, ItemStack.copyItemStack(stack1));
                   dirty = true;
                }
             }
@@ -139,8 +139,8 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
 
    public void swapItem(Player player, int backSlot, int handSlot) {
       ItemStack heldItem = player.getMainHandItem();
-      ItemStack displayEquipped = this.getStackInSlot(backSlot);
-      ItemStack displayHeld = this.getStackInSlot(handSlot);
+      ItemStack displayEquipped = this.getItem(backSlot);
+      ItemStack displayHeld = this.getItem(handSlot);
       if (heldItem == null && displayHeld == null
          || heldItem != null
             && heldItem.getItem() instanceof IEquipmentItem
@@ -148,12 +148,12 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
             && (displayEquipped == null || displayHeld != null)) {
          if (!ItemStack.areItemStacksEqual(displayEquipped, heldItem)) {
             player.setItemSlot(0, ItemStack.copyItemStack(displayEquipped));
-            this.setInventorySlotContents(backSlot, ItemStack.copyItemStack(heldItem));
+            this.setItem(backSlot, ItemStack.copyItemStack(heldItem));
             this.markDirty();
          }
       } else if (!ItemStack.areItemStacksEqual(displayHeld, heldItem)) {
          player.setItemSlot(0, ItemStack.copyItemStack(displayHeld));
-         this.setInventorySlotContents(handSlot, ItemStack.copyItemStack(heldItem));
+         this.setItem(handSlot, ItemStack.copyItemStack(heldItem));
          this.markDirty();
       }
    }
@@ -204,9 +204,9 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
 
             for (int i = 0; i < 4; i++) {
                ItemStack stack1 = sender.getCurrentArmor(3 - i);
-               ItemStack stack2 = this.getStackInSlot(i);
+               ItemStack stack2 = this.getItem(i);
                if (!ItemStack.areItemStacksEqual(stack1, stack2)) {
-                  sender.setItemSlot(4 - i, ItemStack.copyItemStack(this.getStackInSlot(i)));
+                  sender.setItemSlot(4 - i, ItemStack.copyItemStack(this.getItem(i)));
                   flag = true;
                }
             }

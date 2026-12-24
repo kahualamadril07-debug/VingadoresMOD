@@ -17,8 +17,8 @@ public class RecipesVialArrow implements Recipe {
       int arrow = 0;
       int potion = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (ArrowTypeManager.NORMAL.matches(stack)) {
                arrow++;
@@ -39,8 +39,8 @@ public class RecipesVialArrow implements Recipe {
       ItemStack arrow = null;
       ItemStack potion = null;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == Items.potionitem) {
                potion = stack;

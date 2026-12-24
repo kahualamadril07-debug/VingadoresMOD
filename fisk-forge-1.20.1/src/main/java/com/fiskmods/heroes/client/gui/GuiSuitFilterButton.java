@@ -8,14 +8,14 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import com.fiskmods.heroes.client.compat.GuiContainer;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiSuitFilterButton extends GuiButton {
-   private final GuiContainerCreative parent;
+   private final CreativeModeInventoryScreen parent;
 
-   public GuiSuitFilterButton(GuiContainerCreative gui) {
+   public GuiSuitFilterButton(CreativeModeInventoryScreen gui) {
       super(
          "fiskheroes".hashCode(), SHReflection.guiLeftField.get(gui) + SHReflection.xSizeField.get(gui) - 21, SHReflection.guiTopField.get(gui) + 3, 14, 14, ""
       );

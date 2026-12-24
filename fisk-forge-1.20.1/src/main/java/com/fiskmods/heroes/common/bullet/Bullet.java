@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -111,9 +111,9 @@ public class Bullet {
    }
 
    public static Bullet fromCrafting(Container inventory) {
-      BulletTip tip = BulletTip.REGISTRY.fromStack(inventory.getStackInSlot(0));
-      BulletCasing casing = BulletCasing.REGISTRY.fromStack(inventory.getStackInSlot(1));
-      BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(inventory.getStackInSlot(2));
+      BulletTip tip = BulletTip.REGISTRY.fromStack(inventory.getItem(0));
+      BulletCasing casing = BulletCasing.REGISTRY.fromStack(inventory.getItem(1));
+      BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(inventory.getItem(2));
       return tip != null && casing != null && propellant != null ? new Bullet().set(tip).set(casing).set(propellant) : null;
    }
 

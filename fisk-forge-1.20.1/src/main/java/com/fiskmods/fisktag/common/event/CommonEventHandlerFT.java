@@ -262,7 +262,7 @@ public enum CommonEventHandlerFT {
          if (stack.getItem() instanceof ArmorItem) {
             event.player.setItemSlot(4 - ((ArmorItem)stack.getItem()).armorType, stack);
          } else if (event.player instanceof Player) {
-            event.player.inventory.setInventorySlotContents(0, stack);
+            event.player.inventory.setItem(0, stack);
          } else {
             event.player.setItemSlot(0, stack);
          }

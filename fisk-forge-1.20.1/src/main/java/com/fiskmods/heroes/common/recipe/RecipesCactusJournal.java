@@ -16,8 +16,8 @@ public class RecipesCactusJournal implements Recipe {
       ItemStack entry = null;
       int slots = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.cactusJournal) {
                journal = stack;
@@ -36,8 +36,8 @@ public class RecipesCactusJournal implements Recipe {
       ItemStack journal = null;
       ItemStack entry = null;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.cactusJournal) {
                journal = stack;

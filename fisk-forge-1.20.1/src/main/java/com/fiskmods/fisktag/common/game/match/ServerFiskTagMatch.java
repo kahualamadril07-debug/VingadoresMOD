@@ -405,7 +405,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
 
       Vars.WEAPON_ANIMATION_TIMER.set(player, 0.0F);
       Vars.WEAPON_ANIMATION_SPIN_TIMER.set(player, 0.0F);
-      player.inventory.setInventorySlotContents(0, equipment.getValue());
+      player.inventory.setItem(0, equipment.getValue());
       player.inventory.currentItem = 0;
       player.inventory.markDirty();
       if (equipment.getKey() != null) {

@@ -35,7 +35,7 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
    }
 
    public void render(TileEntityPizzaOven tile, double x, double y, double z, float partialTicks) {
-      ItemStack input = tile.getStackInSlot(0);
+      ItemStack input = tile.getItem(0);
       if (input != null) {
          int metadata = 0;
          float f = 0.0F;
@@ -82,14 +82,14 @@ public class RenderPizzaOven extends TileEntitySpecialRenderer {
             int i = -1;
 
             for (int slot : TileEntityPizzaOven.INGREDIENTS) {
-               if (tile.getStackInSlot(slot) != null) {
+               if (tile.getItem(slot) != null) {
                   i++;
                }
             }
 
             if (i >= 0) {
                for (int j = 0; j < TileEntityPizzaOven.INGREDIENTS.length; j++) {
-                  ItemStack stack = tile.getStackInSlot(TileEntityPizzaOven.INGREDIENTS[j]);
+                  ItemStack stack = tile.getItem(TileEntityPizzaOven.INGREDIENTS[j]);
                   if (stack != null) {
                      GL11.glPushMatrix();
                      GL11.glTranslatef(offsets[i][j][0], offsets[i][j][1], 0.0F);

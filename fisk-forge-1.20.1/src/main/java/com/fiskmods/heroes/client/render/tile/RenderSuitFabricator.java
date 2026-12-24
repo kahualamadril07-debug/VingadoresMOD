@@ -83,7 +83,7 @@ public class RenderSuitFabricator extends TileEntitySpecialRenderer {
                }
             } else {
                for (int i = 0; i < 4; i++) {
-                  if ((player.inventory.armorInventory[3 - i] = tile.getStackInSlot(12 + i)) != null) {
+                  if ((player.inventory.armorInventory[3 - i] = tile.getItem(12 + i)) != null) {
                      flag = true;
                   }
                }

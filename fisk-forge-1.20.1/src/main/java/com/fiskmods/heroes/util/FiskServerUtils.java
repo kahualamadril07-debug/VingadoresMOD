@@ -14,7 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
@@ -90,20 +90,20 @@ public class FiskServerUtils {
    }
 
    public static ItemStack getStackInSlot(Player player, int slot) {
-      return slot >= 0 && slot < player.inventory.getSizeInventory() ? player.inventory.getStackInSlot(slot) : null;
+      return slot >= 0 && slot < player.inventory.getContainerSize() ? player.inventory.getItem(slot) : null;
    }
 
    public static float getInventoryFullness(Container inventory) {
       int num = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             num += stack.stackSize;
          }
       }
 
-      return (float)num / (inventory.getInventoryStackLimit() * inventory.getSizeInventory());
+      return (float)num / (inventory.getMaxStackSize() * inventory.getContainerSize());
    }
 
    public static boolean cure(LivingEntity entity, MobEffect potion) {
@@ -212,8 +212,8 @@ public class FiskServerUtils {
       if (tile instanceof Container) {
          Container inventory = (Container)tile;
 
-         for (int i = 0; i < inventory.getSizeInventory(); i++) {
-            ItemStack stack = inventory.getStackInSlot(i);
+         for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
             if (stack != null) {
                float f = RANDOM.nextFloat() * 0.8F + 0.1F;
                float f1 = RANDOM.nextFloat() * 0.8F + 0.1F;

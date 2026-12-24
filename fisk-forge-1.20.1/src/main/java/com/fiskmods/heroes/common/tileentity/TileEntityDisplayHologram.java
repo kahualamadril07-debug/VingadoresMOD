@@ -20,7 +20,7 @@ import net.minecraft.world.phys.AABB;
 public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    public static final int SLOT_HAND = 4;
    public static final int SLOT_BACK = 5;
-   private final ItemStack[] transitionInventory = new ItemStack[this.getSizeInventory()];
+   private final ItemStack[] transitionInventory = new ItemStack[this.getContainerSize()];
    public float transitionTimer;
    public float prevTransitionTimer;
    public boolean isTransitioning;
@@ -58,7 +58,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
             this.transitionTimer = this.prevTransitionTimer = 0.0F;
 
             for (int i = 0; i < 5; i++) {
-               this.fakePlayer.setItemSlot(4 - i, this.getStackInSlot(i));
+               this.fakePlayer.setItemSlot(4 - i, this.getItem(i));
             }
          } else {
             if (this.transitionTimer < 1.0F) {
@@ -96,7 +96,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
          this.hasInterference = this.interferenceTicks > 0
             || !this.level.func_147461_a(this.playerBounds).isEmpty()
             || !this.level.getEntities(this.fakePlayer, this.playerBounds).isEmpty();
-         ((EntityDisplayHologramClient)this.fakePlayer).updateEquippedItem(this.getStackInSlot(5));
+         ((EntityDisplayHologramClient)this.fakePlayer).updateEquippedItem(this.getItem(5));
       }
    }
 
@@ -164,7 +164,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    @Override
    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
       boolean flag = this.isRedstonePowered();
-      ItemStack[] stacks = new ItemStack[this.getSizeInventory()];
+      ItemStack[] stacks = new ItemStack[this.getContainerSize()];
       System.arraycopy(this.inventory, 0, stacks, 0, this.inventory.length);
       super.onDataPacket(net, pkt);
       if (flag != this.isRedstonePowered()) {

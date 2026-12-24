@@ -16,8 +16,8 @@ public class RecipesBowRepair implements Recipe {
       int bow = 0;
       int string = 0;
 
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null) {
             if (stack.getItem() == ModItems.compoundBow && ItemCompoundBow.isBroken(stack)) {
                bow++;
@@ -35,8 +35,8 @@ public class RecipesBowRepair implements Recipe {
    }
 
    public ItemStack getCraftingResult(CraftingContainer inventory) {
-      for (int i = 0; i < inventory.getSizeInventory(); i++) {
-         ItemStack stack = inventory.getStackInSlot(i);
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
          if (stack != null && stack.getItem() == ModItems.compoundBow && ItemCompoundBow.isBroken(stack)) {
             return ItemCompoundBow.setBroken(stack.copy(), false);
          }

@@ -15,7 +15,7 @@ import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiContainer;
-import com.fiskmods.heroes.client.compat.GuiContainer;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import com.fiskmods.heroes.client.compat.EntityRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -95,7 +95,7 @@ public class SHReflection {
       rotateCorpseMethod = SHReflection.MethodBuilder.in(RendererLivingEntity.class, void.class)
          .with(LivingEntity.class, float.class, float.class, float.class)
          .find("func_77043_a", "rotateCorpse");
-      setCurrentCreativeTabMethod = SHReflection.MethodBuilder.in(GuiContainerCreative.class, void.class)
+      setCurrentCreativeTabMethod = SHReflection.MethodBuilder.in(CreativeModeInventoryScreen.class, void.class)
          .with(CreativeModeTab.class)
          .find("func_147050_b", "setCurrentCreativeTab");
       splashTextField = new SHReflection.GenericField<>(GuiMainMenu.class, String.class, "field_73975_c", "splashText");
@@ -110,7 +110,7 @@ public class SHReflection {
       defaultResourcePacksField = new SHReflection.GenericField<>(Minecraft.class, List.class, "field_110449_ao", "defaultResourcePacks");
       mapRegisteredSpritesField = new SHReflection.GenericField<>(TextureMap.class, Map.class, "field_110574_e", "mapRegisteredSprites");
       damagedBlocksField = new SHReflection.GenericField<>(RenderGlobal.class, Map.class, "field_72738_E", "damagedBlocks");
-      currentScrollField = new SHReflection.GenericField<>(GuiContainerCreative.class, float.class, "field_147067_x", "currentScroll");
+      currentScrollField = new SHReflection.GenericField<>(CreativeModeInventoryScreen.class, float.class, "field_147067_x", "currentScroll");
       serverBeingAddedField = new SHReflection.GenericField<>(GuiMultiplayer.class, ServerData.class, "field_146811_z");
       addingServerField = new SHReflection.GenericField<>(GuiMultiplayer.class, boolean.class, "field_146806_v");
       slotField = new SHReflection.GenericField<>(GuiContainer.class, Slot.class, "field_147006_u", "theSlot");
@@ -213,7 +213,7 @@ public class SHReflection {
    }
 
    @SideOnly(Side.CLIENT)
-   public static void setCurrentCreativeTab(GuiContainerCreative gui, CreativeModeTab tab) {
+   public static void setCurrentCreativeTab(CreativeModeInventoryScreen gui, CreativeModeTab tab) {
       setCurrentCreativeTabMethod.invoke(gui, tab);
    }
 
