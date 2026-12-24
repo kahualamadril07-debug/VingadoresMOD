@@ -12,7 +12,7 @@ import java.util.function.Function;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.nbt.Tag;
-import net.minecraft.nbt.NBTException;
+import com.fiskmods.heroes.common.compat.NbtException;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;

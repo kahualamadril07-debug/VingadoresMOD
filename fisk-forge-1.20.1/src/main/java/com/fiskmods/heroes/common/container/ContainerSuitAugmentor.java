@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.RecipeCraftingHolder;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.ContainerListener;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
