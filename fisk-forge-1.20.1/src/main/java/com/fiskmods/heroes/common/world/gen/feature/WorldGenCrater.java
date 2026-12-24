@@ -4,7 +4,7 @@ import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.LightLayer;
+import com.fiskmods.heroes.common.compat.EnumSkyBlock;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.Feature;

@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.level.chunk.LevelChunkSource;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;

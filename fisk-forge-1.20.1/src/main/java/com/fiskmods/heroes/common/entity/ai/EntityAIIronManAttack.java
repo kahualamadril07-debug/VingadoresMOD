@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.entity.ai;
 import com.fiskmods.heroes.common.data.var.Vars;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.ai.goal.EntityAIArrowAttack;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 
 public class EntityAIIronManAttack extends RangedAttackGoal {
    private final Mob entityHost;

@@ -11,7 +11,7 @@ import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.UUID;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.EntityFlying;
+import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;

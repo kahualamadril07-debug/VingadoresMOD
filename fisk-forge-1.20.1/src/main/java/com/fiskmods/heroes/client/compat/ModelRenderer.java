@@ -298,8 +298,6 @@ public class ModelRenderer {
    public Object style = null;
    public Object swingProgress = null;
    public Object texture = null;
-   public Object textureHeight = null;
-   public Object textureWidth = null;
    public Object ticksExisted = null;
    public Object tile = null;
    public Object variables = null;

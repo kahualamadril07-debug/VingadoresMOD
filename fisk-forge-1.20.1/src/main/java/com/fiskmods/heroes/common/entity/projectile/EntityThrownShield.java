@@ -14,7 +14,7 @@ import net.minecraftforge.fml.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockDoublePlant;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;

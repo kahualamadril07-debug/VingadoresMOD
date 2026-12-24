@@ -11,10 +11,10 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.LevelSettings;
 import com.fiskmods.heroes.client.compat.WorldType;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.chunk.ChunkSource;
-import net.minecraft.world.level.chunk.storage.IChunkLoader;
-import net.minecraft.world.level.storage.IPlayerFileData;
-import net.minecraft.world.level.storage.ISaveHandler;
+import net.minecraft.world.level.chunk.LevelChunkSource;
+import net.minecraft.world.level.chunk.storage.ChunkStorage;
+import net.minecraft.world.level.storage.PlayerDataStorage;
+import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.level.storage.LevelData;
 
 public class FabricatorDummyWorld extends Level {

@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import com.fiskmods.heroes.common.compat.EnderDragonPart;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;

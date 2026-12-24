@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.enchantment;
 
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnumEnchantmentType;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.ItemStack;
 
 public class EnchantmentHolding extends Enchantment {

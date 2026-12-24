@@ -46,7 +46,7 @@ import java.util.WeakHashMap;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.IReloadableResourceManager;
+import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.Entity;

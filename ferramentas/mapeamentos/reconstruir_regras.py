@@ -10,6 +10,23 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.client\.resources\.sounds\.', 'net.minecraft.client.resources.sounds.')
+add(r'net\.minecraft\.client\.resources\.model\.', 'net.minecraft.client.resources.model.')
+add(r'net\.minecraft\.client\.resources\.language\.', 'net.minecraft.client.resources.language.')
+add(r'net\.minecraft\.client\.resources\.Sounds', 'net.minecraft.client.resources.sounds.SoundManager')
+add(r'net\.minecraft\.client\.resources\.SkinManager', 'com.fiskmods.heroes.client.compat.SkinManager')
+
+add(r'net\.minecraft\.item\.enchantment\.EnumEnchantmentType', 'net.minecraft.world.item.enchantment.EnchantmentCategory')
+add(r'net\.minecraft\.world\.item\.enchantment\.EnumEnchantmentType', 'net.minecraft.world.item.enchantment.EnchantmentCategory')
+add(r'net\.minecraft\.world\.ServerChunkCache', 'net.minecraft.server.level.ServerChunkCache')
+add(r'net\.minecraft\.server\.level\.ServerChunkCache', 'net.minecraft.server.level.ServerChunkCache')
+add(r'net\.minecraft\.world\.EnumSkyBlock', 'com.fiskmods.heroes.common.compat.EnumSkyBlock')
+add(r'net\.minecraft\.world\.level\.EnumSkyBlock', 'com.fiskmods.heroes.common.compat.EnumSkyBlock')
+add(r'net\.minecraft\.client\.audio\.ISound', 'net.minecraft.client.resources.sounds.SoundInstance')
+add(r'net\.minecraft\.client\.resources\.sounds\.ISound', 'net.minecraft.client.resources.sounds.SoundInstance')
+add(r'net\.minecraft\.entity\.player\.PlayerCapabilities', 'com.fiskmods.heroes.common.compat.PlayerCapabilities')
+add(r'net\.minecraft\.world\.entity\.player\.PlayerCapabilities', 'com.fiskmods.heroes.common.compat.PlayerCapabilities')
+
 add(r'net\.minecraft\.nbt\.NBTException', 'com.fiskmods.heroes.common.compat.NbtException')
 add(r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\.Start', 'com.fiskmods.heroes.common.compat.StructureStart')
 add(r'net\.minecraft\.world\.gen\.MapGenStructure', 'com.fiskmods.heroes.common.compat.MapGenStructure')
@@ -538,7 +555,6 @@ add(r'net\.minecraft\.client\.resources\.IResourceManager', 'net.minecraft.serve
 add(r'net\.minecraft\.client\.resources\.I18n', COMPAT + '.I18n')
 add(r'net\.minecraft\.client\.resources\.IResource\b', 'net.minecraft.server.packs.resources.Resource')
 add(r'net\.minecraft\.client\.resources\.SkinManager', CCOMPAT + '.SkinManager')
-add(r'net\.minecraft\.client\.resources\.', 'net.minecraft.server.packs.resources.')
 add(r'net\.minecraft\.client\.settings\.KeyBinding', 'net.minecraft.client.KeyMapping')
 add(r'net\.minecraft\.client\.settings\.GameSettings', 'net.minecraft.client.Options')
 add(r'net\.minecraft\.client\.settings\.', 'net.minecraft.client.')
