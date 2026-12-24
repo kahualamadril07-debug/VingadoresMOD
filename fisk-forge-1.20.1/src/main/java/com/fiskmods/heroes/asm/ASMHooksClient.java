@@ -34,7 +34,7 @@ import com.fiskmods.heroes.util.SHHelper;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
 import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;

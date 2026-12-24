@@ -238,7 +238,6 @@ public class ModelRenderer {
    public Object ignore = null;
    public Object ignoreRange = null;
    public Object isChild = null;
-   public Object isHidden = null;
    public Object isRiding = null;
    public Object isSneak = null;
    public Object isStatic = null;
