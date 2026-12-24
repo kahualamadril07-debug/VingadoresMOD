@@ -1,5 +1,6 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
+> Task :clean
 
 > Task :compileJava
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:18: error: cannot find symbol
@@ -13711,7 +13712,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798089685327.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798090017515.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -27397,5 +27398,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 37s
-1 actionable task: 1 executed
+BUILD FAILED in 35s
+2 actionable tasks: 2 executed
