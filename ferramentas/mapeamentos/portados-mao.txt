@@ -75,3 +75,4 @@ com/fiskmods/heroes/util/Raytrace.java
 com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
 mods/battlegear2/
+com/fiskmods/heroes/util/function/TriFunction.java
