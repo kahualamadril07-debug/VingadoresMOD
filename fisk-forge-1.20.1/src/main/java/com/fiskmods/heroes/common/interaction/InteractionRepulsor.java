@@ -14,7 +14,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileRenderType;
 import com.fiskmods.heroes.common.projectile.ProjectileSimulator;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehaviorDamageProfile;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

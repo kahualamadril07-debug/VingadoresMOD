@@ -54,7 +54,7 @@ import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import com.fiskmods.heroes.common.compat.IAttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
@@ -84,7 +84,7 @@ public enum ClientRenderHandler {
    public void onFOVUpdate(FOVUpdateEvent event) {
       Player player = event.entity;
       ItemStack heldItem = player.getMainHandItem();
-      AttributeInstance attr = player.getAttribute(Attributes.MOVEMENT_SPEED);
+      IAttributeInstance attr = player.getAttribute(Attributes.MOVEMENT_SPEED);
       AttributeModifier modifier = attr.getModifier(SHAttributes.UUID_SPEEDSTER_MOD);
       if (modifier != null) {
          attr.removeModifier(modifier);
@@ -199,13 +199,13 @@ public enum ClientRenderHandler {
          }
 
          if (GuiSuperheroesBook.fakePlayer != null && GuiSuperheroesBook.fakePlayer.level == this.mc.theWorld) {
-            GuiSuperheroesBook.fakePlayer.tick();
+            GuiSuperheroesBook.fakePlayer.onUpdate();
          } else if (this.mc != null && this.mc.theWorld != null) {
             GuiSuperheroesBook.fakePlayer = new EntityBookPlayer(this.mc);
          }
 
          if (fakePlayer != null && fakePlayer.level == this.mc.theWorld) {
-            fakePlayer.tick();
+            fakePlayer.onUpdate();
          } else if (this.mc != null && this.mc.theWorld != null) {
             fakePlayer = new EntityRenderItemPlayer(this.mc);
          }

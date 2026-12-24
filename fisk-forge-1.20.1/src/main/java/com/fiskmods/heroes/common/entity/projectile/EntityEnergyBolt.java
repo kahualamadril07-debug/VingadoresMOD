@@ -66,8 +66,8 @@ public class EntityEnergyBolt extends ThrowableProjectile implements IEntityAddi
       }
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.tickCount > 120) {
          this.discard();
       }

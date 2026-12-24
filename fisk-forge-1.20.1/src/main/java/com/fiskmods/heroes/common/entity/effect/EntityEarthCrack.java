@@ -60,7 +60,7 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
       this.damageProfile = profile;
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.target != null) {
          int ticks = 60;
          this.target.motionX = this.target.motionZ = 0.0;

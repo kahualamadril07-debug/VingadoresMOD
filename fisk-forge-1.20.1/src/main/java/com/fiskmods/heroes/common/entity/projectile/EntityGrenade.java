@@ -95,8 +95,8 @@ public class EntityGrenade extends ThrowableProjectile implements IEntityAdditio
       nbt.putString("ThrowerName", this.throwerName == null ? "" : this.throwerName);
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.level.isClientSide) {
          this.prevSpinX = this.spinX;
          this.prevSpinY = this.spinY;

@@ -36,9 +36,9 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
       return DisplayEntity.Type.BOOK_PREVIEW;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.tickCount++;
-      DataVar.tick(this);
+      DataVar.onUpdate(this);
       if (this.wornSuit != null) {
          int max = this.wornSuit.maskToggleTicks;
          byte maskOpenTimer = Vars.MASK_OPEN_TIMER.get(this);

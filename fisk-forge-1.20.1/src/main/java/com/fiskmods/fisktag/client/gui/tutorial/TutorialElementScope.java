@@ -19,7 +19,7 @@ public class TutorialElementScope extends TutorialElementKeybind {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       if (GameSettings.isKeyDown(MC.gameSettings.keyBindUseItem)) {
          this.duration++;
       } else {

@@ -12,7 +12,7 @@ public class DataVarWallCrawling extends DataVar<WallCrawling> {
    public void update(Entity entity) {
       WallCrawling crawling = this.get(entity);
       if (crawling != null) {
-         crawling.tick(entity);
+         crawling.onUpdate(entity);
       }
    }
 }

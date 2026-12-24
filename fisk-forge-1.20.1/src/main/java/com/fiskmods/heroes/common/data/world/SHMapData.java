@@ -46,7 +46,7 @@ public class SHMapData extends WorldSavedData {
       return instance;
    }
 
-   public void tick(Level world) {
+   public void onUpdate(Level world) {
       if (!this.power.isEmpty()) {
          this.power.entrySet().removeIf(e -> {
             if (e.getKey().dimension == world.provider.dimensionId && e.setValue(e.getValue() - 1) <= 0) {

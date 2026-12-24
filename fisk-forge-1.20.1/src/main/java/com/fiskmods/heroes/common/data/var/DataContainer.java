@@ -39,7 +39,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
       }
    }
 
-   public void tick(Entity entity) {
+   public void onUpdate(Entity entity) {
       HeroPackLoader.loaded().ifPresent(() -> this.onUpdateUnsafe(entity));
    }
 

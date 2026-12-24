@@ -28,8 +28,8 @@ public class FloorGap extends LevelObject {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.isBossFloor && Batfish.INSTANCE.player.getBoundingBox().minY >= this.getBoundingBox().minY) {
          Batfish.INSTANCE.player.onBossFloor = true;
       }

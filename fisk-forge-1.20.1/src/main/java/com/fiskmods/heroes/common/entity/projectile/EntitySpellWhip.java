@@ -95,8 +95,8 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
       this.targetContainer.set(entity);
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.prevStretch = this.stretch;
       this.prevWhipPull = this.whipPull;
       LivingEntity caster = this.getCaster();

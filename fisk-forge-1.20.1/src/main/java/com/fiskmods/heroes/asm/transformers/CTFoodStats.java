@@ -15,10 +15,10 @@ public class CTFoodStats extends SHClassTransformer {
    @Override
    public void setupMappings() {
       this.visit("net.minecraft.util.FoodStats");
-      this.patchMethod("a", "onUpdate", "(L" + varPlayer + ";)V", this::tick);
+      this.patchMethod("a", "onUpdate", "(L" + varPlayer + ";)V", this::onUpdate);
    }
 
-   public boolean tick(InsnList in, InsnList out) {
+   public boolean onUpdate(InsnList in, InsnList out) {
       int success = 0;
       boolean healed = false;
 

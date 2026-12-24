@@ -26,8 +26,8 @@ public class EntityDetonatorArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.inGround) {
          if (this.grappleTimer < 1.0F) {

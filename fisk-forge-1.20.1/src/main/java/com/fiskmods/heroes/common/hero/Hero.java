@@ -55,7 +55,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveHelper.ISerializableObject<Hero>, IDispatchTarget<Hero> {
    private static final Comparator<Hero> COMPARATOR = Comparator.comparing(Hero::getLocalizedName)
@@ -277,7 +277,7 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
       return Language.translateToLocal(this.getDescriptionId() + ".name").trim().replace("\\u00f1", "\u00f1");
    }
 
-   public void tick(LivingEntity entity, Phase phase) {
+   public void onUpdate(LivingEntity entity, Phase phase) {
       this.powers.updateModifiers(entity, this, phase);
       ModifierMetalSkin.onUpdateGlobal(entity, this, phase);
    }

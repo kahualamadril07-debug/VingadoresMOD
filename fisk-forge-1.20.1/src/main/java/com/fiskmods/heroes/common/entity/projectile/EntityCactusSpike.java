@@ -25,8 +25,8 @@ public class EntityCactusSpike extends ThrowableProjectile implements IPiercingP
       this.damageProfile = profile;
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.tickCount > 200) {
          this.discard();
       }

@@ -24,7 +24,7 @@ public class ModifierEquipment extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
          int dur = 4;
          prevBeltTimer = beltTimer;
@@ -36,7 +36,7 @@ public class ModifierEquipment extends Modifier {
             beltTimer = Math.max(beltTimer - 1.0F / dur, 0.0F);
          }
 
-         entry.get(PowerProperty.EQUIPMENT).forEach(Equipment::tick);
+         entry.get(PowerProperty.EQUIPMENT).forEach(Equipment::onUpdate);
       }
    }
 

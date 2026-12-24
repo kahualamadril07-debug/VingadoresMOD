@@ -29,7 +29,7 @@ public class EntitySHTelekinesisFX extends EntityFX {
       this.particleScale = this.particleScale * (0.8F + this.random.nextFloat() * 0.2F);
       this.particleMaxAge = (int)(6.0 / (Math.random() * 0.4 + 0.6));
       this.noClip = true;
-      this.tick();
+      this.onUpdate();
       this.particleAge--;
    }
 
@@ -46,7 +46,7 @@ public class EntitySHTelekinesisFX extends EntityFX {
       super.renderParticle(tessellator, partialTicks, f, f1, f2, f3, f4);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

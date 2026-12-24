@@ -21,7 +21,7 @@ public class EntitySHCloudSmokeFX extends EntitySHSmokeFX {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

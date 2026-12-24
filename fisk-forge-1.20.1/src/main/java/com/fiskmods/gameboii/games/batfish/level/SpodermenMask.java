@@ -20,7 +20,7 @@ public class SpodermenMask extends MovingLevelObject {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
          this.xo = this.getX();
          this.yo = this.getY();
@@ -29,7 +29,7 @@ public class SpodermenMask extends MovingLevelObject {
             this.motionX = (float)(this.getDeltaMovement().x * 0.8);
          }
 
-         super.tick();
+         super.onUpdate();
       }
    }
 

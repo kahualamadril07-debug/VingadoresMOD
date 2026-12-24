@@ -47,7 +47,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer imp
          }
 
          if (this.fakePlayer != null) {
-            this.fakePlayer.tick();
+            this.fakePlayer.onUpdate();
          }
       }
    }

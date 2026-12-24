@@ -56,7 +56,7 @@ public class PowerHud {
       return this.condition.get(player, true);
    }
 
-   public void tick(Player player) {
+   public void onUpdate(Player player) {
       HeroPackLoader.loaded().ifPresent(() -> {
          if (this.type.hasFade()) {
             this.prevFade = this.fade;

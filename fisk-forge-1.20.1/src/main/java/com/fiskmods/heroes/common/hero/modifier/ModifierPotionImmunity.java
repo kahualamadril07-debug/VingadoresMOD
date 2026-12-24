@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class ModifierPotionImmunity extends Modifier {
    public ModifierPotionImmunity() {
@@ -20,7 +20,7 @@ public class ModifierPotionImmunity extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.START && enabled) {
          Integer[] var6 = entry.get(PowerProperty.POTION_EFFECTS);
          int var7 = var6.length;

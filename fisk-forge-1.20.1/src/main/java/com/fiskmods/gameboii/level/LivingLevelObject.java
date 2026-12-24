@@ -35,9 +35,9 @@ public abstract class LivingLevelObject extends MovingLevelObject {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       this.tickCount++;
-      super.tick();
+      super.onUpdate();
       this.aiStep();
       if (!this.hasGravity()) {
          float f = 0.8F;

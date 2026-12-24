@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 

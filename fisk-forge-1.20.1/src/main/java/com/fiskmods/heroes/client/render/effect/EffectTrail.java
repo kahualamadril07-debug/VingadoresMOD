@@ -147,7 +147,7 @@ public enum EffectTrail implements Effect {
    }
 
    @Override
-   public void tick(Effect.Entry e, LivingEntity anchor) {
+   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
       if (anchor instanceof Player) {
          Player player = (Player)anchor;
          if (TrailHandler.getTrail(player).isEmpty() && TrailHandler.getLightningData(player).isEmpty()) {

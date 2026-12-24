@@ -71,7 +71,7 @@ public class SHPlayerData implements IExtendedEntityProperties {
       }
    }
 
-   public void tick() {
+   public void onUpdate() {
       HeroPackLoader.loaded().ifPresent(this::onUpdateUnsafe);
    }
 
@@ -134,8 +134,8 @@ public class SHPlayerData implements IExtendedEntityProperties {
          }
       }
 
-      this.dataContainer.tick(this.player);
-      this.fabricator.tick(this.player);
+      this.dataContainer.onUpdate(this.player);
+      this.fabricator.onUpdate(this.player);
    }
 
    public void saveNBTData(CompoundTag nbt) {

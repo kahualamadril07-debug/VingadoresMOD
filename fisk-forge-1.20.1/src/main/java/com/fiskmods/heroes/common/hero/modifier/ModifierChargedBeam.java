@@ -32,7 +32,7 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean charging = Vars.BEAM_CHARGING.get(entity);
          float charge = Vars.BEAM_CHARGE.get(entity);

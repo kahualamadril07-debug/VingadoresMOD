@@ -20,7 +20,7 @@ public class ModifierChargedPunch extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.PUNCHMODE.get(entity);
          boolean flag1 = enabled && entity.isShiftKeyDown();

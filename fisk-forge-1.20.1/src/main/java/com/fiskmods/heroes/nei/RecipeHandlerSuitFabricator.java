@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class RecipeHandlerSuitFabricator extends TemplateRecipeHandler {

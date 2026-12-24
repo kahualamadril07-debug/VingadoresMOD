@@ -360,7 +360,7 @@ public enum ClientEventHandler {
             this.prevMouseSensitivity = -1.0F;
          }
       } else if (this.mc.player != null && this.mc.theWorld != null && !this.mc.isGamePaused()) {
-         SHMapData.get(this.mc.theWorld).tick(this.mc.theWorld);
+         SHMapData.get(this.mc.theWorld).onUpdate(this.mc.theWorld);
       }
    }
 }

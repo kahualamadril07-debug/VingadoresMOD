@@ -258,7 +258,7 @@ public enum CommonEventHandler {
    public void onWorldTick(WorldTickEvent event) {
       Level world = event.world;
       if (event.phase == Phase.START) {
-         SHMapData.get(world).tick(world);
+         SHMapData.get(world).onUpdate(world);
       } else if (event.side.isServer()) {
          if (!this.playersToTrack.isEmpty()) {
             for (Entry<ServerPlayer, Collection<ServerPlayer>> e : new HashSet(this.playersToTrack.asMap().entrySet())) {

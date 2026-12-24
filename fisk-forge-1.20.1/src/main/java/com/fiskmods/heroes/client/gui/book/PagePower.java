@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.StringJoiner;
 import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class PagePower extends Page {
    public final Power power;

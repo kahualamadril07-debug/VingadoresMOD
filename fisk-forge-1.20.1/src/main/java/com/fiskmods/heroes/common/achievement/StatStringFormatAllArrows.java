@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.util.Mth;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 @SideOnly(Side.CLIENT)
 public enum StatStringFormatAllArrows implements IStatStringFormat {

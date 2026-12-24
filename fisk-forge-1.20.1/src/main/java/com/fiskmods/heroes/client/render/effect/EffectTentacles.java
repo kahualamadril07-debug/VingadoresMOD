@@ -233,7 +233,7 @@ public enum EffectTentacles implements Effect {
    }
 
    @Override
-   public void tick(Effect.Entry e, LivingEntity anchor) {
+   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
       if (Vars.TENTACLE_EXTEND_TIMER.interpolate(anchor) == 0.0F || !Modifier.TENTACLES.test(anchor)) {
          e.markForDeletion();
       }

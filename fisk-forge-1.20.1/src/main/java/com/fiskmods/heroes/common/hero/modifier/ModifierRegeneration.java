@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.hero.modifier;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import java.util.Arrays;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class ModifierRegeneration extends Modifier {
    public ModifierRegeneration() {

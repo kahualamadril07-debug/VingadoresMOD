@@ -28,8 +28,8 @@ public class EntitySHSparkFX extends EntityFX {
       return 1.0F;
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.getDeltaMovement().y -= 0.05;
    }
 }

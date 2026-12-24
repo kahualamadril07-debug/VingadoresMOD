@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<Modifier>, DataPredicate {
    public static final Comparator<Modifier> COMPARATOR = Comparator.comparing(Modifier::getLocalizedName).thenComparing(Modifier::getName);
@@ -356,7 +356,7 @@ public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<
       return true;
    }
 
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
    }
 
    public void onRemoved(LivingEntity entity, Hero hero, ModifierEntry entry) {

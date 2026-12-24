@@ -17,10 +17,10 @@ public class CTEntityArrow extends SHClassTransformer {
    public void setupMappings() {
       this.varArrow = map("zc", "net/minecraft/entity/projectile/EntityArrow");
       this.visit("net.minecraft.entity.projectile.EntityArrow");
-      this.patchMethod("h", "onUpdate", "()V", this::tick);
+      this.patchMethod("h", "onUpdate", "()V", this::onUpdate);
    }
 
-   public boolean tick(InsnList in, InsnList out) {
+   public boolean onUpdate(InsnList in, InsnList out) {
       boolean success = false;
 
       for (int i = 0; i < in.size(); i++) {

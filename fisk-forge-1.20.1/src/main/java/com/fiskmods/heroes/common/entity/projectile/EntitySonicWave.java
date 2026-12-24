@@ -84,8 +84,8 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
       }
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       float radius = this.getRadius(0.0F);
       if (this.tickCount < this.getMaxTicksExisted() - 4) {
          AABB aabb = this.getBoundingBox().expand(radius, radius, radius);

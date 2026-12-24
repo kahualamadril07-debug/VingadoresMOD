@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
 
 public class StatEffect extends FiskRegistryEntry<StatEffect> {
@@ -64,7 +64,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
       return this.negativeEffect;
    }
 
-   public void tick(LivingEntity entity, StatusEffect status) {
+   public void onUpdate(LivingEntity entity, StatusEffect status) {
    }
 
    public boolean canRemain(LivingEntity entity, StatusEffect status) {

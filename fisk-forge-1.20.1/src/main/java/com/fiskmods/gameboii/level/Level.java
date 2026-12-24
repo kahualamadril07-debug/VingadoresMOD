@@ -34,7 +34,7 @@ public abstract class Level {
       this.newObjects.add(obj);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.objects.removeIf(LevelObject::tick);
       this.objects.addAll(this.newObjects);
       this.newObjects.clear();

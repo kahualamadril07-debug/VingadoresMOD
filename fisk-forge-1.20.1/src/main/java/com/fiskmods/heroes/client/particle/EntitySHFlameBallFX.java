@@ -44,7 +44,7 @@ public class EntitySHFlameBallFX extends EntitySHFX {
       return Math.min(this.particleAlpha * 2.0F + super.getBrightness(partialTicks), 1.0F);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

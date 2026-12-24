@@ -46,8 +46,8 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.hitEntity != null) {
          this.ignoreFrustumCheck = true;
          if (!this.hitEntity.isDead) {

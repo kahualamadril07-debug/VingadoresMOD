@@ -17,8 +17,8 @@ public abstract class MovingLevelObject extends LevelObject {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.level != null) {
          float mx = GameboiiMath.clamp(this.getDeltaMovement().x, -0.01F, 0.01F);
          float my = GameboiiMath.clamp(this.getDeltaMovement().y, -0.01F, 0.01F);

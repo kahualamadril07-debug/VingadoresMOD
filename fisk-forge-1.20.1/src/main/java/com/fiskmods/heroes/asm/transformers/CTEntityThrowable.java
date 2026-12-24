@@ -16,10 +16,10 @@ public class CTEntityThrowable extends SHClassTransformer {
    public void setupMappings() {
       this.varThrowable = map("zk", "net/minecraft/entity/projectile/EntityThrowable");
       this.visit("net.minecraft.entity.projectile.EntityThrowable");
-      this.patchMethod("h", "onUpdate", "()V", this::tick);
+      this.patchMethod("h", "onUpdate", "()V", this::onUpdate);
    }
 
-   public boolean tick(InsnList in, InsnList out) {
+   public boolean onUpdate(InsnList in, InsnList out) {
       boolean success = false;
 
       for (AbstractInsnNode node : in.toArray()) {

@@ -45,7 +45,7 @@ import java.util.stream.Collectors;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
 
 @Accessor
@@ -474,12 +474,12 @@ public class JSHero {
       }
 
       @Override
-      public void tick(LivingEntity entity, Phase phase) {
+      public void onUpdate(LivingEntity entity, Phase phase) {
          if (JSHero.this.tickHandler != null && phase == Phase.END) {
             HeroPackLoader.loaded().ifPresent(() -> JSHero.this.tickHandler.apply(JSEntity.wrap(entity), JSDataManager.INSTANCE));
          }
 
-         super.tick(entity, phase);
+         super.onUpdate(entity, phase);
       }
 
       @Override

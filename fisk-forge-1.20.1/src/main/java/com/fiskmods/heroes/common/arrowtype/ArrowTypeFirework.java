@@ -8,7 +8,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.TagParser;
-import net.minecraft.nbt.NbtException;
+import net.minecraft.nbt.NBTException;
 import net.minecraft.nbt.CompoundTag;
 
 public class ArrowTypeFirework extends ArrowType {

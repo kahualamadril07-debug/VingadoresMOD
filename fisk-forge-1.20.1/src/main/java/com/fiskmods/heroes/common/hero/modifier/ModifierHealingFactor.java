@@ -15,7 +15,7 @@ public class ModifierHealingFactor extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       short s;
       if (phase == Phase.END
          && enabled

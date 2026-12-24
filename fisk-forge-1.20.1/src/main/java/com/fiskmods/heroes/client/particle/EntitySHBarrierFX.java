@@ -30,7 +30,7 @@ public class EntitySHBarrierFX extends EntitySHTexturedFX {
       return TextureMap.locationBlocksTexture;
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       } else {

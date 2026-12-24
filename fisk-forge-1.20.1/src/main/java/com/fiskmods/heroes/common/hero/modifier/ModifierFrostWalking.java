@@ -15,7 +15,7 @@ public class ModifierFrostWalking extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled && !entity.level.isClientSide && entity.onGround && !entity.isInWater()) {
          int x = Mth.floor(entity.getX());
          int y = Mth.floor(entity.getY() + 0.5) - 1;

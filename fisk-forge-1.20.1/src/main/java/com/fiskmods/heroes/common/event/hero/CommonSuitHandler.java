@@ -39,7 +39,7 @@ import com.fiskmods.heroes.util.WorldHelper;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent.Phase;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -147,7 +147,7 @@ public enum CommonSuitHandler {
                Vars.AIMING_TIMER.getPrevData().set(entity, 0.0F);
             }
 
-            hero.tick(entity, phase);
+            hero.onUpdate(entity, phase);
          }
 
          SpeedsterHelper.updateEntity(entity, iter);
@@ -172,7 +172,7 @@ public enum CommonSuitHandler {
          }
 
          if (iter != null) {
-            iter.hero.tick(entity, phase);
+            iter.hero.onUpdate(entity, phase);
          }
 
          boolean onGround = Vars.PREV_ON_GROUND.get(entity);

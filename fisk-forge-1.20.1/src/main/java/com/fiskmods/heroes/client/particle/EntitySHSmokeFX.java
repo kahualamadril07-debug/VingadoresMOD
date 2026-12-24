@@ -28,7 +28,7 @@ public abstract class EntitySHSmokeFX extends EntityFX {
       this.setPos(x, y, z);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

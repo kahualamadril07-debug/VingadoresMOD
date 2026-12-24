@@ -18,7 +18,7 @@ public class ModifierSentryMode extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          byte suitOpenTimer = Vars.SUIT_OPEN_TIMER.get(entity);
          boolean isSuitOpen = Vars.SUIT_OPEN.get(entity);

@@ -203,11 +203,11 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
       }
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.lastTickPosX = this.getX();
       this.yo = this.lastTickPosY = this.getY();
       this.zo = this.lastTickPosZ = this.getZ();
-      super.tick();
+      super.onUpdate();
       if ((this.getJabbing() & 3) == 2) {
          Vec3 src = Vec3.create(this.getX(), this.getY(), this.getZ());
          Vec3 dst = Vec3.create(this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z);

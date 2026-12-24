@@ -26,7 +26,7 @@ public class Lightning {
       this.lightningColor = color;
    }
 
-   public void tick(Level world) {
+   public void onUpdate(Level world) {
    }
 
    public Lightning addChild(Lightning child) {

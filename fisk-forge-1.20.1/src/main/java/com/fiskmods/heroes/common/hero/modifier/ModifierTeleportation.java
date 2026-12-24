@@ -23,7 +23,7 @@ public class ModifierTeleportation extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          int delay = Vars.TELEPORT_DELAY.get(entity) & 255;
          SHHelper.incr(Vars.TELEPORT_TIMER, entity, 5.0F, delay > 0);

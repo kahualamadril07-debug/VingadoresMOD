@@ -6,7 +6,7 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class NodeSelector {
    public static final Pattern DOMAIN_PATTERN = Pattern.compile("(?<=^| )@(\\w+)(?=$| )");

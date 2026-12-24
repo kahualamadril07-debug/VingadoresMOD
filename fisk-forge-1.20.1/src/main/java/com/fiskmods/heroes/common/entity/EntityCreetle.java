@@ -297,9 +297,9 @@ public class EntityCreetle extends Monster {
       }
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.renderYawOffset = this.yRot;
-      super.tick();
+      super.onUpdate();
       this.prevRenderYawOffset = this.renderYawOffset;
       this.prevFlightTimer = this.flightTimer;
       if (!this.level.isClientSide) {

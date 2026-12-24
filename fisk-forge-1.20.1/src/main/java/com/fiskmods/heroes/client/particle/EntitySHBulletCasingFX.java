@@ -69,8 +69,8 @@ public class EntitySHBulletCasingFX extends EntityFX {
       GL11.glPopMatrix();
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.yRotO = this.yRot;
       this.xRotO = this.xRot;
       if (this.onGround) {

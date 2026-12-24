@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class ModifierSizeManipulation extends Modifier {
    public static final String KEY = "SIZE_MANIPULATION";
@@ -36,7 +36,7 @@ public class ModifierSizeManipulation extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled && entity instanceof Player) {
          Player player = (Player)entity;
          float min = entry.get(PowerProperty.MIN_SIZE);

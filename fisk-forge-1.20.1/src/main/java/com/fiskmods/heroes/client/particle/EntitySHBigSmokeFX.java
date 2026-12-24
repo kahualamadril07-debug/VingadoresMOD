@@ -41,7 +41,7 @@ public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
       super.renderParticle(tessellator, partialTicks, f, f1, f2, f3, f4);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

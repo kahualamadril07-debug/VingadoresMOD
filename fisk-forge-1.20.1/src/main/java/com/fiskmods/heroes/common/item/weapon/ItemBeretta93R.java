@@ -132,7 +132,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
       return Math.round(this.cooldown.get(entity, hero).intValue() * (this.isDual(stack) ? 1.2F : 1.0F) * Beretta93RMode.STATE.get(stack).cooldown);
    }
 
-   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean held) {
+   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean held) {
       if (stack.hasTag() && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
          int burst = stack.getTag().getByte("Burst");

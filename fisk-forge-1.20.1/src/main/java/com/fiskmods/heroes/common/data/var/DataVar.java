@@ -299,7 +299,7 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
    public void update(Entity entity) {
    }
 
-   public static void tick(Entity entity) {
+   public static void onUpdate(Entity entity) {
       HeroIteration iter = null;
       boolean flag = false;
       if (entity instanceof LivingEntity && (iter = HeroTracker.iter((LivingEntity)entity)) == null) {

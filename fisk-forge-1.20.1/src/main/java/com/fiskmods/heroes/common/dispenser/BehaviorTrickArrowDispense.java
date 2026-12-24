@@ -7,7 +7,7 @@ import net.minecraft.core.IBehaviorDispenseItem;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Position;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.Direction;
+import net.minecraft.core.Direction;
 
 public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
    public BehaviorTrickArrowDispense() {

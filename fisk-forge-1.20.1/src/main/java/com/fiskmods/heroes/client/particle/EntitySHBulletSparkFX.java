@@ -31,8 +31,8 @@ public class EntitySHBulletSparkFX extends EntityFX {
       return Math.min(this.particleRed * 2.0F + super.getBrightness(partialTicks), 1.0F);
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       float t = 0.2F;
       this.particleRed = this.particleRed * (1.0F + (t / this.particleRed - 1.0F) / 10.0F);
       this.particleGreen = this.particleGreen * (1.0F + (t / this.particleGreen - 1.0F) / 8.0F);

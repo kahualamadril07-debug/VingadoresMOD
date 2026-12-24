@@ -243,7 +243,7 @@ public class HudElementHotbar extends HudElement {
          }
 
          if (this.iter != null) {
-            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.tick(this.mc.player));
+            this.iter.hero.getPowers().stream().flatMap(Power::getHudElements).forEach(t -> t.onUpdate(this.mc.player));
          }
 
          if (this.massWarningTimer > 0) {

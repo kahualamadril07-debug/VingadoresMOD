@@ -31,8 +31,8 @@ public class EntityVineArrow extends EntityGrappleArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.update();
       if (this.getIsSnake()) {
          for (Entity entity : this.level.getEntities(this, this.getBoundingBox())) {

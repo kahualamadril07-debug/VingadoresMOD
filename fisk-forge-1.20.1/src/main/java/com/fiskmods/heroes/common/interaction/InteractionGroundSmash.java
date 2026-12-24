@@ -12,7 +12,7 @@ import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import java.util.List;
 import java.util.Random;

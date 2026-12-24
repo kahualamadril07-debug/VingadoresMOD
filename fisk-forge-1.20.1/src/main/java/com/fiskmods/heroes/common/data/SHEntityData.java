@@ -17,7 +17,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import com.fiskmods.heroes.common.compat.IAttributeInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.Level;
@@ -41,7 +41,7 @@ public class SHEntityData implements IExtendedEntityProperties {
       return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((SHEntityData)entity, "FiskHeroesEntity");
    }
 
-   public void tick() {
+   public void onUpdate() {
       Iterator<IArrowData> iter = this.arrowsInEntity.iterator();
 
       while (iter.hasNext()) {
@@ -62,7 +62,7 @@ public class SHEntityData implements IExtendedEntityProperties {
 
       for (int i = 0; i < this.activeEffects.size(); i++) {
          StatusEffect status = this.activeEffects.get(i);
-         status.effect.tick(this.living, status);
+         status.effect.onUpdate(this.living, status);
          if (!status.isMaxDuration() && --status.duration <= 0 || !status.effect.canRemain(this.living, status)) {
             this.expiredEffects.add(status);
             this.activeEffects.remove(i);
@@ -75,7 +75,7 @@ public class SHEntityData implements IExtendedEntityProperties {
       }
 
       TemperatureHelper.updateTemperature(this.living);
-      AttributeInstance speedAttribute = this.living.getAttribute(Attributes.MOVEMENT_SPEED);
+      IAttributeInstance speedAttribute = this.living.getAttribute(Attributes.MOVEMENT_SPEED);
       if (speedAttribute != null) {
          if (this.webSlowness > 0.0F) {
             double d = Math.max(1.0F / (1.0F + this.webSlowness), 0.0F) - 1.0F;

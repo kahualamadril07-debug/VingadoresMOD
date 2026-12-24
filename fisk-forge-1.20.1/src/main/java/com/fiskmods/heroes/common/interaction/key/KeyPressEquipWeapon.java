@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.util.SHHelper;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.Optional;

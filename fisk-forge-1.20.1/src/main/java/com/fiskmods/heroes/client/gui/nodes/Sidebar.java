@@ -33,7 +33,7 @@ import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import com.fiskmods.heroes.client.compat.input.Mouse;
 import com.fiskmods.heroes.client.compat.GL11;
 

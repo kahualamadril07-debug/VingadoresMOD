@@ -15,7 +15,7 @@ import java.util.Map.Entry;
 import com.fiskmods.heroes.client.compat.GuiContainer;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class RecipeHandlerAlloySmeltery extends TemplateRecipeHandler {
    public RecipeHandlerAlloySmeltery() {

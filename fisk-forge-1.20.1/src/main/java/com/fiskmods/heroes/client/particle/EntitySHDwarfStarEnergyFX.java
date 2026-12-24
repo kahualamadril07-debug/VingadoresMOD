@@ -50,7 +50,7 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       return 1.0F;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.setParticleTextureIndex(7 - this.particleAge * 7 / this.particleMaxAge);
       this.particleAlpha = this.particleAlpha + (this.random.nextFloat() * 2.0F - 1.0F) / 20.0F;
       if (this.random.nextFloat() < 0.03F) {
@@ -75,6 +75,6 @@ public class EntitySHDwarfStarEnergyFX extends EntityFX {
       this.getDeltaMovement().x *= f;
       this.getDeltaMovement().y *= f;
       this.getDeltaMovement().z *= f;
-      super.tick();
+      super.onUpdate();
    }
 }

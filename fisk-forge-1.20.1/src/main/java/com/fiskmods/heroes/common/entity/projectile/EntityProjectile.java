@@ -61,8 +61,8 @@ public class EntityProjectile extends EntityTrickArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.ticksInGround >= this.getLifespan() && this.getDamage() > 0.0) {
          this.discard();
       }

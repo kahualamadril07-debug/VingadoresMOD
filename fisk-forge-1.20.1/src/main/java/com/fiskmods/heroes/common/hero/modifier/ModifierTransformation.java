@@ -17,7 +17,7 @@ public class ModifierTransformation extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          Transformation t = entry.get(PowerProperty.TRANSFORMATION);
          if (t.timer.hasResult() && t.toggle.hasResult()) {

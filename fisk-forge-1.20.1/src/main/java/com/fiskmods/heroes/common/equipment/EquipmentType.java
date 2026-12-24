@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class EquipmentType extends FiskRegistryEntry<EquipmentType> {
    public static final FiskSimpleRegistry<EquipmentType> REGISTRY = new FiskSimpleRegistry<>("fiskheroes", null);

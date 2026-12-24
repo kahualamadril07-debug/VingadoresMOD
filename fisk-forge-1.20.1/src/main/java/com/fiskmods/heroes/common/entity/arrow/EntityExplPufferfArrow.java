@@ -26,8 +26,8 @@ public class EntityExplPufferfArrow extends EntityPufferfishArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.update();
    }
 

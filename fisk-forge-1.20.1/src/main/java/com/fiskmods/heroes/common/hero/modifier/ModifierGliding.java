@@ -26,7 +26,7 @@ public class ModifierGliding extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean controlled = entry.get(PowerProperty.IS_CONTROLLED);
          boolean gliding = Vars.GLIDING.get(entity);

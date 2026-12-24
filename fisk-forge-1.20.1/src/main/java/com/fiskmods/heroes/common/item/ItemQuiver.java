@@ -38,7 +38,7 @@ public class ItemQuiver extends Item implements IEquipmentItem {
       return true;
    }
 
-   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean currentlyHeld) {
+   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean currentlyHeld) {
       if (entity instanceof Player) {
          Player player = (Player)entity;
          if (!stack.hasTag()) {

@@ -125,7 +125,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       }
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (!this.level.isClientSide && (this.getThrower() == null || !this.getThrower().isAlive())) {
          this.discard();
       }
@@ -175,7 +175,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
       this.spinTime += velocity;
       if (!this.getShouldReturn()) {
-         super.tick();
+         super.onUpdate();
       } else {
          super.baseTick();
          Vec3 pos = Vec3.create(this.getX(), this.getY(), this.getZ());

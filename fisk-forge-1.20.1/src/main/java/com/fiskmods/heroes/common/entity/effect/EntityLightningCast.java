@@ -18,7 +18,7 @@ public class EntityLightningCast extends AbstractEntityBlastEffect {
       this.doExplosion = explode;
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.doExplosion > 0) {
          if (this.level.isClientSide) {
             if ((this.doExplosion & 1) == 1) {

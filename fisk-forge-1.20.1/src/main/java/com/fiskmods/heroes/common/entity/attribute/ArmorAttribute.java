@@ -10,10 +10,10 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import com.fiskmods.heroes.common.compat.IAttribute;
+import com.fiskmods.heroes.common.compat.IAttributeInstance;
 
-public enum ArmorAttribute implements Attribute {
+public enum ArmorAttribute implements IAttribute {
    DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),
    BASE_SPEED_LEVELS("baseSpeedLevels", true, 4, AugmentFunc.builder().set(0, 0.6).create(0)),
    PUNCH_DAMAGE("punchDamage", true, 3, AugmentFunc.builder().set(0, 1.0).set(1, 0.2).create(0)),
@@ -30,7 +30,7 @@ public enum ArmorAttribute implements Attribute {
    SPRINT_SPEED("sprintSpeed", true, 10, AugmentFunc.builder().set(1, 0.1).create(1)),
    STEP_HEIGHT("stepHeight", true, 12, AugmentFunc.builder().set(0, 0.2).create(0)) {
       @Override
-      public void reset(LivingEntity entity, AttributeInstance instance, UUID uuid) {
+      public void reset(LivingEntity entity, IAttributeInstance instance, UUID uuid) {
          super.reset(entity, instance, uuid);
          entity.stepHeight = 0.5F;
       }
@@ -74,7 +74,7 @@ public enum ArmorAttribute implements Attribute {
       return this.isAdditive;
    }
 
-   public void clean(LivingEntity entity, AttributeInstance instance, List<UUID> validated) {
+   public void clean(LivingEntity entity, IAttributeInstance instance, List<UUID> validated) {
       Map<AttributePair, UUID> map = this.getGlobalUUIDs(entity);
       Map<AttributePair, UUID> map1 = new HashMap<>(map);
       ImmutableList<Entry<AttributePair, UUID>> list = ImmutableList.copyOf(map.entrySet());
@@ -95,7 +95,7 @@ public enum ArmorAttribute implements Attribute {
       }
    }
 
-   public void reset(LivingEntity entity, AttributeInstance instance, UUID uuid) {
+   public void reset(LivingEntity entity, IAttributeInstance instance, UUID uuid) {
       SHAttributes.removeModifier(instance, uuid);
    }
 

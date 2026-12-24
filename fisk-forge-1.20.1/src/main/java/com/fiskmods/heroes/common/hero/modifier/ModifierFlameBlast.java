@@ -22,7 +22,7 @@ public class ModifierFlameBlast extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled && Vars.AIMING.get(entity)) {
          float range = entry.get(PowerProperty.RANGE);
          MovingObjectPosition mop = Raytrace.rayTrace(entity, range, 4, 1.0F);

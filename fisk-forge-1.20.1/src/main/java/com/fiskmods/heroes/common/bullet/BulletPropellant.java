@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import com.fiskmods.heroes.common.compat.IIcon;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class BulletPropellant extends BulletComponentRegistry.BulletComponent<BulletPropellant> implements ProjectileBehavior {
    public static final BulletComponentRegistry<BulletPropellant> REGISTRY = new BulletComponentRegistry<>("gunpowder");

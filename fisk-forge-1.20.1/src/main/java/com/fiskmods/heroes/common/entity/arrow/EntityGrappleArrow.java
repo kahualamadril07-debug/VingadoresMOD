@@ -101,8 +101,8 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (!this.getIsCableCut() && (this.getShooter() == null || !this.getShooter().isAlive())) {
          this.setIsCableCut(true);
       }

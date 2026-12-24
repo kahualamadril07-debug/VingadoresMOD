@@ -14,7 +14,7 @@ public class LightningData {
    }
 
    public boolean tick(LivingEntity entity) {
-      this.lightning.tick(entity.level);
+      this.lightning.onUpdate(entity.level);
       return ++this.progress > 4;
    }
 }

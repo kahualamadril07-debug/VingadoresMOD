@@ -44,7 +44,7 @@ public class EntitySHShortFlameFX extends EntityFX {
       return 1.0F;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

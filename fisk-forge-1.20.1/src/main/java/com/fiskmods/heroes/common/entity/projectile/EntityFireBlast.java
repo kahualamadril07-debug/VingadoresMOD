@@ -60,8 +60,8 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
       }
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.tickCount > 1200) {
          this.discard();
       }

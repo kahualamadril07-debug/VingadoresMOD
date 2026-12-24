@@ -60,7 +60,7 @@ public class ActivationCharged extends ActivationSlowed {
    }
 
    @Override
-   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && (!(entity instanceof Player) || !((Player)entity).isUsingItem())) {
          Vars.WEAPON_ANIMATION_TIMER.set(entity, 0.0F);
       }

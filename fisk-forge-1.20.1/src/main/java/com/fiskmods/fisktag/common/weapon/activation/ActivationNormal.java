@@ -26,7 +26,7 @@ public class ActivationNormal implements Activation {
    }
 
    @Override
-   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld) {
          float f = Vars.WEAPON_ANIMATION_TIMER.get(entity);
          Vars.WEAPON_ANIMATION_TIMER.set(entity, f / 2.0F);

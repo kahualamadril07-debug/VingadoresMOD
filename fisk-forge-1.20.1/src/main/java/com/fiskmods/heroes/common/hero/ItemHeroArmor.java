@@ -54,7 +54,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.ISpecialArmor;

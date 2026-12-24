@@ -68,7 +68,7 @@ public class ModifierTelekinesis extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          if (Vars.TELEKINESIS.get(entity)) {
             Entity grabbed = entity.level.getEntityByID(Vars.GRAB_ID.get(entity));

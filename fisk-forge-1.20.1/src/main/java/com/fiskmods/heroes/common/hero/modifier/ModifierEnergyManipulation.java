@@ -22,7 +22,7 @@ public class ModifierEnergyManipulation extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          int ticks = entry.get(PowerProperty.CHARGE_TIME);
          SHHelper.incr(Vars.ENERGY_CHARGE, entity, ticks, ticks * 4, Vars.ENERGY_CHARGING.get(entity));

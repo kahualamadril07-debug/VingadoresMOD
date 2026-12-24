@@ -187,7 +187,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       return this.noEntity;
    }
 
-   public void tick() {
+   public void onUpdate() {
       super.baseTick();
       this.updateAngles();
       this.checkInGround();

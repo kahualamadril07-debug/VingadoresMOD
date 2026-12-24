@@ -146,9 +146,9 @@ public class ItemFTWeapon
       return SHHelper.hasLeftClickKey(entity, HeroTracker.get(entity));
    }
 
-   public void tick(ItemStack stack, Level world, Entity entity, int slot, boolean isHeld) {
+   public void onUpdate(ItemStack stack, Level world, Entity entity, int slot, boolean isHeld) {
       if (!world.isClientSide) {
-         FiskTagWeapon.get(stack).ifPresent(t -> t.tick(entity, stack, isHeld));
+         FiskTagWeapon.get(stack).ifPresent(t -> t.onUpdate(entity, stack, isHeld));
       }
    }
 

@@ -4,7 +4,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class PizzaDamageEffect implements PizzaEffect {
    public final DamageSource source;

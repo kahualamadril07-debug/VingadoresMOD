@@ -141,8 +141,8 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
       return this.duration;
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.prevCastTimer = this.getCastTimer();
       if (this.isDissolving()) {
          if (this.prevCastTimer == 0.0F) {

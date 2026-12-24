@@ -15,7 +15,7 @@ public class ModifierCooldown extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          Cooldown c = entry.get(PowerProperty.COOLDOWN);
          if (c.cooldown.hasResult() && c.toggle.hasResult()) {

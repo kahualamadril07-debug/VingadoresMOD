@@ -57,7 +57,7 @@ public class ScreenIngame extends BatfishScreen {
 
    @Override
    public void update() {
-      this.level.tick();
+      this.level.onUpdate();
       if (this.dialoguePrompt) {
          Batfish.INSTANCE.player.startDialogue(BatfishDialogue.PRO_1, true);
          this.dialoguePrompt = false;

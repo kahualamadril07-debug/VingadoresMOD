@@ -86,7 +86,7 @@ public class FTPlayerData implements IExtendedEntityProperties, FiskTagHealthPro
       return com.fiskmods.heroes.common.compat.ExtendedEntityProps.get((FTPlayerData)player, "FiskTagPlayer");
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.shieldCooldown > 0) {
          this.shieldCooldown--;
       }

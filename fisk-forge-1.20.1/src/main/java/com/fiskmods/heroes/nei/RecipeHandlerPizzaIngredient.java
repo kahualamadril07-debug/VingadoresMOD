@@ -17,7 +17,7 @@ import java.util.Map.Entry;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
 
 public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {

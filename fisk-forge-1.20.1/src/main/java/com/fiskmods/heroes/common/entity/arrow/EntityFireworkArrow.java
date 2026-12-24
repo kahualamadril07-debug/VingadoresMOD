@@ -44,8 +44,8 @@ public class EntityFireworkArrow extends EntityTrickArrow {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.fireworkAge++;
       if (this.fireworkAge > this.lifetime) {
          this.trigger(null);

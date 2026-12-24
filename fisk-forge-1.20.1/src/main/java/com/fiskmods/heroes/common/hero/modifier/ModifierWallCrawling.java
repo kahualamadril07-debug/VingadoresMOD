@@ -26,7 +26,7 @@ public class ModifierWallCrawling extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          WallCrawling crawling = Vars.WALL_CRAWLING.get(entity);
          if (!crawling.enabled) {

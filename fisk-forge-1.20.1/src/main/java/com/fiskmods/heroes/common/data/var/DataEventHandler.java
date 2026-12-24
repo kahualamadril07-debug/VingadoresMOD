@@ -53,7 +53,7 @@ public enum DataEventHandler {
    @SubscribeEvent
    public void aiStep(LivingUpdateEvent event) {
       if (DataVar.isTracking(event.entity) && !(event.entity instanceof Player)) {
-         DataVar.tick(event.entity);
+         DataVar.onUpdate(event.entity);
       }
    }
 }

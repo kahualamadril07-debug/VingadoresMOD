@@ -12,7 +12,7 @@ public class StatEffectStealth extends StatEffect {
    }
 
    @Override
-   public void tick(LivingEntity entity, StatusEffect status) {
+   public void onUpdate(LivingEntity entity, StatusEffect status) {
       entity.setInvisible(true);
    }
 

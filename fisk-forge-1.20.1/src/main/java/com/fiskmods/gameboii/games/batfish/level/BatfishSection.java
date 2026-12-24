@@ -89,7 +89,7 @@ public class BatfishSection {
       }
    }
 
-   public void tick() {
+   public void onUpdate() {
       BatfishPlayer p = Batfish.INSTANCE.player;
       int h = Engine.getHeight();
       int minY = ScreenIngame.getScreenPosY(h, p.getY(), this.y);

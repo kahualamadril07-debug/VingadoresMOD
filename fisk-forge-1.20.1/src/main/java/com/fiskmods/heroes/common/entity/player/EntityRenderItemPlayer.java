@@ -46,7 +46,7 @@ public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTracked
       this.setup(HeroTracker.getHeroIter(SHHelper.getEquipment(this), null), type);
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.tickCount++;
    }
 

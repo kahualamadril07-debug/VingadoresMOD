@@ -18,7 +18,7 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.interaction.InteractionType;
 import com.fiskmods.heroes.util.Raytrace;
 import com.fiskmods.heroes.util.Vectors;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

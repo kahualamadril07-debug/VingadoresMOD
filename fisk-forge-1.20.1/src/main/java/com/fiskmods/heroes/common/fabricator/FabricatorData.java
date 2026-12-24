@@ -34,7 +34,7 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
       return SHPlayerData.getData(player).fabricator;
    }
 
-   public void tick(Player player) {
+   public void onUpdate(Player player) {
       HeroPackLoader.loaded().ifPresent(() -> this.onUpdateUnsafe(player));
    }
 

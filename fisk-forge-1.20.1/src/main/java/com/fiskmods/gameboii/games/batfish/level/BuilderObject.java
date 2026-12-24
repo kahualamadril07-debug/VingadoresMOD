@@ -24,12 +24,12 @@ public class BuilderObject extends LivingLevelObject {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
          this.xo = this.getX();
          this.yo = this.getY();
       } else {
-         super.tick();
+         super.onUpdate();
       }
    }
 

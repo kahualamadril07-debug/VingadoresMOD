@@ -13,7 +13,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.util.Mth;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class ItemDisplayStand extends BlockItem implements IItemListEntry {
    public static final int UNDYED = 16;

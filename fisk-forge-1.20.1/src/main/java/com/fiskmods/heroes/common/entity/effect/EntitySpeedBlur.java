@@ -124,7 +124,7 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       return false;
    }
 
-   public void tick() {
+   public void onUpdate() {
       int fade = this.trail.fade;
       if (this.trail.particles != null) {
          fade = Math.max(fade, this.trail.particles.getFade());

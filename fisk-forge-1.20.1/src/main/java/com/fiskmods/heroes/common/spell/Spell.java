@@ -14,7 +14,7 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import io.netty.buffer.ByteBuf;
@@ -105,7 +105,7 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
       return e != null && (set = e.get(PowerProperty.SPELLS)) != null ? set.get(nbt.getByte("Id") & 255) : null;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.prevCooldown = this.cooldown;
       if (this.cooldown > 0) {
          this.cooldown--;

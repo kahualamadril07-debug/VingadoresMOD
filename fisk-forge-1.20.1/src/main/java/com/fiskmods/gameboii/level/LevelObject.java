@@ -29,11 +29,11 @@ public abstract class LevelObject {
          return true;
       }
 
-      this.tick();
+      this.onUpdate();
       return false;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
    }

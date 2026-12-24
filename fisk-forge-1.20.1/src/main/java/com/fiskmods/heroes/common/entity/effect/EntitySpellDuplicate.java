@@ -102,9 +102,9 @@ public class EntitySpellDuplicate
       return "game.player.die";
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.newPosRotationIncrements = 0;
-      super.tick();
+      super.onUpdate();
       float rotation = Math.abs(this.getRotationOffset());
       this.prevSpreadTimer = this.spreadTimer;
       if (this.spreadTimer < rotation) {

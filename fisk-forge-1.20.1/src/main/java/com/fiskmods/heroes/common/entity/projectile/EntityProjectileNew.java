@@ -176,8 +176,8 @@ public class EntityProjectileNew extends Entity implements Projectile, IEntityAd
    protected void onImpactEntity(MovingObjectPosition mop) {
    }
 
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
          float f = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
          this.yRotO = this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);

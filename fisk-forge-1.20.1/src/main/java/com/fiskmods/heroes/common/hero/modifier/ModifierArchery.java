@@ -21,7 +21,7 @@ public class ModifierArchery extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity) && entity instanceof Player) {
          Vars.HORIZONTAL_BOW
             .set(entity, Vars.HORIZONTAL_BOW.get(entity) && ((Player)entity).isUsingItem() || hero.isKeyPressed(entity, "HORIZONTAL_BOW"))

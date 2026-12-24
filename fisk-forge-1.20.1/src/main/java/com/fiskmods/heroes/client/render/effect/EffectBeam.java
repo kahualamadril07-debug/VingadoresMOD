@@ -203,7 +203,7 @@ public enum EffectBeam implements Effect {
    }
 
    @Override
-   public void tick(Effect.Entry e, LivingEntity anchor) {
+   public void onUpdate(Effect.Entry e, LivingEntity anchor) {
       if (this.data.interpolate(anchor) == 0.0F || !this.predicate.test(anchor)) {
          e.markForDeletion();
       }

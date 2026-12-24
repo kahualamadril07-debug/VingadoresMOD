@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.network;
 
 import com.fiskmods.heroes.common.interaction.Interaction;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
-import com.fiskmods.heroes.common.network.NetworkRegistry.TargetPoint;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.network.Side;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;

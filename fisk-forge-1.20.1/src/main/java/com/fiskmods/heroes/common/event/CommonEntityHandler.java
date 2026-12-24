@@ -179,7 +179,7 @@ public enum CommonEntityHandler {
          }
 
          FiskHeroes.proxy.tickSuitEntity(player, iter, event.phase);
-         SHPlayerData.getData(player).tick();
+         SHPlayerData.getData(player).onUpdate();
          float recoil = Vars.RECOIL.get(player);
          if (recoil > 0.0F) {
             int time = Vars.PREV_WEAPON_COOLDOWN.get(player);
@@ -241,7 +241,7 @@ public enum CommonEntityHandler {
          SHHelper.incr(Vars.SCOPE_TIMER, player, 6.0F, scoping);
          SHHelper.incr(Vars.GUN_SHOOTING_TIMER, player, 3.0F, heldItem != null && heldItem.getItem() == ModItems.coldGun && player.isUsingItem());
       } else {
-         DataVar.tick(player);
+         DataVar.onUpdate(player);
          if (player instanceof ServerPlayer) {
             ServerPlayer entityplayermp = (ServerPlayer)player;
             if (SHHelper.shouldOverrideReachDistance(player)) {
@@ -287,7 +287,7 @@ public enum CommonEntityHandler {
    @SubscribeEvent
    public void aiStep(LivingUpdateEvent event) {
       LivingEntity entity = event.entityLiving;
-      SHEntityData.getData(entity).tick();
+      SHEntityData.getData(entity).onUpdate();
       if (entity instanceof Player) {
          Player player = (Player)entity;
          if (!player.level.isClientSide

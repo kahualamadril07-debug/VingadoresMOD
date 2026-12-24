@@ -108,14 +108,14 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       if (!this.velocityInitialized) {
          this.velocityInitialized = true;
          this.shootFrom(this.getShooter(), 1.0F);
          this.yRot = this.xRot = 0.0F;
       }
 
-      super.tick();
+      super.onUpdate();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.isInGround() && this.grappleTimer < 1.0F) {
          this.grappleTimer = Math.min(this.grappleTimer + 0.5F, 1.0F);

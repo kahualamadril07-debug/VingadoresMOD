@@ -30,7 +30,7 @@ public class ModifierHeatVision extends Modifier implements IBeamModifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.HEAT_VISION.get(entity);
          if (enabled) {

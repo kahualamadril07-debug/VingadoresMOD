@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class DamageType {
    private static final Map<String, DamageType> DEFAULT_TYPES = new HashMap<>();

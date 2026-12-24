@@ -21,7 +21,7 @@ public class EntityEnergyDischarge extends EntityLightningCast {
    }
 
    @Override
-   public void tick() {
+   public void onUpdate() {
       if (this.doExplosion > 0) {
          if (this.level.isClientSide) {
             if ((this.doExplosion & 1) == 1) {

@@ -26,7 +26,7 @@ public class EntityGravityWave extends AbstractEntityCastEffect {
       this.includeCaster = include;
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.tickCount == 1) {
          SHMapData data = SHMapData.get(this.level);
          AABB aabb = this.getBoundingBox().expand(this.radius, this.radius, this.radius);

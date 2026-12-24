@@ -62,7 +62,7 @@ public class ActivationPreCharged extends ActivationSlowed {
    }
 
    @Override
-   public void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && entity instanceof Player) {
          Player player = (Player)entity;
          if (stack.hasTag() && stack.getTag().getBoolean("Charged")) {

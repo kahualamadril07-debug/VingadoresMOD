@@ -52,7 +52,7 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
       }
    }
 
-   public void tick(Entity entity) {
+   public void onUpdate(Entity entity) {
       this.prevTimer = this.timer;
       this.prevCeilTimer = this.ceilTimer;
       this.prevInvertTimer = this.invertTimer;

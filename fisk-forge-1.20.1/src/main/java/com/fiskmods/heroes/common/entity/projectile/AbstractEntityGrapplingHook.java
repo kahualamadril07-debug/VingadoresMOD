@@ -62,8 +62,8 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile imple
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.prevGrappleTimer = this.grappleTimer;
       if (this.getShooter() != null) {
          if (this.getShooter().isAlive()) {

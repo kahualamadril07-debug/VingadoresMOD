@@ -89,7 +89,7 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Spe
       return null;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.prevCooldown = this.cooldown;
       if (this.cooldown > 0) {
          int uses = this.getMaxUses();

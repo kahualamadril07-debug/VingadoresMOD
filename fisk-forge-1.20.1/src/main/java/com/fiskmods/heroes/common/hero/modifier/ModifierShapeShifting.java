@@ -12,7 +12,7 @@ public class ModifierShapeShifting extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          if ((int)(Vars.SHAPE_SHIFT_TIMER.get(entity) * 100.0F) / 100.0F == 0.5F) {
             String nextDisguise = Vars.SHAPE_SHIFTING_TO.get(entity);

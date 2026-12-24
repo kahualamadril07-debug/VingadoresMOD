@@ -23,7 +23,7 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
    public static final Comparator<Power> COMPARATOR = Comparator.comparing(Power::getLocalizedName).thenComparing(Power::getDescriptionId);
@@ -95,7 +95,7 @@ public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
 
       while (var4.hasNext()) {
          ModifierEntry e = (ModifierEntry)var4.next();
-         e.modifier.tick(entity, hero, e, phase, hero.isModifierEnabled(entity, e));
+         e.modifier.onUpdate(entity, hero, e, phase, hero.isModifierEnabled(entity, e));
       }
    }
 

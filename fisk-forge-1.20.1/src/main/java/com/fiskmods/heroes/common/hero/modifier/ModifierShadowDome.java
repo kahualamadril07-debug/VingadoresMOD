@@ -21,7 +21,7 @@ public class ModifierShadowDome extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = Vars.LIGHTSOUT.get(entity);
          if (!entity.level.isClientSide) {

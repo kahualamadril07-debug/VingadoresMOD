@@ -107,16 +107,16 @@ public class EntityIronMan
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.isAlive()) {
          this.updateWornSuit();
          FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.START);
       }
 
-      super.tick();
+      super.onUpdate();
       if (this.isAlive()) {
          LivingEntity owner = this.getOwner();
-         this.data.tick(this);
+         this.data.onUpdate(this);
          if (this.exitTimer > 0 && --this.exitTimer == 0) {
             Vars.SUIT_OPEN.set(this, false);
          }

@@ -45,7 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.phys.Vec3;
 
 public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon> {
@@ -235,8 +235,8 @@ public class FiskTagWeapon implements IDispatchTarget, Comparable<FiskTagWeapon>
       }
    }
 
-   public void tick(Entity entity, ItemStack stack, boolean isHeld) {
-      this.activation.tick(entity, stack, this, isHeld);
+   public void onUpdate(Entity entity, ItemStack stack, boolean isHeld) {
+      this.activation.onUpdate(entity, stack, this, isHeld);
       if (isHeld && entity.level.isClientSide && entity instanceof LivingEntity) {
          this.onUpdateClient((LivingEntity)entity);
       }

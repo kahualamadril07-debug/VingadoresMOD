@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.recipe.pizza;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.EnumChatFormatting;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class PizzaHealEffect implements PizzaEffect {
    public final float amount;

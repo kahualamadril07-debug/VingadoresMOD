@@ -142,7 +142,7 @@ public enum CommonEventHandlerFT {
          Player player = event.player;
          ItemStack stack = player.getMainHandItem();
          if (player.level.isClientSide && stack != null && stack.getItem() instanceof ItemFTWeapon) {
-            FiskTagWeapon.get(stack).ifPresent(t -> t.tick(player, stack, true));
+            FiskTagWeapon.get(stack).ifPresent(t -> t.onUpdate(player, stack, true));
          }
 
          if (FTHelper.isFiskTagActive(player.level)) {
@@ -180,7 +180,7 @@ public enum CommonEventHandlerFT {
                player.getFoodData().addStats(20, 5.0F);
             }
 
-            FTPlayerData.getData(player).tick();
+            FTPlayerData.getData(player).onUpdate();
             FTMap map;
             if (FTHelper.isGameInProgress(player.level)
                && (map = FTHelper.getMap(player.level)) != null

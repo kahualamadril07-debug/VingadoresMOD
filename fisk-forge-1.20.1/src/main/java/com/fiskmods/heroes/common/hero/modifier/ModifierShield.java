@@ -17,7 +17,7 @@ public class ModifierShield extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          if (enabled && entity.level.isClientSide && FiskHeroes.proxy.isClientPlayer(entity)) {
             boolean flag = Minecraft.getInstance().gameSettings.keyBindUseItem.getIsKeyPressed();

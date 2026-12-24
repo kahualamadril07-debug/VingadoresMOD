@@ -50,8 +50,8 @@ public class EntityBatarang extends EntityProjectile {
    }
 
    @Override
-   public void tick() {
-      super.tick();
+   public void onUpdate() {
+      super.onUpdate();
       this.prevSpinTime = this.spinTime;
       if (this.spinTime == 0.0F) {
          this.spinTime = this.spinTime + this.random.nextFloat() * 100.0F;

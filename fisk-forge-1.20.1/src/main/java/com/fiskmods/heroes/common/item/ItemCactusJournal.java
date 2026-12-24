@@ -8,7 +8,7 @@ import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.level.Level;
 
 public class ItemCactusJournal extends ItemMetahumanLog {

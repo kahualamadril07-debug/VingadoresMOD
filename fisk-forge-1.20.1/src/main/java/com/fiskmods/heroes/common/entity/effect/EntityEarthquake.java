@@ -32,7 +32,7 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
       this.noClip = true;
    }
 
-   public void tick() {
+   public void onUpdate() {
       if (this.tickCount > this.duration) {
          this.discard();
       } else if (this.tickCount % (this.random.nextInt(5) + 1) == 0) {

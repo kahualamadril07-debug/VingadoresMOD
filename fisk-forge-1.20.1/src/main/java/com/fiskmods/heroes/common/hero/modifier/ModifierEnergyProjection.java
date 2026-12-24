@@ -30,7 +30,7 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END) {
          boolean flag = Vars.ENERGY_PROJECTION.get(entity);
          if (enabled) {

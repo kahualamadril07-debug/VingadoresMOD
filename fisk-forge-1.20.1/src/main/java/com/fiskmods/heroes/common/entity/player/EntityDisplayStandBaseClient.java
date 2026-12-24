@@ -54,7 +54,7 @@ public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplaySt
       return this.wornSuit;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.prevMaskOpenAnim = this.maskOpenAnim;
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
       int max = this.wornSuit != null ? this.wornSuit.maskToggleTicks : 5;

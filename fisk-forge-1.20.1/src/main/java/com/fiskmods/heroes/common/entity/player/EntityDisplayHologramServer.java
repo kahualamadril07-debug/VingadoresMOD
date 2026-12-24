@@ -37,7 +37,7 @@ public class EntityDisplayHologramServer extends FakePlayer implements IDataHold
       return DisplayEntity.Type.HOLOGRAM;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
    }
 

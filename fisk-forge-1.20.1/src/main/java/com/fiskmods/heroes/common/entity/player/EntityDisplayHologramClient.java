@@ -76,7 +76,7 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
       return this.backItem;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.yRotO = this.yRot;
       this.prevRotationYawHead = this.rotationYawHead;
       this.xRotO = this.xRot;
@@ -84,7 +84,7 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
       this.moveTo(this.displayStand.x + 0.5F, -256.0, this.displayStand.z + 0.5F, 0.0F, 0.0F);
       FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.START);
       FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.END);
-      DataVar.tick(this);
+      DataVar.onUpdate(this);
       this.moveTo(
          this.displayStand.x + 0.5F, this.displayStand.y + 0.0625F, this.displayStand.z + 0.5F, 0.0F, 0.0F
       );

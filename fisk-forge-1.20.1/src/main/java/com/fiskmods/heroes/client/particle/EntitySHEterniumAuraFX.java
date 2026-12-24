@@ -29,7 +29,7 @@ public class EntitySHEterniumAuraFX extends EntityFX {
       this.noClip = true;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.xo = this.getX();
       this.yo = this.getY();
       this.zo = this.getZ();

@@ -21,7 +21,7 @@ public class EntityDisplayStandServer extends FakePlayer implements IHeroTracked
       return this.wornSuit;
    }
 
-   public void tick() {
+   public void onUpdate() {
       this.wornSuit = HeroTracker.getHeroIter(SHHelper.getEquipment(this), null);
    }
 

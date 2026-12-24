@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.JsonHelper;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class FTTeam {
    private final String unlocalizedName;

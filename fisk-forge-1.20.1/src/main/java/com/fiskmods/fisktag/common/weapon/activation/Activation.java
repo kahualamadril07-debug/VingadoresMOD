@@ -27,7 +27,7 @@ public interface Activation {
    default void onPlayerStoppedUsing(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
    }
 
-   default void tick(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
+   default void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
    }
 
    default int getMaxItemUseDuration(ItemStack stack, FiskTagWeapon weapon) {

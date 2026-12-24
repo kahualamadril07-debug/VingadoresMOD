@@ -10,7 +10,7 @@ import java.util.List;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.resources.language.I18n;
+import com.fiskmods.heroes.common.compat.I18n;
 
 public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
    public RecipeHandlerVialArrow() {

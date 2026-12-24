@@ -16,7 +16,7 @@ public class ModifierCryoCharge extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.END && enabled) {
          boolean flag = Vars.CRYO_CHARGING.get(entity);
          SHHelper.incr(Vars.CRYO_CHARGE, entity, 20.0F, flag, false);

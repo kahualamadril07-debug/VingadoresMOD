@@ -20,7 +20,7 @@ public class ModifierSpeedDisintegration extends Modifier {
    }
 
    @Override
-   public void tick(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.START && !entity.level.isClientSide) {
          Vec3 v = Vec3.create(entity.getX(), entity.getY(), entity.getZ());
          Vec3 v1 = this.prevPos.get(entity);
