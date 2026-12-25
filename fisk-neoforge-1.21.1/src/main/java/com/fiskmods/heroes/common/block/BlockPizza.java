@@ -33,7 +33,7 @@ public class BlockPizza extends BaseEntityBlock {
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockPizza> CODEC = com.mojang.serialization.MapCodec.unit(new BlockPizza());
+   private static final com.mojang.serialization.MapCodec<BlockPizza> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockPizza());
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {

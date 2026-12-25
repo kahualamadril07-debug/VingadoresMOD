@@ -21,7 +21,7 @@ public class BlockBulletPress extends HorizontalDirectionalBlock {
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockBulletPress> CODEC = com.mojang.serialization.MapCodec.unit(new BlockBulletPress());
+   private static final com.mojang.serialization.MapCodec<BlockBulletPress> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockBulletPress());
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {

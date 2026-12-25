@@ -25,7 +25,7 @@ public class BlockLunarSoil extends FallingBlock {
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockLunarSoil> CODEC = com.mojang.serialization.MapCodec.unit(new BlockLunarSoil());
+   private static final com.mojang.serialization.MapCodec<BlockLunarSoil> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockLunarSoil());
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.FallingBlock> codec() {

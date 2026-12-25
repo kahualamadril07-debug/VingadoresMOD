@@ -33,7 +33,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockAlloySmeltery> CODEC = com.mojang.serialization.MapCodec.unit(new BlockAlloySmeltery(false));
+   private static final com.mojang.serialization.MapCodec<BlockAlloySmeltery> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockAlloySmeltery(false));
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {

@@ -25,7 +25,7 @@ public class BlockDisplayStandWood extends BlockDisplayStand {
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockDisplayStandWood> CODEC = com.mojang.serialization.MapCodec.unit(new BlockDisplayStandWood(false));
+   private static final com.mojang.serialization.MapCodec<BlockDisplayStandWood> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockDisplayStandWood(false));
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {

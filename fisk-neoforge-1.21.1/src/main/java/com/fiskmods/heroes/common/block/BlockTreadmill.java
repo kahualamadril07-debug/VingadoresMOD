@@ -20,7 +20,7 @@ public class BlockTreadmill extends net.minecraft.world.level.block.HorizontalDi
 
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
-   private static final com.mojang.serialization.MapCodec<BlockTreadmill> CODEC = com.mojang.serialization.MapCodec.unit(new BlockTreadmill());
+   private static final com.mojang.serialization.MapCodec<BlockTreadmill> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockTreadmill());
 
    @Override
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
