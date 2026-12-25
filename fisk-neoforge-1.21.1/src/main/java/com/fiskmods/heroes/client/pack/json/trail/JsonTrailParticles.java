@@ -3,7 +3,6 @@ package com.fiskmods.heroes.client.pack.json.trail;
 import com.fiskmods.heroes.client.SHResourceHandler;
 import java.io.IOException;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.StringUtils;
 
 /** Port fiel de JsonTrailParticles (1.7.10): partículas do rastro — constantes originais. */
 public class JsonTrailParticles extends JsonConstantContainer {
@@ -23,7 +22,7 @@ public class JsonTrailParticles extends JsonConstantContainer {
    @Override
    public void postInit(JsonTrail trail) throws IOException {
       super.postInit(trail);
-      if (StringUtils.isNullOrEmpty(this.texture.get())) {
+      if (this.texture.get().isEmpty()) { // fiel: StringUtils.func_151246_b = isNullOrEmpty
          this.textureLocation = ResourceLocation.parse("fiskheroes:missing"); // fiel: TextureHelper.MISSING_TEXTURE (render fase 4)
       } else {
          SHResourceHandler.loadAndListen(this.textureLocation = ResourceLocation.parse(this.texture.get()));

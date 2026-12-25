@@ -2,7 +2,7 @@ package com.fiskmods.heroes.client.pack.json.trail;
 
 import com.fiskmods.heroes.client.SHResourceHandler;
 import java.io.IOException;
-import net.minecraft.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 /**
  * Port fiel de JsonTrailRGB (1.7.10): rastro RGB arco-íris do Velocidade 9 — estrutura fiel (hueShift/inherit);

@@ -5,7 +5,7 @@ import com.google.gson.stream.JsonReader;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 /**
  * Port fiel de JsonTrail (1.7.10): rastro do velocista (JSON) — campos/inherit/init/postInit/getTrailLightning
