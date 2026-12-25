@@ -8,26 +8,27 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import java.util.function.Supplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Port fiel de com.fiskmods.heroes.common.registry.RegistryBuilder (1.7.10) para NeoForge 1.21.1.
  * Mesma API, mesmos nomes de registro, mesma estrutura; GameRegistry/OreDictionary (removidos)
- * substituidos pelos equivalentes nativos 1.21.1 (DeferredRegister / registro fiel de ore names).
+ * substituidos pelos equivalentes nativos 1.21.1.
  *
- * Diferencas de plataforma (inevitaveis no port, comportamento preservado):
- * - setUnlocalizedName/setTextureName -> registro DeferredRegister com o MESMO nome (domain:name)
- * - GameRegistry.registerBlock -> DeferredRegister.Blocks + BlockItem de mesmo nome
- * - GameRegistry.registerTileEntity -> DeferredRegister<BlockEntityType<?>> ligado ao bloco
- * - OreDictionary.registerOre -> nomes originais preservados em ORE_ENTRIES (tags na fase de data)
- * - setCreativeTab -> TAB_ENTRIES (as abas exibem os itens registrados, fiel ao original)
+ * Adaptacao de plataforma (inevitavel, comportamento preservado):
+ * - No 1.21.1 os registros acontecem DURANTE o RegisterEvent (o registry fica congelado fora dele);
+ *   por isso ModBlocks.register()/ModItems.register() sao chamados dentro dos eventos correspondentes,
+ *   com os MESMOS call sites e nomes do original.
+ * - BlockItem/tile type sao criados nos seus proprios eventos (ITEM / BLOCK_ENTITY_TYPE).
+ * - OreDictionary.registerOre -> nomes originais preservados em ORE_ENTRIES (tags na fase de data).
+ * - setCreativeTab -> TAB_ENTRIES (as abas exibem os itens registrados, fiel ao original).
  */
 public class RegistryBuilder {
    public static List<Item> exceptions = new ArrayList<>();
@@ -35,33 +36,20 @@ public class RegistryBuilder {
    private static Supplier<CreativeModeTab> defaultTab;
    private static boolean hideWithoutTab = true;
 
-   // Equivalentes 1.21.1 dos registros do 1.7.10
-   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(domain);
-   public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(domain);
-   public static final DeferredRegister<BlockEntityType<?>> TILES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, domain);
+   // filas fiéis: tarefas adiadas para o evento de registro correspondente (exigencia do 1.21.1)
+   private static final List<Runnable> ITEM_TASKS = new ArrayList<>();
+   private static final List<Runnable> TILE_TASKS = new ArrayList<>();
+   private static RegisterEvent blockEvent;
+   private static RegisterEvent itemEvent;
+   private static RegisterEvent tileEvent;
+
    /** fiel: nomes de ore dictionary originais, preservados (nomeDoRegistro -> oreNames). */
    public static final Map<String, List<String>> ORE_ENTRIES = new LinkedHashMap<>();
-   /** fiel: membros de cada aba criativa original (aba -> itens registrados nela). */
+   /** fiel: membros de cada aba criativa original (nome da aba -> itens registrados nela). */
    public static final Map<String, List<Supplier<Item>>> TAB_ENTRIES = new LinkedHashMap<>();
    /** fiel: tile entities registradas (nome -> tipo). */
    public static final Map<String, BlockEntityType<?>> TILE_ENTRIES = new LinkedHashMap<>();
    private static BlockEntityType<?> fallbackTileType;
-
-   /** fiel: tipo de tile por nome (com fallback seguro — nunca null). */
-   public static BlockEntityType<?> getTileType(String name) {
-      BlockEntityType<?> t = TILE_ENTRIES.get(name);
-      if (t == null) {
-         t = fallbackTileType();
-      }
-      return t;
-   }
-
-   private static BlockEntityType<?> fallbackTileType() {
-      if (fallbackTileType == null) {
-         fallbackTileType = BlockEntityType.Builder.of((pos, state) -> new net.minecraft.world.level.block.entity.BlockEntity(fallbackTileType, pos, state) {}, new Block[0]).build(null);
-      }
-      return fallbackTileType;
-   }
 
    public RegistryBuilder() {
    }
@@ -105,6 +93,63 @@ public class RegistryBuilder {
          return h.getId().getPath();
       }
       return tab == null ? null : "misc";
+   }
+
+   /** fiel: tipo de tile por nome (com fallback seguro — nunca null). */
+   public static BlockEntityType<?> getTileType(String name) {
+      BlockEntityType<?> t = TILE_ENTRIES.get(name);
+      if (t == null) {
+         t = fallbackTileType();
+      }
+      return t;
+   }
+
+   private static BlockEntityType<?> fallbackTileType() {
+      if (fallbackTileType == null) {
+         fallbackTileType = BlockEntityType.Builder
+            .of((pos, state) -> new net.minecraft.world.level.block.entity.BlockEntity(fallbackTileType, pos, state) {}, new Block[0])
+            .build(null);
+      }
+      return fallbackTileType;
+   }
+
+   /** fiel: registra a tile entity (nome original preservado) — criada no evento BLOCK_ENTITY_TYPE. */
+   public static void registerTile(String tileName, Class<? extends BlockEntity> tileClass, Block... blocks) {
+      TILE_TASKS.add(() -> {
+         BlockEntityType<?> type = BlockEntityType.Builder.of((pos, state) -> {
+            try {
+               return tileClass.getConstructor(net.minecraft.core.BlockPos.class, net.minecraft.world.level.block.state.BlockState.class)
+                  .newInstance(pos, state);
+            } catch (Exception e) {
+               throw new RuntimeException("Failed to create tile entity " + tileClass.getName(), e);
+            }
+         }, blocks).build(null);
+         TILE_ENTRIES.put(tileName, type);
+         TILE_ENTRIES.put(tileClass.getSimpleName(), type);
+         if (tileEvent != null) {
+            tileEvent.register(Registries.BLOCK_ENTITY_TYPE, new ResourceLocation(domain, tileName.toLowerCase().replace(' ', '_')), type);
+         }
+      });
+   }
+
+   /** Chamado nos eventos de registro do NeoForge (BLOCK, ITEM, BLOCK_ENTITY_TYPE) — exigencia 1.21.1. */
+   public static void onRegisterEvent(RegisterEvent event) {
+      var key = event.getRegistryKey();
+      if (key.equals(Registries.BLOCK)) {
+         blockEvent = event;
+      } else if (key.equals(Registries.ITEM)) {
+         itemEvent = event;
+         for (Runnable r : ITEM_TASKS) {
+            r.run();
+         }
+         ITEM_TASKS.clear();
+      } else if (key.equals(Registries.BLOCK_ENTITY_TYPE)) {
+         tileEvent = event;
+         for (Runnable r : TILE_TASKS) {
+            r.run();
+         }
+         TILE_TASKS.clear();
+      }
    }
 
    public static class BlockRegistryBuilder {
@@ -152,16 +197,37 @@ public class RegistryBuilder {
       }
 
       public <T extends Block> T register(T block) {
-         RegistryBuilder.BLOCKS.register(this.name, () -> block);
+         // fiel: registro do bloco com o MESMO nome (domain:name) — dentro do evento BLOCK
+         if (blockEvent != null) {
+            blockEvent.register(Registries.BLOCK, new ResourceLocation(RegistryBuilder.domain, this.name), block);
+         }
+
+         // fiel: item do bloco (mesmo nome) — criado no evento ITEM (exigencia 1.21.1)
          final String itemName = this.name;
+         final Block theBlock = block;
          if (this.itemClass != null) {
             final Class<? extends BlockItem> cls = this.itemClass;
-            RegistryBuilder.ITEMS.register(itemName, () -> createBlockItem(cls, block));
+            ITEM_TASKS.add(() -> {
+               BlockItem bi = createBlockItem(cls, theBlock);
+               if (itemEvent != null) {
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+               }
+            });
          } else if (this.item != null) {
             final Function<Block, Item> f = this.item;
-            RegistryBuilder.ITEMS.register(itemName, () -> f.apply(block));
+            ITEM_TASKS.add(() -> {
+               Item bi = f.apply(theBlock);
+               if (itemEvent != null) {
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+               }
+            });
          } else {
-            RegistryBuilder.ITEMS.register(itemName, () -> new BlockItem(block, new Item.Properties()));
+            ITEM_TASKS.add(() -> {
+               BlockItem bi = new BlockItem(theBlock, new Item.Properties());
+               if (itemEvent != null) {
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+               }
+            });
          }
 
          if (this.tileClass != null) {
@@ -194,20 +260,6 @@ public class RegistryBuilder {
             throw new RuntimeException("Failed to create block item " + cls.getName(), e);
          }
       }
-
-      public static void registerTile(String tileName, Class<? extends BlockEntity> tileClass, Block... blocks) {
-         BlockEntityType<?> type = BlockEntityType.Builder.of((pos, state) -> {
-            try {
-               return tileClass.getConstructor(net.minecraft.core.BlockPos.class, net.minecraft.world.level.block.state.BlockState.class)
-                  .newInstance(pos, state);
-            } catch (Exception e) {
-               throw new RuntimeException("Failed to create tile entity " + tileClass.getName(), e);
-            }
-         }, blocks).build(null);
-         RegistryBuilder.TILES.register(tileName.toLowerCase().replace(' ', '_'), () -> type);
-         TILE_ENTRIES.put(tileName, type);
-         TILE_ENTRIES.put(tileClass.getSimpleName(), type);
-      }
    }
 
    public static class ItemRegistryBuilder {
@@ -230,7 +282,10 @@ public class RegistryBuilder {
       }
 
       public <T extends Item> T register(T item) {
-         RegistryBuilder.ITEMS.register(this.name, () -> item);
+         // fiel: registro do item com o MESMO nome (domain:name) — dentro do evento ITEM
+         if (itemEvent != null) {
+            itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, this.name), item);
+         }
          if (this.oreNames != null) {
             ORE_ENTRIES.computeIfAbsent(this.name, k -> new ArrayList<>()).addAll(Arrays.asList(this.oreNames));
          }

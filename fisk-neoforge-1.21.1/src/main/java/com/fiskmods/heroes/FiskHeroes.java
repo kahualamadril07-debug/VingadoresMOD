@@ -27,6 +27,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -111,21 +112,17 @@ public class FiskHeroes {
       // fiel: SHConfig.register(file, side) — config registrada no container (adaptacao 1.21.1)
       SHConfig.register(modContainer);
 
-      // Registros fiéis: abas + blocos + itens + tile entities + pocoes
+      // Abas + pocoes via DeferredRegister (nao dependem dos eventos de bloco/item)
       TABS.register(modEventBus);
-      RegistryBuilder.BLOCKS.register(modEventBus);
-      RegistryBuilder.ITEMS.register(modEventBus);
-      RegistryBuilder.TILES.register(modEventBus);
       SHPotions.EFFECTS.register(modEventBus);
 
       modEventBus.addListener(this::construction);
+      modEventBus.addListener(this::onRegisterEvent);
       modEventBus.addListener(this::preInit);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
    }
 
    // Fiel: construction(FMLConstructionEvent) — Hero.REGISTRY.construct + SHPotions.construct
-   // + registros de ModBlocks/ModItems (no 1.21.1 os registros precisam ocorrer na construcao,
-   // antes dos eventos de registro — mesmos nomes e ordem do original).
    private void construction(FMLConstructModEvent event) {
       try {
          Hero.REGISTRY.construct(event);
@@ -134,8 +131,18 @@ public class FiskHeroes {
       }
 
       SHPotions.construct();
-      ModBlocks.register();
-      ModItems.register();
+   }
+
+   // fiel: registros do mod (preInit no 1.7.10) — no 1.21.1 acontecem DURANTE o RegisterEvent
+   // (o registry fica congelado fora dele); MESMOS call sites, nomes e ordem do original.
+   private void onRegisterEvent(RegisterEvent event) {
+      RegistryBuilder.onRegisterEvent(event);
+      var key = event.getRegistryKey();
+      if (key.equals(Registries.BLOCK)) {
+         ModBlocks.register();
+      } else if (key.equals(Registries.ITEM)) {
+         ModItems.register();
+      }
    }
 
    // Fiel: preInit(FMLPreInitializationEvent) — config lida + proxy.preInit()
