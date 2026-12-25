@@ -16,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinWorldEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
@@ -87,7 +87,7 @@ public enum EffectRenderHandler {
    }
 
    @SubscribeEvent
-   public void onEntityJoinWorld(EntityJoinWorldEvent event) {
+   public void onEntityJoinWorld(EntityJoinLevelEvent event) {
       if (event.getEntity() instanceof net.minecraft.world.entity.player.Player) {
          this.clearEffects(event.getEntity());
       }

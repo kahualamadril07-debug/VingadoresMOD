@@ -119,6 +119,10 @@ public class SHRenderHooks {
       drawLightningLine(new PoseStack(), start, end, lineWidth, innerLineWidth, color, scale, alphaStart, alphaEnd, false);
    }
 
+   public static void drawLightningLine(PoseStack poseStack, Vec3 start, Vec3 end, float lineWidth, float innerLineWidth, Vec3 color, float scale, float alphaStart, float alphaEnd) {
+      drawLightningLine(poseStack, start, end, lineWidth, innerLineWidth, color, scale, alphaStart, alphaEnd, false);
+   }
+
    public static void drawLightningLine(
       PoseStack poseStack, Vec3 start, Vec3 end, float lineWidth, float innerLineWidth, Vec3 color, float scale, float alphaStart, float alphaEnd, boolean ignoreOld
    ) {
