@@ -190,8 +190,6 @@ public class ModBlocks {
       moonshroomBrickSlab = new BlockModSlab.MoonshroomBricks(false, 0.4F, 2.0F);
       RegistryBuilder.block("moonshroom_brick_double_slab").item(t -> new ItemSlab(t, moonshroomBrickSlab, (Block)t, true)).register(moonshroomBrickDoubleSlab);
       RegistryBuilder.block("moonshroom_brick_slab").ore("slabWood").item(t -> new ItemSlab(t, (Block)t, moonshroomBrickDoubleSlab, false)).register(moonshroomBrickSlab);
-      // fiel: GameRegistry.registerTileEntity(TileEntitySuitFabricator.class, "suit_fabricator")
-      RegistryBuilder.registerTile("suit_fabricator", TileEntitySuitFabricator.class, suitFabricator, cosmicFabricator);
       treadmill = RegistryBuilder.block("treadmill").tile(TileEntityTreadmill.class, "Treadmill").item(ItemTreadmill.class).register(new BlockTreadmill(0.5F));
       iceLayer = RegistryBuilder.block("ice_layer").tab(null).tile(TileEntityIceLayer.class, "Ice Layer").item(ItemIceLayer.class).register(new BlockIceLayer(0.5F));
       frostedIce = RegistryBuilder.block("frosted_ice").tab(null).register(new BlockFrostedIce(0.5F));
@@ -215,8 +213,6 @@ public class ModBlocks {
       radiantOlivineDust = RegistryBuilder.block("radiant_olivine_smear").tab(null).register(new BlockRadiantOlivineSmear());
       radiantOlivineDust2 = RegistryBuilder.block("radiant_olivine_smear2").tab(null).register(new BlockRadiantOlivineSmear());
       RegistryBuilder.setDefaultTab(FiskHeroes.TAB_DISPLAY);
-      // fiel: GameRegistry.registerTileEntity(TileEntityDisplayStand.class, "Display Stand")
-      RegistryBuilder.registerTile("Display Stand", TileEntityDisplayStand.class, displayStand, displayStandTop, glassDisplayStand, glassDisplayStandTop, clayDisplayStand, clayDisplayStandTop, woodDisplayStand, woodDisplayStandTop);
       displayStand = RegistryBuilder.block("display_stand").item(ItemDisplayStand.class).register(new BlockDisplayStandWool(false));
       displayStandTop = RegistryBuilder.block("display_stand_top").tab(null).register(new BlockDisplayStandWool(true));
       glassDisplayStand = RegistryBuilder.block("glass_display_stand").item(ItemDisplayStand.class).register(new BlockDisplayStandGlass(false));
@@ -226,5 +222,10 @@ public class ModBlocks {
       woodDisplayStand = RegistryBuilder.block("wood_display_stand").item(ItemDisplayStand.class).register(new BlockDisplayStandWood(false));
       woodDisplayStandTop = RegistryBuilder.block("wood_display_stand_top").tab(null).register(new BlockDisplayStandWood(true));
       displayHologram = RegistryBuilder.block("holographic_display_stand").tile(TileEntityDisplayHologram.class).register(new BlockDisplayHologram());
+      // fiel: GameRegistry.registerTileEntity(TileEntitySuitFabricator.class, "suit_fabricator")
+      // (no 1.21.1 o tipo de tile referencia os blocos — registrado apos a criacao deles)
+      RegistryBuilder.registerTile("suit_fabricator", TileEntitySuitFabricator.class, suitFabricator, cosmicFabricator);
+      // fiel: GameRegistry.registerTileEntity(TileEntityDisplayStand.class, "Display Stand")
+      RegistryBuilder.registerTile("Display Stand", TileEntityDisplayStand.class, displayStand, displayStandTop, glassDisplayStand, glassDisplayStandTop, clayDisplayStand, clayDisplayStandTop, woodDisplayStand, woodDisplayStandTop);
    }
 }
