@@ -23,10 +23,26 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Descobrir versoes (ModDevGradle + NeoForge 21.1.x)
+        working-directory: fisk-neoforge-1.21.1
+        run: |
+          set -e
+          META=$(curl -s https://plugins.gradle.org/m2/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/maven-metadata.xml)
+          VER=$(echo "$META" | grep -o '<version>2\.0\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "ModDevGradle: $VER"
+          sed -i "s/id 'net.neoforged.moddev' version '[^']*'/id 'net.neoforged.moddev' version '$VER'/" build.gradle
+          META2=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+          NVER=$(echo "$META2" | grep -o '<version>21\.1\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "NeoForge: $NVER"
+          sed -i "s/version = '21\.1\.[0-9]*'/version = '$NVER'/" build.gradle
+          sed -n '1,25p' build.gradle
+
       - name: Build (javac)
         id: build
         working-directory: fisk-neoforge-1.21.1
-        run: gradle build --no-daemon 2>&1 | tee build-log.txt
+        run: |
+          set -o pipefail
+          gradle build --no-daemon 2>&1 | tee build-log.txt
 
       - name: Guardar log em caso de falha
         if: failure()
@@ -55,6 +71,7 @@ jobs:
           echo "online-mode=false" > run/server.properties
           echo "level-type=minecraft\\:flat" >> run/server.properties
           echo "max-tick-time=-1" >> run/server.properties
+          set -o pipefail
           timeout 600 gradle runServer --no-daemon 2>&1 | tee server-log.txt || true
           if grep -q "Done (" server-log.txt; then
             echo "SERVIDOR INICIOU OK"
