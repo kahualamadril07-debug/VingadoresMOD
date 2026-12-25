@@ -58,7 +58,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
          this.suitHash = hero != null ? hero.getName().hashCode() : 0;
 
          for (Object crafter : this.crafters) {
-            CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
+            CraftingContainer icrafting = (CraftingContainer)crafter;
             icrafting.sendProgressBarUpdate(this, 0, this.upgradesHash & 65535);
             icrafting.sendProgressBarUpdate(this, 1, this.upgradesHash >> 16 & 65535);
             icrafting.sendProgressBarUpdate(this, 2, this.suitHash & 65535);
@@ -67,7 +67,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
       }
    }
 
-   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
+   public void onCraftGuiOpened(CraftingContainer icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.upgradesHash & 65535);
       icrafting.sendProgressBarUpdate(this, 1, this.upgradesHash >> 16 & 65535);
@@ -171,7 +171,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
       }
    }
 
-   private class Listener implements IInvBasic {
+   private class Listener implements ContainerListener {
       private Listener() {
       }
 

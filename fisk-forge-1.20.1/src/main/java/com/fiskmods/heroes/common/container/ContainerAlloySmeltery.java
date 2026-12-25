@@ -28,7 +28,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
       this.addPlayerInventory(inventoryPlayer, -5);
    }
 
-   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
+   public void onCraftGuiOpened(CraftingContainer icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.tileentity.fuelAmount);
       icrafting.sendProgressBarUpdate(this, 1, this.tileentity.burnTime);
@@ -38,7 +38,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
       super.detectAndSendChanges();
 
       for (Object crafter : this.crafters) {
-         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
+         CraftingContainer icrafting = (CraftingContainer)crafter;
          if (this.lastFuelAmount != this.tileentity.fuelAmount) {
             icrafting.sendProgressBarUpdate(this, 0, this.tileentity.fuelAmount);
          }

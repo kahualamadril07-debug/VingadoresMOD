@@ -28,7 +28,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnGroupData;
+import com.fiskmods.heroes.common.compat.IEntityLivingData;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -52,7 +52,7 @@ public class EntityIronMan
    implements OwnableEntity,
    IDataHolder,
    IHeroTrackedEntity,
-   IRangedAttackMob,
+   RangedAttackMob,
    INonBreathing,
    IEntityAdditionalSpawnData {
    public final DataContainer data = new DataContainer(DataSyncer.PLAYER);

@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.compat.Event.Result;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.SpawnGroupData;
+import com.fiskmods.heroes.common.compat.IEntityLivingData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
@@ -262,7 +262,7 @@ public class EntityCreetle extends Monster {
       }
 
       this.addRandomArmor();
-      return super.onSpawnWithEgg(entity);
+      return super.finalizeSpawn(entity);
    }
 
    public boolean hasGun() {

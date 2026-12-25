@@ -8,11 +8,11 @@ import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 public class EntityAIIronManAttack extends RangedAttackGoal {
    private final Mob entityHost;
 
-   public EntityAIIronManAttack(IRangedAttackMob mob, double moveSpeed, int delay, float range) {
+   public EntityAIIronManAttack(RangedAttackMob mob, double moveSpeed, int delay, float range) {
       this(mob, moveSpeed, delay, delay, range);
    }
 
-   public EntityAIIronManAttack(IRangedAttackMob mob, double moveSpeed, int minDelay, int maxDelay, float range) {
+   public EntityAIIronManAttack(RangedAttackMob mob, double moveSpeed, int minDelay, int maxDelay, float range) {
       super(mob, moveSpeed, minDelay, maxDelay, range);
       this.entityHost = (Mob)mob;
    }

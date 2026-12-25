@@ -10,6 +10,14 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.world\.entity\.projectile\.Projectile', 'com.fiskmods.heroes.common.compat.Projectile')
+add(r'net\.minecraft\.entity\.IEntityLivingData', 'com.fiskmods.heroes.common.compat.IEntityLivingData')
+add(r'net\.minecraft\.world\.entity\.IEntityLivingData', 'com.fiskmods.heroes.common.compat.IEntityLivingData')
+add(r'net\.minecraft\.inventory\.Container', 'com.fiskmods.heroes.common.compat.Container')
+add(r'net\.minecraft\.world\.Container\b', 'com.fiskmods.heroes.common.compat.Container')
+add(r'net\.minecraft\.world\.inventory\.Container\b', 'com.fiskmods.heroes.common.compat.Container')
+add(r'net\.minecraft\.world\.level\.storage\.LevelStorageSource\.LevelStorageAccess', 'net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess')
+
 add(r'net\.minecraft\.network\.NetworkManager', 'net.minecraft.network.Connection')
 add(r'net\.minecraft\.network\.play\.server\.S35PacketUpdateTileEntity', 'net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket')
 add(r'net\.minecraft\.network\.play\.server\.S02PacketChat', 'net.minecraft.network.protocol.game.ClientboundSystemChatPacket')

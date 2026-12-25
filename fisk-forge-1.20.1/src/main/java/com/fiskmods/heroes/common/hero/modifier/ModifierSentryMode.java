@@ -74,7 +74,7 @@ public class ModifierSentryMode extends Modifier {
                sentry.setOwner(entity.getUUID().toString());
                Vars.FLYING.set(sentry, Vars.FLYING.get(entity) || !entity.onGround);
                entity.level.addFreshEntity(sentry);
-               sentry.onSpawnWithEgg(null);
+               sentry.finalizeSpawn(null);
             }
 
             Vec3 vec3 = Vectors.getFrontCoordsRenderYawOffset(entity, 0.25, false);

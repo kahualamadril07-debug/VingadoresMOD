@@ -41,7 +41,7 @@ public class ContainerSuitFabricator extends ContainerBasic<TileEntitySuitFabric
       this.addPlayerInventory(inventory, 16);
    }
 
-   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
+   public void onCraftGuiOpened(CraftingContainer icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.tileentity.printTime);
    }
@@ -50,7 +50,7 @@ public class ContainerSuitFabricator extends ContainerBasic<TileEntitySuitFabric
       super.detectAndSendChanges();
 
       for (Object crafter : this.crafters) {
-         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
+         CraftingContainer icrafting = (CraftingContainer)crafter;
          if (this.lastPrintTime != this.tileentity.printTime) {
             icrafting.sendProgressBarUpdate(this, 0, this.tileentity.printTime);
          }

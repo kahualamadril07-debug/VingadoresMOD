@@ -142,6 +142,11 @@ def import_valido(txt):
     return False
 
 CLASS_RENAMES = {
+    'SaveHandler': 'LevelStorageAccess',
+    'IRangedAttackMob': 'RangedAttackMob',
+    'PathNavigate': 'PathNavigation',
+    'IInvBasic': 'ContainerListener',
+    'IEntityLivingData': 'IEntityLivingData',
     'S35PacketUpdateTileEntity': 'ClientboundBlockEntityDataPacket',
     'S02PacketChat': 'ClientboundSystemChatPacket',
     'NetworkManager': 'Connection',
@@ -169,7 +174,7 @@ CLASS_RENAMES = {
     'EntityPlayer': 'Player',
     'InventoryCrafting': 'CraftingContainer',
     'IRecipe': 'Recipe',
-    'ICrafting': 'CraftingContainerListener',
+    'ICrafting': 'CraftingContainer',
     'ISidedInventory': 'WorldlyContainer',
     'EnumAction': 'UseAnim',
     'EntityHanging': 'HangingEntity',
@@ -331,7 +336,7 @@ CLASS_RENAMES = {
     'EntityPlayer': 'Player',
     'InventoryCrafting': 'CraftingContainer',
     'IRecipe': 'Recipe',
-    'ICrafting': 'CraftingContainerListener',
+    'ICrafting': 'CraftingContainer',
     'ISidedInventory': 'WorldlyContainer',
     'EnumAction': 'UseAnim',
     'EntityHanging': 'HangingEntity',
@@ -432,6 +437,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraftforge\.event\.entity\.player\.PlayerEvent\.PlayerChangedDimensionEvent', 'com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerChangedDimensionEvent'),
     (r'net\.minecraftforge\.fml\.event\.lifecycle\.FMLMissingMappingsEvent\.MissingMapping', 'com.fiskmods.heroes.common.compat.FMLMissingMappingsEvent.MissingMapping'),
     (r'net\.minecraft\.world\.level\.levelgen\.structure\.StructureVillagePieces\.Village', 'com.fiskmods.heroes.common.compat.StructureVillagePieces.Village'),
+    (r'net\.minecraft\.world\.level\.storage\.LevelStorageSource\.LevelStorageAccess', 'net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess'),
     (r'net\.minecraftforge\.event\.entity\.player\.PlayerEvent\.PlayerLoggedOutEvent', 'com.fiskmods.heroes.common.compat.event.PlayerEvent.PlayerLoggedOutEvent'),
     (r'net\.minecraft\.client\.renderer\.tileentity\.TileEntityRendererDispatcher', 'com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher'),
     (r'net\.minecraftforge\.event\.entity\.living\.LivingEvent\.LivingUpdateEvent', 'com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent'),
@@ -613,6 +619,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.util\.RegistryNamespacedDefaultedByKey', 'net.minecraft.core.DefaultedRegistry'),
     (r'net\.minecraft\.dispenser\.BehaviorDefaultDispenseItem', 'net.minecraft.core.dispenser.DefaultDispenseItemBehavior'),
     (r'net\.minecraft\.server\.management\.ItemInWorldManager', 'net.minecraft.server.level.ServerPlayerGameMode'),
+    (r'net\.minecraft\.world\.entity\.projectile\.Projectile', 'com.fiskmods.heroes.common.compat.Projectile'),
     (r'cpw\.mods\.fml\.common\.event\.FMLInitializationEvent', 'com.fiskmods.heroes.common.compat.FMLInitializationEvent'),
     (r'cpw\.mods\.fml\.common\.event\.FMLServerStartingEvent', 'com.fiskmods.heroes.common.compat.FMLServerStartingEvent'),
     (r'net\.minecraft\.server\.network\.NetHandlerPlayServer', 'net.minecraft.server.network.ServerGamePacketListenerImpl'),
@@ -757,6 +764,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockPumpkin', 'net.minecraft.world.level.block.PumpkinBlock'),
     (r'net\.minecraft\.world\.level\.block\.BlockSapling', 'net.minecraft.world.level.block.SaplingBlock'),
     (r'net\.minecraft\.network\.S2BPacketChangeGameState', 'net.minecraft.network.protocol.game.ClientboundGameEventPacket'),
+    (r'net\.minecraft\.world\.entity\.IEntityLivingData', 'com.fiskmods.heroes.common.compat.IEntityLivingData'),
     (r'net\.minecraft\.client\.event\.RenderLivingEvent', 'com.fiskmods.heroes.client.compat.event.RenderLivingEvent'),
     (r'cpw\.mods\.fml\.common\.registry\.ClientRegistry', 'com.fiskmods.heroes.client.compat.ClientRegistry'),
     (r'net\.minecraftforge\.oredict\.ShapelessOreRecipe', 'com.fiskmods.heroes.common.compat.ShapelessOreRecipe'),
@@ -908,6 +916,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.level\.block\.BlockSand', 'net.minecraft.world.level.block.SandBlock'),
     (r'net\.minecraft\.network\.S06PacketUpdateHealth', 'net.minecraft.network.protocol.game.ClientboundSetHealthPacket'),
     (r'net\.minecraft\.util\.ChatComponentTranslation', 'com.fiskmods.heroes.common.compat.ChatComponentTranslation'),
+    (r'net\.minecraft\.world\.inventory\.Container\b', 'com.fiskmods.heroes.common.compat.Container'),
     (r'net\.minecraft\.client\.gui\.GuiYesNoCallback', 'com.fiskmods.heroes.client.compat.GuiYesNoCallback'),
     (r'cpw\.mods\.fml\.common\.FMLFolderResourcePack', 'com.fiskmods.heroes.client.compat.FMLFolderResourcePack'),
     (r'net\.minecraftforge\.oredict\.ShapedOreRecipe', 'com.fiskmods.heroes.common.compat.ShapedOreRecipe'),
@@ -929,7 +938,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraftforge\.common\.config\.Property', 'com.fiskmods.heroes.common.config.Property'),
     (r'net\.minecraft\.entity\.passive\.EntityOcelot', 'net.minecraft.world.entity.animal.Cat'),
     (r'net\.minecraft\.block\.BlockBasePressurePlate', 'net.minecraft.world.level.block.BasePressurePlateBlock'),
-    (r'net\.minecraft\.world\.inventory\.Container\b', 'net.minecraft.world.Container'),
     (r'cpw\.mods\.fml\.relauncher\.IFMLLoadingPlugin', 'com.fiskmods.heroes.common.compat.IFMLLoadingPlugin'),
     (r'net\.minecraft\.entity\.passive\.EntityAnimal', 'net.minecraft.world.entity.animal.Animal'),
     (r'net\.minecraft\.entity\.passive\.EntityOzelot', 'net.minecraft.world.entity.animal.Cat'),
@@ -1093,6 +1101,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.crash\.CrashReportCategory', 'net.minecraft.CrashReportCategory'),
     (r'net\.minecraft\.util\.MovingObjectPosition', 'com.fiskmods.heroes.util.MovingObjectPosition'),
     (r'net\.minecraft\.scoreboard\.ScoreObjective', 'net.minecraft.world.scores.Objective'),
+    (r'net\.minecraft\.entity\.IEntityLivingData', 'com.fiskmods.heroes.common.compat.IEntityLivingData'),
     (r'net\.minecraft\.world\.storage\.WorldInfo', 'net.minecraft.world.level.storage.LevelData'),
     (r'net\.minecraftforge\.common\.ModContainer', 'com.fiskmods.heroes.common.compat.ModContainer'),
     (r'net\.minecraft\.event\.HoverEvent\.Action', 'net.minecraft.network.chat.HoverEvent.Action'),
@@ -1117,7 +1126,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.client\.gui\.GuiContainer', 'com.fiskmods.heroes.client.compat.GuiContainer'),
     (r'net\.minecraft\.client\.gui\.GuiTextField', 'com.fiskmods.heroes.client.compat.Gui'),
     (r'net\.minecraft\.client\.gui\.FontRenderer', 'net.minecraft.client.gui.Font'),
-    (r'net\.minecraft\.entity\.IEntityLivingData', 'net.minecraft.world.entity.SpawnGroupData'),
     (r'net\.minecraft\.entity\.ai\.EntityAIPanic', 'net.minecraft.world.entity.ai.goal.PanicGoal'),
     (r'net\.minecraft\.entity\.ai\.EntityAITempt', 'net.minecraft.world.entity.ai.goal.TemptGoal'),
     (r'net\.minecraft\.block\.BlockPressurePlate', 'net.minecraft.world.level.block.PressurePlateBlock'),
@@ -1262,6 +1270,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.item\.ItemFood', 'net.minecraft.world.item.Item'),
     (r'net\.minecraft\.world\.item\.ItemDoor', 'net.minecraft.world.item.DoubleHighBlockItem'),
     (r'net\.minecraft\.util\.CooldownTracker', 'net.minecraft.world.item.ItemCooldowns'),
+    (r'net\.minecraft\.inventory\.Container', 'com.fiskmods.heroes.common.compat.Container'),
     (r'net\.minecraft\.client\.gui\.GuiDraw', 'com.fiskmods.heroes.client.compat.GuiDraw'),
     (r'net\.minecraft\.potion\.PotionHelper', 'com.fiskmods.heroes.common.compat.PotionHelper'),
     (r'cpw\.mods\.fml\.common\.ModContainer', 'com.fiskmods.heroes.common.compat.ModContainer'),
@@ -1311,13 +1320,13 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.block\.BlockJukebox', 'net.minecraft.world.level.block.JukeboxBlock'),
     (r'net\.minecraft\.world\.chunk\.Chunk', 'net.minecraft.world.level.chunk.LevelChunk'),
     (r'net\.minecraft\.util\.CombatTracker', 'net.minecraft.world.damagesource.CombatTracker'),
+    (r'net\.minecraft\.world\.Container\b', 'com.fiskmods.heroes.common.compat.Container'),
     (r'net\.minecraft\.util\.Util\.EnumOS', 'net.minecraft.Util.OperatingSystem'),
     (r'cpw\.mods\.fml\.common\.SidedProxy', 'com.fiskmods.heroes.common.compat.SidedProxy'),
     (r'net\.minecraftforge\.fml\.Optional', 'com.fiskmods.heroes.common.compat.Optional'),
     (r'net\.minecraft\.util\.DamageSource', 'net.minecraft.world.damagesource.DamageSource'),
     (r'cpw\.mods\.fml\.relauncher\.Side\b', 'com.fiskmods.heroes.common.network.Side'),
     (r'net\.minecraft\.entity\.Attributes', 'net.minecraft.world.entity.ai.attributes.Attributes'),
-    (r'net\.minecraft\.world\.Container\b', 'net.minecraft.world.Container'),
     (r'net\.minecraft\.world\.BlockGetter', 'net.minecraft.world.level.BlockGetter'),
     (r'net\.minecraft\.util\.EnumSkyBlock', 'net.minecraft.world.level.LightLayer'),
     (r'net\.minecraft\.commands\.ICommand', 'com.fiskmods.heroes.common.command.ICommand'),
@@ -2131,6 +2140,7 @@ def apply_code(code, srg_tab):
     code = re.sub(r'Attributes\.followRange\b', 'Attributes.FOLLOW_RANGE', code)
     code = re.sub(r'Attributes\.spawnReinforcementsChance\b', 'Attributes.SPAWN_REINFORCEMENTS_CHANCE', code)
     code = re.sub(r'\.addTask\(', '.addGoal(', code)
+    code = re.sub(r'\.onSpawnWithEgg\(', '.finalizeSpawn(', code)
     # leitura de campos 1.7.10 em vanilla 1.20.1 (lookahead negativo p/ nao pegar escrita nem ==)
     LK = r'(?!\s*(?:=(?!=)|\())'
     code = re.sub(r'\.posX\b' + LK, '.getX()', code)

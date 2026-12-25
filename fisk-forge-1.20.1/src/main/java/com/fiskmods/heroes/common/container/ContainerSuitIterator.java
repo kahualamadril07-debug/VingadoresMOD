@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
 
-public class ContainerSuitIterator extends ContainerBasic implements TileEntityContainer.ITileContainerListener, IInvBasic {
+public class ContainerSuitIterator extends ContainerBasic implements TileEntityContainer.ITileContainerListener, ContainerListener {
    public Container input = new SimpleContainer("Iterate", true, 4);
    private int posX;
    private int posY;
@@ -74,12 +74,12 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
       this.iterationId = iter != null ? iter.getId() : -1;
 
       for (Object crafter : this.crafters) {
-         CraftingContainerListener icrafting = (CraftingContainerListener)crafter;
+         CraftingContainer icrafting = (CraftingContainer)crafter;
          icrafting.sendProgressBarUpdate(this, 0, this.iterationId);
       }
    }
 
-   public void onCraftGuiOpened(CraftingContainerListener icrafting) {
+   public void onCraftGuiOpened(CraftingContainer icrafting) {
       super.onCraftGuiOpened(icrafting);
       icrafting.sendProgressBarUpdate(this, 0, this.iterationId);
    }

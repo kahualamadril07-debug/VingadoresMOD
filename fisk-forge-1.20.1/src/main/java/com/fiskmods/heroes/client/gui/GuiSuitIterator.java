@@ -30,7 +30,7 @@ import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.client.compat.GL11;
 
 @SideOnly(Side.CLIENT)
-public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiStringList, CraftingContainerListener {
+public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiStringList, CraftingContainer {
    private static final ResourceLocation TEXTURES = new ResourceLocation("fiskheroes", "textures/gui/container/suit_iterator.png");
    private final ContainerSuitIterator container;
    private final List<HeroIteration> iterations = new ArrayList<>();

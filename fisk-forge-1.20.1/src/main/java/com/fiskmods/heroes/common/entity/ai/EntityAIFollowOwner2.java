@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.EntityIronMan;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.pathfinder.PathNavigation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
@@ -13,7 +13,7 @@ public class EntityAIFollowOwner2 extends Goal {
    private LivingEntity theOwner;
    Level theWorld;
    private double field_75336_f;
-   private PathNavigate petPathfinder;
+   private PathNavigation petPathfinder;
    private int field_75343_h;
    float maxDist;
    float minDist;
