@@ -59,117 +59,36 @@ Downloaded 3890 files with a total size of 790 MiB
 
 > Task :runServer
 WARN StatusConsoleListener Advanced terminal features are not available in this environment
-[07:21:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
-[07:21:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
-[07:21:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
-[07:21:10] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
-[07:21:10] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
-[07:21:10] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
-[07:21:10] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[07:25:28] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[07:25:28] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[07:25:28] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[07:25:28] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
 		Fisk's Superheroes 2.4.0 (fiskheroes)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.268 (neoforge)
-[07:21:11] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
-[07:21:13] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[07:21:23] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:21:23] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:21:23] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[07:21:23] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[07:21:23] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:21:23] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
-[07:21:23] [modloading-sync-worker/ERROR] [ne.ne.fm.ja.FMLModContainer/]: Exception caught during firing event: null
-	Index: 2
-	Listeners:
-		0: net.neoforged.neoforge.registries.DeferredRegister$$Lambda/0x00007feb8cc66000@63c0e5b1
-		1: net.neoforged.neoforge.registries.DeferredRegister$$Lambda/0x00007feb8cc66000@61a8045c
-		2: com.fiskmods.heroes.FiskHeroes$$Lambda/0x00007feb8cc6c470@68dcba9b
-java.lang.NullPointerException
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.base.Preconditions.checkNotNull(Preconditions.java:903)
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.construct(ImmutableSet.java:206)
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.constructUnknownDuplication(ImmutableSet.java:172)
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.copyOf(ImmutableSet.java:300)
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntityType$Builder.of(BlockEntityType.java:338)
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.lambda$registerTile$3(RegistryBuilder.java:119)
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.onRegisterEvent(RegistryBuilder.java:149)
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.onRegisterEvent(FiskHeroes.java:139)
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:342)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:177)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.lambda$postEventWithWrapInModOrder$16(ModLoader.java:379)
-	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:174)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWithWrapInModOrder(ModLoader.java:377)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWrapContainerInModOrder(ModLoader.java:368)
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.postRegisterEvents(GameData.java:92)
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-
-[07:21:23] [modloading-sync-worker/ERROR] [ne.ne.fm.ModContainer/LOADING]: Caught exception during event net.neoforged.neoforge.registries.RegisterEvent@71a0e520 dispatch for modid fiskheroes
-java.lang.NullPointerException: null
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.base.Preconditions.checkNotNull(Preconditions.java:903) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.construct(ImmutableSet.java:206) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.constructUnknownDuplication(ImmutableSet.java:172) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.copyOf(ImmutableSet.java:300) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntityType$Builder.of(BlockEntityType.java:338) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.lambda$registerTile$3(RegistryBuilder.java:119) ~[%23127!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.onRegisterEvent(RegistryBuilder.java:149) ~[%23127!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.onRegisterEvent(FiskHeroes.java:139) ~[%23127!/:?] {re:classloading}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:342) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:177) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.lambda$postEventWithWrapInModOrder$16(ModLoader.java:379) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:174) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWithWrapInModOrder(ModLoader.java:377) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWrapContainerInModOrder(ModLoader.java:368) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.postRegisterEvents(GameData.java:92) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
-	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
-[07:21:23] [modloading-sync-worker/ERROR] [ne.ne.ne.re.GameData/]: Failed to register some entries, see suppressed exceptions for details
-java.lang.RuntimeException: null
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.postRegisterEvents(GameData.java:83) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
-	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
-	Suppressed: net.neoforged.fml.ModLoadingException: Loading errors encountered:
-	- Fisk's Superheroes (fiskheroes) encountered an error while dispatching the net.neoforged.neoforge.registries.RegisterEvent event
-	  java.lang.NullPointerException: null
-
-		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:181) ~[loader-4.0.45.jar%23102!/:4.0] {}
-		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.lambda$postEventWithWrapInModOrder$16(ModLoader.java:379) ~[loader-4.0.45.jar%23102!/:4.0] {}
-		at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
-		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:174) ~[loader-4.0.45.jar%23102!/:4.0] {}
-		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWithWrapInModOrder(ModLoader.java:377) ~[loader-4.0.45.jar%23102!/:4.0] {}
-		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWrapContainerInModOrder(ModLoader.java:368) ~[loader-4.0.45.jar%23102!/:4.0] {}
-		at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.postRegisterEvents(GameData.java:92) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-		at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-		at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
-		at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
-		at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
-		at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
-[07:21:23] [modloading-sync-worker/ERROR] [ne.ne.ne.re.GameData/]: Rolling back to VANILLA state
-[07:21:24] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Registry initialization, 1 errors found
-[07:21:25] [main/ERROR] [minecraft/CrashReport]: Negative index in crash report handler (0/21)
-[07:21:25] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 9bd613c9-470b-4c06-b8f9-1508944dfd4b
-[07:21:25] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-12-25_07.21.25-fml.txt
-[07:21:25] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 5180fbbb-8a12-430f-a9de-d4c89ab39c6e
+[07:25:29] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[07:25:30] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:25:37] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[07:25:38] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Registry initialization, 1 errors found
+[07:25:38] [main/ERROR] [minecraft/CrashReport]: Negative index in crash report handler (0/21)
+[07:25:38] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 731f4ad7-e891-4118-b8e5-f3aad80faaa2
+[07:25:38] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-12-25_07.25.38-fml.txt
+[07:25:38] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 67d381e9-1e73-479a-9b11-7c2943af9d63
 ---- Minecraft Crash Report ----
-// Don't be sad, have a hug! <3
+// Oops.
 
-Time: 2026-12-25 07:21:25
+Time: 2026-12-25 07:25:38
 Description: Mod loading failures have occurred; consult the issue messages for more details
 
 net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed
@@ -181,35 +100,30 @@ A detailed walkthrough of the error, its code path and all known details is as f
 -- Head --
 Thread: main
 Stacktrace:
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.base.Preconditions.checkNotNull(Preconditions.java:903) ~[guava-32.1.2-jre.jar%2373!/:?] {}
--- Mod loading issue for: fiskheroes --
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:366) ~[neoforge-21.1.268.jar%23125!/:?] {re:mixin,re:classloading,pl:mixin:A}
+-- Mod loading issue --
 Details:
-	Mod file: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/build/classes/java/main/
-	Failure message: Fisk's Superheroes (fiskheroes) encountered an error while dispatching the net.neoforged.neoforge.registries.RegisterEvent event
-		java.lang.NullPointerException: null
-	Mod version: 2.4.0
+	Mod file: <No mod information provided>
+	Failure message: An uncaught parallel processing error has occurred.
+		java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
+	Mod version: <No mod information provided>
 	Mod issues URL: <No issues URL found>
-	Exception message: java.lang.NullPointerException
+	Exception message: java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
 Stacktrace:
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.base.Preconditions.checkNotNull(Preconditions.java:903) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.construct(ImmutableSet.java:206) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.constructUnknownDuplication(ImmutableSet.java:172) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableSet.copyOf(ImmutableSet.java:300) ~[guava-32.1.2-jre.jar%2373!/:?] {}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntityType$Builder.of(BlockEntityType.java:338) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.lambda$registerTile$3(RegistryBuilder.java:119) ~[%23127!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.registry.RegistryBuilder.onRegisterEvent(RegistryBuilder.java:149) ~[%23127!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.onRegisterEvent(FiskHeroes.java:139) ~[%23127!/:?] {re:classloading}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:342) ~[bus-8.0.5.jar%23106!/:?] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:177) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.lambda$postEventWithWrapInModOrder$16(ModLoader.java:379) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:174) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWithWrapInModOrder(ModLoader.java:377) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEventWrapContainerInModOrder(ModLoader.java:368) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.postRegisterEvents(GameData.java:92) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:366) ~[neoforge-21.1.268.jar%23125!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.lambda$freezeData$3(GameData.java:70) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[?:?] {}
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[?:?] {}
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[?:?] {}
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[?:?] {}
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?] {}
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[?:?] {}
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.freezeData(GameData.java:70) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:55) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
 	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
@@ -223,11 +137,11 @@ Details:
 	Operating System: Linux (amd64) version 7.0.0-1024-azure
 	Java Version: 21.0.13.1, Eclipse Adoptium
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
-	Memory: 135266304 bytes (129 MiB) / 379584512 bytes (362 MiB) up to 2080374784 bytes (1984 MiB)
+	Memory: 135834776 bytes (129 MiB) / 397410304 bytes (379 MiB) up to 2080374784 bytes (1984 MiB)
 	CPUs: 2
 	Processor Vendor: AuthenticAMD
-	Processor Name: AMD EPYC 7763 64-Core Processor
-	Identifier: AuthenticAMD Family 25 Model 1 Stepping 1
+	Processor Name: AMD EPYC 9V74 80-Core Processor
+	Identifier: AuthenticAMD Family 25 Model 17 Stepping 1
 	Microarchitecture: Zen 3
 	Frequency (GHz): -0.00
 	Number of physical packages: 1
@@ -239,14 +153,14 @@ Details:
 	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
 	Virtual memory max (MiB): 7037.84
-	Virtual memory used (MiB): 2243.93
+	Virtual memory used (MiB): 2346.46
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 11339.93, total: 73317.05
-	Space in storage for workdir (MiB): available: 11339.93, total: 73317.05
+	Space in storage for java.io.tmpdir (MiB): available: 11339.95, total: 73317.05
+	Space in storage for workdir (MiB): available: 11339.95, total: 73317.05
 	JVM Flags: 0 total; 
 	ModLauncher: 11.0.5+main.901c6ea8
 	ModLauncher launch target: forgeserverdev
@@ -266,13 +180,13 @@ Details:
 		main                                              |Fisk's Superheroes            |fiskheroes                    |2.4.0               |Manifest: NOSIGNATURE
 		neoforge-21.1.268.jar                             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
 		neoforge-21.1.268.jar                             |NeoForge                      |neoforge                      |21.1.268            |Manifest: NOSIGNATURE
-	Crash Report UUID: 5180fbbb-8a12-430f-a9de-d4c89ab39c6e
+	Crash Report UUID: 67d381e9-1e73-479a-9b11-7c2943af9d63
 	FML: 4.0.45
 	NeoForge: 21.1.268
-[07:21:25] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+[07:25:38] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
 net.neoforged.fml.ModLoadingException: Loading errors encountered:
-	- Fisk's Superheroes (fiskheroes) encountered an error while dispatching the net.neoforged.neoforge.registries.RegisterEvent event
-	  java.lang.NullPointerException: null
+	- An uncaught parallel processing error has occurred.
+	  java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
 
 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.waitForFuture(ModLoader.java:281) ~[loader-4.0.45.jar%23102!/:4.0] {}
 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.waitForTask(ModLoader.java:183) ~[loader-4.0.45.jar%23102!/:4.0] {}
@@ -298,7 +212,7 @@ net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798183250019.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798183510807.json
 
-BUILD SUCCESSFUL in 40s
+BUILD SUCCESSFUL in 32s
 7 actionable tasks: 4 executed, 3 up-to-date
