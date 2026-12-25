@@ -29,7 +29,8 @@ public class EntityColdBall extends ThrowableItemProjectile {
       return this.radius;
    }
 
-   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 

@@ -23,7 +23,8 @@ public class EntityCactusSpike extends ThrowableItemProjectile {
       return this.damageProfile;
    }
 
-   public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 

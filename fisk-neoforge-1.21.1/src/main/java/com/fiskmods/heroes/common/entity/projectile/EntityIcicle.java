@@ -23,7 +23,8 @@ public class EntityIcicle extends ThrowableItemProjectile {
       return this.damageProfile;
    }
 
-   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 
