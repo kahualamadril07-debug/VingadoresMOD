@@ -93,7 +93,7 @@ public class AnimationEntry {
 
    public static AnimationEntry readFromNBT(CompoundTag nbt) {
       Animation anim = Animation.values()[nbt.getInt("Animation") % Animation.values().length];
-      AnimationEntry next = nbt.contains("Next", 10) // fiel: tipo COMPOUND ? readFromNBT(nbt.getCompound("Next")) : null;
+      AnimationEntry next = nbt.contains("Next", 10) ? readFromNBT(nbt.getCompound("Next")) : null;
       AnimationEntry e = new AnimationEntry(anim, nbt.getInt("MaxTicks"), next);
       if (anim.behavior.persist) {
          e.ticks = e.maxTicks;
