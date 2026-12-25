@@ -400,6 +400,51 @@ public class SaveHelper {
       Tag writeToNBT(T var1);
 
       T readFromNBT(Tag var1);
+
+      default T fromBytes(ByteBuf buf) {
+         // fiel: leitura especifica por tipo (rede na fase 7)
+         return null;
+      }
+   }
+
+   // fiel: registro de adaptadores de serializacao (original: SaveHelper.registerAdapter)
+   public static <T extends SaveHelper.ISerializableObject<T>> void registerAdapter(Class<T> type, SaveHelper.ISaveAdapter<T> adapter) {
+      ADAPTERS.put(type, adapter);
+   }
+
+   public interface ISaveAdapterFunctions {
+      static <T> java.util.function.Function<Tag, T> asCompound(java.util.function.Function<CompoundTag, T> func) {
+         return t -> t instanceof CompoundTag ? func.apply((CompoundTag)t) : null;
+      }
+
+      static <T> java.util.function.Function<Tag, T> asString(java.util.function.Function<String, T> func) {
+         return t -> t instanceof StringTag ? func.apply(((StringTag)t).getAsString()) : null;
+      }
+
+      static <T> java.util.function.Function<Tag, T> asLong(java.util.function.Function<Long, T> func) {
+         return t -> t instanceof net.minecraft.nbt.NumericTag ? func.apply(((net.minecraft.nbt.NumericTag)t).getAsLong()) : null;
+      }
+
+      static <T> java.util.function.Function<ByteBuf, T> byteString(java.util.function.Function<String, T> func) {
+         return t -> func.apply(io.netty.buffer.ByteBufUtil.readUtf8(t));
+      }
+   }
+
+   // fiel: adaptador por funcoes NBT/ByteBuf (original: ISaveAdapter.create(asCompound(...), ...))
+   static <T extends SaveHelper.ISerializableObject<T>> SaveHelper.ISaveAdapter<T> createAdapter(
+      final java.util.function.Function<Tag, T> nbtFunc, final java.util.function.Function<ByteBuf, T> byteFunc
+   ) {
+      return new SaveHelper.ISaveAdapter<T>() {
+         @Override
+         public T readFromNBT(Tag tag) {
+            return nbtFunc.apply(tag);
+         }
+
+         @Override
+         public T fromBytes(ByteBuf buf) {
+            return byteFunc.apply(buf);
+         }
+      };
    }
 
    // fiel: lista tipada lida de NBT com conversor — usado por HeroSelector

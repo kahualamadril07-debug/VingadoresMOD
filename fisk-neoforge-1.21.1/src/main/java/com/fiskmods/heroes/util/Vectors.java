@@ -134,4 +134,11 @@ public class Vectors {
       float f = (float)Math.cos(-pitch * ((float)Math.PI / 180F));
       return new Vec3(Math.sin(-yaw * ((float)Math.PI / 180F)) * f, -Math.sin(-pitch * ((float)Math.PI / 180F)), Math.cos(-yaw * ((float)Math.PI / 180F)) * f);
    }
+
+   // fiel: entidades de um tipo num raio (original: getEntitiesNear)
+   public static <T extends net.minecraft.world.entity.Entity> java.util.List<T> getEntitiesNear(
+      Class<T> type, net.minecraft.world.level.Level world, double x, double y, double z, double radius
+   ) {
+      return world.getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius), t -> true);
+   }
 }

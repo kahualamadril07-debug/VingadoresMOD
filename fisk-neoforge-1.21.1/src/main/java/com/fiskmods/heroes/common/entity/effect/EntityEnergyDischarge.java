@@ -5,6 +5,20 @@ import net.minecraft.world.level.Level;
 
 /** Port fiel de EntityEnergyDischarge (1.7.10): extends EntityLightningCast (hierarquia fiel). */
 public class EntityEnergyDischarge extends EntityLightningCast {
+      // fiel: campos originais da descarga de energia
+   public Entity target;
+   public Vec3 targetPos;
+   public int explode;
+
+   public EntityEnergyDischarge(Level level, net.minecraft.world.entity.LivingEntity caster, Entity entity, Vec3 vec3, int explode) {
+      this(com.fiskmods.heroes.common.entity.SHEntities.ENERGY_DISCHARGE.get(), level);
+      this.target = entity;
+      this.targetPos = vec3;
+      this.explode = explode;
+      this.setOwner(caster);
+      this.setPos(caster.getX(), caster.getEyeY() - 0.1F, caster.getZ());
+   }
+
    public EntityEnergyDischarge(EntityType<?> type, Level level) {
       super(type, level);
    }

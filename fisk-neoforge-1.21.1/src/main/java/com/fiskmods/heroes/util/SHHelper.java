@@ -161,4 +161,78 @@ public class SHHelper {
          ? owner
          : entity;
    }
+
+   // fiel: armas equipadas no núcleo do traje (original: getEquippedWeapons)
+   public static net.minecraft.world.item.ItemStack[] getEquippedWeapons(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
+      net.minecraft.world.item.ItemStack stack = com.fiskmods.heroes.common.hero.HeroTracker.getHeroCore(entity, hero);
+      return stack != null ? com.fiskmods.heroes.common.hero.ItemHeroArmor.getWeapons(stack) : null;
+   }
+
+   // fiel: pode equipar/desequipar arma (original: canEquipWeapon)
+   public static boolean canEquipWeapon(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
+      net.minecraft.world.item.ItemStack[] weapons = getEquippedWeapons(entity, hero);
+      if (weapons != null && weapons.length > 0 && !hero.getWeaponStacks().isEmpty()) {
+         net.minecraft.world.item.ItemStack held = entity.getMainHandItem();
+         if (hero.getWeaponStacks().size() == 1) {
+            return weapons[0] != null ? held.isEmpty() : !held.isEmpty() && hero.getWeaponStacks().isValid(0, held);
+         } else {
+            return held.isEmpty() ? true : hero.isValidWeapon(held);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   // fiel: jogador olhando para a Lua (formula original — angulos de ceu/noturno)
+   public static boolean isLookingAtMoon(net.minecraft.world.entity.LivingEntity entity, float partialTicks, boolean goThroughTransparentBlocks) {
+      if (entity.level().dimension() != net.minecraft.world.level.Level.NETHER && entity.level().dimension() != net.minecraft.world.level.Level.END
+         && entity.level().dimensionType().hasSkyLight()) {
+         double de = 2.71828183;
+         float f = entity.level().getTimeOfDay(1.0F);
+         if (!(f < 0.26) && !(f > 0.74)) {
+            float f3 = entity.getYRot() > 0.0F ? 270.0F : -90.0F;
+            f3 = f > 0.5F ? (entity.getYRot() > 0.0F ? 90.0F : -270.0F) : f3;
+            f = f > 0.5F ? 1.0F - f : f;
+            if (f <= 0.475) {
+               de = 2.71828183;
+            } else if (f <= 0.4875) {
+               de = 3.88377;
+            } else if (f <= 0.4935) {
+               de = 4.91616;
+            } else if (f <= 0.4965) {
+               de = 5.40624;
+            } else if (f <= 0.5) {
+               de = 9.8;
+            }
+
+            boolean yawCheck = entity.getYRot() % 360.0F <= Math.pow(de, 4.92574 * entity.level().getTimeOfDay(1.0F)) + f3
+               && entity.getYRot() % 360.0F >= -Math.pow(de, 4.92574 * entity.level().getTimeOfDay(1.0F)) + f3;
+            float ff = entity.level().getTimeOfDay(1.0F);
+            ff = ff > 0.5F ? 1.0F - ff : ff;
+            ff -= 0.26F;
+            ff = ff / 0.26F * -94.0F - 4.0F;
+            boolean pitchCheck = entity.getXRot() <= ff + 2.5F && entity.getXRot() >= ff - 2.5F;
+            return yawCheck && pitchCheck;
+         } else {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   // fiel: knockback sem notificar o cliente (original: knockbackWithoutNotify)
+   public static void knockbackWithoutNotify(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.Entity attacker, float amount) {
+      if (attacker != null) {
+         double d1 = attacker.getX() - entity.getX();
+
+         double d0;
+         for (d0 = attacker.getZ() - entity.getZ(); d1 * d1 + d0 * d0 < 1.0E-4; d0 = (Math.random() - Math.random()) * 0.01) {
+            d1 = (Math.random() - Math.random()) * 0.01;
+         }
+
+         entity.knockback(0.0F, d1, d0);
+         entity.setDeltaMovement(entity.getDeltaMovement().multiply(amount, 1.0, amount));
+      }
+   }
 }

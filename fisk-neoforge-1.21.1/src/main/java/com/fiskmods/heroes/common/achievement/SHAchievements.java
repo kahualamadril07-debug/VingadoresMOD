@@ -5,6 +5,7 @@ package com.fiskmods.heroes.common.achievement;
  * Adaptacao: Achievement (removido no 1.21.1) -> advancements (registro/icone/pais na fase 7).
  */
 public class SHAchievements {
+   public static final AchievementSH SECRET = new AchievementSH("secret");
    public static final AchievementSH SUIT_FABRICATOR = new AchievementSH("suitFabricator");
    public static final AchievementSH SUIT_ITERATOR = new AchievementSH("suitIterator");
    public static final AchievementSH COSMIC_FABRICATOR = new AchievementSH("cosmicFabricator");

@@ -7,6 +7,11 @@ import net.minecraft.client.KeyMapping;
  * (get(i)); implementacao completa na fase 4 (cliente).
  */
 public class SHKeyBinds {
+   // fiel: teclas fixas do mod (registadas na fase 4 — cliente)
+   public static SHKeyBinding WEAPON;
+   public static SHKeyBinding MASK;
+   public static SHKeyBinding ABILITY_1;
+
    public SHKeyBinds() {
    }
 

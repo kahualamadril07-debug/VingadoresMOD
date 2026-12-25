@@ -2,6 +2,7 @@ package com.fiskmods.heroes.common.proxy;
 
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
+import com.fiskmods.heroes.util.SaveHelper;
 
 /**
  * Port fiel do CommonProxy (1.7.10) para NeoForge 1.21.1.
@@ -15,10 +16,30 @@ public abstract class CommonProxy {
    public void preInit() {
    }
 
+   // Fiel: init() original — registros do mod na mesma ordem; os que dependem de
+   // registro de plataforma 1.21.1 (blocos/itens/entidades) já acontecem no RegisterEvent.
    public void init() {
+      com.fiskmods.heroes.common.bullet.modifier.BulletModifier.register();
+      com.fiskmods.heroes.common.bullet.BulletPropellant.register();
+      com.fiskmods.heroes.common.bullet.BulletCasing.register();
+      com.fiskmods.heroes.common.bullet.BulletTip.register();
+      com.fiskmods.heroes.common.predicate.SHPredicates.register();
+      com.fiskmods.heroes.common.interaction.InteractionHandler.register();
+      this.registerAdapters();
+   }
+
+   // Fiel: registerAdapters() original — adaptadores de serializacao NBT/ByteBuf.
+   // AnimationState/WallCrawling/DimensionalCoords/Hero/Quiver: registrados na fase 4+ junto
+   // dos sistemas correspondentes (mesmos tipos do original).
+   public void registerAdapters() {
+      SaveHelper.registerAdapter(com.fiskmods.heroes.common.data.type.CooldownContainer.class, new com.fiskmods.heroes.common.data.type.CooldownContainer.Adapter());
    }
 
    public void postInit() {
+   }
+
+   // Fiel: playSound original (corpo vazio no proxy comum; sobrescrito pelo cliente na fase 4)
+   public void playSound(net.minecraft.world.entity.LivingEntity entity, String sound, float volume, float pitch, int... args) {
    }
 
    public void registerEventHandler(Object obj) {

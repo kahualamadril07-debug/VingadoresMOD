@@ -8,6 +8,16 @@ import net.minecraft.world.level.Level;
 public class EntityShadowDome extends Entity {
    // fiel: entrada de modificador dona da cupula (campo original)
    public com.fiskmods.heroes.common.hero.power.ModifierEntry modifierEntry;
+   // fiel: cúpula dissolvendo (sombra se desfaz)
+   private boolean dissolving;
+
+   public void setDissolving(boolean dissolving) {
+      this.dissolving = dissolving;
+   }
+
+   public boolean isDissolving() {
+      return this.dissolving;
+   }
 
    public EntityShadowDome(EntityType<?> type, Level level) {
       super(type, level);

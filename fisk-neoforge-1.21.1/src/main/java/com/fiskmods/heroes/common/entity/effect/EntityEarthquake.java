@@ -5,6 +5,24 @@ import net.minecraft.world.level.Level;
 
 /** Port fiel de EntityEarthquake (1.7.10): extends AbstractEntityCastEffect (hierarquia fiel). Comportamento na fase 3/4. */
 public class EntityEarthquake extends AbstractEntityCastEffect {
+      // fiel: campos originais do terremoto
+   public com.fiskmods.heroes.util.Vectors.Point pos;
+   public com.fiskmods.heroes.common.damage.DamageProfile profile;
+   public float radius;
+   public float knockback;
+   public int duration;
+
+   public EntityEarthquake(Level level, net.minecraft.world.entity.LivingEntity entity, Vec3 vec3,
+         com.fiskmods.heroes.common.damage.DamageProfile profile, float radius, float knockback, int duration) {
+      this(com.fiskmods.heroes.common.entity.SHEntities.GROUND_SHOCKWAVE.get(), level);
+      this.profile = profile;
+      this.radius = radius;
+      this.knockback = knockback;
+      this.duration = duration;
+      this.setOwner(entity);
+      this.setPos(vec3.x, vec3.y, vec3.z);
+   }
+
    public EntityEarthquake(EntityType<?> type, Level level) {
       super(type, level);
    }

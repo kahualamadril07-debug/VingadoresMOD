@@ -22,6 +22,8 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Equ
    public int cooldown;
    public int prevCooldown;
    public int usesRemaining;
+   private int maxCooldown;
+   private final com.fiskmods.heroes.common.config.Rule<Float>[] rules = new com.fiskmods.heroes.common.config.Rule[2];
    int id;
 
    public Equipment(EquipmentType type, EquipmentSet set) {
@@ -63,7 +65,44 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Equ
       return null;
    }
 
-   // fiel: atualização do equipamento (cooldowns/usos — lógica completa na fase 3 lote equipment)
+   // fiel: atualização do equipamento (cooldowns/usos — regras JSON completas no lote equipment)
    public void onUpdate() {
+      int uses = this.getMaxUses();
+      if (this.usesRemaining < uses && --this.cooldown == 0 && ++this.usesRemaining < uses) {
+         this.cooldown = this.getMaxCooldown();
+      }
+   }
+
+   public void triggerCooldown() {
+      this.usesRemaining--;
+      if (this.cooldown == 0) {
+         this.cooldown = this.getMaxCooldown();
+      }
+   }
+
+   public void doUseAnimation(net.minecraft.world.entity.player.Player player) {
+      player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+   }
+
+   public void onUsed(net.minecraft.world.entity.LivingEntity entity) {
+      if (!entity.level().isClientSide() && this.projectileFactory() != null) {
+         net.minecraft.world.entity.Entity e = this.projectileFactory().apply(entity);
+         if (e != null) {
+            entity.level().addFreshEntity(e);
+         }
+      }
+   }
+
+   // fiel: fabrica de projétil do equipamento (webs — lote equipment)
+   public java.util.function.Function<net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.Entity> projectileFactory() {
+      return null;
+   }
+
+   public int getMaxCooldown() {
+      return this.maxCooldown > 0 ? Math.round(this.maxCooldown * (this.rules[0] != null ? this.rules[0].get() : 1.0F)) : 0;
+   }
+
+   public int getMaxUses() {
+      return this.equipmentType.maxUses;
    }
 }

@@ -10,6 +10,30 @@ import net.minecraft.world.level.Level;
  * Chave de traducao original preservada: entity.fiskheroes.Cactus.name
  */
 public class EntityCactus extends AbstractGolem implements INonBreathing {
+      // fiel: tamanho da pilha de cactos (1-3) e sinalizador de invocacao por doador
+   private int size = 1;
+   private boolean donator;
+
+   public EntityCactus(Level level) {
+      this(com.fiskmods.heroes.common.entity.SHEntities.CACTUS.get(), level);
+   }
+
+   public void setCactusSize(int size) {
+      this.size = size;
+   }
+
+   public int getCactusSize() {
+      return this.size;
+   }
+
+   public void setDonatorSummoned(boolean donator) {
+      this.donator = donator;
+   }
+
+   public boolean isDonatorSummoned() {
+      return this.donator;
+   }
+
    public EntityCactus(EntityType<? extends AbstractGolem> type, Level level) {
       super(type, level);
    }
