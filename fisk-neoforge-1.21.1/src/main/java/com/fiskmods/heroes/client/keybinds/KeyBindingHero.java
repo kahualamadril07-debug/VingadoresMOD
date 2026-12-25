@@ -18,8 +18,7 @@ public class KeyBindingHero extends SHKeyBinding {
    // fiel: aplica o setup apenas se a tecla continua a padrao (func_151463_i == func_151469_h)
    public void load(SHClientConfig.KeySetup setup) {
       if (this.getKey().equals(this.getDefaultKey())) {
-         this.setKey(new com.mojang.blaze3d.platform.InputConstants.Key(
-            com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, lwjglToGlfw(setup.keys[this.keyIndex - 2])));
+         this.setKey(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(lwjglToGlfw(setup.keys[this.keyIndex - 2])));
       }
    }
 
