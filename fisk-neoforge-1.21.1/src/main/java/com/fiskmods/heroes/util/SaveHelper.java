@@ -405,6 +405,13 @@ public class SaveHelper {
          // fiel: leitura especifica por tipo (rede na fase 7)
          return null;
       }
+
+      // fiel: fabrica original ISaveAdapter.create(nbtFunc, byteFunc)
+      static <T extends SaveHelper.ISerializableObject<T>> ISaveAdapter<T> create(
+         java.util.function.Function<Tag, T> nbtFunc, java.util.function.Function<ByteBuf, T> byteFunc
+      ) {
+         return SaveHelper.createAdapter(nbtFunc, byteFunc);
+      }
    }
 
    // fiel: registro de adaptadores de serializacao (original: SaveHelper.registerAdapter)

@@ -13,26 +13,60 @@ public abstract class CommonProxy {
    public static final java.util.Map<String, com.fiskmods.heroes.common.achievement.AchievementSH> ACHIEVEMENTS = new java.util.HashMap<>();
 
 
+   // Fiel: preInit() original (ordem e chamadas originais; hooks de fase marcados).
    public void preInit() {
+      // fiel: Cartridge.register(BatfishCartridge.INSTANCE) — gameboii na fase 5
+      com.fiskmods.heroes.common.config.Rule.init();
+      com.fiskmods.heroes.common.data.var.DataVar.init();
+      // fiel: SHReflection.common() — reflection interna 1.7.10, sem equivalente (hooks nos métodos)
+      // fiel: SHNetworkManager.registerPackets() — rede na fase 7
+      // fiel: SHPotions.register() — já chamado em FiskHeroes.preInit (DeferredRegister 1.21.1)
+      // fiel: ArrowTypeManager.register() — tipos de flecha integrais no lote arrowtype (entidades Entity*Arrow)
+      // fiel: ModDimensions.register() — dimensões via datapack na fase 7
+      com.fiskmods.heroes.common.hero.modifier.Modifier.register();
+      com.fiskmods.heroes.common.data.effect.StatEffect.register();
+      com.fiskmods.heroes.common.fabricator.FabricatorCriteria.register();
+      // fiel: registerEventHandler(HeroPackEngine/TickrateHandler/DataEventHandler/CommonEventHandler/
+      // CommonEntityHandler/CommonSuitHandler) — handlers de eventos na fase 4, registro lá
+      // fiel: NetworkRegistry.registerGuiHandler — menus na fase 4/7
+      new Thread(com.fiskmods.heroes.util.RewardHelper::fetchStats).start();
    }
 
    // Fiel: init() original — registros do mod na mesma ordem; os que dependem de
    // registro de plataforma 1.21.1 (blocos/itens/entidades) já acontecem no RegisterEvent.
    public void init() {
+      // fiel: ModBlocks.register()/ModItems.register() — via RegisterEvent (FiskHeroes.onRegisterEvent)
       com.fiskmods.heroes.common.bullet.modifier.BulletModifier.register();
       com.fiskmods.heroes.common.bullet.BulletPropellant.register();
       com.fiskmods.heroes.common.bullet.BulletCasing.register();
       com.fiskmods.heroes.common.bullet.BulletTip.register();
+      com.fiskmods.heroes.common.recipe.SHRecipes.register();
+      // fiel: SHEntities.register() — já chamado em FiskHeroes.construction (ids numéricos na fase 7)
+      // fiel: SHAchievements.register()/SHEnchantments.register() — advancements/encantamentos via datapack (fase 7)
       com.fiskmods.heroes.common.predicate.SHPredicates.register();
+      // fiel: SHStructures.register()/SHWorldGen.register()/SHVillagers.registerCommon()/ModChestGen.register()
+      // — estruturas/worldgen/villager/loot via datapack na fase 7
       com.fiskmods.heroes.common.interaction.InteractionHandler.register();
       this.registerAdapters();
    }
 
    // Fiel: registerAdapters() original — adaptadores de serializacao NBT/ByteBuf.
-   // AnimationState/WallCrawling/DimensionalCoords/Hero/Quiver: registrados na fase 4+ junto
-   // dos sistemas correspondentes (mesmos tipos do original).
    public void registerAdapters() {
+      SaveHelper.registerAdapter(com.fiskmods.heroes.client.animation.AnimationState.class, new com.fiskmods.heroes.client.animation.AnimationState.Adapter());
       SaveHelper.registerAdapter(com.fiskmods.heroes.common.data.type.CooldownContainer.class, new com.fiskmods.heroes.common.data.type.CooldownContainer.Adapter());
+      SaveHelper.registerAdapter(com.fiskmods.heroes.common.data.type.WallCrawling.class, new com.fiskmods.heroes.common.data.type.WallCrawling.Adapter());
+      SaveHelper.registerAdapter(
+         com.fiskmods.heroes.common.DimensionalCoords.class,
+         SaveHelper.ISaveAdapter.create(SaveHelper.ISaveAdapterFunctions.asCompound(com.fiskmods.heroes.common.DimensionalCoords::new), com.fiskmods.heroes.common.DimensionalCoords::new)
+      );
+      SaveHelper.registerAdapter(
+         com.fiskmods.heroes.common.hero.Hero.class,
+         SaveHelper.ISaveAdapter.create(
+            SaveHelper.ISaveAdapterFunctions.asString(com.fiskmods.heroes.common.hero.Hero::getHeroFromName),
+            SaveHelper.ISaveAdapterFunctions.byteString(com.fiskmods.heroes.common.hero.Hero::getHeroFromName)
+         )
+      );
+      // fiel: Quiver — adaptador no lote arrowtype (Quiver integral 168 linhas: ctor(long)+ISerializableObject)
    }
 
    public void postInit() {

@@ -273,3 +273,55 @@ dano (fase 7), packs carregados (fase 3 lote heropacks), conquistas vanity (fase
 #### Lote 7 — CONCLUÍDA (run 51794181986 VERDE TOTAL: build + jar + servidor "Done (")
 - **Lote 7 (marketplace/ + pack/) — CONCLUÍDA**: marketplace/ 22 arquivos fiéis (LocalMarketplace/RemoteMarketplace c/ EXECUTOR, MarketplaceHandler, License/Tracker, curse/ schemas CF*, MarketplaceException, MarketplaceInstallation, MarketplacePackInfo); pack/ ~35: Version/VersionFormat (regex originais), 6 HeroPack*Exception em pack/exception/ (campos+construtores originais: Duplicate domain/fileName/otherFileName, License domain/fileName, Version packName/version/format, MinVersion packName/minVersion, Marketplace MissingInfo installation/removalReason), loaders/serializers/snooper fiéis (AbstractHeroPackSerializer 9 LOADERS, HeroPackSerializer zip, HeroPackSnooper), HeroPackInfo, HeroPack (GSON/PATTERN_ANY_DOMAIN/getFTWeapons/getFTConfigs tipados), HeroPackDomainFilter, PackReference+Filter, JSVarInterpreter (createFunc regex data dyn + JSScript), ExternalFileMap(BackupMap), SoundIndexMap, PackSounds, HeroPackEngine completo (missingMarketplacePacks/MissingInfo), HeroPackLoader COMPLETO (reload/reloadFromFiles/reloadFromMarketplace c/ RemoteMarketplace.EXECTOR/ApiKeys/finalize/injectPackRefs/reset/restore/loaded()), JSHero+HeroJS fiéis, JSHeroesResources decl, AttributeProfile concreto 181l fiel, decls (JSDataManager, JSAttributeProfile/JSModifier/JSRule/JSItem.wrap tipado/JSEntityLiving extends JSEntity/JSPlayer.wrapPlayer, fisktag 4, HashedBufferedImage, ClientEventHandler, MessageHeroPacks); CommonProxy (getMarketplaceHandler lazy ServerMarketplaceHandler/openReloadScreen noop F4/createSoundDispatcher); DamageTypeRegistry.revert; Navigator.reset; SoundDispatcher.addTriggerOverride (client/pack/json/sound/); TickPhase import com.fiskmods.heroes.common. FMLEnvironment = net.neoforged.fml.loading. Hooks: fase 4 (openReloadScreen/logError cliente), fase 5 (engine JS JSScript.bind/eval), fase 7 (rede/sync packs).
 **PROXIMO: lote 8** (spell/projectile/bullet/damage/interaction/util) → Fase 4.
+
+#### Lote 8a — CONCLUÍDA (run 51800350158 VERDE: build + jar + servidor "Done (")
+- **damage/ + spell/ base**: DamageSourceSH.holder() = Holder.direct(new DamageType("fiskheroes",
+  DamageEffects.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.0F)) (1.21.1: EntityDamageSource removida,
+  DamageSource por Holder<DamageType>); SpellType completo (dups fiéis EARTH_SWALLOWING 800
+  "wwadsw"/ATMOSPHERIC 20 "awds"/WHIP 50 "wssds"/BLINDNESS 100 "ssda"; DUPLICATION 1200/DRONES 600
+  não-dup); DamageProfile overloads BiFunction<Entity,Hero,Float>/Function<Entity,T>.
+
+#### Lote 8b — CONCLUÍDA (run 51805595674 VERDE: build + jar + servidor "Done (")
+- **projectile/ fiel**: Trail, Ray (castTowards/castFrom), Projectile, TrackingProjectile,
+  SimulatedProjectile, ProjectileSimulator, ProjectileRenderType, ProjectileTarget POR COMPOSIÇÃO
+  (Vec3 1.21.1 não pode ser extendido), ProjectileTracker, ProjectileStartTrackingEvent; behavior/
+  (ProjectileBehavior + Damage, Bullet, DamageProfile, IPiercing); bullet/ (Bullet/Casing/Propellant/
+  Tip, ComponentRegistry, BulletModifier + 7 submodifiers); SHMapData (chave dim.hashCode() ^
+  x*31+y*961+z*29791, collectTrackingPlayers dist+256).
+- Hooks: dispatch MessageProjectile COMENTADO (fase 7 rede); render de projéteis (fase 4).
+- Aprendizados 1.21.1: CrossCollisionBlock no lugar de PaneBlock; GrenadeExplodeEvent com flag
+  própria setCanceled/wasCanceled (ICancelable não existe no NeoForge 21.1 em uso).
+
+#### Lote 8c — CONCLUÍDA (run 51813588007 VERDE: build + jar + servidor "Done (")
+- **interaction/ COMPLETO (49 arquivos fiéis)**: base (Interaction REGISTRY/TARGET_NONE,
+  InteractionBase, InteractionInfo ByteBuf, InteractionType c/ enum Action aninhado —
+  PlayerInteractEvent.Action não existe no NeoForge 1.21.1, InteractionHandler.register com 53
+  registros na ordem fiel) + 15 interações não-key (Batfish, CactusSummon, ColdBall, Earthquake,
+  EnergyBlast, EnergyBolt, EnergyDischarge, Equipment, Fireball, GroundSmash, IcicleShoot,
+  Lightning, Repulsor, SpikeBurst, WebSwing) + lightning/ 18 + key/ 29 (KeyPressBase/
+  KeyReleaseBase + toggles, Hover, Intangibility, ShadowForm, ChargedBeam, EquipWeapon, Func,
+  MaskOpen, MiniaturizeSuit, Reload, SentryMode, ShadowDome, ShapeShift(+Reset), SpellMenu,
+  SpikeRing, Spodermen, Teleport, TentacleGrab/Jab/Tentacles, Transform, WebZip,
+  ReleaseTentacleStrike/Equipment/ToggleSpeed).
+- **Infra fiel**: CooldownContainer integral (15 enum + Adapter NBT registrado), SaveHelper
+  registerAdapter/ISaveAdapterFunctions/createAdapter, CommonProxy.init() (registros) + playSound,
+  SHKeyBinding, client/animation/ 5 arquivos (Animation/Behavior/Entry/State), asm/ASMHooksClient
+  (isSwingInProgress), IWebGadget, Equipment use fiel, físktag stubs (ItemFTWeapon extends Item,
+  FiskTagWeapon, FTHelper — comportamento fase 5), ctors fiéis de entidades (ColdBall/FireBlast/
+  Icicle/CactusSpike/EnergyBolt/Earthquake/EnergyBlast/EnergyDischarge/LightningCast/WebRope/
+  Tentacle 11-arg), SHHelper.isLookingAtMoon (fórmula fiel) + knockbackWithoutNotify,
+  ItemFlashRing.setContainedArmor/getArmorFromNBT (CUSTOM_DATA), IReloadableWeapon integral,
+  AbstractEntityCastEffect.casterEntity (campo original; setOwner só existe em projéteis).
+- **Dist (servidor dedicado)**: @OnlyIn(Dist.CLIENT) nos getKey (fiel ao @SideOnly original) +
+  Hero.isKeyPressed + SHKeyBinding — sem isso o servidor quebra ao carregar KeyMapping via
+  InteractionHandler.register (crash DISTXFORM corrigido no fix7).
+- Aprendizados 1.21.1: BlockHitResult sem createMiss (ctor direto); FallingBlockEntity.fall()
+  (sem ctor público; cancelDrop privado, padrão false); netty ByteBufUtil.readUtf8 inexistente
+  (ler bytes UTF-8 manual); SoundSource fica em net.minecraft.sounds; field_70761_aq = yBodyRot;
+  KeyPressShadowDome usa tickCount (não getId).
+- Hooks: rede MessageInteraction/MessageKeyFuncPress/MessageTeleport (fase 7); SHKeyBinds real,
+  GuiSpellMenu/GuiEquipmentMenu (fase 4); sistema fisktag (fase 5).
+
+**PROXIMO: lote wiring** (registros restantes em CommonProxy.init: ver seção) → **Fase 4**
+(cliente/render/GUI/keybinds — PowerHud já lido, reescrever fiel) → Fase 5 (gameboii/fsk/bookapi/
+asm) → Fase 6 (2884 assets) → Fase 7 (rede/datapacks/integrações) → Fase 8 (verificação total).
