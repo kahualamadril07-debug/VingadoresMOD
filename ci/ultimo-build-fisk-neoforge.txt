@@ -19,59 +19,122 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.55s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.95s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.60s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.75s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.98s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.68s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.28s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.99s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.83s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 7.23s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.25s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.84s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.43s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 9.18s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.56s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.54s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.57s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.32s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.27s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.68s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.78s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.79s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.20s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.08s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.13s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.77s
-Total runtime: 44.10s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.53s
+Total runtime: 29.21s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientRenderHandler.java:209: error: incompatible types: DeltaTracker cannot be converted to float
-      float partial = event.getPartialTick();
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:103: error: method registerEntityRenderer in class RegisterRenderers cannot be applied to given types;
+      event.registerEntityRenderer(EntityIronMan.class, RenderIronMan::new);
+           ^
+  required: EntityType<? extends T>,EntityRendererProvider<T>
+  found:    Class<EntityIronMan>,RenderIronMan::new
+  reason: cannot infer type-variable(s) T
+    (argument mismatch; Class<EntityIronMan> cannot be converted to EntityType<? extends T>)
+  where T is a type-variable:
+    T extends Entity declared in method <T>registerEntityRenderer(EntityType<? extends T>,EntityRendererProvider<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:104: error: method registerEntityRenderer in class RegisterRenderers cannot be applied to given types;
+      event.registerEntityRenderer(EntityShadowDome.class, RenderInvisible::new);
+           ^
+  required: EntityType<? extends T>,EntityRendererProvider<T>
+  found:    Class<EntityShadowDome>,RenderInvi[...]::new
+  reason: cannot infer type-variable(s) T
+    (argument mismatch; Class<EntityShadowDome> cannot be converted to EntityType<? extends T>)
+  where T is a type-variable:
+    T extends Entity declared in method <T>registerEntityRenderer(EntityType<? extends T>,EntityRendererProvider<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:105: error: method registerEntityRenderer in class RegisterRenderers cannot be applied to given types;
+      event.registerEntityRenderer(EntityEarthquake.class, RenderInvisible::new);
+           ^
+  required: EntityType<? extends T>,EntityRendererProvider<T>
+  found:    Class<EntityEarthquake>,RenderInvi[...]::new
+  reason: cannot infer type-variable(s) T
+    (argument mismatch; Class<EntityEarthquake> cannot be converted to EntityType<? extends T>)
+  where T is a type-variable:
+    T extends Entity declared in method <T>registerEntityRenderer(EntityType<? extends T>,EntityRendererProvider<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:106: error: method registerEntityRenderer in class RegisterRenderers cannot be applied to given types;
+      event.registerEntityRenderer(EntityTentacle.class, RenderInvisible::new);
+           ^
+  required: EntityType<? extends T>,EntityRendererProvider<T>
+  found:    Class<EntityTentacle>,RenderInvi[...]::new
+  reason: cannot infer type-variable(s) T
+    (argument mismatch; Class<EntityTentacle> cannot be converted to EntityType<? extends T>)
+  where T is a type-variable:
+    T extends Entity declared in method <T>registerEntityRenderer(EntityType<? extends T>,EntityRendererProvider<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:107: error: method registerEntityRenderer in class RegisterRenderers cannot be applied to given types;
+      event.registerEntityRenderer(EntityRottenTomato.class, ctx -> new ThrownItemRenderer<>(ctx, ModItems.rottenTomato, false));
+           ^
+  required: EntityType<? extends T>,EntityRendererProvider<T>
+  found:    Class<EntityRottenTomato>,(ctx)->new[...]alse)
+  reason: cannot infer type-variable(s) T
+    (argument mismatch; Class<EntityRottenTomato> cannot be converted to EntityType<? extends T>)
+  where T is a type-variable:
+    T extends Entity declared in method <T>registerEntityRenderer(EntityType<? extends T>,EntityRendererProvider<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/IconTextureMap.java:42: error: incompatible types: String cannot be converted to ResourceLocation
+      ENTRIES.forEach(t -> ICONS.put(t, map.getSprite(t)));
+                                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/CachedImage.java:53: error: cannot find symbol
+      BufferUploader.drawWithShader(buffer.end());
                                           ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/StitchedTexture.java:19: error: StitchedTexture is not abstract and does not override abstract method load(ResourceManager) in AbstractTexture
+public class StitchedTexture extends AbstractTexture {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/StitchedTexture.java:30: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/ThreadCachedImage.java:54: error: ThreadCachedImage.ThreadDownloadCachedImage is not abstract and does not override abstract method load(ResourceManager) in AbstractTexture
+   private class ThreadDownloadCachedImage extends AbstractTexture {
+           ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/texture/ThreadCachedImage.java:89: error: method does not override or implement a method from a supertype
+      @Override
+      ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-1 error
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+11 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798224296673.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798225412895.json
 
 FAILURE: Build failed with an exception.
 
@@ -83,5 +146,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 31s
+BUILD FAILED in 1m 5s
 2 actionable tasks: 2 executed
