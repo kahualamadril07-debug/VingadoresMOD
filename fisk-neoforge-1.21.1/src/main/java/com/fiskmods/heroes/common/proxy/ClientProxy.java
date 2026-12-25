@@ -7,7 +7,6 @@ import com.fiskmods.heroes.client.texture.HeroTextureMap;
 import com.fiskmods.heroes.client.texture.IconTextureMap;
 import com.fiskmods.heroes.common.entity.SHEntities;
 import com.fiskmods.heroes.common.entity.projectile.EntityRottenTomato;
-import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
@@ -101,7 +100,7 @@ public class ClientProxy extends CommonProxy {
       event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderInvisible::new);
       // NOTA: EntityEarthquake ainda sem EntityType no port (registro no lote entities)
       event.registerEntityRenderer(SHEntities.TENTACLE.get(), RenderInvisible::new);
-      event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, ModItems.rottenTomato, false));
+      event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F) // 1.21.1: item via getDefaultItem());
    }
 
    @Override
