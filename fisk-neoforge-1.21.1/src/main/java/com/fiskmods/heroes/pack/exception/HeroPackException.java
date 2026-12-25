@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.pack.exception;
 
-/** Port fiel de HeroPackException (1.7.10) — excecao base de heropack (local fiel: pack/exception/). */
+/** Port fiel de HeroPackException (1.7.10) — exceção base de heropack. */
 public class HeroPackException extends Exception {
    private static final long serialVersionUID = 0L;
 
