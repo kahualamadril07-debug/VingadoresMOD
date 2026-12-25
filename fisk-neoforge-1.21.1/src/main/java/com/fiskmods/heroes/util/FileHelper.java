@@ -43,9 +43,9 @@ public class FileHelper {
       StringBuilder out = new StringBuilder();
       String s;
       while ((s = reader.readLine()) != null) {
-         s = s.replaceAll("^(?:\t| )+|(?:\t| )+$|(?:\t| )*\/{2,}.*", "");
+         s = s.replaceAll("^(?:\\t| )+|(?:\\t| )+$|(?:\\t| )*\\/{2,}.*", "");
          if (!s.isEmpty()) {
-            if (!s.matches(".+(;|,|\{|:)") && !s.endsWith("}")) {
+            if (!s.matches(".+(;|,|\\{|:)") && !s.endsWith("}")) {
                s = s + "\n";
             }
 
@@ -62,18 +62,16 @@ public class FileHelper {
          boolean bal1 = false;
          boolean bal2 = false;
          for (int i = 0; i < line.length(); i++) {
-            switch (line.charAt(i)) {
-               case '"':
-                  bal1 = bal2 ? bal1 : !bal1;
-                  break;
-               case '\'':
-                  bal2 = bal1 ? bal2 : !bal2;
-                  break;
-               case '/':
-                  if (!bal1 && !bal2 && i + 1 < line.length() && line.charAt(i + 1) == '/') {
-                     line = line.substring(0, i);
-                     return line;
-                  }
+            char c = line.charAt(i);
+            if (c == '"') {
+               bal1 = bal2 ? bal1 : !bal1;
+            } else if (c == '\'') {
+               bal2 = bal1 ? bal2 : !bal2;
+            } else if (c == '/') {
+               if (!bal1 && !bal2 && i + 1 < line.length() && line.charAt(i + 1) == '/') {
+                  line = line.substring(0, i);
+                  return line;
+               }
             }
          }
       }
@@ -106,11 +104,7 @@ public class FileHelper {
    }
 
    public static void move(File from, File to) throws IOException {
-      if (from.isDirectory()) {
-         Files.move(from.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
-      } else {
-         Files.move(from.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
-      }
+      Files.move(from.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
    }
 
    public static void returnFiles(File file, File from, File to) throws IOException {
