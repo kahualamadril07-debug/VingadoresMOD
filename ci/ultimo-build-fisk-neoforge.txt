@@ -19,180 +19,97 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.45s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.55s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.75s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.22s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.30s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.81s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.03s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.77s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.58s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.84s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.90s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.78s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.76s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 7.25s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.10s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.96s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.10s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.63s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.18s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.43s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.36s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.41s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.92s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.38s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.03s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.06s
-Total runtime: 33.47s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.70s
+Total runtime: 43.53s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:52: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_SUITS.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:60: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ITEMS.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:68: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_BLOCKS.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:76: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_EQUIPMENT.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:84: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ARCHERY.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:92: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_FIREARMS.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:100: error: self-reference in initializer
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_DISPLAY.get(), out::accept))
-                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/IDualOptionalItem.java:12: error: cannot find symbol
-      return stack.hasTag() && stack.getTag().getBoolean("Dual");
-                  ^
-  symbol:   method hasTag()
-  location: variable stack of type ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/IDualOptionalItem.java:12: error: cannot find symbol
-      return stack.hasTag() && stack.getTag().getBoolean("Dual");
-                                    ^
-  symbol:   method getTag()
-  location: variable stack of type ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/IDualOptionalItem.java:16: error: cannot find symbol
-      if (!stack.hasTag()) {
-                ^
-  symbol:   method hasTag()
-  location: variable stack of type ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/IDualOptionalItem.java:17: error: cannot find symbol
-         stack.setTag(new CompoundTag());
-              ^
-  symbol:   method setTag(CompoundTag)
-  location: variable stack of type ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/IDualOptionalItem.java:19: error: cannot find symbol
-      stack.getTag().putBoolean("Dual", true);
-           ^
-  symbol:   method getTag()
-  location: variable stack of type ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:11: error: BlockPizzaOven is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockPizzaOven extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockCreetleJar.java:11: error: BlockCreetleJar is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockCreetleJar extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayHologram.java:11: error: BlockDisplayHologram is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDisplayHologram extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:4: error: BlockMoonshroom is not abstract and does not override abstract method codec() in BushBlock
-public class BlockMoonshroom extends net.minecraft.world.level.block.BushBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockTreadmill.java:4: error: BlockTreadmill is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
-public class BlockTreadmill extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:39: error: incompatible types: BlockCropsSH cannot be converted to BlockState
-            if (below.canSustainPlant(world, pos.offset(x1, -1, z1), net.minecraft.core.Direction.UP, this)) {
-                                                                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizza.java:13: error: BlockPizza is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockPizza extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWood.java:6: error: BlockDisplayStandWood is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDisplayStandWood extends BlockDisplayStand {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDensityAnomaly.java:11: error: BlockDensityAnomaly is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDensityAnomaly extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarSoil.java:7: error: BlockLunarSoil is not abstract and does not override abstract method codec() in FallingBlock
-public class BlockLunarSoil extends FallingBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockFrostedIce.java:43: error: cannot find symbol
-      int metadata = state.getValueOrDefault(FROST, 0);
-                          ^
-  symbol:   method getValueOrDefault(IntegerProperty,int)
-  location: variable state of type BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockFrostedIce.java:70: error: cannot find symbol
-               && world.getBlockState(p).getValueOrDefault(LAYER_DIR, 0) == dir.ordinal()) {
-                                        ^
-  symbol:   method getValueOrDefault(IntegerProperty,int)
-  location: class BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockBulletPress.java:11: error: BlockBulletPress is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
-public class BlockBulletPress extends HorizontalDirectionalBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockAlloySmeltery.java:11: error: BlockAlloySmeltery is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockAlloySmeltery extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockSuitDatabase.java:11: error: BlockSuitDatabase is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockSuitDatabase extends BaseEntityBlock {
-       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:20: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends BushBlock> codec() {
+                                                      ^
+  symbol:   class BushBlock
+  location: class BlockMoonshroom
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockTreadmill.java:26: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+                                                      ^
+  symbol:   class HorizontalDirectionalBlock
+  location: class BlockTreadmill
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWood.java:31: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+                                                      ^
+  symbol:   class BaseEntityBlock
+  location: class BlockDisplayStandWood
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandClay.java:29: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+                                                      ^
+  symbol:   class BaseEntityBlock
+  location: class BlockDisplayStandClay
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWool.java:31: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+                                                      ^
+  symbol:   class BaseEntityBlock
+  location: class BlockDisplayStandWool
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandGlass.java:31: error: cannot find symbol
+   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+                                                      ^
+  symbol:   class BaseEntityBlock
+  location: class BlockDisplayStandGlass
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:39: error: incompatible types: TriState cannot be converted to boolean
+            if (below.canSustainPlant(world, pos.offset(x1, -1, z1), net.minecraft.core.Direction.UP, this.defaultBlockState())) {
+                                     ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockModStairs.java:13: error: cannot find symbol
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block));
+      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()));
                                                                ^
-  symbol:   method copy(Block)
+  symbol:   method copy(BlockState)
   location: class Properties
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockModStairs.java:17: error: cannot find symbol
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block).strength(hardness, resistance));
+      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()).strength(hardness, resistance));
                                                                ^
-  symbol:   method copy(Block)
+  symbol:   method copy(BlockState)
   location: class Properties
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandClay.java:4: error: BlockDisplayStandClay is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDisplayStandClay extends BlockDisplayStand {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockSuitFabricator.java:11: error: BlockSuitFabricator is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockSuitFabricator extends BaseEntityBlock {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWool.java:6: error: BlockDisplayStandWool is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDisplayStandWool extends BlockDisplayStand {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandGlass.java:6: error: BlockDisplayStandGlass is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockDisplayStandGlass extends BlockDisplayStand {
-       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/ModBlocks.java:193: error: cannot find symbol
-      treadmill = RegistryBuilder.block("treadmill").tile(TileEntityTreadmill.class, "Treadmill").item(ItemTreadmill.class).register(new BlockTreadmill(0.5F));
-      ^
-  symbol:   variable treadmill
-  location: class ModBlocks
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockIceLayer.java:15: error: BlockIceLayer is not abstract and does not override abstract method codec() in BaseEntityBlock
-public class BlockIceLayer extends BaseEntityBlock {
-       ^
 Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/SyncedConfig.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-35 errors
+9 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798181649344.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798181984678.json
 
 FAILURE: Build failed with an exception.
 
@@ -204,5 +121,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 20s
+BUILD FAILED in 1m 30s
 2 actionable tasks: 2 executed
