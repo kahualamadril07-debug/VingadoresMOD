@@ -36,7 +36,7 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
    private static final com.mojang.serialization.MapCodec<BlockAlloySmeltery> CODEC = com.mojang.serialization.MapCodec.unit(new BlockAlloySmeltery(false));
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
       return CODEC;
    }
 }

@@ -28,7 +28,7 @@ public class BlockLunarSoil extends FallingBlock {
    private static final com.mojang.serialization.MapCodec<BlockLunarSoil> CODEC = com.mojang.serialization.MapCodec.unit(new BlockLunarSoil());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends FallingBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.FallingBlock> codec() {
       return CODEC;
    }
 }

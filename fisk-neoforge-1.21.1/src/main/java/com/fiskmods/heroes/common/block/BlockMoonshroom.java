@@ -17,7 +17,7 @@ public class BlockMoonshroom extends net.minecraft.world.level.block.BushBlock {
    private static final com.mojang.serialization.MapCodec<BlockMoonshroom> CODEC = com.mojang.serialization.MapCodec.unit(new BlockMoonshroom());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends BushBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BushBlock> codec() {
       return CODEC;
    }
 }

@@ -28,7 +28,7 @@ public class BlockDisplayStandWood extends BlockDisplayStand {
    private static final com.mojang.serialization.MapCodec<BlockDisplayStandWood> CODEC = com.mojang.serialization.MapCodec.unit(new BlockDisplayStandWood(false));
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
       return CODEC;
    }
 }

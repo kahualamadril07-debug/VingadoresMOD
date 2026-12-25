@@ -36,7 +36,7 @@ public class BlockPizza extends BaseEntityBlock {
    private static final com.mojang.serialization.MapCodec<BlockPizza> CODEC = com.mojang.serialization.MapCodec.unit(new BlockPizza());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
       return CODEC;
    }
 }

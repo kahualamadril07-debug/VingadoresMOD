@@ -28,7 +28,7 @@ public class BlockDisplayHologram extends BaseEntityBlock {
    private static final com.mojang.serialization.MapCodec<BlockDisplayHologram> CODEC = com.mojang.serialization.MapCodec.unit(new BlockDisplayHologram());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
       return CODEC;
    }
 }

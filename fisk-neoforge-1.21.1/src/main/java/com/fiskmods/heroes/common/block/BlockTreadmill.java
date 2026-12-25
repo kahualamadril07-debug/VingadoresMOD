@@ -23,7 +23,7 @@ public class BlockTreadmill extends net.minecraft.world.level.block.HorizontalDi
    private static final com.mojang.serialization.MapCodec<BlockTreadmill> CODEC = com.mojang.serialization.MapCodec.unit(new BlockTreadmill());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
       return CODEC;
    }
 }

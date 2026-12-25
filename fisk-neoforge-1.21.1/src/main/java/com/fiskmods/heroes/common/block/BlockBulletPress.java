@@ -24,7 +24,7 @@ public class BlockBulletPress extends HorizontalDirectionalBlock {
    private static final com.mojang.serialization.MapCodec<BlockBulletPress> CODEC = com.mojang.serialization.MapCodec.unit(new BlockBulletPress());
 
    @Override
-   public com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+   public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
       return CODEC;
    }
 }
