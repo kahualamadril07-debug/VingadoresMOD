@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.client.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 
@@ -53,5 +54,10 @@ public class EntitySHFX extends TextureSheetParticle {
    public void setSpriteFromAtlas(int index) {
       this.spriteIndexU = index % 16;
       this.spriteIndexV = index / 16;
+   }
+
+   @Override
+   public ParticleRenderType getRenderType() {
+      return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
    }
 }

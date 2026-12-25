@@ -2,7 +2,6 @@ package com.fiskmods.heroes.client.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -11,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
  * a textura/UVs próprios ficam guardados fiéis até o lote de render definitivo
  * (renderização por material), sem o bindTexture manual do GL imediato.
  */
-public abstract class EntitySHTexturedFX extends TextureSheetParticle {
+public abstract class EntitySHTexturedFX extends EntitySHFX {
    protected float minU;
    protected float minV;
    protected float maxU = 1.0F;
