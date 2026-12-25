@@ -15,7 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.server.level.ServerLevel;
 
 public class ModifierTeleportation extends Modifier {

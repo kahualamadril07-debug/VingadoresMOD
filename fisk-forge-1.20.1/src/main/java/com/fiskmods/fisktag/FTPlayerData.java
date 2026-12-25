@@ -50,7 +50,7 @@ import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.IExtendedEntityProperties;

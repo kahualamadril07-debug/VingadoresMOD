@@ -15,7 +15,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 public class StructureLocator extends Thread {
-   public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
+   public final WeakHashMap<Level, Map<StructureType, List<ChunkPos>>> cachedStructurePos = new WeakHashMap<>();
    private final CommandBase command;
    private final ICommandSender sender;
    private final StructureType structureType;
@@ -74,14 +74,14 @@ public class StructureLocator extends Thread {
       }
 
       Vec3 vec = Vec3.create(x, 0.0, z);
-      Comparator<ChunkCoordIntPair> c = Comparator.comparingDouble(t -> Vec3.create(t.chunkXPos, 0.0, t.chunkZPos).distanceTo(vec));
+      Comparator<ChunkPos> c = Comparator.comparingDouble(t -> Vec3.create(t.chunkXPos, 0.0, t.chunkZPos).distanceTo(vec));
 
       for (StructureType type : StructureType.values()) {
          this.getStructures(world, type).sort(c);
       }
 
       if (this.targetAll) {
-         List<ChunkCoordIntPair> structures = new ArrayList<>();
+         List<ChunkPos> structures = new ArrayList<>();
 
          for (StructureType type : StructureType.values()) {
             if (!this.getStructures(world, type).isEmpty()) {
@@ -95,7 +95,7 @@ public class StructureLocator extends Thread {
             this.sender.sendSystemMessage(message);
          } else {
             structures.sort(c);
-            ChunkCoordIntPair chunk = structures.get(0);
+            ChunkPos chunk = structures.get(0);
 
             for (StructureType type : StructureType.values()) {
                if (!this.getStructures(world, type).isEmpty() && chunk.equals(this.getStructures(world, type).get(0))) {
@@ -110,13 +110,13 @@ public class StructureLocator extends Thread {
             }
          }
       } else {
-         List<ChunkCoordIntPair> structures = this.getStructures(world, this.structureType);
+         List<ChunkPos> structures = this.getStructures(world, this.structureType);
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
             message.getChatStyle().setColor(ChatFormatting.RED);
             this.sender.sendSystemMessage(message);
          } else {
-            ChunkCoordIntPair chunk = structures.get(0);
+            ChunkPos chunk = structures.get(0);
             CommandBase.notifyOperators(
                this.sender,
                this.command,
@@ -128,7 +128,7 @@ public class StructureLocator extends Thread {
    }
 
    public boolean containsStructure(Level world, int chunkX, int chunkZ) {
-      ChunkCoordIntPair chunk = new ChunkCoordIntPair(chunkX, chunkZ);
+      ChunkPos chunk = new ChunkPos(chunkX, chunkZ);
 
       for (StructureType type : StructureType.values()) {
          if (StructureGenerator.canStructureGenerateAtCoords(world, chunk.getCenterXPos(), chunk.getCenterZPosition(), type)) {
@@ -145,11 +145,11 @@ public class StructureLocator extends Thread {
       return false;
    }
 
-   public Map<StructureType, List<ChunkCoordIntPair>> getStructures(Level world) {
+   public Map<StructureType, List<ChunkPos>> getStructures(Level world) {
       return this.cachedStructurePos.computeIfAbsent(world, t -> new HashMap<>());
    }
 
-   public List<ChunkCoordIntPair> getStructures(Level world, StructureType type) {
+   public List<ChunkPos> getStructures(Level world, StructureType type) {
       return this.getStructures(world).computeIfAbsent(type, t -> new ArrayList<>());
    }
 }

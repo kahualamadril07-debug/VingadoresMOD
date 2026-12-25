@@ -28,7 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;

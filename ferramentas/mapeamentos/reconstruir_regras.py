@@ -13,13 +13,18 @@ def add(pat, rep):
     if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
         pat = pat + r'\b'
     REGRAS.append((pat, rep))
+add(r'net\.minecraft\.util\.Util\b', 'com.fiskmods.heroes.common.compat.Util')
+add(r'net\.minecraft\.util\.Util\.EnumOS', 'com.fiskmods.heroes.common.compat.Util.OperatingSystem')
+add(r'net\.minecraft\.Util\.OperatingSystem', 'com.fiskmods.heroes.common.compat.Util.OperatingSystem')
+add(r'net\.minecraft\.Util\b', 'com.fiskmods.heroes.common.compat.Util')
+add(r'net\.minecraft\.world\.ChunkPosition', 'com.fiskmods.heroes.common.compat.ChunkPosition')
+add(r'net\.minecraft\.world\.ChunkCoordIntPair', 'net.minecraft.world.level.ChunkPos')
+
 add(r'cpw\.mods\.fml\.common\.event\.FMLPreInitializationEvent', 'com.fiskmods.heroes.common.compat.FMLPreInitializationEvent')
 add(r'net\.minecraft\.client\.renderer\.culling\.ICamera', 'com.fiskmods.heroes.client.compat.ICamera')
 add(r'net\.minecraft\.client\.renderer\.culling\.Frustrum', 'com.fiskmods.heroes.client.compat.Frustrum')
 add(r'net\.minecraft\.client\.renderer\.culling\.ClippingHelperImpl', 'com.fiskmods.heroes.client.compat.Frustrum')
 add(r'net\.minecraft\.util\.IntHashMap', 'com.fiskmods.heroes.common.compat.IntHashMap')
-add(r'net\.minecraft\.world\.chunk\.ChunkCoordinates', 'net.minecraft.core.BlockPos')
-add(r'net\.minecraft\.util\.ChunkCoordinates', 'net.minecraft.core.BlockPos')
 
 add(r'net\.minecraft\.world\.chunk\.IChunkProvider', 'com.fiskmods.heroes.common.compat.IChunkProvider')
 add(r'net\.minecraft\.world\.level\.chunk\.IChunkProvider', 'com.fiskmods.heroes.common.compat.IChunkProvider')

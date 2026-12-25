@@ -11,7 +11,7 @@ import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;

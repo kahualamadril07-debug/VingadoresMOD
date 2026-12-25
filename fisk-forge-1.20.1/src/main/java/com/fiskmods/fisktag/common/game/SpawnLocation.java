@@ -5,7 +5,7 @@ import com.fiskmods.fisktag.schematic.Schematic;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.util.Mth;
 
 public class SpawnLocation {

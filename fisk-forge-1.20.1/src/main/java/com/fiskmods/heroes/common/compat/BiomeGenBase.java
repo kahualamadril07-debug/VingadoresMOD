@@ -39,4 +39,14 @@ public abstract class BiomeGenBase {
    public BiomeDecorator createBiomeDecorator() { return new BiomeDecorator(); }
    public int getIntRainfall() { return (int) (this.rainfall * 65536.0F); }
    public float getFloatTemperature(int x, int y, int z) { return this.temperature; }
+
+   public static class Height {
+      public float height;
+      public float variation;
+
+      public Height(float height, float variation) {
+         this.height = height;
+         this.variation = variation;
+      }
+   }
 }

@@ -229,7 +229,7 @@ public enum CommonEventHandler {
    public void onChunkLoad(com.fiskmods.heroes.common.compat.event.ChunkEvent.Load event) {
       LevelData info = event.world.getLevelData();
       if (event.world.provider.isSurfaceWorld() && info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled()) {
-         ChunkCoordIntPair chunk = event.getChunk().getChunkCoordIntPair();
+         ChunkPos chunk = event.getChunk().getChunkCoordIntPair();
          SHMapData data = SHMapData.get(event.world);
 
          for (StructureType type : StructureType.values()) {

@@ -1,6 +1,6 @@
 package com.fiskmods.heroes.common.world.structure;
 
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.ChunkPosition;
 
 public class StructurePoint extends ChunkPosition {
    public StructurePoint(int x, int y, int z) {

@@ -141,6 +141,7 @@ def import_valido(txt):
     return False
 
 CLASS_RENAMES = {
+    'ChunkCoordIntPair': 'ChunkPos',
     'FMLPreInitializationEvent': 'FMLPreInitializationEvent',
     'ICamera': 'ICamera',
     'Frustrum': 'Frustrum',
@@ -896,7 +897,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.network\.S1FPacketSetExperience\b', 'net.minecraft.network.protocol.game.ClientboundSetExperiencePacket'),
     (r'net\.minecraft\.network\.S3FPacketCustomPayload\b', 'net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket'),
     (r'net\.minecraft\.network\.C17PacketCustomPayload\b', 'net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket'),
-    (r'net\.minecraft\.world\.chunk\.ChunkCoordinates\b', 'net.minecraft.core.BlockPos'),
     (r'net\.minecraft\.entity\.boss\.EntityDragonPart\b', 'com.fiskmods.heroes.common.compat.EnderDragonPart'),
     (r'cpw\.mods\.fml\.common\.gameevent\.PlayerEvent\b', 'com.fiskmods.heroes.common.compat.player.PlayerEvent'),
     (r'net\.minecraft\.client\.renderer\.RenderGlobal\b', 'net.minecraft.client.renderer.LevelRenderer'),
@@ -1163,6 +1163,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.item\.ItemSeedFood\b', 'net.minecraft.world.item.Item'),
     (r'net\.minecraft\.world\.entity\.Attributes\b', 'net.minecraft.world.entity.ai.attributes.Attributes'),
     (r'net\.minecraft\.creativetab\.CreativeTabs\b', 'net.minecraft.world.item.CreativeModeTab'),
+    (r'net\.minecraft\.world\.ChunkCoordIntPair\b', 'net.minecraft.world.level.ChunkPos'),
     (r'net\.minecraft\.stats\.IStatStringFormat\b', 'com.fiskmods.heroes.common.compat.IStatStringFormat'),
     (r'net\.minecraft\.util\.EnumChatFormatting\b', 'net.minecraft.ChatFormatting'),
     (r'net\.minecraftforge\.fml\.LoadController\b', 'com.fiskmods.heroes.common.compat.LoadController'),
@@ -1192,7 +1193,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.block\.BlockBrewingStand\b', 'net.minecraft.world.level.block.BrewingStandBlock'),
     (r'net\.minecraft\.block\.BlockCommandBlock\b', 'net.minecraft.world.level.block.CommandBlock'),
     (r'net\.minecraft\.block\.BlockHardenedClay\b', 'net.minecraft.world.level.block.Block'),
-    (r'net\.minecraft\.world\.ChunkCoordIntPair\b', 'net.minecraft.world.level.ChunkPos'),
     (r'net\.minecraft\.world\.NextTickListEntry\b', 'net.minecraft.world.ticks.ScheduledTick'),
     (r'net\.minecraft\.world\.chunk\.EmptyChunk\b', 'net.minecraft.world.level.chunk.LevelChunk'),
     (r'net\.minecraft\.util\.RegistryNamespaced\b', 'net.minecraft.core.Registry'),
@@ -1228,7 +1228,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.util\.ChatComponentText\b', 'com.fiskmods.heroes.common.compat.ChatComponentText'),
     (r'net\.minecraft\.dispenser\.IBlockSource\b', 'net.minecraft.core.BlockSource'),
     (r'net\.minecraft\.pathfinding\.PathEntity\b', 'net.minecraft.world.level.pathfinder.Path'),
-    (r'net\.minecraft\.util\.ChunkCoordinates\b', 'net.minecraft.core.BlockPos'),
     (r'net\.minecraft\.world\.gen\.MapGenBase\b', 'com.fiskmods.heroes.common.compat.MapGenBase'),
     (r'net\.minecraft\.world\.item\.ItemSeeds\b', 'com.fiskmods.heroes.common.compat.item.ItemSeeds'),
     (r'net\.minecraft\.client\.gui\.GuiScreen\b', 'com.fiskmods.heroes.client.compat.GuiScreen'),
@@ -1256,12 +1255,13 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.item\.ItemArmor\b', 'net.minecraft.world.item.ArmorItem'),
     (r'net\.minecraft\.network\.S02PacketChat\b', 'net.minecraft.network.protocol.game.ClientboundSystemChatPacket'),
     (r'net\.minecraft\.stats\.AchievementList\b', 'com.fiskmods.heroes.common.compat.Achievement'),
+    (r'net\.minecraft\.util\.ChunkCoordinates\b', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
     (r'net\.minecraft\.util\.ResourceLocation\b', 'net.minecraft.resources.ResourceLocation'),
     (r'net\.minecraft\.scoreboard\.Scoreboard\b', 'net.minecraft.world.scores.Scoreboard'),
     (r'net\.minecraft\.pathfinding\.PathPoint\b', 'net.minecraft.world.level.pathfinder.Node'),
+    (r'net\.minecraft\.Util\.OperatingSystem\b', 'com.fiskmods.heroes.common.compat.Util.OperatingSystem'),
     (r'net\.minecraft\.world\.item\.ItemSoup\b', 'com.fiskmods.heroes.common.compat.item.ItemSoup'),
     (r'net\.minecraft\.Util\$OperatingSystem\b', 'net.minecraft.Util.OperatingSystem'),
-    (r'net\.minecraft\.Util\.OperatingSystem\b', 'net.minecraft.Util.OperatingSystem'),
     (r'net\.minecraft\.world\.item\.ItemFood\b', 'com.fiskmods.heroes.common.compat.item.ItemFood'),
     (r'net\.minecraft\.inventory\.IInventory\b', 'com.fiskmods.heroes.common.compat.IInventory'),
     (r'cpw\.mods\.fml\.common\.Mod\.Instance\b', 'com.fiskmods.heroes.common.compat.Mod.Instance'),
@@ -1300,6 +1300,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.world\.ColorizerWater\b', 'net.minecraft.world.level.BiomeColors'),
     (r'net\.minecraft\.world\.item\.ItemDoor\b', 'net.minecraft.world.item.DoubleHighBlockItem'),
     (r'net\.minecraft\.util\.CooldownTracker\b', 'net.minecraft.world.item.ItemCooldowns'),
+    (r'net\.minecraft\.world\.ChunkPosition\b', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
     (r'net\.minecraft\.inventory\.IInvBasic\b', 'net.minecraft.world.ContainerListener'),
     (r'net\.minecraft\.inventory\.Container\b', 'com.fiskmods.heroes.common.compat.Container'),
     (r'net\.minecraft\.client\.gui\.GuiDraw\b', 'com.fiskmods.heroes.client.compat.GuiDraw'),
@@ -1327,7 +1328,6 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.block\.BlockCauldron\b', 'net.minecraft.world.level.block.LayeredCauldronBlock'),
     (r'net\.minecraft\.world\.WorldProvider\b', 'net.minecraft.world.level.dimension.DimensionType'),
     (r'net\.minecraft\.world\.WorldSettings\b', 'net.minecraft.world.level.LevelSettings'),
-    (r'net\.minecraft\.world\.ChunkPosition\b', 'com.fiskmods.heroes.common.compat.ChunkPosition'),
     (r'net\.minecraft\.world\.item\.ItemDye\b', 'net.minecraft.world.item.DyeItem'),
     (r'net\.minecraft\.world\.item\.ItemBow\b', 'net.minecraft.world.item.BowItem'),
     (r'net\.minecraft\.util\.IChatComponent\b', 'com.fiskmods.heroes.common.compat.IChatComponent'),
@@ -1351,7 +1351,7 @@ PACKAGE_RENAMES = [
     (r'net\.minecraft\.block\.BlockFurnace\b', 'net.minecraft.world.level.block.AbstractFurnaceBlock'),
     (r'net\.minecraft\.block\.BlockJukebox\b', 'net.minecraft.world.level.block.JukeboxBlock'),
     (r'net\.minecraft\.util\.CombatTracker\b', 'net.minecraft.world.damagesource.CombatTracker'),
-    (r'net\.minecraft\.util\.Util\.EnumOS\b', 'net.minecraft.Util.OperatingSystem'),
+    (r'net\.minecraft\.util\.Util\.EnumOS\b', 'com.fiskmods.heroes.common.compat.Util.OperatingSystem'),
     (r'net\.minecraft\.item\.ToolMaterial\b', 'net.minecraft.world.item.Tier'),
     (r'cpw\.mods\.fml\.common\.SidedProxy\b', 'com.fiskmods.heroes.common.compat.SidedProxy'),
     (r'net\.minecraftforge\.fml\.Optional\b', 'com.fiskmods.heroes.common.compat.Optional'),
@@ -1501,7 +1501,7 @@ PACKAGE_RENAMES = [
     (r'org\.lwjgl\.opengl\.Display\b', 'com.fiskmods.heroes.client.compat.Display'),
     (r'org\.lwjgl\.input\.Keyboard\b', 'com.fiskmods.heroes.client.compat.input.Keyboard'),
     (r'net\.minecraft\.init\.Items\b', 'net.minecraft.world.item.Items'),
-    (r'net\.minecraft\.util\.Util\b', 'net.minecraft.Util'),
+    (r'net\.minecraft\.util\.Util\b', 'com.fiskmods.heroes.common.compat.Util'),
     (r'net\.minecraft\.util\.AABB\b', 'net.minecraft.world.phys.AABB'),
     (r'net\.minecraft\.item\.Item\b', 'net.minecraft.world.item.Item'),
     (r'net\.minecraft\.util\.Vec3\b', 'net.minecraft.world.phys.Vec3'),
@@ -1509,6 +1509,7 @@ PACKAGE_RENAMES = [
     (r'org\.lwjgl\.opengl\.GL20\b', 'com.fiskmods.heroes.client.compat.GL20'),
     (r'org\.lwjgl\.input\.Mouse\b', 'com.fiskmods.heroes.client.compat.input.Mouse'),
     (r'cpw\.mods\.fml\.ModList\b', 'com.fiskmods.heroes.common.compat.ModList'),
+    (r'net\.minecraft\.Util\b', 'com.fiskmods.heroes.common.compat.Util'),
     (r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\.', 'com.fiskmods.heroes.common.compat.StructureVillagePieces.'),
     (r'net\.minecraftforge\.event\.entity\.living\.LivingEvent\.', 'com.fiskmods.heroes.common.compat.living.LivingEvent.'),
     (r'net\.minecraftforge\.event\.entity\.player\.PlayerEvent\.', 'com.fiskmods.heroes.common.compat.player.PlayerEvent.'),
@@ -2171,6 +2172,7 @@ def apply_code(code, srg_tab):
     code = re.sub(r'Attributes\.followRange\b', 'Attributes.FOLLOW_RANGE', code)
     code = re.sub(r'Attributes\.spawnReinforcementsChance\b', 'Attributes.SPAWN_REINFORCEMENTS_CHANCE', code)
     code = re.sub(r'\.addTask\(', '.addGoal(', code)
+    code = re.sub(r'Vec3\.create\(', 'new Vec3(', code)
     code = re.sub(r'\.onSpawnWithEgg\(', '.finalizeSpawn(', code)
     # leitura de campos 1.7.10 em vanilla 1.20.1 (lookahead negativo p/ nao pegar escrita nem ==)
     LK = r'(?!\s*(?:=(?!=)|\())'

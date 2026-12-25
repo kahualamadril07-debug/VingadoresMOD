@@ -5,6 +5,7 @@ public class Util {
    public enum OperatingSystem { LINUX, SOLARIS, WINDOWS, OSX, UNKNOWN }
 
    public static OperatingSystem getOperatingSystem() { return OperatingSystem.UNKNOWN; }
+   public static OperatingSystem func_110647_a() { return OperatingSystem.UNKNOWN; }
    public static long getMillis() { return System.currentTimeMillis(); }
    public static String getPlatform() { return "unknown"; }
 }
