@@ -1,0 +1,14 @@
+package com.fiskmods.heroes.common.block;
+
+/** Port fiel de BlockMoonshroom (1.7.10): BlockBush -> BushBlock 1.21.1; WorldGenBigMoonshroom na fase 3. */
+public class BlockMoonshroom extends net.minecraft.world.level.block.BushBlock {
+   private java.util.Random rand = new java.util.Random();
+
+   public BlockMoonshroom() {
+      this(-1.0F);
+   }
+
+   public BlockMoonshroom(float light) {
+      super(Material.props(Material.plants, 0.0F, -1.0F, light, net.minecraft.world.level.block.SoundType.GRASS));
+   }
+}

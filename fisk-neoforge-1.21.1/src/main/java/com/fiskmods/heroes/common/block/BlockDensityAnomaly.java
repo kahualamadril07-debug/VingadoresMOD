@@ -1,0 +1,29 @@
+package com.fiskmods.heroes.common.block;
+
+import com.fiskmods.heroes.common.tileentity.TileEntityDensityAnomaly;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Port fiel de BlockDensityAnomaly (1.7.10): inquebravel (hardness -1 fiel), resistance 6000000 fiel. */
+public class BlockDensityAnomaly extends BaseEntityBlock {
+   public BlockDensityAnomaly() {
+      super(Material.props(Material.rock, -1.0F, 6000000.0F, -1.0F, Material.SOUND_METAL));
+   }
+
+   public BlockDensityAnomaly(float hardness, float resistance) {
+      super(Material.props(Material.rock, hardness, resistance, -1.0F, Material.SOUND_METAL));
+   }
+
+   @Override
+   public RenderShape getRenderShape(BlockState state) {
+      return RenderShape.MODEL;
+   }
+
+   @Override
+   public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+      return new TileEntityDensityAnomaly(pos, state);
+   }
+}

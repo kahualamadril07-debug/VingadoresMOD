@@ -1,0 +1,25 @@
+package com.fiskmods.heroes.common.block;
+
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.SoundType;
+
+/** Port fiel de BlockLunarSoil (1.7.10). BlockFalling -> FallingBlock 1.21.1. Som gravel fiel. */
+public class BlockLunarSoil extends FallingBlock {
+   private String harvestToolClass;
+   private int harvestLevel;
+
+   public BlockLunarSoil() {
+      this(-1.0F);
+   }
+
+   public BlockLunarSoil(float hardness) {
+      super(Material.props(Material.sand, hardness, -1.0F, -1.0F, SoundType.GRAVEL));
+      this.setHarvestLvl("shovel", 0);
+   }
+
+   public BlockLunarSoil setHarvestLvl(String toolClass, int level) {
+      this.harvestToolClass = toolClass;
+      this.harvestLevel = level;
+      return this;
+   }
+}

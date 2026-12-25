@@ -1,9 +1,14 @@
 package com.fiskmods.heroes;
 
+import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.config.SHConfig;
+import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.item.ModItems;
+import com.fiskmods.heroes.common.potion.SHPotions;
 import com.fiskmods.heroes.common.proxy.ClientProxy;
 import com.fiskmods.heroes.common.proxy.CommonProxy;
 import com.fiskmods.heroes.common.proxy.ServerProxy;
+import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import java.util.Calendar;
 import java.util.Date;
 import net.minecraft.core.registries.Registries;
@@ -36,24 +41,64 @@ public class FiskHeroes {
    public static final String NAME = "Fisk's Superheroes";
    public static final Logger LOGGER = LogManager.getLogger("Fisk's Superheroes");
 
-   // Abas criativas fiéis do mod original (nomes preservados).
-   // Icones reais entram na fase 2 junto com ModItems/ModBlocks (port em andamento).
+   // Abas criativas fiéis do mod original (nomes e icones originais preservados).
    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
+   // fiel: CreativeTabFiskHeroes("fiskheroes") — icone: ModItems.metahumanLog
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_SUITS = TABS.register("fiskheroes",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes"))
+         .icon(() -> new ItemStack(ModItems.metahumanLog != null ? ModItems.metahumanLog : net.minecraft.world.item.Items.BOOK))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_SUITS.get(), out::accept))
+         .build());
+
+   // fiel: icone ModItems.tutridiumGem
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_ITEMS = TABS.register("fiskheroes.items",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.items")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.items"))
+         .icon(() -> new ItemStack(ModItems.tutridiumGem != null ? ModItems.tutridiumGem : net.minecraft.world.item.Items.BOOK))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ITEMS.get(), out::accept))
+         .build());
+
+   // fiel: icone ModBlocks.tutridiumBlock
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_BLOCKS = TABS.register("fiskheroes.blocks",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.blocks")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.blocks"))
+         .icon(() -> new ItemStack(ModBlocks.tutridiumBlock != null ? ModBlocks.tutridiumBlock : net.minecraft.world.item.Items.STONE))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_BLOCKS.get(), out::accept))
+         .build());
+
+   // fiel: icone ModItems.captainAmericasShield
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_EQUIPMENT = TABS.register("fiskheroes.equipment",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.equipment")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.equipment"))
+         .icon(() -> new ItemStack(ModItems.captainAmericasShield != null ? ModItems.captainAmericasShield : net.minecraft.world.item.Items.SHIELD))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_EQUIPMENT.get(), out::accept))
+         .build());
+
+   // fiel: icone ModItems.compoundBow
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_ARCHERY = TABS.register("fiskheroes.archery",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.archery")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.archery"))
+         .icon(() -> new ItemStack(ModItems.compoundBow != null ? ModItems.compoundBow : net.minecraft.world.item.Items.BOW))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ARCHERY.get(), out::accept))
+         .build());
+
+   // fiel: CreativeTabFirearms — icone ModItems.bullet
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_FIREARMS = TABS.register("fiskheroes.firearms",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.firearms")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.firearms"))
+         .icon(() -> new ItemStack(ModItems.bullet != null ? ModItems.bullet : net.minecraft.world.item.Items.IRON_NUGGET))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_FIREARMS.get(), out::accept))
+         .build());
+
+   // fiel: icone ModBlocks.displayStand
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_DISPLAY = TABS.register("fiskheroes.display",
-      () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.fiskheroes.display")).icon(() -> ItemStack.EMPTY).build());
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.fiskheroes.display"))
+         .icon(() -> new ItemStack(ModBlocks.displayStand != null ? ModBlocks.displayStand : net.minecraft.world.item.Items.ARMOR_STAND))
+         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_DISPLAY.get(), out::accept))
+         .build());
 
    public static CommonProxy proxy;
    public static boolean isBattlegearLoaded;
@@ -63,33 +108,53 @@ public class FiskHeroes {
       // Fiel a @SidedProxy(clientSide = ClientProxy, serverSide = ServerProxy)
       proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new ServerProxy();
 
+      // fiel: SHConfig.register(file, side) — config registrada no container (adaptacao 1.21.1)
+      SHConfig.register(modContainer);
+
+      // Registros fiéis: abas + blocos + itens + tile entities + pocoes
       TABS.register(modEventBus);
+      RegistryBuilder.BLOCKS.register(modEventBus);
+      RegistryBuilder.ITEMS.register(modEventBus);
+      RegistryBuilder.TILES.register(modEventBus);
+      SHPotions.EFFECTS.register(modEventBus);
+
       modEventBus.addListener(this::construction);
       modEventBus.addListener(this::preInit);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
    }
 
-   // Fiel: construction(FMLConstructionEvent) — evento do mod na fase de construcao
+   // Fiel: construction(FMLConstructionEvent) — Hero.REGISTRY.construct + SHPotions.construct
+   // + registros de ModBlocks/ModItems (no 1.21.1 os registros precisam ocorrer na construcao,
+   // antes dos eventos de registro — mesmos nomes e ordem do original).
    private void construction(FMLConstructModEvent event) {
+      try {
+         Hero.REGISTRY.construct(event);
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+
+      SHPotions.construct();
+      ModBlocks.register();
+      ModItems.register();
    }
 
-   // Fiel: preInit(FMLPreInitializationEvent) — config + proxy.preInit()
+   // Fiel: preInit(FMLPreInitializationEvent) — config lida + proxy.preInit()
    private void preInit(FMLCommonSetupEvent event) {
       event.enqueueWork(() -> {
          Calendar calendar = Calendar.getInstance();
          calendar.setTime(new Date());
          isAprilFirst = calendar.get(2) == 3 && calendar.get(5) == 1;
-         SHConfig.register();
+         SHConfig.bake();
          isBattlegearLoaded = ModList.get().isLoaded("battlegear2");
+         SHPotions.register();
          proxy.preInit();
          proxy.init();
          proxy.postInit();
+         LOGGER.info("Fisk's Superheroes {} — registros fieis carregados (blocos, itens, pocoes, config).", VERSION);
       });
    }
 
-   // Fiel: serverStart(FMLServerStartingEvent) — registro dos comandos do mod
-   // (CommandSpeedXP, CommandSeeMartians, CommandForceSlow, CommandHeroPacks,
-   //  CommandStatEffect, CommandSuit chegam na fase 2 do port)
+   // Fiel: serverStart(FMLServerStartingEvent) — comandos chegam no proximo lote da fase 2
    private void serverStart(RegisterCommandsEvent event) {
    }
 }
