@@ -226,4 +226,28 @@ WorldHelper/FiskMath/SpeedsterHelper/ASMHooks/DamageProfile/FiskServerUtils.
 Hooks documentados: cliente/input/partículas (fase 4), rede (fase 7), dimensões (fase 7), JS (fase 5),
 colisão lateral WallCrawling (fase 3 lote movimento), spawn de projéteis (fase 3 lote projéteis),
 griefing real (fase 3 lote griefing).
-**PROXIMO: lote 4** (power/prop comportamentos + speedster/) → lotes 5–8.
+#### Lote 4 — CONCLUÍDA (run 51777126358 VERDE: build + jar + servidor "Done (")
+**speedster/ COMPLETO FIEL**: SpeedsterHelper (338 linhas originais: updateEntity/updateTachyon/updateTreadmill/
+getSuitBaseSpeed/getSpeedSettingList/getMaxSpeedSetting×2/getFilteredMaxSpeedSetting/getPlayerTopSpeed/
+getJsonTrail/getTrailLightning/hasSuperSpeed×2/areAllPlayersSlowMotion/getTreadmill/locateEquippedTachyonDevice/
+getTachyonCharge×2/getEquippedTachyonDevice/hasTachyonDevice/SpeedBar enum c/ cores originais), SpeedsterPerms
+(WATER_RUN/WALL_RUN fiéis), SpeedsterSoundHandler (sprint/move/stop fiéis), TrailHandler (afterimages/raios fiel).
+**power/**: PowerHud fiel (read/onUpdate/getData/shouldRender/getColor + Type CHARGE/PROGRESS/CIRCLE/DIAL),
+ModifierEntry fiel (fromBytes corrigido + writeToNBT/readFromNBT restaurados + get() original),
+Tentacles prop fiel (JsonHelper.readArray3f+Vectors.create), Cooldown prop (hook JS fase 5).
+**Efeitos de status fiéis**: StatEffect completo (8 efeitos originais VELOCITY_9/SPEED_SICKNESS/SPEED_DAMPENER/
+PHASE_SUPPRESSANT/ETERNIUM_WEAKNESS/TUTRIDIUM_POISON/FLASHBANG/STEALTH + register()/onUpdate/canRemain/
+onApplied/onRemoved/getFormattedString/getDurationString) + StatEffectV9/SpeedSickness/Stealth fiéis +
+StatusEffect (get×2/has×2/add/clear fiéis c/ lógica original) + SHAchievements COMPLETA (25 conquistas
+originais + award) + ItemTachyonDevice.getCharge/setCharge (CustomData 1.21.1) + TileEntityTreadmill.playerId.
+**Infra trail/ fiel**: JsonConstant/JsonConstantContainer/ITrailAspect (DEFAULT+V9Wrapper)/JsonTrail (inherit/
+init/postInit/getTrailLightning/read builtin rgb)/JsonTrailFlicker/Lightning/Blur/Particles/RGB + IJsonObject +
+V9SoundHandler + SoundDispatcher.hasTrigger + SHRenderHelper (WHITE/RED/getHex×2/fade×2/getColorFromHex).
+**Decls cliente fiéis** (render fase 4): SHResourceHandler, LightningData, SHRenderHooks, EffectRenderHandler,
+EffectTrail, HeroRenderer, RenderPropTrail, PropAccess, HeroRenderProp, AbstractRenderPropColor, EntitySpeedBlur
+(registrada em SHEntities SPEED_BLUR). Vectors.equal/create, JsonHelper.readArray3f, Modifier.test(Entity)
+overload, DataVarInterp.interpolate(Entity), WorldHelper.getLoadedBlockEntities (hook fase 7).
+Hooks: render/partículas/áudio cliente (fase 4), rede MessageUpdateEffects/MessageSoundDispatch (fase 7),
+carregamento de packs JSON (fase 3 lote heropacks), block entities carregados (fase 7).
+**PROXIMO: lote 5** (resto do núcleo de heróis: Hero/HeroTracker/HeroRegistry/SHPlayerData completo) →
+lotes 6–8.
