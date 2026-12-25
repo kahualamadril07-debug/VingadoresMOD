@@ -24,7 +24,9 @@ public abstract class EntitySHSmokeFX extends EntitySHFX {
       double y = this.y;
       double z = this.z;
       super.setSize(width, height);
-      this.setPosition(x, y, z);
+      this.x = x;
+      this.y = y;
+      this.z = z;
    }
 
    public void tick() {

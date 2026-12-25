@@ -1,13 +1,13 @@
 package com.fiskmods.heroes.client.pack.json.cloud;
 
 import com.fiskmods.heroes.util.FiskMath;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 /** Port fiel de ParticleColors (1.7.10): mistura RGB das ParticleColor com aleatoriedade. */
 public class ParticleColors {
    private final float[][] data = new float[3][2];
 
-   public ParticleColors(ParticleColor[] color, Random rand) {
+   public ParticleColors(ParticleColor[] color, RandomSource rand) {
       float[] r = new float[]{rand.nextFloat(), rand.nextFloat(), rand.nextFloat()};
 
       for (int i = 0; i < 3; i++) {

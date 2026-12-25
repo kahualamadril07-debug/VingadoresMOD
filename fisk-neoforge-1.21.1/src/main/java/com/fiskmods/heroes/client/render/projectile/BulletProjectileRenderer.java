@@ -107,7 +107,7 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
             // e casing (ModelBulletCasing no lote model); fumaça de arma fiel:
             if (entity.level() instanceof ClientLevel clientLevel) {
                Vec3 look = entity.getViewVector(1.0F).scale(0.05F);
-               EntitySHGunSmokeFX smoke = new EntitySHGunSmokeFX(clientLevel, pos.x, pos.y, pos.z, look.x, look.y, look.z);
+               EntitySHGunSmokeFX smoke = new EntitySHGunSmokeFX(clientLevel, pos.x, pos.y, pos.z, look.x, look.y, look.z, null);
                smoke.setScale(scale);
                SHParticlesClient.spawnParticleClient(smoke);
             }

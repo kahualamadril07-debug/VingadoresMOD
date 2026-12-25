@@ -65,7 +65,7 @@ public enum SHParticleType {
       return PARTICLE_TYPES;
    }
 
-   public net.minecraft.core.particles.ParticleType<?> particle() {
+   public SimpleParticleType particle() {
       return this.particle;
    }
 
