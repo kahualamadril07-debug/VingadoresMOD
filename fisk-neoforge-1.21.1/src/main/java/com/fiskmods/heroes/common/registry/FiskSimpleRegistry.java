@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
  */
 public class FiskSimpleRegistry<T extends FiskRegistryEntry<T>> implements Iterable<T> {
    protected final BiMap<String, T> lookup = HashBiMap.create();
-   protected final Map<String, T> nameLookup = this.lookup.inverse();
+   protected final Map<T, String> nameLookup = this.lookup.inverse();
    private final String defaultDomain;
    private final String defaultKey;
    private T defaultValue;
@@ -64,7 +64,7 @@ public class FiskSimpleRegistry<T extends FiskRegistryEntry<T>> implements Itera
    }
 
    public String getNameForObject(T value) {
-      return (String)this.nameLookup.get(value);
+      return this.nameLookup.get(value);
    }
 
    public boolean containsKey(String key) {

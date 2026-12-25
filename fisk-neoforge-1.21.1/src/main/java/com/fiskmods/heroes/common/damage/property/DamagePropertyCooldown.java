@@ -7,7 +7,6 @@ import com.fiskmods.heroes.client.pack.json.NBTType;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.damagesource.DamageSource;
 
 public class DamagePropertyCooldown extends DamageProperty<Integer> {

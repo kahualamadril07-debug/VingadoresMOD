@@ -85,6 +85,11 @@ public class ModifierEntry implements IDispatchTarget<ModifierEntry> {
    }
 
    @Override
+   public void dispatchToBytes(ByteBuf buf) {
+      this.toBytes(buf);
+   }
+
+   @Override
    public String toString() {
       return this.getName();
    }

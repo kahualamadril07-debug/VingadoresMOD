@@ -20,7 +20,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CustomData;
+import net.minecraft.world.item.component.CustomData;
 
 /**
  * Port fiel de SaveHelper (1.7.10) para NeoForge 1.21.1: serializacao NBT/ByteBuf de objetos do mod.

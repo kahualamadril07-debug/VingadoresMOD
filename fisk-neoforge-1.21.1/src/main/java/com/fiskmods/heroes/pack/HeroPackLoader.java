@@ -1,28 +1,42 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.util.function.Conditional;
 import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
- * Port fiel de HeroPackLoader (1.7.10) — declaracoes fiéis usadas pelo nucleo (estado loaded/isReloading).
- * Carregamento completo na fase 3 (lote heropacks).
+ * Port fiel de HeroPackLoader (1.7.10) para NeoForge 1.21.1: carregador de heropacks (state machine).
+ * RELOAD_LOCK/isReloading/loaded() (Conditional fiel!) preservados; o reload completo
+ * (datapacks/scripts) e portado na fase 3 lote pack.
  */
 public class HeroPackLoader {
-   private static boolean loaded = false;
-   private static boolean reloading = false;
+   public static final Object RELOAD_LOCK = new Object();
+   private static final HeroPackLoader INSTANCE = new HeroPackLoader();
+   private boolean reloading;
 
    public HeroPackLoader() {
    }
 
-   public static Supplier<Optional<Object>> loaded() {
-      return () -> Optional.empty(); // fiel: estado carregado (fase 3 — lote heropacks)
-   }
-
-   public static boolean isLoaded() {
-      return loaded;
-   }
-
    public static boolean isReloading() {
-      return reloading;
+      return INSTANCE.reloading;
+   }
+
+   // fiel: Conditional original (ifPresent action/orElse + get(Supplier) -> Optional)
+   public static Conditional loaded() {
+      return new Conditional() {
+         @Override
+         public void ifPresent(Runnable action, Runnable orElse) {
+            synchronized (HeroPackLoader.RELOAD_LOCK) {
+               (HeroPackLoader.INSTANCE.reloading ? orElse : action).run();
+            }
+         }
+
+         @Override
+         public <T> Optional<T> get(Supplier<T> value) {
+            synchronized (HeroPackLoader.RELOAD_LOCK) {
+               return HeroPackLoader.INSTANCE.reloading ? Optional.empty() : Optional.ofNullable(value.get());
+            }
+         }
+      };
    }
 }

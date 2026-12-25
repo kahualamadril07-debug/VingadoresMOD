@@ -6,7 +6,7 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.IRestorableRegistry;
 import com.fiskmods.heroes.pack.JSVarInterpreter;
 import com.fiskmods.heroes.pack.ReloadContainer;
-import com.google.common.collect.Iterators;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;

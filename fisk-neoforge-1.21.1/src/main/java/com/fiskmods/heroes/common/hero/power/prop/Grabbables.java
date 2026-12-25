@@ -2,7 +2,6 @@ package com.fiskmods.heroes.common.hero.power.prop;
 
 /** Port fiel do original 1.7.10 — adaptacoes de plataforma nos tipos net.minecraft (Entity/LivingEntity/MobEffect 1.21.1). */
 
-import com.fiskmods.heroes.SHReflection;
 import com.fiskmods.heroes.common.entity.EntityTentacle;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
@@ -29,15 +28,15 @@ public class Grabbables {
    }
 
    public boolean canGrab(Entity entity) {
-      if (!(entity instanceof EntityHanging)
+      if (!(entity instanceof net.minecraft.world.entity.decoration.HangingEntity)
          && !(entity instanceof EntityTentacle)
          && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
-         if (entity instanceof EntityLivingBase) {
+         if (entity instanceof LivingEntity) {
             return this.mobs;
-         } else if (entity instanceof EntityItem) {
+         } else if (entity instanceof net.minecraft.world.entity.item.ItemEntity) {
             return this.items;
          } else {
-            return entity instanceof IProjectile ? this.projectiles : this.inanimates;
+            return entity instanceof net.minecraft.world.entity.projectile.Projectile ? this.projectiles : this.inanimates;
          }
       } else {
          return false;

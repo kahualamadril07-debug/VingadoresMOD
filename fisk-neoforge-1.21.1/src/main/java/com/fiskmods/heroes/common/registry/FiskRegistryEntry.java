@@ -42,7 +42,7 @@ public class FiskRegistryEntry<T> {
    }
 
    public final Class<T> getRegistryType() {
-      return this.token.getRawType();
+      return (Class<T>)this.token.getRawType();
    }
 
    @Override

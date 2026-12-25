@@ -91,23 +91,25 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
 
    public T parse(CommandSourceStack sender, String s) {
       if (this.ofType(Integer.class)) {
-         return (T)Integer.valueOf(s);
+         return (T)(Integer)Integer.valueOf(s);
       } else if (this.ofType(Boolean.class)) {
-         return (T)Boolean.valueOf(s);
+         return (T)(Boolean)Boolean.valueOf(s);
       } else if (this.ofType(Double.class)) {
-         return (T)Double.valueOf(s);
+         return (T)(Double)Double.valueOf(s);
+      } else if (this.ofType(Float.class)) {
+         return (T)(Float)Float.valueOf(s);
       } else {
-         return (T)(this.ofType(Float.class) ? Float.valueOf(s) : null);
+         return null;
       }
    }
 
    public T add(T value, T amount) {
       if (this.ofType(Integer.class)) {
-         return (T)(Integer)((Integer)value + (Integer)amount);
+         return (T)Integer.valueOf((Integer)value + (Integer)amount);
       } else if (this.ofType(Double.class)) {
-         return (T)(Double)((Double)value + (Double)amount);
+         return (T)Double.valueOf((Double)value + (Double)amount);
       } else if (this.ofType(Float.class)) {
-         return (T)(Float)((Float)value + (Float)amount);
+         return (T)Float.valueOf((Float)value + (Float)amount);
       } else {
          throw new ClassCastException();
       }
@@ -115,11 +117,11 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
 
    public T mult(T value, T factor) {
       if (this.ofType(Integer.class)) {
-         return (T)(Integer)((Integer)value * (Integer)factor);
+         return (T)Integer.valueOf((Integer)value * (Integer)factor);
       } else if (this.ofType(Double.class)) {
-         return (T)(Double)((Double)value * (Double)factor);
+         return (T)Double.valueOf((Double)value * (Double)factor);
       } else if (this.ofType(Float.class)) {
-         return (T)(Float)((Float)value * (Float)factor);
+         return (T)Float.valueOf((Float)value * (Float)factor);
       } else {
          throw new ClassCastException();
       }
@@ -127,11 +129,11 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
 
    public T clamp(T value, T min, T max) {
       if (this.ofType(Integer.class)) {
-         return (T)(Integer)Mth.clamp((Integer)value, (Integer)min, (Integer)max);
+         return (T)Integer.valueOf(Mth.clamp((Integer)value, (Integer)min, (Integer)max));
       } else if (this.ofType(Double.class)) {
-         return (T)(Double)Mth.clamp((Double)value, (Double)min, (Double)max);
+         return (T)Double.valueOf(Mth.clamp((Double)value, (Double)min, (Double)max));
       } else if (this.ofType(Float.class)) {
-         return (T)(Float)Mth.clamp((Float)value, (Float)min, (Float)max);
+         return (T)Float.valueOf(Mth.clamp((Float)value, (Float)min, (Float)max));
       } else {
          throw new ClassCastException();
       }

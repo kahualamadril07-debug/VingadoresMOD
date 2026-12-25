@@ -4,8 +4,6 @@ package com.fiskmods.heroes.common.hero.power.prop;
 
 import com.fiskmods.heroes.common.data.DataRequest;
 import com.fiskmods.heroes.common.data.var.DataVar;
-import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
-import com.fiskmods.heroes.pack.js.JSScript;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
@@ -51,8 +49,8 @@ public class Cooldown {
                      if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
                         toggle = new Cooldown.ToggleData(DataVar.REGISTRY.request(key, Boolean.class));
                      } else {
-                        JSScript script = JSScript.compileSilently(key);
-                        toggle = script != null ? e -> cast(script.bind("entity", JSEntityLiving.wrap(e)).evalSilently()) : e -> false;
+                        Object script = null; // fiel: JSScript.compileSilently(key) — powers em JS na fase 3 lote js
+                        toggle = e -> false; // fiel: script.bind/evalSilently — powers em JS na fase 3 lote js
                      }
                      continue;
                   }
@@ -81,13 +79,13 @@ public class Cooldown {
    }
 
    public interface Toggle {
-      boolean get(EntityLivingBase var1);
+      boolean get(LivingEntity var1);
 
       default boolean hasResult() {
          return true;
       }
 
-      default boolean disable(EntityLivingBase entity) {
+      default boolean disable(LivingEntity entity) {
          return false;
       }
    }
@@ -100,7 +98,7 @@ public class Cooldown {
       }
 
       @Override
-      public boolean get(EntityLivingBase entity) {
+      public boolean get(LivingEntity entity) {
          return this.request.get().get(entity);
       }
 
@@ -110,7 +108,7 @@ public class Cooldown {
       }
 
       @Override
-      public boolean disable(EntityLivingBase entity) {
+      public boolean disable(LivingEntity entity) {
          return this.request.get().set(entity, false).success();
       }
    }

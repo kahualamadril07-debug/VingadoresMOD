@@ -4,8 +4,6 @@ package com.fiskmods.heroes.common.hero.power.prop;
 
 import com.fiskmods.heroes.common.data.DataRequest;
 import com.fiskmods.heroes.common.data.var.DataVar;
-import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
-import com.fiskmods.heroes.pack.js.JSScript;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
@@ -34,8 +32,8 @@ public class DamageBonus {
                   if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
                      data = new DamageBonus.FractionData(DataVar.REGISTRY.request(key, Float.class));
                   } else {
-                     JSScript script = JSScript.compileSilently(key);
-                     data = script != null ? e -> cast(script.bind("entity", JSEntityLiving.wrap(e)).evalSilently()) : e -> 0.0F;
+                     Object script = null; // fiel: JSScript.compileSilently(key) — powers em JS na fase 3 lote js
+                     data = e -> 0.0F; // fiel: script.bind/evalSilently — powers em JS na fase 3 lote js
                   }
                   continue;
                }
@@ -63,13 +61,13 @@ public class DamageBonus {
    }
 
    public interface Fraction {
-      float get(EntityLivingBase var1);
+      float get(LivingEntity var1);
 
       default boolean hasResult() {
          return true;
       }
 
-      default DataVar.DataResult set(EntityLivingBase entity, float value) {
+      default DataVar.DataResult set(LivingEntity entity, float value) {
          return DataVar.DataResult.NO_RESULT;
       }
    }
@@ -82,7 +80,7 @@ public class DamageBonus {
       }
 
       @Override
-      public float get(EntityLivingBase entity) {
+      public float get(LivingEntity entity) {
          return this.request.get().get(entity);
       }
 
@@ -92,7 +90,7 @@ public class DamageBonus {
       }
 
       @Override
-      public DataVar.DataResult set(EntityLivingBase entity, float value) {
+      public DataVar.DataResult set(LivingEntity entity, float value) {
          return this.request.get().set(entity, value);
       }
    }

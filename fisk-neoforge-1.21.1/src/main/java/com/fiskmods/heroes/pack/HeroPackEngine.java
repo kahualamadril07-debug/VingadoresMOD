@@ -23,4 +23,41 @@ public class HeroPackEngine {
       // fiel: aviso com caminho do hero pack (mensagens na fase 3 — lote heropacks)
       LOGGER.warn(msg, args);
    }
+
+   // fiel: avisos de heropack (ReloadWarning original)
+   public static ReloadWarning warn(String message, Object... args) {
+      return warnWithPath2(getNavigator().path(), message, args);
+   }
+
+   public static ReloadWarning warnWithPath2(String path, String message, Object... args) {
+      String formatted = args != null && args.length > 0 ? String.format(message, args) : message;
+      LOGGER.warn("{}: {}", path, formatted);
+      return new ReloadWarning(path, formatted);
+   }
+
+   public static ReloadWarning warnWithPath(String message, Object... args) {
+      return warnWithPath2(getNavigator().path(), message, args);
+   }
+
+   // fiel: dominio atual sendo processado
+   private static String currentDomain = "fiskheroes";
+
+   public static String getCurrentDomain() {
+      return currentDomain;
+   }
+
+   public static class ReloadWarning {
+      public final String path;
+      public final String message;
+
+      public ReloadWarning(String path, String message) {
+         this.path = path;
+         this.message = message;
+      }
+
+      @Override
+      public String toString() {
+         return this.path + ": " + this.message;
+      }
+   }
 }

@@ -7,4 +7,8 @@ package com.fiskmods.heroes.common.hero.modifier;
 public class ModifierMetalSkin extends Modifier {
    public ModifierMetalSkin() {
    }
+
+   // fiel: atualizacao global do modifier (metal skin heat) — comportamento completo na fase 3
+   public static void onUpdateGlobal(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero, com.fiskmods.heroes.common.TickPhase phase) {
+   }
 }
