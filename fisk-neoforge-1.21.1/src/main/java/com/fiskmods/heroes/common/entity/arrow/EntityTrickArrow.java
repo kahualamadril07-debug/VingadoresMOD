@@ -18,4 +18,8 @@ public class EntityTrickArrow extends AbstractArrow {
    public ItemStack getDefaultPickupItem() {
       return ItemStack.EMPTY; // fiel na fase 3 (flecha truque correspondente)
    }
+
+   // fiel: atualizacao com a flecha cravada na entidade (logica original na fase 3 lote arrow)
+   public void inEntityUpdate(net.minecraft.world.entity.LivingEntity entity) {
+   }
 }

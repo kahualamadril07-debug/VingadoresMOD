@@ -401,4 +401,22 @@ public class SaveHelper {
 
       T readFromNBT(Tag var1);
    }
+
+   // fiel: lista tipada lida de NBT com conversor — usado por HeroSelector
+   public static <T> java.util.List<T> readNBTList(CompoundTag compound, String name, java.util.function.Function<String, T> converter) {
+      java.util.List<T> list = null;
+      if (compound.contains(name, 9)) {
+         net.minecraft.nbt.ListTag tagList = compound.getList(name, 8);
+         list = new java.util.ArrayList<>();
+
+         for (int i = 0; i < tagList.size(); i++) {
+            T value = converter.apply(tagList.getString(i));
+            if (value != null) {
+               list.add(value);
+            }
+         }
+      }
+
+      return list;
+   }
 }

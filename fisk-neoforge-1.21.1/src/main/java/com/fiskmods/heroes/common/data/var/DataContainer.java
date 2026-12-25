@@ -75,7 +75,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
    }
 
    public boolean sync(Entity entity, DataVar data) {
-      if (data.hasPerms(entity.level().isClientSide() ? 0 : 1) && data.legalUpdate(entity)) {
+      if (data.hasPerms(entity.level().isClientSide()) && data.legalUpdate(entity)) {
          this.markDirty(data);
          return true;
       } else {
@@ -121,7 +121,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
    }
 
    public static void toBytes(ByteBuf buf, Map<DataVar, Object> data) {
-      buf.writeShort(DataVar.REGISTRY.getKeys().size());
+      buf.writeShort(DataVar.REGISTRY.size());
 
       for (DataVar type : DataVar.REGISTRY) {
          if (type.shouldSyncBytes()) {
@@ -144,9 +144,9 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
 
    public static void fromBytes(ByteBuf buf, Map<DataVar, Object> data) {
       int size = buf.readUnsignedShort();
-      if (size != DataVar.REGISTRY.getKeys().size()) {
+      if (size != DataVar.REGISTRY.size()) {
          throw new RuntimeException(
-            String.format("Incompatible data registries - this is really bad! Received %s, expected: %s", size, DataVar.REGISTRY.getKeys().size())
+            String.format("Incompatible data registries - this is really bad! Received %s, expected: %s", size, DataVar.REGISTRY.size())
          );
       }
 

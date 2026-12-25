@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
  * API original preservada (get/onUpdate/get/put/remove/clear/isUnlocked/setUnlocks/getUnlocks/
  * getUnlockedSuits/writeToNBT/readFromNBT/NodeEntry); comportamento na fase 3 lote fabricator.
  */
-public class FabricatorData implements Iterable<Entry<String, NodeEntry>> {
+public class FabricatorData implements Iterable<Entry<String, FabricatorData.NodeEntry>> {
    public FabricatorData() {
    }
 
@@ -69,7 +69,7 @@ public class FabricatorData implements Iterable<Entry<String, NodeEntry>> {
    }
 
    @Override
-   public Iterator<Entry<String, NodeEntry>> iterator() {
+   public Iterator<Entry<String, FabricatorData.NodeEntry>> iterator() {
       return new HashMap<String, NodeEntry>().entrySet().iterator();
    }
 

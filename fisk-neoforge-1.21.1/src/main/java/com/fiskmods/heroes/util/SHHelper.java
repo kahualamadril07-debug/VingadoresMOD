@@ -59,4 +59,14 @@ public class SHHelper {
    public static void ignite(net.minecraft.world.entity.Entity entity, int ticks) {
       entity.igniteForSeconds(ticks / 20.0F);
    }
+
+   // fiel: equipamentos da entidade (inventario de armadura — logica original)
+   public static net.minecraft.world.item.ItemStack[] getEquipment(net.minecraft.world.entity.LivingEntity entity) {
+      net.minecraft.world.item.ItemStack[] stacks = new net.minecraft.world.item.ItemStack[4];
+      for (int i = 0; i < 4; i++) {
+         stacks[i] = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.values()[5 - i]);
+      }
+
+      return stacks;
+   }
 }

@@ -9,12 +9,12 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
    public static final FiskRegistryNumerical<StatEffect> REGISTRY = new FiskRegistryNumerical<>("fiskheroes", null);
 
    public static int getIdFromEffect(StatEffect effect) {
-      return effect != null ? REGISTRY.getIdForObject(effect) : -1;
+      return effect != null ? REGISTRY.getIDForObject(effect) : -1;
    }
 
    public static StatEffect getEffectById(int id) {
       for (StatEffect e : REGISTRY) {
-         if (REGISTRY.getIdForObject(e) == id) {
+         if (REGISTRY.getIDForObject(e) == id) {
             return e;
          }
       }

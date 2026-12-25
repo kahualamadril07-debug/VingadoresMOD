@@ -15,6 +15,7 @@ public class FabricatorCriteria {
    public static final FabricatorCriteria item_consumed = new FabricatorCriteria();
    public static final FabricatorCriteria item_crafted = new FabricatorCriteria();
    public static final FabricatorCriteria item_destroyed = new FabricatorCriteria();
+   public static final FabricatorCriteria location = new FabricatorCriteria();
 
    public FabricatorCriteria() {
    }

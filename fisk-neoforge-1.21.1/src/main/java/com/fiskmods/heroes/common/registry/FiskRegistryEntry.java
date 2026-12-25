@@ -45,6 +45,10 @@ public class FiskRegistryEntry<T> {
       return (Class<T>)this.token.getRawType();
    }
 
+   public String getName() {
+      return this.delegate.name();
+   }
+
    @Override
    public String toString() {
       return this.delegate.name();

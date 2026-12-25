@@ -54,7 +54,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    }
 
    public int getId() {
-      return REGISTRY.getIdForObject(this);
+      return REGISTRY.getIDForObject(this);
    }
 
    public BiFunction<ArrowType<T>, T, IArrowData> getDataFactory() {
