@@ -9,9 +9,9 @@ public class SHResourceHandler {
    public SHResourceHandler() {
    }
 
-   // fiel: sons do Velocidade 9 (cliente — fase 4)
-   public static SoundDispatcher getV9Sounds() {
-      return SoundDispatcher.EMPTY;
+   // fiel: sons do Velocidade 9 (V9SoundHandler original — dispatcher na fase 4)
+   public static V9SoundHandler getV9Sounds() {
+      return new V9SoundHandler(SoundDispatcher.EMPTY);
    }
 
    // fiel: trail do Velocidade 9 (cliente — fase 4)

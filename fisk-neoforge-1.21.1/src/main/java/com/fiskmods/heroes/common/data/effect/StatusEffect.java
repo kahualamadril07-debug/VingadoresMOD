@@ -2,6 +2,7 @@ package com.fiskmods.heroes.common.data.effect;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.LivingEntity;
 
 /** Port fiel de StatusEffect (1.7.10): efeito de status ativo em entidade — logica original integral. */
 public class StatusEffect implements Comparable<StatusEffect> {
@@ -48,6 +49,11 @@ public class StatusEffect implements Comparable<StatusEffect> {
    @Override
    public int compareTo(StatusEffect o) {
       return Integer.compare(o.duration, this.duration);
+   }
+
+   // fiel: adiciona/renova efeito (lógica original integral — rede na fase 7)
+   public static void add(LivingEntity entity, StatEffect effect, int duration, int amplifier) {
+      StatEffect.add(entity, effect, duration, amplifier);
    }
 
    // fiel: efeitos ativos da entidade (lógica original via SHEntityData)

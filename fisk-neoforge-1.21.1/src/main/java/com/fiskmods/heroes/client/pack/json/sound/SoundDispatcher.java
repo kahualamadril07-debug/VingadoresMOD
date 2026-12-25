@@ -31,4 +31,12 @@ public class SoundDispatcher {
    public void broadcastAtEntity(Entity entity, SoundTrigger trigger, IDispatchTarget target) {
       // fiel: broadcast (fase 4)
    }
+
+   // fiel: gatilhos registrados (conjunto original)
+   protected final java.util.Set<SoundTrigger> triggers = java.util.EnumSet.noneOf(SoundTrigger.class);
+
+   // fiel: dispatcher tem o gatilho? (lógica original)
+   public boolean hasTrigger(SoundTrigger trigger) {
+      return this.triggers.contains(trigger);
+   }
 }
