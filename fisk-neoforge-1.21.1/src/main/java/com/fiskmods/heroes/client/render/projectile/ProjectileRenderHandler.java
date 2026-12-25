@@ -17,7 +17,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.util.VecMath.Point3f; // fiel: vecmath do mod (port)
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -94,9 +94,9 @@ public enum ProjectileRenderHandler {
             float x = ox + p.x;
             float y = oy + p.y;
             float z = oz + p.z;
-            float nx = matrix.m00 * x + matrix.m10 * y + matrix.m20 * z + matrix.m30;
-            float ny = matrix.m01 * x + matrix.m11 * y + matrix.m21 * z + matrix.m31;
-            float nz = matrix.m02 * x + matrix.m12 * y + matrix.m22 * z + matrix.m32;
+            float nx = matrix.m00() * x + matrix.m10() * y + matrix.m20() * z + matrix.m30();
+            float ny = matrix.m01() * x + matrix.m11() * y + matrix.m21() * z + matrix.m31();
+            float nz = matrix.m02() * x + matrix.m12() * y + matrix.m22() * z + matrix.m32();
             buffer.addVertex(nx, ny, nz).setColor(gs, gs, gs, a);
          }
       }

@@ -71,9 +71,9 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
    }
 
    private static void vertex(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z, float r, float g, float b, float a) {
-      float nx = matrix.m00 * x + matrix.m10 * y + matrix.m20 * z + matrix.m30;
-      float ny = matrix.m01 * x + matrix.m11 * y + matrix.m21 * z + matrix.m31;
-      float nz = matrix.m02 * x + matrix.m12 * y + matrix.m22 * z + matrix.m32;
+      float nx = matrix.m00() * x + matrix.m10() * y + matrix.m20() * z + matrix.m30();
+      float ny = matrix.m01() * x + matrix.m11() * y + matrix.m21() * z + matrix.m31();
+      float nz = matrix.m02() * x + matrix.m12() * y + matrix.m22() * z + matrix.m32();
       buffer.addVertex(nx, ny, nz).setColor(r, g, b, a);
    }
 
