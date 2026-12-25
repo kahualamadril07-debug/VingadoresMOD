@@ -253,7 +253,11 @@ public class HeroPackLoader {
          this.finalize(reload);
          LOGGER.info("Successfully loaded {} HeroPack(s)! ({} heroes and {} powers)", packCount, Hero.REGISTRY.size(), PowerRegistry.size());
          return packCount;
-      } catch (Exception e) {
+      } catch (HeroPackException e) {
+         this.restore();
+         LOGGER.error("Loading HeroPacks FAILED!");
+         throw e;
+      } catch (RuntimeException e) {
          this.restore();
          LOGGER.error("Loading HeroPacks FAILED!");
          throw e;
@@ -275,7 +279,11 @@ public class HeroPackLoader {
          this.finalize(reload);
          LOGGER.info("Successfully loaded {} HeroPack(s)! ({} heroes and {} powers)", packCount, Hero.REGISTRY.size(), PowerRegistry.size());
          return packCount;
-      } catch (Exception e) {
+      } catch (HeroPackException e) {
+         this.restore();
+         LOGGER.error("Loading HeroPacks FAILED!");
+         throw e;
+      } catch (RuntimeException e) {
          this.restore();
          LOGGER.error("Loading HeroPacks FAILED!");
          throw e;
