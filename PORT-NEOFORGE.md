@@ -102,3 +102,51 @@ Fundacao: projeto NeoForge 1.21.1, classe principal fiel, proxies, CI com build 
   interface IProjectile fundida na classe Projectile (comportamento fiel na fase 3)
 
 **PROXIMA FASE: 3 — herois/trajes/poderes/formulas/mercado/heropacks.**
+
+### Fase 3 — EM CURSO (lotes, cada um verificado com build + smoke "Done (")
+
+#### Lote 1 — CONCLUÍDA (run 51761890399 VERDE: build + jar + servidor "Done (")
+NÚCLEO DE HERÓIS/TRAJES ESCRITO FIELMENTE (~470 .java no projeto):
+- **Hero.java FIEL INTEGRAL (595 linhas)**: REGISTRY, register($DEFAULT id=-1 + iterations),
+  setArmor (armorSignature bitmask), onUpdate (powers.updateModifiers + ModifierMetalSkin),
+  loops de dano, getFunc* tipados, isCosmic, getHeaderText, Permission/Property(MASK_TOGGLE,
+  BREATHE_SPACE)/Toggle(SHIELD, BLADE, PUNCH) aninhados
+- **HeroRegistry FIEL INTEGRAL** (namespace '#'→aliases, inject/register/HeroIntMap/aliases/setRecipe,
+  reset/restore completos, reloadNatives hook), **Heroes.java VERBATIM 77 linhas/70 heróis**
+- **HeroIteration FIEL INTEGRAL** (+Candidate.parse "$DEFAULT"/vanity/armor por SlotType),
+  Tier (fórmula getProtection fiel), HeroSupplier, WeaponList, HeroTracker (EquipmentSlot[]),
+  ItemHeroArmor (NBT CUSTOM_DATA "Hero"/"Iter"/"Survival"), LegacyHeroManager (tabela completa
+  de nomes legados ant_mans_helmet→ant_man...), SlotType, AchievementSH decl, IHeroTrackedEntity
+- **modifier/ COMPLETO (60 arquivos)**: Modifier.java FIEL 411 linhas + 43 shells Modifier*
+  (ChargedBeam/EnergyProjection/HeatVision implementam IBeamModifier) + ModifierRegistry
+  + ModifierIcon + ToggleInput/ToggleInputJump
+- **power/ COMPLETO**: PowerProperty FIEL (~50 constantes, nomes JSON exatos barrelRoll…transformation),
+  ModifierEntry, Power (+inner Adapter Json "name"/"modifiers" nome|id/"hud"), PowerContainer,
+  PowerRegistry, PowerHud (Type CHARGE/PROGRESS/CIRCLE/DIAL fiel)
+- **common/config/Rule.java FIEL INTEGRAL**: TODAS as ~40 regras com nomes/tipos/defaults EXATOS
+  (ALLOW_INTANGIBILITY=true, DAMAGE_REDUCTION_BASELINE=75.0F, DMG_HEATGUN=5.0F, ...)
+- **common/data/var/Vars.java FIEL INTEGRAL**: TODAS as ~110 variáveis originais (nomes, defaults,
+  predicados, flags save/reset); DataVar + 17 subclasses + DataVarInterp (overrides covariantes
+  originais) + BeamChangeListener + DataResult fiel
+- **damage/ COMPLETO**: DamageProfile(s), type/×4, property/×10 (Knockback/Lightning/Ignite/
+  Cooldown/Heat/Effects/ReduceKnockback...) + EffectContainer.apply
+- **common/predicate/** NOVO: DataPredicate + SHPredicates (todos os predicados originais
+  EMPTY_HAND/IS_FLYING/IS_INTANGIBLE/ABSOLUTE_INTANGIBILITY/GLIDING_FLIGHT*/WEB_SWINGING_ANY/...)
+- **registries**: FiskRegistryEntry/FiskSimpleRegistry/FiskRegistryNumerical/FiskSimpleRegistry
+  fiéis; **util**: SaveHelper (404 linhas)/FiskServerUtils/FiskMath/SHHelper (assinaturas fiéis);
+  Conditional fiel; Navigator push/back/path
+- **pack/**: IHeroPack/HeroPack (completo)/HeroPackLoader (Conditional fiel)/HeroPackEngine
+  (warn/warnWithPath/warnWithPath2/ReloadWarning/getCurrentDomain)/ReloadContainer (inject fiel)
+  + accessor/×3 + js + exception/×5 + PackReference/PackSounds
+- **spell/ + equipment/**: SpellSet/EquipmentSet FIÉIS (leitura JSON original integral) +
+  SpellType (6 magias, sequências "wwadsw"/"adadaswad"... exatas) + EquipmentType (9 equipamentos
+  FISTS/BATARANG/.../RICOCHET_WEB exatos) + Spell/Equipment/KeySequence declarações fiéis
+- **augment/×4 verbatim** + ArmorAttribute FIEL (17 atributos DAMAGE_REDUCTION…FISKTAG_ARMOR com
+  AugmentFunc originais) + AttributePair; **client/pack/json/**: JsonType/NBTType/JsonTypeDeserializer/
+  JsonHelper (completo, readEnumSet/readArray/readArray3f)/SlotType + sound/×5 + SoundTrigger
+- decls fiéis p/ lotes seguintes: SHKeyBinds/SpeedsterHelper/AnimationState/IAttributeProfile/
+  FabricatorRecipe/FabricatorNode/Quiver/SpellSet; FiskHeroes.namespace(String) fiel
+
+**PROXIMO: lote 2 da fase 3** (comportamentos: SHPlayerData full/SHEntityData + data/{type,arrow,
+effect,world} + Modifier* comportamentos + power/prop comportamentos + speedster/ + SoundOverrides
++ HeroSelector/NodeSelector/BoolData/FloatData) → lotes 3–8 conforme PORT-NEOFORGE.md.
