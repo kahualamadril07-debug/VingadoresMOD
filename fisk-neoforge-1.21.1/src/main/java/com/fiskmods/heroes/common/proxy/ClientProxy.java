@@ -1,6 +1,18 @@
 package com.fiskmods.heroes.common.proxy;
 
 import com.fiskmods.heroes.client.SHResourceHandler;
+import com.fiskmods.heroes.client.render.entity.RenderIronMan;
+import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
+import com.fiskmods.heroes.client.texture.HeroTextureMap;
+import com.fiskmods.heroes.client.texture.IconTextureMap;
+import com.fiskmods.heroes.common.entity.EntityIronMan;
+import com.fiskmods.heroes.common.entity.EntityTentacle;
+import com.fiskmods.heroes.common.entity.effect.EntityEarthquake;
+import com.fiskmods.heroes.common.entity.effect.EntityShadowDome;
+import com.fiskmods.heroes.common.entity.projectile.EntityRottenTomato;
+import com.fiskmods.heroes.common.item.ModItems;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.util.SHReflection;
@@ -71,7 +83,8 @@ public class ClientProxy extends CommonProxy {
       // fiel: SHAchievements.ALL_SUITS/ALL_ARROWS com formatos de estatística — lote advancements (Fase 7)
       // fiel: ArrowRendererManager.register()/EquipmentRenderer.register() — lotes render
       SHResourceHandler.register();
-      // fiel: HeroTextureMap.register()/IconTextureMap.register() — lote texture
+      HeroTextureMap.register();
+      IconTextureMap.register();
       // fiel: SHVillagers.registerClient() — lote villager
       // fiel: registerEntityRenderers()/registerItemRenderers()/registerTileRenderers() — lotes render (Fase 4 resto)
       // fiel: Engine.init(MCGameboiiSystem, MCDisplayScreen) + reloadResources + triggers Batfish — lote gameboii
@@ -82,6 +95,16 @@ public class ClientProxy extends CommonProxy {
    public void postInit() {
       super.postInit();
       HeroPackEngine.INSTANCE.init(true, null);
+   }
+
+   // fiel: registerEntityRenderers() — no 1.21.1 via EntityRenderersEvent.RegisterRenderers;
+   // os demais renderers do original entram com os lotes model/item/tile/hero
+   public void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+      event.registerEntityRenderer(EntityIronMan.class, RenderIronMan::new);
+      event.registerEntityRenderer(EntityShadowDome.class, RenderInvisible::new);
+      event.registerEntityRenderer(EntityEarthquake.class, RenderInvisible::new);
+      event.registerEntityRenderer(EntityTentacle.class, RenderInvisible::new);
+      event.registerEntityRenderer(EntityRottenTomato.class, ctx -> new ThrownItemRenderer<>(ctx, ModItems.rottenTomato, false));
    }
 
    @Override

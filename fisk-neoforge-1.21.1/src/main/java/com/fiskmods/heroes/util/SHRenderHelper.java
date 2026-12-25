@@ -113,4 +113,12 @@ public class SHRenderHelper {
    public static double interpolate(double prev, double current) {
       return current + (prev - current) * com.fiskmods.heroes.FiskHeroes.proxy.getRenderTickPartial();
    }
+   // fiel: decompoe hex ARGB em [r, g, b] (usado por TextureHelper.hueShiftTexture)
+   public static int[] hexToRGBI(int hex) {
+      int r = (hex & 0xFF0000) >> 16;
+      int g = (hex & 0xFF00) >> 8;
+      int b = hex & 0xFF;
+      return new int[]{r, g, b};
+   }
+
 }
