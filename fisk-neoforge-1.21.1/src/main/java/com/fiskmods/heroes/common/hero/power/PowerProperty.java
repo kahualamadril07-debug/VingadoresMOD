@@ -130,7 +130,7 @@ public class PowerProperty<T> {
    }
 
    public Class<T> getType() {
-      return this.token.getRawType();
+      return (Class<T>)this.token.getRawType();
    }
 
    public T getOr(ModifierEntry e, T defValue) {

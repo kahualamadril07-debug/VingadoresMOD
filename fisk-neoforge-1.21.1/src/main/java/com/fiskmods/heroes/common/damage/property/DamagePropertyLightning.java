@@ -32,7 +32,7 @@ public class DamagePropertyLightning extends DamageProperty<Float> {
             entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 10));
          }
 
-         target.thunderHit(lightning);
+         if (target.level() instanceof net.minecraft.server.level.ServerLevel sl) { target.thunderHit(sl, lightning); } // fiel: thunderHit
 
          if (!target.isAlive()) {
             return 0.0F;

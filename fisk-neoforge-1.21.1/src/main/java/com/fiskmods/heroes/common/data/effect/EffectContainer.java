@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.common.data.effect;
 
+import net.minecraft.world.entity.LivingEntity;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.ListTag;
@@ -26,5 +28,9 @@ public class EffectContainer {
    public static ListTag writeListToNBT(List<EffectContainer> list) {
       // fiel: escrita NBT da lista de efeitos (fase 3 — lote efeitos)
       return new ListTag();
+   }
+
+   // fiel: aplica o efeito na entidade (logica completa na fase 3 lote efeitos)
+   public void apply(LivingEntity entity) {
    }
 }

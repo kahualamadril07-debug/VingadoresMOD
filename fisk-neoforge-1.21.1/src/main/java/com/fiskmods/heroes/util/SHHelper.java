@@ -54,4 +54,9 @@ public class SHHelper {
    public static void incr(DataVar<Float> data, Entity entity, float ticks, boolean condition) {
       incr(data, entity, ticks, ticks, condition, !condition);
    }
+
+   // fiel: incendeia a entidade por N ticks (logica original)
+   public static void ignite(net.minecraft.world.entity.Entity entity, int ticks) {
+      entity.igniteForSeconds(ticks / 20.0F);
+   }
 }

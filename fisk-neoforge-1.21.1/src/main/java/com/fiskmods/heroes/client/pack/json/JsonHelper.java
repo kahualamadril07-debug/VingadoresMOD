@@ -7,6 +7,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 
 /**
@@ -26,7 +27,6 @@ public class JsonHelper {
                return in.nextBoolean() ? 1 : 0;
             case NULL:
                in.nextNull();
-            default:
                return defValue;
             default:
                in.skipValue();
@@ -44,7 +44,6 @@ public class JsonHelper {
                return (float)in.nextDouble();
             case NULL:
                in.nextNull();
-            default:
                return defValue;
             default:
                in.skipValue();
@@ -62,7 +61,6 @@ public class JsonHelper {
                return in.nextBoolean();
             case NULL:
                in.nextNull();
-            default:
                return defValue;
             default:
                in.skipValue();
@@ -80,7 +78,6 @@ public class JsonHelper {
                return in.nextString();
             case NULL:
                in.nextNull();
-            default:
                return defValue;
             default:
                in.skipValue();
@@ -127,25 +124,34 @@ public class JsonHelper {
    }
 
    // fiel: leitura de conjunto de enums ("[a, b]") — usado por Climbing
-   public static <E extends Enum<E>> java.util.EnumSet<E> readEnumSet(JsonReader in, java.util.function.Function<String, E> valueOf) throws IOException {
-      java.util.EnumSet<E> set = null;
+   public static <E extends Enum<E>> EnumSet<E> readEnumSet(JsonReader in, java.util.function.Function<String, E> valueOf) throws IOException {
+      EnumSet<E> set = null;
       if (in.peek() == JsonToken.BEGIN_ARRAY) {
-         set = java.util.EnumSet.noneOf((Class<E>)Enum.class);
          in.beginArray();
          while (in.hasNext()) {
-            set.add(valueOf.apply(in.nextString()));
+            if (set == null) {
+               E first = valueOf.apply(in.nextString());
+               if (first != null) {
+                  set = EnumSet.of(first);
+               }
+            } else {
+               set.add(valueOf.apply(in.nextString()));
+            }
          }
          in.endArray();
       } else if (in.peek() == JsonToken.STRING) {
-         set = java.util.EnumSet.of(valueOf.apply(in.nextString()));
+         E v = valueOf.apply(in.nextString());
+         if (v != null) {
+            set = EnumSet.of(v);
+         }
       }
       return set;
    }
 
    // fiel: leitura de array de floats com conversor — usado por Leaping/Tentacles/AugmentSet
-   public static float[] readArray(JsonReader in, float[] defValue, java.util.function.Function<Double, Float> converter) throws IOException {
+   public static float[] readArray(JsonReader in, float[] defValue, java.util.function.Function<Double, Double> converter) throws IOException {
       if (in.peek() == JsonToken.BEGIN_ARRAY) {
-         java.util.List<Float> list = new java.util.ArrayList<>();
+         List<Double> list = new ArrayList<>();
          in.beginArray();
          while (in.hasNext()) {
             list.add(converter.apply(in.nextDouble()));
@@ -153,7 +159,7 @@ public class JsonHelper {
          in.endArray();
          float[] out = new float[list.size()];
          for (int i = 0; i < out.length; i++) {
-            out[i] = list.get(i);
+            out[i] = list.get(i).floatValue();
          }
          return out;
       }
@@ -163,7 +169,7 @@ public class JsonHelper {
    // fiel: leitura de array generico com conversor
    public static <T> T[] readArray(JsonReader in, T[] defValue, java.util.function.Function<Double, T> converter) throws IOException {
       if (in.peek() == JsonToken.BEGIN_ARRAY) {
-         java.util.List<T> list = new java.util.ArrayList<>();
+         List<T> list = new ArrayList<>();
          in.beginArray();
          while (in.hasNext()) {
             list.add(converter.apply(in.nextDouble()));

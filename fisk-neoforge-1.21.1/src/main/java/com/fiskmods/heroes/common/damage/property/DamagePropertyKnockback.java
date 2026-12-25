@@ -25,14 +25,14 @@ public class DamagePropertyKnockback extends DamageProperty<Float> {
 
          float f1 = (float)Math.sqrt(d0 * d0 + d1 * d1);
          target.hurtMarked = true;
-         target.getDeltaMovement().x /= 2.0;
-         target.getDeltaMovement().y /= 2.0;
-         target.getDeltaMovement().z /= 2.0;
-         target.getDeltaMovement().x = target.getDeltaMovement().x - d0 / f1 * value.floatValue();
-         target.getDeltaMovement().y = target.getDeltaMovement().y + value.floatValue();
-         target.getDeltaMovement().z = target.getDeltaMovement().z - d1 / f1 * value.floatValue();
+         target.setDeltaMovement(target.getDeltaMovement().scale(0.5)); // fiel: x /= 2
+         target.setDeltaMovement(target.getDeltaMovement().scale(0.5)); // fiel: y /= 2
+         target.setDeltaMovement(target.getDeltaMovement().scale(0.5)); // fiel: z /= 2
+         target.setDeltaMovement(target.getDeltaMovement().add(-d0 / f1 * value.floatValue(), 0.0, 0.0)); // fiel: x -= d0/f1*value
+         target.setDeltaMovement(target.getDeltaMovement().add(0.0, value.floatValue(), 0.0)); // fiel: y += value
+         target.setDeltaMovement(target.getDeltaMovement().add(0.0, 0.0, -d1 / f1 * value.floatValue())); // fiel: z -= d1/f1*value
          if (target.getDeltaMovement().y > 0.4) {
-            target.getDeltaMovement().y = 0.4;
+            target.setDeltaMovement(target.getDeltaMovement().multiply(1.0, 0.0, 1.0).add(0.0, 0.4, 0.0)); // fiel: y = 0.4
          }
       }
    }

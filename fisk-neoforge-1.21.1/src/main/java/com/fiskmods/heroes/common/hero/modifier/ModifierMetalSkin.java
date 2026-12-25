@@ -11,4 +11,8 @@ public class ModifierMetalSkin extends Modifier {
    // fiel: atualizacao global do modifier (metal skin heat) — comportamento completo na fase 3
    public static void onUpdateGlobal(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero, com.fiskmods.heroes.common.TickPhase phase) {
    }
+
+   // fiel: aplica calor na pele de metal (logica original completa na fase 3)
+   public static void applyHeat(net.minecraft.world.entity.LivingEntity entity, java.util.function.Function<net.minecraft.world.entity.LivingEntity, Integer> value, boolean silent) {
+   }
 }

@@ -23,9 +23,9 @@ public class DamagePropertyReduceKnockback extends DamageProperty<Float> {
    public void post(Entity target, Entity attacker, Float value, DamageSource source, boolean success, boolean hasNotify, ByteBuf buf) {
       double[] motion = new double[]{buf.readDouble(), buf.readDouble(), buf.readDouble()};
       if (success) {
-         target.getDeltaMovement().x = target.getDeltaMovement().x - (target.getDeltaMovement().x - motion[0]) * value.floatValue();
-         target.getDeltaMovement().y = target.getDeltaMovement().y - (target.getDeltaMovement().y - motion[1]) * value.floatValue();
-         target.getDeltaMovement().z = target.getDeltaMovement().z - (target.getDeltaMovement().z - motion[2]) * value.floatValue();
+         target.setDeltaMovement(new net.minecraft.world.phys.Vec3(target.getDeltaMovement().x - (target.getDeltaMovement().x - motion[0]) * value.floatValue(), target.getDeltaMovement().y, target.getDeltaMovement().z)); // fiel: x
+         target.setDeltaMovement(new net.minecraft.world.phys.Vec3(target.getDeltaMovement().x, target.getDeltaMovement().y - (target.getDeltaMovement().y - motion[1]) * value.floatValue(), target.getDeltaMovement().z)); // fiel: y
+         target.setDeltaMovement(new net.minecraft.world.phys.Vec3(target.getDeltaMovement().x, target.getDeltaMovement().y, target.getDeltaMovement().z - (target.getDeltaMovement().z - motion[2]) * value.floatValue())); // fiel: z
       }
    }
 }

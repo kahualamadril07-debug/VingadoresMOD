@@ -77,7 +77,7 @@ public class DamageProperty<T> implements Comparable<DamageProperty<?>> {
    }
 
    public Class<T> getType() {
-      return this.token.getRawType();
+      return (Class<T>)this.token.getRawType();
    }
 
    @Override
