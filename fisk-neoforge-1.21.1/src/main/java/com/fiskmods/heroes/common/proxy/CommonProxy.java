@@ -57,11 +57,11 @@ public abstract class CommonProxy {
       SaveHelper.registerAdapter(com.fiskmods.heroes.common.data.type.WallCrawling.class, new com.fiskmods.heroes.common.data.type.WallCrawling.Adapter());
       SaveHelper.registerAdapter(
          com.fiskmods.heroes.common.DimensionalCoords.class,
-         SaveHelper.ISaveAdapter.create(SaveHelper.ISaveAdapterFunctions.asCompound(com.fiskmods.heroes.common.DimensionalCoords::new), com.fiskmods.heroes.common.DimensionalCoords::new)
+         SaveHelper.ISaveAdapter.<com.fiskmods.heroes.common.DimensionalCoords>create(SaveHelper.ISaveAdapterFunctions.asCompound(com.fiskmods.heroes.common.DimensionalCoords::new), com.fiskmods.heroes.common.DimensionalCoords::new)
       );
       SaveHelper.registerAdapter(
          com.fiskmods.heroes.common.hero.Hero.class,
-         SaveHelper.ISaveAdapter.create(
+         SaveHelper.ISaveAdapter.<com.fiskmods.heroes.common.hero.Hero>create(
             SaveHelper.ISaveAdapterFunctions.asString(com.fiskmods.heroes.common.hero.Hero::getHeroFromName),
             SaveHelper.ISaveAdapterFunctions.byteString(com.fiskmods.heroes.common.hero.Hero::getHeroFromName)
          )
