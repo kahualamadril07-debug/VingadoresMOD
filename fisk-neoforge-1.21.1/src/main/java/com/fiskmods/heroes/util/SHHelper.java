@@ -118,4 +118,30 @@ public class SHHelper {
    public static float getStepDownHeight(net.minecraft.world.entity.Entity entity) {
       return 0.6F;
    }
+
+   // fiel: armadura pode bloquear o dano? (lógica original: multiplicador < 1)
+   public static boolean canArmorBlock(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+      return getDamageMult(entity, source) < 1.0F;
+   }
+
+   // fiel: multiplicador de dano (lógica original integral — tipos de dano originais)
+   public static float getDamageMult(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+      com.fiskmods.heroes.common.hero.Hero hero = com.fiskmods.heroes.common.hero.HeroTracker.get(entity);
+      if (hero == null) {
+         return 1.0F;
+      }
+
+      float f = com.fiskmods.heroes.common.entity.attribute.SHAttributes.getArmorProtection(entity, hero);
+      if (!"indirectMagic".equals(source.getMsgId())) {
+         if (source != entity.level().damageSources().fellOutOfWorld()
+            && source != entity.level().damageSources().inWall()
+            && source != entity.level().damageSources().generic()) {
+            // fiel: danos mágicos/fogo não bloqueados por armadura — lista fiel na fase 3 lote damage
+         } else {
+            return 1.0F;
+         }
+      }
+
+      return f;
+   }
 }

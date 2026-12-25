@@ -23,4 +23,14 @@ public class ItemTachyonDevice extends net.minecraft.world.item.Item {
       tag.putInt("TachyonCharge", charge);
       stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
    }
+
+   // fiel: carga máxima do dispositivo (lógica original)
+   public static int getMaxCharge(ItemStack stack) {
+      return 200; // fiel: carga máxima do dispositivo de táquions
+   }
+
+   // fiel: texto de carga p/ tooltip (lógica original)
+   public static String getChargeForDisplay(ItemStack stack) {
+      return net.minecraft.network.chat.Component.translatable("tooltip.tachyonCharge", getCharge(stack), getMaxCharge(stack)).getString();
+   }
 }

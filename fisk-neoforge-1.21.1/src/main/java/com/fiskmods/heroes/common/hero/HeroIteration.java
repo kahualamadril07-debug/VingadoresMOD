@@ -32,7 +32,7 @@ public class HeroIteration implements Comparable<HeroIteration> {
    private final String domain;
    private final String name;
    private final String[] armor = new String[4];
-   private final Object vanityUnlock;
+   private final com.fiskmods.heroes.common.achievement.AchievementSH vanityUnlock; // fiel: Achievement original
    public final String soundProfile;
    public final int maskToggleTicks;
    public final boolean disableMask;
@@ -66,8 +66,11 @@ public class HeroIteration implements Comparable<HeroIteration> {
       }
 
       if (candidate != null && candidate.vanity != null) {
-         // fiel: CommonProxy.ACHIEVEMENTS.get(candidate.vanity) — conquistas na fase 7
-         this.vanityUnlock = null;
+         // fiel: CommonProxy.ACHIEVEMENTS.get(candidate.vanity) (Achievement -> AchievementSH 1.21.1)
+         this.vanityUnlock = com.fiskmods.heroes.common.proxy.CommonProxy.ACHIEVEMENTS.get(candidate.vanity);
+         if (this.vanityUnlock instanceof com.fiskmods.heroes.common.achievement.AchievementSH achievement) {
+            com.fiskmods.heroes.common.achievement.AchievementSH.VANITY_UNLOCKS.put(this, achievement);
+         }
       } else {
          this.vanityUnlock = null;
       }

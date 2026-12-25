@@ -14,4 +14,21 @@ public class HeroRenderer {
    public <T> T getAnyProp(Class<T> clazz) {
       return null; // fiel: qualquer propriedade (fase 4)
    }
+
+   // fiel: modelo/estado usados por ItemHeroArmor.getArmorModel (render de cliente — fase 4)
+   public Object model;
+   public int armorSlot;
+   public Object renderer;
+
+   public net.minecraft.resources.ResourceLocation getTexture(net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.Entity entity, int slot) {
+      return null; // fiel: textura do traje (fase 4)
+   }
+
+   public String[] getItemIcons() {
+      return new String[4]; // fiel: ícones do item (fase 4)
+   }
+
+   public void setupRenderLayers(Object model, int slot) {
+      // fiel: camadas do modelo (fase 4)
+   }
 }

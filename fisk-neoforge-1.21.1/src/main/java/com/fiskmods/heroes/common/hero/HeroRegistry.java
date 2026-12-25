@@ -267,4 +267,10 @@ public class HeroRegistry implements Iterable<Hero>, IRestorableRegistry {
          return this.getHeroById(id) != null;
       }
    }
+
+   // fiel: registro em runtime não é permitido (func_82595_a original — log de erro fiel)
+   @Deprecated
+   public void registerRuntime(Object key, Object value) {
+      com.fiskmods.heroes.pack.HeroPackEngine.LOGGER.error("Runtime Hero registration not allowed: ignoring key {}, use a {} instead", key, HeroSupplier.class);
+   }
 }

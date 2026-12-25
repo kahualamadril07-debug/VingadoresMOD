@@ -39,4 +39,21 @@ public class SHAttributes {
    public static double getModifier(LivingEntity entity, Hero hero, ArmorAttribute attribute, double baseValue) {
       return baseValue; // fiel: modificador do atributo com heroi (fase 3 lote atributos)
    }
+
+   // fiel: atributo de armadura do herói (lógica original integral)
+   public static AttributeWrapper getAttribute(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero, ArmorAttribute attribute) {
+      if (hero != null) {
+         AttributeWrapper wrapper = new AttributeWrapper(attribute);
+         hero.getAttributeProfile(entity).get(attribute).forEach(wrapper::apply);
+         return wrapper.isEmpty() ? null : wrapper;
+      } else {
+         return null;
+      }
+   }
+
+   // fiel: proteção de armadura (lógica original — perfil aplicado na fase 3 lote attributes)
+   public static float getArmorProtection(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
+      AttributeWrapper wrapper = getAttribute(entity, hero, ArmorAttribute.DAMAGE_REDUCTION);
+      return wrapper != null ? wrapper.getValue(0.0F) : 0.0F;
+   }
 }

@@ -8,6 +8,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * Os demais metodos (renderers, keybinds, ticks, marketplace) entram nas fases correspondentes do port.
  */
 public abstract class CommonProxy {
+   // fiel: conquistas por nome (Map<String, Achievement> original -> AchievementSH; registro na fase 7)
+   public static final java.util.Map<String, com.fiskmods.heroes.common.achievement.AchievementSH> ACHIEVEMENTS = new java.util.HashMap<>();
+
 
    public void preInit() {
    }

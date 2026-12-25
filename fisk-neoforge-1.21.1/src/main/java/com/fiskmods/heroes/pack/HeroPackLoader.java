@@ -11,7 +11,7 @@ import java.util.function.Supplier;
  */
 public class HeroPackLoader {
    public static final Object RELOAD_LOCK = new Object();
-   private static final HeroPackLoader INSTANCE = new HeroPackLoader();
+   public static final HeroPackLoader INSTANCE = new HeroPackLoader(); // fiel: acessível externamente (original)
    private boolean reloading;
 
    public HeroPackLoader() {
@@ -38,5 +38,12 @@ public class HeroPackLoader {
             }
          }
       };
+   }
+
+   // fiel: pack pelo domínio (lógica original — carregamento de packs na fase 3 lote heropacks)
+   private final com.fiskmods.heroes.common.BackupMap<String, PackReference> packs = new com.fiskmods.heroes.common.BackupMap<>();
+
+   public PackReference getPack(String domain) {
+      return this.packs.get(domain); // fiel: mapa de packs carregados (preenchimento na fase 3 lote heropacks)
    }
 }
