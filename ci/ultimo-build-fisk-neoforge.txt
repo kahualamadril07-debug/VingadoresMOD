@@ -19,76 +19,164 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.49s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.65s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.66s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.19s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.08s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.98s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.41s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.70s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.95s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.07s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.09s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.16s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.67s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.32s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.98s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.38s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.65s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.06s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.41s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.32s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.70s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.35s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.41s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.47s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.22s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.66s
-Total runtime: 36.32s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.62s
+Total runtime: 27.15s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:28: error: illegal escape character
-   private static final Pattern PATTERN_ANY_DOMAIN = Pattern.compile("^assets\/(.+?)(?:|\/.+)$");
-                                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:28: error: illegal escape character
-   private static final Pattern PATTERN_ANY_DOMAIN = Pattern.compile("^assets\/(.+?)(?:|\/.+)$");
-                                                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:28: error: illegal escape character
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
-                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:28: error: illegal escape character
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
-                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:28: error: illegal escape character
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
-                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:28: error: illegal escape character
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
-                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:28: error: illegal escape character
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
-                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSVarInterpreter.java:36: error: 'else' without 'if'
-      } else {
-        ^
-8 errors
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackLoader.java:31: error: package net.minecraftforge.fml.loading does not exist
+import net.minecraftforge.fml.loading.FMLEnvironment;
+                                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/PackSounds.java:27: error: incompatible types: Object cannot be converted to Entry<?,?>
+         for (Entry<?, ?> e : ((Map)obj).entrySet()) {
+                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:26: error: HeroPack is not abstract and does not override abstract method getFTConfigs() in IHeroPack
+public class HeroPack extends HeroPackInfo implements IHeroPack {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:111: error: getFTConfigs() in HeroPack cannot implement getFTConfigs() in IHeroPack
+   public Map<ResourceLocation, FiskTagConfig> getFTConfigs() {
+                                               ^
+  return type Map<ResourceLocation,FiskTagConfig> is not compatible with Map<ResourceLocation,Object>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:106: error: getFTWeapons() in HeroPack cannot implement getFTWeapons() in IHeroPack
+   public Map<ResourceLocation, FiskTagWeapon> getFTWeapons() {
+                                               ^
+  return type Map<ResourceLocation,FiskTagWeapon> is not compatible with Map<ResourceLocation,Object>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:105: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPack.java:110: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:56: error: cannot infer type arguments for HeroPackObjectLoader<>
+      LOADERS[7] = new HeroPackObjectLoader<>(
+                   ^
+  reason: inference variable T has incompatible equality constraints Object,FiskTagWeapon
+  where T is a type-variable:
+    T extends Object declared in class HeroPackObjectLoader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:59: error: cannot infer type arguments for HeroPackObjectLoader<>
+      LOADERS[8] = new HeroPackObjectLoader<>(
+                   ^
+  reason: inference variable T has incompatible equality constraints Object,FiskTagConfig
+  where T is a type-variable:
+    T extends Object declared in class HeroPackObjectLoader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackLoader.java:160: error: package FMLEnvironment does not exist
+                  if (sensitive || FMLEnvironment.dist.isDedicatedServer() && e instanceof HeroPackLicenseException) {
+                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackLoader.java:226: error: package FMLEnvironment does not exist
+               } else if (installation.license != null && !installation.license.agreed && !FMLEnvironment.dist.isClient()) {
+                                                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:174: error: incompatible types: Object cannot be converted to JSItem
+      this.primaryEquipment.add(new WeaponList.Candidate(FiskServerUtils.getStackFrom(key), included, t -> pred.apply(JSItem.wrap(t, null))));
+                                                                                                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:352: error: incompatible types: Entry<ModifierTarget,Map<SoundTrigger,Set<String>>> cannot be converted to Entry<ModifierTarget,Map<Object,Set<String>>>
+            for (Entry<SoundOverrides.ModifierTarget, Map<Object, Set<String>>> e1 : e.getValue().powers.entrySet()) {
+                                                                                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:433: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            && HeroPackLoader.loaded().get(() -> JSHero.this.hasProperty.apply(JSEntityLiving.wrap(entity), property.name())).orElse(false);
+                                                                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:433: error: bad operand types for binary operator '&&'
+            && HeroPackLoader.loaded().get(() -> JSHero.this.hasProperty.apply(JSEntityLiving.wrap(entity), property.name())).orElse(false);
+            ^
+  first type:  boolean
+  second type: Object
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:439: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            && HeroPackLoader.loaded().get(() -> JSHero.this.hasPermission.apply(JSEntityLiving.wrap(entity), permission)).orElse(false);
+                                                                                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:439: error: bad operand types for binary operator '&&'
+            && HeroPackLoader.loaded().get(() -> JSHero.this.hasPermission.apply(JSEntityLiving.wrap(entity), permission)).orElse(false);
+            ^
+  first type:  boolean
+  second type: Object
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:445: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            || HeroPackLoader.loaded().get(() -> JSHero.this.isModifierEnabled.apply(JSEntityLiving.wrap(entity), JSModifier.wrap(modifier))).orElse(false);
+                                                                                                        ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:445: error: bad operand types for binary operator '||'
+            || HeroPackLoader.loaded().get(() -> JSHero.this.isModifierEnabled.apply(JSEntityLiving.wrap(entity), JSModifier.wrap(modifier))).orElse(false);
+            ^
+  first type:  boolean
+  second type: Object
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:451: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            || HeroPackLoader.loaded().get(() -> JSHero.this.isKeyBindEnabled.apply(JSEntityLiving.wrap(entity), keyBind)).orElse(false);
+                                                                                                       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:451: error: bad operand types for binary operator '||'
+            || HeroPackLoader.loaded().get(() -> JSHero.this.isKeyBindEnabled.apply(JSEntityLiving.wrap(entity), keyBind)).orElse(false);
+            ^
+  first type:  boolean
+  second type: Object
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:457: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            JSHero.this.onToggleMask.apply(JSEntityLiving.wrap(entity), state);
+                                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:465: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            : HeroPackLoader.loaded().get(() -> (T)JSHero.this.ruleValueModifier.apply(JSEntityLiving.wrap(entity), JSRule.wrap(rule, value))).orElse(value);
+                                                                                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:472: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            : HeroPackLoader.loaded().get(() -> JSHero.this.defaultScale.apply(JSEntityLiving.wrap(entity)).floatValue()).orElse(1.0F);
+                                                                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:472: error: incompatible types: bad type in conditional expression
+            : HeroPackLoader.loaded().get(() -> JSHero.this.defaultScale.apply(JSEntityLiving.wrap(entity)).floatValue()).orElse(1.0F);
+                                                                                                                                ^
+    Object cannot be converted to float
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:478: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+            ? HeroPackLoader.loaded().get(() -> JSHero.this.functions.get(key).apply(JSEntityLiving.wrap(entity))).orElse(null)
+                                                                                                        ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:493: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+               int i = JSHero.this.tierOverride.apply(JSEntityLiving.wrap(entity));
+                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:498: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+               profile = JSHero.this.attributes.getOrDefault(JSHero.this.attributeProfile.apply(JSEntityLiving.wrap(entity)), profile);
+                                                                                                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/JSHero.java:512: error: incompatible types: JSEntityLiving cannot be converted to JSEntity
+                     ? JSHero.this.damageProfiles.get(JSHero.this.damageProfile.apply(JSEntityLiving.wrap(entity)))
+                                                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/accessor/JSPackLoader.java:33: error: package net.minecraftforge.fml.loading.FMLEnvironment does not exist
+      return net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() ? "CLIENT" : "SERVER";
+                                                          ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+30 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798203916541.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798204112938.json
 
 FAILURE: Build failed with an exception.
 
@@ -100,5 +188,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 13s
+BUILD FAILED in 1m 3s
 2 actionable tasks: 2 executed
