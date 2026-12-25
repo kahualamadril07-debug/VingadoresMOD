@@ -2,7 +2,6 @@ package com.fiskmods.heroes.common.spell;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -35,20 +34,20 @@ public class KeySequence {
    }
 
    public enum Key {
-      W(() -> Minecraft.getInstance().options.keyUp),
-      A(() -> Minecraft.getInstance().options.keyLeft),
-      S(() -> Minecraft.getInstance().options.keyDown),
-      D(() -> Minecraft.getInstance().options.keyRight);
+      W,
+      A,
+      S,
+      D;
 
-      private final Supplier<KeyMapping> key;
-
-      Key(Supplier<KeyMapping> s) {
-         this.key = s;
-      }
-
+      // somente cliente: resolvido sob demanda (sem referencias de cliente no clinit do enum)
       @OnlyIn(Dist.CLIENT)
       public KeyMapping get() {
-         return this.key.get();
+         return switch (this) {
+            case W -> Minecraft.getInstance().options.keyUp;
+            case A -> Minecraft.getInstance().options.keyLeft;
+            case S -> Minecraft.getInstance().options.keyDown;
+            case D -> Minecraft.getInstance().options.keyRight;
+         };
       }
 
       private static KeySequence.Key parse(int c) {
