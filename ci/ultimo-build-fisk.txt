@@ -3,50 +3,20 @@ Daemon will be stopped at the end of the build
 > Task :clean
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:14: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/behavior/ProjectileBehavior.java:7: error: cannot find symbol
+import net.minecraft.world.entity.boss.EntityDragonPart;
                                       ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:83: error: cannot find symbol
-   protected ChunkSource createChunkProvider() {
-             ^
-  symbol:   class ChunkSource
-  location: class FabricatorDummyWorld
+  symbol:   class EntityDragonPart
+  location: package net.minecraft.world.entity.boss
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:94: error: cannot find symbol
 import com.fiskmods.heroes.common.compat.player.EntityItemPickupEvent;
                                                ^
   symbol:   class EntityItemPickupEvent
   location: package com.fiskmods.heroes.common.compat.player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:96: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.player.PlayerEvent.BreakSpeed;
-                                                           ^
-  symbol:   class BreakSpeed
-  location: class PlayerEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:97: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.player.PlayerEvent.Clone;
-                                                           ^
-  symbol:   class Clone
-  location: class PlayerEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:98: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
-                                                           ^
-  symbol:   class StartTracking
-  location: class PlayerEvent
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:115: error: cannot find symbol
    public void onEntityConstruct(EntityConstructing event) {
                                  ^
   symbol:   class EntityConstructing
-  location: class CommonEventHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:127: error: cannot find symbol
-   public void onClonePlayer(Clone event) {
-                             ^
-  symbol:   class Clone
-  location: class CommonEventHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:134: error: cannot find symbol
-   public void onStartTracking(StartTracking event) {
-                               ^
-  symbol:   class StartTracking
   location: class CommonEventHandler
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:229: error: package net.minecraftforge.event.world.ChunkEvent does not exist
    public void onChunkLoad(net.minecraftforge.event.world.ChunkEvent.Load event) {
@@ -54,25 +24,11 @@ import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:251: error: package net.minecraftforge.event.world.WorldEvent does not exist
    public void onWorldLoad(net.minecraftforge.event.world.WorldEvent.Load event) {
                                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:277: error: cannot find symbol
-   public void onPlayerBreakSpeed(BreakSpeed event) {
-                                  ^
-  symbol:   class BreakSpeed
-  location: class CommonEventHandler
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:557: error: cannot find symbol
    public void onEntityItemPickup(EntityItemPickupEvent event) {
                                   ^
   symbol:   class EntityItemPickupEvent
   location: class CommonEventHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/EntityRemovedEvent.java:5: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.EntityEvent;
-                                        ^
-  symbol:   class EntityEvent
-  location: package com.fiskmods.heroes.common.compat
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/EntityRemovedEvent.java:7: error: cannot find symbol
-public class EntityRemovedEvent extends EntityEvent {
-                                        ^
-  symbol: class EntityEvent
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:64: error: cannot find symbol
 import com.fiskmods.heroes.common.compat.player.ItemTooltipEvent;
                                                ^
@@ -219,16 +175,6 @@ public class ItemSwordSH extends ItemSword {
 public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
                                      ^
   symbol: class ItemBow
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/data/var/DataEventHandler.java:19: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
-                                                           ^
-  symbol:   class StartTracking
-  location: class PlayerEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/data/var/DataEventHandler.java:30: error: cannot find symbol
-   public void onStartTracking(StartTracking event) {
-                               ^
-  symbol:   class StartTracking
-  location: class DataEventHandler
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/BiomeGenQuantumRealm.java:9: error: cannot inherit from final Biome
 public class BiomeGenQuantumRealm extends Biome {
                                           ^
@@ -253,18 +199,12 @@ public class BiomeDecoratorEmpty extends BiomeDecorator {
 public class TeleporterQR extends Teleporter {
                                   ^
   symbol: class Teleporter
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:19: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:29: error: import requires canonical name for EventType
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Populate.EventType;
                                                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: interface expected here
 public class ChunkProviderQR implements ChunkSource {
                                         ^
-  symbol: class ChunkSource
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:154: error: cannot find symbol
    public Chunk provideChunk(int chunkX, int chunkZ) {
           ^
@@ -275,20 +215,9 @@ public class ChunkProviderQR implements ChunkSource {
           ^
   symbol:   class Chunk
   location: class ChunkProviderQR
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:273: error: cannot find symbol
-   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
-                        ^
-  symbol:   class ChunkSource
-  location: class ChunkProviderQR
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:21: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:34: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:34: error: interface expected here
 public class ChunkProviderMoon implements ChunkSource {
                                           ^
-  symbol: class ChunkSource
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:45: error: cannot find symbol
    private MapGenBase caveGenerator = new MapGenMoonCrater();
            ^
@@ -309,11 +238,6 @@ public class ChunkProviderMoon implements ChunkSource {
           ^
   symbol:   class Chunk
   location: class ChunkProviderMoon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:283: error: cannot find symbol
-   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
-                        ^
-  symbol:   class ChunkSource
-  location: class ChunkProviderMoon
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:18: error: cannot find symbol
    public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
                                                            ^
@@ -333,39 +257,14 @@ public class ChunkProviderMoon implements ChunkSource {
 public class TeleporterMoon extends Teleporter {
                                     ^
   symbol: class Teleporter
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:12: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
 public class WorldProviderQR extends WorldProvider {
                                      ^
   symbol: class WorldProvider
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:24: error: cannot find symbol
-   public ChunkSource createChunkGenerator() {
-          ^
-  symbol:   class ChunkSource
-  location: class WorldProviderQR
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/feature/WorldGenTutridium.java:11: error: cannot find symbol
 public class WorldGenTutridium extends WorldGenMinable {
                                        ^
   symbol: class WorldGenMinable
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:9: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:22: error: cannot find symbol
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                            ^
-  symbol:   class ChunkSource
-  location: class SHStructures
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:22: error: cannot find symbol
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                                                        ^
-  symbol:   class ChunkSource
-  location: class SHStructures
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/MapGenMoonRavine.java:12: error: cannot find symbol
 public class MapGenMoonRavine extends MapGenBase {
                                       ^
@@ -374,41 +273,16 @@ public class MapGenMoonRavine extends MapGenBase {
 public class MapGenMoonCrater extends MapGenBase {
                                       ^
   symbol: class MapGenBase
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:20: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:27: error: import requires canonical name for EventType
 import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;
                                                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:83: error: cannot find symbol
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                            ^
-  symbol:   class ChunkSource
-  location: class SHWorldGen
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:83: error: cannot find symbol
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                                                        ^
-  symbol:   class ChunkSource
-  location: class SHWorldGen
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:129: error: package net.minecraftforge.event.terraingen.DecorateBiomeEvent does not exist
    public void onDecorateBiomePost(net.minecraftforge.event.terraingen.DecorateBiomeEvent.Post event) {
                                                                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:15: error: cannot find symbol
-import net.minecraft.world.level.chunk.LevelChunkSource;
-                                      ^
-  symbol:   class LevelChunkSource
-  location: package net.minecraft.world.level.chunk
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:17: error: cannot find symbol
 public class WorldProviderMoon extends WorldProvider {
                                        ^
   symbol: class WorldProvider
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:30: error: cannot find symbol
-   public ChunkSource createChunkGenerator() {
-          ^
-  symbol:   class ChunkSource
-  location: class WorldProviderMoon
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:83: error: cannot find symbol
    public boolean canDoLightning(Chunk chunk) {
                                  ^
@@ -423,6 +297,16 @@ public class WorldProviderMoon extends WorldProvider {
 public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect implements IExtendedDamage<EntityDamageSourceIndirectSH> {
                                                   ^
   symbol: class EntityDamageSourceIndirect
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:8: error: cannot find symbol
+import net.minecraft.world.entity.boss.EntityDragonPart;
+                                      ^
+  symbol:   class EntityDragonPart
+  location: package net.minecraft.world.entity.boss
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/spell/SpellTargeted.java:6: error: cannot find symbol
+import net.minecraft.world.entity.boss.EntityDragonPart;
+                                      ^
+  symbol:   class EntityDragonPart
+  location: package net.minecraft.world.entity.boss
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/dispenser/BehaviorTrickArrowDispense.java:12: error: cannot find symbol
 public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
                                                    ^
@@ -547,6 +431,11 @@ import com.fiskmods.heroes.common.config.ConfigElement;
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/marketplace/GuiScreenMarketplace.java:70: error: method init() is already defined in class GuiScreenMarketplace
    public void init() {
                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SHResourceHandler.java:51: error: cannot find symbol
+import net.minecraft.client.resources.IResourceManagerReloadListener;
+                                     ^
+  symbol:   class IResourceManagerReloadListener
+  location: package net.minecraft.client.resources
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SHResourceHandler.java:56: error: cannot find symbol
 public enum SHResourceHandler implements IResourceManagerReloadListener {
                                          ^
@@ -13500,6 +13389,106 @@ public class FabricatorDummyWorld extends Level {
          public IChunkLoader getChunkLoader(WorldProvider provider) {
                                             ^
   symbol: class WorldProvider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
+         public IChunkLoader getChunkLoader(WorldProvider provider) {
+                ^
+  symbol: class IChunkLoader
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:60: error: cannot find symbol
+      }, "Dummy World", new WorldSettings(0L, GameType.SURVIVAL, true, false, WorldOptions.DEFAULT), null, null);
+                            ^
+  symbol:   class WorldSettings
+  location: class FabricatorDummyWorld
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:60: error: cannot find symbol
+      }, "Dummy World", new WorldSettings(0L, GameType.SURVIVAL, true, false, WorldOptions.DEFAULT), null, null);
+                                                                              ^
+  symbol:   variable WorldOptions
+  location: class FabricatorDummyWorld
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:76: error: cannot find symbol
+      return Blocks.air;
+                   ^
+  symbol:   variable air
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIIronManWander.java:16: error: cannot find symbol
+      return !Vars.SUIT_OPEN.get(this.ironMan) && super.shouldExecute();
+                                                       ^
+  symbol: method shouldExecute()
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIIronManWander.java:20: error: cannot find symbol
+      return !Vars.SUIT_OPEN.get(this.ironMan) && super.continueExecuting();
+                                                       ^
+  symbol: method continueExecuting()
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:50: error: EntityIronMan is not abstract and does not override abstract method getOwnerUUID() in OwnableEntity
+public class EntityIronMan
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:64: error: constructor PathfinderMob in class PathfinderMob cannot be applied to given types;
+      super(world);
+      ^
+  required: EntityType<? extends PathfinderMob>,Level
+  found:    Level
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:65: error: cannot find symbol
+      this.getNavigation().setAvoidsWater(true);
+                          ^
+  symbol:   method setAvoidsWater(boolean)
+  location: class PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:66: error: cannot find symbol
+      this.tasks.addGoal(1, new FloatGoal(this));
+          ^
+  symbol: variable tasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:67: error: cannot find symbol
+      this.tasks.addGoal(2, new EntityAIIronManAttack(this, 1.0, 30, 40, 30.0F));
+          ^
+  symbol: variable tasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:68: error: cannot find symbol
+      this.tasks.addGoal(3, new MeleeAttackGoal(this, 1.0, true));
+          ^
+  symbol: variable tasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:69: error: cannot find symbol
+      this.tasks.addGoal(4, new EntityAIFollowOwner2(this, 1.0, 8.0F, 2.0F));
+          ^
+  symbol: variable tasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:70: error: cannot find symbol
+      this.targetTasks.addGoal(1, new EntityAIOwnerHurtByTarget2(this));
+          ^
+  symbol: variable targetTasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:71: error: cannot find symbol
+      this.targetTasks.addGoal(2, new EntityAIOwnerHurtTarget2(this));
+          ^
+  symbol: variable targetTasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:72: error: constructor HurtByTargetGoal in class HurtByTargetGoal cannot be applied to given types;
+      this.targetTasks.addGoal(3, new HurtByTargetGoal(this, false));
+                                  ^
+  required: PathfinderMob,Class<?>[]
+  found:    EntityIronMan,boolean
+  reason: varargs mismatch; boolean cannot be converted to Class<?>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:72: error: cannot find symbol
+      this.targetTasks.addGoal(3, new HurtByTargetGoal(this, false));
+          ^
+  symbol: variable targetTasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:73: error: no suitable constructor found for NearestAttackableTargetGoal(EntityIronMan,Class<Enemy>,int,boolean)
+      this.targetTasks.addGoal(4, new NearestAttackableTargetGoal(this, Enemy.class, 0, true));
+                                  ^
+    constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,Predicate) is not applicable
+      (argument mismatch; int cannot be converted to boolean)
+    constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,boolean) is not applicable
+      (argument mismatch; int cannot be converted to boolean)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:73: error: cannot find symbol
+      this.targetTasks.addGoal(4, new NearestAttackableTargetGoal(this, Enemy.class, 0, true));
+          ^
+  symbol: variable targetTasks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:77: error: cannot find symbol
+      super.applyEntityAttributes();
+           ^
+  symbol: method applyEntityAttributes()
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:78: error: cannot find symbol
+      this.getAttributes().registerAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0);
+                          ^
+  symbol:   method registerAttribute(Attribute)
+  location: class AttributeMap
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:79: error: cannot find symbol
+      this.getAttributes().registerAttribute(ArmorAttribute.STEP_HEIGHT);
+                          ^
+  symbol:   method registerAttribute(ArmorAttribute)
+  location: class AttributeMap
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/SHAchievements.java:16: warning: non-varargs call of varargs method with inexact argument type for last parameter;
    public static final AchievementPage PAGE = new AchievementPage("Fisk's Superheroes", new Achievement[0]);
                                                                                         ^
@@ -13688,7 +13677,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798166727147.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798167747637.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -14021,66 +14010,33 @@ Execution failed for task ':compileJava'.
       method Level.playSound(Player,double,double,double,SoundEvent,SoundSource,float,float) is not applicable
         (actual and formal argument lists differ in length)
       method Level.playSound(Player,Entity,SoundEvent,SoundSource,float,float) is not applicable
-        (actual and formal argument lists differ in length)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:14: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
+        (actual and formal argument lists differ in length)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:73: error: no suitable constructor found for NearestAttackableTargetGoal(EntityIronMan,Class<Enemy>,int,boolean)
+        this.targetTasks.addGoal(4, new NearestAttackableTargetGoal(this, Enemy.class, 0, true));
+                                    ^
+      constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,Predicate) is not applicable
+        (argument mismatch; int cannot be converted to boolean)
+      constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,boolean) is not applicable
+        (argument mismatch; int cannot be converted to boolean)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/behavior/ProjectileBehavior.java:7: error: cannot find symbol
+  import net.minecraft.world.entity.boss.EntityDragonPart;
                                         ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:83: error: cannot find symbol
-     protected ChunkSource createChunkProvider() {
-               ^
-    symbol:   class ChunkSource
-    location: class FabricatorDummyWorld
+    symbol:   class EntityDragonPart
+    location: package net.minecraft.world.entity.boss
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:94: error: cannot find symbol
   import com.fiskmods.heroes.common.compat.player.EntityItemPickupEvent;
                                                  ^
     symbol:   class EntityItemPickupEvent
     location: package com.fiskmods.heroes.common.compat.player
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:96: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.player.PlayerEvent.BreakSpeed;
-                                                             ^
-    symbol:   class BreakSpeed
-    location: class PlayerEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:97: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.player.PlayerEvent.Clone;
-                                                             ^
-    symbol:   class Clone
-    location: class PlayerEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:98: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
-                                                             ^
-    symbol:   class StartTracking
-    location: class PlayerEvent
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:115: error: cannot find symbol
      public void onEntityConstruct(EntityConstructing event) {
                                    ^
     symbol:   class EntityConstructing
-    location: class CommonEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:127: error: cannot find symbol
-     public void onClonePlayer(Clone event) {
-                               ^
-    symbol:   class Clone
-    location: class CommonEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:134: error: cannot find symbol
-     public void onStartTracking(StartTracking event) {
-                                 ^
-    symbol:   class StartTracking
-    location: class CommonEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:277: error: cannot find symbol
-     public void onPlayerBreakSpeed(BreakSpeed event) {
-                                    ^
-    symbol:   class BreakSpeed
     location: class CommonEventHandler
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:557: error: cannot find symbol
      public void onEntityItemPickup(EntityItemPickupEvent event) {
                                     ^
     symbol:   class EntityItemPickupEvent
     location: class CommonEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/EntityRemovedEvent.java:5: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.EntityEvent;
-                                          ^
-    symbol:   class EntityEvent
-    location: package com.fiskmods.heroes.common.compat
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:64: error: cannot find symbol
   import com.fiskmods.heroes.common.compat.player.ItemTooltipEvent;
                                                  ^
@@ -14196,16 +14152,6 @@ Execution failed for task ':compileJava'.
                          ^
     symbol:   class ToolMaterial
     location: class ModItems
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/data/var/DataEventHandler.java:19: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
-                                                             ^
-    symbol:   class StartTracking
-    location: class PlayerEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/data/var/DataEventHandler.java:30: error: cannot find symbol
-     public void onStartTracking(StartTracking event) {
-                                 ^
-    symbol:   class StartTracking
-    location: class DataEventHandler
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/BiomeGenQuantumRealm.java:24: error: cannot find symbol
      public BiomeDecorator createBiomeDecorator() {
             ^
@@ -14216,11 +14162,6 @@ Execution failed for task ':compileJava'.
             ^
     symbol:   class BiomeDecorator
     location: class BiomeGenMoon
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:19: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:154: error: cannot find symbol
      public Chunk provideChunk(int chunkX, int chunkZ) {
             ^
@@ -14231,16 +14172,6 @@ Execution failed for task ':compileJava'.
             ^
     symbol:   class Chunk
     location: class ChunkProviderQR
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:273: error: cannot find symbol
-     public void populate(ChunkSource provider, int chunkX, int chunkZ) {
-                          ^
-    symbol:   class ChunkSource
-    location: class ChunkProviderQR
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:21: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:45: error: cannot find symbol
      private MapGenBase caveGenerator = new MapGenMoonCrater();
              ^
@@ -14261,11 +14192,6 @@ Execution failed for task ':compileJava'.
             ^
     symbol:   class Chunk
     location: class ChunkProviderMoon
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:283: error: cannot find symbol
-     public void populate(ChunkSource provider, int chunkX, int chunkZ) {
-                          ^
-    symbol:   class ChunkSource
-    location: class ChunkProviderMoon
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:18: error: cannot find symbol
      public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
                                                              ^
@@ -14281,56 +14207,6 @@ Execution failed for task ':compileJava'.
                  ^
     symbol:   class ChunkCoordIntPair
     location: class StructureLocator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:12: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:24: error: cannot find symbol
-     public ChunkSource createChunkGenerator() {
-            ^
-    symbol:   class ChunkSource
-    location: class WorldProviderQR
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:9: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:22: error: cannot find symbol
-     public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                              ^
-    symbol:   class ChunkSource
-    location: class SHStructures
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHStructures.java:22: error: cannot find symbol
-     public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                                                          ^
-    symbol:   class ChunkSource
-    location: class SHStructures
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:20: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:83: error: cannot find symbol
-     public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                              ^
-    symbol:   class ChunkSource
-    location: class SHWorldGen
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:83: error: cannot find symbol
-     public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
-                                                                                                          ^
-    symbol:   class ChunkSource
-    location: class SHWorldGen
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:15: error: cannot find symbol
-  import net.minecraft.world.level.chunk.LevelChunkSource;
-                                        ^
-    symbol:   class LevelChunkSource
-    location: package net.minecraft.world.level.chunk
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:30: error: cannot find symbol
-     public ChunkSource createChunkGenerator() {
-            ^
-    symbol:   class ChunkSource
-    location: class WorldProviderMoon
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:83: error: cannot find symbol
      public boolean canDoLightning(Chunk chunk) {
                                    ^
@@ -14341,6 +14217,16 @@ Execution failed for task ':compileJava'.
                                      ^
     symbol:   class Chunk
     location: class WorldProviderMoon
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:8: error: cannot find symbol
+  import net.minecraft.world.entity.boss.EntityDragonPart;
+                                        ^
+    symbol:   class EntityDragonPart
+    location: package net.minecraft.world.entity.boss
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/spell/SpellTargeted.java:6: error: cannot find symbol
+  import net.minecraft.world.entity.boss.EntityDragonPart;
+                                        ^
+    symbol:   class EntityDragonPart
+    location: package net.minecraft.world.entity.boss
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
      public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
                                              ^
@@ -14371,6 +14257,11 @@ Execution failed for task ':compileJava'.
              ^
     symbol:   class GuiTextField
     location: class GuiScreenMarketplace
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SHResourceHandler.java:51: error: cannot find symbol
+  import net.minecraft.client.resources.IResourceManagerReloadListener;
+                                       ^
+    symbol:   class IResourceManagerReloadListener
+    location: package net.minecraft.client.resources
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/render/arrow/ArrowRendererVine.java:10: error: cannot find symbol
      private ModelLeashKnot modelKnot = new ModelLeashKnot();
              ^
@@ -17527,7 +17418,22 @@ Execution failed for task ':compileJava'.
         super(new ISaveHandler() {
                   ^
     symbol:   class ISaveHandler
-    location: class FabricatorDummyWorldNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
+    location: class FabricatorDummyWorld
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:60: error: cannot find symbol
+        }, "Dummy World", new WorldSettings(0L, GameType.SURVIVAL, true, false, WorldOptions.DEFAULT), null, null);
+                              ^
+    symbol:   class WorldSettings
+    location: class FabricatorDummyWorld
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:60: error: cannot find symbol
+        }, "Dummy World", new WorldSettings(0L, GameType.SURVIVAL, true, false, WorldOptions.DEFAULT), null, null);
+                                                                                ^
+    symbol:   variable WorldOptions
+    location: class FabricatorDummyWorld
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:76: error: cannot find symbol
+        return Blocks.air;
+                     ^
+    symbol:   variable air
+    location: class BlocksNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
         List<Entity> list = world.getEntities(null, aabb, null);
                                  ^
     both method getEntities(Entity,AABB,Predicate<? super Entity>) in Level and method <T>getEntities(EntityTypeTest<Entity,T>,AABB,Predicate<? super T>) in Level match
@@ -17591,6 +17497,9 @@ Execution failed for task ':compileJava'.
          ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:20: error: FabricatorDummyWorld is not abstract and does not override abstract method getEntities() in Level
   public class FabricatorDummyWorld extends Level {
+         ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:50: error: EntityIronMan is not abstract and does not override abstract method getOwnerUUID() in OwnableEntity
+  public class EntityIronMan
          ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:93: error: getKeys() in HeroRegistry cannot override getKeys() in RegistrySimple
      public Set<String> getKeys() {
                         ^
@@ -18889,11 +18798,7 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandClient.java:26: error: discard() in EntityDisplayStandClient cannot override discard() in Entity
      public void discard() {
                  ^
-    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/EntityRemovedEvent.java:7: error: cannot find symbol
-  public class EntityRemovedEvent extends EntityEvent {
-                                          ^
-    symbol: class EntityEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/PizzeriaCreationHandler.java:10: error: cannot find symbol
+    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/PizzeriaCreationHandler.java:10: error: cannot find symbol
   public enum PizzeriaCreationHandler implements IVillageCreationHandler {
                                                  ^
     symbol: class IVillageCreationHandler
@@ -18929,14 +18834,6 @@ Execution failed for task ':compileJava'.
   public class TeleporterQR extends Teleporter {
                                     ^
     symbol: class Teleporter
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: cannot find symbol
-  public class ChunkProviderQR implements ChunkSource {
-                                          ^
-    symbol: class ChunkSource
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:34: error: cannot find symbol
-  public class ChunkProviderMoon implements ChunkSource {
-                                            ^
-    symbol: class ChunkSource
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/TeleporterMoon.java:9: error: cannot find symbol
   public class TeleporterMoon extends Teleporter {
                                       ^
@@ -20024,7 +19921,48 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
            public IChunkLoader getChunkLoader(WorldProvider provider) {
                                               ^
-    symbol: class WorldProvider/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:229: error: package net.minecraftforge.event.world.ChunkEvent does not exist
+    symbol: class WorldProvider
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
+           public IChunkLoader getChunkLoader(WorldProvider provider) {
+                  ^
+    symbol: class IChunkLoader
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:66: error: cannot find symbol
+        this.tasks.addGoal(1, new FloatGoal(this));
+            ^
+    symbol: variable tasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:67: error: cannot find symbol
+        this.tasks.addGoal(2, new EntityAIIronManAttack(this, 1.0, 30, 40, 30.0F));
+            ^
+    symbol: variable tasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:68: error: cannot find symbol
+        this.tasks.addGoal(3, new MeleeAttackGoal(this, 1.0, true));
+            ^
+    symbol: variable tasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:69: error: cannot find symbol
+        this.tasks.addGoal(4, new EntityAIFollowOwner2(this, 1.0, 8.0F, 2.0F));
+            ^
+    symbol: variable tasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:70: error: cannot find symbol
+        this.targetTasks.addGoal(1, new EntityAIOwnerHurtByTarget2(this));
+            ^
+    symbol: variable targetTasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:71: error: cannot find symbol
+        this.targetTasks.addGoal(2, new EntityAIOwnerHurtTarget2(this));
+            ^
+    symbol: variable targetTasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:72: error: cannot find symbol
+        this.targetTasks.addGoal(3, new HurtByTargetGoal(this, false));
+            ^
+    symbol: variable targetTasks
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:73: error: cannot find symbol
+        this.targetTasks.addGoal(4, new NearestAttackableTargetGoal(this, Enemy.class, 0, true));
+            ^
+    symbol: variable targetTasks/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: interface expected here
+  public class ChunkProviderQR implements ChunkSource {
+                                          ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:34: error: interface expected here
+  public class ChunkProviderMoon implements ChunkSource {
+                                            ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:229: error: package net.minecraftforge.event.world.ChunkEvent does not exist
      public void onChunkLoad(net.minecraftforge.event.world.ChunkEvent.Load event) {
                                                                       ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:251: error: package net.minecraftforge.event.world.WorldEvent does not exist
@@ -22155,7 +22093,19 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:247: error: cannot find symbol
         if (!BlockDisplayStand.isTop(this.getBlockMetadata()) && (slot == 6 || this.getItem(slot) == null)) {
                                                                                    ^
-    symbol: method getItem(int)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
+    symbol: method getItem(int)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIIronManWander.java:16: error: cannot find symbol
+        return !Vars.SUIT_OPEN.get(this.ironMan) && super.shouldExecute();
+                                                         ^
+    symbol: method shouldExecute()
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIIronManWander.java:20: error: cannot find symbol
+        return !Vars.SUIT_OPEN.get(this.ironMan) && super.continueExecuting();
+                                                         ^
+    symbol: method continueExecuting()
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:77: error: cannot find symbol
+        super.applyEntityAttributes();
+             ^
+    symbol: method applyEntityAttributes()/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
   public class SkyRendererMoon extends IRenderHandler {
                                        ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:94: error: unexpected type
         this.getY() -= 0.1;
@@ -23048,7 +22998,19 @@ Execution failed for task ':compileJava'.
         ^
     required: EntityType<? extends LivingEntity>,Level
     found:    FabricatorDummyWorld
-    reason: actual and formal argument lists differ in length/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:221: error: bad operand types for binary operator '!='
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:64: error: constructor PathfinderMob in class PathfinderMob cannot be applied to given types;
+        super(world);
+        ^
+    required: EntityType<? extends PathfinderMob>,Level
+    found:    Level
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:72: error: constructor HurtByTargetGoal in class HurtByTargetGoal cannot be applied to given types;
+        this.targetTasks.addGoal(3, new HurtByTargetGoal(this, false));
+                                    ^
+    required: PathfinderMob,Class<?>[]
+    found:    EntityIronMan,boolean
+    reason: varargs mismatch; boolean cannot be converted to Class<?>/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:221: error: bad operand types for binary operator '!='
               return (T)nbt.getByte() != 0;
                                       ^
     first type:  T
@@ -27079,7 +27041,22 @@ Execution failed for task ':compileJava'.
               alist[(index + 3) % 4].add(AABB.getBoundingBox(0.0, minY, 0.0, f, maxY, f));
                                              ^
     symbol:   method getBoundingBox(double,float,double,float,float,float)
-    location: class AABB/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
+    location: class AABB
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:65: error: cannot find symbol
+        this.getNavigation().setAvoidsWater(true);
+                            ^
+    symbol:   method setAvoidsWater(boolean)
+    location: class PathNavigation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:78: error: cannot find symbol
+        this.getAttributes().registerAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0);
+                            ^
+    symbol:   method registerAttribute(Attribute)
+    location: class AttributeMap
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:79: error: cannot find symbol
+        this.getAttributes().registerAttribute(ArmorAttribute.STEP_HEIGHT);
+                            ^
+    symbol:   method registerAttribute(ArmorAttribute)
+    location: class AttributeMap/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
@@ -27350,5 +27327,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 36s
+BUILD FAILED in 29s
 2 actionable tasks: 2 executed
