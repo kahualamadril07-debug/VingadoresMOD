@@ -19,58 +19,537 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.50s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.56s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.65s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.92s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.14s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.77s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.54s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.53s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.09s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.54s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.80s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.92s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.56s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 8.46s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 7.66s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.30s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.17s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.05s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.74s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.08s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.63s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.58s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.38s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.76s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.15s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.30s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.37s
-Total runtime: 27.42s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.64s
+Total runtime: 44.34s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityProjectileNew.java:8: error: cannot find symbol
-public class EntityProjectileNew extends Entity implements Projectile {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:23: error: cannot find symbol
+import net.minecraft.nbt.CustomData;
+                        ^
+  symbol:   class CustomData
+  location: package net.minecraft.nbt
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:5: error: cannot find symbol
+import com.fiskmods.heroes.client.pack.json.JsonHelper;
+                                           ^
+  symbol:   class JsonHelper
+  location: package com.fiskmods.heroes.client.pack.json
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:7: error: cannot find symbol
+import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+                                                  ^
+  symbol:   class ArmorAttribute
+  location: package com.fiskmods.heroes.common.entity.attribute
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentEntry.java:5: error: cannot find symbol
+import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+                                                  ^
+  symbol:   class ArmorAttribute
+  location: package com.fiskmods.heroes.common.entity.attribute
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:19: error: cannot find symbol
+   private final ImmutableMap<ArmorAttribute, AugmentEntry> augmentMap;
+                              ^
+  symbol:   class ArmorAttribute
+  location: class AugmentSet
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:22: error: cannot find symbol
+   public AugmentSet(Map<ArmorAttribute, AugmentEntry> map) {
+                         ^
+  symbol:   class ArmorAttribute
+  location: class AugmentSet
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:50: error: cannot find symbol
+   public AugmentEntry get(ArmorAttribute attribute) {
+                           ^
+  symbol:   class ArmorAttribute
+  location: class AugmentSet
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:58: error: cannot find symbol
+   public int get(ArmorAttribute attribute, AugmentContainer c) {
+                  ^
+  symbol:   class ArmorAttribute
+  location: class AugmentSet
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentEntry.java:8: error: cannot find symbol
+   public final ArmorAttribute attribute;
+                ^
+  symbol:   class ArmorAttribute
+  location: class AugmentEntry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentEntry.java:13: error: cannot find symbol
+   public AugmentEntry(ArmorAttribute attribute, int index, int min, int max) {
+                       ^
+  symbol:   class ArmorAttribute
+  location: class AugmentEntry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentEntry.java:20: error: cannot find symbol
+   public AugmentEntry(ArmorAttribute attribute, int index, float[] range) {
+                       ^
+  symbol:   class ArmorAttribute
+  location: class AugmentEntry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Climbing.java:5: error: cannot find symbol
+import com.fiskmods.heroes.client.pack.json.JsonHelper;
+                                           ^
+  symbol:   class JsonHelper
+  location: package com.fiskmods.heroes.client.pack.json
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:7: error: package com.fiskmods.heroes.pack.accessor.entity does not exist
+import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
+                                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:8: error: cannot find symbol
+import com.fiskmods.heroes.pack.js.JSScript;
+                                  ^
+  symbol:   class JSScript
+  location: package com.fiskmods.heroes.pack.js
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:7: error: package com.fiskmods.heroes.pack.accessor.entity does not exist
+import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
+                                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:8: error: cannot find symbol
+import com.fiskmods.heroes.pack.js.JSScript;
+                                  ^
+  symbol:   class JSScript
+  location: package com.fiskmods.heroes.pack.js
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:5: error: cannot find symbol
+import com.fiskmods.heroes.SHReflection;
+                          ^
+  symbol:   class SHReflection
+  location: package com.fiskmods.heroes
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Leaping.java:5: error: cannot find symbol
+import com.fiskmods.heroes.client.pack.json.JsonHelper;
+                                           ^
+  symbol:   class JsonHelper
+  location: package com.fiskmods.heroes.client.pack.json
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Tentacles.java:5: error: cannot find symbol
+import com.fiskmods.heroes.client.pack.json.JsonHelper;
+                                           ^
+  symbol:   class JsonHelper
+  location: package com.fiskmods.heroes.client.pack.json
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Tentacles.java:6: error: cannot find symbol
+import com.fiskmods.heroes.util.Vectors;
+                               ^
+  symbol:   class Vectors
+  location: package com.fiskmods.heroes.util
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:66: error: cannot find symbol
+      float get(EntityLivingBase var1);
+                ^
+  symbol:   class EntityLivingBase
+  location: interface Fraction
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:72: error: cannot find symbol
+      default DataVar.DataResult set(EntityLivingBase entity, float value) {
+                                     ^
+  symbol:   class EntityLivingBase
+  location: interface Fraction
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:84: error: cannot find symbol
+      boolean get(EntityLivingBase var1);
+                  ^
+  symbol:   class EntityLivingBase
+  location: interface Toggle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:90: error: cannot find symbol
+      default boolean disable(EntityLivingBase entity) {
+                              ^
+  symbol:   class EntityLivingBase
+  location: interface Toggle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:13: error: cannot find symbol
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+                                         ^
+  symbol:   class HeroPackException
+  location: package com.fiskmods.heroes.pack.exception
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:128: error: cannot find symbol
+   public int reloadNatives(ReloadContainer reload) throws HeroPackException {
                                                            ^
-  symbol: class Projectile
+  symbol:   class HeroPackException
+  location: class HeroRegistry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:10: error: cannot find symbol
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+                                                  ^
+  symbol:   class EnderDragonPart
+  location: package net.minecraft.world.entity.boss.enderdragon
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:85: error: cannot find symbol
+      public float get(EntityLivingBase entity) {
+                       ^
+  symbol:   class EntityLivingBase
+  location: class FractionData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:95: error: cannot find symbol
+      public DataVar.DataResult set(EntityLivingBase entity, float value) {
+                                    ^
+  symbol:   class EntityLivingBase
+  location: class FractionData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:103: error: cannot find symbol
+      public boolean get(EntityLivingBase entity) {
+                         ^
+  symbol:   class EntityLivingBase
+  location: class ToggleData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:113: error: cannot find symbol
+      public boolean disable(EntityLivingBase entity) {
+                             ^
+  symbol:   class EntityLivingBase
+  location: class ToggleData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:124: error: cannot find symbol
+            return stack.isEmpty() ? new CompoundTag() : (Tag)stack.saveOptional(net.minecraft.core.HolderLookup.Provider.create(java.util.stream.Stream.empty())).orElse(new CompoundTag());
+                                                                                                                                                                  ^
+  symbol:   method orElse(CompoundTag)
+  location: interface Tag
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/FiskRegistryEntry.java:45: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
+      return this.token.getRawType();
+                                  ^
+  where T is a type-variable:
+    T extends Object declared in class FiskRegistryEntry
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object super: T from capture of ? super T
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/DataVar.java:64: error: method get in interface Supplier<T> cannot be applied to given types;
+      return HeroPackLoader.loaded().get(() -> (Object)getJSWrappedDataValueUnsafe(key, entity, func)).orElse(null);
+                                    ^
+  required: no arguments
+  found:    ()->(Objec[...]func)
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends Object declared in interface Supplier
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/DataVar.java:91: error: method get in interface Supplier<T> cannot be applied to given types;
+      return HeroPackLoader.loaded().get(() -> (Object)getDefaultDataValueUnsafe(key)).orElse(null);
+                                    ^
+  required: no arguments
+  found:    ()->(Objec[...](key)
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends Object declared in interface Supplier
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/FiskSimpleRegistry.java:22: error: incompatible types: BiMap<T,String> cannot be converted to Map<String,T>
+   protected final Map<String, T> nameLookup = this.lookup.inverse();
+                                                                  ^
+  where T is a type-variable:
+    T extends FiskRegistryEntry<T> declared in class FiskSimpleRegistry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/FiskSimpleRegistry.java:67: error: incompatible types: T cannot be converted to String
+      return (String)this.nameLookup.get(value);
+                                        ^
+  where T is a type-variable:
+    T extends FiskRegistryEntry<T> declared in class FiskSimpleRegistry
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/DataRegistry.java:71: error: <T>emptyIterator() is not public in Iterators; cannot be accessed from outside package
+      return (Iterator<DataVar<?>>)(HeroPackLoader.isReloading() ? Iterators.emptyIterator() : super.iterator());
+                                                                            ^
+  where T is a type-variable:
+    T extends Object declared in method <T>emptyIterator()
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:46: error: cannot find symbol
+      this.packs.put(pack.getDomain(), new PackReference(pack));
+                         ^
+  symbol:   method getDomain()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:53: error: cannot find symbol
+      if (pack.getRemaps() != null) {
+              ^
+  symbol:   method getRemaps()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:54: error: cannot find symbol
+         this.remaps.putAll(pack.getRemaps());
+                                ^
+  symbol:   method getRemaps()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:57: error: cannot find symbol
+      if (pack.getSounds() != null) {
+              ^
+  symbol:   method getSounds()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:58: error: cannot find symbol
+         this.sounds.put(pack.getDomain(), pack.getSounds());
+                             ^
+  symbol:   method getDomain()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:58: error: cannot find symbol
+         this.sounds.put(pack.getDomain(), pack.getSounds());
+                                               ^
+  symbol:   method getSounds()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:61: error: cannot find symbol
+      this.processIterations(pack.getAlts(), pack.getDomain());
+                                 ^
+  symbol:   method getAlts()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:61: error: cannot find symbol
+      this.processIterations(pack.getAlts(), pack.getDomain());
+                                                 ^
+  symbol:   method getDomain()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:62: error: cannot find symbol
+      this.processDataVars(pack.getDataVars(), pack.getDomain());
+                               ^
+  symbol:   method getDataVars()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:62: error: cannot find symbol
+      this.processDataVars(pack.getDataVars(), pack.getDomain());
+                                                   ^
+  symbol:   method getDomain()
+  location: variable pack of type HeroPack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:66: error: incompatible types: HeroPack cannot be converted to IHeroPack
+      Map<ResourceLocation, T> values = func.apply(pack);
+                                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/Hero.java:282: error: cannot find symbol
+      ModifierMetalSkin.onUpdateGlobal(entity, this, phase);
+                       ^
+  symbol:   method onUpdateGlobal(LivingEntity,Hero,TickPhase)
+  location: class ModifierMetalSkin
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/Power.java:146: error: cannot find symbol
+                           HeroPackEngine.warnWithPath("Unknown Modifier '{}'", name);
+                                         ^
+  symbol:   method warnWithPath(String,String)
+  location: class HeroPackEngine
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/Power.java:156: error: cannot find symbol
+                                    HeroPackEngine.warnWithPath("Unknown PowerProperty '{}'", name);
+                                                  ^
+  symbol:   method warnWithPath(String,String)
+  location: class HeroPackEngine
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/ModifierEntry.java:18: error: ModifierEntry is not abstract and does not override abstract method dispatchToBytes(ByteBuf) in IDispatchTarget
+public class ModifierEntry implements IDispatchTarget<ModifierEntry> {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:73: error: cannot find symbol
+         Map<ArmorAttribute, AugmentEntry> map = null;
+             ^
+  symbol:   class ArmorAttribute
+  location: class Adapter
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:86: error: cannot find symbol
+                        ArmorAttribute attribute = ArmorAttribute.get(name = in.nextName());
+                        ^
+  symbol:   class ArmorAttribute
+  location: class Adapter
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:86: error: cannot find symbol
+                        ArmorAttribute attribute = ArmorAttribute.get(name = in.nextName());
+                                                   ^
+  symbol:   variable ArmorAttribute
+  location: class Adapter
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:88: error: cannot find symbol
+                           HeroPackEngine.warnWithPath("Unknown Attribute '{}'", name);
+                                         ^
+  symbol:   method warnWithPath(String,String)
+  location: class HeroPackEngine
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:91: error: cannot find symbol
+                              map.put(attribute, new AugmentEntry(attribute, ++index, JsonHelper.readArray(in, new float[2], f -> f)));
+                                                                                      ^
+  symbol:   variable JsonHelper
+  location: class Adapter
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/PowerProperty.java:133: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
+      return this.token.getRawType();
+                                  ^
+  where T is a type-variable:
+    T extends Object declared in class PowerProperty
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object super: T from capture of ? super T
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:148: error: incompatible types: float cannot be converted to T
+            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).floatValue();
+                                                                                  ^
+  where T is a type-variable:
+    T extends Object declared in class Rule
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:152: error: incompatible types: int cannot be converted to T
+            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).intValue();
+                                                                                ^
+  where T is a type-variable:
+    T extends Object declared in class Rule
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Climbing.java:112: error: cannot find symbol
+                     list.add(JsonHelper.readEnumSet(in, Climbing.Direction::valueOf));
+                              ^
+  symbol:   variable JsonHelper
+  location: class Climbing
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:54: error: cannot find symbol
+                        JSScript script = JSScript.compileSilently(key);
+                        ^
+  symbol:   class JSScript
+  location: class Cooldown
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:54: error: cannot find symbol
+                        JSScript script = JSScript.compileSilently(key);
+                                          ^
+  symbol:   variable JSScript
+  location: class Cooldown
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Cooldown.java:55: error: cannot find symbol
+                        toggle = script != null ? e -> cast(script.bind("entity", JSEntityLiving.wrap(e)).evalSilently()) : e -> false;
+                                                                                  ^
+  symbol:   variable JSEntityLiving
+  location: class Cooldown
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:37: error: cannot find symbol
+                     JSScript script = JSScript.compileSilently(key);
+                     ^
+  symbol:   class JSScript
+  location: class DamageBonus
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:37: error: cannot find symbol
+                     JSScript script = JSScript.compileSilently(key);
+                                       ^
+  symbol:   variable JSScript
+  location: class DamageBonus
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/DamageBonus.java:38: error: cannot find symbol
+                     data = script != null ? e -> cast(script.bind("entity", JSEntityLiving.wrap(e)).evalSilently()) : e -> 0.0F;
+                                                                             ^
+  symbol:   variable JSEntityLiving
+  location: class DamageBonus
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/equipment/EquipmentSet.java:17: error: type argument EquipmentSet is not within bounds of type-variable T
+   public static class Property extends PowerPropertyObj<EquipmentSet> {
+                                                         ^
+  where T is a type-variable:
+    T extends IPowerProperty declared in class PowerPropertyObj
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/equipment/EquipmentSet.java:19: error: constructor PowerPropertyObj in class PowerPropertyObj<T> cannot be applied to given types;
+         super(name);
+         ^
+  required: String,JsonType
+  found:    String
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends IPowerProperty declared in class PowerPropertyObj
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:32: error: cannot find symbol
+      if (!(entity instanceof EntityHanging)
+                              ^
+  symbol:   class EntityHanging
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:34: error: cannot find symbol
+         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
+                                 ^
+  symbol:   class EntityArrow
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:34: error: cannot find symbol
+         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
+                                                                                  ^
+  symbol:   class EntityArrow
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:34: error: package SHReflection does not exist
+         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
+                                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:35: error: cannot find symbol
+         if (entity instanceof EntityLivingBase) {
+                               ^
+  symbol:   class EntityLivingBase
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:37: error: cannot find symbol
+         } else if (entity instanceof EntityItem) {
+                                      ^
+  symbol:   class EntityItem
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:40: error: cannot find symbol
+            return entity instanceof IProjectile ? this.projectiles : this.inanimates;
+                                     ^
+  symbol:   class IProjectile
+  location: class Grabbables
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Leaping.java:43: error: cannot find symbol
+      return in.peek() == JsonToken.BEGIN_ARRAY ? new Leaping(JsonHelper.readArray(in, new float[2], t -> t)) : null;
+                                                              ^
+  symbol:   variable JsonHelper
+  location: class Leaping
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/spell/SpellSet.java:17: error: type argument SpellSet is not within bounds of type-variable T
+   public static class Property extends PowerPropertyObj<SpellSet> {
+                                                         ^
+  where T is a type-variable:
+    T extends IPowerProperty declared in class PowerPropertyObj
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/spell/SpellSet.java:19: error: constructor PowerPropertyObj in class PowerPropertyObj<T> cannot be applied to given types;
+         super(name);
+         ^
+  required: String,JsonType
+  found:    String
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends IPowerProperty declared in class PowerPropertyObj
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Tentacles.java:28: error: cannot find symbol
+               list.add(Vectors.create(JsonHelper.readArray3f(in)));
+                        ^
+  symbol:   variable Vectors
+  location: class Tentacles
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Tentacles.java:28: error: cannot find symbol
+               list.add(Vectors.create(JsonHelper.readArray3f(in)));
+                                       ^
+  symbol:   variable JsonHelper
+  location: class Tentacles
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonType.java:87: error: cannot find symbol
+         HeroPackEngine.warnWithPath("Unknown DamageType '{}'", s);
+                       ^
+  symbol:   method warnWithPath(String,String)
+  location: class HeroPackEngine
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamageProperty.java:80: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
+      return this.token.getRawType();
+                                  ^
+  where T is a type-variable:
+    T extends Object declared in class DamageProperty
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object super: T from capture of ? super T
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/PowerContainer.java:42: error: cannot find symbol
+            HeroPackEngine.warnWithPath("Unknown Power '{}'", key);
+                          ^
+  symbol:   method warnWithPath(String,String)
+  location: class HeroPackEngine
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/DataContainer.java:44: error: cannot find symbol
+      HeroPackLoader.loaded().ifPresent(() -> this.onUpdateUnsafe(entity));
+                             ^
+  symbol:   method ifPresent(()->this.o[...]tity))
+  location: interface Supplier<Optional<Object>>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:164: error: incompatible types: DataVar cannot be converted to DataVarInterp<Double>
+   DataVarInterp<Double> HEAT_VISION_LENGTH = new DataVarInterp<>(0.0).save(2).reset(7);
+                                                                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:165: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> AIMED_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:166: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> AIMING_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:167: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> BEAM_CHARGE = new DataVarInterp<>(0.0F).pred2(Modifier.CHARGED_BEAM).save(2).reset(7);
+                                                                                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:172: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+      .reset(7);
+            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:173: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> BEAM_SHOOTING_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:174: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> BLADE_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:175: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> ENERGY_CHARGE = new DataVarInterp<>(0.0F).pred2(Modifier.ENERGY_MANIPULATION).save(2).reset(7).revokePerms(true);
+                                                                                                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:176: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> ENERGY_PROJECTION_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:177: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> GLIDING_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:178: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> GUN_SHOOTING_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:183: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+      .revokePerms(true);
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:184: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> HEAT_VISION_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/var/Vars.java:185: error: incompatible types: DataVar cannot be converted to DataVarInterp<Float>
+   DataVarInterp<Float> HORIZONTAL_BOW_TIMER = new DataVarInterp<>(0.0F).save(2).reset(3);
+                                                                                      ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+100 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798187089579.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798189192024.json
 
 FAILURE: Build failed with an exception.
 
@@ -82,5 +561,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 1s
+BUILD FAILED in 1m 24s
 2 actionable tasks: 2 executed
