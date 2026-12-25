@@ -83,7 +83,7 @@ public class SpellAtmospheric extends Spell {
 
    private boolean canTarget(LivingEntity caster, Entity entity) {
       return !((Entity)entity instanceof EntitySpellDuplicate)
-         && (!(caster instanceof EntitySpellDuplicate dup) || !dup.isOwner(entity));
+         && (!((Entity)caster instanceof EntitySpellDuplicate dup) || !dup.isOwner(entity));
    }
 
    @Override

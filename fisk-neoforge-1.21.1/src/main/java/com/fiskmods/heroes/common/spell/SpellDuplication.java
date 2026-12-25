@@ -35,7 +35,7 @@ public class SpellDuplication extends SpellTargeted {
          .getEntitiesOfClass(EntitySpellDuplicate.class, new net.minecraft.world.phys.AABB(-3.0E7D, -3.0E7D, -3.0E7D, 3.0E7D, 3.0E7D, 3.0E7D))
          .stream()
          .filter(t -> t.isOwner(caster))
-         .forEach(t -> t.setHealth(0.0F));
+         .forEach(t -> t.kill());
 
       for (int i = 1; i < j; i++) {
          caster.level().addFreshEntity(new EntitySpellDuplicate(caster, target, 360.0F / j * i));

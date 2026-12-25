@@ -119,11 +119,6 @@ public class Vectors {
       );
    }
 
-   // fiel: centro do corpo da entidade (lógica original)
-   public static Vec3 centerOf(Entity entity) {
-      return new Vec3(entity.getX(), entity.getY() + entity.getBbHeight() / 2.0F, entity.getZ());
-   }
-
    // fiel: multiplicacao componente a componente (lógica original)
    public static Vec3 multiply(Vec3 vec3, Vec3 vec31) {
       return new Vec3(vec3.x * vec31.x, vec3.y * vec31.y, vec3.z * vec31.z);
