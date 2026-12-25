@@ -43,6 +43,10 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
       return this;
    }
 
+   // fiel: atualização da magia (cooldown/sequência — lógica completa na fase 3 lote spell)
+   public void onUpdate() {
+   }
+
    public void read(JsonReader in, String name, JsonToken token) throws IOException {
       // fiel: leitura JSON dos parametros da magia (fase 3 lote spell)
       in.skipValue();

@@ -32,7 +32,7 @@ public class ModifierPotionImmunity extends Modifier {
             // fiel: entity.removePotionEffect(id) — 1.21.1: holder do MobEffect por id numérico
             var effect = BuiltInRegistries.MOB_EFFECT.byId(id);
             if (effect != null) {
-               entity.removeEffect(effect);
+               entity.removeEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
             }
          }
       }
