@@ -1,7 +1,12 @@
 package com.fiskmods.heroes.common.proxy;
 
 import com.fiskmods.heroes.client.SHResourceHandler;
+import com.fiskmods.heroes.client.render.entity.RenderGrappleRope;
 import com.fiskmods.heroes.client.render.entity.RenderIronMan;
+import com.fiskmods.heroes.client.render.entity.effect.RenderEarthCrack;
+import com.fiskmods.heroes.client.render.entity.effect.RenderGravityWave;
+import com.fiskmods.heroes.client.render.entity.effect.RenderSpeedBlur;
+import com.fiskmods.heroes.client.render.entity.effect.RenderSpellDuplicate;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
 import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
@@ -126,6 +131,12 @@ public class ClientProxy extends CommonProxy {
       event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderInvisible::new);
       // NOTA: EntityEarthquake ainda sem EntityType no port (registro no lote entities)
       event.registerEntityRenderer(SHEntities.TENTACLE.get(), RenderInvisible::new);
+      // fiel: registros originais (ClientProxy 1.7.10) — lote F4j
+      event.registerEntityRenderer(SHEntities.EARTH_CRACK.get(), RenderEarthCrack::new);
+      event.registerEntityRenderer(SHEntities.SPELL_DUPLICATE.get(), RenderSpellDuplicate::new);
+      event.registerEntityRenderer(SHEntities.SPEED_BLUR.get(), RenderSpeedBlur::new);
+      event.registerEntityRenderer(SHEntities.GRAVITY_WAVE.get(), RenderGravityWave::new);
+      event.registerEntityRenderer(SHEntities.GRAPPLE_ROPE.get(), RenderGrappleRope::new);
       event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F, false)); // 1.21.1: item via getDefaultItem()
    }
 

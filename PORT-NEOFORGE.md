@@ -459,7 +459,7 @@ smoke 2×, entrega do jar).
 - Adiados com NOTA: EntitySHBarrierFX (lote fisktag), EntitySHBulletCasingFX
   (lote model), atlas particles.png/UVs livres, som/blend do DwarfStarEnergy
 
-### F4i (sons de cliente) ✓ 2026-12-21 — CI pendente neste commit
+### F4i (sons de cliente) ✓ 2026-12-21 — CI 51846782303 (`82df039a`)
 - IDistantSound, SoundSH, MovingSoundColdGun (+Loop), MovingSoundSpodermen e
   PositionedSoundSarcastic portados (AbstractSoundInstance + TickableSound)
 - ClientProxy.playSound fiel (ramos spodermen/cold_gun; Loop com delay 25)
@@ -468,3 +468,16 @@ smoke 2×, entrega do jar).
   MovingSoundCreetleFly (campos das shells tile/entity nos seus lotes),
   ISoundHandlerSH/ISoundManagerSH (paulscode extinto), MovingSoundGameboii
   (lib gameboii + GuiGameboii, Fase 7)
+
+### F4j (renderers de entidade/efeito) — 2026-12-21 — CI pendente neste commit
+- RenderEarthCrack, RenderSpellDuplicate, RenderSpeedBlur, RenderGravityWave
+  (entity/effect) e RenderGrappleRope portados e registrados
+- Entidades-shell completadas só nos membros fiéis consumidos (progress,
+  radius/sideHit, rotationOffset/spreadTimer, campos do cabo) + EntityType
+  GrappleRope (original registrava só o renderer por classe)
+- NOTAs: cores de HeroRenderProp/RenderProp* (lote render/hero),
+  setupRenderLightning via RenderSystem, SpellDuplicate sem colorMask/
+  playerViewY do RenderManager 1.7
+- Adiados: RenderShadowDome (ModelSphere), RenderEnergyBlast/RenderBlastEffect
+  (ModelHelper), RenderCactus/Creetle/IllusionDrone/VillagerSH (models),
+  SHEntityRenderer (câmera/PlayerPerspective)

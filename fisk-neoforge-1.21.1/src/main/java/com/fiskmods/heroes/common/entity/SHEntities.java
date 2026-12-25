@@ -33,6 +33,9 @@ public class SHEntities {
    public static final DeferredHolder<EntityType<?>, EntityType<EntityThrownShield>> THROWN_SHIELD = register("ThrownShield", EntityThrownShield::new, 160, 20, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityFireBlast>> FIRE_BLAST = register("FireBlast", EntityFireBlast::new, 64, 10, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityEarthquake>> GROUND_SHOCKWAVE = register("GroundShockwave", EntityEarthquake::new, 64, 10, false);
+   // NOTA: no 1.7.10 a corda do gancho não tinha EntityType (renderer por classe
+   // e spawn visual); tipo registrado p/ o RegisterRenderers do 1.21.1, tamanho 0.1 fiel
+   public static final DeferredHolder<EntityType<?>, EntityType<EntityGrappleRope>> GRAPPLE_ROPE = register("GrappleRope", EntityGrappleRope::new, 64, 1, false);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityShadowDome>> SHADOW_DOME = register("ShadowDome", EntityShadowDome::new, 256, 10, false);
    public static final DeferredHolder<EntityType<?>, EntityType<com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur>> SPEED_BLUR = register("SpeedBlur", com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur::new, 64, 1, false); // fiel: afterimage do velocista
    public static final DeferredHolder<EntityType<?>, EntityType<EntityIcicle>> ICICLE = register("Icicle", EntityIcicle::new, 64, 10, true);

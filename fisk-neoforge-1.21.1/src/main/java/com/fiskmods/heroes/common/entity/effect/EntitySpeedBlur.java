@@ -15,6 +15,9 @@ import net.minecraft.world.level.Level;
 public class EntitySpeedBlur extends Entity {
    public LivingEntity anchorEntity;
    public JsonTrail trail = JsonTrail.DEFAULT;
+   // fiel: contador de ticks da trilha (incrementado no onUpdate original;
+   // o tick completo entra no lote de comportamento da entidade)
+   public int progress;
 
    public EntitySpeedBlur(EntityType<?> type, Level level) {
       super(type, level);
