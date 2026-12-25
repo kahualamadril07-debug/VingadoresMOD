@@ -66,7 +66,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.EntityDamageSource;
-import com.fiskmods.heroes.common.compat.IndirectEntityDamageSource;
+import com.fiskmods.heroes.common.compat.EntityDamageSourceIndirect;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import net.minecraft.util.StringUtil;

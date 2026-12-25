@@ -70,17 +70,17 @@ public class BlockPizza extends Block implements EntityBlock {
       }
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
-      return super.canSurvive(world, x, y, z) && this.canSurvive(world, x, y, z);
+   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
+      return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
    }
 
    public void neighborChanged(Level world, int x, int y, int z, Block block) {
-      if (!this.canSurvive(world, x, y, z)) {
+      if (!this.canBlockStay(world, x, y, z)) {
          world.removeBlock(x, y, z);
       }
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
+   public boolean canBlockStay(Level world, int x, int y, int z) {
       return world.getBlockState(x, y - 1, z).defaultBlockState().isSolid();
    }
 

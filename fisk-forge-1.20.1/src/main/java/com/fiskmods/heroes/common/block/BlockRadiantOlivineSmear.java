@@ -89,7 +89,7 @@ public class BlockRadiantOlivineSmear extends Block {
       }
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
+   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
       return world.isSideSolid(x - 1, y, z, ForgeDirection.EAST, true)
          || world.isSideSolid(x + 1, y, z, ForgeDirection.WEST, true)
          || world.isSideSolid(x, y, z - 1, ForgeDirection.SOUTH, true)
@@ -139,7 +139,7 @@ public class BlockRadiantOlivineSmear extends Block {
    }
 
    protected boolean dropBlockIfCantStay(Level world, int x, int y, int z) {
-      if (!this.canSurvive(world, x, y, z)) {
+      if (!this.canPlaceBlockAt(world, x, y, z)) {
          if (world.getBlockState(x, y, z) == this) {
             int metadata = world.getBlockMetadata(x, y, z);
             this.dropAmount = this.countSides(metadata);

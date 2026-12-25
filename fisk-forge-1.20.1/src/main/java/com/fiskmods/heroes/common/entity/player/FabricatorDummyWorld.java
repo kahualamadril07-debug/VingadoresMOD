@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.MinecraftException;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.DimensionType;
+import com.fiskmods.heroes.common.compat.WorldProvider;
 import net.minecraft.world.level.LevelSettings;
 import com.fiskmods.heroes.client.compat.WorldType;
 import net.minecraft.world.level.GameType;

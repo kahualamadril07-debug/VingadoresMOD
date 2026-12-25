@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.dimension.DimensionType;
+import com.fiskmods.heroes.common.compat.WorldProvider;
 import net.minecraft.world.level.chunk.LevelChunk;
 import com.fiskmods.heroes.common.compat.IChunkProvider;
 

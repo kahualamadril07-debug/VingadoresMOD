@@ -33,4 +33,17 @@ public abstract class CommonProxy {
    public float getRenderTick() {
       return 1.0F;
    }
+
+   public interface IMovementInput {
+      CommonProxy.IMovementInput NULL = new CommonProxy.IMovementInput() {};
+
+      default float forward() { return 0.0F; }
+      default float strafe() { return 0.0F; }
+      default boolean jump() { return false; }
+      default boolean sneak() { return false; }
+   }
+
+   public CommonProxy.IMovementInput getMovementInput() {
+      return CommonProxy.IMovementInput.NULL;
+   }
 }

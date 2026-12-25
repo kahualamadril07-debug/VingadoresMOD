@@ -234,7 +234,7 @@ public enum CommonEventHandler {
 
          for (StructureType type : StructureType.values()) {
             if (StructureGenerator.canStructureGenerateAtCoords(event.world, chunk.getCenterXPos(), chunk.getCenterZPosition(), type)) {
-               StructureType t = data.getStructureAtStrictly(event.world, chunk.chunkXPos, chunk.chunkZPos);
+               StructureType t = data.getStructureAtStrictly(event.world, chunk.x, chunk.z);
                if (t != type) {
                   Random random = StructureGenerator.getRandomForCoords(event.world, chunk.getCenterXPos(), chunk.getCenterZPosition());
                   Structure structure = type.construct(event.world);

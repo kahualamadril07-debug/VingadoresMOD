@@ -17,7 +17,7 @@ public class WorldGenMoonshrooms extends Feature {
          int x1 = x + random.nextInt(8) - random.nextInt(8);
          int y1 = y + random.nextInt(4) - random.nextInt(4);
          int z1 = z + random.nextInt(8) - random.nextInt(8);
-         if (world.isEmptyBlock(x1, y1, z1) && (!world.provider.hasNoSky || y1 < 255) && this.genBlock.canSurvive(world, x1, y1, z1)) {
+         if (world.isEmptyBlock(x1, y1, z1) && (!world.provider.hasNoSky || y1 < 255) && this.genBlock.canBlockStay(world, x1, y1, z1)) {
             world.setBlock(x1, y1, z1, this.genBlock, random.nextInt(5), 2);
          }
       }

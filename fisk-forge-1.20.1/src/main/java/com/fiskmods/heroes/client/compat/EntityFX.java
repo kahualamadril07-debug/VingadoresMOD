@@ -242,12 +242,8 @@ public class EntityFX {
    public Object noClip = null;
    public Object onGround = null;
    public Object particleFactor = null;
-   public Object particleScale = null;
    public Object passive = null;
    public Object player = null;
-   public Object posX = null;
-   public Object posY = null;
-   public Object posZ = null;
    public Object prevAnchorTimer = null;
    public Object prevEndX = null;
    public Object prevEndY = null;
@@ -255,9 +251,6 @@ public class EntityFX {
    public Object prevFlightTimer = null;
    public Object prevGrappleTimer = null;
    public Object prevLimbSwingAmount = null;
-   public Object prevPosX = null;
-   public Object prevPosY = null;
-   public Object prevPosZ = null;
    public Object prevRenderYawOffset = null;
    public Object prevRotationPitch = null;
    public Object prevRotationYaw = null;

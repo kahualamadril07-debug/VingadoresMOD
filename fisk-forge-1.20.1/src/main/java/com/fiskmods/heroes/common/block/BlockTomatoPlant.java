@@ -123,7 +123,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
    }
 
    protected void checkAndDropBlock(Level world, int x, int y, int z) {
-      if (!this.canSurvive(world, x, y, z)) {
+      if (!this.canBlockStay(world, x, y, z)) {
          int metadata = world.getBlockMetadata(x, y, z);
          if (isBottom(metadata) && world.getBlockState(x, y + 1, z) == this) {
             world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
@@ -133,14 +133,14 @@ public class BlockTomatoPlant extends BlockCropsSH {
       }
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
+   public boolean canBlockStay(Level world, int x, int y, int z) {
       if (world.getBlockState(x, y, z) != this) {
-         return super.canSurvive(world, x, y, z);
+         return super.canBlockStay(world, x, y, z);
       }
 
       int metadata = world.getBlockMetadata(x, y, z);
       return isBottom(metadata)
-         ? (world.getBlockState(x, y + 1, z) == this || this.getStage(metadata) < 3) && super.canSurvive(world, x, y, z)
+         ? (world.getBlockState(x, y + 1, z) == this || this.getStage(metadata) < 3) && super.canBlockStay(world, x, y, z)
          : world.getBlockState(x, y - 1, z) == this;
    }
 

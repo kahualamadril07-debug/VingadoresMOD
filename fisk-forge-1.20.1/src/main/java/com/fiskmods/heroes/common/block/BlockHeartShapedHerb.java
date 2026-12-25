@@ -110,11 +110,11 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
       return ModItems.heartShapedHerb;
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
+   public boolean canBlockStay(Level world, int x, int y, int z) {
       Block block;
       return this.getStage(world.getBlockMetadata(x, y, z)) == 6
          ? (block = world.getBlockState(x, y - 1, z)) == Blocks.grass || block == Blocks.dirt
-         : super.canSurvive(world, x, y, z);
+         : super.canBlockStay(world, x, y, z);
    }
 
    protected boolean canPlaceBlockOn(Block block) {

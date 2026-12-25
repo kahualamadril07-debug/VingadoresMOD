@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.block;
 
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HalfTransparentBlock;
+import com.fiskmods.heroes.common.compat.block.BlockIce;
 import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.common.compat.IIcon;

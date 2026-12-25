@@ -163,8 +163,8 @@ public class BlockBulletPress extends HorizontalDirectionalBlock implements Enti
       }
    }
 
-   public boolean canSurvive(Level world, int x, int y, int z) {
-      return y < world.getHeight() - 1 && super.canSurvive(world, x, y, z) && super.canSurvive(world, x, y + 1, z);
+   public boolean canPlaceBlockAt(Level world, int x, int y, int z) {
+      return y < world.getHeight() - 1 && super.canPlaceBlockAt(world, x, y, z) && super.canPlaceBlockAt(world, x, y + 1, z);
    }
 
    public void onBlockPlacedBy(Level world, int x, int y, int z, LivingEntity entity, ItemStack stack) {

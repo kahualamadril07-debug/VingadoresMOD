@@ -2,7 +2,7 @@ package com.fiskmods.heroes.common.block;
 
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CropBlock;
+import com.fiskmods.heroes.common.compat.block.BlockCrops;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.EnumPlantType;

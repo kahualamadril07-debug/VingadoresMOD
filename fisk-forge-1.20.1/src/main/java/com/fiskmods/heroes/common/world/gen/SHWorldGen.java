@@ -18,13 +18,13 @@ import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.client.compat.WorldType;
 import com.fiskmods.heroes.common.compat.BiomeGenBase;
 import com.fiskmods.heroes.common.compat.IChunkProvider;
-import net.minecraft.world.level.levelgen.feature.OreFeature;
+import com.fiskmods.heroes.common.compat.WorldGenMinable;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.LevelData;
 import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.config.Configuration;
 import com.fiskmods.heroes.common.compat.event.TerrainGen;
-import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;
+import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.EventType;
 import com.fiskmods.heroes.common.compat.event.OreGenEvent.Post;
 import com.fiskmods.heroes.common.compat.event.OreGenEvent.Pre;
 

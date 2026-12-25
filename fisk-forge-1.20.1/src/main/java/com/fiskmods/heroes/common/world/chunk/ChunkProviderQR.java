@@ -20,7 +20,7 @@ import com.fiskmods.heroes.common.compat.IChunkProvider;
 import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
-import net.minecraft.world.level.levelgen.feature.OreFeature;
+import com.fiskmods.heroes.common.compat.WorldGenMinable;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.compat.event.TerrainGen;
@@ -295,7 +295,7 @@ public class ChunkProviderQR implements IChunkProvider {
 
       MinecraftForge.EVENT_BUS.post(new com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Pre(this.level, this.random, x, z));
       if (this.random.nextInt(16) == 0
-         && TerrainGen.decorate(this.level, this.random, chunkX, chunkZ, com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType.CUSTOM)) {
+         && TerrainGen.decorate(this.level, this.random, chunkX, chunkZ, com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.EventType.CUSTOM)) {
          int x1 = x + this.random.nextInt(16);
          int z1 = z + this.random.nextInt(16);
          int y = 16 + this.random.nextInt(224);

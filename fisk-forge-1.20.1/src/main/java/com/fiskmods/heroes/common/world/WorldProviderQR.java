@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.dimension.DimensionType;
+import com.fiskmods.heroes.common.compat.WorldProvider;
 import com.fiskmods.heroes.common.compat.IChunkProvider;
 
 public class WorldProviderQR extends WorldProvider {

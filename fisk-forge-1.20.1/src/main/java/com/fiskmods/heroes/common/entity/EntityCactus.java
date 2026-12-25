@@ -125,7 +125,7 @@ public class EntityCactus extends AbstractGolem implements IEntitySelector, INon
                int x = Mth.floor(this.getX());
                int y = Mth.floor(this.getY());
                int z = Mth.floor(this.getZ());
-               if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
+               if (Blocks.cactus.canBlockStay(this.level, x, y, z)) {
                   for (int i = 0; i < this.getCactusSize(); i++) {
                      this.level.setBlock(x, y + i, z, Blocks.cactus);
                   }
