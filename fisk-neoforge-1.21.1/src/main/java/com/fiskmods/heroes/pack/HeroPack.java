@@ -25,7 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Port fiel de HeroPack (1.7.10): heropack (.zip/diretório) — lógica original integral. */
 public class HeroPack extends HeroPackInfo implements IHeroPack {
    static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
-   private static final Pattern PATTERN_ANY_DOMAIN = Pattern.compile("^assets\/(.+?)(?:|\/.+)$");
+   private static final Pattern PATTERN_ANY_DOMAIN = Pattern.compile("^assets/(.+?)(?:|/.+)$");
    private static final Predicate<String> PRED_ANY_DATA = s -> s.startsWith("data/");
    private final boolean marketplace;
    private final HeroPackDomainFilter domainFilter;

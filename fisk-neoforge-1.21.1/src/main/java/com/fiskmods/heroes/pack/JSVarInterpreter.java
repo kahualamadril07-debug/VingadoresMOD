@@ -25,7 +25,7 @@ public class JSVarInterpreter {
    }
 
    private BiFunction<Entity, Object, ?> createFunc(String key, boolean interpolate) {
-      if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
+      if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
          DataVar<?> data = DataVar.getDataFromName(key);
          if (interpolate && data instanceof DataVarInterp) {
             DataVarInterp<?> data1 = (DataVarInterp<?>)data;
