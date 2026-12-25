@@ -29,9 +29,9 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import net.neoforged.neoforge.client.event.RenderBlockOverlayEvent;
+import net.neoforged.neoforge.client.event.RenderBlockScreenEffectEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
-import net.neoforged.neoforge.client.event.RenderTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
 /**
  * Port fiel de ClientRenderHandler (1.7.10): FOV, ticks de render, overlays e
@@ -59,20 +59,20 @@ public enum ClientRenderHandler {
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
    public void onFOVUpdate(ComputeFovModifierEvent event) {
-      Player player = event.getEntity();
+      Player player = event.getPlayer(); // 1.21.1: modificador de FOV (base vanilla já inclui sprint/voo)
       ItemStack heldItem = player.getMainHandItem();
       // NOTA (lote atributo speedster): o original removia/re-adicionava o modifier
       // UUID_SPEEDSTER_MOD para ler a velocidade efetiva; aqui o fator inicial é 1.0F.
-      float newfov = player.getAbilities().flying ? 1.1F : 1.0F;
+      float newfov = event.getNewFovModifier();
       double vel = player.getDeltaMovement().length(); // fiel: getCurrMotion (interpolado) — lote SHClientUtils
       double topSpeed = Vars.SPEED.get(player) < 1 ? 1.0 : SpeedsterHelper.getPlayerTopSpeed(player) * 50.0F / 60.0F / 60.0F;
       newfov = (float) (newfov + 0.5 * Math.min(vel / topSpeed, 1.0));
-      if (player.getAbilities().walkSpeed == 0.0F || Float.isNaN(newfov) || Float.isInfinite(newfov)) {
+      if (Float.isNaN(newfov) || Float.isInfinite(newfov)) {
          newfov = 1.0F;
       }
 
       if (player.isUsingItem() && player.getUseItem().getItem() == Items.BOW) {
-         int i = player.getUseItem().getUseDuration(player.getUseItem(), player.level()) - player.getUseItemRemainingTicks();
+         int i = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
          float f1 = i / 20.0F;
          if (f1 > 1.0F) {
             f1 = 1.0F;
@@ -84,7 +84,7 @@ public enum ClientRenderHandler {
       }
 
       if (player.isUsingItem() && player.getUseItem().getItem() == ModItems.compoundBow) {
-         int i = player.getUseItem().getUseDuration(player.getUseItem(), player.level()) - player.getUseItemRemainingTicks();
+         int i = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
          float f1 = i / ArmorAttribute.BOW_DRAWBACK.get(player, 30.0F);
          if (f1 > 1.0F) {
             f1 = 1.0F;
@@ -113,7 +113,7 @@ public enum ClientRenderHandler {
       }
 
       newfov = newfov + Vars.WEB_SWINGING_TIMER.interpolate(player) * 0.5F * (1.0F - Vars.WEB_RAPPEL_TIMER.interpolate(player));
-      event.setFov(newfov);
+      event.setNewFovModifier(newfov);
    }
 
    // fiel: onClientTick END — partículas do Quantum Realm e clamp de gamma
@@ -191,20 +191,20 @@ public enum ClientRenderHandler {
 
    // fiel: onRenderBlockOverlay — suprime overlay de bloco/fogo para poderes equivalentes
    @SubscribeEvent
-   public void onRenderBlockOverlay(RenderBlockOverlayEvent event) {
+   public void onRenderBlockOverlay(RenderBlockScreenEffectEvent event) { // fiel: RenderBlockOverlayEvent 1.7.10
       Player player = event.getPlayer();
       Hero hero = HeroTracker.get(player);
       if (hero != null) {
-         if (event.getOverlayType() == RenderBlockOverlayEvent.OverlayType.BLOCK && Vars.INTANGIBLE.get(player) && hero.hasActiveModifier(player, Modifier.INTANGIBILITY)) {
+         if (event.getOverlayType() == RenderBlockScreenEffectEvent.OverlayType.BLOCK && Vars.INTANGIBLE.get(player) && hero.hasActiveModifier(player, Modifier.INTANGIBILITY)) {
             event.setCanceled(true);
-         } else if (event.getOverlayType() == RenderBlockOverlayEvent.OverlayType.FIRE && hero.hasActiveModifier(player, Modifier.FIRE_IMMUNITY)) {
+         } else if (event.getOverlayType() == RenderBlockScreenEffectEvent.OverlayType.FIRE && hero.hasActiveModifier(player, Modifier.FIRE_IMMUNITY)) {
             event.setCanceled(true);
          }
       }
    }
 
    @SubscribeEvent
-   public void onRenderTick(RenderTickEvent.Post event) {
+   public void onRenderTick(RenderFrameEvent.Post event) { // fiel: RenderTickEvent 1.7.10
       Minecraft mc = Minecraft.getInstance();
       float partial = event.getPartialTick();
       renderTickPartial = partial;

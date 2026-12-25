@@ -176,13 +176,13 @@ public class ClientProxy extends CommonProxy {
       @Override
       public boolean jump() {
          LocalPlayer player = mc().player;
-         return player != null && player.input.jump;
+         return player != null && mc().options.keyJump.isDown(); // 1.21.1: Input sem campo jump
       }
 
       @Override
       public boolean sneak() {
          LocalPlayer player = mc().player;
-         return player != null && player.input.shift;
+         return player != null && mc().options.keyShift.isDown(); // 1.21.1: Input sem campo shift
       }
    }
 }

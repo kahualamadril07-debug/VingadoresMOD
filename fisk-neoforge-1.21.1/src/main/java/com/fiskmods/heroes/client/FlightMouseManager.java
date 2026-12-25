@@ -29,7 +29,7 @@ public class FlightMouseManager {
       // (field_74377_a/field_74375_b), inacessíveis no 1.21.1 — o giro do jogador entra
       // com o accessor de mouse da fase de câmera; estrutura e rollTarget fiéis.
       int invert = mc.options.invertYMouse().get() ? -1 : 1;
-      float f1 = (float) mc.options.sensitivity().get() * 0.6F + 0.2F;
+      float f1 = mc.options.sensitivity().get().floatValue() * 0.6F + 0.2F;
       float f2 = f1 * f1 * f1 * 8.0F;
       float dx = 0.0F;
       float dy = 0.0F * f2 * invert;
