@@ -180,11 +180,11 @@ public class FiskHeroes {
       CommandStatEffect.register(event.getDispatcher());
       CommandFiskHeroes.register(event.getDispatcher());
       CommandForceSlow.register(event.getDispatcher());
-      if (event.getServer().isDedicatedServer()) {
+      if (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().isDedicatedServer()) {
          CommandHeroPacks.register(event.getDispatcher());
       }
-      // fiel: HeroPackEngine.INSTANCE.init(Side.SERVER, event.getServer()) — fase 3
+      // fiel: HeroPackEngine.INSTANCE.init(Side.SERVER, net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer()) — fase 3
       LOGGER.info("Fisk's Superheroes — comandos registrados (speedxp, seemartians, suit, stateffect, fiskheroes, forceslow{})",
-         event.getServer().isDedicatedServer() ? ", heropacks" : "");
+         net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().isDedicatedServer() ? ", heropacks" : "");
    }
 }

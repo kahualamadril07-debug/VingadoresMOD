@@ -83,18 +83,14 @@ public enum SHSounds {
       return this.name;
    }
 
-   /** fiel: SoundType BLOCK_PIZZA do original (dig/step sons do pizza). */
-   public static final SoundType BLOCK_PIZZA = new SoundType(1.0F, 1.0F, SoundType.STONE) {
-      @Override
-      public ResourceLocation getBreakSound() {
-         return ResourceLocation.parse(SHSounds.BLOCK_PIZZA_DIG.toString());
-      }
-
-      @Override
-      public ResourceLocation getStepSound() {
-         return ResourceLocation.parse(SHSounds.BLOCK_PIZZA_STEP.toString());
-      }
-   };
+   /** fiel: SoundType BLOCK_PIZZA do original (break=BLOCK_PIZZA_DIG, step=BLOCK_PIZZA_STEP,
+    * demais sons "fiskheroes:pizza" como o SoundType("pizza", 1.0F, 1.0F) do 1.7.10). */
+   public static final SoundType BLOCK_PIZZA = new SoundType(1.0F, 1.0F,
+      SoundEvent.createVariableRangeEvent(ResourceLocation.parse(SHSounds.BLOCK_PIZZA_DIG.toString())),
+      SoundEvent.createVariableRangeEvent(ResourceLocation.parse(SHSounds.BLOCK_PIZZA_STEP.toString())),
+      SoundEvent.createVariableRangeEvent(ResourceLocation.parse("fiskheroes:pizza")),
+      SoundEvent.createVariableRangeEvent(ResourceLocation.parse("fiskheroes:pizza")),
+      SoundEvent.createVariableRangeEvent(ResourceLocation.parse("fiskheroes:pizza")));
 
    // fiel: registro dos sons (no 1.21.1 via RegisterEvent — mesma chave de som "fiskheroes:*")
    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, FiskHeroes.MODID);
