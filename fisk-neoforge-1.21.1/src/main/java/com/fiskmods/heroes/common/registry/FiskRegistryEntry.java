@@ -21,7 +21,10 @@ public class FiskRegistryEntry<T> {
       }
 
       this.delegate.setName(name);
-      this.registryName = ResourceLocation.parse(name);
+      // 1.21.1: path de ResourceLocation so aceita minusculas; nomes originais camelCase
+      // (ex.: freezeGrenade, cooldownTime) sao minusculizados aqui — a chave do mapa
+      // de registro permanece o nome original (FiskSimpleRegistry.lookup).
+      this.registryName = ResourceLocation.parse(name.toLowerCase(java.util.Locale.ROOT));
       return (T)this;
    }
 
