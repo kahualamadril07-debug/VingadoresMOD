@@ -233,7 +233,7 @@ public class GuiSuitFabricator extends GuiContainer {
       ItemStack stack = this.tile.getItem(10);
       if (this.hoveredMissingStack != null) {
          this.drawHoveringText(
-            Arrays.asList(this.hoveredMissingStack.getHoverName(), EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
+            Arrays.asList(this.hoveredMissingStack.getHoverName(), ChatFormatting.RED + I18n.format("gui.suit_fabricator.missing", new Object[0])),
             mouseX,
             mouseY,
             this.font
@@ -248,14 +248,14 @@ public class GuiSuitFabricator extends GuiContainer {
          if (flag && new Rectangle(this.guiLeft + 12, this.guiTop + 17, 36, 48).contains(mouseX, mouseY)) {
             if (stack == null) {
                this.drawHoveringText(
-                  Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.no_drive", new Object[0])),
+                  Arrays.asList(ChatFormatting.RED + I18n.format("gui.suit_fabricator.no_drive", new Object[0])),
                   mouseX,
                   mouseY,
                   this.font
                );
             } else {
                this.drawHoveringText(
-                  this.font.listFormattedStringToWidth(EnumChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
+                  this.font.listFormattedStringToWidth(ChatFormatting.RED + I18n.format("gui.suit_fabricator.not_cosmic", new Object[0]), 180),
                   mouseX,
                   mouseY,
                   this.font
@@ -284,8 +284,8 @@ public class GuiSuitFabricator extends GuiContainer {
                         (k, v) -> list.add(
                            String.format(
                               "%sx %s",
-                              EnumChatFormatting.YELLOW.toString() + v + EnumChatFormatting.GRAY,
-                              EnumChatFormatting.RESET + k.item.getItemStackDisplayName(k.createStack(v))
+                              ChatFormatting.YELLOW.toString() + v + ChatFormatting.GRAY,
+                              ChatFormatting.RESET + k.item.getItemStackDisplayName(k.createStack(v))
                            )
                         )
                      );
@@ -295,9 +295,9 @@ public class GuiSuitFabricator extends GuiContainer {
                   this.drawHoveringText(
                      Arrays.asList(
                         SHFormatHelper.formatHero(iter),
-                        EnumChatFormatting.GRAY
+                        ChatFormatting.GRAY
                            + I18n.format(
-                              "gui.suit_fabricator.slot", new Object[]{EnumChatFormatting.RESET.toString() + i, ItemSuitDrive.getHeroes(stack).count()}
+                              "gui.suit_fabricator.slot", new Object[]{ChatFormatting.RESET.toString() + i, ItemSuitDrive.getHeroes(stack).count()}
                            )
                      ),
                      mouseX,

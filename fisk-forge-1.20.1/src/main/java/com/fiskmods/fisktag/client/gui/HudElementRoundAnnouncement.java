@@ -172,7 +172,7 @@ public class HudElementRoundAnnouncement extends HudElement {
          GL11.glPushMatrix();
          GL11.glTranslatef(titleW / 2 * scale1 * (t * 2.0F - 1.0F), this.mc.font.FONT_HEIGHT * scale1, 0.0F);
          GL11.glScalef(scale2, scale2, scale2);
-         this.drawString(this.mc.font, EnumChatFormatting.GOLD + author, -authorW, 0, -1);
+         this.drawString(this.mc.font, ChatFormatting.GOLD + author, -authorW, 0, -1);
          GL11.glPopMatrix();
          if (t < 1.0F) {
             SHRenderHelper.endGlScissor();

@@ -155,8 +155,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
          if (iter != null && this.isUnlocked(iter)) {
             this.drawHoveringText(
                Arrays.asList(
-                  EnumChatFormatting.RED + I18n.format("gui.suit_iterator.locked.line1", new Object[0]),
-                  EnumChatFormatting.RED
+                  ChatFormatting.RED + I18n.format("gui.suit_iterator.locked.line1", new Object[0]),
+                  ChatFormatting.RED
                      + I18n.format("gui.suit_iterator.locked.line2", new Object[]{iter.getVanityUnlock().getStatName().getUnformattedText()})
                ),
                mouseX,

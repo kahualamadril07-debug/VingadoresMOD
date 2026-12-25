@@ -28,7 +28,7 @@ public class PizzaFoodEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      EnumChatFormatting c = EnumChatFormatting.GRAY;
+      ChatFormatting c = ChatFormatting.GRAY;
       String s = "tooltip.pizza.effects.";
       float f = this.saturation;
       if (this.hunger != 0) {
@@ -40,7 +40,7 @@ public class PizzaFoodEffect implements PizzaEffect {
       }
 
       if (f < 0.0F) {
-         c = EnumChatFormatting.RED;
+         c = ChatFormatting.RED;
          s = s + ".minus";
          f *= -1.0F;
       }

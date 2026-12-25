@@ -88,7 +88,7 @@ public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAct
 
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       if (isBroken(stack)) {
-         list.add(EnumChatFormatting.ITALIC + Language.translateToLocal("tooltip.bow.broken"));
+         list.add(ChatFormatting.ITALIC + Language.translateToLocal("tooltip.bow.broken"));
       }
    }
 

@@ -160,7 +160,7 @@ public class HudElementUtilityBelt extends HudElement {
 
                         GL11.glEnable(3553);
                         if (opacity > 3) {
-                           String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
+                           String s = (entry.usesRemaining <= 0 ? ChatFormatting.RED.toString() : "") + entry.usesRemaining;
                            this.drawString(this.mc.font, s, 18 - this.mc.font.getStringWidth(s), -2, 16777215 | opacity << 24);
                         }
 
@@ -184,7 +184,7 @@ public class HudElementUtilityBelt extends HudElement {
                   this.mc.getTextureManager().bindTexture(ICONS);
                   this.drawTexturedModalRect(-9, -9, 0 + Equipment.get(this.mc.player, iter.hero).equipmentType.ordinal * 18, 65, 18, 18);
                   if (opacity > 3) {
-                     String s = (entry.usesRemaining <= 0 ? EnumChatFormatting.RED.toString() : "") + entry.usesRemaining;
+                     String s = (entry.usesRemaining <= 0 ? ChatFormatting.RED.toString() : "") + entry.usesRemaining;
                      this.drawString(this.mc.font, s, 10 - this.mc.font.getStringWidth(s), 1, 16777215 | opacity << 24);
                   }
 

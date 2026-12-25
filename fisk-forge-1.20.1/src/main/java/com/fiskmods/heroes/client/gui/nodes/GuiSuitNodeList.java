@@ -42,10 +42,10 @@ public class GuiSuitNodeList extends GuiAbstractList<Hero> {
          float scroll = SHRenderHelper.interpolate(this.scrollDistance, this.prevScrollDistance);
          float y = this.top + 4 - scroll + this.hoveredIndex * this.slotHeight + this.field_27261_r;
          if (y <= this.bottom && y + height >= this.top) {
-            String s = EnumChatFormatting.YELLOW + EnumChatFormatting.BOLD.toString() + (this.isInput ? ">" : "<");
+            String s = ChatFormatting.YELLOW + ChatFormatting.BOLD.toString() + (this.isInput ? ">" : "<");
             GL11.glPushMatrix();
             if (!this.parent.canMove(this.isInput)) {
-               s = EnumChatFormatting.RED + EnumChatFormatting.BOLD.toString() + "X";
+               s = ChatFormatting.RED + ChatFormatting.BOLD.toString() + "X";
             }
 
             if (this.isInput) {

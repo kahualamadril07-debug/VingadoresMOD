@@ -21,8 +21,8 @@ import com.fiskmods.heroes.common.compat.IIcon;
 import com.fiskmods.heroes.common.compat.I18n;
 
 public class ItemBullet extends Item implements IItemListEntry {
-   public static final EnumChatFormatting[] BAR_COLORS = new EnumChatFormatting[]{
-      EnumChatFormatting.GREEN, EnumChatFormatting.YELLOW, EnumChatFormatting.GOLD, EnumChatFormatting.RED, EnumChatFormatting.DARK_RED
+   public static final ChatFormatting[] BAR_COLORS = new ChatFormatting[]{
+      ChatFormatting.GREEN, ChatFormatting.YELLOW, ChatFormatting.GOLD, ChatFormatting.RED, ChatFormatting.DARK_RED
    };
 
    public ItemBullet() {
@@ -45,18 +45,18 @@ public class ItemBullet extends Item implements IItemListEntry {
       list.add("");
       if (modifiers.length > 0) {
          for (BulletModifier modifier : modifiers) {
-            list.add(modifier.color.toString() + EnumChatFormatting.ITALIC + modifier.getLocalizedName());
+            list.add(modifier.color.toString() + ChatFormatting.ITALIC + modifier.getLocalizedName());
             if (flag1) {
                List<String> list1 = Minecraft.getInstance().font.listFormattedStringToWidth(modifier.getLocalizedDesc(), 160);
 
                for (int i = 0; i < list1.size(); i++) {
-                  list.add(EnumChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list1.get(i));
+                  list.add(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list1.get(i));
                }
             }
          }
 
          if (!flag1) {
-            list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + Language.translateToLocal("tooltip.bullet.info"));
+            list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + Language.translateToLocal("tooltip.bullet.info"));
          }
 
          list.add("");
@@ -76,17 +76,17 @@ public class ItemBullet extends Item implements IItemListEntry {
       while (i < 5) {
          s = s + "\u25ae";
          if (++i == strength) {
-            s = s + EnumChatFormatting.DARK_GRAY;
+            s = s + ChatFormatting.DARK_GRAY;
          }
       }
 
-      return s + EnumChatFormatting.GRAY;
+      return s + ChatFormatting.GRAY;
    }
 
    public static void addDamageString(float f, List<String> list) {
       list.add(
          Language.translateToLocalFormatted(
-            "tooltip.bullet.damage", new Object[]{EnumChatFormatting.GOLD + "+" + ItemStack.field_111284_a.format(f) + EnumChatFormatting.DARK_GREEN}
+            "tooltip.bullet.damage", new Object[]{ChatFormatting.GOLD + "+" + ItemStack.field_111284_a.format(f) + ChatFormatting.DARK_GREEN}
          )
       );
    }
@@ -97,11 +97,11 @@ public class ItemBullet extends Item implements IItemListEntry {
             Language.translateToLocalFormatted(
                s,
                new Object[]{
-                  (f < 0.0F ? EnumChatFormatting.RED : EnumChatFormatting.BLUE)
+                  (f < 0.0F ? ChatFormatting.RED : ChatFormatting.BLUE)
                      + (f > 0.0F ? "+" : "")
                      + ItemStack.field_111284_a.format(f * 100.0F)
                      + "%"
-                     + EnumChatFormatting.DARK_GREEN
+                     + ChatFormatting.DARK_GREEN
                }
             )
          );
@@ -114,11 +114,11 @@ public class ItemBullet extends Item implements IItemListEntry {
             Language.translateToLocalFormatted(
                "tooltip.bullet.recoil",
                new Object[]{
-                  (f > 1.0F ? EnumChatFormatting.RED : EnumChatFormatting.BLUE)
+                  (f > 1.0F ? ChatFormatting.RED : ChatFormatting.BLUE)
                      + (f > 1.0F ? "+" : "")
                      + ItemStack.field_111284_a.format((f - 1.0F) * 100.0F)
                      + "%"
-                     + EnumChatFormatting.DARK_GREEN
+                     + ChatFormatting.DARK_GREEN
                }
             )
          );

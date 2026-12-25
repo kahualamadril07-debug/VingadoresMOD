@@ -69,7 +69,7 @@ public class GuiBulletPress extends GuiContainer {
       BulletCasing casing = BulletCasing.REGISTRY.fromStack(this.container.craftMatrix.getItem(1));
       BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(this.container.craftMatrix.getItem(2));
       if (casing != null) {
-         EnumChatFormatting c = ItemBullet.BAR_COLORS[casing.tolerance - 1];
+         ChatFormatting c = ItemBullet.BAR_COLORS[casing.tolerance - 1];
          SHRenderHelper.setChatColor(c, false);
          this.drawTexturedModalRect(this.guiLeft + 71, this.guiTop + 44, 176, 21, casing.tolerance * 5, 6);
          SHRenderHelper.setChatColor(c, true);
@@ -77,7 +77,7 @@ public class GuiBulletPress extends GuiContainer {
       }
 
       if (propellant != null) {
-         EnumChatFormatting c = ItemBullet.BAR_COLORS[propellant.power - 1];
+         ChatFormatting c = ItemBullet.BAR_COLORS[propellant.power - 1];
          SHRenderHelper.setChatColor(c, false);
          this.drawTexturedModalRect(this.guiLeft + 71, this.guiTop + 55, 176, 21, propellant.power * 5, 6);
          SHRenderHelper.setChatColor(c, true);

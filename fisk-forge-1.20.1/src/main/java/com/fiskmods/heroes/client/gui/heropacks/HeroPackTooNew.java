@@ -25,7 +25,7 @@ public class HeroPackTooNew extends AbstractHeroPackInfo {
 
    @Override
    public String getDescription() {
-      return EnumChatFormatting.RED + this.exception.getMessage();
+      return ChatFormatting.RED + this.exception.getMessage();
    }
 
    @Override

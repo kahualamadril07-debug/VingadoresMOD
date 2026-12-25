@@ -137,7 +137,7 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
             x1 -= f * this.font.getStringWidth(s) - Mth.cos(angle) * 5.0F;
             y1 -= this.mc.font.FONT_HEIGHT / 2 - Mth.sin(angle) * 5.0F;
             if (index >= this.available.length || !this.available[index]) {
-               s = EnumChatFormatting.GRAY + EnumChatFormatting.ITALIC.toString() + s;
+               s = ChatFormatting.GRAY + ChatFormatting.ITALIC.toString() + s;
             }
 
             GL11.glPushMatrix();

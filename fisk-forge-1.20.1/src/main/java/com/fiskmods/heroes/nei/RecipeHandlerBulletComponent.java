@@ -214,11 +214,11 @@ public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegi
             stats.add("");
 
             for (BulletModifier modifier : tip.getModifiers()) {
-               stats.add(modifier.color.toString() + EnumChatFormatting.ITALIC + modifier.getLocalizedName());
+               stats.add(modifier.color.toString() + ChatFormatting.ITALIC + modifier.getLocalizedName());
                List<String> list = GuiDraw.fontRenderer.listFormattedStringToWidth(modifier.getLocalizedDesc(), 140);
 
                for (int i = 0; i < list.size(); i++) {
-                  stats.add(EnumChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list.get(i));
+                  stats.add(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + list.get(i));
                }
             }
          }

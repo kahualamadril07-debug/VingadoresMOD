@@ -76,7 +76,7 @@ public class BlockDisplayHologram extends BaseEntityBlock {
             if (!tile.isOwner(player)) {
                player.sendSystemMessage(
                   new ChatComponentTranslation("message.displayStand.notOwner", new Object[0])
-                     .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
+                     .setChatStyle(new ChatStyle().setColor(ChatFormatting.RED))
                );
                return;
             }

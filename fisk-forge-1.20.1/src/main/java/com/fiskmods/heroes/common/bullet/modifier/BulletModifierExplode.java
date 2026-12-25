@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
 public class BulletModifierExplode extends BulletModifier {
-   public BulletModifierExplode(EnumChatFormatting color) {
+   public BulletModifierExplode(ChatFormatting color) {
       super(color);
    }
 

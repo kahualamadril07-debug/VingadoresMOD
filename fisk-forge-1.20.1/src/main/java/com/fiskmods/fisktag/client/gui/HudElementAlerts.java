@@ -138,7 +138,7 @@ public class HudElementAlerts extends HudElement {
          GL11.glEnable(3553);
          if (alpha > 4) {
             GL11.glPushMatrix();
-            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.font, EnumChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
+            HudElementAlerts.this.drawCenteredString(HudElementAlerts.this.mc.font, ChatFormatting.GRAY + bottom, x, y + 4, 16777215 | alpha << 24);
             GL11.glTranslatef(x, y - 12, 0.0F);
             GL11.glScalef(1.5F, 1.5F, 1.5F);
             HudElementAlerts.this.drawCenteredString(

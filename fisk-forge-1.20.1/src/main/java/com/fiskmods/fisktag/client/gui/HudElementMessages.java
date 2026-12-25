@@ -75,7 +75,7 @@ public class HudElementMessages extends HudElement {
                }
 
                if (this.messages.size() > 0) {
-                  as[0] = as[0] + String.format("%s%s (1/%d)", EnumChatFormatting.GRAY, EnumChatFormatting.ITALIC, this.messages.size() + 1);
+                  as[0] = as[0] + String.format("%s%s (1/%d)", ChatFormatting.GRAY, ChatFormatting.ITALIC, this.messages.size() + 1);
                }
 
                HudElementMessages.this.drawCenteredString(HudElementMessages.this.mc.font, as[0], x, y, -1);

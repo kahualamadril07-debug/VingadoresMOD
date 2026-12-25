@@ -12,7 +12,7 @@ public class TextLink extends TextString {
 
    @Override
    public String getContent() {
-      return EnumChatFormatting.BLUE + super.getContent();
+      return ChatFormatting.BLUE + super.getContent();
    }
 
    @Override

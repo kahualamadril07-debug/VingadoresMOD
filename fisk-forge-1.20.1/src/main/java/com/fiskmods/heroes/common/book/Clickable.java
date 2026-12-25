@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 
 public abstract class Clickable {
    public List<Rectangle> bounds = new ArrayList<>();
-   public EnumChatFormatting color = EnumChatFormatting.BLACK;
+   public ChatFormatting color = ChatFormatting.BLACK;
 
    public Clickable() {
    }
@@ -18,7 +18,7 @@ public abstract class Clickable {
       return this;
    }
 
-   public Clickable setColor(EnumChatFormatting format) {
+   public Clickable setColor(ChatFormatting format) {
       this.color = format;
       return this;
    }

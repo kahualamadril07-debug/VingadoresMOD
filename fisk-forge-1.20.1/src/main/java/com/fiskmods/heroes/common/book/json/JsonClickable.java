@@ -9,7 +9,7 @@ public class JsonClickable {
    private String link;
    private String align;
    private List<Rectangle> bounds;
-   private EnumChatFormatting color;
+   private ChatFormatting color;
 
    public JsonClickable() {
    }
@@ -38,9 +38,9 @@ public class JsonClickable {
       return this.bounds;
    }
 
-   public EnumChatFormatting getColor() {
+   public ChatFormatting getColor() {
       if (this.color == null) {
-         this.color = EnumChatFormatting.BLACK;
+         this.color = ChatFormatting.BLACK;
       }
 
       return this.color;

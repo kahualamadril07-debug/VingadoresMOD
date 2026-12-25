@@ -31,7 +31,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
          int progress = Math.min(Mth.floor(heroes.size() / (float)max * 100.0F), 100);
          String var9 = s
             + "\n\n"
-            + (heroes.size() < max ? "" : EnumChatFormatting.GREEN)
+            + (heroes.size() < max ? "" : ChatFormatting.GREEN)
             + I18n.format(SHAchievements.ALL_SUITS.statId + ".progress", new Object[]{progress});
          if (heroes.size() < max) {
             if (GuiScreen.isShiftKeyDown()) {
@@ -42,7 +42,7 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
                   .filter(t -> !t.isHidden() && t.getDomain().equals("fiskheroes") && !heroes.contains(t))
                   .sorted(Hero.COMPARING_TIER)
                   .toArray(Hero[]::new);
-               j.add(I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.shown", new Object[0]) + EnumChatFormatting.RED);
+               j.add(I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.shown", new Object[0]) + ChatFormatting.RED);
 
                for (int i = 0; i < Math.min(missing.length, 5); i++) {
                   j.add("- " + SHFormatHelper.formatHero(missing[i].getDefault()));
@@ -50,24 +50,24 @@ public enum StatStringFormatAllSuits implements IStatStringFormat {
 
                if (missing.length > 5) {
                   j.add(
-                     EnumChatFormatting.DARK_GRAY
-                        + EnumChatFormatting.ITALIC.toString()
+                     ChatFormatting.DARK_GRAY
+                        + ChatFormatting.ITALIC.toString()
                         + I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.more", new Object[]{missing.length - 5})
-                        + EnumChatFormatting.RESET
+                        + ChatFormatting.RESET
                   );
                }
 
-               s = var9 + "\n\n" + j.toString() + EnumChatFormatting.GRAY;
+               s = var9 + "\n\n" + j.toString() + ChatFormatting.GRAY;
             } else {
                s = var9
                   + "\n"
-                  + EnumChatFormatting.DARK_GRAY
-                  + EnumChatFormatting.ITALIC
+                  + ChatFormatting.DARK_GRAY
+                  + ChatFormatting.ITALIC
                   + I18n.format(SHAchievements.ALL_SUITS.statId + ".missing.hidden", new Object[0])
-                  + EnumChatFormatting.GRAY;
+                  + ChatFormatting.GRAY;
             }
          } else {
-            s = var9 + EnumChatFormatting.GRAY;
+            s = var9 + ChatFormatting.GRAY;
          }
       }
 

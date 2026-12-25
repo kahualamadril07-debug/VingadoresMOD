@@ -158,9 +158,9 @@ public class RecipeHandlerPizzaIngredient extends TemplateRecipeHandler {
                this.effects
                   .add(
                      s
-                        + EnumChatFormatting.DARK_GRAY
+                        + ChatFormatting.DARK_GRAY
                         + " - "
-                        + EnumChatFormatting.DARK_GREEN
+                        + ChatFormatting.DARK_GREEN
                         + I18n.format(
                            "tooltip.pizza.flavor." + FlavorAttributes.getFlavors(e.getValue()).stream().findFirst().orElse("unknown"), new Object[0]
                         )

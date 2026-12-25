@@ -318,7 +318,7 @@ public enum CommonEventHandler {
          if (!(player instanceof ServerPlayer) || ((ServerPlayer)player).playerNetServerHandler != null) {
             player.sendSystemMessage(
                new ChatComponentTranslation("message.eternium.needTutridium." + (1 + player.getRNG().nextInt(4)), new Object[0])
-                  .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
+                  .setChatStyle(new ChatStyle().setColor(ChatFormatting.RED))
             );
          }
 

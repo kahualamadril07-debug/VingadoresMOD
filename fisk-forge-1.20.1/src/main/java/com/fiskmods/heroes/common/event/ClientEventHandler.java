@@ -192,7 +192,7 @@ public enum ClientEventHandler {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (!b.enabled && b.isMouseOver() && b instanceof GuiHeroPackButton) {
                SHReflection.drawHoveringText(
-                  event.gui, Arrays.asList(EnumChatFormatting.RED + I18n.format("gui.heropacks.disabled", new Object[0])), event.mouseX, event.mouseY
+                  event.gui, Arrays.asList(ChatFormatting.RED + I18n.format("gui.heropacks.disabled", new Object[0])), event.mouseX, event.mouseY
                );
             }
          }
@@ -203,7 +203,7 @@ public enum ClientEventHandler {
                   event.gui,
                   Arrays.asList(
                      I18n.format("gui.fisk_server.button.line1", new Object[0]),
-                     EnumChatFormatting.YELLOW + I18n.format("gui.fisk_server.button.line2", new Object[0])
+                     ChatFormatting.YELLOW + I18n.format("gui.fisk_server.button.line2", new Object[0])
                   ),
                   event.mouseX,
                   event.mouseY
@@ -307,10 +307,10 @@ public enum ClientEventHandler {
                if (stack != null && (iter = ItemHeroArmor.get(stack)) != null && (n = iter.hero.getIterations().size()) > 1) {
                   event.toolTip
                      .add(
-                        EnumChatFormatting.DARK_AQUA
-                           + EnumChatFormatting.ITALIC.toString()
+                        ChatFormatting.DARK_AQUA
+                           + ChatFormatting.ITALIC.toString()
                            + I18n.format("tooltip.suit.cycleAlt", new Object[0])
-                           + EnumChatFormatting.AQUA
+                           + ChatFormatting.AQUA
                            + String.format(" (%s/%s)", iter.getId() + 2, n)
                      );
                }
@@ -320,7 +320,7 @@ public enum ClientEventHandler {
          }
 
          if (!ItemHeroArmor.isSurvival(event.itemStack)) {
-            event.toolTip.add(EnumChatFormatting.RED + I18n.format("tooltip.suit.creative", new Object[0]));
+            event.toolTip.add(ChatFormatting.RED + I18n.format("tooltip.suit.creative", new Object[0]));
          }
       }
    }

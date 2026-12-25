@@ -695,7 +695,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    public String getCommandSenderName() {
       if (this.getArrowItem() != null) {
          return this.getArrowItem().hasCustomHoverName()
-            ? String.format("%s[%s]%s", EnumChatFormatting.AQUA, this.getArrowItem().getHoverName(), EnumChatFormatting.RESET)
+            ? String.format("%s[%s]%s", ChatFormatting.AQUA, this.getArrowItem().getHoverName(), ChatFormatting.RESET)
             : this.getArrowItem().getItem().getItemStackDisplayName(this.getArrowItem());
       } else {
          return super.getName().getString();

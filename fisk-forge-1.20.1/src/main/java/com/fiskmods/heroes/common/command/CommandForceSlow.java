@@ -27,12 +27,12 @@ public class CommandForceSlow extends CommandSH {
             TickrateHandler.INSTANCE.forceSlow = amount;
             SHNetworkManager.wrapper.sendToAll(new MessageForceSlow(amount));
             IChatComponent component = new ChatComponentTranslation("commands.forceslow.success." + (i > 0 ? "on" : "off"), new Object[0])
-               .setChatStyle(new ChatStyle().setColor(i > 0 ? EnumChatFormatting.GREEN : EnumChatFormatting.RED));
+               .setChatStyle(new ChatStyle().setColor(i > 0 ? ChatFormatting.GREEN : ChatFormatting.RED));
             MinecraftServer.getServer()
                .getConfigurationManager()
                .sendChatMsg(
                   new ChatComponentTranslation("commands.forceslow.success", new Object[]{component, Math.round(amount * 100.0F)})
-                     .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD))
+                     .setChatStyle(new ChatStyle().setColor(ChatFormatting.GOLD))
                );
          }
       } else {

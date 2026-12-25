@@ -74,9 +74,9 @@ public class CommandFiskTag extends CommandBase {
                IChatComponent result = new ChatComponentTranslation(
                      "commands.fisktag.setup.status.query." + (data.isEnabled() ? "enabled" : "disabled"), new Object[0]
                   )
-                  .setChatStyle(new ChatStyle().setColor(data.isActive() ? EnumChatFormatting.GREEN : EnumChatFormatting.RED));
+                  .setChatStyle(new ChatStyle().setColor(data.isActive() ? ChatFormatting.GREEN : ChatFormatting.RED));
                IChatComponent message = new ChatComponentTranslation("commands.fisktag.setup.status.query", new Object[]{result})
-                  .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD));
+                  .setChatStyle(new ChatStyle().setColor(ChatFormatting.GOLD));
                sender.sendSystemMessage(message);
                return;
             }
@@ -359,7 +359,7 @@ public class CommandFiskTag extends CommandBase {
                      synchronized (data.maps) {
                         if (data.maps.size() > 0) {
                            ChatComponentTranslation message = new ChatComponentTranslation("commands.fisktag.maps.list.count", new Object[]{data.maps.size()});
-                           message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
+                           message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
                            sender.sendSystemMessage(message);
 
                            for (Entry<String, FTMap> e : data.maps.entrySet()) {

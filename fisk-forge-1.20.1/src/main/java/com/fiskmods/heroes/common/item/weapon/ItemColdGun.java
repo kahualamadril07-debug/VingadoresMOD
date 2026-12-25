@@ -59,7 +59,7 @@ public class ItemColdGun extends ItemUntextured implements ICooldownWeapon, IMod
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       list.add(
          I18n.format(
-            "tooltip.mode", new Object[]{EnumChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getDescriptionId(), new Object[0])}
+            "tooltip.mode", new Object[]{ChatFormatting.AQUA + I18n.format(ColdGunMode.STATE.get(stack).getDescriptionId(), new Object[0])}
          )
       );
    }

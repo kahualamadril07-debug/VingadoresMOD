@@ -107,7 +107,7 @@ public enum HeroPackEngine {
             if (!this.warnings.isEmpty()) {
                IChatComponent line1 = new ChatComponentTranslation("commands.fiskheroes.reload.error.startup", new Object[]{this.warnings.size()});
                IChatComponent line2 = new ChatComponentTranslation("commands.fiskheroes.reload.error.debug", new Object[0]);
-               line2.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+               line2.getChatStyle().setColor(ChatFormatting.YELLOW);
                ClientEventHandler.INSTANCE.addMessage(line1);
                ClientEventHandler.INSTANCE.addMessage(line2);
             }
@@ -204,7 +204,7 @@ public enum HeroPackEngine {
          }
       } catch (Exception e) {
          IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.reload.error.sounds", new Object[0]);
-         message.getChatStyle().setColor(EnumChatFormatting.RED);
+         message.getChatStyle().setColor(ChatFormatting.RED);
          ClientEventHandler.INSTANCE.addMessage(message);
          LOGGER.error("Unable to index sounds:");
          e.printStackTrace();
@@ -278,7 +278,7 @@ public enum HeroPackEngine {
                         SHNetworkManager.wrapper.sendToServer(new MessageHeroPacks.FinishSync());
                      } catch (Exception e) {
                         IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.reload.error.client", new Object[0]);
-                        message.getChatStyle().setColor(EnumChatFormatting.RED);
+                        message.getChatStyle().setColor(ChatFormatting.RED);
                         ClientEventHandler.INSTANCE.addMessage(message);
                         LOGGER.error("Client HeroPack reloading failed:");
                         e.printStackTrace();
@@ -348,7 +348,7 @@ public enum HeroPackEngine {
             for (int i = 0; i < astring.length; i++) {
                s = s
                   + "\n"
-                  + (i == 0 ? astring[0] : StringUtil.repeat(' ', i * 2 - 2) + EnumChatFormatting.YELLOW + "\ufe42" + EnumChatFormatting.RESET + astring[i]);
+                  + (i == 0 ? astring[0] : StringUtil.repeat(' ', i * 2 - 2) + ChatFormatting.YELLOW + "\ufe42" + ChatFormatting.RESET + astring[i]);
             }
 
             s = "In:" + s;
@@ -358,14 +358,14 @@ public enum HeroPackEngine {
 
             IChatComponent hoverText = new ChatComponentText(s);
             IChatComponent message = new ChatComponentText(w.message);
-            hoverText.getChatStyle().setColor(EnumChatFormatting.UNDERLINE);
+            hoverText.getChatStyle().setColor(ChatFormatting.UNDERLINE);
             message.getChatStyle().setChatHoverEvent(new HoverEvent(Action.SHOW_TEXT, hoverText));
-            message.getChatStyle().setColor(EnumChatFormatting.RED);
+            message.getChatStyle().setColor(ChatFormatting.RED);
             logger.accept(message);
          }
       } else {
          IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.reload.error.debug" + (shortWarning ? ".short" : ""), new Object[0]);
-         message.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+         message.getChatStyle().setColor(ChatFormatting.YELLOW);
          logger.accept(message);
       }
    }

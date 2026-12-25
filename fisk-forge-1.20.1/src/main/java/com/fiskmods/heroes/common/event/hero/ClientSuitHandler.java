@@ -134,7 +134,7 @@ public enum ClientSuitHandler {
                      }
 
                      if (flag) {
-                        disguise = EnumChatFormatting.GRAY + disguise;
+                        disguise = ChatFormatting.GRAY + disguise;
                      }
 
                      SHReflection.renderNametag((RenderPlayer)rend, player, event.x, event.y + yOffset, event.z, disguise, f, dist);

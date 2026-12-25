@@ -32,14 +32,14 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         String filled = EnumChatFormatting.BOLD + s.toString();
+         String filled = ChatFormatting.BOLD + s.toString();
          s = new StringBuilder();
 
          for (int i = prog; i < 6; i++) {
             s.append('\u25a0');
          }
 
-         String blank = EnumChatFormatting.BOLD + s.toString();
+         String blank = ChatFormatting.BOLD + s.toString();
          int c = 4210752;
          if (this.hasControl(match, team)) {
             c = SHRenderHelper.blend(c, SHRenderHelper.getShadowColor(color), (1.0F + (float)Math.sin(System.currentTimeMillis() / 150.0)) / 2.0F);
@@ -65,7 +65,7 @@ public class GamemodeKingOfTheHill extends GamemodeController {
             s.append('\u25a0');
          }
 
-         return Minecraft.getInstance().font.getStringWidth(EnumChatFormatting.BOLD + s.toString());
+         return Minecraft.getInstance().font.getStringWidth(ChatFormatting.BOLD + s.toString());
       }
    };
 

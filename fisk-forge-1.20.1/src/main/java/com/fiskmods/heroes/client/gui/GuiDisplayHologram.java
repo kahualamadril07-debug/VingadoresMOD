@@ -80,11 +80,11 @@ public class GuiDisplayHologram extends GuiContainer {
       List<String> list = new ArrayList<>();
       list.add(I18n.format("gui.display_hologram." + title, new Object[0]));
       if (state) {
-         list.add("  " + EnumChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
-         list.add("> " + EnumChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
+         list.add("  " + ChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
+         list.add("> " + ChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
       } else {
-         list.add("> " + EnumChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
-         list.add("  " + EnumChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
+         list.add("> " + ChatFormatting.YELLOW + I18n.format("gui.display_hologram." + title + "." + a, new Object[0]));
+         list.add("  " + ChatFormatting.GRAY + I18n.format("gui.display_hologram." + title + "." + b, new Object[0]));
       }
 
       return list;

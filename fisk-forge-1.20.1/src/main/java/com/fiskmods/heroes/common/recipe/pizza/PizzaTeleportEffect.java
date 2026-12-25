@@ -42,7 +42,7 @@ public class PizzaTeleportEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return EnumChatFormatting.LIGHT_PURPLE
+      return ChatFormatting.LIGHT_PURPLE
          + Language.translateToLocalFormatted("tooltip.pizza.effects.teleport", new Object[]{ItemStack.field_111284_a.format(this.range * (1 + amplified))});
    }
 

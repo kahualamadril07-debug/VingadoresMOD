@@ -50,6 +50,6 @@ public class PizzaPotionEffect implements PizzaEffect {
          s = s + " (" + StringUtil.ticksToElapsedTime(i) + ")";
       }
 
-      return (this.potion.isBadEffect() ? EnumChatFormatting.RED : EnumChatFormatting.GRAY) + s;
+      return (this.potion.isBadEffect() ? ChatFormatting.RED : ChatFormatting.GRAY) + s;
    }
 }

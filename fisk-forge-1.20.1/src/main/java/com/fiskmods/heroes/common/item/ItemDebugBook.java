@@ -34,7 +34,7 @@ public class ItemDebugBook extends ItemMetahumanLog {
 
          list.add(s);
          if (!file.isFile() || !file.exists()) {
-            list.add(EnumChatFormatting.RED + I18n.format("item.debug_book.invalid", new Object[0]));
+            list.add(ChatFormatting.RED + I18n.format("item.debug_book.invalid", new Object[0]));
          }
       }
    }

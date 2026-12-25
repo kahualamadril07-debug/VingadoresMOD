@@ -43,7 +43,7 @@ public class PagePower extends Page {
             e -> {
                j.add(
                   "\t"
-                     + EnumChatFormatting.DARK_AQUA
+                     + ChatFormatting.DARK_AQUA
                      + String.format("* <link=%s?c=%s>%s</link>", e.modifier.getDescriptionId(), "DARK_AQUA", e.modifier.getLocalizedName())
                );
                String sx = e.modifier.format(e, "   ");

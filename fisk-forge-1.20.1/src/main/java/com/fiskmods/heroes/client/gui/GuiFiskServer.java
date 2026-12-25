@@ -84,7 +84,7 @@ public class GuiFiskServer extends GuiScreen {
          this.drawHoveringText(
             Arrays.asList(
                I18n.format(this.addServerButtonHovered ? "selectServer.add" : "selectServer.select", new Object[0]),
-               EnumChatFormatting.YELLOW + this.hoveredServer.getServerData().serverIP
+               ChatFormatting.YELLOW + this.hoveredServer.getServerData().serverIP
             ),
             mouseX,
             mouseY,
@@ -124,7 +124,7 @@ public class GuiFiskServer extends GuiScreen {
          GL11.glScalef(scale, scale, 1.0F);
          this.drawCenteredString(
             this.font,
-            (this.addServerButtonHovered ? EnumChatFormatting.YELLOW : EnumChatFormatting.GRAY) + "+",
+            (this.addServerButtonHovered ? ChatFormatting.YELLOW : ChatFormatting.GRAY) + "+",
             0,
             -this.font.FONT_HEIGHT / 2,
             -1

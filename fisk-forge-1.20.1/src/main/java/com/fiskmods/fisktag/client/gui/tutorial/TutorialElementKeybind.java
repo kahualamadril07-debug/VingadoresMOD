@@ -27,7 +27,7 @@ public class TutorialElementKeybind extends TutorialElementText {
 
    public static IChatComponent createScrollTranslation() {
       IChatComponent text = new ChatComponentTranslation("key.desc.scroll", new Object[0]);
-      text.getChatStyle().setColor(EnumChatFormatting.GOLD);
+      text.getChatStyle().setColor(ChatFormatting.GOLD);
       return text;
    }
 
@@ -35,7 +35,7 @@ public class TutorialElementKeybind extends TutorialElementText {
       IChatComponent text = (IChatComponent)(c != -100 && c != -99
          ? new ChatComponentText("'" + GameSettings.getKeyDisplayString(c) + "'")
          : new ChatComponentTranslation(c == -100 ? "key.desc.lmb" : "key.desc.rmb", new Object[0]));
-      text.getChatStyle().setColor(EnumChatFormatting.GOLD);
+      text.getChatStyle().setColor(ChatFormatting.GOLD);
       return text;
    }
 

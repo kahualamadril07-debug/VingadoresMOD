@@ -158,13 +158,13 @@ public class GuiSuitAugmentor extends GuiContainer {
             String var17 = I18n.format("attribute.name." + b.entry.attribute.getAttributeUnlocalizedName(), new Object[0]);
             if (b.level() > 0) {
                if (b.defaulted) {
-                  var17 = var17 + EnumChatFormatting.GRAY;
+                  var17 = var17 + ChatFormatting.GRAY;
                }
 
                var17 = var17 + " " + I18n.format("enchantment.level." + b.level(), new Object[0]);
             }
 
-            list.add(EnumChatFormatting.GOLD + var17);
+            list.add(ChatFormatting.GOLD + var17);
             if (!map.isEmpty()) {
                IAttributeEntry a = map.get(b.entry.attribute);
                if (a != null) {
@@ -362,10 +362,10 @@ public class GuiSuitAugmentor extends GuiContainer {
             this.t.drawTexturedModalRect(-8, -8, 160 + level * 16, 0, 16, 16);
             GL11.glPushMatrix();
             GL11.glTranslatef(0.0F, 0.0F, 1.0F);
-            String sx = EnumChatFormatting.BOLD + I18n.format("enchantment.level." + level, new Object[0]);
+            String sx = ChatFormatting.BOLD + I18n.format("enchantment.level." + level, new Object[0]);
             this.t.drawString(this.t.font, sx, 7 - this.t.font.getStringWidth(sx) / 2, 3, this.defaulted ? 13027014 : -1);
             if (level >= this.entry.max) {
-               String var7 = EnumChatFormatting.BOLD + I18n.format("gui.suit_augmentor.max", new Object[0]);
+               String var7 = ChatFormatting.BOLD + I18n.format("gui.suit_augmentor.max", new Object[0]);
                this.t.drawString(this.t.font, var7, -this.t.font.getStringWidth(var7) / 2, -14, -1);
             } else {
                GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

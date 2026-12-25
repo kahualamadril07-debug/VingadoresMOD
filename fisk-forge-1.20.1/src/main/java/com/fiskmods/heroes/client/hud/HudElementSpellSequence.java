@@ -37,7 +37,7 @@ public class HudElementSpellSequence extends HudElement {
          for (int j = 0; j < keys.length; j++) {
             KeySequence.Key key = keys[j];
             sj.add(
-               (j == i ? EnumChatFormatting.RESET : (j < i ? EnumChatFormatting.DARK_GRAY : EnumChatFormatting.WHITE))
+               (j == i ? ChatFormatting.RESET : (j < i ? ChatFormatting.DARK_GRAY : ChatFormatting.WHITE))
                   + GameSettings.getKeyDisplayString(key.get().getKeyCode())
             );
          }

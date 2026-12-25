@@ -54,7 +54,7 @@ public class HudElementAmmo extends HudElement {
             return true;
          }
 
-         String s = EnumChatFormatting.ITALIC + I18n.format("gui.ingame.reload", new Object[]{this.reloadKey});
+         String s = ChatFormatting.ITALIC + I18n.format("gui.ingame.reload", new Object[]{this.reloadKey});
          float t = this.mc.player.tickCount + FiskHeroes.proxy.getRenderTick();
          int a = Math.max(Math.round(255.0F * this.reloadPrompt * Math.min(0.7F + Mth.sin(t / 5.0F * (float) Math.PI / 2.0F) * 0.3F, 1.0F)), 4)
             << 24;
@@ -271,7 +271,7 @@ public class HudElementAmmo extends HudElement {
          GL11.glShadeModel(7424);
          GL11.glEnable(3553);
          this.finishAlpha();
-         String s = usesAmmo ? ammo + EnumChatFormatting.DARK_GRAY.toString() + "/" + EnumChatFormatting.GRAY + max : "\u221e";
+         String s = usesAmmo ? ammo + ChatFormatting.DARK_GRAY.toString() + "/" + ChatFormatting.GRAY + max : "\u221e";
          this.drawString(this.mc.font, s, x - w / 2 - 10 - this.mc.font.getStringWidth(s), (int)cy + 2, ammo == 0 && usesAmmo ? 12263456 : c1);
          return true;
       } else {

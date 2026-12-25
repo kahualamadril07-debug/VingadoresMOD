@@ -16,7 +16,7 @@ public class HeroPackException extends Exception {
 
    public void logError(Consumer<IChatComponent> logger) {
       IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.reload.error", new Object[]{this.getMessage()});
-      message.getChatStyle().setColor(EnumChatFormatting.RED);
+      message.getChatStyle().setColor(ChatFormatting.RED);
       logger.accept(message);
    }
 }

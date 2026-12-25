@@ -52,9 +52,9 @@ public class HudElementKeybinds extends HudElement {
             boolean disabled = flag || k.keyValue.equals("SUPER_SPEED") && !Modifier.SUPER_SPEED.isActive(this.mc.player);
             if (!disabled && k.getIsKeyPressed() && k.needsMoreInput()) {
                keyName = keyName
-                  + EnumChatFormatting.GRAY
+                  + ChatFormatting.GRAY
                   + " + "
-                  + EnumChatFormatting.YELLOW
+                  + ChatFormatting.YELLOW
                   + (
                      k.hasScroll()
                         ? I18n.format("key.desc.scroll", new Object[0])
@@ -62,14 +62,14 @@ public class HudElementKeybinds extends HudElement {
                   );
             }
 
-            String s = EnumChatFormatting.YELLOW
+            String s = ChatFormatting.YELLOW
                + keyName
-               + EnumChatFormatting.GRAY
+               + ChatFormatting.GRAY
                + " - "
-               + EnumChatFormatting.RESET
+               + ChatFormatting.RESET
                + I18n.format(k.suitKeyDescription, new Object[0]);
             if (disabled) {
-               s = EnumChatFormatting.STRIKETHROUGH + StringUtil.stripControlCodes(s);
+               s = ChatFormatting.STRIKETHROUGH + StringUtil.stripControlCodes(s);
             }
 
             GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.3F);

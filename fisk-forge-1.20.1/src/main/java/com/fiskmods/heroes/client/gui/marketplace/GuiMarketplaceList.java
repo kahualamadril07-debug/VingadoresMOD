@@ -64,7 +64,7 @@ public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
             this.mc
                .font
                .drawString(
-                  EnumChatFormatting.RED + I18n.format("gui.heropacks.marketplace.list.unavailable", new Object[0]),
+                  ChatFormatting.RED + I18n.format("gui.heropacks.marketplace.list.unavailable", new Object[0]),
                   this.left + size + 12,
                   y + 19,
                   12303291

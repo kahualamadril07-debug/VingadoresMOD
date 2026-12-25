@@ -91,7 +91,7 @@ public class StructureLocator extends Thread {
 
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
-            message.getChatStyle().setColor(EnumChatFormatting.RED);
+            message.getChatStyle().setColor(ChatFormatting.RED);
             this.sender.sendSystemMessage(message);
          } else {
             structures.sort(c);
@@ -113,7 +113,7 @@ public class StructureLocator extends Thread {
          List<ChunkCoordIntPair> structures = this.getStructures(world, this.structureType);
          if (structures.isEmpty()) {
             ChatComponentTranslation message = new ChatComponentTranslation("commands.fiskheroes.structure.locate.failure", new Object[0]);
-            message.getChatStyle().setColor(EnumChatFormatting.RED);
+            message.getChatStyle().setColor(ChatFormatting.RED);
             this.sender.sendSystemMessage(message);
          } else {
             ChunkCoordIntPair chunk = structures.get(0);

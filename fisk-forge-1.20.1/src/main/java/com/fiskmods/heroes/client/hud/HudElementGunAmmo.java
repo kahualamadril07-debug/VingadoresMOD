@@ -30,7 +30,7 @@ public class HudElementGunAmmo extends HudElement {
             int ammo = IReloadableWeapon.getAmmo(stack);
             int max = ((IReloadableWeapon)stack.getItem()).getMaxAmmo(stack);
             Bullet bullet = ammo > 0 ? IGun.getBulletType(stack) : null;
-            String s = EnumChatFormatting.DARK_GRAY + "/" + EnumChatFormatting.GRAY + max;
+            String s = ChatFormatting.DARK_GRAY + "/" + ChatFormatting.GRAY + max;
             int w = this.mc.font.getStringWidth(s) + 19;
             int x = width / 2 - w / 2;
             int y = height / 2 + 26;
@@ -54,7 +54,7 @@ public class HudElementGunAmmo extends HudElement {
             this.mc
                .font
                .drawStringWithShadow(
-                  (ammo > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED) + String.valueOf(ammo) + s,
+                  (ammo > 0 ? ChatFormatting.YELLOW : ChatFormatting.RED) + String.valueOf(ammo) + s,
                   x + 17 - this.mc.font.getStringWidth(String.valueOf(ammo)),
                   y + 18 - this.mc.font.FONT_HEIGHT,
                   16777215 | opacity << 24

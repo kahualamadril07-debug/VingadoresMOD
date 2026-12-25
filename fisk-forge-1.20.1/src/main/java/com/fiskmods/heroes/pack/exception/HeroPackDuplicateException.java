@@ -23,8 +23,8 @@ public class HeroPackDuplicateException extends HeroPackException {
       IChatComponent line2 = new ChatComponentTranslation(
          "commands.fiskheroes.reload.error.duplicate", new Object[]{this.domain, this.location1, this.location2}
       );
-      line1.getChatStyle().setColor(EnumChatFormatting.RED);
-      line2.getChatStyle().setColor(EnumChatFormatting.RED);
+      line1.getChatStyle().setColor(ChatFormatting.RED);
+      line2.getChatStyle().setColor(ChatFormatting.RED);
       logger.accept(line1);
       logger.accept(line2);
    }

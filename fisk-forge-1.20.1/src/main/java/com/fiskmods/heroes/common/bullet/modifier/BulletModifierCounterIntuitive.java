@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.bullet.Bullet;
 import net.minecraft.ChatFormatting;
 
 public class BulletModifierCounterIntuitive extends BulletModifier {
-   public BulletModifierCounterIntuitive(EnumChatFormatting color) {
+   public BulletModifierCounterIntuitive(ChatFormatting color) {
       super(color);
    }
 

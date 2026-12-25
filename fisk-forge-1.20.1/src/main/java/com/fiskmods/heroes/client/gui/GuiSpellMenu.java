@@ -85,7 +85,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
       if (selected) {
          String s = value.spellType.getLocalizedName();
          if (flag) {
-            s = EnumChatFormatting.GRAY.toString() + EnumChatFormatting.STRIKETHROUGH + s;
+            s = ChatFormatting.GRAY.toString() + ChatFormatting.STRIKETHROUGH + s;
          }
 
          if (x1 < x) {
@@ -102,7 +102,7 @@ public class GuiSpellMenu extends GuiRadialMenu<Spell> {
       x1 = (int)((xPos - x) * 0.6F + x);
       y1 = (int)((yPos - y) * 0.6F + y);
       if (flag) {
-         String s = EnumChatFormatting.GRAY + StringUtil.ticksToElapsedTime(value.cooldown);
+         String s = ChatFormatting.GRAY + StringUtil.ticksToElapsedTime(value.cooldown);
          this.drawCenteredString(this.font, s, x1, y1 - this.font.FONT_HEIGHT / 2, -1);
       } else {
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

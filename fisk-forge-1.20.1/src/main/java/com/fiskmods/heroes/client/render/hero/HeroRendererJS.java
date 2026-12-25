@@ -131,8 +131,8 @@ public class HeroRendererJS extends HeroRenderer {
          if (this.warnTimer == 20) {
             IChatComponent text1 = new ChatComponentText("Exception caught while executing Hero Renderer:");
             IChatComponent text2 = new ChatComponentText(this.caughtException.getLocalizedMessage());
-            text1.getChatStyle().setColor(EnumChatFormatting.RED);
-            text2.getChatStyle().setColor(EnumChatFormatting.RED);
+            text1.getChatStyle().setColor(ChatFormatting.RED);
+            text2.getChatStyle().setColor(ChatFormatting.RED);
             this.mc.player.addChatComponentMessage(text1);
             this.mc.player.addChatComponentMessage(text2);
             this.caughtException.printStackTrace();

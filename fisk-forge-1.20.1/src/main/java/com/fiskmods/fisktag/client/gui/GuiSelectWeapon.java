@@ -410,7 +410,7 @@ public class GuiSelectWeapon extends GuiScreen {
       public String getName() {
          HeroIteration iter;
          return this.stack != null && (iter = ItemHeroArmor.get(this.stack)) != null && !iter.isDefault()
-            ? this.name + EnumChatFormatting.DARK_GRAY + " (" + EnumChatFormatting.GRAY + iter.getLocalizedIterName() + EnumChatFormatting.DARK_GRAY + ")"
+            ? this.name + ChatFormatting.DARK_GRAY + " (" + ChatFormatting.GRAY + iter.getLocalizedIterName() + ChatFormatting.DARK_GRAY + ")"
             : this.name;
       }
 

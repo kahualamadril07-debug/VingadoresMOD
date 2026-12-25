@@ -120,16 +120,16 @@ public class Tournament {
                if (count != prevCount) {
                   IChatComponent curr = new ChatComponentText(String.valueOf(count));
                   IChatComponent min = new ChatComponentText(String.valueOf(2));
-                  curr.getChatStyle().setColor(EnumChatFormatting.YELLOW);
-                  min.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+                  curr.getChatStyle().setColor(ChatFormatting.YELLOW);
+                  min.getChatStyle().setColor(ChatFormatting.YELLOW);
                   IChatComponent message = new ChatComponentTranslation("fisktag.ingame.tournament.waiting", new Object[]{curr, min});
-                  message.getChatStyle().setColor(EnumChatFormatting.GOLD);
+                  message.getChatStyle().setColor(ChatFormatting.GOLD);
                   message.getChatStyle().setBold(true);
                   FTHelper.broadcastChatMessage(world, message);
                }
             } else if (prevCount < 2) {
                IChatComponent message = new ChatComponentTranslation("fisktag.ingame.tournament.starting", new Object[0]);
-               message.getChatStyle().setColor(EnumChatFormatting.GOLD);
+               message.getChatStyle().setColor(ChatFormatting.GOLD);
                message.getChatStyle().setBold(true);
                FTHelper.broadcastChatMessage(world, message);
             }
@@ -229,11 +229,11 @@ public class Tournament {
             IChatComponent line = new ChatComponentText(s);
             IChatComponent name = new ChatComponentText(player.getName().getString());
             IChatComponent c = new ChatComponentTranslation("#%s - %s%s - %s", new Object[]{i + 1, line, points, name});
-            points.getChatStyle().setColor(EnumChatFormatting.YELLOW);
-            line.getChatStyle().setColor(EnumChatFormatting.DARK_GRAY);
-            name.getChatStyle().setColor(EnumChatFormatting.GREEN);
+            points.getChatStyle().setColor(ChatFormatting.YELLOW);
+            line.getChatStyle().setColor(ChatFormatting.DARK_GRAY);
+            name.getChatStyle().setColor(ChatFormatting.GREEN);
             c.getChatStyle()
-               .setColor(i == 0 ? EnumChatFormatting.GOLD : (i == 1 ? EnumChatFormatting.GRAY : EnumChatFormatting.DARK_GREEN))
+               .setColor(i == 0 ? ChatFormatting.GOLD : (i == 1 ? ChatFormatting.GRAY : ChatFormatting.DARK_GREEN))
                .setBold(i == 0);
             FTHelper.broadcastChatMessage(world, c);
          }

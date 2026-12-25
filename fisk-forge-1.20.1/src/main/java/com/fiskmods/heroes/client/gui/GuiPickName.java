@@ -120,7 +120,7 @@ public abstract class GuiPickName extends GuiScreen {
             SHRenderHelper.setGlColor(65280);
             this.drawTexturedModalRect(displayX - 2, displayY - 2, 0, 0, 20, 20);
             GL11.glEnable(3553);
-            this.drawCenteredString(this.font, EnumChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
+            this.drawCenteredString(this.font, ChatFormatting.ITALIC + s, displayX + 8, displayY + 20, Color.LIGHT_GRAY.getRGB());
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             if (Mouse.isButtonDown(0)) {
                this.onDone(this.name = s);

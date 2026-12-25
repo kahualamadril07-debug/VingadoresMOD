@@ -21,7 +21,7 @@ public class HeroPackInvalid extends AbstractHeroPackInfo {
 
    @Override
    public String getDescription() {
-      return EnumChatFormatting.RED + "Unable to read HeroPack";
+      return ChatFormatting.RED + "Unable to read HeroPack";
    }
 
    @Override

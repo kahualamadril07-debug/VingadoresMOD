@@ -124,14 +124,14 @@ public enum JSHeroesResources {
                IChatComponent message = new ChatComponentTranslation(
                   "commands.fiskheroes.reload.error.resources", new Object[]{e.getKey(), e.getValue().size()}
                );
-               message.getChatStyle().setColor(EnumChatFormatting.DARK_RED);
+               message.getChatStyle().setColor(ChatFormatting.DARK_RED);
                mc.player.sendSystemMessage(message);
                List<String> list = new ArrayList<>(e.getValue());
                list.sort(null);
 
                for (String s : list) {
                   IChatComponent var12 = new ChatComponentText(s);
-                  var12.getChatStyle().setColor(EnumChatFormatting.RED);
+                  var12.getChatStyle().setColor(ChatFormatting.RED);
                   mc.player.sendSystemMessage(var12);
                }
             }

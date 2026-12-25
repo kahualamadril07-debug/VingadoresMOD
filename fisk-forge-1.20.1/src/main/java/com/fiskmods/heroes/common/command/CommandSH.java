@@ -79,12 +79,12 @@ public abstract class CommandSH extends CommandBase {
       return style(new ChatComponentText(text), style);
    }
 
-   public static IChatComponent style(String text, EnumChatFormatting color) {
+   public static IChatComponent style(String text, ChatFormatting color) {
       return style(new ChatComponentText(text), t -> t.setColor(color));
    }
 
    public static void error(ICommandSender sender, IChatComponent c) {
-      sender.sendSystemMessage(style(c, t -> t.setColor(EnumChatFormatting.RED)));
+      sender.sendSystemMessage(style(c, t -> t.setColor(ChatFormatting.RED)));
    }
 
    public static void error(ICommandSender sender, String translationKey, Object... arguments) {
@@ -105,6 +105,6 @@ public abstract class CommandSH extends CommandBase {
    }
 
    public static void handleException(ICommandSender sender, Exception e) {
-      sender.sendSystemMessage(style(e.getMessage(), EnumChatFormatting.RED));
+      sender.sendSystemMessage(style(e.getMessage(), ChatFormatting.RED));
    }
 }

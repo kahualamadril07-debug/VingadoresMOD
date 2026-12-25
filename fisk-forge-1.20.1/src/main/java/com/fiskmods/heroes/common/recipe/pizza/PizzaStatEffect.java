@@ -50,6 +50,6 @@ public class PizzaStatEffect implements PizzaEffect {
          s = s + " (" + StringUtil.ticksToElapsedTime(i) + ")";
       }
 
-      return (this.effect.isNegative() ? EnumChatFormatting.RED : EnumChatFormatting.GRAY) + s;
+      return (this.effect.isNegative() ? ChatFormatting.RED : ChatFormatting.GRAY) + s;
    }
 }

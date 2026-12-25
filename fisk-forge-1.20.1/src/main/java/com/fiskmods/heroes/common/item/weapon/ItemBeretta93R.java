@@ -76,7 +76,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
    public void addTooltip(ItemStack stack, Player player, List list, boolean flag) {
       list.add(
          I18n.format(
-            "tooltip.mode", new Object[]{EnumChatFormatting.YELLOW + I18n.format(Beretta93RMode.STATE.get(stack).getDescriptionId(), new Object[0])}
+            "tooltip.mode", new Object[]{ChatFormatting.YELLOW + I18n.format(Beretta93RMode.STATE.get(stack).getDescriptionId(), new Object[0])}
          )
       );
       list.add("");

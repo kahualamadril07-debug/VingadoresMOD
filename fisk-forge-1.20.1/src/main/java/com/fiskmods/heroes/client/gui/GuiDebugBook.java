@@ -63,12 +63,12 @@ public class GuiDebugBook extends GuiSuperheroesBook {
                   String s1 = s.substring(0, s.indexOf(": "));
                   String s2 = "";
 
-                  for (int i = this.font.getStringWidth(EnumChatFormatting.BOLD + s1);
+                  for (int i = this.font.getStringWidth(ChatFormatting.BOLD + s1);
                      (119 - i + this.font.getStringWidth(s2)) / 2 < 0;
                      s2 = s2 + " "
                   ) {
                      if (s2.isEmpty()) {
-                        s2 = s2 + EnumChatFormatting.BOLD;
+                        s2 = s2 + ChatFormatting.BOLD;
                      }
                   }
 

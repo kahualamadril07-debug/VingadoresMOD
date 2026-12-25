@@ -50,7 +50,7 @@ public class AchievementSH extends Achievement {
          VANITY_UNLOCKS.entrySet()
             .stream()
             .filter(e -> e.getValue() == this)
-            .forEach(e -> s.append("\n" + EnumChatFormatting.YELLOW + SHFormatHelper.formatHero(e.getKey())));
+            .forEach(e -> s.append("\n" + ChatFormatting.YELLOW + SHFormatHelper.formatHero(e.getKey())));
       }
 
       return s.toString();

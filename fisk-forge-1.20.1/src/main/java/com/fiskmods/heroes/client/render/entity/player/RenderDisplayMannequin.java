@@ -297,7 +297,7 @@ public class RenderDisplayMannequin extends RenderPlayer {
 
    protected void rotateCorpse(EntityDisplayStandBaseClient entity, float f, float f1, float partialTicks) {
       GL11.glRotatef(180.0F - f1, 0.0F, 1.0F, 0.0F);
-      String s = EnumChatFormatting.getTextWithoutFormattingCodes(entity.getName().getString());
+      String s = ChatFormatting.getTextWithoutFormattingCodes(entity.getName().getString());
       if ((s.equals("Dinnerbone") || s.equals("Grumm")) && (!(entity instanceof Player) || !entity.getHideCape())) {
          GL11.glTranslatef(0.0F, entity.height + 0.1F, 0.0F);
          GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);

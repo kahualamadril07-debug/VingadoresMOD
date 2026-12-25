@@ -31,10 +31,10 @@ public class ItemDisplayCase extends ItemUntextured {
    private String format(List list, BlockStack stack, String s) {
       if (stack != null && stack.block.defaultBlockState() != Material.air) {
          list.add(
-            EnumChatFormatting.DARK_GRAY
+            ChatFormatting.DARK_GRAY
                + Language.translateToLocalFormatted(
                   "tooltip.displayCase." + s,
-                  new Object[]{EnumChatFormatting.GRAY + new ItemStack(stack.block, 1).getHoverName() + EnumChatFormatting.DARK_GRAY}
+                  new Object[]{ChatFormatting.GRAY + new ItemStack(stack.block, 1).getHoverName() + ChatFormatting.DARK_GRAY}
                )
          );
       }

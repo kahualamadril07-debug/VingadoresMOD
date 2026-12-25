@@ -24,7 +24,7 @@ public class PizzaHealEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return EnumChatFormatting.GREEN
+      return ChatFormatting.GREEN
          + Language.translateToLocalFormatted("tooltip.pizza.effects.heal", new Object[]{ItemStack.field_111284_a.format(this.amount * (1 + amplified))});
    }
 }

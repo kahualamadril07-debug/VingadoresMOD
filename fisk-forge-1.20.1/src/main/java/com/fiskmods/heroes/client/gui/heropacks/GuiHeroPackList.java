@@ -27,7 +27,7 @@ public abstract class GuiHeroPackList extends GuiListExtended {
    }
 
    protected void drawListHeader(int x, int y, Tessellator tessellator) {
-      String s = EnumChatFormatting.UNDERLINE.toString() + EnumChatFormatting.BOLD + this.getHeader();
+      String s = ChatFormatting.UNDERLINE.toString() + ChatFormatting.BOLD + this.getHeader();
       this.mc
          .font
          .drawString(s, x + this.width / 2 - this.mc.font.getStringWidth(s) / 2, Math.min(this.top + 3, y), 16777215);

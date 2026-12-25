@@ -88,7 +88,7 @@ public class CommandFiskHeroes extends CommandSH {
 
                   if (!HeroPackEngine.getMissingMarketplacePacks().isEmpty()) {
                      if (MinecraftServer.getServer().isDedicatedServer()) {
-                        BiConsumer<IChatComponent, EnumChatFormatting> warn = (c, color) -> sender.sendSystemMessage(
+                        BiConsumer<IChatComponent, ChatFormatting> warn = (c, color) -> sender.sendSystemMessage(
                            c.setChatStyle(c.getChatStyle().setColor(color))
                         );
 
@@ -96,19 +96,19 @@ public class CommandFiskHeroes extends CommandSH {
                            if (info.reason != null) {
                               warn.accept(
                                  new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace.reason", new Object[]{info.domain}),
-                                 EnumChatFormatting.RED
+                                 ChatFormatting.RED
                               );
-                              warn.accept(new ChatComponentText(info.reason), EnumChatFormatting.DARK_RED);
+                              warn.accept(new ChatComponentText(info.reason), ChatFormatting.DARK_RED);
                            } else {
                               warn.accept(
                                  new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace", new Object[]{info.domain}),
-                                 EnumChatFormatting.RED
+                                 ChatFormatting.RED
                               );
                            }
 
                            warn.accept(
                               new ChatComponentTranslation("commands.fiskheroes.reload.error.marketplace.prompt", new Object[]{info.domain}),
-                              EnumChatFormatting.RED
+                              ChatFormatting.RED
                            );
                         }
                      } else if (sender instanceof ServerPlayer) {
@@ -438,13 +438,13 @@ public class CommandFiskHeroes extends CommandSH {
             IChatComponent key = new ChatComponentText(Rule.getNameFor(r));
             IChatComponent value = new ChatComponentText(String.valueOf(RuleHandler.getGlobal().get(r)));
             IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
-            key.getChatStyle().setColor(EnumChatFormatting.GREEN);
-            value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
-            message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
+            key.getChatStyle().setColor(ChatFormatting.GREEN);
+            value.getChatStyle().setColor(ChatFormatting.YELLOW);
+            message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
             sender.sendSystemMessage(message);
          } else {
             IChatComponent message = new ChatComponentTranslation("commands.fiskheroes.rules.print.header", new Object[0]);
-            message.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
+            message.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
             sender.sendSystemMessage(message);
             List<Rule> rules = Lists.newArrayList(Rule.REGISTRY);
             rules.sort((o1, o2) -> o1.delegate.name().compareTo(o2.delegate.name()));
@@ -453,9 +453,9 @@ public class CommandFiskHeroes extends CommandSH {
                IChatComponent key = new ChatComponentText(Rule.getNameFor(rule));
                IChatComponent value = new ChatComponentText(String.valueOf(RuleHandler.getGlobal().get(rule)));
                IChatComponent var10 = new ChatComponentTranslation("commands.fiskheroes.rules.print.entry", new Object[]{key, value});
-               key.getChatStyle().setColor(EnumChatFormatting.GREEN);
-               value.getChatStyle().setColor(EnumChatFormatting.YELLOW);
-               var10.getChatStyle().setColor(EnumChatFormatting.DARK_GREEN);
+               key.getChatStyle().setColor(ChatFormatting.GREEN);
+               value.getChatStyle().setColor(ChatFormatting.YELLOW);
+               var10.getChatStyle().setColor(ChatFormatting.DARK_GREEN);
                sender.sendSystemMessage(var10);
             }
          }

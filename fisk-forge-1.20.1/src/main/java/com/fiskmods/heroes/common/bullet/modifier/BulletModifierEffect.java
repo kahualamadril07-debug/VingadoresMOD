@@ -14,14 +14,14 @@ public class BulletModifierEffect extends BulletModifier {
    private final int duration;
    private final int amplifier;
 
-   public BulletModifierEffect(EnumChatFormatting color, StatEffect effect, int duration, int amplifier) {
+   public BulletModifierEffect(ChatFormatting color, StatEffect effect, int duration, int amplifier) {
       super(color);
       this.effect = effect;
       this.duration = duration;
       this.amplifier = amplifier;
    }
 
-   public BulletModifierEffect(EnumChatFormatting color, StatEffect effect, int duration) {
+   public BulletModifierEffect(ChatFormatting color, StatEffect effect, int duration) {
       this(color, effect, duration, 0);
    }
 

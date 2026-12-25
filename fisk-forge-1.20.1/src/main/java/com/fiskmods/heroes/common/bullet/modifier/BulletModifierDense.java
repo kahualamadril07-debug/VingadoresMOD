@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.bullet.Bullet;
 import net.minecraft.ChatFormatting;
 
 public class BulletModifierDense extends BulletModifier {
-   public BulletModifierDense(EnumChatFormatting color) {
+   public BulletModifierDense(ChatFormatting color) {
       super(color);
    }
 

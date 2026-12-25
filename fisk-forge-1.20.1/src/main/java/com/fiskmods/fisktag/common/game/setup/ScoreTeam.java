@@ -26,16 +26,16 @@ import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.level.Level;
 
 public enum ScoreTeam {
-   RED(EnumChatFormatting.RED),
-   BLUE(EnumChatFormatting.BLUE);
+   RED(ChatFormatting.RED),
+   BLUE(ChatFormatting.BLUE);
 
    public static final ToIntFunction<Player> KILLS = FTScoreObjective.KILLS::points;
    public static final ToIntFunction<Player> DEATHS = FTScoreObjective.DEATHS::points;
    public static final ToIntBiFunction<Player, ServerFiskTagMatch> POINTS = (t, u) -> u.getScore().get(t);
-   public final EnumChatFormatting formatting;
+   public final ChatFormatting formatting;
    public final String key = "fisktag_" + this.name();
 
-   ScoreTeam(EnumChatFormatting formatting) {
+   ScoreTeam(ChatFormatting formatting) {
       this.formatting = formatting;
    }
 
@@ -66,7 +66,7 @@ public enum ScoreTeam {
          team.setTeamName(this.name().toLowerCase(Locale.ROOT));
          team.setAllowFriendlyFire(false);
          team.setNamePrefix(this.formatting.toString());
-         team.setNameSuffix(EnumChatFormatting.RESET.toString());
+         team.setNameSuffix(ChatFormatting.RESET.toString());
       }
    }
 

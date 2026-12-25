@@ -116,7 +116,7 @@ public class ItemTrickArrow extends ItemFood implements IItemListEntry {
    public void addInformation(ItemStack stack, Player player, List list, boolean flag) {
       getType(stack).addInformation(stack, player, list, flag);
       if (flag && stack.hasTag() && stack.getTag().getBoolean("NoEntity")) {
-         list.add(EnumChatFormatting.DARK_GRAY.toString() + EnumChatFormatting.ITALIC + Language.translateToLocal("tooltip.trickArrow.noEntity"));
+         list.add(ChatFormatting.DARK_GRAY.toString() + ChatFormatting.ITALIC + Language.translateToLocal("tooltip.trickArrow.noEntity"));
       }
    }
 

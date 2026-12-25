@@ -106,11 +106,11 @@ public class SoundIndexMap {
                   IChatComponent c = new ChatComponentTranslation(
                      "commands.fiskheroes.reload.error.sounds.pack.http", new Object[]{e.getKey(), e1.getMessage()}
                   );
-                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(EnumChatFormatting.RED)));
+                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(ChatFormatting.RED)));
                   HeroPackEngine.LOGGER.error("Unable to download sounds for " + e.getKey(), e1);
                } catch (IOException e1) {
                   IChatComponent c = new ChatComponentTranslation("commands.fiskheroes.reload.error.sounds.pack", new Object[]{e.getKey()});
-                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(EnumChatFormatting.RED)));
+                  ClientEventHandler.INSTANCE.addMessage(c.setChatStyle(c.getChatStyle().setColor(ChatFormatting.RED)));
                   HeroPackEngine.LOGGER.error("Unable to download sounds for " + e.getKey(), e1);
                }
             }

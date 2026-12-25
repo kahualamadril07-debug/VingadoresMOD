@@ -142,6 +142,8 @@ def import_valido(txt):
     return False
 
 CLASS_RENAMES = {
+    'EnumChatFormatting': 'ChatFormatting',
+    'EnumEnchantmentType': 'EnchantmentCategory',
     'RenderGlobal': 'LevelRenderer',
     'BlockBasePressurePlate': 'BasePressurePlateBlock',
     'BlockLeavesBase': 'LeavesBlock',

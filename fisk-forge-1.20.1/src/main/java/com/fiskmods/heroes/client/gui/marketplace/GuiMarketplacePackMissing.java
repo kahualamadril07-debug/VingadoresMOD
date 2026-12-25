@@ -180,7 +180,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       this.drawCenteredString(
          this.font,
          String.format(
-            "%s (%s)", EnumChatFormatting.GOLD + info.domain + EnumChatFormatting.GRAY, EnumChatFormatting.YELLOW + info.version + EnumChatFormatting.GRAY
+            "%s (%s)", ChatFormatting.GOLD + info.domain + ChatFormatting.GRAY, ChatFormatting.YELLOW + info.version + ChatFormatting.GRAY
          ),
          this.width / 2,
          y + 10,
@@ -192,7 +192,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
          y += this.font.FONT_HEIGHT * 2;
 
          for (String s : this.text2) {
-            this.drawCenteredString(this.font, EnumChatFormatting.RED + s, this.width / 2, y, -1);
+            this.drawCenteredString(this.font, ChatFormatting.RED + s, this.width / 2, y, -1);
             y += this.font.FONT_HEIGHT;
          }
       }

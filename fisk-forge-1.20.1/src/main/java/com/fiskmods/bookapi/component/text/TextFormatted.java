@@ -4,8 +4,8 @@ import net.minecraft.ChatFormatting;
 import org.xml.sax.Attributes;
 
 public class TextFormatted extends TextString {
-   private EnumChatFormatting style;
-   private EnumChatFormatting color;
+   private ChatFormatting style;
+   private ChatFormatting color;
    private int hex;
 
    public TextFormatted(Attributes attributes) {
@@ -14,8 +14,8 @@ public class TextFormatted extends TextString {
       this.hex = this.parseHex(attributes.getValue("hex"));
    }
 
-   private EnumChatFormatting parseFormatting(String s, boolean style) {
-      EnumChatFormatting formatting = EnumChatFormatting.getValueByName(s);
+   private ChatFormatting parseFormatting(String s, boolean style) {
+      ChatFormatting formatting = ChatFormatting.getValueByName(s);
       return formatting != null && formatting.isFancyStyling() == style ? formatting : null;
    }
 

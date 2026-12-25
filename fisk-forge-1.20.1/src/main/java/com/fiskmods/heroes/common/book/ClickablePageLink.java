@@ -10,7 +10,7 @@ public class ClickablePageLink extends Clickable {
    public ClickablePageLink(GuiSuperheroesBook book, String id) {
       this.parent = book;
       this.transferId = id;
-      this.setColor(book.book.getPageFromId(id) == null ? EnumChatFormatting.DARK_RED : EnumChatFormatting.BLUE);
+      this.setColor(book.book.getPageFromId(id) == null ? ChatFormatting.DARK_RED : ChatFormatting.BLUE);
    }
 
    @Override

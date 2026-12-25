@@ -27,7 +27,7 @@ public class PizzaDamageEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return EnumChatFormatting.RED
+      return ChatFormatting.RED
          + Language.translateToLocalFormatted("tooltip.pizza.effects.damage", new Object[]{ItemStack.field_111284_a.format(this.damage * (1 + amplified))});
    }
 }

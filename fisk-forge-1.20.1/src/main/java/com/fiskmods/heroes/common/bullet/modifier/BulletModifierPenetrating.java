@@ -6,7 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.ChatFormatting;
 
 public class BulletModifierPenetrating extends BulletModifier {
-   public BulletModifierPenetrating(EnumChatFormatting color) {
+   public BulletModifierPenetrating(ChatFormatting color) {
       super(color);
    }
 

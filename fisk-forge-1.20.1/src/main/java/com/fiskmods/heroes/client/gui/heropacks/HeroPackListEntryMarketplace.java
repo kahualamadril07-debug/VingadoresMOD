@@ -52,13 +52,13 @@ public class HeroPackListEntryMarketplace extends HeroPackListEntry {
 
    @Override
    protected String getName() {
-      return this.isDisabled() ? EnumChatFormatting.DARK_GRAY + StringUtil.stripControlCodes(super.getName()) : super.getName();
+      return this.isDisabled() ? ChatFormatting.DARK_GRAY + StringUtil.stripControlCodes(super.getName()) : super.getName();
    }
 
    @Override
    protected String getDescription() {
       return this.isDisabled()
-         ? EnumChatFormatting.RED + " " + I18n.format("gui.heropacks.marketplace.disabled", new Object[0])
+         ? ChatFormatting.RED + " " + I18n.format("gui.heropacks.marketplace.disabled", new Object[0])
          : super.getDescription();
    }
 

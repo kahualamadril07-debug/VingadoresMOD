@@ -170,8 +170,8 @@ public class Sidebar extends Gui implements FabricatorColors {
 
             if (i > 0) {
                list.add(
-                  EnumChatFormatting.GRAY
-                     + I18n.format("gui.suit_database.missing.objective", new Object[]{EnumChatFormatting.AQUA.toString() + i + EnumChatFormatting.GRAY})
+                  ChatFormatting.GRAY
+                     + I18n.format("gui.suit_database.missing.objective", new Object[]{ChatFormatting.AQUA.toString() + i + ChatFormatting.GRAY})
                );
             }
 
@@ -179,10 +179,10 @@ public class Sidebar extends Gui implements FabricatorColors {
                i = this.selected.entry.getPriceRequirement(type) - type.get(player);
                if (i > 0) {
                   list.add(
-                     EnumChatFormatting.GRAY
+                     ChatFormatting.GRAY
                         + I18n.format(
                            "gui.suit_database.missing." + type.name().toLowerCase(Locale.ROOT),
-                           new Object[]{EnumChatFormatting.AQUA.toString() + i + EnumChatFormatting.GRAY}
+                           new Object[]{ChatFormatting.AQUA.toString() + i + ChatFormatting.GRAY}
                         )
                   );
                }
@@ -201,10 +201,10 @@ public class Sidebar extends Gui implements FabricatorColors {
                   list.add(0, I18n.format("gui.suit_database.missing", new Object[0]));
                }
 
-               list.add(EnumChatFormatting.GRAY + I18n.format("gui.suit_database.missing.nodes", new Object[0]));
+               list.add(ChatFormatting.GRAY + I18n.format("gui.suit_database.missing.nodes", new Object[0]));
 
                for (Node node : reqs) {
-                  list.add(EnumChatFormatting.AQUA + node.entry.getLocalizedName());
+                  list.add(ChatFormatting.AQUA + node.entry.getLocalizedName());
                }
             }
 
@@ -323,7 +323,7 @@ public class Sidebar extends Gui implements FabricatorColors {
          }
       }
 
-      s = EnumChatFormatting.BOLD + s;
+      s = ChatFormatting.BOLD + s;
       fontRenderer.drawString(s, (w - fontRenderer.getStringWidth(s)) / 2, y, 11400191);
       y += 15;
       if (hasName) {
@@ -350,7 +350,7 @@ public class Sidebar extends Gui implements FabricatorColors {
             if (hero.isCosmic()) {
                y += 4;
                fontRenderer.drawSplitString(
-                  s = EnumChatFormatting.LIGHT_PURPLE + I18n.format("gui.suit_database.cosmic", new Object[0]), x, y, maxWidth, -1
+                  s = ChatFormatting.LIGHT_PURPLE + I18n.format("gui.suit_database.cosmic", new Object[0]), x, y, maxWidth, -1
                );
                y += fontRenderer.splitStringWidth(s, maxWidth) + 4;
             }

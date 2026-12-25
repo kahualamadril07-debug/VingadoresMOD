@@ -40,7 +40,7 @@ public class ItemGameboii extends ItemUntextured {
             SHNetworkManager.wrapper.sendTo(new MessageGameboii.Open(cartridge), (ServerPlayer)player);
          } else {
             player.sendSystemMessage(
-               new ChatComponentTranslation("message.gameboii.noCartridge", new Object[0]).setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))
+               new ChatComponentTranslation("message.gameboii.noCartridge", new Object[0]).setChatStyle(new ChatStyle().setColor(ChatFormatting.RED))
             );
          }
       }

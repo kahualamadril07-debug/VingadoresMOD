@@ -85,14 +85,14 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
                Minecraft.getInstance()
                   .font
                   .listFormattedStringToWidth(
-                     EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
+                     ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.help", new Object[0]), 160
                   )
             );
          } else {
-            list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
+            list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
          }
       } else if (!GuiScreen.isShiftKeyDown()) {
-         list.add(EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
+         list.add(ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("tooltip.suitDrive.info", new Object[0]));
       } else {
          int sel = getIndex(stack);
          list.add(I18n.format("tooltip.suitDrive.stored", new Object[0]));
@@ -100,7 +100,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
          for (int i = 0; i < data.size(); i++) {
             Hero hero = Hero.getHeroFromName(data.get(i));
             if (hero != null) {
-               String s = Math.abs(sel % data.size()) == i ? "> " + EnumChatFormatting.YELLOW : "  ";
+               String s = Math.abs(sel % data.size()) == i ? "> " + ChatFormatting.YELLOW : "  ";
                list.add(s + SHFormatHelper.formatHero(hero.getDefault()));
             }
          }

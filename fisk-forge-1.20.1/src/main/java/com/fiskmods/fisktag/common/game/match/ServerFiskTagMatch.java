@@ -301,7 +301,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          message = new ChatComponentTranslation("fisktag.ingame.win", new Object[]{c});
       }
 
-      message.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
+      message.setChatStyle(new ChatStyle().setBold(true).setColor(ChatFormatting.GOLD));
       FTHelper.broadcastChatMessage(world, message);
 
       for (Player player : world.players()) {
@@ -315,7 +315,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          FiskTagConfig.dispatchSound(player, victory ? SoundTrigger.MATCH_VICTORY : (red == blue ? SoundTrigger.MATCH_DRAW : SoundTrigger.MATCH_DEFEAT));
          if (player instanceof ServerPlayer) {
             IChatComponent var10 = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
-            var10.getChatStyle().setBold(true).setColor(victory ? EnumChatFormatting.GREEN : EnumChatFormatting.DARK_RED);
+            var10.getChatStyle().setBold(true).setColor(victory ? ChatFormatting.GREEN : ChatFormatting.DARK_RED);
             FTNetworkManager.wrapper.sendTo(new MessageOverlayMessage(0, var10, 80), (ServerPlayer)player);
          }
       }
@@ -348,7 +348,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          if (victory) {
             IChatComponent c = new ChatComponentText(player.getName().getString());
             c = new ChatComponentTranslation("fisktag.ingame.win.player", new Object[]{c});
-            c.setChatStyle(new ChatStyle().setBold(true).setColor(EnumChatFormatting.GOLD));
+            c.setChatStyle(new ChatStyle().setBold(true).setColor(ChatFormatting.GOLD));
             FTHelper.broadcastChatMessage(world, c);
             ScoreEvent.ScoreReason.VICTORY.get(this.gamemode).add(player, 100);
          }
@@ -357,7 +357,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          FiskTagConfig.dispatchSound(player, victory ? SoundTrigger.MATCH_VICTORY : SoundTrigger.MATCH_DEFEAT);
          if (player instanceof ServerPlayer) {
             IChatComponent message = new ChatComponentTranslation("fisktag.ingame.win." + (victory ? "victory" : "defeat"), new Object[0]);
-            message.getChatStyle().setBold(true).setColor(victory ? EnumChatFormatting.GREEN : EnumChatFormatting.DARK_RED);
+            message.getChatStyle().setBold(true).setColor(victory ? ChatFormatting.GREEN : ChatFormatting.DARK_RED);
             FTNetworkManager.wrapper.sendTo(new MessageOverlayMessage(0, message, 80), (ServerPlayer)player);
          }
       }

@@ -24,7 +24,7 @@ public class PizzaFireEffect implements PizzaEffect {
 
    @Override
    public String getDescription(int amplified) {
-      return EnumChatFormatting.RED
+      return ChatFormatting.RED
          + Language.translateToLocalFormatted("tooltip.pizza.effects.ignite", new Object[]{ItemStack.field_111284_a.format(this.duration * (1 + amplified))});
    }
 }
