@@ -19,110 +19,52 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.60s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.72s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.00s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.25s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.87s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.86s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.91s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.06s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.06s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.30s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.20s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.11s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.02s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.26s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.94s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.07s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 8.19s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 8.03s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.29s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.55s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.39s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.36s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.39s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.32s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.51s
-Total runtime: 34.78s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.84s
+Total runtime: 33.93s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/exception/HeroPackDuplicateException.java:4: error: cannot find symbol
-public class HeroPackDuplicateException extends com.fiskmods.heroes.pack.HeroPackException {
-                                                                        ^
-  symbol:   class HeroPackException
-  location: package com.fiskmods.heroes.pack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackEngine.java:32: error: method warnWithPath2(String,String,Object...) is already defined in class HeroPackEngine
-   public static ReloadWarning warnWithPath2(String path, String message, Object... args) {
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackEngine.java:43: error: variable currentDomain is already defined in class HeroPackEngine
-   private static String currentDomain = "fiskheroes";
-                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/exception/HeroPackMarketplaceException.java:4: error: cannot find symbol
-public class HeroPackMarketplaceException extends com.fiskmods.heroes.pack.HeroPackException {
-                                                                          ^
-  symbol:   class HeroPackException
-  location: package com.fiskmods.heroes.pack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/exception/HeroPackLicenseException.java:4: error: cannot find symbol
-public class HeroPackLicenseException extends com.fiskmods.heroes.pack.HeroPackException {
-                                                                      ^
-  symbol:   class HeroPackException
-  location: package com.fiskmods.heroes.pack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/exception/HeroPackVersionException.java:4: error: cannot find symbol
-public class HeroPackVersionException extends com.fiskmods.heroes.pack.HeroPackException {
-                                                                      ^
-  symbol:   class HeroPackException
-  location: package com.fiskmods.heroes.pack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/exception/HeroPackMinVersionException.java:4: error: cannot find symbol
-public class HeroPackMinVersionException extends com.fiskmods.heroes.pack.HeroPackException {
-                                                                         ^
-  symbol:   class HeroPackException
-  location: package com.fiskmods.heroes.pack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:124: error: cannot find symbol
-            return stack.isEmpty() ? new CompoundTag() : (Tag)stack.saveOptional(net.minecraft.core.HolderLookup.Provider.create(java.util.stream.Stream.empty())).orElse(new CompoundTag());
-                                                                                                                                                                  ^
-  symbol:   method orElse(CompoundTag)
-  location: interface Tag
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/DataRegistry.java:71: error: cannot find symbol
-      return (Iterator<DataVar<?>>)(HeroPackLoader.isReloading() ? Iterators.emptyIterator() : super.iterator());
-                                                                   ^
-  symbol:   variable Iterators
-  location: class DataRegistry
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:45: error: incompatible types: HeroPackDuplicateException cannot be converted to Throwable
-   public void inject(HeroPack pack) throws HeroPackDuplicateException {
-                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/ReloadContainer.java:54: error: incompatible types: Map<CAP#1,CAP#2> cannot be converted to Map<? extends CAP#3,? extends CAP#4>
-         this.remaps.putAll(pack.getRemaps());
-                                          ^
-  where CAP#1,CAP#2,CAP#3,CAP#4 are fresh type-variables:
-    CAP#1 extends Object from capture of ?
-    CAP#2 extends Object from capture of ?
-    CAP#3 extends Object from capture of ?
-    CAP#4 extends Object from capture of ?
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:91: error: method readArray in class JsonHelper cannot be applied to given types;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:91: error: incompatible types: bad return type in lambda expression
                               map.put(attribute, new AugmentEntry(attribute, ++index, JsonHelper.readArray(in, new float[2], f -> f)));
-                                                                                                ^
-  required: JsonReader,T[],Function<Double,T>
-  found:    JsonReader,float[],(f)->f
-  reason: inference variable T has incompatible bounds
-    equality constraints: float
-    upper bounds: Object
-  where T is a type-variable:
-    T extends Object declared in method <T>readArray(JsonReader,T[],Function<Double,T>)
+                                                                                                                                  ^
+    Double cannot be converted to Float
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/PowerProperty.java:133: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
       return this.token.getRawType();
                                   ^
@@ -130,43 +72,10 @@ public class HeroPackMinVersionException extends com.fiskmods.heroes.pack.HeroPa
     T extends Object declared in class PowerProperty
   where CAP#1 is a fresh type-variable:
     CAP#1 extends Object super: T from capture of ? super T
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:150: error: incompatible types: float cannot be converted to T
-            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).floatValue();
-                                                                                  ^
-  where T is a type-variable:
-    T extends Object declared in class Rule
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/Rule.java:154: error: incompatible types: int cannot be converted to T
-            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).intValue();
-                                                                                ^
-  where T is a type-variable:
-    T extends Object declared in class Rule
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:33: error: cannot find symbol
-         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
-                                 ^
-  symbol:   class EntityArrow
-  location: class Grabbables
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:33: error: cannot find symbol
-         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
-                                                                                  ^
-  symbol:   class EntityArrow
-  location: class Grabbables
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Grabbables.java:33: error: package SHReflection does not exist
-         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
-                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Leaping.java:43: error: method readArray in class JsonHelper cannot be applied to given types;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Leaping.java:43: error: incompatible types: bad return type in lambda expression
       return in.peek() == JsonToken.BEGIN_ARRAY ? new Leaping(JsonHelper.readArray(in, new float[2], t -> t)) : null;
-                                                                        ^
-  required: JsonReader,T[],Function<Double,T>
-  found:    JsonReader,float[],(t)->t
-  reason: inference variable T has incompatible bounds
-    equality constraints: float
-    upper bounds: Object
-  where T is a type-variable:
-    T extends Object declared in method <T>readArray(JsonReader,T[],Function<Double,T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/spell/SpellType.java:64: error: cannot find symbol
-      return getNameForSpell(this) != null ? getNameForSpell(this) : this.name().toLowerCase();
-                                                                         ^
-  symbol: method name()
+                                                                                                          ^
+    Double cannot be converted to Float
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamageProperty.java:80: error: incompatible types: Class<CAP#1> cannot be converted to Class<T>
       return this.token.getRawType();
                                   ^
@@ -174,84 +83,6 @@ public class HeroPackMinVersionException extends com.fiskmods.heroes.pack.HeroPa
     T extends Object declared in class DamageProperty
   where CAP#1 is a fresh type-variable:
     CAP#1 extends Object super: T from capture of ? super T
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:141: error: currentDomain has private access in HeroPackEngine
-         HeroPackEngine.INSTANCE.currentDomain = k.getNamespace();
-                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackEngine.java:29: error: incompatible types: void cannot be converted to ReloadWarning
-      return warnWithPath2(getNavigator().path(), message, args);
-                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/HeroPackEngine.java:39: error: incompatible types: void cannot be converted to ReloadWarning
-      return warnWithPath2(getNavigator().path(), message, args);
-                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:29: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:speed", MobEffects.MOVEMENT_SPEED);
-                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:30: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:slowness", MobEffects.MOVEMENT_SLOWDOWN);
-                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:31: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:haste", MobEffects.DIG_SPEED);
-                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:32: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:mining_fatigue", MobEffects.DIG_SLOWDOWN);
-                                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:33: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:strength", MobEffects.DAMAGE_BOOST);
-                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:34: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:instant_health", MobEffects.HEAL);
-                                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:35: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:instant_damage", MobEffects.HARM);
-                                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:36: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:jump_boost", MobEffects.JUMP);
-                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:37: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:nausea", MobEffects.CONFUSION);
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:38: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:regeneration", MobEffects.REGENERATION);
-                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:39: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:resistance", MobEffects.DAMAGE_RESISTANCE);
-                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:40: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:fire_resistance", MobEffects.FIRE_RESISTANCE);
-                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:41: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:water_breathing", MobEffects.WATER_BREATHING);
-                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:42: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:invisibility", MobEffects.INVISIBILITY);
-                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:43: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:blindness", MobEffects.BLINDNESS);
-                                                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:44: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:night_vision", MobEffects.NIGHT_VISION);
-                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:45: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:hunger", MobEffects.HUNGER);
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:46: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:weakness", MobEffects.WEAKNESS);
-                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:47: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:poison", MobEffects.POISON);
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:48: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:wither", MobEffects.WITHER);
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:49: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:health_boost", MobEffects.HEALTH_BOOST);
-                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:50: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:absorption", MobEffects.ABSORPTION);
-                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/EffectRegistry.java:51: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
-      EFFECTS.put("minecraft:saturation", MobEffects.SATURATION);
-                                                    ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyIgnite.java:24: error: cannot find symbol
          SHHelper.ignite(target, value);
                  ^
@@ -278,21 +109,6 @@ public class HeroPackMinVersionException extends com.fiskmods.heroes.pack.HeroPa
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyKnockback.java:35: error: cannot assign a value to final variable y
             target.getDeltaMovement().y = 0.4;
                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:23: error: cannot find symbol
-      if (target instanceof EnderDragonPart && ((EnderDragonPart)target).parentMob instanceof Entity) {
-                            ^
-  symbol:   class EnderDragonPart
-  location: class DamagePropertyCooldown
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:23: error: cannot find symbol
-      if (target instanceof EnderDragonPart && ((EnderDragonPart)target).parentMob instanceof Entity) {
-                                                 ^
-  symbol:   class EnderDragonPart
-  location: class DamagePropertyCooldown
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyCooldown.java:24: error: cannot find symbol
-         target = (Entity)((EnderDragonPart)target).parentMob;
-                            ^
-  symbol:   class EnderDragonPart
-  location: class DamagePropertyCooldown
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/property/DamagePropertyReduceKnockback.java:26: error: cannot assign a value to final variable x
          target.getDeltaMovement().x = target.getDeltaMovement().x - (target.getDeltaMovement().x - motion[0]) * value.floatValue();
                                   ^
@@ -340,10 +156,10 @@ Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-69 errors
+23 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798189851417.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798190137094.json
 
 FAILURE: Build failed with an exception.
 
@@ -355,5 +171,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 4s
+BUILD FAILED in 1m 14s
 2 actionable tasks: 2 executed
