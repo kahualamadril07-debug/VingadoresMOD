@@ -18,7 +18,7 @@ public class BlockPizza extends BaseEntityBlock {
    }
 
    public BlockPizza(float hardness) {
-      super(Material.props(Material.cake, hardness, -1.0F, -1.0F, null).noOcclusion());
+      super(Material.props(Material.cake, hardness, -1.0F, -1.0F, com.fiskmods.heroes.client.sound.SHSounds.BLOCK_PIZZA).noOcclusion());
    }
 
    @Override

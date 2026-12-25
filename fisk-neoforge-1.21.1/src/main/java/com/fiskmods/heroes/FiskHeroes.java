@@ -1,6 +1,14 @@
 package com.fiskmods.heroes;
 
+import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.block.ModBlocks;
+import com.fiskmods.heroes.common.command.CommandFiskHeroes;
+import com.fiskmods.heroes.common.command.CommandForceSlow;
+import com.fiskmods.heroes.common.command.CommandHeroPacks;
+import com.fiskmods.heroes.common.command.CommandSeeMartians;
+import com.fiskmods.heroes.common.command.CommandSpeedXP;
+import com.fiskmods.heroes.common.command.CommandStatEffect;
+import com.fiskmods.heroes.common.command.CommandSuit;
 import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.item.ModItems;
@@ -112,9 +120,10 @@ public class FiskHeroes {
       // fiel: SHConfig.register(file, side) — config registrada no container (adaptacao 1.21.1)
       SHConfig.register(modContainer);
 
-      // Abas + pocoes via DeferredRegister (nao dependem dos eventos de bloco/item)
+      // Abas + pocoes + sons via DeferredRegister (nao dependem dos eventos de bloco/item)
       TABS.register(modEventBus);
       SHPotions.EFFECTS.register(modEventBus);
+      SHSounds.SOUND_EVENTS.register(modEventBus);
 
       modEventBus.addListener(this::construction);
       modEventBus.addListener(this::onRegisterEvent);
@@ -161,7 +170,21 @@ public class FiskHeroes {
       });
    }
 
-   // Fiel: serverStart(FMLServerStartingEvent) — comandos chegam no proximo lote da fase 2
+   // Fiel: serverStart(FMLServerStartingEvent) — registro dos comandos originais (ordem fiel):
+   // CommandSpeedXP, CommandSeeMartians, CommandSuit, CommandStatEffect, CommandFiskHeroes,
+   // CommandForceSlow e (apenas servidor dedicado) CommandHeroPacks.
    private void serverStart(RegisterCommandsEvent event) {
+      CommandSpeedXP.register(event.getDispatcher());
+      CommandSeeMartians.register(event.getDispatcher());
+      CommandSuit.register(event.getDispatcher());
+      CommandStatEffect.register(event.getDispatcher());
+      CommandFiskHeroes.register(event.getDispatcher());
+      CommandForceSlow.register(event.getDispatcher());
+      if (event.getServer().isDedicatedServer()) {
+         CommandHeroPacks.register(event.getDispatcher());
+      }
+      // fiel: HeroPackEngine.INSTANCE.init(Side.SERVER, event.getServer()) — fase 3
+      LOGGER.info("Fisk's Superheroes — comandos registrados (speedxp, seemartians, suit, stateffect, fiskheroes, forceslow{})",
+         event.getServer().isDedicatedServer() ? ", heropacks" : "");
    }
 }
