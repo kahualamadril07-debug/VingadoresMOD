@@ -47,8 +47,8 @@ public class ModifierTeleportation extends Modifier {
                   // fiel: coords.dimension != dimensão atual -> transferência de dimensão (Lua) — fase 7 (dimensões 1.21.1)
                   BlockPos pos = new BlockPos(coords.x, coords.y, coords.z);
                   BlockState block = entity.level().getBlockState(pos.below());
-                  AABB aabb = block.getCollisionShape(entity.level(), pos.below()).bounds();
-                  double destY = aabb.isEmpty() ? coords.y - 1 : aabb.maxY;
+                  net.minecraft.world.phys.shapes.VoxelShape shape = block.getCollisionShape(entity.level(), pos.below());
+                  double destY = shape.isEmpty() ? coords.y - 1 : shape.bounds().maxY;
                   entity.teleportTo(coords.x + 0.5, destY, coords.z + 0.5); // fiel: func_70634_a
                   entity.fallDistance = 0.0F;
                }

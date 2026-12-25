@@ -7,6 +7,13 @@ import net.minecraft.world.entity.Entity;
  * Estrutura fiel (factory/onUpdate); comportamento completo na fase 3.
  */
 public class WallCrawling {
+   // fiel: campos originais (enabled/inverted/side/prevSide/timer)
+   public boolean enabled;
+   public boolean inverted;
+   public int side = 1;
+   public int prevSide = 1;
+   public float timer;
+
    public WallCrawling() {
    }
 
@@ -17,9 +24,6 @@ public class WallCrawling {
    public void onUpdate(Entity entity) {
       // fiel: atualizacao da escalada (fase 3)
    }
-
-   // fiel: timer de desprendimento (campo original)
-   public float timer;
 
    // fiel: ativa/desativa wall crawling (lógica original)
    public void setWallCrawling(net.minecraft.world.entity.LivingEntity entity, int side) {

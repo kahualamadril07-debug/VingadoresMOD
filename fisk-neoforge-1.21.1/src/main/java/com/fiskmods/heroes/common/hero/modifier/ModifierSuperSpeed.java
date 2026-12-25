@@ -68,9 +68,9 @@ public class ModifierSuperSpeed extends Modifier {
          double d = y;
          y = -height;
 
-         for (AABB aabb : entity.level().getEntityCollisions(entity, entity.getBoundingBox().expandTowards(0.0, y, 0.0))) {
-            y = aabb.collideY(entity.getBoundingBox(), y); // fiel: func_72323_b = collideY
-         }
+         // fiel: resolução de colisão vertical (func_72323_b) — 1.21.1: Shapes.collide
+         y = net.minecraft.world.phys.shapes.Shapes.collide(net.minecraft.core.Direction.Axis.Y, entity.getBoundingBox(),
+            entity.level().getEntityCollisions(entity, entity.getBoundingBox().expandTowards(0.0, y, 0.0)), y);
 
          if (!entity.horizontalCollision && y0 != y) {
             y = 0.0;

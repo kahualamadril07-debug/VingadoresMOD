@@ -30,7 +30,7 @@ public class ModifierFlameBlast extends Modifier {
             if (target == null) {
                if (!entity.level().isClientSide()
                   && mop.getType() == HitResult.Type.BLOCK
-                  && FiskServerUtils.canEntityEdit(entity, mop, null)
+                  && FiskServerUtils.canEntityEdit(entity, (net.minecraft.world.phys.BlockHitResult)mop, null)
                   && entry.get(PowerProperty.CAN_DO_GRIEFING)) {
                   Griefing.melt(entity.level(), mop, GriefRules.FLAMEBLAST, 7, 3);
                }

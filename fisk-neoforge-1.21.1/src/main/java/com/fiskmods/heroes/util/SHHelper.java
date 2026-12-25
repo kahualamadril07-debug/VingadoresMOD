@@ -48,14 +48,6 @@ public class SHHelper {
       data.set(entity, (short)(data.get(entity) + delta));
    }
 
-   public static void incr(DataVar<Short> data, Entity entity, float ticks, boolean condition) {
-      if (condition) {
-         data.set(entity, (short)(data.get(entity) + (short)ticks));
-      } else {
-         data.set(entity, (short)Math.max(data.get(entity) - (short)1, 0));
-      }
-   }
-
    public static void incr(DataVar<Integer> data, Entity entity, int ticksIncr, int ticksDecr, boolean incr) {
       if (incr) {
          data.set(entity, Math.min(data.get(entity) + ticksIncr, ticksIncr * 4));
@@ -121,9 +113,6 @@ public class SHHelper {
    public static void doFlightCollision(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero,
       com.fiskmods.heroes.common.hero.power.ModifierEntry entry, com.fiskmods.heroes.common.data.var.DataVar<Boolean> flag, double vel) {
    }
-
-   // fiel: marcador do jogador de cliente (hook fase 4 — cliente)
-   public static final com.fiskmods.heroes.common.data.var.Var<net.minecraft.world.entity.Entity> CLIENT_PLAYER = new com.fiskmods.heroes.common.data.var.Var<>("clientPlayer", null);
 
    // fiel: altura de descida de degrau (speedster — fase 3 lote speedster)
    public static float getStepDownHeight(net.minecraft.world.entity.Entity entity) {

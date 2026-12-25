@@ -55,7 +55,7 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
       if (mop != null
          && !entity.level().isClientSide()
          && mop.getType() == HitResult.Type.BLOCK
-         && FiskServerUtils.canEntityEdit(entity, mop, null)
+         && FiskServerUtils.canEntityEdit(entity, (net.minecraft.world.phys.BlockHitResult)mop, null)
          && entry.get(PowerProperty.CAN_DO_GRIEFING)) {
          Griefing.melt(entity.level(), mop, GriefRules.ENERGYPROJ, 7, 3);
       }

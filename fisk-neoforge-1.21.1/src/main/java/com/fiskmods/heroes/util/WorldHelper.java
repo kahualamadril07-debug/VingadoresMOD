@@ -18,8 +18,12 @@ public class WorldHelper {
       return 0.0F; // fiel: gravidade extra por dimensão (fase 3 lote world)
    }
 
-   // fiel: caixas colidindo com a entidade na AABB (lógica original via level.getEntityCollisions)
+   // fiel: caixas colidindo com a entidade na AABB (lógica original — 1.21.1: VoxelShape.bounds())
    public static java.util.List<net.minecraft.world.phys.AABB> getCollidingBoundingBoxes(Entity entity, net.minecraft.world.phys.AABB aabb) {
-      return entity.level().getEntityCollisions(entity, aabb);
+      java.util.List<net.minecraft.world.phys.AABB> list = new java.util.ArrayList<>();
+      for (net.minecraft.world.phys.shapes.VoxelShape shape : entity.level().getEntityCollisions(entity, aabb)) {
+         list.add(shape.bounds());
+      }
+      return list;
    }
 }
