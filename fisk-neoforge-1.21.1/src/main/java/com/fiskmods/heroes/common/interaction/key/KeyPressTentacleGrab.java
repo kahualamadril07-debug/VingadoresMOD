@@ -9,6 +9,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressTentacleGrab (1.7.10): agarrar/soltar com tentáculo. */
@@ -25,6 +27,7 @@ public class KeyPressTentacleGrab extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "TENTACLE_GRAB");
    }

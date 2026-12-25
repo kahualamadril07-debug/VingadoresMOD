@@ -9,6 +9,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressTentacleJab (1.7.10): golpe de tentáculo (jab/strike). */
@@ -29,6 +31,7 @@ public class KeyPressTentacleJab extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, this.key);
    }

@@ -7,6 +7,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.spell.SpellSet;
 import com.fiskmods.heroes.common.util.Side;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressSpellMenu (1.7.10): abrir menu de feitiços (GUI na fase 4). */
@@ -16,6 +18,7 @@ public class KeyPressSpellMenu extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "SPELL_MENU");
    }

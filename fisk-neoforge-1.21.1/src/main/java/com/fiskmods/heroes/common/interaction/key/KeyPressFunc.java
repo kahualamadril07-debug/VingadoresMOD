@@ -7,6 +7,8 @@ import com.fiskmods.heroes.common.util.Side;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressFunc (1.7.10): keybinds "func" definidos por JSON do herói (rede na fase 7). */
@@ -28,6 +30,7 @@ public class KeyPressFunc extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return null;
    }

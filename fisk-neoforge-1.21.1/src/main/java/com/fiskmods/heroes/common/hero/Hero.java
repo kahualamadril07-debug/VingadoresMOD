@@ -52,6 +52,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Port fiel de Hero (1.7.10) para NeoForge 1.21.1: classe-base dos herois.
@@ -219,15 +221,18 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
 
    public abstract String getKeyName(String var1);
 
+   @OnlyIn(Dist.CLIENT)
    public final KeyMapping getKey(String key) {
       int i = this.getKeyBinding(key);
       return i == -1 ? null : SHKeyBinds.get(i);
    }
 
+   @OnlyIn(Dist.CLIENT)
    public final KeyMapping getKey(LivingEntity entity, String key) {
       return this.isKeyBindEnabled(entity, key) ? this.getKey(key) : null;
    }
 
+   @OnlyIn(Dist.CLIENT)
    public final boolean isKeyPressed(LivingEntity entity, String key) {
       KeyMapping keybind = this.getKey(entity, key);
       return keybind != null && keybind.isDown();

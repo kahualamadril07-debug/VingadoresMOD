@@ -15,6 +15,8 @@ import java.util.Optional;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /** Port fiel de KeyPressEquipWeapon (1.7.10): equipar/desequipar arma do traje. */
 public class KeyPressEquipWeapon extends KeyPressBase {
@@ -27,6 +29,7 @@ public class KeyPressEquipWeapon extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public SHKeyBinding getKey(Player player, Hero hero) {
       return SHKeyBinds.WEAPON;
    }

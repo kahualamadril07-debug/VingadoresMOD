@@ -11,6 +11,8 @@ import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.util.Side;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /** Port fiel de KeyPressSpodermen (1.7.10): easter egg do Spodermen. */
 public class KeyPressSpodermen extends KeyPressBase {
@@ -19,6 +21,7 @@ public class KeyPressSpodermen extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public SHKeyBinding getKey(Player player, Hero hero) {
       return SHKeyBinds.ABILITY_1;
    }

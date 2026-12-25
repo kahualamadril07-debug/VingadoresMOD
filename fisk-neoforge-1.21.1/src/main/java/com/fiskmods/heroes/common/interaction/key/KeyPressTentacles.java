@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -33,6 +35,7 @@ public class KeyPressTentacles extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "TENTACLES");
    }

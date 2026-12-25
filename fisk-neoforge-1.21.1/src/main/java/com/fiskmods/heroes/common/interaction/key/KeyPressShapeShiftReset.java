@@ -7,6 +7,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.util.Side;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressShapeShiftReset (1.7.10): reverter metamorfose. */
@@ -23,6 +25,7 @@ public class KeyPressShapeShiftReset extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "SHAPE_SHIFT_RESET");
    }

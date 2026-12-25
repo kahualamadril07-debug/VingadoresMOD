@@ -6,6 +6,8 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.modifier.ModifierSuperSpeed;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyReleaseToggleSpeed (1.7.10): alternar supervelocidade. */
@@ -22,6 +24,7 @@ public class KeyReleaseToggleSpeed extends KeyReleaseBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "SUPER_SPEED");
    }

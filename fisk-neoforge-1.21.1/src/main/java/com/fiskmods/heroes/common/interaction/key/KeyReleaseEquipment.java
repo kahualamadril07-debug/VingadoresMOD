@@ -13,6 +13,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.fiskmods.heroes.common.util.Side;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyReleaseEquipment (1.7.10): soltar tecla do cinto — trocar item ativo. */
@@ -29,6 +31,7 @@ public class KeyReleaseEquipment extends KeyReleaseBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return hero.getKey(player, "UTILITY_BELT");
    }

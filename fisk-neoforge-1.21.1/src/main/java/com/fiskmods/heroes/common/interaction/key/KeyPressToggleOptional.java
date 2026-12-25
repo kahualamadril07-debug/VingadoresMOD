@@ -6,6 +6,8 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyPressToggleOptional (1.7.10): toggle apenas se o modifier for isToggle. */
@@ -23,6 +25,7 @@ public class KeyPressToggleOptional extends KeyPressToggle {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public KeyMapping getKey(Player player, Hero hero) {
       return super.getKey(player, hero);
    }

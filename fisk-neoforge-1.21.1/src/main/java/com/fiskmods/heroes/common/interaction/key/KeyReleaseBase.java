@@ -6,6 +6,8 @@ import com.fiskmods.heroes.common.interaction.InteractionBase;
 import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.interaction.InteractionType;
 import net.minecraft.client.KeyMapping;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de KeyReleaseBase (1.7.10): interação de tecla solta (index da SHKeyBinding). */
@@ -34,5 +36,6 @@ public abstract class KeyReleaseBase extends InteractionBase {
       return (key = this.getKey(player, hero)) instanceof SHKeyBinding && ((SHKeyBinding)key).keyIndex == info.pressIndex;
    }
 
+   @OnlyIn(Dist.CLIENT)
    public abstract KeyMapping getKey(Player var1, Hero var2);
 }

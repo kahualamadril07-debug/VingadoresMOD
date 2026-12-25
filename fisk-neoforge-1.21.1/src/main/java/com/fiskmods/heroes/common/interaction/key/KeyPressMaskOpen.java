@@ -10,6 +10,8 @@ import com.fiskmods.heroes.common.interaction.InteractionInfo;
 import com.fiskmods.heroes.common.util.Side;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /** Port fiel de KeyPressMaskOpen (1.7.10): abrir/fechar máscara do traje. */
 public class KeyPressMaskOpen extends KeyPressBase {
@@ -22,6 +24,7 @@ public class KeyPressMaskOpen extends KeyPressBase {
    }
 
    @Override
+   @OnlyIn(Dist.CLIENT)
    public SHKeyBinding getKey(Player player, Hero hero) {
       return SHKeyBinds.MASK;
    }
