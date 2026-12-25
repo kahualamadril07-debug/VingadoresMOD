@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.spell;
 import com.fiskmods.heroes.util.Raytrace;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import com.fiskmods.heroes.common.compat.EnderDragonPart;
+import net.minecraft.world.entity.boss.EntityDragonPart;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 
 public abstract class SpellTargeted extends Spell {

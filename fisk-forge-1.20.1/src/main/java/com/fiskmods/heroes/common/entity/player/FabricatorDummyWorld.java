@@ -11,7 +11,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.LevelSettings;
 import com.fiskmods.heroes.client.compat.WorldType;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.chunk.LevelChunkSource;
+import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.storage.ChunkStorage;
 import net.minecraft.world.level.storage.PlayerDataStorage;
 import net.minecraft.world.level.storage.LevelStorageSource;

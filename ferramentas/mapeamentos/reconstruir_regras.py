@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Reconstroi o bloco PACKAGE_RENAMES do traduzir.py — ordenado especifico->generico."""
 
@@ -8,6 +9,9 @@ UTIL = 'com.fiskmods.heroes.util'
 
 REGRAS = []
 def add(pat, rep):
+    # seguranca: padrao que termina em letra (nome de classe) ganha \b automatico
+    if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
+        pat = pat + r'\b'
     REGRAS.append((pat, rep))
 
 add(r'net\.minecraft\.world\.level\.chunk\.LevelChunkSource', 'net.minecraft.world.level.chunk.ChunkSource')
@@ -1318,7 +1322,6 @@ add(r'net\.minecraft\.world\.level\.block\.BlockAir', 'net.minecraft.world.level
 add(r'net\.minecraft\.world\.level\.block\.ITileEntityProvider', 'net.minecraft.world.level.block.EntityBlock')
 add(r'net\.minecraft\.world\.level\.block\.', 'net.minecraft.world.level.block.')
 add(r'net\.minecraft\.world\.level\.chunk\.IChunkProvider', 'net.minecraft.world.level.chunk.ChunkSource')
-add(r'net\.minecraft\.world\.level\.chunk\.Chunk', 'net.minecraft.world.level.chunk.LevelChunk')
 add(r'net\.minecraft\.world\.level\.chunk\.', 'net.minecraft.world.level.chunk.')
 add(r'net\.minecraft\.world\.level\.levelgen\.feature\.WorldGenerator', 'net.minecraft.world.level.levelgen.feature.Feature')
 add(r'net\.minecraft\.world\.level\.WorldType', CCOMPAT + '.WorldType')

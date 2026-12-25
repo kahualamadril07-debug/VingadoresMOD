@@ -48,7 +48,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.IReloadableResourceManager;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;

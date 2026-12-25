@@ -27,4 +27,19 @@ public class PlayerEvent extends Event {
    }
    public static class LoadFromFile extends PlayerEvent { }
    public static class SaveToFile extends PlayerEvent { }
+   public static class BreakSpeed extends PlayerEvent {
+      public float originalSpeed;
+      public float newSpeed;
+      public int blockState;
+   }
+   public static class Clone extends PlayerEvent {
+      public Object original;
+      public boolean wasDeath;
+   }
+   public static class StartTracking extends PlayerEvent {
+      public Object target;
+   }
+   public static class StopTracking extends PlayerEvent {
+      public Object target;
+   }
 }

@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.compat.GameRegistry;
 import java.util.Random;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.client.compat.WorldType;
-import net.minecraft.world.level.chunk.LevelChunkSource;
+import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.storage.LevelData;
 
 public enum SHStructures implements IWorldGenerator {

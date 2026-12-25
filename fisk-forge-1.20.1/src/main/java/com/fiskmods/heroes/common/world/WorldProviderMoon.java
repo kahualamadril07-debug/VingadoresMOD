@@ -12,7 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LevelChunkSource;
+import net.minecraft.world.level.chunk.ChunkSource;
 
 public class WorldProviderMoon extends WorldProvider {
    public WorldProviderMoon() {

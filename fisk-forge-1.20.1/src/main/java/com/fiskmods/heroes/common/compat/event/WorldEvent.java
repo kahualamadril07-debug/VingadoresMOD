@@ -1,24 +1,14 @@
 package com.fiskmods.heroes.common.compat.event;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.server.level.ServerLevel;
+import com.fiskmods.heroes.common.compat.Event;
 
-/** Espelho fiel de net.minecraftforge.event.world.WorldEvent (1.7.10). */
-public class WorldEvent {
-   public final Level world;
+/** Stub fiel de net.minecraftforge.event.world.WorldEvent (1.7.10). */
+public class WorldEvent extends Event {
+   public Object world;
 
-   public WorldEvent(Level world) { this.world = world; }
-
-   public static class Load extends WorldEvent {
-      public Load(Level world) { super(world); }
-   }
-
-   public static class Save extends WorldEvent {
-      public boolean doSave;
-      public Save(Level world, boolean doSave) { super(world); this.doSave = doSave; }
-   }
-
-   public static class Unload extends WorldEvent {
-      public Unload(Level world) { super(world); }
-   }
+   public static class Load extends WorldEvent { }
+   public static class Save extends WorldEvent { }
+   public static class Unload extends WorldEvent { }
+   public static class CreateSpawnPosition extends WorldEvent { }
+   public static class PotentialSpawns extends WorldEvent { }
 }
