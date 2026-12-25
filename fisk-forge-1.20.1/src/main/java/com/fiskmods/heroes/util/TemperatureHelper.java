@@ -16,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
 public class TemperatureHelper {
    public static final float DEFAULT_BODY_TEMPERATURE = 36.0F;

@@ -69,7 +69,7 @@ import java.util.stream.Collectors;
 import net.minecraft.world.effect.MobEffect;
 import com.fiskmods.heroes.common.compat.Achievement;
 import com.fiskmods.heroes.common.compat.Achievement;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 import org.apache.commons.io.IOUtils;
 
 public class Mapper {

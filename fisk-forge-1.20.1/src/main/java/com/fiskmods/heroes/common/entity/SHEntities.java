@@ -38,7 +38,7 @@ import java.util.Locale;
 import java.util.Set;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
 public class SHEntities {
    private static int nextID;

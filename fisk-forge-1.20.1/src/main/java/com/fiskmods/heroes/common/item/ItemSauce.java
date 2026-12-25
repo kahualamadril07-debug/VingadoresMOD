@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.item;
 
 import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.Item;
+import com.fiskmods.heroes.common.compat.item.ItemSoup;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemSauce extends ItemSoup {

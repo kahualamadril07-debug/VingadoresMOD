@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeDecorator;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
 public class BiomeGenMoon extends Biome {
    public BiomeGenMoon(int id) {

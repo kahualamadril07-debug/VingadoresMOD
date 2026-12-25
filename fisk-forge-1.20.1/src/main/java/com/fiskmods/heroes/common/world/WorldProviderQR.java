@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.chunk.ChunkSource;
+import com.fiskmods.heroes.common.compat.IChunkProvider;
 
 public class WorldProviderQR extends WorldProvider {
    public WorldProviderQR() {

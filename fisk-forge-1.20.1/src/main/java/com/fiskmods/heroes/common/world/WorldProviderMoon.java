@@ -12,7 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.ChunkSource;
+import com.fiskmods.heroes.common.compat.IChunkProvider;
 
 public class WorldProviderMoon extends WorldProvider {
    public WorldProviderMoon() {
@@ -80,11 +80,11 @@ public class WorldProviderMoon extends WorldProvider {
       return false;
    }
 
-   public boolean canDoLightning(Chunk chunk) {
+   public boolean canDoLightning(LevelChunk chunk) {
       return false;
    }
 
-   public boolean canDoRainSnowIce(Chunk chunk) {
+   public boolean canDoRainSnowIce(LevelChunk chunk) {
       return false;
    }
 

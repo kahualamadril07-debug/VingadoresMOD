@@ -26,8 +26,8 @@ public class ItemGameboiiCartridge extends Item {
       this.setHasSubtypes(true);
    }
 
-   public EnumRarity getRarity(ItemStack stack) {
-      return EnumRarity.uncommon;
+   public Rarity getRarity(ItemStack stack) {
+      return Rarity.uncommon;
    }
 
    @SideOnly(Side.CLIENT)

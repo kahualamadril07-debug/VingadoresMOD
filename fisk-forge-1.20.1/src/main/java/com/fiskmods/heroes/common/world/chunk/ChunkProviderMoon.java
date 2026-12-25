@@ -16,10 +16,10 @@ import com.fiskmods.heroes.common.compat.IProgressUpdate;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.ChunkSource;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import com.fiskmods.heroes.common.compat.IChunkProvider;
+import com.fiskmods.heroes.common.compat.MapGenBase;
 import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
@@ -158,11 +158,11 @@ public class ChunkProviderMoon implements ChunkSource {
       }
    }
 
-   public Chunk loadChunk(int chunkX, int chunkZ) {
+   public LevelChunk loadChunk(int chunkX, int chunkZ) {
       return this.provideChunk(chunkX, chunkZ);
    }
 
-   public Chunk provideChunk(int chunkX, int chunkZ) {
+   public LevelChunk provideChunk(int chunkX, int chunkZ) {
       this.random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
       Block[] blocks = new Block[65536];
       byte[] metadata = new byte[65536];
@@ -171,7 +171,7 @@ public class ChunkProviderMoon implements ChunkSource {
       this.caveGenerator.generate(this, this.level, chunkX, chunkZ, blocks);
       this.replaceBlocksForBiome(chunkX, chunkZ, blocks, metadata, this.biomesForGeneration);
       this.ravineGenerator.generate(this, this.level, chunkX, chunkZ, blocks);
-      Chunk chunk = new Chunk(this.level, blocks, metadata, chunkX, chunkZ);
+      LevelChunk chunk = new LevelChunk(this.level, blocks, metadata, chunkX, chunkZ);
       byte[] biomeArray = chunk.getBiomeArray();
 
       for (int i = 0; i < biomeArray.length; i++) {

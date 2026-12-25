@@ -47,7 +47,7 @@ public class MessageSyncBiomes extends AbstractMessage<MessageSyncBiomes> {
    public static void set(Level world, int minX, int minZ, int maxX, int maxZ, int biomeID) {
       for (int i = minX; i <= maxX; i++) {
          for (int j = minZ; j <= maxZ; j++) {
-            Chunk c = world.getChunk(i, j);
+            LevelChunk c = world.getChunk(i, j);
             if (c != null) {
                for (int k = 0; k < c.getBiomeArray().length; k++) {
                   c.getBiomeArray()[k] = (byte)biomeID;

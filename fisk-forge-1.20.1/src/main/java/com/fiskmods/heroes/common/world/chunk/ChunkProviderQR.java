@@ -14,9 +14,9 @@ import com.fiskmods.heroes.common.compat.IProgressUpdate;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.ChunkPosition;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
+import com.fiskmods.heroes.common.compat.BiomeGenBase;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.ChunkSource;
+import com.fiskmods.heroes.common.compat.IChunkProvider;
 import com.fiskmods.heroes.client.compat.NoiseGenerator;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorOctaves;
 import com.fiskmods.heroes.client.compat.NoiseGeneratorPerlin;
@@ -26,7 +26,7 @@ import com.fiskmods.heroes.common.compat.MinecraftForge;
 import com.fiskmods.heroes.common.compat.event.TerrainGen;
 import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post;
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Pre;
-import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Populate.EventType;
+import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.EventType;
 
 public class ChunkProviderQR implements ChunkSource {
    private Level level;
@@ -151,13 +151,13 @@ public class ChunkProviderQR implements ChunkSource {
       }
    }
 
-   public Chunk provideChunk(int chunkX, int chunkZ) {
+   public LevelChunk provideChunk(int chunkX, int chunkZ) {
       this.random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
       Block[] data = new Block[65536];
       byte[] meta = new byte[data.length];
       Biome[] biomes = this.level.getWorldChunkManager().loadBlockGeneratorData(null, chunkX * 16, chunkZ * 16, 16, 16);
       this.generateBlocks(chunkX, chunkZ, data);
-      Chunk chunk = new Chunk(this.level, data, meta, chunkX, chunkZ);
+      LevelChunk chunk = new LevelChunk(this.level, data, meta, chunkX, chunkZ);
       byte[] bytes = chunk.getBiomeArray();
 
       for (int i = 0; i < bytes.length; i++) {
@@ -262,7 +262,7 @@ public class ChunkProviderQR implements ChunkSource {
       }
    }
 
-   public Chunk loadChunk(int x, int z) {
+   public LevelChunk loadChunk(int x, int z) {
       return this.provideChunk(x, z);
    }
 

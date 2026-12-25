@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.world;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.portal.PortalForcer;
+import com.fiskmods.heroes.common.compat.Teleporter;
 import net.minecraft.server.level.ServerLevel;
 
 public class TeleporterQR extends Teleporter {
