@@ -100,7 +100,7 @@ public class ClientProxy extends CommonProxy {
       event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderInvisible::new);
       // NOTA: EntityEarthquake ainda sem EntityType no port (registro no lote entities)
       event.registerEntityRenderer(SHEntities.TENTACLE.get(), RenderInvisible::new);
-      event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F) // 1.21.1: item via getDefaultItem());
+      event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F)); // 1.21.1: item via getDefaultItem()
    }
 
    @Override
