@@ -150,3 +150,33 @@ NÚCLEO DE HERÓIS/TRAJES ESCRITO FIELMENTE (~470 .java no projeto):
 **PROXIMO: lote 2 da fase 3** (comportamentos: SHPlayerData full/SHEntityData + data/{type,arrow,
 effect,world} + Modifier* comportamentos + power/prop comportamentos + speedster/ + SoundOverrides
 + HeroSelector/NodeSelector/BoolData/FloatData) → lotes 3–8 conforme PORT-NEOFORGE.md.
+
+#### Lote 2 — CONCLUÍDA (run 51765008805 VERDE: build + jar + servidor "Done (")
+CAMADA DE COMPORTAMENTO DE DADOS/HERÓIS ESCRITA FIELMENTE (452 .java no projeto):
+- **DataContainer FIEL INTEGRAL** (get/put/markDirty/sync/writeToNBT/readFromNBT/toBytes/fromBytes/
+  getData/iterator — lógica original preservada; rede MessageData = hook fase 7) + **DataSyncer fiel**
+  (NONE/PLAYER originais)
+- **SHPlayerData FIEL INTEGRAL** (updateWornSuit c/ sons EQUIP/UNEQUIP, onUpdateUnsafe completo
+  (SCALE/SPODERMEN/vanity a cada 10 ticks/location a cada 20/rapidWebs), saveNBTData/loadNBTData
+  (formato "FiskHeroesPlayer"/Data/Fabricator/ArrowCollection/CurrentSuit), init/copy/getWornSuit;
+  rede MessageUpdateWornSuit/Vanity/Arrows = hooks fase 7; IExtendedEntityProperties -> capability fiel)
+- **SHEntityData FIEL INTEGRAL** (arrowsInEntity + activeEffects c/ expiracao e ordenacao,
+  temperature 36.0F, webSlowness, onUpdate/saveNBTData/loadNBTData/init/copy)
+- **SoundOverrides FIEL INTEGRAL** (read JSON suit/powers c/ split "|", readTriggers, ModifierTarget
+  matches/verify/hashCode/equals) + JsonHelper.readStringSet
+- **HeroSelector FIEL INTEGRAL** (predicate original: minTier/maxTier/domainW-B/modifierW-B/powerW-B)
+- **NodeSelector FIEL INTEGRAL** (DOMAIN_PATTERN "@dominio", matches node/hero, matchDomain)
+- **BoolData/FloatData FIÉIS** (NULL/create/read + interpretacao JS via JSVarInterpreter fiel)
+- **ArrowType fiel** (API completa: register/getArrowFromName/getNameForArrow/getIdFromArrow/
+  getArrowById/getDataFactory/setDamage/setVelocity/setGravity/makeItem + REGISTRY numerical)
+- **StatusEffect/StatEffect/IArrowData fiéis** (duration/amplifier/bytes/NBT/compareTo/isMaxDuration)
+- decls fiéis completas: FabricatorData (API inteira + NodeEntry qualificado — JLS!), FabricatorCriteria
+  (9 constantes originais incl. location), SHAchievements (7 conquistas), SHAttributes (UUID_SPEEDSTER_MOD),
+  TemperatureHelper (DEFAULT_BODY_TEMPERATURE 36.0F), PlayerSize (campos originais), JSVarInterpreter
+  (create/apply/flush), EquipmentRapidWebs, FabricatorNode (getName/getLocalizedName/getSuit)
+- ajustes fiéis: FiskRegistryEntry.getName(), getIDForObject, DataContainer.hasPerms(boolean)/size(),
+  SHHelper.getEquipment(LivingEntity), SaveHelper.readNBTList(CompoundTag,String,Function),
+  EntityTrickArrow.inEntityUpdate
+
+**PROXIMO: lote 3 da fase 3** (Modifier* comportamentos — os 43 shells ganham a lógica real original)
+→ lotes 4–8 conforme PORT-NEOFORGE.md.
