@@ -10,6 +10,7 @@ import com.fiskmods.heroes.common.command.CommandSpeedXP;
 import com.fiskmods.heroes.common.command.CommandStatEffect;
 import com.fiskmods.heroes.common.command.CommandSuit;
 import com.fiskmods.heroes.common.config.SHConfig;
+import com.fiskmods.heroes.common.entity.SHEntities;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.potion.SHPotions;
@@ -124,6 +125,7 @@ public class FiskHeroes {
       TABS.register(modEventBus);
       SHPotions.EFFECTS.register(modEventBus);
       SHSounds.SOUND_EVENTS.register(modEventBus);
+      SHEntities.ENTITIES.register(modEventBus);
 
       modEventBus.addListener(this::construction);
       modEventBus.addListener(this::onRegisterEvent);
@@ -140,6 +142,7 @@ public class FiskHeroes {
       }
 
       SHPotions.construct();
+      SHEntities.register();
    }
 
    // fiel: registros do mod (preInit no 1.7.10) — no 1.21.1 acontecem DURANTE o RegisterEvent
