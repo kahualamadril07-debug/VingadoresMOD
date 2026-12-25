@@ -19,79 +19,96 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.44s
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.60s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
-  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.66s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.62s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.31s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.11s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.96s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.86s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.53s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.23s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.79s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.64s
  [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.10s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.88s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.22s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.99s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.60s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 8.27s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.03s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.29s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.62s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.44s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.41s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.27s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.24s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.00s
-Total runtime: 34.15s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.37s
+Total runtime: 27.98s
 
 
 > Task :compileJava
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:58: error: cannot find symbol
-         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagWeapon>>)(Function<IHeroPack, ?>)IHeroPack::getFTWeapons
-                                                                                                                                                 ^
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, t -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
+                                                                                                               ^
   symbol:   class Map
   location: class AbstractHeroPackSerializer
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:58: error: cannot find symbol
-         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagWeapon>>)(Function<IHeroPack, ?>)IHeroPack::getFTWeapons
-                                                                                                                                                     ^
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, t -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
+                                                                                                                   ^
   symbol:   class ResourceLocation
   location: class AbstractHeroPackSerializer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:58: error: cannot find symbol
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, t -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
+                                                                                                                                                     ^
+  symbol:   class Map
+  location: class AbstractHeroPackSerializer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:58: error: cannot find symbol
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, t -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
+                                                                                                                                                                ^
+  symbol:   method getFTWeapons()
+  location: variable t of type Object
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:61: error: cannot find symbol
-         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagConfig>>)(Function<IHeroPack, ?>)IHeroPack::getFTConfigs
-                                                                                                                                                               ^
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, t -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
+                                                                                                                             ^
   symbol:   class Map
   location: class AbstractHeroPackSerializer
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:61: error: cannot find symbol
-         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagConfig>>)(Function<IHeroPack, ?>)IHeroPack::getFTConfigs
-                                                                                                                                                                   ^
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, t -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
+                                                                                                                                 ^
   symbol:   class ResourceLocation
   location: class AbstractHeroPackSerializer
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/accessor/JSItem.java:11: error: incompatible types: Object cannot be converted to JSItem
-      return value;
-             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:61: error: cannot find symbol
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, t -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
+                                                                                                                                                                   ^
+  symbol:   class Map
+  location: class AbstractHeroPackSerializer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/pack/AbstractHeroPackSerializer.java:61: error: cannot find symbol
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, t -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
+                                                                                                                                                                              ^
+  symbol:   method getFTConfigs()
+  location: variable t of type Object
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-5 errors
+8 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798204318936.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798204524163.json
 
 FAILURE: Build failed with an exception.
 
@@ -103,5 +120,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 8s
+BUILD FAILED in 1m 7s
 2 actionable tasks: 2 executed
