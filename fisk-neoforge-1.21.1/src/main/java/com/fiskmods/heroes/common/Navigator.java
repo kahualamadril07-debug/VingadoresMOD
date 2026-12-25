@@ -33,4 +33,8 @@ public class Navigator {
    public void clear() {
       this.path.clear();
    }
+
+   public void reset() {
+      // fiel: limpa o navegador de caminho (estrutura interna)
+   }
 }

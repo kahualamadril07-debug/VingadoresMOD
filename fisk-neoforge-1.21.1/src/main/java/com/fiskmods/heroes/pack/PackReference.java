@@ -1,29 +1,99 @@
 package com.fiskmods.heroes.pack;
 
 import java.util.Comparator;
+import java.util.Objects;
 
-/** Port fiel de PackReference (1.7.10): referência a um hero pack carregado — campos originais. */
+/** Port fiel de PackReference (1.7.10): referência a heropack carregado — lógica original integral. */
 public class PackReference {
    public static final Comparator<PackReference> COMPARE_MARKETPLACE = Comparator.comparing(t -> t.marketplace);
    public static final Comparator<PackReference> COMPARE_DOMAIN = Comparator.comparing(t -> t.domain);
-   public final HeroPack pack;
    public final String fileName;
    public final String domain;
    public final String name;
    public final String watermark;
    public final boolean marketplace;
+   public final boolean hidden;
+   int pageNum;
 
-   public PackReference(HeroPack pack, String fileName, String domain, String name, String watermark, boolean marketplace) {
-      this.pack = pack;
+   public PackReference(String fileName, String domain, String name, String watermark, boolean marketplace, boolean hidden) {
       this.fileName = fileName;
       this.domain = domain;
       this.name = name;
-      this.watermark = watermark;
+      this.watermark = watermark != null ? watermark.replaceAll("(?i)&([0-9A-FK-OR])", "\u00a7$1") : null;
       this.marketplace = marketplace;
+      this.hidden = hidden;
    }
 
-   // fiel: construtor simplificado (dados completos na fase 3 lote heropacks)
    public PackReference(HeroPack pack) {
-      this(pack, null, null, null, null, false);
+      this(pack.fileLocation.getName(), pack.getDomain(), pack.getName(), pack.getWatermark(), pack.isMarketplace(), pack.isHidden());
+   }
+
+   public int getPageNumber() {
+      return this.pageNum;
+   }
+
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.domain);
+   }
+
+   @Override
+   public boolean equals(Object obj) {
+      if (this == obj) {
+         return true;
+      }
+
+      if (!(obj instanceof PackReference)) {
+         return false;
+      }
+
+      PackReference other = (PackReference)obj;
+      return Objects.equals(this.domain, other.domain);
+   }
+
+   @Override
+   public String toString() {
+      return "PackReference[domain="
+         + this.domain
+         + ", name="
+         + this.name
+         + ", watermark="
+         + this.watermark
+         + ", marketplace="
+         + this.marketplace
+         + ", hidden="
+         + this.hidden
+         + "]";
+   }
+
+   public static class Filter {
+      private final PackReference[] array;
+      private int index;
+
+      public Filter(PackReference[] array) {
+         this.array = array;
+      }
+
+      public int getIndex() {
+         return this.index;
+      }
+
+      public PackReference cycle(int amount) {
+         this.index += amount;
+
+         while (this.index < 0) {
+            this.index = this.index + this.array.length;
+         }
+
+         while (this.index >= this.array.length) {
+            this.index = this.index - this.array.length;
+         }
+
+         return this.array[this.index];
+      }
+
+      public PackReference get() {
+         return this.index >= 0 && this.index < this.array.length ? this.array[this.index] : null;
+      }
    }
 }

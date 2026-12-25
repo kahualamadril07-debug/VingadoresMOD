@@ -55,4 +55,13 @@ public enum DamageTypeRegistry implements IRestorableRegistry {
    public void restore() {
       this.registry.restore();
    }
+
+   // fiel: revert (1.7.10): desfaz mudanças de tipos de dano do reload
+   public void revert() {
+      if (this.changes != null) {
+         this.changes.clear();
+      }
+
+      this.restore();
+   }
 }

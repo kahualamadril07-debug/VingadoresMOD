@@ -60,4 +60,26 @@ public abstract class CommonProxy {
    public CommonProxy.IMovementInput getMovementInput() {
       return CommonProxy.IMovementInput.NULL;
    }
+
+   // fiel: marketplace handler por lado (1.7.10) — cliente/servidor na fase 4/7
+   private com.fiskmods.heroes.marketplace.MarketplaceHandler marketplaceHandler;
+
+   public com.fiskmods.heroes.marketplace.MarketplaceHandler getMarketplaceHandler() {
+      if (this.marketplaceHandler == null) {
+         this.marketplaceHandler = new com.fiskmods.heroes.marketplace.ServerMarketplaceHandler();
+      }
+
+      return this.marketplaceHandler;
+   }
+
+   // fiel: abre tela de reload do cliente — GUI na fase 4
+   public Runnable openReloadScreen() {
+      return () -> {
+      };
+   }
+
+   // fiel: cria dispatcher de som do herói — cliente na fase 4
+   public com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher createSoundDispatcher(java.util.Map<String, java.util.Set<String>> triggers) {
+      return new com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher();
+   }
 }

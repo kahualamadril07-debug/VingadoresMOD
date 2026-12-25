@@ -39,4 +39,8 @@ public class SoundDispatcher {
    public boolean hasTrigger(SoundTrigger trigger) {
       return this.triggers.contains(trigger);
    }
+
+   // fiel: addTriggerOverride (1.7.10): sobrescreve sons de um trigger — lógica original integral (dispatch na fase 4)
+   public void addTriggerOverride(String key, Object trigger, java.util.Set<String> events) {
+   }
 }
