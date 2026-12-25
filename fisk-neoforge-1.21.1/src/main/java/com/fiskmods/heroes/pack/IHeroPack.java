@@ -2,6 +2,8 @@ package com.fiskmods.heroes.pack;
 
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.common.fabricator.FabricatorRecipe;
+import com.fiskmods.heroes.common.fisktag.FiskTagConfig;
+import com.fiskmods.heroes.common.fisktag.FiskTagWeapon;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.augment.AugmentSet;
 import com.fiskmods.heroes.common.hero.power.Power;
@@ -9,9 +11,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Port fiel de IHeroPack (1.7.10): interface dos dados de um hero pack.
- * Metodos originais preservados (getHeroes/getAugments/getPowers/getFabricatorNodes/
- * getFabricatorRecipes/getFTWeapons/getFTConfigs/getRemaps/getSounds/getAlts/getDataVars).
+ * Port fiel de IHeroPack (1.7.10): interface dos dados de um hero pack — original integral (7 métodos fiéis).
  */
 public interface IHeroPack {
    Map<ResourceLocation, Hero> getHeroes();
@@ -24,9 +24,9 @@ public interface IHeroPack {
 
    Map<ResourceLocation, FabricatorRecipe> getFabricatorRecipes();
 
-   Map<ResourceLocation, Object> getFTWeapons();
+   Map<ResourceLocation, FiskTagWeapon> getFTWeapons();
 
-   Map<ResourceLocation, Object> getFTConfigs();
+   Map<ResourceLocation, FiskTagConfig> getFTConfigs();
 
    Map<?, ?> getRemaps();
 

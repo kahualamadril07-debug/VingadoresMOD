@@ -32,8 +32,8 @@ public class ReloadContainer implements IHeroPack {
    public final Map<ResourceLocation, AugmentSet> augments = new LinkedHashMap<>();
    public final Map<ResourceLocation, FabricatorNode> fabricatorNodes = new HashMap<>();
    public final Map<ResourceLocation, FabricatorRecipe> fabricatorRecipes = new LinkedHashMap<>();
-   public final Map<ResourceLocation, Object> fisktagWeapons = new HashMap<>();
-   public final Map<ResourceLocation, Object> fisktagConfigs = new HashMap<>();
+   public final Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagWeapon> fisktagWeapons = new HashMap<>();
+   public final Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagConfig> fisktagConfigs = new HashMap<>();
    public final Map<ResourceLocation, Map<String, HeroIteration.Candidate>> iterations = new HashMap<>();
    public final Map<String, DataVar> dataVars = new TreeMap<>();
    public final Map<String, PackSounds> sounds = new HashMap<>();
