@@ -9,6 +9,7 @@ import com.fiskmods.heroes.client.render.entity.effect.RenderSpeedBlur;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpellDuplicate;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
 import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
+import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
 import com.fiskmods.heroes.client.texture.IconTextureMap;
 import com.fiskmods.heroes.common.entity.SHEntities;
@@ -38,8 +39,8 @@ import net.minecraft.world.phys.Vec3;
  *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
  * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, TextureGetter,
  *   HeroEffectManager/HeroEffects, RenderProps, AngelicaCompat, handler
- *   Battlegear, ClientSuitHandler, EffectRenderHandler, ProjectileRenderHandler
- *   e JSHeroesResources — lotes book/effects(JS)/render/packs;
+ *   Battlegear, ClientSuitHandler, ProjectileRenderHandler (F4g),
+ *   EffectRenderHandler (F4k) e JSHeroesResources — lotes book/effects(JS)/render/packs;
  * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
  *   texturas (HeroTextureMap/IconTextureMap), SHVillagers, Engine/Gameboii e
  *   BatfishCartridge — lotes render/texture/gameboii (Fase 4 resto/F5/F7);
@@ -100,6 +101,7 @@ public class ClientProxy extends CommonProxy {
       // cliente de FiskHeroes (como os demais handlers de cliente); registrar aqui
       // também duplicaria os listeners no EVENT_BUS.
       this.registerEventHandler(ProjectileRenderHandler.INSTANCE);
+      this.registerEventHandler(EffectRenderHandler.INSTANCE);
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
       // (ver javadoc da classe) entram com suas classes.
    }

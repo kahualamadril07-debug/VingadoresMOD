@@ -469,7 +469,7 @@ smoke 2×, entrega do jar).
   ISoundHandlerSH/ISoundManagerSH (paulscode extinto), MovingSoundGameboii
   (lib gameboii + GuiGameboii, Fase 7)
 
-### F4j (renderers de entidade/efeito) — 2026-12-21 — CI pendente neste commit
+### F4j (renderers de entidade/efeito) ✓ 2026-12-21 — CI 51849123095 (`80b06427`)
 - RenderEarthCrack, RenderSpellDuplicate, RenderSpeedBlur, RenderGravityWave
   (entity/effect) e RenderGrappleRope portados e registrados
 - Entidades-shell completadas só nos membros fiéis consumidos (progress,
@@ -481,3 +481,13 @@ smoke 2×, entrega do jar).
 - Adiados: RenderShadowDome (ModelSphere), RenderEnergyBlast/RenderBlastEffect
   (ModelHelper), RenderCactus/Creetle/IllusionDrone/VillagerSH (models),
   SHEntityRenderer (câmera/PlayerPerspective)
+
+### F4k (efeitos de render) — 2026-12-21 — CI pendente neste commit
+- Effect + EffectRenderHandler (tick Post, leave-level, load, stage
+  AFTER_ENTITIES) e EffectTrail (raios/aura/partículas) portados; stubs da
+  F3 substituídos, handler registrado no ClientProxy.preInit
+- Lightning + LightningData fiéis; SHRenderHooks ganha doLightningAura,
+  drawLightningLine (linha antiga 1px + camadas) e renderLightning
+- EntitySpeedBlur completa com fatores/métodos fiéis da trilha
+- Adiados com NOTA: EffectBeam (lote render/hero beams), EffectForcefield
+  (props), EffectTentacles (hero/model/JS)
