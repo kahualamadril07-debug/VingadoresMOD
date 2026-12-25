@@ -210,8 +210,20 @@ COMPORTAMENTOS REAIS DOS MODIFIER* — 31 modificadores com lógica original por
 - Hooks documentados p/ fases seguintes: input de cliente/teclas (fase 4), ASM real (fase 5),
   rede (fase 7), damage_types próprios (fase 7)
 
-**PROXIMO: lote 3b** — modificadores restantes (WallCrawling, Telekinesis, Tentacles, SizeManipulation,
-SuperSpeed, Teleportation, ShapeShifting, GravityManipulation, ShadowDome, WebSwinging, ChargedBeam/
-EnergyProjection/HeatVision (IBeamModifier), MetalSkin, ChargedPunch, SonicWaves, FlameBlast,
-CryoCharge, DamageBonus, EnergyManipulation, Transformation, Weakness, PotionRetention)
-→ depois lotes 4–8.
+#### Lote 3b — CONCLUÍDA (run 51773186660 VERDE: build + jar + servidor "Done (")
+21 modificadores restantes c/ lógica fiel — **TODOS os Modifier* do mod portados** (SuperSpeed c/ esquiva
+1/3+SPEED_DAMPENER+scroll+step-down via Shapes.collide; Teleportation c/ TELEPORT_DELAY+snap AABB;
+WebSwinging; GravityManipulation; ShadowDome; ChargedPunch; SonicWaves; CryoCharge; FlameBlast;
+WallCrawling; Telekinesis c/ throwables/creepers/chickens/melons/inanimates; Tentacles; SizeManipulation
+c/ healthScale pow(1/3); MetalSkin c/ HeatSource enum fiel; ChargedBeam/EnergyProjection/HeatVision via
+IBeamModifier fiel; EnergyManipulation; Transformation; Weakness; PotionRetention; DamageBonus c/
+Fraction/FractionData/read originais restaurados; ShapeShifting fiel).
+Decls novas: TeleporterMoon, Raytrace, Griefing.melt, GriefRules, SHParticleType, SHReflection,
+WallCrawling campos fiéis (enabled/inverted/side/prevSide/timer), EntityWebRope/EntityTentacle membros,
+ModDamageSources +PLASMA/ENERGY/BURN/SUFFOCATE, ModDimensions.MOON_ID, SHAchievements.MOON,
+StatEffect.SPEED_DAMPENER, Rule.ALLOW_QR/DMG_ENERGYCHARGEBONUS, +métodos em Vectors/SHHelper/
+WorldHelper/FiskMath/SpeedsterHelper/ASMHooks/DamageProfile/FiskServerUtils.
+Hooks documentados: cliente/input/partículas (fase 4), rede (fase 7), dimensões (fase 7), JS (fase 5),
+colisão lateral WallCrawling (fase 3 lote movimento), spawn de projéteis (fase 3 lote projéteis),
+griefing real (fase 3 lote griefing).
+**PROXIMO: lote 4** (power/prop comportamentos + speedster/) → lotes 5–8.
