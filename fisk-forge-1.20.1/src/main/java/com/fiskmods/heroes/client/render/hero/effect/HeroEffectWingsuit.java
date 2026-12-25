@@ -9,7 +9,7 @@ import com.fiskmods.heroes.util.Vectors;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;

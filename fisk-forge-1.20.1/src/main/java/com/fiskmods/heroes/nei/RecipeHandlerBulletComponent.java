@@ -19,7 +19,7 @@ import java.util.List;
 import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.I18n;
 
 public abstract class RecipeHandlerBulletComponent<T extends BulletComponentRegistry.BulletComponent<T>> extends TemplateRecipeHandler {

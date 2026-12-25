@@ -35,7 +35,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 import com.fiskmods.heroes.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.level.Level;

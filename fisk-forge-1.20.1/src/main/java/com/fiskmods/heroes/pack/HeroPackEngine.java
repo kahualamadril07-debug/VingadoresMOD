@@ -36,7 +36,7 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import com.fiskmods.heroes.client.compat.event.GuiOpenEvent;
 import org.apache.commons.lang3.StringUtils;

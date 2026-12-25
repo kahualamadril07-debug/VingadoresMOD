@@ -5,7 +5,7 @@ import java.util.List;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.level.Level;
 
 public class ItemDebugBook extends ItemMetahumanLog {

@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.Achievement;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public class AchievementSH extends Achievement {
    public static final BackupMap<HeroIteration, AchievementSH> VANITY_UNLOCKS = new BackupMap<>();

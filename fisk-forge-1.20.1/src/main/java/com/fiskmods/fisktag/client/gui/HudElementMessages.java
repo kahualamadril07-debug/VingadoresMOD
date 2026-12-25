@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.FiskMath;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;

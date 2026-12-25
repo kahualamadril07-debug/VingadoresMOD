@@ -10,8 +10,8 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.List;
-import javax.vecmath.Point2f;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 @Accessor("JS Renderer Resources")

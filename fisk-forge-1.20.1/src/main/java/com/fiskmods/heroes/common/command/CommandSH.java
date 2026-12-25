@@ -13,7 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.ChatStyle;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public abstract class CommandSH extends CommandBase {

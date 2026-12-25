@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import com.fiskmods.heroes.client.compat.ModelBiped;

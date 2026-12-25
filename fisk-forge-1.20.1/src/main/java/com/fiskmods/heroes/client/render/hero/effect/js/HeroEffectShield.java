@@ -7,7 +7,7 @@ import com.fiskmods.heroes.client.pack.json.hero.MultiTexture;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJS;
 import com.fiskmods.heroes.mapper.Accessor;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.world.entity.Entity;
 
 public class HeroEffectShield extends AbstractHeroEffectPositioned {

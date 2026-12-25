@@ -12,7 +12,7 @@ import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.input.Keyboard;
 import com.fiskmods.heroes.client.compat.input.Mouse;

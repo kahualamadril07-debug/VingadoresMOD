@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 public class RenderPropEquippedItem extends HeroRenderProp {

@@ -32,7 +32,7 @@ import com.fiskmods.heroes.client.compat.RenderLiving;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Post;
 import com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Pre;
 import com.fiskmods.heroes.client.compat.GL11;

@@ -24,7 +24,7 @@ import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;

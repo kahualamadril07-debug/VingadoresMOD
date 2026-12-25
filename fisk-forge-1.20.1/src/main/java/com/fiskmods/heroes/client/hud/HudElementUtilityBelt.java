@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.item.weapon.IGun;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;

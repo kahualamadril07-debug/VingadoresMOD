@@ -9,7 +9,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import javax.vecmath.AxisAngle4d;
+import com.fiskmods.heroes.client.compat.util.vector.AxisAngle4d;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.util.Mth;

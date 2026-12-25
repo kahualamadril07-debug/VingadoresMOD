@@ -7,7 +7,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
+import com.fiskmods.heroes.common.compat.player.PlayerDestroyItemEvent;
 
 public class SlotBulletPress extends Slot {
    private final TileEntityBulletPress tileentity;

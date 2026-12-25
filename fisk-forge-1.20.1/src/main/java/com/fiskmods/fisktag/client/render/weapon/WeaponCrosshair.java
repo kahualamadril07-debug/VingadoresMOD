@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.List;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.server.packs.resources.ResourceManager;
 

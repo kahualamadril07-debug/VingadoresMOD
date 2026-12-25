@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.gui.Font;

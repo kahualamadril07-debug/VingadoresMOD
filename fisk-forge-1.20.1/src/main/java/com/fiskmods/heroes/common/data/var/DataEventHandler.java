@@ -14,7 +14,7 @@ import java.util.Map.Entry;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import com.fiskmods.heroes.common.compat.living.LivingDeathEvent;
 import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent;
 import com.fiskmods.heroes.common.compat.event.PlayerEvent.StartTracking;
 

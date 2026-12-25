@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.compat.ModList;
 import com.fiskmods.heroes.common.compat.ModContainer;
 import java.util.List;
 import java.util.Random;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

@@ -28,7 +28,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.google.common.collect.ImmutableList;
 import java.util.function.Supplier;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.client.player.LocalPlayer;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import net.minecraft.world.entity.LivingEntity;

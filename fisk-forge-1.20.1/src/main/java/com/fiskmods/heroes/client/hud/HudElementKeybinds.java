@@ -14,7 +14,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.client.Options;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;

@@ -20,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;

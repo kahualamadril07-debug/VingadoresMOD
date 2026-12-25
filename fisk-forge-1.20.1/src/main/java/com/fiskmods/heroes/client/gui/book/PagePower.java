@@ -11,7 +11,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.StringJoiner;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.I18n;
 
 public class PagePower extends Page {

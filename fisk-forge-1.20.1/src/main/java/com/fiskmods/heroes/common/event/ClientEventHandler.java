@@ -51,7 +51,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -61,7 +61,7 @@ import com.fiskmods.heroes.client.compat.event.TextureStitchEvent.Pre;
 import com.fiskmods.heroes.client.compat.event.sound.PlaySoundEvent17;
 import com.fiskmods.heroes.client.compat.event.sound.PlaySoundSourceEvent;
 import com.fiskmods.heroes.client.compat.event.sound.PlayStreamingSourceEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import com.fiskmods.heroes.common.compat.player.ItemTooltipEvent;
 import com.fiskmods.heroes.common.compat.event.WorldEvent.Load;
 
 public enum ClientEventHandler {

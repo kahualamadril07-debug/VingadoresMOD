@@ -7,7 +7,7 @@ import net.minecraft.client.Options;
 import net.minecraft.client.KeyMapping;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import com.fiskmods.heroes.client.compat.GL11;
 

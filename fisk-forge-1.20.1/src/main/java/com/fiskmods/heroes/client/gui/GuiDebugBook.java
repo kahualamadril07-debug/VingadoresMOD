@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 
 public class GuiDebugBook extends GuiSuperheroesBook {

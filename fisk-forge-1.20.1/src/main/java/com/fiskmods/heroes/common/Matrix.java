@@ -2,14 +2,14 @@ package com.fiskmods.heroes.common;
 
 import com.fiskmods.heroes.client.animation.GLProxy;
 import java.util.Stack;
-import javax.vecmath.AxisAngle4d;
-import javax.vecmath.Matrix4d;
-import javax.vecmath.Matrix4f;
-import javax.vecmath.Point3f;
-import javax.vecmath.Quat4d;
-import javax.vecmath.Quat4f;
-import javax.vecmath.Vector3d;
-import javax.vecmath.Vector3f;
+import com.fiskmods.heroes.client.compat.util.vector.AxisAngle4d;
+import com.fiskmods.heroes.client.compat.util.vector.Matrix4d;
+import com.fiskmods.heroes.client.compat.util.vector.Matrix4f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Quat4d;
+import com.fiskmods.heroes.client.compat.util.vector.Quat4f;
+import com.fiskmods.heroes.client.compat.util.vector.Vector3d;
+import com.fiskmods.heroes.client.compat.util.vector.Vector3f;
 
 public class Matrix implements GLProxy {
    public Stack<Matrix4d> matrixStack = new Stack<>();

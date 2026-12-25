@@ -20,7 +20,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.List;
 import java.util.function.Consumer;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.client.compat.RenderManager;

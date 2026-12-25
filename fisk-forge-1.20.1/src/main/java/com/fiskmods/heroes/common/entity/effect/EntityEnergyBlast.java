@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.entity.effect;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;

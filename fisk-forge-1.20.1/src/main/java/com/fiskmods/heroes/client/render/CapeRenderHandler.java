@@ -16,7 +16,7 @@ import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
-import javax.vecmath.AxisAngle4d;
+import com.fiskmods.heroes.client.compat.util.vector.AxisAngle4d;
 import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import net.minecraft.world.entity.Entity;

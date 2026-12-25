@@ -13,7 +13,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import com.fiskmods.heroes.client.compat.Gui;

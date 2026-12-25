@@ -14,7 +14,7 @@ import com.fiskmods.heroes.client.compat.GuiContainer;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.player.Inventory;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 

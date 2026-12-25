@@ -23,7 +23,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.common.compat.IItemRenderer;
 import com.fiskmods.heroes.client.compat.MinecraftForgeClient;

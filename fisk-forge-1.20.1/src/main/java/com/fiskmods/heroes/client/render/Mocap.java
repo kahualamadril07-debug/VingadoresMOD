@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.entity.projectile.EntityWebRope;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHClientUtils;
 import java.util.List;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.ModelBox;
 import com.fiskmods.heroes.client.compat.ModelRenderer;

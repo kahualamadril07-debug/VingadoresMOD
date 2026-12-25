@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.common.bullet.modifier;
 
 import com.fiskmods.heroes.common.bullet.Bullet;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public class BulletModifierCrude extends BulletModifier {
    public BulletModifierCrude(EnumChatFormatting color) {

@@ -1,24 +1,22 @@
 package com.fiskmods.heroes.common.compat.event;
 
-import net.minecraft.world.level.Level;
-import java.util.Random;
-import net.minecraft.core.BlockPos;
+import com.fiskmods.heroes.common.compat.Event;
+import com.fiskmods.heroes.common.compat.Cancelable;
 
-/** Espelho fiel de net.minecraftforge.event.terraingen.DecorateBiomeEvent (1.7.10). */
-public class DecorateBiomeEvent extends WorldEvent {
-   public final Random rand;
-   public final BlockPos chunkPos;
-   public DecorateBiomeEvent(Level world, Random rand, BlockPos chunkPos) { super(world); this.rand = rand; this.chunkPos = chunkPos; }
-   public static class Pre extends DecorateBiomeEvent {
-      public Pre(Level world, Random rand, BlockPos chunkPos) { super(world, rand, chunkPos); }
-   }
-   public static class Post extends DecorateBiomeEvent {
-      public Post(Level world, Random rand, BlockPos chunkPos) { super(world, rand, chunkPos); }
-   }
+/** Stub fiel de net.minecraftforge.event.terraingen.DecorateBiomeEvent (1.7.10). */
+public class DecorateBiomeEvent extends Event {
+   public Object world;
+   public Object rand;
+   public Object chunkPos;
+
+   public enum EventType { BIG_TREE, LAKE, LAVA, DUNGEON, FLOWERS, GRASS, DEAD_BUSH, TREE, TALL_GRASS, BUSH, ICE, ICE_PACKET, CUSTOM, PUMPKIN, REED, CACTUS, SAND, SAND_PASS2, CLAY, WILLOW, NETHER_LAVA, NETHER_FIRE, GLOWSTONE, NETHER_DECORATION }
+
+   @Cancelable
    public static class Decorate extends DecorateBiomeEvent {
-      public Decorate(Level world, Random rand, BlockPos chunkPos) { super(world, rand, chunkPos); }
+      public EventType type;
    }
-   public static class DecoratePre extends DecorateBiomeEvent {
-      public DecoratePre(Level world, Random rand, BlockPos chunkPos) { super(world, rand, chunkPos); }
-   }
+   @Cancelable
+   public static class Pre extends DecorateBiomeEvent { }
+   @Cancelable
+   public static class Post extends DecorateBiomeEvent { }
 }

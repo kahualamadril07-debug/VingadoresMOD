@@ -17,7 +17,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import com.fiskmods.heroes.util.function.QuadConsumer;
 import java.util.List;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;

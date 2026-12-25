@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.input.Mouse;

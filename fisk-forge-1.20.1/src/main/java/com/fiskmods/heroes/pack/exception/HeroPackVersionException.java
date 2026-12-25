@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack.exception;
 
 import java.util.function.Consumer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public class HeroPackVersionException extends HeroPackException {

@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.projectile.ProjectileTrail;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.Vectors;
 import io.netty.buffer.ByteBuf;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

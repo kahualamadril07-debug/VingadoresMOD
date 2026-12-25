@@ -18,7 +18,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.fiskmods.heroes.util.Vectors;
 import java.util.Random;
 import java.util.function.DoubleUnaryOperator;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.client.player.LocalPlayer;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.Tessellator;

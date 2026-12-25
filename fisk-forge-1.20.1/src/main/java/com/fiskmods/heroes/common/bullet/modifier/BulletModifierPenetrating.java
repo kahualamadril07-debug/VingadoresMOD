@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.bullet.modifier;
 import com.fiskmods.heroes.common.bullet.Bullet;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import net.minecraft.world.entity.LivingEntity;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public class BulletModifierPenetrating extends BulletModifier {
    public BulletModifierPenetrating(EnumChatFormatting color) {

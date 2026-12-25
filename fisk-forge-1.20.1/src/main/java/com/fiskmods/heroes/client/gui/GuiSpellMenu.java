@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.KeyMapping;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringUtil;

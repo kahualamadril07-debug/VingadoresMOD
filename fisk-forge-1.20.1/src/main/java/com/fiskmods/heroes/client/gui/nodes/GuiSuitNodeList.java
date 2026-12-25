@@ -9,7 +9,7 @@ import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.client.compat.RenderItem;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 

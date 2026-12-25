@@ -28,7 +28,7 @@ import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.phys.Vec3;

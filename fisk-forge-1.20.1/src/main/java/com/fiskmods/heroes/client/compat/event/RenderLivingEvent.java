@@ -1,28 +1,22 @@
 package com.fiskmods.heroes.client.compat.event;
 
-import net.minecraft.world.entity.LivingEntity;
+import com.fiskmods.heroes.common.compat.Event;
+import com.fiskmods.heroes.common.compat.Cancelable;
 
-/** Espelho fiel de net.minecraftforge.client.event.RenderLivingEvent (1.7.10). */
-public class RenderLivingEvent {
-   public LivingEntity entity;
+/** Stub fiel de net.minecraftforge.client.event.RenderLivingEvent (1.7.10) — com Specials.Pre/Post. */
+public class RenderLivingEvent extends Event {
    public Object renderer;
-   public double x, y, z;
-   public RenderLivingEvent(LivingEntity entity, Object renderer, double x, double y, double z) {
-      this.entity = entity; this.renderer = renderer; this.x = x; this.y = y; this.z = z;
-   }
-   public static class Pre extends RenderLivingEvent {
-      public Pre(LivingEntity e, Object r, double x, double y, double z) { super(e, r, x, y, z); }
-      public boolean isCancelable() { return true; }
-      public boolean isCanceled() { return false; }
-      public void setCanceled(boolean cancel) { }
-   }
-   public static class Post extends RenderLivingEvent {
-      public Post(LivingEntity e, Object r, double x, double y, double z) { super(e, r, x, y, z); }
-   }
-   public static class SpecialsPre extends RenderLivingEvent {
-      public SpecialsPre(LivingEntity e, Object r, double x, double y, double z) { super(e, r, x, y, z); }
-      public boolean isCancelable() { return true; }
-      public boolean isCanceled() { return false; }
-      public void setCanceled(boolean cancel) { }
+   public Object entity;
+   public double x;
+   public double y;
+   public double z;
+
+   public static class Pre extends RenderLivingEvent { }
+   public static class Post extends RenderLivingEvent { }
+
+   public static class Specials {
+      @Cancelable
+      public static class Pre extends RenderLivingEvent { }
+      public static class Post extends RenderLivingEvent { }
    }
 }

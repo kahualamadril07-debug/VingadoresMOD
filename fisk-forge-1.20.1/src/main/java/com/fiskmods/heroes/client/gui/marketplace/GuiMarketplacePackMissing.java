@@ -21,7 +21,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 @SideOnly(Side.CLIENT)
 public class GuiMarketplacePackMissing extends GuiScreen {

@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonToken;
 import com.fiskmods.heroes.common.compat.event.TickEvent.Phase;
 import java.io.IOException;
 import java.util.List;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.EntityFX;

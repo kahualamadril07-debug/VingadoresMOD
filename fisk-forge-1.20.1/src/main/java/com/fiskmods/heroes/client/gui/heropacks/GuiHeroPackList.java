@@ -6,7 +6,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiListExtended;
 import com.fiskmods.heroes.client.compat.Tessellator;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 @SideOnly(Side.CLIENT)
 public abstract class GuiHeroPackList extends GuiListExtended {

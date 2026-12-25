@@ -31,7 +31,7 @@ import com.fiskmods.heroes.common.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 
 public class CommandHeroPacks extends CommandSH {

@@ -48,9 +48,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import com.fiskmods.heroes.common.compat.living.LivingAttackEvent;
+import com.fiskmods.heroes.common.compat.living.LivingFallEvent;
+import com.fiskmods.heroes.common.compat.living.LivingHurtEvent;
 import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingJumpEvent;
 
 public enum CommonSuitHandler {

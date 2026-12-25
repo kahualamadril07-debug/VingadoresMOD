@@ -10,7 +10,7 @@ import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHRenderHelper;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.world.entity.Entity;
 import com.fiskmods.heroes.common.compat.IIcon;
 import net.minecraft.util.Mth;

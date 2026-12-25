@@ -11,7 +11,7 @@ import java.util.function.BiFunction;
 import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringUtil;
 import com.fiskmods.heroes.client.compat.GL11;

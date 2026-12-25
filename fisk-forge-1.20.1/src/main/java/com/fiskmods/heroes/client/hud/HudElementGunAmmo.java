@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.RenderItem;
 import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.world.item.ItemStack;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.client.compat.event.RenderGameOverlayEvent.ElementType;
 import com.fiskmods.heroes.client.compat.GL11;

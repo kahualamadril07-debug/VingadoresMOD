@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.gui.heropacks;
 import com.fiskmods.heroes.pack.AbstractHeroPackInfo;
 import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
 import java.io.File;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public class HeroPackOutdated extends AbstractHeroPackInfo {
    private final HeroPackVersionException exception;

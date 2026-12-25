@@ -14,7 +14,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import java.util.List;
 import java.util.Random;
-import javax.vecmath.Point3i;
+import com.fiskmods.heroes.client.compat.util.vector.Point3i;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.WallBlock;

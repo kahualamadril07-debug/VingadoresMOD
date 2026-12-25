@@ -4,7 +4,7 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import com.fiskmods.heroes.client.compat.Tessellator;
 
 public class ShapeFactory {

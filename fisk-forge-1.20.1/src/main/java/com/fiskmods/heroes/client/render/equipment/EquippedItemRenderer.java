@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.SHEnumHelper;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.Map.Entry;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import com.fiskmods.heroes.client.compat.ModelBiped;
 import com.fiskmods.heroes.client.compat.RenderManager;
 import net.minecraft.world.entity.LivingEntity;

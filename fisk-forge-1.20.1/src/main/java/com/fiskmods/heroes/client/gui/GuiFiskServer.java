@@ -13,7 +13,7 @@ import com.fiskmods.heroes.client.compat.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 

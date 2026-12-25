@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.recipe.pizza;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.util.StringUtil;
 

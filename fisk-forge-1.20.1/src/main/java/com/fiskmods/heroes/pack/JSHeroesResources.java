@@ -25,7 +25,7 @@ import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import com.fiskmods.heroes.client.compat.ResourcePackRepository.Entry;
 import com.fiskmods.heroes.common.compat.ChatComponentText;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.resources.ResourceLocation;
 

@@ -7,7 +7,7 @@ import com.fiskmods.heroes.client.pack.json.particles.JsonParticles;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.Collections;
 import java.util.List;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.client.compat.util.vector.Point3f;
 import net.minecraft.world.phys.Vec3;
 
 public class BeamRenderData {

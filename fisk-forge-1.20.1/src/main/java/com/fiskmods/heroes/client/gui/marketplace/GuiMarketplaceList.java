@@ -10,7 +10,7 @@ import java.awt.Dimension;
 import java.util.List;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.common.compat.I18n;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public class GuiMarketplaceList extends GuiAbstractList<MarketplacePack> {
    private final GuiScreenMarketplace parent;

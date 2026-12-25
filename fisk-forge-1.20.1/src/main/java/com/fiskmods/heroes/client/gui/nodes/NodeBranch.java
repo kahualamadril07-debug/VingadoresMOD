@@ -8,7 +8,7 @@ import com.fiskmods.heroes.common.fabricator.PriceType;
 import com.google.common.collect.LinkedListMultimap;
 import java.util.Collections;
 import java.util.List;
-import javax.vecmath.Point2f;
+import com.fiskmods.heroes.client.compat.util.vector.Point2f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;

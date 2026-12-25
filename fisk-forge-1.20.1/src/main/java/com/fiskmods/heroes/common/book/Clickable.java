@@ -4,7 +4,7 @@ import com.google.common.collect.Lists;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import com.fiskmods.heroes.common.compat.EnumChatFormatting;
+import net.minecraft.ChatFormatting;
 
 public abstract class Clickable {
    public List<Rectangle> bounds = new ArrayList<>();
