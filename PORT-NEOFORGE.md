@@ -43,3 +43,28 @@ Fonte descompilada preservada em `mod-analysis/fisk-src/` (1885 arquivos `.java`
 - `@SidedProxy` → seleção por `FMLEnvironment.dist` (ClientProxy/ServerProxy fiéis).
 - Abas criativas: nomes originais (`fiskheroes`, `fiskheroes.items`, `fiskheroes.blocks`, `fiskheroes.equipment`, `fiskheroes.archery`, `fiskheroes.firearms`, `fiskheroes.display`); ícones reais entram na fase 2 com `ModItems`/`ModBlocks`.
 - Coremod/ASM do 1.7.10: hooks fiéis adaptados ao sistema de eventos/AT do NeoForge (fase 5).
+
+
+---
+## PROGRESSO
+
+### Fase 1 — CONCLUÍDA E VERIFICADA (run 51739365031)
+Fundacao: projeto NeoForge 1.21.1, classe principal fiel, proxies, CI com build + smoke de servidor real.
+
+### Fase 2 — EM ANDAMENTO
+**Lote 1 — CONCLUÍDO E VERIFICADO (run 51747433462, VERDE, 11m42s):**
+- RegistryBuilder fiel (API original preservada: block(name).ore().tab().item().tile().register(block))
+  Adaptacao de plataforma 1.21.1: registros via RegisterEvent (registry congelado fora dele) — mesmos call sites e nomes.
+- Material compat fiel 1.7.10 -> BlockBehaviour.Properties (todos os valores originais preservados)
+- 41 classes de bloco portadas (valores de hardness/resistance/lightLevel originais preservados)
+- ModBlocks: 70 registros com nomes identicos (tutridium_ore, display_stand_top, holographic_display_stand, ...)
+- ModItems: ~90 registros com nomes identicos (armas, armaduras de heroi, materias-primas, comidas, ...)
+- 16 TileEntities (estrutura fiel; comportamento completo na fase 3)
+- Pocoes: spaceBreathing (cor 45695, icone (0,0), lang potion.fiskheroes.spaceBreathing — fieis)
+- Config COMPLETA: SHConfig + SHWorldConfig + SHClientConfig + SyncedConfig
+  (categorias Internal/Client/General/World/IDs, nomes/comentarios/defaults/ranges/enums originais integrais)
+- Abas criativas com ICONES REAIS (metahumanLog, tutridiumGem, tutridiumBlock, captainAmericasShield,
+  compoundBow, bullet, displayStand) + membros registrados em cada aba (fiel)
+- Verificacao real: build + jar + SERVIDOR DEDICADO sobe limpo ("Done (") com tudo carregado
+
+**Proximos lotes da Fase 2:** comandos Brigadier (7 comandos originais), SHSounds (sons), entidades/projeteis.
