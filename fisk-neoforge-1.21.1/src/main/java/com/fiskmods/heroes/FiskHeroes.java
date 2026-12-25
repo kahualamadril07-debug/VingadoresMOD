@@ -190,4 +190,9 @@ public class FiskHeroes {
       LOGGER.info("Fisk's Superheroes — comandos registrados (speedxp, seemartians, suit, stateffect, fiskheroes, forceslow{})",
          (event.getCommandSelection().name().contains("DEDICATED") ? ", heropacks" : ""));
    }
+
+   /** fiel: namespace(key) do original 1.7.10 — adiciona "fiskheroes:" quando ausente. */
+   public static String namespace(String key) {
+      return key != null && key.indexOf(':') == -1 ? "fiskheroes:" + key : key;
+   }
 }

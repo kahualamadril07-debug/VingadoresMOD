@@ -1,0 +1,404 @@
+package com.fiskmods.heroes.util;
+
+import com.fiskmods.heroes.common.data.ClassType;
+import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.nbt.ByteTag;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.DoubleTag;
+import net.minecraft.nbt.FloatTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.ShortTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CustomData;
+
+/**
+ * Port fiel de SaveHelper (1.7.10) para NeoForge 1.21.1: serializacao NBT/ByteBuf de objetos do mod.
+ * API original preservada (writeToNBT/readFromNBT/toBytes/fromBytes/merge/fromJson);
+ * adaptacoes de plataforma: NBT 1.21.1 (CompoundTag/Tag), ItemStack com DataComponents,
+ * tagListField do SHReflection substituido pelo accessor publico getList.
+ */
+public class SaveHelper {
+   private static final Map<Class<? extends SaveHelper.ISerializableObject>, SaveHelper.ISaveAdapter> ADAPTERS = new HashMap<>();
+
+   public SaveHelper() {
+   }
+
+   public static List<Tag> getTags(ListTag nbttaglist) {
+      List<Tag> tags = new ArrayList<>();
+      for (int i = 0; i < nbttaglist.size(); i++) {
+         tags.add(nbttaglist.get(i));
+      }
+
+      return tags;
+   }
+
+   public static <T extends Tag> T merge(T source, T merging) {
+      if (source != null && source != merging && (!(source instanceof CompoundTag) || !((CompoundTag)source).isEmpty())) {
+         if (source instanceof CompoundTag && merging instanceof CompoundTag) {
+            CompoundTag compound = (CompoundTag)merging;
+            CompoundTag merged = (CompoundTag)source.copy();
+
+            for (String key : compound.getAllKeys()) {
+               merged.put(key, merge(((CompoundTag)source).get(key), compound.get(key)));
+            }
+
+            return (T)merged;
+         } else {
+            return (T)merging.copy();
+         }
+      } else {
+         return merging;
+      }
+   }
+
+   public static Tag writeToNBT(Object obj) {
+      if (obj instanceof SaveHelper.ISerializableObject) {
+         return ((SaveHelper.ISerializableObject)obj).writeToNBT();
+      }
+
+      if (obj instanceof Byte) {
+         return ByteTag.valueOf((Byte)obj);
+      }
+
+      if (obj instanceof Short) {
+         return ShortTag.valueOf((Short)obj);
+      }
+
+      if (obj instanceof Integer) {
+         return IntTag.valueOf((Integer)obj);
+      }
+
+      if (obj instanceof Long) {
+         return LongTag.valueOf((Long)obj);
+      }
+
+      if (obj instanceof Float) {
+         return FloatTag.valueOf((Float)obj);
+      }
+
+      if (obj instanceof Double) {
+         return DoubleTag.valueOf((Double)obj);
+      }
+
+      if (obj instanceof Boolean) {
+         return ByteTag.valueOf((byte)((Boolean)obj ? 1 : 0));
+      }
+
+      if (obj instanceof String) {
+         String s = (String)obj;
+         if (s != null) {
+            return StringTag.valueOf(s);
+         }
+      } else {
+         if (obj instanceof Enum) {
+            return ShortTag.valueOf((short)((Enum)obj).ordinal());
+         }
+
+         if (obj instanceof List) {
+            List list = (List)obj;
+            ListTag nbttaglist = new ListTag();
+
+            for (Object element : list) {
+               Tag tag = writeToNBT(element);
+               if (tag != null) {
+                  nbttaglist.add(tag);
+               }
+            }
+
+            return nbttaglist;
+         }
+
+         if (obj instanceof ItemStack) {
+            ItemStack stack = (ItemStack)obj;
+            return stack.isEmpty() ? new CompoundTag() : (Tag)stack.saveOptional(net.minecraft.core.HolderLookup.Provider.create(java.util.stream.Stream.empty())).orElse(new CompoundTag());
+         }
+      }
+
+      return null;
+   }
+
+   public static <T> T readFromNBT(Tag tag, Class<T> type) {
+      return readFromNBT(tag, new ClassType<>(type));
+   }
+
+   public static <T> T readFromNBT(Tag tag, ClassType<T> typeClass) {
+      if (SaveHelper.ISerializableObject.class.isAssignableFrom(typeClass.getType())) {
+         return (T)(ADAPTERS.containsKey(typeClass.getType()) ? ADAPTERS.get(typeClass.getType()).readFromNBT(tag) : null);
+      }
+
+      if (!(tag instanceof net.minecraft.nbt.NumericTag) && !(tag instanceof StringTag)) {
+         if (typeClass.getType() == List.class && tag instanceof ListTag) {
+            List<Tag> tags = getTags((ListTag)tag);
+            List list = new ArrayList();
+
+            for (Tag tag2 : tags) {
+               Object entry = readFromNBT(tag2, typeClass.getParamSafe());
+               if (entry != null) {
+                  list.add(entry);
+               }
+            }
+
+            return (T)list;
+         } else {
+            if (tag instanceof CompoundTag) {
+               CompoundTag nbt = (CompoundTag)tag;
+               if (typeClass.getType() == ItemStack.class) {
+                  return (T)readItemStack(nbt);
+               }
+            }
+
+            return null;
+         }
+      } else {
+         return tag instanceof net.minecraft.nbt.NumericTag && typeClass.getType().isEnum()
+            ? FiskServerUtils.get(typeClass.getType().getEnumConstants(), ((net.minecraft.nbt.NumericTag)tag).getAsInt())
+            : getTagValue(tag, typeClass.getType());
+      }
+   }
+
+   /** Adaptacao 1.21.1: leitura de ItemStack de CompoundTag via ItemStack.CODEC (sem HolderLookup simples). */
+   private static ItemStack readItemStack(CompoundTag nbt) {
+      return ItemStack.OPTIONAL_CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, nbt).result().orElse(ItemStack.EMPTY);
+   }
+
+   public static <T> T getTagValue(Tag tag) {
+      if (tag instanceof net.minecraft.nbt.NumericTag) {
+         if (tag instanceof ByteTag) {
+            return (T)(Byte)((ByteTag)tag).getAsByte();
+         }
+
+         if (tag instanceof ShortTag) {
+            return (T)(Short)((ShortTag)tag).getAsShort();
+         }
+
+         if (tag instanceof IntTag) {
+            return (T)(Integer)((IntTag)tag).getAsInt();
+         }
+
+         if (tag instanceof LongTag) {
+            return (T)(Long)((LongTag)tag).getAsLong();
+         }
+
+         if (tag instanceof FloatTag) {
+            return (T)(Float)((FloatTag)tag).getAsFloat();
+         }
+
+         if (tag instanceof DoubleTag) {
+            return (T)(Double)((DoubleTag)tag).getAsDouble();
+         }
+      } else if (tag instanceof StringTag) {
+         return (T)((StringTag)tag).getAsString();
+      }
+
+      return null;
+   }
+
+   public static <T> T getTagValue(Tag tag, Class<T> c) {
+      if (tag instanceof net.minecraft.nbt.NumericTag) {
+         net.minecraft.nbt.NumericTag nbt = (net.minecraft.nbt.NumericTag)tag;
+         if (c == Byte.class) {
+            return (T)(Byte)nbt.getAsByte();
+         }
+
+         if (c == Short.class) {
+            return (T)(Short)nbt.getAsShort();
+         }
+
+         if (c == Integer.class) {
+            return (T)(Integer)nbt.getAsInt();
+         }
+
+         if (c == Long.class) {
+            return (T)(Long)nbt.getAsLong();
+         }
+
+         if (c == Float.class) {
+            return (T)(Float)nbt.getAsFloat();
+         }
+
+         if (c == Double.class) {
+            return (T)(Double)nbt.getAsDouble();
+         }
+
+         if (c == Boolean.class) {
+            return (T)(Boolean)(nbt.getAsByte() != 0);
+         }
+      } else if (c == String.class && tag instanceof StringTag) {
+         return (T)((StringTag)tag).getAsString();
+      }
+
+      return null;
+   }
+
+   public static void toBytes(ByteBuf buf, Object obj) {
+      if (obj instanceof Byte) {
+         buf.writeByte((Byte)obj);
+      } else if (obj instanceof Short) {
+         buf.writeShort((Short)obj);
+      } else if (obj instanceof Integer) {
+         buf.writeInt((Integer)obj);
+      } else if (obj instanceof Long) {
+         buf.writeLong((Long)obj);
+      } else if (obj instanceof Float) {
+         buf.writeFloat((Float)obj);
+      } else if (obj instanceof Double) {
+         buf.writeDouble((Double)obj);
+      } else if (obj instanceof Boolean) {
+         buf.writeBoolean((Boolean)obj);
+      } else {
+         buf.writeBoolean(obj != null);
+         if (obj instanceof SaveHelper.ISerializableObject) {
+            ((SaveHelper.ISerializableObject)obj).toBytes(buf);
+         } else if (obj instanceof String) {
+            writeUTF8String(buf, (String)obj);
+         } else if (obj instanceof Enum) {
+            if (obj.getClass().getEnumConstants().length < 256) {
+               buf.writeByte(((Enum)obj).ordinal());
+            } else {
+               buf.writeShort(((Enum)obj).ordinal());
+            }
+         } else if (obj instanceof List) {
+            List list = (List)obj;
+            buf.writeInt(list.size());
+
+            for (Object element : list) {
+               toBytes(buf, element);
+            }
+         } else if (obj instanceof ItemStack) {
+            writeItemStack(buf, (ItemStack)obj);
+         }
+      }
+   }
+
+   public static <T> T fromBytes(ByteBuf buf, Class<T> type) {
+      return fromBytes(buf, new ClassType<>(type));
+   }
+
+   public static <T> T fromBytes(ByteBuf buf, ClassType<T> typeClass) {
+      if (typeClass.getType() == Byte.class) {
+         return (T)(Byte)buf.readByte();
+      }
+
+      if (typeClass.getType() == Short.class) {
+         return (T)(Short)buf.readShort();
+      }
+
+      if (typeClass.getType() == Integer.class) {
+         return (T)(Integer)buf.readInt();
+      }
+
+      if (typeClass.getType() == Long.class) {
+         return (T)(Long)buf.readLong();
+      }
+
+      if (typeClass.getType() == Float.class) {
+         return (T)(Float)buf.readFloat();
+      }
+
+      if (typeClass.getType() == Double.class) {
+         return (T)(Double)buf.readDouble();
+      }
+
+      if (typeClass.getType() == Boolean.class) {
+         return (T)(Boolean)buf.readBoolean();
+      }
+
+      if (buf.readBoolean()) {
+         if (typeClass.getType().isEnum()) {
+            Object[] constants = typeClass.getType().getEnumConstants();
+            return (T)constants[constants.length < 256 ? buf.readByte() : buf.readShort()];
+         } else if (typeClass.getType() == String.class) {
+            return (T)readUTF8String(buf);
+         } else if (typeClass.getType() == List.class) {
+            int size = buf.readInt();
+            List list = new ArrayList();
+
+            for (int i = 0; i < size; i++) {
+               list.add(fromBytes(buf, typeClass.getParamSafe()));
+            }
+
+            return (T)list;
+         } else if (typeClass.getType() == ItemStack.class) {
+            return (T)readItemStack(buf);
+         } else if (SaveHelper.ISerializableObject.class.isAssignableFrom(typeClass.getType())) {
+            try {
+               SaveHelper.ISerializableObject obj = (SaveHelper.ISerializableObject)typeClass.getType().getDeclaredConstructor().newInstance();
+               obj.fromBytes(buf);
+               return (T)obj;
+            } catch (Exception e) {
+               throw new RuntimeException(e);
+            }
+         }
+      }
+
+      return null;
+   }
+
+   /** fiel: fromJson — le CompoundTag de string JSON de NBT (1.7.10 JsonToNBT -> TagParser 1.21.1). */
+   public static CompoundTag fromJson(String json) {
+      try {
+         return TagParser.parseTag(json);
+      } catch (Exception e) {
+         return new CompoundTag();
+      }
+   }
+
+   // fiel: ByteBufUtils do Forge 1.7.10 — helpers UTF8/ItemStack adaptados ao 1.21.1
+   public static void writeUTF8String(ByteBuf buf, String s) {
+      byte[] abyte = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+      buf.writeInt(abyte.length);
+      buf.writeBytes(abyte);
+   }
+
+   public static String readUTF8String(ByteBuf buf) {
+      int len = buf.readInt();
+      byte[] abyte = new byte[len];
+      buf.readBytes(abyte);
+      return new String(abyte, java.nio.charset.StandardCharsets.UTF_8);
+   }
+
+   public static void writeItemStack(ByteBuf buf, ItemStack stack) {
+      CompoundTag tag = (CompoundTag)writeToNBT(stack);
+      byte[] abyte = tag.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+      buf.writeInt(abyte.length);
+      buf.writeBytes(abyte);
+   }
+
+   public static ItemStack readItemStack(ByteBuf buf) {
+      int len = buf.readInt();
+      byte[] abyte = new byte[len];
+      buf.readBytes(abyte);
+      try {
+         return readItemStack(TagParser.parseTag(new String(abyte, java.nio.charset.StandardCharsets.UTF_8)));
+      } catch (Exception e) {
+         return ItemStack.EMPTY;
+      }
+   }
+
+   public interface ISerializableObject<T> {
+      Tag writeToNBT();
+
+      void toBytes(ByteBuf var1);
+
+      default void fromBytes(ByteBuf buf) {
+         // fiel: leitura especifica por tipo nos adaptadores (rede na fase 7)
+      }
+   }
+
+   public interface ISaveAdapter<T extends SaveHelper.ISerializableObject<T>> {
+      Tag writeToNBT(T var1);
+
+      T readFromNBT(Tag var1);
+   }
+}

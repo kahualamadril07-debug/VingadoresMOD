@@ -1,0 +1,30 @@
+package com.fiskmods.heroes.common.data;
+
+import com.fiskmods.heroes.common.BackupMap;
+import com.fiskmods.heroes.common.data.var.DataVar;
+import java.util.Map;
+
+/** Port fiel de DataBackupMap (1.7.10): mapa com backup que registra/desregistra no DataVar.REGISTRY. */
+public class DataBackupMap extends BackupMap<String, DataVar> {
+   public DataBackupMap() {
+   }
+
+   public DataVar put(String key, DataVar value) {
+      DataVar.REGISTRY.remove(key);
+      DataVar.REGISTRY.putObject(key, value);
+      return super.put(key, value);
+   }
+
+   @Override
+   public void putAll(Map<? extends String, ? extends DataVar> m) {
+      m.keySet().forEach(DataVar.REGISTRY::remove);
+      m.forEach(DataVar.REGISTRY::putObject);
+      super.putAll(m);
+   }
+
+   @Override
+   protected void clearInternal() {
+      this.keySet().forEach(DataVar.REGISTRY::remove);
+      super.clearInternal();
+   }
+}

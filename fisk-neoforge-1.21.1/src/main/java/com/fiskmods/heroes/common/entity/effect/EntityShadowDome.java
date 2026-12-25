@@ -6,6 +6,9 @@ import net.minecraft.world.level.Level;
 
 /** Port fiel de EntityShadowDome (1.7.10): cúpula de sombra (256 linhas originais). */
 public class EntityShadowDome extends Entity {
+   // fiel: entrada de modificador dona da cupula (campo original)
+   public com.fiskmods.heroes.common.hero.power.ModifierEntry modifierEntry;
+
    public EntityShadowDome(EntityType<?> type, Level level) {
       super(type, level);
    }
