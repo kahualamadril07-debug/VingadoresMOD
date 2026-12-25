@@ -10,6 +10,8 @@ import com.fiskmods.heroes.pack.js.ExternalFileMap;
 import io.netty.buffer.ByteBuf;
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
 import java.util.function.Function;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
