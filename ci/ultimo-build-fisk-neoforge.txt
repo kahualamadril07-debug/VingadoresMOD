@@ -19,90 +19,87 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.55s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.78s
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.76s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.46s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.38s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.44s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.17s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.42s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.50s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.42s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.42s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.00s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.29s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.76s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.88s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.19s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.07s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.16s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.88s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.59s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.26s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.84s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.87s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.21s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.31s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.61s
-Total runtime: 42.88s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.85s
+Total runtime: 38.18s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/RenderGrappleRope.java:44: error: cannot find symbol
-         float f9 = player.getSwingProgress(partialTicks);
-                          ^
-  symbol:   method getSwingProgress(float)
-  location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/RenderGrappleRope.java:161: error: ResourceLocation(String,String) has private access in ResourceLocation
-      return new ResourceLocation("minecraft", "textures/entity/arrow.png");
-             ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderGravityWave.java:68: error: cannot find symbol
-      RenderSystem.blendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL_ONE);
-                                                                          ^
-  symbol:   class opengl
-  location: package org.lwjgl
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderSpeedBlur.java:53: error: method getXRot in class Entity cannot be applied to given types;
-            float pitch = anchor.getXRot(partialTicks);
-                                ^
-  required: no arguments
-  found:    float
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderSpeedBlur.java:57: error: cannot find symbol
-            if (anchor.isSneaking()) {
-                      ^
-  symbol:   method isSneaking()
-  location: variable anchor of type LivingEntity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderSpeedBlur.java:72: error: cannot find symbol
-            ResourceLocation texture = anchor instanceof Player player ? player.getSkin().texture() : TextureHelper.NULL_TEXTURE;
-                                                                               ^
-  symbol:   method getSkin()
-  location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderEarthCrack.java:69: error: cannot find symbol
-         RenderSystem.blendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL_ONE);
-                                                                             ^
-  symbol:   class opengl
-  location: package org.lwjgl
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/effect/EffectRenderHandler.java:19: error: cannot find symbol
+import net.neoforged.neoforge.event.entity.EntityJoinWorldEvent;
+                                          ^
+  symbol:   class EntityJoinWorldEvent
+  location: package net.neoforged.neoforge.event.entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/effect/EffectRenderHandler.java:90: error: cannot find symbol
+   public void onEntityJoinWorld(EntityJoinWorldEvent event) {
+                                 ^
+  symbol:   class EntityJoinWorldEvent
+  location: class EffectRenderHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/effect/EffectTrail.java:68: error: no suitable method found for drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float)
+                              SHRenderHooks.drawLightningLine(poseStack, start, end, 5.0F, 1.0F, color, scale, alphaStart * opacity, alphaEnd * opacity);
+                                           ^
+    method SHRenderHooks.drawLightningLine(Vec3,Vec3,float,float,Vec3,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method SHRenderHooks.drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float,boolean) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/effect/EffectTrail.java:80: error: no suitable method found for drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float)
+                              SHRenderHooks.drawLightningLine(poseStack, start, end, 5.0F, 1.0F, color, scale, alphaStart * opacity, alphaEnd * opacity);
+                                           ^
+    method SHRenderHooks.drawLightningLine(Vec3,Vec3,float,float,Vec3,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method SHRenderHooks.drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float,boolean) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/SHRenderHooks.java:96: error: no suitable method found for drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float)
+      drawLightningLine(
+      ^
+    method SHRenderHooks.drawLightningLine(Vec3,Vec3,float,float,Vec3,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method SHRenderHooks.drawLightningLine(PoseStack,Vec3,Vec3,float,float,Vec3,float,float,float,boolean) is not applicable
+      (actual and formal argument lists differ in length)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-7 errors
+5 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798233195682.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798234338994.json
 
 FAILURE: Build failed with an exception.
 
@@ -114,5 +111,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 30s
+BUILD FAILED in 1m 21s
 2 actionable tasks: 2 executed
