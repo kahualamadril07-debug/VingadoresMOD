@@ -370,7 +370,7 @@ public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemLi
          if (tag.contains(TAG_WEAPONS)) {
             if (tag.get(TAG_WEAPONS) instanceof CompoundTag single) {
                ItemStack[] weapons = new ItemStack[iter.hero.getWeaponStacks().size()];
-               weapons[0] = ItemStack.of(single);
+               weapons[0] = com.fiskmods.heroes.util.SaveHelper.loadItemStack(single); // fiel: ItemStack.func_77949_a (NBT -> stack)
                return weapons;
             }
 
@@ -381,7 +381,7 @@ public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemLi
                   CompoundTag entry = list.getCompound(i);
                   int index = entry.getByte("Index") & 255;
                   if (index >= 0 && index < weapons.length) {
-                     weapons[index] = ItemStack.of(entry.getCompound("Item"));
+                     weapons[index] = com.fiskmods.heroes.util.SaveHelper.loadItemStack(entry.getCompound("Item")); // fiel: ItemStack.func_77949_a
                   }
                }
 
@@ -406,7 +406,7 @@ public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemLi
             if (weapons[i] != null) {
                CompoundTag entry = new CompoundTag();
                entry.putByte("Index", (byte)i);
-               entry.put("Item", weapons[i].save(new CompoundTag()));
+               entry.put("Item", com.fiskmods.heroes.util.SaveHelper.saveItemStack(weapons[i])); // fiel: func_77955_b
                list.add(entry);
             }
          }

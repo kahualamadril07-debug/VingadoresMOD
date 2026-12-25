@@ -102,7 +102,7 @@ public class HeroTracker {
 
    public static boolean isHeroCore(ItemStack stack) {
       HeroIteration iter = getHeroIterFromArmor(stack);
-      return iter != null && ((ItemHeroArmor)stack.getItem()).armorType == iter.hero.getCorePieceOfSet();
+      return iter != null && ((ItemHeroArmor)stack.getItem()).getType().ordinal() == iter.hero.getCorePieceOfSet();
    }
 
    public static ItemStack getHeroCore(LivingEntity entity, Hero hero) {

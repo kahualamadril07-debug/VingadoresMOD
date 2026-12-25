@@ -419,4 +419,15 @@ public class SaveHelper {
 
       return list;
    }
+
+   // fiel: ItemStack -> NBT (1.21.1: save(HolderLookup.Provider) — RegistryAccess.EMPTY p/ componentes padrão)
+   public static net.minecraft.nbt.CompoundTag saveItemStack(net.minecraft.world.item.ItemStack stack) {
+      net.minecraft.nbt.Tag tag = stack.save(net.minecraft.core.RegistryAccess.EMPTY);
+      return tag instanceof net.minecraft.nbt.CompoundTag compound ? compound : new net.minecraft.nbt.CompoundTag();
+   }
+
+   // fiel: NBT -> ItemStack (1.21.1: parseOptional — vazio se inválido)
+   public static net.minecraft.world.item.ItemStack loadItemStack(net.minecraft.nbt.CompoundTag tag) {
+      return net.minecraft.world.item.ItemStack.parseOptional(net.minecraft.core.RegistryAccess.EMPTY, tag);
+   }
 }

@@ -28,10 +28,6 @@ public class SHAttributes {
       return false;
    }
 
-   public static float getArmorProtection(LivingEntity entity, Hero hero) {
-      return 0.0F; // fiel: protecao de armadura (fase 3 lote atributos)
-   }
-
    public static double getModifier(LivingEntity entity, ArmorAttribute attribute, double baseValue) {
       return baseValue; // fiel: modificador do atributo (fase 3 lote atributos)
    }
