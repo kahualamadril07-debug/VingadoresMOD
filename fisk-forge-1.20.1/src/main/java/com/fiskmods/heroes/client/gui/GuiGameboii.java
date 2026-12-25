@@ -23,7 +23,7 @@ public class GuiGameboii extends GuiScreen {
       this.game = Engine.get(this.cartridge);
    }
 
-   public void init() {
+   public void initGui() {
       Engine.start(this.cartridge, 576, 432);
       this.mc.gameSettings.thirdPersonView = 0;
    }

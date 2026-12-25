@@ -46,8 +46,8 @@ public class GuiSuitDownload extends GuiScreen implements IProgressMeter {
       this.tileentity = tile;
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       this.nodeList = new GuiSuitNodeList(this, this.unlockedSuits, true, this.width / 2 - 180 - 6, (this.height - 164) / 2, 180, 164);
       this.driveList = new GuiSuitNodeList(this, this.selectedSuits, false, this.width / 2 + 6, (this.height - 164) / 2, 180, 164);
       Keyboard.enableRepeatEvents(true);

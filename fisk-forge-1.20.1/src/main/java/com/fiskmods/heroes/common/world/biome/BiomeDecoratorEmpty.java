@@ -7,6 +7,6 @@ public class BiomeDecoratorEmpty extends BiomeDecorator {
    public BiomeDecoratorEmpty() {
    }
 
-   protected void genDecorations(Biome biome) {
+   protected void genDecorations(BiomeGenBase biome) {
    }
 }

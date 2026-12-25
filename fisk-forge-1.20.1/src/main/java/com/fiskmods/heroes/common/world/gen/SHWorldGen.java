@@ -80,7 +80,7 @@ public enum SHWorldGen implements IWorldGenerator {
       this.moonOlivineGen.init(config, 27, 6, 32, 96);
    }
 
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
+   public void generate(Random random, int chunkX, int chunkZ, Level world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
       LevelData info = world.getLevelData();
       if (world.provider.isSurfaceWorld()
          && info.getTerrainType() != WorldOptions.FLAT
@@ -109,7 +109,7 @@ public enum SHWorldGen implements IWorldGenerator {
       this.tutridiumGen.generate(this.world, this.random, this.x, this.z);
       this.titaniumGen.generate(this.world, this.random, this.x, this.z);
       this.eterniumGen.generate(this.world, this.random, this.x, this.z);
-      Biome biome = this.world.getBiome(this.x, this.z);
+      BiomeGenBase biome = this.world.getBiomeGenForCoords(this.x, this.z);
       if (biome.temperature >= 2.0F) {
          this.dwarfStarGen.generate(this.world, this.random, this.x, this.z);
       }
@@ -127,7 +127,7 @@ public enum SHWorldGen implements IWorldGenerator {
 
    @SubscribeEvent
    public void onDecorateBiomePost(com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post event) {
-      Biome biome = event.world.getBiome(event.chunkX, event.chunkZ);
+      BiomeGenBase biome = event.world.getBiomeGenForCoords(event.chunkX, event.chunkZ);
       if (SHWorldConfig.heartShapedHerbRarity > 0
          && biome.temperature >= 0.9F
          && biome.temperature <= 1.5F

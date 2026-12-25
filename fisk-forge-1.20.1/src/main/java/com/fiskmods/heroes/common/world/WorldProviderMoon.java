@@ -27,7 +27,7 @@ public class WorldProviderMoon extends WorldProvider {
       }
    }
 
-   public ChunkSource createChunkGenerator() {
+   public IChunkProvider createChunkGenerator() {
       return new ChunkProviderMoon(this.level, this.level.getSeed());
    }
 

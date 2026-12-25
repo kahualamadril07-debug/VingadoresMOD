@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.phys.AABB;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
 public class FTMap {
@@ -28,7 +28,7 @@ public class FTMap {
    private Schematic schematic;
    private String name = "Unknown";
    private String author = "Unknown";
-   private Biome biome = Biome.ocean;
+   private BiomeGenBase biome = BiomeGenBase.ocean;
    private int time = 6000;
    private float roundLength = 1.0F;
    private boolean deadlyWater;
@@ -45,7 +45,7 @@ public class FTMap {
       this.schematic = new Schematic(nbt.getCompound("Schematic"));
       this.name = nbt.getString("Name");
       this.author = nbt.getString("Author");
-      this.biome = Biome.getBiome(nbt.getByte("Biome") & 255);
+      this.biome = BiomeGenBase.getBiome(nbt.getByte("Biome") & 255);
       this.time = nbt.getInt("Time");
       this.roundLength = nbt.getFloat("RoundLength");
       this.deadlyWater = nbt.getBoolean("DeadlyWater");
@@ -169,7 +169,7 @@ public class FTMap {
       return this.controlPoints.getOrDefault(type, ControlPointInfo.EMPTY);
    }
 
-   public Biome getBiome() {
+   public BiomeGenBase getBiome() {
       return this.biome;
    }
 
@@ -220,7 +220,7 @@ public class FTMap {
                if (name.equals("biome") && in.peek() == JsonToken.STRING) {
                   String s = in.nextString();
 
-                  for (Biome biome : Biome.getBiomeGenArray()) {
+                  for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
                      if (biome != null && s.equals(biome.biomeName)) {
                         map.biome = biome;
                         continue label194;

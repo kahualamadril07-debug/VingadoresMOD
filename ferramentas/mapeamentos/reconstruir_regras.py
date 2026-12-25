@@ -13,6 +13,14 @@ def add(pat, rep):
     if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
         pat = pat + r'\b'
     REGRAS.append((pat, rep))
+add(r'cpw\.mods\.fml\.common\.event\.FMLPreInitializationEvent', 'com.fiskmods.heroes.common.compat.FMLPreInitializationEvent')
+add(r'net\.minecraft\.client\.renderer\.culling\.ICamera', 'com.fiskmods.heroes.client.compat.ICamera')
+add(r'net\.minecraft\.client\.renderer\.culling\.Frustrum', 'com.fiskmods.heroes.client.compat.Frustrum')
+add(r'net\.minecraft\.client\.renderer\.culling\.ClippingHelperImpl', 'com.fiskmods.heroes.client.compat.Frustrum')
+add(r'net\.minecraft\.util\.IntHashMap', 'com.fiskmods.heroes.common.compat.IntHashMap')
+add(r'net\.minecraft\.world\.chunk\.ChunkCoordinates', 'net.minecraft.core.BlockPos')
+add(r'net\.minecraft\.util\.ChunkCoordinates', 'net.minecraft.core.BlockPos')
+
 add(r'net\.minecraft\.world\.chunk\.IChunkProvider', 'com.fiskmods.heroes.common.compat.IChunkProvider')
 add(r'net\.minecraft\.world\.level\.chunk\.IChunkProvider', 'com.fiskmods.heroes.common.compat.IChunkProvider')
 add(r'net\.minecraft\.world\.level\.chunk\.ChunkSource', 'com.fiskmods.heroes.common.compat.IChunkProvider')
@@ -1416,8 +1424,6 @@ add(r'net\.minecraft\.util\.ChatAllowedCharacters', 'net.minecraft.util.StringUt
 add(r'net\.minecraft\.util\.RegistryNamespaced', 'net.minecraft.core.Registry')
 add(r'net\.minecraft\.util\.RegistryNamespacedDefaultedByKey', 'net.minecraft.core.DefaultedRegistry')
 add(r'net\.minecraft\.util\.RegistrySimple', 'net.minecraft.core.Registry')
-add(r'net\.minecraft\.util\.IntHashMap', 'it.unimi.dsi.fastutil.ints.Int2ObjectMap')
-add(r'net\.minecraft\.util\.LongHashMap', 'it.unimi.dsi.fastutil.longs.Long2ObjectMap')
 add(r'net\.minecraft\.util\.Vec3', 'net.minecraft.world.phys.Vec3')
 add(r'net\.minecraft\.util\.MathHelper', 'net.minecraft.util.Mth')
 add(r'net\.minecraft\.util\.MovingObjectPosition\.MovingObjectType', UTIL + '.MovingObjectPosition.MovingObjectType')

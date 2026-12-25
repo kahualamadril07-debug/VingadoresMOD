@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 public class Schematic {

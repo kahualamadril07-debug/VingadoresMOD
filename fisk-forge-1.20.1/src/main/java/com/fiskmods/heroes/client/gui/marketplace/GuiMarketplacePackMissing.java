@@ -43,7 +43,7 @@ public class GuiMarketplacePackMissing extends GuiScreen {
       this(parent, exceptions, false);
    }
 
-   public void init() {
+   public void initGui() {
       HeroPackMarketplaceException.MissingInfo info = this.exceptions.get(0);
       this.text1 = this.font
          .listFormattedStringToWidth(I18n.format("gui.heropacks.marketplace.error.missing.line1", new Object[0]), this.width - 50);

@@ -25,7 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.MinecraftServer;
 import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import com.fiskmods.heroes.common.compat.ChatStyle;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.world.level.Level;

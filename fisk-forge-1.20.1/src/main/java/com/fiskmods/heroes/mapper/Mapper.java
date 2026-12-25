@@ -394,7 +394,7 @@ public class Mapper {
       System.out.println("Mapping biomes");
       List list = output.list("Biomes");
 
-      for (Biome biome : Biome.getBiomeGenArray()) {
+      for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
          if (biome != null) {
             list.add(biome.biomeName);
          }

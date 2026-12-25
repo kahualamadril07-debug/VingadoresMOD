@@ -80,7 +80,7 @@ public class FabricatorDummyWorld extends Level {
       return 0;
    }
 
-   protected ChunkSource createChunkProvider() {
+   protected IChunkProvider createChunkProvider() {
       return null;
    }
 

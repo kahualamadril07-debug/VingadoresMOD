@@ -28,7 +28,7 @@ public abstract class GuiPickName extends GuiScreen {
       this.title = title;
    }
 
-   public void init() {
+   public void initGui() {
       this.buttonList.clear();
       this.buttonList
          .add(new GuiButton(0, this.width / 2 - 155, this.height / 2 + 25, 150, 20, I18n.format("gui.disguise.done", new Object[0])));

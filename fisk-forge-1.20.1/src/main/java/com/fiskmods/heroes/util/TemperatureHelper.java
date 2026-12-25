@@ -34,7 +34,7 @@ public class TemperatureHelper {
    }
 
    public static float getCurrentBiomeTemperature(Level world, int x, int y, int z) {
-      Biome biome = world.getBiome(x, z);
+      BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
       float f = biome.getFloatTemperature(x, y, z);
       return f * 70.0F / 2.0F - 10.0F;
    }

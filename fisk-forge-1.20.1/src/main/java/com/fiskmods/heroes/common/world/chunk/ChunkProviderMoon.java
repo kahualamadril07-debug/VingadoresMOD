@@ -31,7 +31,7 @@ import com.fiskmods.heroes.common.compat.event.InitMapGenEvent.EventType;
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Post;
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Pre;
 
-public class ChunkProviderMoon implements ChunkSource {
+public class ChunkProviderMoon implements IChunkProvider {
    private Level level;
    private Random random;
    private NoiseGeneratorOctaves field_147431_j;
@@ -44,7 +44,7 @@ public class ChunkProviderMoon implements ChunkSource {
    private double[] stoneNoise = new double[256];
    private MapGenBase caveGenerator = new MapGenMoonCrater();
    private MapGenBase ravineGenerator = new MapGenMoonRavine();
-   private Biome[] biomesForGeneration;
+   private BiomeGenBase[] biomesForGeneration;
    double[] field_147427_d;
    double[] field_147428_e;
    double[] field_147425_f;
@@ -142,7 +142,7 @@ public class ChunkProviderMoon implements ChunkSource {
       }
    }
 
-   public void replaceBlocksForBiome(int chunkX, int chunkZ, Block[] blocks, byte[] metadata, Biome[] biomes) {
+   public void replaceBlocksForBiome(int chunkX, int chunkZ, Block[] blocks, byte[] metadata, BiomeGenBase[] biomes) {
       ReplaceBiomeBlocks event = new ReplaceBiomeBlocks(this, chunkX, chunkZ, blocks, metadata, biomes, this.level);
       MinecraftForge.EVENT_BUS.post(event);
       if (event.getResult() != Result.DENY) {
@@ -151,7 +151,7 @@ public class ChunkProviderMoon implements ChunkSource {
 
          for (int k = 0; k < 16; k++) {
             for (int l = 0; l < 16; l++) {
-               Biome biome = biomes[l + k * 16];
+               BiomeGenBase biome = biomes[l + k * 16];
                biome.genTerrainBlocks(this.level, this.random, blocks, metadata, chunkX * 16 + k, chunkZ * 16 + l, this.stoneNoise[l + k * 16]);
             }
          }
@@ -203,11 +203,11 @@ public class ChunkProviderMoon implements ChunkSource {
             float f1 = 0.0F;
             float f2 = 0.0F;
             byte b0 = 2;
-            Biome biomegenbase = this.biomesForGeneration[j1 + 2 + (k1 + 2) * 10];
+            BiomeGenBase biomegenbase = this.biomesForGeneration[j1 + 2 + (k1 + 2) * 10];
 
             for (int l1 = -b0; l1 <= b0; l1++) {
                for (int i2 = -b0; i2 <= b0; i2++) {
-                  Biome biome = this.biomesForGeneration[j1 + l1 + 2 + (k1 + i2 + 2) * 10];
+                  BiomeGenBase biome = this.biomesForGeneration[j1 + l1 + 2 + (k1 + i2 + 2) * 10];
                   float f3 = biome.minHeight;
                   float f4 = biome.maxHeight;
                   float f5 = this.parabolicField[l1 + 2 + (i2 + 2) * 5] / (f3 + 2.0F);
@@ -280,7 +280,7 @@ public class ChunkProviderMoon implements ChunkSource {
       return true;
    }
 
-   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
+   public void populate(IChunkProvider provider, int chunkX, int chunkZ) {
       this.random.setSeed(this.level.getSeed());
       long i1 = this.random.nextLong() / 2L * 2L + 1L;
       long j1 = this.random.nextLong() / 2L * 2L + 1L;

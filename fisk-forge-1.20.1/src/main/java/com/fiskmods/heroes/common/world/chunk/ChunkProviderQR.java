@@ -28,7 +28,7 @@ import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post;
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Pre;
 import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.EventType;
 
-public class ChunkProviderQR implements ChunkSource {
+public class ChunkProviderQR implements IChunkProvider {
    private Level level;
    private Random random;
    private NoiseGeneratorOctaves noiseGen1;
@@ -40,7 +40,7 @@ public class ChunkProviderQR implements ChunkSource {
    public NoiseGeneratorOctaves mobSpawnerNoise;
    private final double[] noiseField;
    private final float[] parabolicField;
-   private Biome[] biomesForGeneration;
+   private BiomeGenBase[] biomesForGeneration;
    double[] noiseData1;
    double[] noiseData2;
    double[] noiseData3;
@@ -155,7 +155,7 @@ public class ChunkProviderQR implements ChunkSource {
       this.random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
       Block[] data = new Block[65536];
       byte[] meta = new byte[data.length];
-      Biome[] biomes = this.level.getWorldChunkManager().loadBlockGeneratorData(null, chunkX * 16, chunkZ * 16, 16, 16);
+      BiomeGenBase[] biomes = this.level.getWorldChunkManager().loadBlockGeneratorData(null, chunkX * 16, chunkZ * 16, 16, 16);
       this.generateBlocks(chunkX, chunkZ, data);
       LevelChunk chunk = new LevelChunk(this.level, data, meta, chunkX, chunkZ);
       byte[] bytes = chunk.getBiomeArray();
@@ -189,11 +189,11 @@ public class ChunkProviderQR implements ChunkSource {
             float f = 0.0F;
             float f1 = 0.0F;
             float f2 = 0.0F;
-            Biome biome1 = this.biomesForGeneration[j1 + 2 + (k1 + 2) * 10];
+            BiomeGenBase biome1 = this.biomesForGeneration[j1 + 2 + (k1 + 2) * 10];
 
             for (int l1 = -b0; l1 <= b0; l1++) {
                for (int i2 = -b0; i2 <= b0; i2++) {
-                  Biome biome2 = this.biomesForGeneration[j1 + l1 + 2 + (k1 + i2 + 2) * 10];
+                  BiomeGenBase biome2 = this.biomesForGeneration[j1 + l1 + 2 + (k1 + i2 + 2) * 10];
                   float f3 = biome2.minHeight;
                   float f4 = biome2.maxHeight;
                   float f5 = Mth.sin(this.parabolicField[l1 + 2 + (i2 + 2) * 5] / (f3 + 2.0F) * 10.0F) * 2.0F;
@@ -270,7 +270,7 @@ public class ChunkProviderQR implements ChunkSource {
       return true;
    }
 
-   public void populate(ChunkSource provider, int chunkX, int chunkZ) {
+   public void populate(IChunkProvider provider, int chunkX, int chunkZ) {
       FallingBlock.fallInstantly = true;
       MinecraftForge.EVENT_BUS.post(new Pre(provider, this.level, this.level.random, chunkX, chunkZ, false));
       int x = chunkX * 16;
@@ -313,7 +313,7 @@ public class ChunkProviderQR implements ChunkSource {
          }
       }
 
-      Biome biome = this.level.getBiome(x + 16, z + 16);
+      BiomeGenBase biome = this.level.getBiomeGenForCoords(x + 16, z + 16);
       biome.decorate(this.level, this.level.random, x, z);
       MinecraftForge.EVENT_BUS.post(new Post(this.level, this.random, x, z));
       MinecraftForge.EVENT_BUS

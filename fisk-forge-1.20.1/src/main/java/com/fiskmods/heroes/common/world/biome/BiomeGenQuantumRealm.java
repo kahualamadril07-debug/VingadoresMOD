@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.common.compat.BiomeDecorator;
 import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
-public class BiomeGenQuantumRealm extends Biome {
+public class BiomeGenQuantumRealm extends BiomeGenBase {
    public BiomeGenQuantumRealm(int id) {
       super(id);
       this.spawnableMonsterList.clear();

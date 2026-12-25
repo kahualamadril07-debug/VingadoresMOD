@@ -61,8 +61,8 @@ public class GuiEquipmentMenu extends GuiRadialMenu<WeaponList.Entry> {
       }
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       this.initialized = true;
    }
 

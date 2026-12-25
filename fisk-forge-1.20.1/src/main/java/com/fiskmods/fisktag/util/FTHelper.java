@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.MinecraftServer;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Mth;

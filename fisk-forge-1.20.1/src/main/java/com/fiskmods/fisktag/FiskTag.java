@@ -9,7 +9,7 @@ import com.fiskmods.heroes.common.compat.Mod.EventHandler;
 import com.fiskmods.heroes.common.compat.Mod.Instance;
 import com.fiskmods.heroes.common.compat.FMLInitializationEvent;
 import com.fiskmods.heroes.common.compat.FMLMissingMappingsEvent;
-import com.fiskmods.heroes.common.compat.FMLCommonSetupEvent;
+import com.fiskmods.heroes.common.compat.FMLPreInitializationEvent;
 import com.fiskmods.heroes.common.compat.FMLServerStartingEvent;
 import com.fiskmods.heroes.common.compat.FMLMissingMappingsEvent.MissingMapping;
 

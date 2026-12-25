@@ -19,7 +19,7 @@ public enum SHStructures implements IWorldGenerator {
       GameRegistry.registerWorldGenerator(INSTANCE, 0);
    }
 
-   public void generate(Random random, int chunkX, int chunkZ, Level world, ChunkSource chunkGenerator, ChunkSource chunkProvider) {
+   public void generate(Random random, int chunkX, int chunkZ, Level world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
       LevelData info = world.getLevelData();
       if (world.provider.isSurfaceWorld() && info.getTerrainType() != WorldOptions.FLAT && info.isMapFeaturesEnabled()) {
          StructureGenerator.generateStructures(world, random, chunkX, chunkZ);

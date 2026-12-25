@@ -45,8 +45,8 @@ public class GuiHeroTree extends GuiScreen implements IProgressMeter, Fabricator
       this.tileentity = tile;
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       int x = 15;
       int y = 15;
       this.buttonList.add(new GuiHeroTree.Button(0, x, y));

@@ -33,7 +33,7 @@ public class GuiFiskServer extends GuiScreen {
       this.usFiskTagServerEntry = new GuiFiskServer.ServerListEntryFisk(parent, "gui.fisk_server.fisktag", "fisktag.fiskmods.com");
    }
 
-   public void init() {
+   public void initGui() {
       this.buttonList.add(new GuiButton(0, this.width / 2 - 100, this.height / 6 + 168, I18n.format("gui.done", new Object[0])));
    }
 

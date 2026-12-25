@@ -4,7 +4,7 @@ import com.fiskmods.fisktag.schematic.Schematic;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import java.util.Locale;
 import net.minecraft.nbt.CompoundTag;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import com.fiskmods.heroes.common.compat.I18n;
 
 public class ObjectiveLocation {

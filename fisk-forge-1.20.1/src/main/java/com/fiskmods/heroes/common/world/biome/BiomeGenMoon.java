@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.BiomeDecorator;
 import com.fiskmods.heroes.common.compat.BiomeGenBase;
 
-public class BiomeGenMoon extends Biome {
+public class BiomeGenMoon extends BiomeGenBase {
    public BiomeGenMoon(int id) {
       super(id);
       this.spawnableMonsterList.clear();

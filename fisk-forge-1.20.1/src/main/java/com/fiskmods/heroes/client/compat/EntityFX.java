@@ -241,11 +241,7 @@ public class EntityFX {
    public Object moveStrafing = null;
    public Object noClip = null;
    public Object onGround = null;
-   public Object particleAlpha = null;
-   public Object particleBlue = null;
    public Object particleFactor = null;
-   public Object particleGreen = null;
-   public Object particleRed = null;
    public Object particleScale = null;
    public Object passive = null;
    public Object player = null;

@@ -20,7 +20,7 @@ public class GuiScreenMarketplaceLicense extends GuiScreen {
       this.callback = callback;
    }
 
-   public void init() {
+   public void initGui() {
       int w = Math.min(this.width * 2 / 3, Math.max(this.width - 20, 400));
       int y = Math.min(this.height * 9 / 10, this.height - 60);
       int top = Math.max(this.height / 10, 30 + this.mc.font.FONT_HEIGHT);

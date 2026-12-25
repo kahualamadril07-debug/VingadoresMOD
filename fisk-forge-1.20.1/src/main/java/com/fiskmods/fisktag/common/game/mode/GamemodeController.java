@@ -6,7 +6,7 @@ import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
 import com.fiskmods.fisktag.common.game.match.ServerFiskTagMatch;
 import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import java.util.concurrent.atomic.AtomicInteger;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 public class GamemodeController extends Gamemode {

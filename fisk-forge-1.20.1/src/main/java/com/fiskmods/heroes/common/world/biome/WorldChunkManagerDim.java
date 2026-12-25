@@ -8,19 +8,19 @@ import com.fiskmods.heroes.common.compat.BiomeGenBase;
 import com.fiskmods.heroes.common.compat.WorldChunkManager;
 
 public class WorldChunkManagerDim extends WorldChunkManager {
-   private Biome biomeGenerator;
+   private BiomeGenBase biomeGenerator;
 
-   public WorldChunkManagerDim(Biome biome) {
+   public WorldChunkManagerDim(BiomeGenBase biome) {
       this.biomeGenerator = biome;
    }
 
-   public Biome getBiomeGenAt(int x, int z) {
+   public BiomeGenBase getBiomeGenAt(int x, int z) {
       return this.biomeGenerator;
    }
 
-   public Biome[] getBiomesForGeneration(Biome[] biomes, int i, int i1, int x, int z) {
+   public BiomeGenBase[] getBiomesForGeneration(BiomeGenBase[] biomes, int i, int i1, int x, int z) {
       if (biomes == null || biomes.length < x * z) {
-         biomes = new Biome[x * z];
+         biomes = new BiomeGenBase[x * z];
       }
 
       Arrays.fill(biomes, 0, x * z, this.biomeGenerator);
@@ -36,16 +36,16 @@ public class WorldChunkManagerDim extends WorldChunkManager {
       return rainfalls;
    }
 
-   public Biome[] loadBlockGeneratorData(Biome[] biomes, int i, int i1, int x, int z) {
+   public BiomeGenBase[] loadBlockGeneratorData(BiomeGenBase[] biomes, int i, int i1, int x, int z) {
       if (biomes == null || biomes.length < x * z) {
-         biomes = new Biome[x * z];
+         biomes = new BiomeGenBase[x * z];
       }
 
       Arrays.fill(biomes, 0, x * z, this.biomeGenerator);
       return biomes;
    }
 
-   public Biome[] getBiomeGenAt(Biome[] biomes, int i, int i1, int x, int z, boolean b) {
+   public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] biomes, int i, int i1, int x, int z, boolean b) {
       return this.loadBlockGeneratorData(biomes, i, i1, x, z);
    }
 

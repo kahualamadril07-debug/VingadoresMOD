@@ -32,7 +32,7 @@ public class BlockHeartShapedHerb extends BlockCropsSH {
    @SideOnly(Side.CLIENT)
    public int colorMultiplier(BlockGetter world, int x, int y, int z) {
       if (renderPass == 2) {
-         int i = world.getBiome(x, z).getBiomeGrassColor(x, y, z);
+         int i = world.getBiomeGenForCoords(x, z).getBiomeGrassColor(x, y, z);
          if (this.getStage(world.getBlockMetadata(x, y, z)) == 6) {
             int g = i >> 8 & 0xFF;
             int b = i & 0xFF;

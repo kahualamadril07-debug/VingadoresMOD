@@ -97,7 +97,7 @@ public class WorldGenCrater extends Feature {
                if (aboolean[(var37 * 16 + j2) * 8 + j1]
                   && world.getBlockState(x + var37, y + j1 - 1, z + j2) == Blocks.dirt
                   && world.getSavedLightValue(EnumSkyBlock.Sky, x + var37, y + j1, z + j2) > 0) {
-                  Biome biomegenbase = world.getBiome(x + var37, z + j2);
+                  BiomeGenBase biomegenbase = world.getBiomeGenForCoords(x + var37, z + j2);
                   if (biomegenbase.topBlock == Blocks.mycelium) {
                      world.setBlock(x + var37, y + j1 - 1, z + j2, Blocks.mycelium, 0, 2);
                   } else {

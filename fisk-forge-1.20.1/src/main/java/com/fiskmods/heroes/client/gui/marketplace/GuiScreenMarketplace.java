@@ -67,7 +67,7 @@ public class GuiScreenMarketplace extends GuiScreen implements GuiYesNoCallback 
       }, e -> Minecraft.getInstance().displayGuiScreen(new GuiMarketplaceError(this.parent, e)));
    }
 
-   public void init() {
+   public void initGui() {
       this.listHeight = this.height - 24 - 35;
       this.buttonList.add(new GuiButton(0, 10, 24 + this.listHeight + 5, 150, 20, I18n.format("gui.done", new Object[0])));
       int padding = 30;

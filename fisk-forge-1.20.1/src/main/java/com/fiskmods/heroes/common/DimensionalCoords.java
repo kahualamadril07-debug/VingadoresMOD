@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import com.fiskmods.heroes.common.compat.ChunkPosition;
+import net.minecraft.core.BlockPos;
 
 public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISerializableObject<DimensionalCoords> {
    public int dimension;

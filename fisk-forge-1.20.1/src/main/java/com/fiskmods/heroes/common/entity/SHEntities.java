@@ -93,21 +93,21 @@ public class SHEntities {
    }
 
    public static void registerSpawning() {
-      Set<Biome> rare = new HashSet<>(
+      Set<BiomeGenBase> rare = new HashSet<>(
          Arrays.asList(
-            Biome.taiga,
-            Biome.taigaHills,
-            Biome.forest,
-            Biome.forestHills,
-            Biome.birchForest,
-            Biome.birchForestHills
+            BiomeGenBase.taiga,
+            BiomeGenBase.taigaHills,
+            BiomeGenBase.forest,
+            BiomeGenBase.forestHills,
+            BiomeGenBase.birchForest,
+            BiomeGenBase.birchForestHills
          )
       );
-      Set<Biome> common = new HashSet<>(
-         Arrays.asList(Biome.roofedForest, Biome.megaTaiga, Biome.megaTaigaHills, Biome.swampland)
+      Set<BiomeGenBase> common = new HashSet<>(
+         Arrays.asList(BiomeGenBase.roofedForest, BiomeGenBase.megaTaiga, BiomeGenBase.megaTaigaHills, BiomeGenBase.swampland)
       );
 
-      for (Biome biome : Biome.getBiomeGenArray()) {
+      for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
          if (biome != null) {
             String s = biome.biomeName.toLowerCase(Locale.ROOT);
             if (s.contains("mega taiga") || s.contains("swamp") || s.contains("roofed forest")) {
@@ -124,7 +124,7 @@ public class SHEntities {
          SHWorldConfig.creetleMinGroupSize,
          SHWorldConfig.creetleMaxGroupSize,
          MobCategory.monster,
-         rare.toArray(new Biome[0])
+         rare.toArray(new BiomeGenBase[0])
       );
       EntityRegistry.addSpawn(
          EntityCreetle.class,
@@ -132,7 +132,7 @@ public class SHEntities {
          SHWorldConfig.creetleMinGroupSizeCommon,
          SHWorldConfig.creetleMaxGroupSizeCommon,
          MobCategory.monster,
-         common.toArray(new Biome[0])
+         common.toArray(new BiomeGenBase[0])
       );
    }
 

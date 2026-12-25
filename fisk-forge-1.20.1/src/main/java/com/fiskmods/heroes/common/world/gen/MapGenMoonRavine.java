@@ -189,21 +189,21 @@ public class MapGenMoonRavine extends MapGenBase {
       return data[index] == Blocks.water || data[index] == Blocks.flowing_water;
    }
 
-   private boolean isExceptionBiome(Biome biome) {
-      if (biome == Biome.mushroomIsland) {
+   private boolean isExceptionBiome(BiomeGenBase biome) {
+      if (biome == BiomeGenBase.mushroomIsland) {
          return true;
       } else {
-         return biome == Biome.beach ? true : biome == Biome.desert;
+         return biome == BiomeGenBase.beach ? true : biome == BiomeGenBase.desert;
       }
    }
 
    private boolean isTopBlock(Block[] data, int index, int x, int y, int z, int chunkX, int chunkZ) {
-      Biome biome = this.level.getBiome(x + chunkX * 16, z + chunkZ * 16);
+      BiomeGenBase biome = this.level.getBiomeGenForCoords(x + chunkX * 16, z + chunkZ * 16);
       return this.isExceptionBiome(biome) ? data[index] == Blocks.grass : data[index] == biome.topBlock;
    }
 
    protected void digBlock(Block[] data, int index, int x, int y, int z, int chunkX, int chunkZ, boolean foundTop) {
-      Biome biome = this.level.getBiome(x + chunkX * 16, z + chunkZ * 16);
+      BiomeGenBase biome = this.level.getBiomeGenForCoords(x + chunkX * 16, z + chunkZ * 16);
       Block top = (Block)(this.isExceptionBiome(biome) ? Blocks.grass : biome.topBlock);
       Block filler = this.isExceptionBiome(biome) ? Blocks.dirt : biome.fillerBlock;
       Block block = data[index];

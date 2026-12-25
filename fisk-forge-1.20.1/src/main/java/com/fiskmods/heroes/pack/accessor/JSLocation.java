@@ -10,12 +10,12 @@ import com.fiskmods.heroes.common.compat.BiomeGenBase;
 public class JSLocation {
    public static final JSLocation NULL = new JSLocation.Null();
    private final Level world;
-   private final Biome biome;
+   private final BiomeGenBase biome;
    private final int x;
    private final int y;
    private final int z;
 
-   private JSLocation(Level level, Biome biomeGen, int x, int y, int z) {
+   private JSLocation(Level level, BiomeGenBase biomeGen, int x, int y, int z) {
       this.world = level;
       this.biome = biomeGen;
       this.x = x;
@@ -24,8 +24,8 @@ public class JSLocation {
    }
 
    public static JSLocation wrap(Level world, int x, int y, int z) {
-      Biome biome;
-      return world != null && (biome = world.getBiome(x, z)) != null ? new JSLocation(world, biome, x, y, z) : NULL;
+      BiomeGenBase biome;
+      return world != null && (biome = world.getBiomeGenForCoords(x, z)) != null ? new JSLocation(world, biome, x, y, z) : NULL;
    }
 
    @Accessor.Desc("Gets the name of the biome in this location.")

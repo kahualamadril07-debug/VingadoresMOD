@@ -1,7 +1,7 @@
 package com.fiskmods.fisktag.schematic.format;
 
 import net.minecraft.nbt.CompoundTag;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import com.fiskmods.heroes.common.compat.IntHashMap;
 
 public class MCEdit2SchematicIDMap extends AbstractSchematicIDMap {
    public MCEdit2SchematicIDMap(SchematicFormat format) {

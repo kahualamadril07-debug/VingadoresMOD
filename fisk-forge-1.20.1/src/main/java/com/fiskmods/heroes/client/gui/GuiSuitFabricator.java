@@ -55,8 +55,8 @@ public class GuiSuitFabricator extends GuiContainer {
       this(new ContainerSuitFabricator(inventoryPlayer, tileentity), tileentity);
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       this.buttonList.add(this.printButton = new GuiSuitFabricator.PrintButton(0, this.guiLeft + 92, this.guiTop + 73));
    }
 

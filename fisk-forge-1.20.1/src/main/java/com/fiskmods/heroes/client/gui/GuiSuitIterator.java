@@ -42,8 +42,8 @@ public class GuiSuitIterator extends GuiContainer implements GuiStringList.IGuiS
       this.ySize = 188;
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       if (this.iterationList == null) {
          this.iterations.clear();
       }

@@ -19,7 +19,7 @@ public class GuiMarketplaceError extends GuiScreen {
       this.exception = exception;
    }
 
-   public void init() {
+   public void initGui() {
       this.buttonList.clear();
       this.buttonList
          .add(

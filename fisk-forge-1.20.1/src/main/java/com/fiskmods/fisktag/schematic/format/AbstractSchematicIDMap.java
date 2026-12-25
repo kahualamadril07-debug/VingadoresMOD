@@ -3,7 +3,7 @@ package com.fiskmods.fisktag.schematic.format;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import com.fiskmods.heroes.common.compat.IntHashMap;
 
 public abstract class AbstractSchematicIDMap implements SchematicIDMap {
    protected final SchematicFormat format;

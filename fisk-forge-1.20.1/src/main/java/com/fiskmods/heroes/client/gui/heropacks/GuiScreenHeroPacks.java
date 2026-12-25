@@ -89,7 +89,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
       this.discovery.start();
    }
 
-   public void init() {
+   public void initGui() {
       this.buttonList
          .add(
             new GuiButton(2, this.width / 2 - 154, this.height - 48, 150, 20, I18n.format("gui.heropacks.folder.open", new Object[0]))

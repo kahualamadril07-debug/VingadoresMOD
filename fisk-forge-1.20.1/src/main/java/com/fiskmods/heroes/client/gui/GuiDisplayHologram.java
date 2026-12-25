@@ -31,8 +31,8 @@ public class GuiDisplayHologram extends GuiContainer {
       this.ySize = 176;
    }
 
-   public void init() {
-      super.init();
+   public void initGui() {
+      super.initGui();
       this.buttonList
          .add(this.scaleButton = new GuiDisplayHologram.Button(0, this.guiLeft + 17, this.guiTop + 19, () -> this.tileentity.normalizeScale));
       this.buttonList

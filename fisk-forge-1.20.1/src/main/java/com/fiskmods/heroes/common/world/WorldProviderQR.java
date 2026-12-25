@@ -21,7 +21,7 @@ public class WorldProviderQR extends WorldProvider {
       this.hasNoSky = true;
    }
 
-   public ChunkSource createChunkGenerator() {
+   public IChunkProvider createChunkGenerator() {
       return new ChunkProviderQR(this.level, this.level.getSeed());
    }
 

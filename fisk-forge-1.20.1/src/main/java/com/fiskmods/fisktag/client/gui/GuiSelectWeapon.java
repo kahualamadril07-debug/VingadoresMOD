@@ -80,7 +80,7 @@ public class GuiSelectWeapon extends GuiScreen {
       }
    }
 
-   public void init() {
+   public void initGui() {
       this.slots.clear();
       this.initialized = true;
       this.isRestricted = this.shouldBeRestricted();

@@ -87,7 +87,7 @@ public class GuiSuperheroesBook extends GuiScreen {
       this.book = book;
    }
 
-   public void init() {
+   public void initGui() {
       int x = (this.width - 278) / 2;
       int y = 3;
       this.buttonList.add(this.buttonDone = new GuiButton(0, this.width / 2 - 100, 199, 200, 20, I18n.format("gui.done", new Object[0])));
