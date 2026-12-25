@@ -99,7 +99,7 @@ public enum ClientSuitHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
-   public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
+   public void onRenderLivingSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Pre event) {
       if (DisplayEntity.isInanimate(event.entity)) {
          event.setCanceled(true);
       } else {
@@ -161,7 +161,7 @@ public enum ClientSuitHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-   public void onRenderLivingSpecialsPost(net.minecraftforge.client.event.RenderLivingEvent.Specials.Post event) {
+   public void onRenderLivingSpecialsPost(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Post event) {
       GL11.glPopMatrix();
    }
 

@@ -2094,6 +2094,8 @@ def apply_segment(code, srg_tab):
 
 def apply_code(code, srg_tab):
     # blindagem: linhas package/import e caminhos de pacote NAO recebem renomes
+    # regras de pacote TAMBEM em nomes totalmente qualificados no codigo
+    code = aplica_pacotes(code)
     _blind = []
     def _bl(m):
         _blind.append(m.group(0))

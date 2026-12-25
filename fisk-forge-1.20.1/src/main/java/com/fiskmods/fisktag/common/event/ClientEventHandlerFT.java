@@ -198,7 +198,7 @@ public enum ClientEventHandlerFT {
    }
 
    @SubscribeEvent
-   public void onRenderLivingSpecialsPre(net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre event) {
+   public void onRenderLivingSpecialsPre(com.fiskmods.heroes.client.compat.event.RenderLivingEvent.Specials.Pre event) {
       if (this.mc.player != null && event.entity instanceof Player && FTHelper.isFiskTagActive(event.entity.level)) {
          FiskTagMatch match = FiskTagSession.get(event.entity.level).map(FiskTagSession::getMatch).orElse(null);
          if (match != null) {

@@ -126,7 +126,7 @@ public enum SHWorldGen implements IWorldGenerator {
    }
 
    @SubscribeEvent
-   public void onDecorateBiomePost(net.minecraftforge.event.terraingen.DecorateBiomeEvent.Post event) {
+   public void onDecorateBiomePost(com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post event) {
       Biome biome = event.world.getBiome(event.chunkX, event.chunkZ);
       if (SHWorldConfig.heartShapedHerbRarity > 0
          && biome.temperature >= 0.9F
@@ -202,7 +202,7 @@ public enum SHWorldGen implements IWorldGenerator {
             if (this.frequency < 0) {
                if (random.nextInt(-this.frequency) == 0
                   && TerrainGen.generateOre(
-                     world, random, this.generator, x, z, net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType.CUSTOM
+                     world, random, this.generator, x, z, com.fiskmods.heroes.common.compat.event.OreGenEvent.GenerateMinable.EventType.CUSTOM
                   )) {
                   int x = x + random.nextInt(16);
                   int y = random.nextInt(this.maxHeight - this.minHeight) + this.minHeight;
@@ -210,7 +210,7 @@ public enum SHWorldGen implements IWorldGenerator {
                   this.generator.generate(world, random, x, y, z);
                }
             } else if (TerrainGen.generateOre(
-               world, random, this.generator, x, z, net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType.CUSTOM
+               world, random, this.generator, x, z, com.fiskmods.heroes.common.compat.event.OreGenEvent.GenerateMinable.EventType.CUSTOM
             )) {
                for (int i = 0; i < this.frequency; i++) {
                   int x = x + random.nextInt(16);

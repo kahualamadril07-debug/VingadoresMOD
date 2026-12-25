@@ -293,9 +293,9 @@ public class ChunkProviderQR implements ChunkSource {
          }
       }
 
-      MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.terraingen.DecorateBiomeEvent.Pre(this.level, this.random, x, z));
+      MinecraftForge.EVENT_BUS.post(new com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Pre(this.level, this.random, x, z));
       if (this.random.nextInt(16) == 0
-         && TerrainGen.decorate(this.level, this.random, chunkX, chunkZ, net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType.CUSTOM)) {
+         && TerrainGen.decorate(this.level, this.random, chunkX, chunkZ, com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType.CUSTOM)) {
          int x1 = x + this.random.nextInt(16);
          int z1 = z + this.random.nextInt(16);
          int y = 16 + this.random.nextInt(224);
@@ -303,7 +303,7 @@ public class ChunkProviderQR implements ChunkSource {
       }
 
       if (TerrainGen.generateOre(
-         this.level, this.random, this.tutriteGen, x, z, net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType.CUSTOM
+         this.level, this.random, this.tutriteGen, x, z, com.fiskmods.heroes.common.compat.event.OreGenEvent.GenerateMinable.EventType.CUSTOM
       )) {
          for (int i = 0; i < 10; i++) {
             int x1 = x + this.random.nextInt(16);
@@ -317,7 +317,7 @@ public class ChunkProviderQR implements ChunkSource {
       biome.decorate(this.level, this.level.random, x, z);
       MinecraftForge.EVENT_BUS.post(new Post(this.level, this.random, x, z));
       MinecraftForge.EVENT_BUS
-         .post(new net.minecraftforge.event.terraingen.PopulateChunkEvent.Post(provider, this.level, this.level.random, chunkX, chunkZ, false));
+         .post(new com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Post(provider, this.level, this.level.random, chunkX, chunkZ, false));
       FallingBlock.fallInstantly = false;
    }
 

@@ -15,4 +15,8 @@ public class LivingEvent extends Event {
    public int lootingLevel;
    public boolean recentlyHit;
    public int specialDropValue;
+
+   public static class LivingUpdateEvent extends LivingEvent { }
+   public static class LivingJumpEvent extends LivingEvent { }
+   public static class LivingEquipmentChangeEvent extends LivingEvent { }
 }
