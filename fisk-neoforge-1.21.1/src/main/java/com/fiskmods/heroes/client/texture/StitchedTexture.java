@@ -28,7 +28,7 @@ public class StitchedTexture extends AbstractTexture {
    }
 
    @Override
-   public void loadTexture(ResourceManager manager) throws IOException {
+   public void load(ResourceManager manager) throws IOException {
       BufferedImage image = TextureHelper.readImage(manager, this.texture);
 
       for (Pair<TextureOperation, Object> p : this.transforms) {

@@ -8,17 +8,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 /** Port fiel de RenderInvisible (1.7.10): renderer vazio (entidade sem modelo visível). */
-public class RenderInvisible extends EntityRenderer<Entity> {
+public class RenderInvisible<T extends Entity> extends EntityRenderer<T> {
    public RenderInvisible(EntityRendererProvider.Context context) {
       super(context);
    }
 
    @Override
-   public void render(Entity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+   public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
    }
 
    @Override
-   public ResourceLocation getTextureLocation(Entity entity) {
+   public ResourceLocation getTextureLocation(T entity) {
       return null;
    }
 }

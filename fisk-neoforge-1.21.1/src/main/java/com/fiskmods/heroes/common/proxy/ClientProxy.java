@@ -5,11 +5,7 @@ import com.fiskmods.heroes.client.render.entity.RenderIronMan;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
 import com.fiskmods.heroes.client.texture.IconTextureMap;
-import com.fiskmods.heroes.common.entity.EntityIronMan;
-import com.fiskmods.heroes.common.entity.EntityTentacle;
-import com.fiskmods.heroes.common.entity.effect.EntityEarthquake;
-import com.fiskmods.heroes.common.entity.effect.EntityShadowDome;
-import com.fiskmods.heroes.common.entity.projectile.EntityRottenTomato;
+import com.fiskmods.heroes.common.entity.SHEntities;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -100,11 +96,11 @@ public class ClientProxy extends CommonProxy {
    // fiel: registerEntityRenderers() — no 1.21.1 via EntityRenderersEvent.RegisterRenderers;
    // os demais renderers do original entram com os lotes model/item/tile/hero
    public void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-      event.registerEntityRenderer(EntityIronMan.class, RenderIronMan::new);
-      event.registerEntityRenderer(EntityShadowDome.class, RenderInvisible::new);
-      event.registerEntityRenderer(EntityEarthquake.class, RenderInvisible::new);
-      event.registerEntityRenderer(EntityTentacle.class, RenderInvisible::new);
-      event.registerEntityRenderer(EntityRottenTomato.class, ctx -> new ThrownItemRenderer<>(ctx, ModItems.rottenTomato, false));
+      event.registerEntityRenderer(SHEntities.IRON_MAN.get(), RenderIronMan::new);
+      event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderInvisible::new);
+      // NOTA: EntityEarthquake ainda sem EntityType no port (registro no lote entities)
+      event.registerEntityRenderer(SHEntities.TENTACLE.get(), RenderInvisible::new);
+      event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<>(ctx, ModItems.rottenTomato, false));
    }
 
    @Override

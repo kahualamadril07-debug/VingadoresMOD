@@ -50,7 +50,7 @@ public abstract class CachedImage {
       buffer.addVertex(x + width, y + height, zLevel).setUv(1.0F, 1.0F);
       buffer.addVertex(x + width, y, zLevel).setUv(1.0F, 0.0F);
       buffer.addVertex(x, y, zLevel).setUv(0.0F, 0.0F);
-      BufferUploader.drawWithShader(buffer.end());
+      BufferUploader.drawWithShader(buffer.build());
    }
 
    public void draw(float x, float y, float zLevel, float scale, Dimension maxSize, boolean center, Consumer<Float> orElse) {

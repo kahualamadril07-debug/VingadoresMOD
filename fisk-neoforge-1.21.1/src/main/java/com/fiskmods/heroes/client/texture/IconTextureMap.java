@@ -39,7 +39,12 @@ public class IconTextureMap {
 
    public static void registerIcons(TextureAtlas map) {
       ICONS.clear();
-      ENTRIES.forEach(t -> ICONS.put(t, map.getSprite(t)));
+      ENTRIES.forEach(t -> {
+         ResourceLocation rl = ResourceLocation.tryParse(t);
+         if (rl != null) {
+            ICONS.put(t, map.getSprite(rl));
+         }
+      });
    }
 
    public static void register() {
