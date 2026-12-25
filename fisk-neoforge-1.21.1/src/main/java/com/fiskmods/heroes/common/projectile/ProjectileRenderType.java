@@ -9,8 +9,9 @@ import java.util.function.Supplier;
  */
 public enum ProjectileRenderType {
    REPULSOR_BLAST(() -> null),
-   BULLET_SUIT(() -> null),
-   BULLET_GUN(() -> null),
+   // fiel: BulletProjectileRenderer cliente (FQCN: classe comum não pode importar o cliente)
+   BULLET_SUIT(() -> com.fiskmods.heroes.client.render.projectile.BulletProjectileRenderer.INSTANCE),
+   BULLET_GUN(() -> com.fiskmods.heroes.client.render.projectile.BulletProjectileRenderer.INSTANCE),
    FISKTAG_LASER(() -> null),
    FISKTAG_LASER_UNANCHORED(() -> null);
 

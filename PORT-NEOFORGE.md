@@ -430,3 +430,11 @@ smoke 2×, entrega do jar).
 - `RenderInvisible` (genérico) e `RenderIronMan` registrados via
   `EntityRenderersEvent.RegisterRenderers` (ShadowDome/Earthquake/Tentacle
   invisíveis quando houver EntityType; RottenTomato via ThrownItemRenderer)
+
+### F4f (animation base + asas) ✓ 2026-12-21 — CI 51837931723 (`64310365`)
+- Animation/Animations/DefaultAnimation/AnimationBehavior fiéis; AnimationEntry/
+  AnimationState com NBT/ByteBuf e SaveHelper adaptados ao 1.21.1
+- IAnimation (Model), WingAnimation, BodyAnimation (HumanoidModel), WingPair,
+  DefaultWingAnimation e ControlledFlightWingAnimation fiéis (getMotion -> delta
+  atual com nota lote SHClientUtils); DoubleIterator e GLProxy.RENDER criados
+- FSK (FskAnimation/ModelAnimationType/AnimationType/json) adiado à Fase 5

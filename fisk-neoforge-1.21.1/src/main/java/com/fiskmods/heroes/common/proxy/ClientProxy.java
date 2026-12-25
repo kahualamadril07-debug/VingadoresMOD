@@ -3,6 +3,7 @@ package com.fiskmods.heroes.common.proxy;
 import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.client.render.entity.RenderIronMan;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
+import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
 import com.fiskmods.heroes.client.texture.IconTextureMap;
 import com.fiskmods.heroes.common.entity.SHEntities;
@@ -69,6 +70,7 @@ public class ClientProxy extends CommonProxy {
       // fiel: SHKeyBinds.register() — no 1.21.1 via RegisterKeyMappingsEvent em FiskHeroes
       // fiel: registerEventHandler(ClientEventHandler/ClientInputHandler/guiOverlay) em FiskHeroes
       this.registerEventHandler(ClientRenderHandler.INSTANCE);
+      this.registerEventHandler(ProjectileRenderHandler.INSTANCE);
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
       // (ver javadoc da classe) entram com suas classes.
    }
