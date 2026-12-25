@@ -19,114 +19,64 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.58s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.69s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.91s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.98s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.38s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.49s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.11s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.22s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.42s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.16s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.04s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.66s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.78s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.33s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.18s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.94s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.51s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.97s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 11.14s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.23s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.67s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.44s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.80s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.31s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.10s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.00s
-Total runtime: 33.53s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.74s
+Total runtime: 44.05s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:5: error: cannot find symbol
-import com.fiskmods.heroes.common.command.CommandFiskHeroes;
-                                         ^
-  symbol:   class CommandFiskHeroes
-  location: package com.fiskmods.heroes.common.command
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:7: error: cannot find symbol
-import com.fiskmods.heroes.common.command.CommandHeroPacks;
-                                         ^
-  symbol:   class CommandHeroPacks
-  location: package com.fiskmods.heroes.common.command
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:11: error: cannot find symbol
-import com.fiskmods.heroes.common.command.CommandSuit;
-                                         ^
-  symbol:   class CommandSuit
-  location: package com.fiskmods.heroes.common.command
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:179: error: cannot find symbol
-      CommandSuit.register(event.getDispatcher());
-      ^
-  symbol:   variable CommandSuit
-  location: class FiskHeroes
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:181: error: cannot find symbol
-      CommandFiskHeroes.register(event.getDispatcher());
-      ^
-  symbol:   variable CommandFiskHeroes
-  location: class FiskHeroes
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:183: error: cannot find symbol
-      if (event.getServer().isDedicatedServer()) {
-               ^
-  symbol:   method getServer()
-  location: variable event of type RegisterCommandsEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:184: error: cannot find symbol
-         CommandHeroPacks.register(event.getDispatcher());
-         ^
-  symbol:   variable CommandHeroPacks
-  location: class FiskHeroes
+      if (event.getCommandSelection() == net.minecraft.commands.Commands.CommandSelection.DEDICATED_SERVER) {
+                                                                                         ^
+  symbol:   variable DEDICATED_SERVER
+  location: class CommandSelection
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/FiskHeroes.java:188: error: cannot find symbol
-         event.getServer().isDedicatedServer() ? ", heropacks" : "");
-              ^
-  symbol:   method getServer()
-  location: variable event of type RegisterCommandsEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/sound/SHSounds.java:87: error: constructor SoundType in class SoundType cannot be applied to given types;
-   public static final SoundType BLOCK_PIZZA = new SoundType(1.0F, 1.0F, SoundType.STONE) {
-                                               ^
-  required: float,float,SoundEvent,SoundEvent,SoundEvent,SoundEvent,SoundEvent
-  found:    float,float,SoundType
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/sound/SHSounds.java:89: error: getBreakSound() in <anonymous com.fiskmods.heroes.client.sound.SHSounds$1> cannot override getBreakSound() in SoundType
-      public ResourceLocation getBreakSound() {
-                              ^
-  return type ResourceLocation is not compatible with SoundEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/sound/SHSounds.java:88: error: method does not override or implement a method from a supertype
-      @Override
-      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/sound/SHSounds.java:94: error: getStepSound() in <anonymous com.fiskmods.heroes.client.sound.SHSounds$1> cannot override getStepSound() in SoundType
-      public ResourceLocation getStepSound() {
-                              ^
-  return type ResourceLocation is not compatible with SoundEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/sound/SHSounds.java:93: error: method does not override or implement a method from a supertype
-      @Override
-      ^
-Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/SyncedConfig.java uses or overrides a deprecated API.
+         (event.getCommandSelection() == net.minecraft.commands.Commands.CommandSelection.DEDICATED_SERVER ? ", heropacks" : ""));
+                                                                                         ^
+  symbol:   variable DEDICATED_SERVER
+  location: class CommandSelection
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-13 errors
+2 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798184852472.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798185382485.json
 
 FAILURE: Build failed with an exception.
 
@@ -138,5 +88,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 5s
+BUILD FAILED in 1m 32s
 2 actionable tasks: 2 executed
