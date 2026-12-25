@@ -30,7 +30,6 @@ public class EntityFireBlast extends ThrowableItemProjectile {
    }
 
    public EntityFireBlast(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-   public EntityFireBlast(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 

@@ -30,7 +30,6 @@ public class EntityColdBall extends ThrowableItemProjectile {
    }
 
    public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 

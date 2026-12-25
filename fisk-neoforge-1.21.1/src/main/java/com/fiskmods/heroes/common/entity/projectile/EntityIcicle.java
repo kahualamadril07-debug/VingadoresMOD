@@ -24,7 +24,6 @@ public class EntityIcicle extends ThrowableItemProjectile {
    }
 
    public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
    }
 
