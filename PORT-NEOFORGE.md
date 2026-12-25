@@ -180,3 +180,38 @@ CAMADA DE COMPORTAMENTO DE DADOS/HERÓIS ESCRITA FIELMENTE (452 .java no projeto
 
 **PROXIMO: lote 3 da fase 3** (Modifier* comportamentos — os 43 shells ganham a lógica real original)
 → lotes 4–8 conforme PORT-NEOFORGE.md.
+
+#### Lote 3a — CONCLUÍDA (run 51769145380 VERDE: build + jar + servidor "Done (")
+COMPORTAMENTOS REAIS DOS MODIFIER* — 31 modificadores com lógica original portada fielmente:
+- **Voo**: ModifierControlledFlight (física handleHovering/handleBoost/moveEntityWithHeading/barrel
+  roll fiel), ModifierGliding (planar completo: lift/stall/pitch physics), ModifierFlight (pairar),
+  ModifierPropelledFlight (mochila a jato), ModifierHover
+- **Proteções**: ModifierIntangibility (noPhysics+air, canTakeDamage/damageDealt absolutos),
+  ModifierShadowForm (dano mágico dobrado, invisibilidade, clearFire), ModifierImmunity (DamageType
+  get/isPresent), ModifierResistance, ModifierFireImmunity, ModifierProjectileImmunity (deflect),
+  ModifierArrowCatching (aparar flechas), ModifierThorns (espinhos via DamageProfile.apply fiel),
+  ModifierFireWeakness (wither/slowness/weakness), ModifierEterniumWeakness (varredura de blocos),
+  ModifierSpeedDisintegration (Flash: distância percorrida + DISINTEGRATE)
+- **Utilidades**: ModifierWaterBreathing, ModifierHealingFactor (cura 1.0F após DELAY + som HEAL),
+  ModifierRegeneration, ModifierFireResistance (remainingFireTicks), ModifierPotionImmunity,
+  ModifierFrostWalking (água->gelo), ModifierCooldown (cooldown completo c/ sons START/TIMEOUT/RECOVER),
+  ModifierSpellcasting (SPELLCAST_TIMER), ModifierEquipment (cinto + scroll wheel fiel),
+  ModifierInvisibility, ModifierShield, ModifierBlade, ModifierArchery (horizontal bow + arco quebra),
+  ModifierSlowMotion, ModifierSentryMode (suitOpenTimer + impulso traseiro fiel)
+- **Decls novas fiéis**: DamageSourceProjectile, ModDamageSources (DISINTEGRATE/THORNS),
+  SimulatedProjectile + IProjectileBehavior + IPiercingProjectileBehavior, WorldHelper,
+  ModDimensions (QUANTUM_REALM_ID=-33), ASMHooks, Vectors (getFrontCoordsRenderYawOffset),
+  SHClientUtils, StatEffect.PHASE_SUPPRESSANT/ETERNIUM_WEAKNESS + has/add, SHHelper.{isPoisonEternium,
+  canPlayerSeeMartianInvis, doFlightCollision, getEquipment}, DamageProfile.apply fiel (pre/post
+  properties + IExtendedDamage), EntityTrickArrow.onCaught, IPiercingProjectile.canPierceDurability,
+  AbstractEntityWeb.canPierceDurability=true, ExtendedDamage.clear, Spell.onUpdate, Equipment.onUpdate,
+  Hero.getDispatcher (IDispatchTarget fiel)
+- **TickPhase corrigido para as constantes ORIGINAIS START/END** (era PRE/POST — fiel agora!)
+- Hooks documentados p/ fases seguintes: input de cliente/teclas (fase 4), ASM real (fase 5),
+  rede (fase 7), damage_types próprios (fase 7)
+
+**PROXIMO: lote 3b** — modificadores restantes (WallCrawling, Telekinesis, Tentacles, SizeManipulation,
+SuperSpeed, Teleportation, ShapeShifting, GravityManipulation, ShadowDome, WebSwinging, ChargedBeam/
+EnergyProjection/HeatVision (IBeamModifier), MetalSkin, ChargedPunch, SonicWaves, FlameBlast,
+CryoCharge, DamageBonus, EnergyManipulation, Transformation, Weakness, PotionRetention)
+→ depois lotes 4–8.
