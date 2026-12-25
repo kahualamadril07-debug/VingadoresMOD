@@ -28,7 +28,7 @@ public class RecipesPizzaBox extends SHRecipe {
    @Override
    public ItemStack craft(CraftingContainer inventory) {
       ItemStack stack = new ItemStack(ModBlocks.boxedPizza);
-      Pizza pizza = ItemPizza.get(get(inventory, 4));
+      Pizza pizza = (Pizza)ItemPizza.get(get(inventory, 4));
       if (pizza != null) {
          ItemPizza.set(stack, pizza);
       }

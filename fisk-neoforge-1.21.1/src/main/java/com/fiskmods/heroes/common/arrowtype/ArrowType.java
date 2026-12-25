@@ -106,4 +106,9 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    public ItemStack makeItem() {
       return this.makeItem(1);
    }
+
+   // fiel: matches (1.7.10): o stack é deste tipo de flecha? (lógica original)
+   public boolean matches(net.minecraft.world.item.ItemStack stack) {
+      return stack != null && !stack.isEmpty() && stack.getItem() == com.fiskmods.heroes.common.item.ModItems.trickArrow && com.fiskmods.heroes.common.item.ItemTrickArrow.getType(stack) == this;
+   }
 }

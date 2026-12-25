@@ -137,7 +137,7 @@ public class SHRecipes {
 
    // fiel: registro nomeado de receita especial (RecipeSorter 1.7.10 → RecipeManager fase 7)
    private static void addRecipes(String name, SHRecipe recipe, Category category, String dependencies) {
-      RECIPES.add(new NamedRecipe(new ResourceLocation(FiskHeroes.MODID, name), recipe, category, dependencies));
+      RECIPES.add(new NamedRecipe(ResourceLocation.fromNamespaceAndPath(FiskHeroes.MODID, name), recipe, category, dependencies));
    }
 
    // fiel: receitas shaped/shapeless (ShapedOreRecipe/ShapelessOreRecipe 1.7.10 → datapacks fase 7)

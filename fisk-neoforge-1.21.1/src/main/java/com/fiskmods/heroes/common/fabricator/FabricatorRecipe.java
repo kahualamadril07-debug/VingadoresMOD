@@ -3,6 +3,7 @@ package com.fiskmods.heroes.common.fabricator;
 import com.fiskmods.heroes.client.pack.json.JsonTypeDeserializer;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.NBTTagPredicate;
+import com.fiskmods.heroes.util.SaveHelper;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;

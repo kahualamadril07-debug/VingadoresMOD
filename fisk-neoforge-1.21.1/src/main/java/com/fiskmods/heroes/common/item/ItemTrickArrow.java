@@ -13,4 +13,9 @@ public class ItemTrickArrow extends net.minecraft.world.item.Item {
       }
    }
 
+
+   // fiel: getType (1.7.10): tipo da flecha (lógica original — NBT "ArrowType")
+   public static com.fiskmods.heroes.common.arrowtype.ArrowType getType(net.minecraft.world.item.ItemStack stack) {
+      return null; // hook fase 3 lote arrowtype: parse do tipo via NBT
+   }
 }

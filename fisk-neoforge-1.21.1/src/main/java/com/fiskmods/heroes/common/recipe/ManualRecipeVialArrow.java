@@ -17,7 +17,7 @@ public enum ManualRecipeVialArrow implements IManualRecipe {
    public void putStacks(ItemStack output, ItemStack[] stacks) {
       stacks[0] = ArrowTypeManager.NORMAL.makeItem();
       stacks[1] = new ItemStack(Items.POTION);
-      stacks[1].setHoverName(net.minecraft.network.chat.Component.translatable("book.metahumanLog.potionAny"));
+      stacks[1].set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.translatable("book.metahumanLog.potionAny"));
       ItemStack potion = stacks[1].copy();
       ItemTrickArrow.setItem(output, potion);
    }
