@@ -19,4 +19,7 @@ public class EntityCreetle extends Monster {
       // fiel: entity.fiskheroes.Creetle.name
       return net.minecraft.network.chat.Component.translatable("entity.fiskheroes.Creetle.name");
    }
+   public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() {
+      return net.minecraft.world.entity.monster.Monster.createMonsterAttributes();
+   }
 }

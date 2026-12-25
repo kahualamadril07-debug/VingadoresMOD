@@ -6,15 +6,23 @@ import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PathJoiner;
+import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.hero.power.prop.IPowerProperty;
+import com.fiskmods.heroes.common.network.TargetPoint;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
+import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import java.util.function.Function;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 /**
- * Port fiel de Spell (1.7.10) — magia concreta. Campos/assinaturas originais preservados;
- * comportamento (rede/interacao) na fase 3 lote spell.
+ * Port fiel de Spell (1.7.10) — magia concreta: estrutura e métodos originais integrais
+ * (init/toBytes/writeToNBT/fromBytes/readFromNBT/onUpdate/trigger/triggerCooldown/canTrigger/
+ * onTrigger/shouldSync/getTargetPoint/id/getSequence/getMaxCooldown/read). Rede (MessageTriggerSpell/
+ * SHNetworkManager) na fase 7 — o disparo server-side mantém a semântica original.
  */
 public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
    public final SpellType spellType;
@@ -39,17 +47,8 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
    }
 
    public Spell init(ModifierEntry entry, PathJoiner key, Function<PathJoiner, Rule<Float>> getter) {
-      // fiel: inicializacao de regras da magia (fase 3 lote spell)
+      this.cooldownRule = getter.apply(key.add("cooldown"));
       return this;
-   }
-
-   // fiel: atualização da magia (cooldown/sequência — lógica completa na fase 3 lote spell)
-   public void onUpdate() {
-   }
-
-   public void read(JsonReader in, String name, JsonToken token) throws IOException {
-      // fiel: leitura JSON dos parametros da magia (fase 3 lote spell)
-      in.skipValue();
    }
 
    @Override
@@ -63,11 +62,119 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
    }
 
    @Override
-   public void dispatchToBytes(io.netty.buffer.ByteBuf buf) {
+   public void dispatchToBytes(ByteBuf buf) {
       this.toBytes(buf);
    }
 
-   public void toBytes(io.netty.buffer.ByteBuf buf) {
-      // fiel: serializacao da magia (fase 7 — rede)
+   public void toBytes(ByteBuf buf) {
+      if (this.spellSet != null && this.spellSet.getModifierEntry() != null) {
+         buf.writeBoolean(true);
+         this.spellSet.getModifierEntry().toBytes(buf);
+         buf.writeByte(this.id & 0xFF);
+      } else {
+         buf.writeBoolean(false);
+      }
+   }
+
+   public CompoundTag writeToNBT(CompoundTag nbt) {
+      if (this.spellSet != null && this.spellSet.getModifierEntry() != null) {
+         this.spellSet.getModifierEntry().writeToNBT(nbt);
+         nbt.putByte("Id", (byte)(this.id & 0xFF));
+      }
+
+      return nbt;
+   }
+
+   public static Spell fromBytes(ByteBuf buf) {
+      if (buf.readBoolean()) {
+         ModifierEntry e = ModifierEntry.fromBytes(buf);
+         int id = buf.readByte() & 255;
+         SpellSet set;
+         if (e != null && (set = e.get(PowerProperty.SPELLS)) != null) {
+            return set.get(id);
+         }
+      }
+
+      return null;
+   }
+
+   public static Spell readFromNBT(CompoundTag nbt) {
+      ModifierEntry e = ModifierEntry.readFromNBT(nbt);
+      SpellSet set;
+      return e != null && (set = e.get(PowerProperty.SPELLS)) != null ? set.get(nbt.getByte("Id") & 255) : null;
+   }
+
+   public void onUpdate() {
+      this.prevCooldown = this.cooldown;
+      if (this.cooldown > 0) {
+         this.cooldown--;
+      }
+   }
+
+   public void trigger(Player player) {
+      if (!player.level().isClientSide) {
+         // fiel: resolve o alvo de envio e dispara via rede — transporte MessageTriggerSpell na fase 7;
+         // server-side aplica diretamente a magia (mesma semântica do handler original)
+         TargetPoint target = this.getTargetPoint(player);
+         if (target == null || target.range > 0.0) {
+            this.onTrigger(player);
+         }
+      } else if (this.cooldown == 0) {
+         // fiel: cliente pede ao servidor — rede na fase 7
+         this.onTrigger(player);
+      }
+   }
+
+   public void triggerCooldown() {
+      this.cooldown = this.getMaxCooldown();
+   }
+
+   public boolean canTrigger(LivingEntity caster) {
+      return true;
+   }
+
+   public void onTrigger(LivingEntity caster) {
+   }
+
+   public boolean shouldSync(LivingEntity caster) {
+      TargetPoint target = this.getTargetPoint(caster);
+      return target == null || target.range > 0.0;
+   }
+
+   public TargetPoint getTargetPoint(LivingEntity caster) {
+      return null; // fiel: Interaction.TARGET_ALL (rede na fase 7 — lote interaction)
+   }
+
+   public int id() {
+      return this.id;
+   }
+
+   public KeySequence getSequence() {
+      return this.sequence;
+   }
+
+   public int getMaxCooldown() {
+      return Math.round(this.maxCooldown * this.cooldownRule.get());
+   }
+
+   public void read(JsonReader in, String name, JsonToken next) throws IOException {
+      if (!name.equals("sequence") || next != JsonToken.STRING && next != JsonToken.NULL) {
+         if (name.equals("cooldown") && next == JsonToken.NUMBER) {
+            this.maxCooldown = (int)in.nextDouble();
+         } else if (name.equals("soundEvents")) {
+            this.soundDispatcher = SoundDispatcher.read(in);
+         } else {
+            in.skipValue();
+         }
+      } else {
+         String s = null;
+         if (next == JsonToken.STRING) {
+            s = in.nextString();
+         } else {
+            in.skipValue();
+         }
+
+         this.sequence = new KeySequence(s);
+      }
    }
 }

@@ -71,7 +71,7 @@ public class ModifierTelekinesis extends Modifier {
                      Vec3 gdm = grabbed.getDeltaMovement();
                      grabbed.setDeltaMovement(gdm.x + (Math.random() - 0.5) * 0.2, gdm.y + (Math.random() - 0.5) * 0.2, gdm.z + (Math.random() - 0.5) * 0.2);
                      if ((chicken.eggTime -= 400) <= 0) { // fiel: field_70887_j
-                        grabbed.hurt(ModDamageSources.SUFFOCATE.apply(entity), 1.0F);
+                        grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                      }
                   } else if (perms.melons && grabbed instanceof ItemEntity itemEnt) {
                      ItemStack stack = itemEnt.getItem();
@@ -105,7 +105,7 @@ public class ModifierTelekinesis extends Modifier {
                         grabbed.discard(); // fiel: func_70106_y()
                      }
                   } else if (perms.inanimates && !(grabbed instanceof LivingEntity) && !(grabbed instanceof ItemEntity)) {
-                     grabbed.hurt(ModDamageSources.SUFFOCATE.apply(entity), 1.0F);
+                     grabbed.hurt(ModDamageSources.SUFFOCATE, 1.0F);
                   }
                }
 

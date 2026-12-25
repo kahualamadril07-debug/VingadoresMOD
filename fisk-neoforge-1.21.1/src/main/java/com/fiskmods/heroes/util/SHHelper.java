@@ -144,4 +144,21 @@ public class SHHelper {
 
       return f;
    }
+
+   // fiel: isEarthCrackTarget — entidade já é alvo de uma EntityEarthCrack
+   public static boolean isEarthCrackTarget(net.minecraft.world.entity.LivingEntity entity) {
+      return entity.level()
+         .getEntitiesOfClass(com.fiskmods.heroes.common.entity.effect.EntityEarthCrack.class, net.minecraft.world.phys.AABB.encapsulatingFullCube())
+         .stream()
+         .anyMatch(t -> t.target == entity);
+   }
+
+   // fiel: filterDuplicate — resolve o dono se a entidade é uma duplicata mágica
+   public static net.minecraft.world.entity.LivingEntity filterDuplicate(net.minecraft.world.entity.LivingEntity entity) {
+      net.minecraft.world.entity.LivingEntity owner;
+      return entity instanceof com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate
+         && (owner = ((com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate)entity).getOwner()) != null
+         ? owner
+         : entity;
+   }
 }

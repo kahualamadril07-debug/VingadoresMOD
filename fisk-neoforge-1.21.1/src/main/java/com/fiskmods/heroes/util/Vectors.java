@@ -88,4 +88,44 @@ public class Vectors {
    public static Vec3 create(float... array) {
       return new Vec3(array[0], array[1], array[2]);
    }
+
+   // fiel: rotateAroundX (lógica original)
+   public static Vec3 rotateAroundX(Vec3 vec3, double angle) {
+      double cos = Math.cos(angle);
+      double sin = Math.sin(angle);
+      return new Vec3(vec3.x, vec3.y * cos - vec3.z * sin, vec3.z * cos + vec3.y * sin);
+   }
+
+   // fiel: rotateAroundY (lógica original)
+   public static Vec3 rotateAroundY(Vec3 vec3, double angle) {
+      double cos = Math.cos(angle);
+      double sin = Math.sin(angle);
+      return new Vec3(vec3.x * cos + vec3.z * sin, vec3.y, vec3.z * cos - vec3.x * sin);
+   }
+
+   // fiel: rotateAroundZ (lógica original)
+   public static Vec3 rotateAroundZ(Vec3 vec3, double angle) {
+      double cos = Math.cos(angle);
+      double sin = Math.sin(angle);
+      return new Vec3(vec3.x * cos - vec3.y * sin, vec3.x * sin + vec3.y * cos, vec3.z);
+   }
+
+   // fiel: interpolacao linear entre dois vetores (lógica original)
+   public static Vec3 interpolate(Vec3 vec3, Vec3 vec31, double factor) {
+      return new Vec3(
+         vec3.x + (vec31.x - vec3.x) * factor,
+         vec3.y + (vec31.y - vec3.y) * factor,
+         vec3.z + (vec31.z - vec3.z) * factor
+      );
+   }
+
+   // fiel: centro do corpo da entidade (lógica original)
+   public static Vec3 centerOf(Entity entity) {
+      return new Vec3(entity.getX(), entity.getY() + entity.getBbHeight() / 2.0F, entity.getZ());
+   }
+
+   // fiel: multiplicacao componente a componente (lógica original)
+   public static Vec3 multiply(Vec3 vec3, Vec3 vec31) {
+      return new Vec3(vec3.x * vec31.x, vec3.y * vec31.y, vec3.z * vec31.z);
+   }
 }

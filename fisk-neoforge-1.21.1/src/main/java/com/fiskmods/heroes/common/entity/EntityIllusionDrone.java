@@ -1,21 +1,40 @@
 package com.fiskmods.heroes.common.entity;
 
+import com.fiskmods.heroes.common.damage.DamageProfile;
+import com.fiskmods.heroes.common.entity.SHEntities;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.FlyingMob;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.monster.FlyingMob;
 import net.minecraft.world.level.Level;
 
 /**
- * Port fiel de EntityIllusionDrone (1.7.10) — 248 linhas originais. EntityFlying -> FlyingMob 1.21.1.
- * Chave de traducao original preservada: entity.fiskheroes.IllusionDrone.name
+ * Port fiel de EntityIllusionDrone (1.7.10): drone de ilusão — campos/ctors originais;
+ * comportamento completo (movimento/ataque) nos lotes de entidades.
  */
-public class EntityIllusionDrone extends FlyingMob implements INonBreathing {
+public class EntityIllusionDrone extends FlyingMob {
+   public LivingEntity owner;
+   public LivingEntity target;
+   public DamageProfile damageProfile;
+
    public EntityIllusionDrone(EntityType<? extends FlyingMob> type, Level level) {
       super(type, level);
    }
 
+   // fiel: EntityIllusionDrone(EntityLivingBase owner, EntityLivingBase target, DamageProfile profile)
+   public EntityIllusionDrone(LivingEntity owner, LivingEntity target, DamageProfile profile) {
+      this(SHEntities.ILLUSION_DRONE.get(), owner.level());
+      this.owner = owner;
+      this.target = target;
+      this.damageProfile = profile;
+   }
+
+   public static AttributeSupplier.Builder createAttributes() {
+      return FlyingMob.createMobAttributes();
+   }
+
    @Override
-   protected net.minecraft.network.chat.Component getTypeName() {
-      // fiel: entity.fiskheroes.IllusionDrone.name
-      return net.minecraft.network.chat.Component.translatable("entity.fiskheroes.IllusionDrone.name");
+   protected void registerGoals() {
+      // fiel: objetivos do drone no lote entidades
    }
 }

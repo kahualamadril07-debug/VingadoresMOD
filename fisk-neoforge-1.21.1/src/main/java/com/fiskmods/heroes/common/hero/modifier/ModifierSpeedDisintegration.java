@@ -32,7 +32,7 @@ public class ModifierSpeedDisintegration extends Modifier {
                f -= f1;
                entity.invulnerableTime = 0; // fiel: field_70172_ad = invulnerableTime
                Vec3 motion = entity.getDeltaMovement();
-               entity.hurt(ModDamageSources.DISINTEGRATE.apply(entity), 1.0F);
+               entity.hurt(ModDamageSources.DISINTEGRATE, 1.0F);
                entity.setDeltaMovement(motion);
             }
          }

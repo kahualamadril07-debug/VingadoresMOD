@@ -7,21 +7,21 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskSimpleRegistry;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import net.minecraft.network.chat.Component;
 
 /**
- * Port fiel de SpellType (1.7.10): tipos de magia registrados (Doutor Estranho).
- * TODAS as 6 magias originais (EARTH_SWALLOWING/ATMOSPHERIC/DUPLICATION/WHIP/BLINDNESS/DRONES)
- * com cooldowns e sequencias de teclas EXATOS; construtores concretos na fase 3 lote spell.
+ * Port fiel de SpellType (1.7.10): tipos de magia registrados (Doutor Estranho) — TODAS as 6 magias
+ * originais com cooldowns/sequências EXATOS e construtores das subclasses Type (lote spell).
  */
 public class SpellType extends FiskRegistryEntry<SpellType> {
    public static final FiskSimpleRegistry<SpellType> REGISTRY = new FiskSimpleRegistry<>("fiskheroes", null);
    private static int nextOrdinal = -1;
-   public static final SpellType EARTH_SWALLOWING = new SpellType(800, "wwadsw", true, Spell::new);
-   public static final SpellType ATMOSPHERIC = new SpellType(20, "awds", true, Spell::new);
-   public static final SpellType DUPLICATION = new SpellType(1200, "adadaswad", false, Spell::new);
-   public static final SpellType WHIP = new SpellType(50, "wssds", true, Spell::new);
-   public static final SpellType BLINDNESS = new SpellType(100, "ssda", true, Spell::new);
-   public static final SpellType DRONES = new SpellType(600, "dwasdsa", false, Spell::new);
+   public static final SpellType EARTH_SWALLOWING = new SpellEarthSwallow.Type(800, "wwadsw", true);
+   public static final SpellType ATMOSPHERIC = new SpellAtmospheric.Type(20, "awds", true);
+   public static final SpellType DUPLICATION = new SpellDuplication.Type(1200, "adadaswad", false);
+   public static final SpellType WHIP = new SpellWhip.Type(50, "wssds", true);
+   public static final SpellType BLINDNESS = new SpellBlindness.Type(100, "ssda", true);
+   public static final SpellType DRONES = new SpellDrones.Type(600, "dwasdsa", false);
    public final Function<SpellSet, ? extends Spell> constructor;
    public final KeySequence keySequence;
    public final int maxCooldown;
@@ -41,39 +41,32 @@ public class SpellType extends FiskRegistryEntry<SpellType> {
    }
 
    public SpellType(int useCooldown, String sequence, boolean duplicate, BiFunction<SpellType, SpellSet, Spell> func) {
-      this.maxCooldown = useCooldown;
       this.keySequence = new KeySequence(sequence);
       this.canDuplicatesUse = duplicate;
+      this.maxCooldown = useCooldown;
+      this.constructor = t -> func.apply(this, t);
       this.ordinal = ++nextOrdinal;
-      this.constructor = set -> func.apply(this, set);
+      SpellSet.ALL.add(this.constructor.apply(SpellSet.ALL));
    }
 
    public void registerRules(Modifier modifier, PathJoiner key, BiFunction<PathJoiner, Boolean, Rule<Float>> factory) {
-      // fiel: registro de regras da magia — regras por magia na fase 3 lote spell
+      factory.apply(key.add("cooldown"), true);
    }
 
    public String getUnlocalizedName() {
-      return "spell.fiskheroes." + this.getName();
+      return "spell." + this.getName().replace(':', '.');
    }
 
    public String getLocalizedName() {
-      return net.minecraft.network.chat.Component.translatable(this.getUnlocalizedName()).getString();
+      return Component.translatable(this.getUnlocalizedName()).getString();
    }
 
-   public String getName() {
-      return getNameForSpell(this) != null ? getNameForSpell(this) : "unknown";
-   }
-
+   @Override
    public String toString() {
-      return this.getName();
+      return "Spell[" + this.getName() + "]";
    }
 
    static {
-      register("earthSwallowing", EARTH_SWALLOWING);
-      register("atmospheric", ATMOSPHERIC);
-      register("duplication", DUPLICATION);
-      register("whip", WHIP);
-      register("blindness", BLINDNESS);
-      register("drones", DRONES);
+      REGISTRY.registerAll(SpellType.class, SpellType.class);
    }
 }
