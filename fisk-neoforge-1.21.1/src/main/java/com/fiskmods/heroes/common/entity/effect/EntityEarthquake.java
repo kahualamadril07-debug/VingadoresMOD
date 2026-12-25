@@ -8,7 +8,6 @@ import net.minecraft.world.level.Level;
 /** Port fiel de EntityEarthquake (1.7.10): extends AbstractEntityCastEffect (hierarquia fiel). Comportamento na fase 3/4. */
 public class EntityEarthquake extends AbstractEntityCastEffect {
       // fiel: campos originais do terremoto
-   public com.fiskmods.heroes.util.Vectors.Point pos;
    public com.fiskmods.heroes.common.damage.DamageProfile profile;
    public float radius;
    public float knockback;

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Port fiel de InteractionEnergyDischarge (1.7.10): descarga de energia acumulada. */
 public class InteractionEnergyDischarge extends InteractionBase {
