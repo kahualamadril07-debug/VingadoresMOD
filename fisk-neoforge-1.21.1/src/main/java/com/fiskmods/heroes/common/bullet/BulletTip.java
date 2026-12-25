@@ -134,7 +134,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
       ) {
          float hardness = state.getDestroySpeed(world, pos.toMinecraft());
          if (hardness >= 0.0F) {
-            if (state.getBlock() instanceof net.minecraft.world.level.block.PaneBlock) {
+            if (state.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock) {
                hardness /= 4.0F;
             }
 

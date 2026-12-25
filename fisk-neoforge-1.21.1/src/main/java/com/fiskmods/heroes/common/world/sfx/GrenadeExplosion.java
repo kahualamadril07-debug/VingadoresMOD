@@ -38,7 +38,7 @@ public class GrenadeExplosion {
       Level world, Entity exploder, GrenadeExplosion.GrenadeInfo info, double x, double y, double z, float size, DamageProfile profile, boolean affectsUser
    ) {
       GrenadeExplodeEvent event = new GrenadeExplodeEvent(world, exploder, info.grenade, profile, affectsUser, size, x, y, z);
-      if (!event.isCanceled()) {
+      if (!event.wasCanceled()) {
          x = event.x;
          y = event.y;
          z = event.z;

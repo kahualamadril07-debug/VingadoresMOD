@@ -31,13 +31,12 @@ public class GrenadeExplodeEvent extends Event {
       this.z = z;
    }
 
-   @Override
-   public boolean isCanceled() {
-      return this.canceled;
-   }
-
-   @Override
+   // fiel: cancelamento (1.7.10 Forge bus cancelável — flag própria no NeoForge)
    public void setCanceled(boolean canceled) {
       this.canceled = canceled;
+   }
+
+   public boolean wasCanceled() {
+      return this.canceled;
    }
 }
