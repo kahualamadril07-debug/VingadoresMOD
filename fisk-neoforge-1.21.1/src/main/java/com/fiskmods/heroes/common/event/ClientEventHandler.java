@@ -109,7 +109,7 @@ public enum ClientEventHandler {
 
                ItemStack stack = this.mc.player.getMainHandItem();
                IScopeWeapon scope;
-               if (this.mc.options.keySneak.isDown() == false && stack != null && (scope = IScopeWeapon.get(stack)) != null && scope.canUseScope(stack)) {
+               if (!this.mc.options.keyShift.isDown() && stack != null && (scope = IScopeWeapon.get(stack)) != null && scope.canUseScope(stack)) {
                   this.mc.options.sensitivity().set((double)(this.prevMouseSensitivity * (1.0F - scope.getScopeZoom(stack) * 0.7F * f)));
                   flag = false;
                }

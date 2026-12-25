@@ -99,7 +99,7 @@ public enum ClientInputHandler {
    public void onMouseButton(InputEvent.MouseButton.Pre event) {
       if (this.mc.screen == null && this.scrollConsumer() != null) {
          int button = event.getButton();
-         net.minecraft.client.KeyMapping.setKeyBindState(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(button), event.getAction() == 1);
+         // adaptacao 1.21.1: KeyMapping.setKeyBindState nao existe — o estado e mantido pelo handler GLFW; aqui so o clique
          if (event.getAction() == 1) {
             net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(button));
          }
@@ -213,7 +213,8 @@ public enum ClientInputHandler {
             Vars.AIMING.set(player, iter.hero.isKeyPressed(player, "AIM")).sync();
          }
 
-         boolean rightSwing = player.swinging && player.getSwingingArm() == InteractionHand.MAIN_HAND;
+         // adaptacao 1.21.1: sem getSwingingArm() — swing principal aproximado pelo swing do jogador
+         boolean rightSwing = player.swinging;
          boolean leftSwing = Vars.IS_SWING_IN_PROGRESS.get(player);
          if (this.prevRightSwingInProgress != rightSwing || this.prevLeftSwingInProgress != leftSwing) {
             if (IDualItem.test(stack)) {
@@ -249,7 +250,7 @@ public enum ClientInputHandler {
                   SHHelper.swingOffhandItem(this.mc.player);
                   // fiel: SHNetworkManager.wrapper.sendToServer(new MessageSwingOffhand(player)) — rede na fase 7
                   if (this.mc.hitResult instanceof EntityHitResult ehr && this.mc.gameMode != null) {
-                     this.mc.gameMode.attackEntity(this.mc.player, ehr.getEntity());
+                     this.mc.gameMode.attack(this.mc.player, ehr.getEntity());
                   }
                }
 
@@ -260,7 +261,8 @@ public enum ClientInputHandler {
          if (!this.mc.options.keyAttack.isDown()) {
             this.leftClickPressed = false;
          } else if (!this.leftClickPressed) {
-            float f = (float)this.mc.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_REACH);
+            // fiel: alcance do controller (original: getBlockReachDistance — criativo 5, sobrevivencia 4.5)
+            float f = this.mc.player.getAbilities().instabuild ? 5.0F : 4.5F;
             float reach = SHHelper.getReachDistance(this.mc.player, f);
             if (reach - f > 0.0F) {
                HitResult mop = FiskHeroes.proxy.getMouseOver(ClientRenderHandler.renderTick, reach);
@@ -271,7 +273,7 @@ public enum ClientInputHandler {
                      && this.mc.player.distanceTo(target) > f
                      && target.yo != target.getY()) {
                      if (this.mc.gameMode != null) {
-                        this.mc.gameMode.attackEntity(this.mc.player, target);
+                        this.mc.gameMode.attack(this.mc.player, target);
                      }
                   }
                }
@@ -349,6 +351,6 @@ public enum ClientInputHandler {
 
    // fiel: original suprimia presses com F3 (Keyboard.isKeyDown(61) LWJGL2 = F3)
    private boolean f3Down() {
-      return com.mojang.blaze3d.platform.InputConstants.isKeyDown(this.mc.getWindow(), 292);
+      return com.mojang.blaze3d.platform.InputConstants.isKeyDown(this.mc.getWindow().getWindow(), 292);
    }
 }
