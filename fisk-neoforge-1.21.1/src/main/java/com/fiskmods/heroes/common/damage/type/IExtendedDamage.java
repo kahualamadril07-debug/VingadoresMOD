@@ -82,47 +82,47 @@ public interface IExtendedDamage<T extends DamageSource & IExtendedDamage<T>> {
       return this.getExtendedDamage().isMelee();
    }
 
-   default DamageSource setDamageBypassesArmor() {
+   default T setDamageBypassesArmor() {
       this.getExtendedDamage().setDamageBypassesArmor();
-      return (DamageSource)this;
+      return (T)this;
    }
 
-   default DamageSource setDamageIsAbsolute() {
+   default T setDamageIsAbsolute() {
       this.getExtendedDamage().setDamageIsAbsolute();
-      return (DamageSource)this;
+      return (T)this;
    }
 
-   default DamageSource setDamageBypassesInvulnerability() {
+   default T setDamageBypassesInvulnerability() {
       this.getExtendedDamage().setDamageBypassesInvulnerability();
-      return (DamageSource)this;
+      return (T)this;
    }
 
-   default DamageSource setDamageAllowedInCreativeMode() {
+   default T setDamageAllowedInCreativeMode() {
       this.getExtendedDamage().setDamageAllowedInCreativeMode();
-      return (DamageSource)this;
+      return (T)this;
    }
 
-   default DamageSource setExplosion() {
+   default T setExplosion() {
       this.getExtendedDamage().put(DamageType.EXPLOSION, 1.0F);
-      return (DamageSource)this;
+      return (T)this;
    }
 
    default boolean isExplosion() {
       return this.getExtendedDamage().get(DamageType.EXPLOSION) >= 0.5F;
    }
 
-   default DamageSource setFireDamage() {
+   default T setFireDamage() {
       this.getExtendedDamage().put(DamageType.FIRE, 1.0F);
-      return (DamageSource)this;
+      return (T)this;
    }
 
    default boolean isFireDamage() {
       return this.getExtendedDamage().get(DamageType.FIRE) >= 0.5F;
    }
 
-   default DamageSource setMagicDamage() {
+   default T setMagicDamage() {
       this.getExtendedDamage().put(DamageType.MAGIC, 1.0F);
-      return (DamageSource)this;
+      return (T)this;
    }
 
    default boolean isMagicDamage() {

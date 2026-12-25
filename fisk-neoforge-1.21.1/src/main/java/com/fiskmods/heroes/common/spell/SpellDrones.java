@@ -55,7 +55,7 @@ public class SpellDrones extends SpellTargeted {
             f > 0.5F
                && (
                   !entity.level().getBlockState(new BlockPos(Mth.floor(entity.getX()), Mth.floor(entity.getY()), Mth.floor(entity.getZ()))).isAir()
-                     || !entity.canSee(target)
+                     || !entity.hasLineOfSight(target)
                )
          );
 

@@ -32,22 +32,22 @@ import net.minecraft.world.entity.Entity;
  * os tipos estendidos do mod continuam registrados em ExtendedDamage exatamente como no original.
  */
 public enum ModDamageSources implements Function<Entity, EntityDamageSourceSH> {
-   BURN("burn", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.FIRE, 1.0F).setDamageIsAbsolute()),
-   COLLISION("flyIntoPlayer", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect()),
-   ENERGY("energy", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
-   PLASMA("plasma", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
-   FREEZE("freeze.player", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.COLD, 1.0F).setDamageBypassesInvulnerability().setDamageIsAbsolute()),
-   LIGHTNING("lightning", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.ELECTRICITY, 1.0F).setDamageIsAbsolute()),
-   REPULSOR("repulsor", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
-   ENERGY_BLAST("energyBlast", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
-   SOUND("sound", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.SOUND, 1.0F).setDamageIsAbsolute().setDamageBypassesInvulnerability()),
-   SPIKE("spike", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).put(DamageType.CACTUS, 1.0F)),
-   THORNS("thorns", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.CACTUS, 1.0F, DamageType.THORNS, 1.0F)),
-   EARTH_CRACK("earthCrack", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.MAGIC, 1.0F)),
-   ELDRITCH_WHIP("magic", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.MAGIC, 1.0F, DamageType.FIRE, 1.0F)),
-   MAGIC("magic", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.MAGIC, 1.0F)),
-   TREMOR("tremor", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.EXPLOSION, 1.0F)),
-   EXPLOSION("explosion", t -> ((IExtendedDamage<EntityDamageSourceSH>)t).setIndirect().put(DamageType.EXPLOSION, 1.0F));
+   BURN("burn", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.FIRE, 1.0F).setDamageIsAbsolute()),
+   COLLISION("flyIntoPlayer", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect()),
+   ENERGY("energy", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
+   PLASMA("plasma", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
+   FREEZE("freeze.player", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.COLD, 1.0F).setDamageBypassesInvulnerability().setDamageIsAbsolute()),
+   LIGHTNING("lightning", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.ELECTRICITY, 1.0F).setDamageIsAbsolute()),
+   REPULSOR("repulsor", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
+   ENERGY_BLAST("energyBlast", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute()),
+   SOUND("sound", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.SOUND, 1.0F).setDamageIsAbsolute().setDamageBypassesInvulnerability()),
+   SPIKE("spike", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).put(DamageType.CACTUS, 1.0F)),
+   THORNS("thorns", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.CACTUS, 1.0F, DamageType.THORNS, 1.0F)),
+   EARTH_CRACK("earthCrack", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.MAGIC, 1.0F)),
+   ELDRITCH_WHIP("magic", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.MAGIC, 1.0F, DamageType.FIRE, 1.0F)),
+   MAGIC("magic", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.MAGIC, 1.0F)),
+   TREMOR("tremor", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.EXPLOSION, 1.0F)),
+   EXPLOSION("explosion", t -> ((IExtendedDamage<EntityDamageSourceSH>)(Object)t).setIndirect().put(DamageType.EXPLOSION, 1.0F));
 
    public static final DamageSource SUFFOCATE = new DamageSourceSH("suffocate").setDamageBypassesArmor();
    public static final DamageSource FLY_INTO_WALL = new DamageSourceSH("flyInto");
