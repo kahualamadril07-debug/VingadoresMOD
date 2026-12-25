@@ -3,84 +3,6 @@ Daemon will be stopped at the end of the build
 > Task :clean
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
-   public ChunkPosition mapCoords = new ChunkPosition();
-          ^
-  symbol:   class ChunkPosition
-  location: class FTMapData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/Gamemode.java:81: error: cannot find symbol
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                      ^
-  symbol:   class ChunkPosition
-  location: class Gamemode
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:14: error: cannot find symbol
-   public final ChunkPosition spawnpoint;
-                ^
-  symbol:   class ChunkPosition
-  location: class SpawnLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:17: error: cannot find symbol
-   public SpawnLocation(FTMap map, SpawnTeam team, ChunkPosition spawnpoint, int direction) {
-                                                   ^
-  symbol:   class ChunkPosition
-  location: class SpawnLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:98: error: cannot find symbol
-   public SchematicAgent agent(Level world, ChunkPosition coords) {
-                                            ^
-  symbol:   class ChunkPosition
-  location: class Schematic
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:38: error: cannot find symbol
-   public final ChunkPosition coords;
-                ^
-  symbol:   class ChunkPosition
-  location: class ControlPoint
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:50: error: cannot find symbol
-   public ControlPoint(ChunkPosition coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
-                       ^
-  symbol:   class ChunkPosition
-  location: class ControlPoint
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:41: error: cannot find symbol
-   public ControlPoint makeControlPoint(ChunkPosition coords, Schematic s, int index) {
-                                        ^
-  symbol:   class ChunkPosition
-  location: class ObjectiveLocation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:10: error: cannot find symbol
-public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISerializableObject<DimensionalCoords> {
-                                       ^
-  symbol: class ChunkPosition
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:21: error: cannot find symbol
-   public DimensionalCoords(ChunkPosition coords, int dim) {
-                            ^
-  symbol:   class ChunkPosition
-  location: class DimensionalCoords
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:38: error: cannot find symbol
-import net.minecraft.Util.OperatingSystem;
-                         ^
-  symbol:   class OperatingSystem
-  location: class Util
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructurePoint.java:5: error: cannot find symbol
-public class StructurePoint extends ChunkPosition {
-                                    ^
-  symbol: class ChunkPosition
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/ModBiomes.java:4: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.BiomeGenBase.Height;
-                                                     ^
-  symbol:   class Height
-  location: class BiomeGenBase
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:18: error: cannot find symbol
-   public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
-                                                           ^
-  symbol:   class ChunkCoordIntPair
-  location: class StructureLocator
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:148: error: cannot find symbol
-   public Map<StructureType, List<ChunkCoordIntPair>> getStructures(Level world) {
-                                  ^
-  symbol:   class ChunkCoordIntPair
-  location: class StructureLocator
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:152: error: cannot find symbol
-   public List<ChunkCoordIntPair> getStructures(Level world, StructureType type) {
-               ^
-  symbol:   class ChunkCoordIntPair
-  location: class StructureLocator
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
 public class WorldProviderQR extends WorldProvider {
                                      ^
@@ -253,21 +175,6 @@ public class RenderIronMan extends RenderBiped {
                                                                                            ^
   symbol:   class AttenuationType
   location: class SoundSH
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:112: error: cannot find symbol
-   public static void setPlayerPos(Player player, ChunkPosition coords) {
-                                                  ^
-  symbol:   class ChunkPosition
-  location: class FTHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/GamemodeController.java:18: error: cannot find symbol
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                      ^
-  symbol:   class ChunkPosition
-  location: class GamemodeController
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/GamemodeKingOfTheHill.java:77: error: cannot find symbol
-   public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                      ^
-  symbol:   class ChunkPosition
-  location: class GamemodeKingOfTheHill
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FiskTag.java:16: error: cannot find symbol
 @Mod(modid = "fisktag", name = "FiskTag", version = "3.0", dependencies = "required-after:fiskheroes;required-after:Forge@[10.13.4.1558,)")
                                                            ^
@@ -1884,11 +1791,6 @@ public class RenderIronMan extends RenderBiped {
                                                          ^
   symbol:   method getDirection(int)
   location: class HorizontalDirectionalBlock
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:123: error: cannot find symbol
-                     this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkPosition(x, y, z), dir));
-                                                                                ^
-  symbol:   class ChunkPosition
-  location: class FTMap
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:193: error: cannot find symbol
       return AABB.getBoundingBox(
                  ^
@@ -1902,11 +1804,12 @@ public class RenderIronMan extends RenderBiped {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:39: error: FTMapData is not abstract and does not override abstract method writeToNBT(CompoundTag) in WorldSavedData
 public class FTMapData extends WorldSavedData {
        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
    public ChunkPosition mapCoords = new ChunkPosition();
-                                        ^
-  symbol:   class ChunkPosition
-  location: class FTMapData
+                                    ^
+  required: int,int,int
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:54: error: cannot find symbol
       MapStorage storage = world.mapStorage;
       ^
@@ -1917,11 +1820,21 @@ public class FTMapData extends WorldSavedData {
                                 ^
   symbol:   variable mapStorage
   location: variable world of type Level
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:97: error: cannot find symbol
-         this.mapCoords = new ChunkPosition(tag.getInt("x"), tag.getInt("y"), tag.getInt("z"));
-                              ^
-  symbol:   class ChunkPosition
-  location: class FTMapData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:136: error: cannot find symbol
+         tag.putInt("x", this.mapCoords.getX());
+                                       ^
+  symbol:   method getX()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:137: error: cannot find symbol
+         tag.putInt("y", this.mapCoords.getY());
+                                       ^
+  symbol:   method getY()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:138: error: cannot find symbol
+         tag.putInt("z", this.mapCoords.getZ());
+                                       ^
+  symbol:   method getZ()
+  location: variable mapCoords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:154: error: cannot find symbol
       this.prevGameRules.put(rule, gr.getGameRuleBooleanValue(rule));
                                      ^
@@ -2010,6 +1923,26 @@ public class FTMapData extends WorldSavedData {
            ^
   symbol:   method setWorldTime(int)
   location: variable world of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:221: error: cannot find symbol
+               int minX = data.mapCoords.getX() - s.width / 2 >> 4;
+                                        ^
+  symbol:   method getX()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:222: error: cannot find symbol
+               int maxX = data.mapCoords.getX() + s.width / 2 >> 4;
+                                        ^
+  symbol:   method getX()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:223: error: cannot find symbol
+               int minZ = data.mapCoords.getZ() - s.length / 2 >> 4;
+                                        ^
+  symbol:   method getZ()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:224: error: cannot find symbol
+               int maxZ = data.mapCoords.getZ() + s.length / 2 >> 4;
+                                        ^
+  symbol:   method getZ()
+  location: variable mapCoords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:226: error: cannot find symbol
                   .sendToDimension(new MessageSyncBiomes(minX, minZ, maxX, maxZ, this.map.getBiome().biomeID), world.provider.dimensionId);
                                                                                                                     ^
@@ -2123,11 +2056,21 @@ public class FTMapData extends WorldSavedData {
                                      ^
   symbol:   variable deathsStat
   location: class Stats
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:185: error: cannot find symbol
-         ChunkPosition coords = data.mapCoords;
-         ^
-  symbol:   class ChunkPosition
-  location: class FTPlayerData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+         AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                             ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+         AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                                            ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+         AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                                                           ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:187: error: cannot assign a value to final variable maxY
          aabb.maxY = 256.0;
              ^
@@ -2263,17 +2206,87 @@ public class FTMapData extends WorldSavedData {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:471: error: level has private access in Entity
          if (this.player.level.isClientSide) {
                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:27: error: cannot find symbol
-      this.spawnpoint = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
-                            ^
-  symbol:   class ChunkPosition
-  location: class SpawnLocation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:33: error: cannot find symbol
+      nbt.putInt("x", this.spawnpoint.getX());
+                                     ^
+  symbol:   method getX()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:34: error: cannot find symbol
+      nbt.putInt("y", this.spawnpoint.getY());
+                                     ^
+  symbol:   method getY()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:35: error: cannot find symbol
+      nbt.putInt("z", this.spawnpoint.getZ());
+                                     ^
+  symbol:   method getZ()
+  location: variable spawnpoint of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:45: error: level has private access in Entity
       FTMapData data = FTMapData.get(entity.level);
                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:47: error: cannot find symbol
+      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                             ^
+  symbol:   method getX()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:47: error: cannot find symbol
+      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                                                     ^
+  symbol:   method getX()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:48: error: cannot find symbol
+      int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                             ^
+  symbol:   method getY()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:48: error: cannot find symbol
+      int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                                                     ^
+  symbol:   method getY()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:49: error: cannot find symbol
+      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                             ^
+  symbol:   method getZ()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:49: error: cannot find symbol
+      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                                                     ^
+  symbol:   method getZ()
+  location: variable mapCoords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:61: error: level has private access in Entity
       FTMapData data = FTMapData.get(player.level);
                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:63: error: cannot find symbol
+      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                             ^
+  symbol:   method getX()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:63: error: cannot find symbol
+      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                                                     ^
+  symbol:   method getX()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:64: error: cannot find symbol
+      int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                             ^
+  symbol:   method getY()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:64: error: cannot find symbol
+      int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                                                     ^
+  symbol:   method getY()
+  location: variable mapCoords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:65: error: cannot find symbol
+      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                             ^
+  symbol:   method getZ()
+  location: variable spawnpoint of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:65: error: cannot find symbol
+      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                                                     ^
+  symbol:   method getZ()
+  location: variable mapCoords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:66: error: cannot find symbol
       player.playerNetServerHandler.setPlayerLocation(x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
             ^
@@ -2420,6 +2433,21 @@ public class FTMapData extends WorldSavedData {
                                                  ^
   symbol:   variable air
   location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+      return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                     ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+      return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                                    ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+      return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                                                   ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTScoreboard.java:131: error: cannot find symbol
          buf.writeByte(this.level());
                            ^
@@ -2428,16 +2456,76 @@ public class FTMapData extends WorldSavedData {
          return this.level();
                     ^
   symbol: method level()
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:59: error: cannot find symbol
-      this.coords = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
-                        ^
-  symbol:   class ChunkPosition
-  location: class ControlPoint
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:72: error: cannot find symbol
-         new ChunkPosition(buf.readInt(), buf.readInt(), buf.readInt()),
-             ^
-  symbol:   class ChunkPosition
-  location: class ControlPoint
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:81: error: cannot find symbol
+      nbt.putInt("x", this.coords.getX());
+                                 ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:82: error: cannot find symbol
+      nbt.putInt("y", this.coords.getY());
+                                 ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:83: error: cannot find symbol
+      nbt.putInt("z", this.coords.getZ());
+                                 ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:91: error: cannot find symbol
+      buf.writeInt(this.coords.getX());
+                              ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:92: error: cannot find symbol
+      buf.writeInt(this.coords.getY());
+                              ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:93: error: cannot find symbol
+      buf.writeInt(this.coords.getZ());
+                              ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:140: error: cannot find symbol
+                  this.coords.getX() + 0.5,
+                             ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:142: error: cannot find symbol
+                  this.coords.getZ() + 0.5,
+                             ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:143: error: cannot find symbol
+                  this.coords.getX() + 0.5,
+                             ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:144: error: cannot find symbol
+                  this.coords.getY() + this.info.getHeight(),
+                             ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:145: error: cannot find symbol
+                  this.coords.getZ() + 0.5
+                             ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:141: error: cannot find symbol
+                  this.coords.getY(),
+                             ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:206: error: cannot find symbol
+                  double dist = player.distanceToSqr(this.coords.getX() + 0.5, player.getY(), this.coords.getZ() + 0.5);
+                                                                ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:206: error: cannot find symbol
+                  double dist = player.distanceToSqr(this.coords.getX() + 0.5, player.getY(), this.coords.getZ() + 0.5);
+                                                                                                         ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:207: error: cannot find symbol
                   double d = this.info.getRange() + player.width / 2.0F;
                                                           ^
@@ -2451,6 +2539,21 @@ public class FTMapData extends WorldSavedData {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:252: error: level has private access in Entity
       this.makeDispatchData(entity.level, trigger).ifPresent(t -> t.dispatch(entity));
                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+         .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                      ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+         .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                                                ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+         .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                                                                          ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ShieldBarrier.java:64: error: cannot find symbol
       this.pos = Vec3.create(nbt.getFloat("x"), nbt.getFloat("y"), nbt.getFloat("z"));
                      ^
@@ -2671,11 +2774,36 @@ public class FTMapData extends WorldSavedData {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/ProjectileTarget.java:22: error: incompatible types: Direction cannot be converted to int
       this(mop.hitVec, BlockPos.from(mop), mop.sideHit);
                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:42: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:42: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
       coords = new ChunkPosition(coords);
-                   ^
-  symbol:   class ChunkPosition
-  location: class ObjectiveLocation
+               ^
+  required: int,int,int
+  found:    ChunkPosition
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:43: error: cannot assign a value to final variable posX
+      coords.posX = coords.getX() + (this.x - s.width / 2);
+            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:43: error: cannot find symbol
+      coords.posX = coords.getX() + (this.x - s.width / 2);
+                          ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:44: error: cannot assign a value to final variable posY
+      coords.posY = coords.getY() + this.y;
+            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:44: error: cannot find symbol
+      coords.posY = coords.getY() + this.y;
+                          ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:45: error: cannot assign a value to final variable posZ
+      coords.posZ = coords.getZ() + (this.z - s.length / 2);
+            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:45: error: cannot find symbol
+      coords.posZ = coords.getZ() + (this.z - s.length / 2);
+                          ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:63: error: cannot find symbol
          return Language.translateToLocal("gui.ingame.controlPoint." + this.key);
                 ^
@@ -2696,6 +2824,21 @@ public class FTMapData extends WorldSavedData {
                                                                                                                 ^
   symbol:   variable provider
   location: variable world of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:113: error: cannot find symbol
+            this.point.coords.getX() + 0.5,
+                             ^
+  symbol:   method getX()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:114: error: cannot find symbol
+            this.point.coords.getY() + 0.5,
+                             ^
+  symbol:   method getY()
+  location: variable coords of type ChunkPosition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:115: error: cannot find symbol
+            this.point.coords.getZ() + 0.5,
+                             ^
+  symbol:   method getZ()
+  location: variable coords of type ChunkPosition
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreFormat.java:26: error: cannot find symbol
          Minecraft.getInstance().font.drawStringWithShadow(ChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
                                      ^
@@ -3831,31 +3974,25 @@ public class FTMapData extends WorldSavedData {
                    ^
   symbol:   variable dimension
   location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:245: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:245: error: cannot assign a value to final variable posX
                coords.posX = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
                      ^
-  symbol:   variable posX
-  location: variable coords of type DimensionalCoords
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:245: error: cannot find symbol
                coords.posX = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
                                                                ^
   symbol:   method getRNG()
   location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:246: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:246: error: cannot assign a value to final variable posY
                coords.posY = Mth.getRandomIntegerInRange(player.getRNG(), 16, 240);
                      ^
-  symbol:   variable posY
-  location: variable coords of type DimensionalCoords
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:246: error: cannot find symbol
                coords.posY = Mth.getRandomIntegerInRange(player.getRNG(), 16, 240);
                                                                ^
   symbol:   method getRNG()
   location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:247: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:247: error: cannot assign a value to final variable posZ
                coords.posZ = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
                      ^
-  symbol:   variable posZ
-  location: variable coords of type DimensionalCoords
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:247: error: cannot find symbol
                coords.posZ = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
                                                                ^
@@ -4873,6 +5010,24 @@ public class FTMapData extends WorldSavedData {
                         ^
   symbol:   method getZ()
   location: variable coords of type DimensionalCoords
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:13: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+   public DimensionalCoords() {
+                              ^
+  required: int,int,int
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:22: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+      super(coords);
+      ^
+  required: int,int,int
+  found:    ChunkPosition
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:34: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+   public DimensionalCoords(BlockEntity tile) {
+                                              ^
+  required: int,int,int
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:43: error: cannot find symbol
       return this.getX() == 0 && this.getY() == 0 && this.getZ() == 0 && this.dimension == 0;
                  ^
@@ -4885,18 +5040,15 @@ public class FTMapData extends WorldSavedData {
       return this.getX() == 0 && this.getY() == 0 && this.getZ() == 0 && this.dimension == 0;
                                                          ^
   symbol: method getZ()
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:47: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:47: error: cannot assign a value to final variable posX
       this.posX = x;
           ^
-  symbol: variable posX
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:48: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:48: error: cannot assign a value to final variable posY
       this.posY = y;
           ^
-  symbol: variable posY
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:49: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:49: error: cannot assign a value to final variable posZ
       this.posZ = z;
           ^
-  symbol: variable posZ
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:55: error: cannot find symbol
       return tile.getWorld() != null
                  ^
@@ -13304,150 +13456,6 @@ public class EntityAIFollowOwner2 extends Goal {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: yRot has private access in Entity
                      this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: xRot has private access in Entity
-                     this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
-                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:86: error: cannot find symbol
-                     this.petPathfinder.clearPathEntity();
-                                       ^
-  symbol:   method clearPathEntity()
-  location: variable petPathfinder of type PathNavigation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:41: error: constructor Monster in class Monster cannot be applied to given types;
-      super(world);
-      ^
-  required: EntityType<? extends Monster>,Level
-  found:    Level
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:42: error: cannot find symbol
-      this.renderDistanceWeight = 2.0;
-          ^
-  symbol: variable renderDistanceWeight
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:44: error: cannot find symbol
-      this.getNavigation().setAvoidsWater(true);
-                          ^
-  symbol:   method setAvoidsWater(boolean)
-  location: class PathNavigation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:45: error: cannot find symbol
-      this.getNavigation().setAvoidSun(true);
-                          ^
-  symbol:   method setAvoidSun(boolean)
-  location: class PathNavigation
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:49: error: cannot find symbol
-      super.applyEntityAttributes();
-           ^
-  symbol: method applyEntityAttributes()
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:57: error: cannot find symbol
-      this.entityData.addObject(12, (byte)0);
-                     ^
-  symbol:   method addObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:58: error: cannot find symbol
-      this.entityData.addObject(13, (byte)1);
-                     ^
-  symbol:   method addObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:62: error: cannot find symbol
-      this.entityData.updateObject(13, (byte)size);
-                     ^
-  symbol:   method updateObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:63: error: no suitable method found for refreshDimensions(float,float)
-      this.refreshDimensions(0.7F * size, 0.3F * size);
-          ^
-    method Entity.refreshDimensions() is not applicable
-      (actual and formal argument lists differ in length)
-    method EntityCreetle.refreshDimensions(int) is not applicable
-      (actual and formal argument lists differ in length)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:68: error: cannot find symbol
-      this.experienceValue = 10 * size;
-          ^
-  symbol: variable experienceValue
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:76: error: cannot find symbol
-      return this.entityData.getWatchableObjectByte(13);
-                            ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:80: error: cannot find symbol
-      return (this.entityData.getWatchableObjectByte(12) & 1) == 1;
-                             ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:84: error: cannot find symbol
-      byte b = this.entityData.getWatchableObjectByte(12);
-                              ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:85: error: cannot find symbol
-      this.entityData.updateObject(12, (byte)(flying ? b | 1 : b & -2));
-                     ^
-  symbol:   method updateObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:89: error: cannot find symbol
-      return (this.entityData.getWatchableObjectByte(12) & 2) == 2;
-                             ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:93: error: cannot find symbol
-      byte b = this.entityData.getWatchableObjectByte(12);
-                              ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:94: error: cannot find symbol
-      this.entityData.updateObject(12, (byte)(angry ? b | 2 : b & -3));
-                     ^
-  symbol:   method updateObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:98: error: cannot find symbol
-      return (this.entityData.getWatchableObjectByte(12) & 4) >> 2;
-                             ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:102: error: cannot find symbol
-      byte b = this.entityData.getWatchableObjectByte(12);
-                              ^
-  symbol:   method getWatchableObjectByte(int)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:103: error: cannot find symbol
-      this.entityData.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
-                     ^
-  symbol:   method updateObject(int,byte)
-  location: variable entityData of type SynchedEntityData
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: level has private access in Entity
-      return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: cannot find symbol
-      return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
-                       ^
-  symbol:   method getClosestVulnerablePlayerToEntity(EntityCreetle,int)
-  location: variable level of type Level
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:115: error: level has private access in Entity
-      return this.level.isDay() && !this.flying() && !this.isAngry();
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:120: error: cannot find symbol
-      if (this.isNoDespawnRequired()) {
-              ^
-  symbol: method isNoDespawnRequired()
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:121: error: cannot find symbol
-         this.entityAge = 0;
-             ^
-  symbol: variable entityAge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:122: error: cannot find symbol
-      } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
-                      ^
-  symbol: variable entityAge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:122: error: incompatible types: boolean cannot be converted to Result
-      } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
-                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:123: error: level has private access in Entity
-         Player player = this.level.getNearestPlayer(this, -1.0);
-                             ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:136: error: cannot find symbol
-            if (this.entityAge > 600 && this.random.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
-                    ^
-  symbol: variable entityAge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:137: error: level has private access in Entity
-               this.level
-                   ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/SHAchievements.java:16: warning: non-varargs call of varargs method with inexact argument type for last parameter;
    public static final AchievementPage PAGE = new AchievementPage("Fisk's Superheroes", new Achievement[0]);
                                                                                         ^
@@ -13636,7 +13644,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798174346957.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798175594011.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -13976,84 +13984,7 @@ Execution failed for task ':compileJava'.
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,Predicate) is not applicable
         (argument mismatch; int cannot be converted to boolean)
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,boolean) is not applicable
-        (argument mismatch; int cannot be converted to boolean)
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:63: error: no suitable method found for refreshDimensions(float,float)
-        this.refreshDimensions(0.7F * size, 0.3F * size);
-            ^
-      method Entity.refreshDimensions() is not applicable
-        (actual and formal argument lists differ in length)
-      method EntityCreetle.refreshDimensions(int) is not applicable
-        (actual and formal argument lists differ in length)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
-     public ChunkPosition mapCoords = new ChunkPosition();
-            ^
-    symbol:   class ChunkPosition
-    location: class FTMapData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/Gamemode.java:81: error: cannot find symbol
-     public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                        ^
-    symbol:   class ChunkPosition
-    location: class Gamemode
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:14: error: cannot find symbol
-     public final ChunkPosition spawnpoint;
-                  ^
-    symbol:   class ChunkPosition
-    location: class SpawnLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:17: error: cannot find symbol
-     public SpawnLocation(FTMap map, SpawnTeam team, ChunkPosition spawnpoint, int direction) {
-                                                     ^
-    symbol:   class ChunkPosition
-    location: class SpawnLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:98: error: cannot find symbol
-     public SchematicAgent agent(Level world, ChunkPosition coords) {
-                                              ^
-    symbol:   class ChunkPosition
-    location: class Schematic
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:38: error: cannot find symbol
-     public final ChunkPosition coords;
-                  ^
-    symbol:   class ChunkPosition
-    location: class ControlPoint
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:50: error: cannot find symbol
-     public ControlPoint(ChunkPosition coords, ObjectiveLocation.ObjectiveType type, ControlPointInfo info, int index) {
-                         ^
-    symbol:   class ChunkPosition
-    location: class ControlPoint
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:41: error: cannot find symbol
-     public ControlPoint makeControlPoint(ChunkPosition coords, Schematic s, int index) {
-                                          ^
-    symbol:   class ChunkPosition
-    location: class ObjectiveLocation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:21: error: cannot find symbol
-     public DimensionalCoords(ChunkPosition coords, int dim) {
-                              ^
-    symbol:   class ChunkPosition
-    location: class DimensionalCoords
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:38: error: cannot find symbol
-  import net.minecraft.Util.OperatingSystem;
-                           ^
-    symbol:   class OperatingSystem
-    location: class Util
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/ModBiomes.java:4: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.BiomeGenBase.Height;
-                                                       ^
-    symbol:   class Height
-    location: class BiomeGenBase
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:18: error: cannot find symbol
-     public final WeakHashMap<Level, Map<StructureType, List<ChunkCoordIntPair>>> cachedStructurePos = new WeakHashMap<>();
-                                                             ^
-    symbol:   class ChunkCoordIntPair
-    location: class StructureLocator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:148: error: cannot find symbol
-     public Map<StructureType, List<ChunkCoordIntPair>> getStructures(Level world) {
-                                    ^
-    symbol:   class ChunkCoordIntPair
-    location: class StructureLocator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureLocator.java:152: error: cannot find symbol
-     public List<ChunkCoordIntPair> getStructures(Level world, StructureType type) {
-                 ^
-    symbol:   class ChunkCoordIntPair
-    location: class StructureLocator
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
+        (argument mismatch; int cannot be converted to boolean)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
      public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
                                              ^
     symbol:   class IMovementInput
@@ -14108,21 +14039,6 @@ Execution failed for task ':compileJava'.
                                                                                              ^
     symbol:   class AttenuationType
     location: class SoundSH
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:112: error: cannot find symbol
-     public static void setPlayerPos(Player player, ChunkPosition coords) {
-                                                    ^
-    symbol:   class ChunkPosition
-    location: class FTHelper
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/GamemodeController.java:18: error: cannot find symbol
-     public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                        ^
-    symbol:   class ChunkPosition
-    location: class GamemodeController
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/mode/GamemodeKingOfTheHill.java:77: error: cannot find symbol
-     public void onStartMatch(ServerFiskTagMatch match, ChunkPosition coords, FTMap map) {
-                                                        ^
-    symbol:   class ChunkPosition
-    location: class GamemodeKingOfTheHill
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:63: error: cannot find symbol
               AngelicaCompat.scheduleTerrainUpdate(MC.renderGlobal);
                                                      ^
@@ -14333,16 +14249,6 @@ Execution failed for task ':compileJava'.
                                               ^
     symbol:   variable ocean
     location: class BiomeGenBase
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:123: error: cannot find symbol
-                       this.getSpawns(team).add(new SpawnLocation(this, team, new ChunkPosition(x, y, z), dir));
-                                                                                  ^
-    symbol:   class ChunkPosition
-    location: class FTMap
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: cannot find symbol
-     public ChunkPosition mapCoords = new ChunkPosition();
-                                          ^
-    symbol:   class ChunkPosition
-    location: class FTMapData
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:54: error: cannot find symbol
         MapStorage storage = world.mapStorage;
         ^
@@ -14353,11 +14259,6 @@ Execution failed for task ':compileJava'.
                                   ^
     symbol:   variable mapStorage
     location: variable world of type Level
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:97: error: cannot find symbol
-           this.mapCoords = new ChunkPosition(tag.getInt("x"), tag.getInt("y"), tag.getInt("z"));
-                                ^
-    symbol:   class ChunkPosition
-    location: class FTMapData
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:169: error: cannot find symbol
         return this.enabled && this.world != null && this.world.provider.dimensionId == 0;
                                                                ^
@@ -14443,11 +14344,6 @@ Execution failed for task ':compileJava'.
                                        ^
     symbol:   variable deathsStat
     location: class Stats
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:185: error: cannot find symbol
-           ChunkPosition coords = data.mapCoords;
-           ^
-    symbol:   class ChunkPosition
-    location: class FTPlayerData
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:300: error: cannot find symbol
            if (this.player.getAbilities.invulnerable) {
                           ^
@@ -14498,11 +14394,6 @@ Execution failed for task ':compileJava'.
                                                                                                                   ^
     symbol:   variable dimension
     location: variable player of type Player
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:27: error: cannot find symbol
-        this.spawnpoint = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
-                              ^
-    symbol:   class ChunkPosition
-    location: class SpawnLocation
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:66: error: cannot find symbol
         player.playerNetServerHandler.setPlayerLocation(x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
               ^
@@ -14578,16 +14469,6 @@ Execution failed for task ':compileJava'.
                                                    ^
     symbol:   variable air
     location: class Blocks
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:59: error: cannot find symbol
-        this.coords = new ChunkPosition(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
-                          ^
-    symbol:   class ChunkPosition
-    location: class ControlPoint
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:72: error: cannot find symbol
-           new ChunkPosition(buf.readInt(), buf.readInt(), buf.readInt()),
-               ^
-    symbol:   class ChunkPosition
-    location: class ControlPoint
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:207: error: cannot find symbol
                     double d = this.info.getRange() + player.width / 2.0F;
                                                             ^
@@ -14608,11 +14489,6 @@ Execution failed for task ':compileJava'.
                                                                                                                              ^
     symbol:   variable dimension
     location: variable attacker of type Entity
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:42: error: cannot find symbol
-        coords = new ChunkPosition(coords);
-                     ^
-    symbol:   class ChunkPosition
-    location: class ObjectiveLocation
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:63: error: cannot find symbol
            return Language.translateToLocal("gui.ingame.controlPoint." + this.key);
                   ^
@@ -15033,21 +14909,6 @@ Execution failed for task ':compileJava'.
                      ^
     symbol:   variable dimension
     location: variable player of type Player
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:245: error: cannot find symbol
-                 coords.posX = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
-                       ^
-    symbol:   variable posX
-    location: variable coords of type DimensionalCoords
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:246: error: cannot find symbol
-                 coords.posY = Mth.getRandomIntegerInRange(player.getRNG(), 16, 240);
-                       ^
-    symbol:   variable posY
-    location: variable coords of type DimensionalCoords
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:247: error: cannot find symbol
-                 coords.posZ = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
-                       ^
-    symbol:   variable posZ
-    location: variable coords of type DimensionalCoords
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:258: error: cannot find symbol
                     playerMP, ModDimensions.QUANTUM_REALM_ID, new TeleporterQR(playerMP.mcServer.worldServerForDimension(ModDimensions.QUANTUM_REALM_ID))
                                                                                        ^
@@ -18586,22 +18447,7 @@ Execution failed for task ':compileJava'.
                               ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: yRot has private access in Entity
                        this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
-                                                                                             ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: xRot has private access in Entity
-                       this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
-                                                                                                                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: level has private access in Entity
-        return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
-                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:115: error: level has private access in Entity
-        return this.level.isDay() && !this.flying() && !this.isAngry();
-                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:123: error: level has private access in Entity
-           Player player = this.level.getNearestPlayer(this, -1.0);
-                               ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:137: error: level has private access in Entity
-                 this.level
-                     ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
+                                                                                             ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
      DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),
                      ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:18: error: ArmorAttribute is abstract; cannot be instantiated
@@ -18689,15 +18535,7 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:250: error: getBoundingBox() in EntityIronMan cannot override getBoundingBox() in Entity
      public AABB getBoundingBox() {
                  ^
-    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:10: error: cannot find symbol
-  public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISerializableObject<DimensionalCoords> {
-                                         ^
-    symbol: class ChunkPosition
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructurePoint.java:5: error: cannot find symbol
-  public class StructurePoint extends ChunkPosition {
-                                      ^
-    symbol: class ChunkPosition
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
+    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
   public class WorldProviderQR extends WorldProvider {
                                        ^
     symbol: class WorldProvider
@@ -18773,18 +18611,6 @@ Execution failed for task ':compileJava'.
                  String s = renderer.getItemIcons()[this.armorType];
                                                         ^
     symbol: variable armorType
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:47: error: cannot find symbol
-        this.posX = x;
-            ^
-    symbol: variable posX
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:48: error: cannot find symbol
-        this.posY = y;
-            ^
-    symbol: variable posY
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:49: error: cannot find symbol
-        this.posZ = z;
-            ^
-    symbol: variable posZ
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:43: error: cannot find symbol
         this.textureWidth = 64;
             ^
@@ -19856,27 +19682,7 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIOwnerHurtByTarget2.java:30: error: cannot find symbol
         this.taskOwner.setTarget(this.theOwnerAttacker);
             ^
-    symbol: variable taskOwner
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:42: error: cannot find symbol
-        this.renderDistanceWeight = 2.0;
-            ^
-    symbol: variable renderDistanceWeight
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:68: error: cannot find symbol
-        this.experienceValue = 10 * size;
-            ^
-    symbol: variable experienceValue
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:121: error: cannot find symbol
-           this.entityAge = 0;
-               ^
-    symbol: variable entityAge
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:122: error: cannot find symbol
-        } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
-                        ^
-    symbol: variable entityAge
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:136: error: cannot find symbol
-              if (this.entityAge > 600 && this.random.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
-                      ^
-    symbol: variable entityAge/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationEventHolder.java:45: error: float cannot be dereferenced
+    symbol: variable taskOwner/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationEventHolder.java:45: error: float cannot be dereferenced
         float random = random.nextFloat() * totalWeight;
                              ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:155: error: incompatible types: Object cannot be converted to DestroyBlockProgress
            for (DestroyBlockProgress progress : damagedBlocks.values()) {
@@ -20815,10 +20621,7 @@ Execution failed for task ':compileJava'.
       Component cannot be converted to String
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:361: error: incompatible types: possible lossy conversion from double to float
         double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
-                                     ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:122: error: incompatible types: boolean cannot be converted to Result
-        } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
-                                                                                              ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                                     ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
         this.registryName = this.isDefault() ? hero.getRegistryName() : new ResourceLocation(s + "_" + key);
                                                                         ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:165: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
@@ -22095,15 +21898,7 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:29: error: cannot find symbol
         this.setMutexBits(3);
             ^
-    symbol: method setMutexBits(int)
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:49: error: cannot find symbol
-        super.applyEntityAttributes();
-             ^
-    symbol: method applyEntityAttributes()
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:120: error: cannot find symbol
-        if (this.isNoDespawnRequired()) {
-                ^
-    symbol: method isNoDespawnRequired()/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
+    symbol: method setMutexBits(int)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
   public class SkyRendererMoon extends IRenderHandler {
                                        ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:94: error: unexpected type
         this.getY() -= 0.1;
@@ -22144,7 +21939,13 @@ Execution failed for task ':compileJava'.
                                     ^
     cannot find symbol
       symbol:   method resetDefaults()
-      location: class Object/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/EliminationMap.java:41: error: method readVarInt in class ByteBufUtils cannot be applied to given types;
+      location: class Object/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:45: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+     public ChunkPosition mapCoords = new ChunkPosition();
+                                      ^
+    required: int,int,int
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/EliminationMap.java:41: error: method readVarInt in class ByteBufUtils cannot be applied to given types;
         int l = ByteBufUtils.readVarInt(buf, 2);
                             ^
     required: ByteBuf
@@ -22173,6 +21974,12 @@ Execution failed for task ':compileJava'.
                          ^
     required: BlockPos
     found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:42: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+        coords = new ChunkPosition(coords);
+                 ^
+    required: int,int,int
+    found:    ChunkPosition
     reason: actual and formal argument lists differ in length
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/projectile/TrackingProjectile.java:43: error: method getBrightness in interface BlockAndTintGetter cannot be applied to given types;
         return world.hasChunkAt(x, 0, z) ? world.getBrightness(x, Mth.floor(v.y), z, 0) : 0;
@@ -22271,6 +22078,24 @@ Execution failed for task ':compileJava'.
         return this.entity.isInvulnerableTo() || FTHelper.isFiskTagActive(this.entity.level) && FTHelper.hasDamageCooldown(this.entity);
                           ^
     required: DamageSource
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:13: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+     public DimensionalCoords() {
+                                ^
+    required: int,int,int
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:22: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+        super(coords);
+        ^
+    required: int,int,int
+    found:    ChunkPosition
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:34: error: constructor ChunkPosition in class ChunkPosition cannot be applied to given types;
+     public DimensionalCoords(BlockEntity tile) {
+                                                ^
+    required: int,int,int
     found:    no arguments
     reason: actual and formal argument lists differ in length
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/pack/accessor/JSBlock.java:32: error: method getBlockState in class Level cannot be applied to given types;
@@ -22984,12 +22809,6 @@ Execution failed for task ':compileJava'.
                                         ^
     required: BlockPos
     found:    int,int,int
-    reason: actual and formal argument lists differ in length
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:41: error: constructor Monster in class Monster cannot be applied to given types;
-        super(world);
-        ^
-    required: EntityType<? extends Monster>,Level
-    found:    Level
     reason: actual and formal argument lists differ in length/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:221: error: bad operand types for binary operator '!='
               return (T)nbt.getByte() != 0;
                                       ^
@@ -23609,6 +23428,21 @@ Execution failed for task ':compileJava'.
                                                           ^
     symbol:   method getBiomeGenArray()
     location: class BiomeGenBase
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:136: error: cannot find symbol
+           tag.putInt("x", this.mapCoords.getX());
+                                         ^
+    symbol:   method getX()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:137: error: cannot find symbol
+           tag.putInt("y", this.mapCoords.getY());
+                                         ^
+    symbol:   method getY()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:138: error: cannot find symbol
+           tag.putInt("z", this.mapCoords.getZ());
+                                         ^
+    symbol:   method getZ()
+    location: variable mapCoords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:154: error: cannot find symbol
         this.prevGameRules.put(rule, gr.getGameRuleBooleanValue(rule));
                                        ^
@@ -23649,6 +23483,26 @@ Execution failed for task ':compileJava'.
              ^
     symbol:   method setWorldTime(int)
     location: variable world of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:221: error: cannot find symbol
+                 int minX = data.mapCoords.getX() - s.width / 2 >> 4;
+                                          ^
+    symbol:   method getX()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:222: error: cannot find symbol
+                 int maxX = data.mapCoords.getX() + s.width / 2 >> 4;
+                                          ^
+    symbol:   method getX()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:223: error: cannot find symbol
+                 int minZ = data.mapCoords.getZ() - s.length / 2 >> 4;
+                                          ^
+    symbol:   method getZ()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:224: error: cannot find symbol
+                 int maxZ = data.mapCoords.getZ() + s.length / 2 >> 4;
+                                          ^
+    symbol:   method getZ()
+    location: variable mapCoords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/match/ServerFiskTagMatch.java:275: error: cannot find symbol
         world.setWorldTime(6000L);
              ^
@@ -23679,6 +23533,21 @@ Execution failed for task ':compileJava'.
                       ^
     symbol:   method func_96648_a()
     location: variable score of type Score
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+           AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                               ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+           AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                                              ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:186: error: cannot find symbol
+           AABB aabb = match.getMap().getBounds().offset(coords.getX(), coords.getY(), coords.getZ());
+                                                                                             ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:188: error: cannot find symbol
            if (!aabb.intersectsWith(this.player.getBoundingBox())) {
                     ^
@@ -23719,6 +23588,81 @@ Execution failed for task ':compileJava'.
                                                             ^
     symbol:   method getPlayerByName(String)
     location: variable level of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:33: error: cannot find symbol
+        nbt.putInt("x", this.spawnpoint.getX());
+                                       ^
+    symbol:   method getX()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:34: error: cannot find symbol
+        nbt.putInt("y", this.spawnpoint.getY());
+                                       ^
+    symbol:   method getY()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:35: error: cannot find symbol
+        nbt.putInt("z", this.spawnpoint.getZ());
+                                       ^
+    symbol:   method getZ()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:47: error: cannot find symbol
+        int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                               ^
+    symbol:   method getX()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:47: error: cannot find symbol
+        int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                                                       ^
+    symbol:   method getX()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:48: error: cannot find symbol
+        int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                               ^
+    symbol:   method getY()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:48: error: cannot find symbol
+        int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                                                       ^
+    symbol:   method getY()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:49: error: cannot find symbol
+        int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                               ^
+    symbol:   method getZ()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:49: error: cannot find symbol
+        int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                                                       ^
+    symbol:   method getZ()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:63: error: cannot find symbol
+        int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                               ^
+    symbol:   method getX()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:63: error: cannot find symbol
+        int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
+                                                       ^
+    symbol:   method getX()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:64: error: cannot find symbol
+        int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                               ^
+    symbol:   method getY()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:64: error: cannot find symbol
+        int y = this.spawnpoint.getY() + data.mapCoords.getY();
+                                                       ^
+    symbol:   method getY()
+    location: variable mapCoords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:65: error: cannot find symbol
+        int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                               ^
+    symbol:   method getZ()
+    location: variable spawnpoint of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:65: error: cannot find symbol
+        int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+                                                       ^
+    symbol:   method getZ()
+    location: variable mapCoords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/EliminationMap.java:141: error: cannot find symbol
               this.player = world.getPlayerByName(this.name);
                                  ^
@@ -23744,6 +23688,106 @@ Execution failed for task ':compileJava'.
                          ^
     symbol:   method getBlockMetadata(int,int,int)
     location: variable world of type Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+        return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                       ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+        return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                                      ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/schematic/Schematic.java:99: error: cannot find symbol
+        return this.agent(world, coords.getX(), coords.getY(), coords.getZ());
+                                                                     ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:81: error: cannot find symbol
+        nbt.putInt("x", this.coords.getX());
+                                   ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:82: error: cannot find symbol
+        nbt.putInt("y", this.coords.getY());
+                                   ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:83: error: cannot find symbol
+        nbt.putInt("z", this.coords.getZ());
+                                   ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:91: error: cannot find symbol
+        buf.writeInt(this.coords.getX());
+                                ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:92: error: cannot find symbol
+        buf.writeInt(this.coords.getY());
+                                ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:93: error: cannot find symbol
+        buf.writeInt(this.coords.getZ());
+                                ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:140: error: cannot find symbol
+                    this.coords.getX() + 0.5,
+                               ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:142: error: cannot find symbol
+                    this.coords.getZ() + 0.5,
+                               ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:143: error: cannot find symbol
+                    this.coords.getX() + 0.5,
+                               ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:144: error: cannot find symbol
+                    this.coords.getY() + this.info.getHeight(),
+                               ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:145: error: cannot find symbol
+                    this.coords.getZ() + 0.5
+                               ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:141: error: cannot find symbol
+                    this.coords.getY(),
+                               ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:206: error: cannot find symbol
+                    double dist = player.distanceToSqr(this.coords.getX() + 0.5, player.getY(), this.coords.getZ() + 0.5);
+                                                                  ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:206: error: cannot find symbol
+                    double dist = player.distanceToSqr(this.coords.getX() + 0.5, player.getY(), this.coords.getZ() + 0.5);
+                                                                                                           ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+           .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                        ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+           .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                                                  ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ControlPoint.java:257: error: cannot find symbol
+           .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+                                                                                                            ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ShieldBarrier.java:64: error: cannot find symbol
         this.pos = Vec3.create(nbt.getFloat("x"), nbt.getFloat("y"), nbt.getFloat("z"));
                        ^
@@ -23894,6 +23938,36 @@ Execution failed for task ':compileJava'.
                    ^
     symbol:   method create(double,double,double)
     location: class Vec3
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:43: error: cannot find symbol
+        coords.posX = coords.getX() + (this.x - s.width / 2);
+                            ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:44: error: cannot find symbol
+        coords.posY = coords.getY() + this.y;
+                            ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:45: error: cannot find symbol
+        coords.posZ = coords.getZ() + (this.z - s.length / 2);
+                            ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:113: error: cannot find symbol
+              this.point.coords.getX() + 0.5,
+                               ^
+    symbol:   method getX()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:114: error: cannot find symbol
+              this.point.coords.getY() + 0.5,
+                               ^
+    symbol:   method getY()
+    location: variable coords of type ChunkPosition
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/CaptureState.java:115: error: cannot find symbol
+              this.point.coords.getZ() + 0.5,
+                               ^
+    symbol:   method getZ()
+    location: variable coords of type ChunkPosition
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/setup/ScoreFormat.java:26: error: cannot find symbol
            Minecraft.getInstance().font.drawStringWithShadow(ChatFormatting.BOLD + this.format.apply(score), 0, 0, color);
                                        ^
@@ -26931,92 +27005,7 @@ Execution failed for task ':compileJava'.
                        && Level.doesBlockHaveSolidTopSurface(this.theWorld, i + l, k - 1, j + i1)
                                ^
     symbol:   method doesBlockHaveSolidTopSurface(Level,int,int,int)
-    location: class Level
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:86: error: cannot find symbol
-                       this.petPathfinder.clearPathEntity();
-                                         ^
-    symbol:   method clearPathEntity()
-    location: variable petPathfinder of type PathNavigation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:44: error: cannot find symbol
-        this.getNavigation().setAvoidsWater(true);
-                            ^
-    symbol:   method setAvoidsWater(boolean)
-    location: class PathNavigation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:45: error: cannot find symbol
-        this.getNavigation().setAvoidSun(true);
-                            ^
-    symbol:   method setAvoidSun(boolean)
-    location: class PathNavigation
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:57: error: cannot find symbol
-        this.entityData.addObject(12, (byte)0);
-                       ^
-    symbol:   method addObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:58: error: cannot find symbol
-        this.entityData.addObject(13, (byte)1);
-                       ^
-    symbol:   method addObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:62: error: cannot find symbol
-        this.entityData.updateObject(13, (byte)size);
-                       ^
-    symbol:   method updateObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:76: error: cannot find symbol
-        return this.entityData.getWatchableObjectByte(13);
-                              ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:80: error: cannot find symbol
-        return (this.entityData.getWatchableObjectByte(12) & 1) == 1;
-                               ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:84: error: cannot find symbol
-        byte b = this.entityData.getWatchableObjectByte(12);
-                                ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:85: error: cannot find symbol
-        this.entityData.updateObject(12, (byte)(flying ? b | 1 : b & -2));
-                       ^
-    symbol:   method updateObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:89: error: cannot find symbol
-        return (this.entityData.getWatchableObjectByte(12) & 2) == 2;
-                               ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:93: error: cannot find symbol
-        byte b = this.entityData.getWatchableObjectByte(12);
-                                ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:94: error: cannot find symbol
-        this.entityData.updateObject(12, (byte)(angry ? b | 2 : b & -3));
-                       ^
-    symbol:   method updateObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:98: error: cannot find symbol
-        return (this.entityData.getWatchableObjectByte(12) & 4) >> 2;
-                               ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:102: error: cannot find symbol
-        byte b = this.entityData.getWatchableObjectByte(12);
-                                ^
-    symbol:   method getWatchableObjectByte(int)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:103: error: cannot find symbol
-        this.entityData.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
-                       ^
-    symbol:   method updateObject(int,byte)
-    location: variable entityData of type SynchedEntityData
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: cannot find symbol
-        return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
-                         ^
-    symbol:   method getClosestVulnerablePlayerToEntity(EntityCreetle,int)
-    location: variable level of type Level/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
+    location: class Level/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
@@ -27072,12 +27061,39 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ShieldBarrier.java:241: error: cannot assign a value to final variable z
            this.pos.z = (this.bounds.maxZ + this.bounds.minZ) / 2.0;
                    ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:43: error: cannot assign a value to final variable posX
+        coords.posX = coords.getX() + (this.x - s.width / 2);
+              ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:44: error: cannot assign a value to final variable posY
+        coords.posY = coords.getY() + this.y;
+              ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/fisktag/common/game/ObjectiveLocation.java:45: error: cannot assign a value to final variable posZ
+        coords.posZ = coords.getZ() + (this.z - s.length / 2);
+              ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:134: error: cannot assign a value to final variable x
            entity.getDeltaMovement().x *= amount;
                                     ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:135: error: cannot assign a value to final variable z
            entity.getDeltaMovement().z *= amount;
                                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:245: error: cannot assign a value to final variable posX
+                 coords.posX = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
+                       ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:246: error: cannot assign a value to final variable posY
+                 coords.posY = Mth.getRandomIntegerInRange(player.getRNG(), 16, 240);
+                       ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:247: error: cannot assign a value to final variable posZ
+                 coords.posZ = Mth.getRandomIntegerInRange(player.getRNG(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
+                       ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:47: error: cannot assign a value to final variable posX
+        this.posX = x;
+            ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:48: error: cannot assign a value to final variable posY
+        this.posY = y;
+            ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/DimensionalCoords.java:49: error: cannot assign a value to final variable posZ
+        this.posZ = z;
+            ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:295: error: cannot assign a value to final variable x
         this.getDeltaMovement().x *= f2;
                                ^
@@ -27248,5 +27264,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 30s
+BUILD FAILED in 22s
 2 actionable tasks: 2 executed
