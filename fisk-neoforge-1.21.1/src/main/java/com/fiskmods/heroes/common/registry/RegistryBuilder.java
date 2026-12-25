@@ -127,7 +127,7 @@ public class RegistryBuilder {
          TILE_ENTRIES.put(tileName, type);
          TILE_ENTRIES.put(tileClass.getSimpleName(), type);
          if (tileEvent != null) {
-            tileEvent.register(Registries.BLOCK_ENTITY_TYPE, new ResourceLocation(domain, tileName.toLowerCase().replace(' ', '_')), type);
+            tileEvent.register(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(domain, tileName.toLowerCase().replace(' ', '_')), type);
          }
       });
    }
@@ -199,7 +199,7 @@ public class RegistryBuilder {
       public <T extends Block> T register(T block) {
          // fiel: registro do bloco com o MESMO nome (domain:name) — dentro do evento BLOCK
          if (blockEvent != null) {
-            blockEvent.register(Registries.BLOCK, new ResourceLocation(RegistryBuilder.domain, this.name), block);
+            blockEvent.register(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(RegistryBuilder.domain, this.name), block);
          }
 
          // fiel: item do bloco (mesmo nome) — criado no evento ITEM (exigencia 1.21.1)
@@ -210,7 +210,7 @@ public class RegistryBuilder {
             ITEM_TASKS.add(() -> {
                BlockItem bi = createBlockItem(cls, theBlock);
                if (itemEvent != null) {
-                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                  itemEvent.register(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(RegistryBuilder.domain, itemName), bi);
                }
             });
          } else if (this.item != null) {
@@ -218,14 +218,14 @@ public class RegistryBuilder {
             ITEM_TASKS.add(() -> {
                Item bi = f.apply(theBlock);
                if (itemEvent != null) {
-                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                  itemEvent.register(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(RegistryBuilder.domain, itemName), bi);
                }
             });
          } else {
             ITEM_TASKS.add(() -> {
                BlockItem bi = new BlockItem(theBlock, new Item.Properties());
                if (itemEvent != null) {
-                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                  itemEvent.register(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(RegistryBuilder.domain, itemName), bi);
                }
             });
          }
@@ -284,7 +284,7 @@ public class RegistryBuilder {
       public <T extends Item> T register(T item) {
          // fiel: registro do item com o MESMO nome (domain:name) — dentro do evento ITEM
          if (itemEvent != null) {
-            itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, this.name), item);
+            itemEvent.register(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(RegistryBuilder.domain, this.name), item);
          }
          if (this.oreNames != null) {
             ORE_ENTRIES.computeIfAbsent(this.name, k -> new ArrayList<>()).addAll(Arrays.asList(this.oreNames));

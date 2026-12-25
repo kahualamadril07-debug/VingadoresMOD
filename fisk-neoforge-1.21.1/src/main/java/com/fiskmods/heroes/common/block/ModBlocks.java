@@ -191,7 +191,7 @@ public class ModBlocks {
       RegistryBuilder.block("moonshroom_brick_double_slab").item(t -> new ItemSlab(t, moonshroomBrickSlab, (Block)t, true)).register(moonshroomBrickDoubleSlab);
       RegistryBuilder.block("moonshroom_brick_slab").ore("slabWood").item(t -> new ItemSlab(t, (Block)t, moonshroomBrickDoubleSlab, false)).register(moonshroomBrickSlab);
       // fiel: GameRegistry.registerTileEntity(TileEntitySuitFabricator.class, "suit_fabricator")
-      RegistryBuilder.BlockRegistryBuilder.registerTile("suit_fabricator", TileEntitySuitFabricator.class, suitFabricator, cosmicFabricator);
+      RegistryBuilder.registerTile("suit_fabricator", TileEntitySuitFabricator.class, suitFabricator, cosmicFabricator);
       treadmill = RegistryBuilder.block("treadmill").tile(TileEntityTreadmill.class, "Treadmill").item(ItemTreadmill.class).register(new BlockTreadmill(0.5F));
       iceLayer = RegistryBuilder.block("ice_layer").tab(null).tile(TileEntityIceLayer.class, "Ice Layer").item(ItemIceLayer.class).register(new BlockIceLayer(0.5F));
       frostedIce = RegistryBuilder.block("frosted_ice").tab(null).register(new BlockFrostedIce(0.5F));
@@ -216,7 +216,7 @@ public class ModBlocks {
       radiantOlivineDust2 = RegistryBuilder.block("radiant_olivine_smear2").tab(null).register(new BlockRadiantOlivineSmear());
       RegistryBuilder.setDefaultTab(FiskHeroes.TAB_DISPLAY);
       // fiel: GameRegistry.registerTileEntity(TileEntityDisplayStand.class, "Display Stand")
-      RegistryBuilder.BlockRegistryBuilder.registerTile("Display Stand", TileEntityDisplayStand.class, displayStand, displayStandTop, glassDisplayStand, glassDisplayStandTop, clayDisplayStand, clayDisplayStandTop, woodDisplayStand, woodDisplayStandTop);
+      RegistryBuilder.registerTile("Display Stand", TileEntityDisplayStand.class, displayStand, displayStandTop, glassDisplayStand, glassDisplayStandTop, clayDisplayStand, clayDisplayStandTop, woodDisplayStand, woodDisplayStandTop);
       displayStand = RegistryBuilder.block("display_stand").item(ItemDisplayStand.class).register(new BlockDisplayStandWool(false));
       displayStandTop = RegistryBuilder.block("display_stand_top").tab(null).register(new BlockDisplayStandWool(true));
       glassDisplayStand = RegistryBuilder.block("glass_display_stand").item(ItemDisplayStand.class).register(new BlockDisplayStandGlass(false));
