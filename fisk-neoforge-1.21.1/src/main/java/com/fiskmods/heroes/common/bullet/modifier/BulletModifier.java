@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 /**
  * Port fiel de BulletModifier (1.7.10): modificadores de bala — TODOS os 9 modificadores originais
  * (TUTRIDIUM/ETERNIUM/EXPLODE/DENSE/CRUDE/STABILIZING/PIERCING/PENETRATING/COUNTER_INTUITIVE) com
- * as mesmas cores; API original integral (onImpact/canPierce*/calculate*).
+ * as mesmas cores; API original integral (onImpact/canPierce/calculate).
  */
 public abstract class BulletModifier extends FiskRegistryEntry<BulletModifier> {
    public static final FiskSimpleRegistry<BulletModifier> REGISTRY = new FiskSimpleRegistry<>("fiskheroes", null);
