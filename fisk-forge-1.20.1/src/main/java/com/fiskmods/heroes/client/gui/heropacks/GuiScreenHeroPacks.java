@@ -35,7 +35,7 @@ import com.fiskmods.heroes.common.compat.ChatComponentTranslation;
 import net.minecraft.ChatFormatting;
 import com.fiskmods.heroes.common.compat.IChatComponent;
 import net.minecraft.util.Util;
-import net.minecraft.Util.OperatingSystem;
+import net.minecraft.Util$OperatingSystem;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.fiskmods.heroes.client.compat.Sys;
@@ -133,7 +133,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
          if (button.id == 2) {
             File file = HeroPackEngine.INSTANCE.getPackDir();
             String s = file.getAbsolutePath();
-            if (Util.getOSType() == EnumOS.OSX) {
+            if (Util.getOSType() == OperatingSystem.OSX) {
                try {
                   LOGGER.info(s);
                   Runtime.getRuntime().exec(new String[]{"/usr/bin/open", s});
@@ -141,7 +141,7 @@ public class GuiScreenHeroPacks extends GuiScreen {
                } catch (IOException e) {
                   LOGGER.error("Couldn't open file", e);
                }
-            } else if (Util.getOSType() == EnumOS.WINDOWS) {
+            } else if (Util.getOSType() == OperatingSystem.WINDOWS) {
                String s1 = String.format("cmd.exe /C start \"Open file\" \"%s\"", s);
 
                try {

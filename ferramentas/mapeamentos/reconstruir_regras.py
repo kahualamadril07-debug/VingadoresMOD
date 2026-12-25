@@ -13,6 +13,21 @@ def add(pat, rep):
     if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
         pat = pat + r'\b'
     REGRAS.append((pat, rep))
+add(r'net\.minecraft\.entity\.boss\.EntityDragonPart', 'com.fiskmods.heroes.common.compat.EnderDragonPart')
+add(r'net\.minecraft\.world\.entity\.boss\.EntityDragonPart', 'com.fiskmods.heroes.common.compat.EnderDragonPart')
+add(r'net\.minecraftforge\.event\.entity\.player\.EntityItemPickupEvent', 'com.fiskmods.heroes.common.compat.event.EntityItemPickupEvent')
+add(r'net\.minecraftforge\.event\.entity\.player\.ItemTooltipEvent', 'com.fiskmods.heroes.common.compat.event.ItemTooltipEvent')
+add(r'net\.minecraftforge\.event\.entity\.living\.LivingFallEvent', 'com.fiskmods.heroes.common.compat.living.LivingFallEvent')
+add(r'net\.minecraftforge\.event\.entity\.living\.LivingEvent', 'com.fiskmods.heroes.common.compat.living.LivingEvent')
+add(r'net\.minecraftforge\.event\.entity\.living\.LivingEvent\.', 'com.fiskmods.heroes.common.compat.living.LivingEvent.')
+add(r'net\.minecraftforge\.event\.entity\.EntityConstructingEvent', 'com.fiskmods.heroes.common.compat.EntityEvent.EntityConstructing')
+add(r'net\.minecraft\.entity\.EntityConstructingEvent', 'com.fiskmods.heroes.common.compat.EntityEvent.EntityConstructing')
+add(r'net\.minecraft\.util\.Util\.EnumOS', 'net.minecraft.Util$OperatingSystem')
+add(r'net\.minecraft\.Util\.OperatingSystem', 'net.minecraft.Util$OperatingSystem')
+add(r'cpw\.mods\.fml\.common\.registry\.VillagerRegistry\.', 'com.fiskmods.heroes.common.compat.VillagerRegistry.')
+add(r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\.', 'com.fiskmods.heroes.common.compat.StructureVillagePieces.')
+add(r'net\.minecraft\.world\.gen\.structure\.StructureVillagePieces\b', 'com.fiskmods.heroes.common.compat.StructureVillagePieces')
+
 
 add(r'net\.minecraft\.world\.level\.chunk\.LevelChunkSource', 'net.minecraft.world.level.chunk.ChunkSource')
 add(r'net\.minecraft\.world\.level\.chunk\.IChunkProvider', 'net.minecraft.world.level.chunk.ChunkSource')

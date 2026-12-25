@@ -51,7 +51,7 @@ import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.living.LivingAttackEvent;
 import com.fiskmods.heroes.common.compat.living.LivingFallEvent;
 import com.fiskmods.heroes.common.compat.living.LivingHurtEvent;
-import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingJumpEvent;
+import com.fiskmods.heroes.common.compat.living.LivingEvent.LivingJumpEvent;
 
 public enum CommonSuitHandler {
    INSTANCE;

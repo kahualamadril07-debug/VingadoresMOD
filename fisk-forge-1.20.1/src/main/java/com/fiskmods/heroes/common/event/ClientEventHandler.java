@@ -61,7 +61,7 @@ import com.fiskmods.heroes.client.compat.event.TextureStitchEvent.Pre;
 import com.fiskmods.heroes.client.compat.event.sound.PlaySoundEvent17;
 import com.fiskmods.heroes.client.compat.event.sound.PlaySoundSourceEvent;
 import com.fiskmods.heroes.client.compat.event.sound.PlayStreamingSourceEvent;
-import com.fiskmods.heroes.common.compat.player.ItemTooltipEvent;
+import com.fiskmods.heroes.common.compat.event.ItemTooltipEvent;
 import com.fiskmods.heroes.common.compat.event.WorldEvent.Load;
 
 public enum ClientEventHandler {

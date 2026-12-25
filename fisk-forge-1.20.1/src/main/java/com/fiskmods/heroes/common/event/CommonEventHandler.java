@@ -91,7 +91,7 @@ import com.fiskmods.heroes.common.compat.EntityJoinWorldEvent;
 import com.fiskmods.heroes.common.compat.item.ItemTossEvent;
 import com.fiskmods.heroes.common.compat.event.EnderTeleportEvent;
 import com.fiskmods.heroes.common.compat.event.AchievementEvent;
-import com.fiskmods.heroes.common.compat.player.EntityItemPickupEvent;
+import com.fiskmods.heroes.common.compat.event.EntityItemPickupEvent;
 import com.fiskmods.heroes.common.compat.player.PlayerDestroyItemEvent;
 import com.fiskmods.heroes.common.compat.player.PlayerEvent.BreakSpeed;
 import com.fiskmods.heroes.common.compat.player.PlayerEvent.Clone;
