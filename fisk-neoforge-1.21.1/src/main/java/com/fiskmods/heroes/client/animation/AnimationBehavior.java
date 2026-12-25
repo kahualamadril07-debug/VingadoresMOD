@@ -6,7 +6,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 
-/** Port fiel de AnimationBehavior (1.7.10): comportamento de entrada de animação. */
+/** Port fiel de AnimationBehavior (1.7.10): persistência/predicado/override das animações. */
 public class AnimationBehavior {
    public static final AnimationBehavior BEHAVIOR_DEFAULT = builder().create();
    public static final AnimationBehavior BEHAVIOR_SWING = builder().persist().override(Vars.WEB_SWINGING_TIMER::get).create();

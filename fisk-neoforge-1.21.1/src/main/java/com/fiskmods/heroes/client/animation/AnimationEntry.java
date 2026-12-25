@@ -1,19 +1,15 @@
 package com.fiskmods.heroes.client.animation;
 
 import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.client.animation.fsk.BodyAnimation;
+import com.fiskmods.heroes.util.SHRenderHelper;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.world.entity.Entity;
 
-/**
- * Port fiel de AnimationEntry (1.7.10): entrada encadeada de animação com timer.
- * Adaptacoes: campos de render do corpo (BodyAnimation do fsk) entram na fase 5 —
- * currentAnimation/priority mantidos com tipo neutro para preservar a API.
- */
+/** Port fiel de AnimationEntry (1.7.10): nó da cadeia de animações (timer/persistência/NBT/rede). */
 public class AnimationEntry {
-   // fiel: animação de corpo corrente (client — classe fsk BodyAnimation na fase 5)
-   public Object currentAnimation;
+   public BodyAnimation currentAnimation;
    public float priority;
    public final Animation anim;
    public final AnimationEntry next;
@@ -56,7 +52,7 @@ public class AnimationEntry {
       } else if (this.anim.behavior.override != null) {
          this.timer = this.anim.behavior.override.apply(entity);
       } else {
-         this.timer = Math.min((float)this.ticks / this.maxTicks, 1.0F);
+         this.timer = Math.min((float) this.ticks / this.maxTicks, 1.0F);
       }
 
       return this.ticks <= this.maxTicks && ++this.ticks > this.maxTicks && !this.anim.behavior.persist ? this.finish() : false;
@@ -71,7 +67,7 @@ public class AnimationEntry {
    }
 
    public float getTimer(Entity entity) {
-      return this.anim.behavior.modifier.apply(entity, (float)com.fiskmods.heroes.util.SHRenderHelper.interpolate(this.timer, this.prevTimer));
+      return this.anim.behavior.modifier.apply(entity, SHRenderHelper.interpolate(this.timer, this.prevTimer));
    }
 
    public float getProgress() {
@@ -97,7 +93,7 @@ public class AnimationEntry {
 
    public static AnimationEntry readFromNBT(CompoundTag nbt) {
       Animation anim = Animation.values()[nbt.getInt("Animation") % Animation.values().length];
-      AnimationEntry next = nbt.contains("Next", 10) ? readFromNBT(nbt.getCompound("Next")) : null;
+      AnimationEntry next = nbt.contains("Next", 10) // fiel: tipo COMPOUND ? readFromNBT(nbt.getCompound("Next")) : null;
       AnimationEntry e = new AnimationEntry(anim, nbt.getInt("MaxTicks"), next);
       if (anim.behavior.persist) {
          e.ticks = e.maxTicks;

@@ -10,10 +10,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
 
-/** Port fiel de AnimationState (1.7.10) — estado de animacao do jogador (fila encadeada). */
+/** Port fiel de AnimationState (1.7.10): lista de animações ativas de uma entidade. */
 public class AnimationState implements Iterable<AnimationEntry>, SaveHelper.ISerializableObject<AnimationState> {
-   private final LinkedList<AnimationEntry> entries = new LinkedList<>();
-   private final LinkedList<AnimationEntry> queue = new LinkedList<>();
+   private LinkedList<AnimationEntry> entries = new LinkedList<>();
+   private LinkedList<AnimationEntry> queue = new LinkedList<>();
 
    public AnimationState() {
    }
@@ -94,21 +94,20 @@ public class AnimationState implements Iterable<AnimationEntry>, SaveHelper.ISer
       return DataVar.IDataFactory.create(AnimationState::new, false);
    }
 
-   // fiel: Adapter original — le entrada encadeada de NBT
    public static class Adapter implements SaveHelper.ISaveAdapter<AnimationState> {
       public Adapter() {
       }
 
       @Override
       public Tag writeToNBT(AnimationState state) {
-         return state != null ? state.writeToNBT() : null;
+         return AnimationEntry.writeToNBT(state.getLast());
       }
 
       @Override
       public AnimationState readFromNBT(Tag tag) {
          AnimationState state = new AnimationState();
-         if (tag instanceof CompoundTag nbt) {
-            AnimationEntry e = AnimationEntry.readFromNBT(nbt);
+         if (tag instanceof CompoundTag) {
+            AnimationEntry e = AnimationEntry.readFromNBT((CompoundTag) tag);
             if (e != null) {
                state.entries.add(e);
                e.isTop = true;
@@ -122,14 +121,16 @@ public class AnimationState implements Iterable<AnimationEntry>, SaveHelper.ISer
       @Override
       public AnimationState fromBytes(ByteBuf buf) {
          AnimationState state = new AnimationState();
-         int size = buf.readByte() & 0xFF;
+         int i = buf.readByte() & 255;
 
-         for (int i = 0; i < size; i++) {
+         for (int j = 0; j < i; j++) {
             AnimationEntry e = AnimationEntry.fromBytes(buf);
             if (e != null) {
                state.entries.add(e);
-               e.isTop = true;
                e.state = state;
+               if (j == i - 1) {
+                  e.isTop = true;
+               }
             }
          }
 

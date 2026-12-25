@@ -14,6 +14,9 @@ import org.joml.Vector3f;
 public class GLProxy {
    private final PoseStack pose;
 
+   // fiel: singleton RENDER original (GL global) — pose temporária até o hook de câmera
+   public static final GLProxy RENDER = new GLProxy(new PoseStack());
+
    public GLProxy(PoseStack pose) {
       this.pose = pose;
    }
