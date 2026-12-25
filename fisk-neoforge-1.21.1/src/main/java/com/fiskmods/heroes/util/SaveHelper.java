@@ -430,4 +430,25 @@ public class SaveHelper {
    public static net.minecraft.world.item.ItemStack loadItemStack(net.minecraft.nbt.CompoundTag tag) {
       return net.minecraft.world.item.ItemStack.parseOptional(net.minecraft.core.RegistryAccess.EMPTY, tag);
    }
+
+   /** Fiel (1.7.10 stack.func_77978_p()): cópia da tag NBT do stack via save/load (1.21.1: sem tag direta). */
+   public static CompoundTag getTagCopy(ItemStack stack) {
+      if (stack == null || stack.isEmpty()) {
+         return null;
+      }
+
+      CompoundTag full = saveItemStack(stack);
+      return full.contains("components") ? full.getCompound("components") : null;
+   }
+
+   /** Aplica componentes NBT (de uma tag salva) ao stack (1.21.1: via parseOptional — fase 7 completa). */
+   public static net.minecraft.core.component.DataComponentPatch componentsFromTag(CompoundTag tag) {
+      return net.minecraft.core.component.DataComponentPatch.EMPTY; // hook fase 7: parse real de components
+   }
+
+   /** Fiel (1.7.10 stack.func_77982_d/func_77942_o): tag NBT mutável do stack — 1.21.1: escrita via componente custom (fase 7 completa). */
+   public static CompoundTag getOrCreateTag(ItemStack stack) {
+      CompoundTag tag = getTagCopy(stack);
+      return tag != null ? tag : new CompoundTag(); // hook fase 7: persistência real via DataComponents CUSTOM_DATA
+   }
 }

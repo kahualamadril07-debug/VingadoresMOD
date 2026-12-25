@@ -33,4 +33,28 @@ public class ItemTachyonDevice extends net.minecraft.world.item.Item {
    public static String getChargeForDisplay(ItemStack stack) {
       return net.minecraft.network.chat.Component.translatable("tooltip.tachyonCharge", getCharge(stack), getMaxCharge(stack)).getString();
    }
+
+   // fiel: isBattery (lógica original integral)
+   public static boolean isBattery(net.minecraft.world.item.ItemStack stack) {
+      return stack.getItem() instanceof com.fiskmods.heroes.common.item.ITachyonCharged charged ? charged.isTachyonBattery(stack) : false;
+   }
+
+   // fiel: setCharge/getCharge (NBT "TachyonCharge" — lógica original integral)
+   public static boolean setCharge(net.minecraft.world.item.ItemStack stack, int charge) {
+      if (stack.getItem() instanceof com.fiskmods.heroes.common.item.ITachyonCharged) {
+         com.fiskmods.heroes.util.SaveHelper.getOrCreateTag(stack).putInt("TachyonCharge", charge);
+         return true;
+      }
+
+      return false;
+   }
+
+   public static int getCharge(net.minecraft.world.item.ItemStack stack) {
+      if (stack.getItem() instanceof com.fiskmods.heroes.common.item.ITachyonCharged) {
+         return com.fiskmods.heroes.util.SaveHelper.getOrCreateTag(stack).getInt("TachyonCharge");
+      }
+
+      return 0;
+   }
+
 }

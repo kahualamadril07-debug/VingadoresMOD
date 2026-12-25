@@ -213,4 +213,18 @@ public class JsonHelper {
       }
       return set;
    }
+
+   // fiel: readChatComponent (1.7.10): string → literal; objeto → Component.Serializer (lógica original integral)
+   public static net.minecraft.network.chat.Component readChatComponent(com.google.gson.stream.JsonReader in) throws java.io.IOException {
+      if (in.peek() == com.google.gson.stream.JsonToken.STRING) {
+         return net.minecraft.network.chat.Component.literal(in.nextString());
+      }
+
+      if (in.peek() == com.google.gson.stream.JsonToken.BEGIN_OBJECT) {
+         return net.minecraft.network.chat.Component.Serializer.fromJson(JsonToString.toString(in));
+      }
+
+      in.skipValue();
+      return null;
+   }
 }
