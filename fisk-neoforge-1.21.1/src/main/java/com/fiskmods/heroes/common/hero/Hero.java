@@ -3,6 +3,7 @@ package com.fiskmods.heroes.common.hero;
 import com.fiskmods.heroes.client.keybinds.SHKeyBinds;
 import com.fiskmods.heroes.client.pack.json.sound.DispatchTargetFormat;
 import com.fiskmods.heroes.client.pack.json.sound.IDispatchTarget;
+import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.TickPhase;
 import com.fiskmods.heroes.common.config.Rule;

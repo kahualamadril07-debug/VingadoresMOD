@@ -24,6 +24,10 @@ public class ExtendedDamage {
       return this.types.getOrDefault(type, 0.0F);
    }
 
+   public void clear() {
+      this.types.clear();
+   }
+
    public void put(DamageType type, float fraction) {
       this.types.put(type, fraction);
    }

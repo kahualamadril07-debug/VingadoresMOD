@@ -15,12 +15,12 @@ public class ModifierFireResistance extends Modifier {
    @Override
    public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, TickPhase phase, boolean enabled) {
       if (phase == TickPhase.END && enabled) {
-         entity.remainingFireTicks = entry.get(PowerProperty.DURATION); // fiel: field_70174_ab
+         entity.setRemainingFireTicks(entry.get(PowerProperty.DURATION)); // fiel: field_70174_ab
       }
    }
 
    @Override
    public void onRemoved(LivingEntity entity, Hero hero, ModifierEntry entry) {
-      entity.remainingFireTicks = 1; // fiel: field_70174_ab = 1
+      entity.setRemainingFireTicks(1); // fiel: field_70174_ab = 1
    }
 }

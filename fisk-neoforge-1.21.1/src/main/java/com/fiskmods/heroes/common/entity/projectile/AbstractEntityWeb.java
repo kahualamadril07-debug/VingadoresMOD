@@ -9,4 +9,10 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    protected AbstractEntityWeb(EntityType<? extends AbstractArrow> type, Level level) {
       super(type, level);
    }
+
+   // fiel: teias perfuram durabilidade (original: return true)
+   @Override
+   public boolean canPierceDurability(net.minecraft.world.entity.LivingEntity entity) {
+      return true;
+   }
 }
