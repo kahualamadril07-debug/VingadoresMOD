@@ -24,7 +24,7 @@ public class PackSounds {
       Object obj = map.get("range");
       this.repository = repo instanceof Map ? new SoundRepository((Map)repo) : null;
       if (obj instanceof Map) {
-         for (Entry<?, ?> e : ((Map)obj).entrySet()) {
+         for (Entry<?, ?> e : ((Map<?, ?>)obj).entrySet()) {
             SoundRange r = SoundRange.read(e.getValue());
             if (r != null) {
                this.range.put(ResourceLocation.fromNamespaceAndPath(domain, String.valueOf(e.getKey())), r);

@@ -30,6 +30,6 @@ public enum JSPackLoader {
    }
 
    public String getSide() {
-      return net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() ? "CLIENT" : "SERVER";
+      return net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? "CLIENT" : "SERVER";
    }
 }

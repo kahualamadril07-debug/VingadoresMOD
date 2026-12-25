@@ -10,6 +10,7 @@ import com.fiskmods.heroes.pack.js.ExternalFileMap;
 import io.netty.buffer.ByteBuf;
 import java.io.File;
 import java.io.IOException;
+import java.util.function.Function;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -53,11 +54,11 @@ public abstract class AbstractHeroPackSerializer {
       LOADERS[6] = new HeroPackObjectLoader<>(
          FabricatorRecipe.class, new FabricatorRecipe.Adapter(), "Fabricator Recipe", "fabricator/recipes", (byte)6, IHeroPack::getFabricatorRecipes
       );
-      LOADERS[7] = new HeroPackObjectLoader<>(
-         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, IHeroPack::getFTWeapons
+      LOADERS[7] = new HeroPackObjectLoader(
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagWeapon>>)(Function<IHeroPack, ?>)IHeroPack::getFTWeapons
       );
-      LOADERS[8] = new HeroPackObjectLoader<>(
-         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, IHeroPack::getFTConfigs
+      LOADERS[8] = new HeroPackObjectLoader(
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, (java.util.function.Function<IHeroPack, Map<ResourceLocation, FiskTagConfig>>)(Function<IHeroPack, ?>)IHeroPack::getFTConfigs
       );
    }
 }

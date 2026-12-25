@@ -349,7 +349,7 @@ public class JSHero {
          for (Entry<String, SoundOverrides> e : JSHero.this.soundOverrides.entrySet()) {
             e.getValue().suit.forEach((k, v) -> this.soundDispatcher.addTriggerOverride(e.getKey(), k, (Set<String>)v));
 
-            for (Entry<SoundOverrides.ModifierTarget, Map<Object, Set<String>>> e1 : e.getValue().powers.entrySet()) {
+            for (Entry<SoundOverrides.ModifierTarget, Map<com.fiskmods.heroes.client.pack.json.sound.SoundTrigger, Set<String>>> e1 : ((Map<SoundOverrides.ModifierTarget, Map<com.fiskmods.heroes.client.pack.json.sound.SoundTrigger, Set<String>>>)(Map)e.getValue().powers).entrySet()) {
                if (e1.getKey().verify()) {
                   ModifierEntry entry = this.getModifierEntries().filter(e1.getKey()::matches).findFirst().orElse(null);
                   SoundDispatcher dispatcher;

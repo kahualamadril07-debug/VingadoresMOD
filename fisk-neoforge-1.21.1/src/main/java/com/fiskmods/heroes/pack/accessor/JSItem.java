@@ -7,7 +7,7 @@ public class JSItem {
    public JSItem() {
    }
 
-   public static Object wrap(Object value, Entity entity) {
+   public static JSItem wrap(Object value, Entity entity) {
       return value;
    }
 }

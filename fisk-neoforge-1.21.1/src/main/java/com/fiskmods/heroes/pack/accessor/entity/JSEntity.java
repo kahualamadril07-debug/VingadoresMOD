@@ -5,4 +5,7 @@ public class JSEntity {
    public static JSEntity wrap(net.minecraft.world.entity.Entity target) {
       return new JSEntity();
    }
+
+   public JSEntity() {
+   }
 }

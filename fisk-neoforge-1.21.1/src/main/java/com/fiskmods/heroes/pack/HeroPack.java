@@ -39,8 +39,8 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
    private Map<ResourceLocation, Power> powers;
    private Map<ResourceLocation, FabricatorNode> fabricatorNodes;
    private Map<ResourceLocation, FabricatorRecipe> fabricatorRecipes;
-   private Map<ResourceLocation, FiskTagWeapon> fisktagWeapons;
-   private Map<ResourceLocation, FiskTagConfig> fisktagConfigs;
+   private Map<ResourceLocation, Object> fisktagWeapons;
+   private Map<ResourceLocation, Object> fisktagConfigs;
    private AbstractHeroPackSerializer serializer;
 
    public HeroPack(File file, boolean marketplace, HeroPackDomainFilter domainFilter) {
@@ -103,12 +103,12 @@ public class HeroPack extends HeroPackInfo implements IHeroPack {
    }
 
    @Override
-   public Map<ResourceLocation, FiskTagWeapon> getFTWeapons() {
+   public Map<ResourceLocation, Object> getFTWeapons() {
       return this.fisktagWeapons;
    }
 
    @Override
-   public Map<ResourceLocation, FiskTagConfig> getFTConfigs() {
+   public Map<ResourceLocation, Object> getFTConfigs() {
       return this.fisktagConfigs;
    }
 
