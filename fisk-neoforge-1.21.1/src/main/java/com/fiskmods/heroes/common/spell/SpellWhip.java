@@ -38,7 +38,7 @@ public class SpellWhip extends Spell {
    public void onTrigger(LivingEntity caster) {
       if (!caster.level().isClientSide) {
          caster.level()
-            .getEntitiesOfClass(EntitySpellWhip.class, AABB.encapsulatingFullCube())
+            .getEntitiesOfClass(EntitySpellWhip.class, new AABB(-3.0E7D, -3.0E7D, -3.0E7D, 3.0E7D, 3.0E7D, 3.0E7D))
             .stream()
             .filter(t -> t.casterEntity == caster)
             .forEach(t -> t.discard());

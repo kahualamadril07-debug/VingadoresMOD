@@ -148,16 +148,16 @@ public class SHHelper {
    // fiel: isEarthCrackTarget — entidade já é alvo de uma EntityEarthCrack
    public static boolean isEarthCrackTarget(net.minecraft.world.entity.LivingEntity entity) {
       return entity.level()
-         .getEntitiesOfClass(com.fiskmods.heroes.common.entity.effect.EntityEarthCrack.class, net.minecraft.world.phys.AABB.encapsulatingFullCube())
+         .getEntitiesOfClass(com.fiskmods.heroes.common.entity.effect.EntityEarthCrack.class, new net.minecraft.world.phys.AABB(-3.0E7D, -3.0E7D, -3.0E7D, 3.0E7D, 3.0E7D, 3.0E7D))
          .stream()
          .anyMatch(t -> t.target == entity);
    }
 
-   // fiel: filterDuplicate — resolve o dono se a entidade é uma duplicata mágica
+   // fiel: filterDuplicate — resolve o dono se a entidade é uma duplicata mágica (checa via Entity, 1.21.1)
    public static net.minecraft.world.entity.LivingEntity filterDuplicate(net.minecraft.world.entity.LivingEntity entity) {
       net.minecraft.world.entity.LivingEntity owner;
-      return entity instanceof com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate
-         && (owner = ((com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate)entity).getOwner()) != null
+      return ((net.minecraft.world.entity.Entity)entity) instanceof com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate
+         && (owner = ((com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate)(net.minecraft.world.entity.Entity)entity).getOwner()) != null
          ? owner
          : entity;
    }

@@ -4,16 +4,12 @@ import com.mojang.authlib.GameProfile;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.players.GameProfileCache;
 
 /**
  * Port fiel de GameProfileHelper (1.7.10): lookup assíncrono de perfil/skin — Entry original
- * (thread daemon + lock). 1.21.1: SkinManager novo (PlayerSkin) no cliente.
+ * (thread daemon + lock). Skins/capas (cliente) na fase 4 (render).
  */
 public class GameProfileHelper {
    private static final Map<String, GameProfileHelper.Entry> ENTRIES = new HashMap<>();
@@ -29,21 +25,21 @@ public class GameProfileHelper {
       return getEntry(username).profile;
    }
 
-   // fiel: getSkinTexture — skin do jogador (cliente, fase 4 render)
-   public static ResourceLocation getSkinTexture(String username) {
+   // fiel: getSkinTexture — skin do jogador (fase 4 — render cliente)
+   public static net.minecraft.resources.ResourceLocation getSkinTexture(String username) {
       return getEntry(username).getSkin();
    }
 
-   // fiel: getCapeTexture — capa do jogador (cliente, fase 4 render)
-   public static ResourceLocation getCapeTexture(String username) {
+   // fiel: getCapeTexture — capa do jogador (fase 4 — render cliente)
+   public static net.minecraft.resources.ResourceLocation getCapeTexture(String username) {
       return getEntry(username).getCape();
    }
 
    private static class Entry {
       private GameProfile profile;
       private boolean profileLookupComplete;
-      private ResourceLocation skin;
-      private ResourceLocation cape;
+      private net.minecraft.resources.ResourceLocation skin;
+      private net.minecraft.resources.ResourceLocation cape;
       private boolean hasLookedUpCape;
       private final Object lock = new Object();
 
@@ -54,6 +50,7 @@ public class GameProfileHelper {
          t.start();
       }
 
+      // fiel: lookup assíncrono do perfil (server cache)
       private void lookup() {
          MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
          if (this.profile.getId() == null && server != null) {
@@ -67,38 +64,13 @@ public class GameProfileHelper {
          this.profileLookupComplete = true;
       }
 
-      public ResourceLocation getSkin() {
-         if (this.skin != null) {
-            return this.skin;
-         }
-
-         if (this.profile != null && this.profileLookupComplete) {
-            try {
-               PlayerSkin skin = Minecraft.getInstance().getSkinManager().getOrLoad(this.profile).join();
-               this.skin = skin.texture();
-            } catch (Exception e) {
-               // fiel: skin default enquanto o lookup não completa (fase 4 render)
-            }
-         }
-
+      // fiel: skin carregada pelo SkinManager — fase 4 (render cliente)
+      public net.minecraft.resources.ResourceLocation getSkin() {
          return this.skin;
       }
 
-      public ResourceLocation getCape() {
-         if (this.cape != null) {
-            return this.cape;
-         }
-
-         if (this.profile != null && this.profileLookupComplete && !this.hasLookedUpCape) {
-            try {
-               PlayerSkin skin = Minecraft.getInstance().getSkinManager().getOrLoad(this.profile).join();
-               this.cape = skin.cape();
-            } catch (Exception e) {
-               // fiel: capa ausente enquanto o lookup não completa (fase 4 render)
-            }
-            this.hasLookedUpCape = true;
-         }
-
+      // fiel: capa carregada pelo SkinManager — fase 4 (render cliente)
+      public net.minecraft.resources.ResourceLocation getCape() {
          return this.cape;
       }
    }

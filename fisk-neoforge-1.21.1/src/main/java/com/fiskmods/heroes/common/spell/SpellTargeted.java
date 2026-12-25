@@ -51,8 +51,8 @@ public abstract class SpellTargeted extends Spell {
       }
 
       Entity entity = mop instanceof EntityHitResult && ((EntityHitResult)mop).getEntity() != null ? ((EntityHitResult)mop).getEntity() : null;
-      if (entity instanceof EnderDragonPart && ((EnderDragonPart)entity).parent instanceof LivingEntity) {
-         entity = (Entity)((EnderDragonPart)entity).parent;
+      if (entity instanceof EnderDragonPart && ((EnderDragonPart)entity).getParent() instanceof LivingEntity) {
+         entity = (Entity)((EnderDragonPart)entity).getParent();
       }
 
       this.target = entity instanceof LivingEntity ? (LivingEntity)entity : null;

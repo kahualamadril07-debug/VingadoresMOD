@@ -32,7 +32,7 @@ public class SpellDuplication extends SpellTargeted {
    public void cast(LivingEntity caster, LivingEntity target) {
       int j = Math.round(this.quantity * this.quantityRule.get());
       caster.level()
-         .getEntitiesOfClass(EntitySpellDuplicate.class, net.minecraft.world.phys.AABB.encapsulatingFullCube())
+         .getEntitiesOfClass(EntitySpellDuplicate.class, new net.minecraft.world.phys.AABB(-3.0E7D, -3.0E7D, -3.0E7D, 3.0E7D, 3.0E7D, 3.0E7D))
          .stream()
          .filter(t -> t.isOwner(caster))
          .forEach(t -> t.setHealth(0.0F));
