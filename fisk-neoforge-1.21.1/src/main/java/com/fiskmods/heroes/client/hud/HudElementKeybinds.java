@@ -103,7 +103,7 @@ public class HudElementKeybinds extends HudElement {
          case -99:
             return I18n.get("key.desc.rmb");
          default:
-            return InputConstants.getKey(InputConstants.Type.KEYSYM, keyCode).getDisplayName().getString();
+            return InputConstants.Type.KEYSYM.getOrCreate(keyCode).getDisplayName().getString();
       }
    }
 }

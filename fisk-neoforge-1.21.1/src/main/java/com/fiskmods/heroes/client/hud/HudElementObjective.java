@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.FormattedText;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.network.chat.Component;
 

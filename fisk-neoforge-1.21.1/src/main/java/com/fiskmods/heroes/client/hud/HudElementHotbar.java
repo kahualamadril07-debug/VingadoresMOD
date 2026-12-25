@@ -38,7 +38,7 @@ public class HudElementHotbar extends HudElement {
    @Override
    public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
       if (type == ElementType.HOTBAR) {
-         boolean flag = this.mc.player.getAbilities().creativeMode;
+         boolean flag = this.mc.player.getAbilities().instabuild;
          leftHeight = 39;
          this.iter = HeroTracker.iter(this.mc.player);
          if (flag) {

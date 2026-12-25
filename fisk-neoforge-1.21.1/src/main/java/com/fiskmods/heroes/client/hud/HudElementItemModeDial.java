@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
@@ -20,6 +20,12 @@ import org.joml.Matrix4f;
  * Adaptacao 1.21.1: GL imediato/transforms viram BufferBuilder + pose do GuiGraphics.
  */
 public class HudElementItemModeDial extends HudElement {
+
+   private static BufferBuilder vertex(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z) {
+      org.joml.Vector3f v = new org.joml.Vector3f(x, y, z);
+      v.mul(matrix);
+      return buffer.vertex(v.x, v.y, v.z);
+   }
    private final float[] highlight;
    private final float[] prevHighlight;
    public float fadeTimer;
@@ -87,7 +93,7 @@ public class HudElementItemModeDial extends HudElement {
          float r0 = r1 / 2.0F;
          this.graphics.pose().pushPose();
          this.graphics.pose().translate(width / 2 + 80, height / 2, 0.0F);
-         this.graphics.pose().rotateY((float)Math.toRadians(80.0F));
+         this.graphics.pose().mulPose(new org.joml.Quaternionf().rotateY((float)Math.toRadians(80.0F)));
          this.setupAlpha();
          Matrix4f matrix = this.graphics.pose().last().pose();
          this.graphics.flush();
@@ -100,16 +106,16 @@ public class HudElementItemModeDial extends HudElement {
             for (float f = angleIncr; f > 0.0F; f--) {
                float rad0 = (float)Math.toRadians(offset + f + i * angleIncr - 1.0F);
                float rad1 = (float)Math.toRadians(offset + f + i * angleIncr);
-               buffer.vertex(matrix, Mth.cos(rad1) * r0, Mth.sin(rad1) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               buffer.vertex(matrix, Mth.cos(rad1) * r1, Mth.sin(rad1) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               buffer.vertex(matrix, Mth.cos(rad0) * r1, Mth.sin(rad0) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               buffer.vertex(matrix, Mth.cos(rad0) * r0, Mth.sin(rad0) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+               vertex(buffer, matrix, Mth.cos(rad1) * r0, Mth.sin(rad1) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+               vertex(buffer, matrix, Mth.cos(rad1) * r1, Mth.sin(rad1) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+               vertex(buffer, matrix, Mth.cos(rad0) * r1, Mth.sin(rad0) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+               vertex(buffer, matrix, Mth.cos(rad0) * r0, Mth.sin(rad0) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
             }
 
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            BufferUploader.drawWithShader(buffer.end());
+            BufferUploader.drawWithShader(buffer.build());
          }
 
          for (int i = 0; i < size; i++) {
@@ -123,7 +129,7 @@ public class HudElementItemModeDial extends HudElement {
             int y = (int)(yPos * 0.75);
             this.graphics.pose().pushPose();
             this.graphics.pose().translate(x, y, 0.0F);
-            this.graphics.pose().rotateY((float)Math.toRadians(-80.0F));
+            this.graphics.pose().mulPose(new org.joml.Quaternionf().rotateY((float)Math.toRadians(-80.0F)));
             this.graphics.pose().translate(-hl * 16.0F, 0.0F, 300.0F);
             if (opacity > 3) {
                String s = I18n.get(this.state.get(i).toString());

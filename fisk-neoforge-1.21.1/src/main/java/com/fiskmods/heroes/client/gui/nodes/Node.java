@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.gui.GuiGraphics;
@@ -40,7 +40,7 @@ public class Node {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          } else if (entry.getIcon().text != null) {
             int c = shown ? -1 : 8421504;
-            graphics.drawCenteredString(graphics.font(), entry.getIcon().text, 0, -4, c);
+            graphics.drawCenteredString(net.minecraft.client.Minecraft.getInstance().font, entry.getIcon().text, 0, -4, c);
          }
 
          RenderSystem.enableBlend();
@@ -69,6 +69,12 @@ public class Node {
       }
    }
 
+   private static com.mojang.blaze3d.vertex.BufferBuilder vertex(com.mojang.blaze3d.vertex.BufferBuilder buffer, Matrix4f matrix, float x, float y, float z) {
+      org.joml.Vector3f v = new org.joml.Vector3f(x, y, z);
+      v.mul(matrix);
+      return buffer.vertex(v.x, v.y, v.z);
+   }
+
    public static void drawHexagon(Matrix4f matrix, float scale, float z, int c1, int c2, int a1, int a2) {
       BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormats.POSITION_COLOR);
       float r1 = (c1 >> 16 & 0xFF) / 255.0F;
@@ -77,27 +83,27 @@ public class Node {
       float r2 = (c2 >> 16 & 0xFF) / 255.0F;
       float g2 = (c2 >> 8 & 0xFF) / 255.0F;
       float b2 = (c2 & 0xFF) / 255.0F;
-      buffer.vertex(matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
-      buffer.vertex(matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+      vertex(buffer, matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
       RenderSystem.setShader(GameRenderer::getPositionColorShader);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
-      BufferUploader.drawWithShader(buffer.end());
+      BufferUploader.drawWithShader(buffer.build());
    }
 }

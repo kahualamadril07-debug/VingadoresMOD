@@ -78,7 +78,7 @@ public abstract class HudLayout {
       synchronized (this.elements) {
          for (HudElement e : this.elements) {
             e.graphics = graphics;
-            if (!e.preRender(type, w, h, mouseX, mouseY, event.getPartialTick())) {
+            if (!e.preRender(type, w, h, mouseX, mouseY, event.getPartialTick().getGameTimeDeltaPartialTick(false))) {
                event.setCanceled(true);
                return;
             }
@@ -101,7 +101,7 @@ public abstract class HudLayout {
       synchronized (this.elements) {
          for (HudElement e : this.elements) {
             e.graphics = graphics;
-            e.postRender(type, w, h, mouseX, mouseY, event.getPartialTick());
+            e.postRender(type, w, h, mouseX, mouseY, event.getPartialTick().getGameTimeDeltaPartialTick(false));
          }
       }
    }
@@ -117,12 +117,12 @@ public abstract class HudLayout {
          // fiel: HELMET desenhado por cima dos elementos; ALL por ultimo (objetivo)
          for (HudElement e : this.elements) {
             e.graphics = graphics;
-            e.preRender(HudElement.ElementType.HELMET, w, h, mouseX, mouseY, event.getPartialTick());
+            e.preRender(HudElement.ElementType.HELMET, w, h, mouseX, mouseY, event.getPartialTick().getGameTimeDeltaPartialTick(false));
          }
 
          for (HudElement e : this.elements) {
             e.graphics = graphics;
-            e.postRender(HudElement.ElementType.ALL, w, h, mouseX, mouseY, event.getPartialTick());
+            e.postRender(HudElement.ElementType.ALL, w, h, mouseX, mouseY, event.getPartialTick().getGameTimeDeltaPartialTick(false));
          }
       }
    }

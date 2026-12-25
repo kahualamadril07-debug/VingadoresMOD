@@ -9,9 +9,14 @@ import net.minecraft.world.item.ItemStack;
 public interface IReloadableWeapon {
    String TAG_AMMO = "Ammo";
 
-   int getReloadTime(ItemStack stack, LivingEntity entity, Hero hero);
+   // adaptacao: defaults 0 ate as armas concretas (assinaturas originais preservadas)
+   default int getReloadTime(ItemStack stack, LivingEntity entity, Hero hero) {
+      return 0;
+   }
 
-   int getMaxAmmo(ItemStack stack);
+   default int getMaxAmmo(ItemStack stack) {
+      return 0;
+   }
 
    // fiel: consome 1 munição (se houver)
    default void consumeAmmo(ItemStack stack) {

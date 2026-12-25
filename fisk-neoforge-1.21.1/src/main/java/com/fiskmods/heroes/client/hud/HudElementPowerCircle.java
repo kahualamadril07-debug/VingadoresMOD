@@ -10,7 +10,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
@@ -24,6 +24,12 @@ import org.joml.Matrix4f;
  * Adaptacao 1.21.1: GL imediato vira BufferBuilder POSITION_COLOR.
  */
 public class HudElementPowerCircle extends HudElement {
+
+   private static BufferBuilder vertex(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z) {
+      org.joml.Vector3f v = new org.joml.Vector3f(x, y, z);
+      v.mul(matrix);
+      return buffer.vertex(v.x, v.y, v.z);
+   }
    public HudElementPowerCircle(Minecraft mc) {
       super(mc);
    }
@@ -87,16 +93,16 @@ public class HudElementPowerCircle extends HudElement {
                      for (float f = angle; f > 0.0F; f--) {
                         float rad0 = (float)Math.toRadians(totalAngle + f - 1.0F);
                         float rad1 = (float)Math.toRadians(totalAngle + f);
-                        buffer.vertex(matrix, x + Mth.cos(rad1) * r[0], y + Mth.sin(rad1) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
-                        buffer.vertex(matrix, x + Mth.cos(rad1) * r[1], y + Mth.sin(rad1) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
-                        buffer.vertex(matrix, x + Mth.cos(rad0) * r[1], y + Mth.sin(rad0) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
-                        buffer.vertex(matrix, x + Mth.cos(rad0) * r[0], y + Mth.sin(rad0) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                        vertex(buffer, matrix, x + Mth.cos(rad1) * r[0], y + Mth.sin(rad1) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                        vertex(buffer, matrix, x + Mth.cos(rad1) * r[1], y + Mth.sin(rad1) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                        vertex(buffer, matrix, x + Mth.cos(rad0) * r[1], y + Mth.sin(rad0) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                        vertex(buffer, matrix, x + Mth.cos(rad0) * r[0], y + Mth.sin(rad0) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
                      }
 
                      RenderSystem.setShader(GameRenderer::getPositionColorShader);
                      RenderSystem.enableBlend();
                      RenderSystem.defaultBlendFunc();
-                     BufferUploader.drawWithShader(buffer.end());
+                     BufferUploader.drawWithShader(buffer.build());
                      totalAngle += angle;
                      angle = 360.0F - angle;
                   }
