@@ -19,64 +19,64 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.58s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.44s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 1.00s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.60s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.55s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.04s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.17s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.86s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.39s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.41s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.72s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.31s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.77s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.36s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.32s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.05s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.89s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.14s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.73s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.43s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.36s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.93s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.85s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.19s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.05s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.06s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.64s
-Total runtime: 42.82s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.35s
+Total runtime: 30.12s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityCactusSpike.java:26: error: illegal start of expression
-   public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-                                                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityFireBlast.java:32: error: illegal start of expression
-   public EntityFireBlast(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityFireBlast(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityColdBall.java:32: error: illegal start of expression
-   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-                                                                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityIcicle.java:26: error: illegal start of expression
-   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
-                                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityCactusSpike.java:27: error: illegal start of expression
+   public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityFireBlast.java:33: error: illegal start of expression
+   public EntityFireBlast(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityColdBall.java:33: error: illegal start of expression
+   public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityIcicle.java:27: error: illegal start of expression
+   public EntityIcicle(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+   ^
 4 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798213939124.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798214157600.json
 
 FAILURE: Build failed with an exception.
 
@@ -88,5 +88,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 27s
+BUILD FAILED in 1m 3s
 2 actionable tasks: 2 executed
