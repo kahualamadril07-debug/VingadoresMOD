@@ -1,18 +1,20 @@
 package com.fiskmods.heroes.common.compat;
 
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.levelgen.feature.Feature;
-
 /** Stub fiel de cpw.mods.fml.common.registry.GameRegistry (1.7.10). */
 public class GameRegistry {
-   public static void registerBlock(Block block, String name) { }
-   public static void registerItem(Item item, String name) { }
-   public static void registerTileEntity(Class<? extends BlockEntity> cls, String name) { }
-   public static void registerWorldGenerator(Object generator, int weight) { }
-   public static void registerFuelHandler(Object handler) { }
-   public static Object findUniqueIdentifierFor(Block block) { return null; }
-   public static void addShapelessRecipe(Object output, Object... params) { }
+   public enum Type { BLOCK, ITEM, RECIPE }
+
+   public static Object findUnique(Object mod, String name, Object type) { return null; }
+   public static void registerWorldGenerator(Object generator, int modGenerationWeight) { }
+   public static void registerTileEntity(Class clazz, String id) { }
+   public static void registerTileEntityWithAlternatives(Class clazz, String id, String... alternatives) { }
+   public static void registerFuelHandler(Class clazz) { }
+   public static void registerSoundEvent(Object location) { }
+   public static void registerEntityID(Class clazz, String name, int id) { }
+   public static void registerItemRenderer(Object item, Object renderer) { }
+   public static void registerBlockHandler(Object handler) { }
+   public static void register(Object obj) { }
    public static void addRecipe(Object output, Object... params) { }
+   public static void addShapelessRecipe(Object output, Object... params) { }
+   public static void addSmelting(Object input, Object output, float xp) { }
 }

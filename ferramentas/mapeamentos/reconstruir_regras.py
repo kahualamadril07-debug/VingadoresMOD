@@ -13,6 +13,19 @@ def add(pat, rep):
     if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
         pat = pat + r'\b'
     REGRAS.append((pat, rep))
+add(r'cpw\.mods\.fml\.common\.network\.IGuiHandler', 'com.fiskmods.heroes.common.network.IGuiHandler')
+add(r'cpw\.mods\.fml\.client\.config\.IConfigElement', 'com.fiskmods.heroes.client.compat.config.IConfigElement')
+add(r'cpw\.mods\.fml\.client\.config\.DummyConfigElement\.DummyCategoryElement', 'com.fiskmods.heroes.client.compat.config.DummyConfigElement.DummyCategoryElement')
+add(r'cpw\.mods\.fml\.client\.config\.', 'com.fiskmods.heroes.client.compat.config.')
+add(r'net\.minecraftforge\.client\.IRenderHandler', 'com.fiskmods.heroes.client.compat.IRenderHandler')
+add(r'net\.minecraft\.client\.model\.TexturedQuad', 'com.fiskmods.heroes.client.compat.TexturedQuad')
+add(r'net\.minecraft\.client\.model\.TexturedVertex', 'com.fiskmods.heroes.client.compat.TexturedVertex')
+add(r'net\.minecraft\.client\.gui\.GuiTextField', 'com.fiskmods.heroes.client.compat.GuiTextField')
+add(r'net\.minecraft\.client\.resources\.IResourceManagerReloadListener', 'net.minecraft.server.packs.resources.ResourceManagerReloadListener')
+add(r'cpw\.mods\.fml\.common\.registry\.GameRegistry', 'com.fiskmods.heroes.common.compat.GameRegistry')
+add(r'net\.minecraft\.block\.dispenser\.IBehaviorDispenseItem', 'com.fiskmods.heroes.common.compat.IBehaviorDispenseItem')
+add(r'net\.minecraft\.core\.dispenser\.DispenseItemBehavior', 'com.fiskmods.heroes.common.compat.IBehaviorDispenseItem')
+
 add(r'net\.minecraft\.world\.WorldProvider', 'com.fiskmods.heroes.common.compat.WorldProvider')
 add(r'net\.minecraft\.world\.level\.WorldProvider', 'com.fiskmods.heroes.common.compat.WorldProvider')
 add(r'net\.minecraft\.world\.gen\.feature\.WorldGenMinable', 'com.fiskmods.heroes.common.compat.WorldGenMinable')

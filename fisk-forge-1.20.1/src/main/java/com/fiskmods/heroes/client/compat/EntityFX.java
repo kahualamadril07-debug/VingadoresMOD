@@ -287,7 +287,6 @@ public class EntityFX {
    public Object velocityChanged = null;
    public Object whipPull = null;
    public Object width = null;
-   public Object worldObj = null;
    public Object xRotO = null;
    public Object xo = null;
    public Object yBodyRot = null;
@@ -302,15 +301,10 @@ public class EntityFX {
    public float particleScale = 1, particleGravity = 0;
    public double posX = 0, posY = 0, posZ = 0;
    public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-   public double motionX = 0, motionY = 0, motionZ = 0;
-   public boolean noClip = false;
-   public boolean isDead = false;
-   public Object worldObj = null;
    public void onUpdate() { }
    public void renderParticle(Object tess, float a, float b, float c, float d, float e, float f) { }
    public int getFXLayer() { return 0; }
    public void setPosition(double x, double y, double z) { }
-   public void setDead() { isDead = true; }
    public void setAlphaF(float a) { particleAlpha = a; }
    public void setRBGColorF(float r, float g, float b) { particleRed = r; particleGreen = g; particleBlue = b; }
    public float getRedColorF() { return particleRed; }

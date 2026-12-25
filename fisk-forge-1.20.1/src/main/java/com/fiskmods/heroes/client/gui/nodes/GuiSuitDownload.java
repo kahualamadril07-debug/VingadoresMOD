@@ -18,7 +18,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import com.fiskmods.heroes.client.compat.Gui;
+import com.fiskmods.heroes.client.compat.GuiTextField;
 import com.fiskmods.heroes.client.compat.IProgressMeter;
 import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.item.ItemStack;

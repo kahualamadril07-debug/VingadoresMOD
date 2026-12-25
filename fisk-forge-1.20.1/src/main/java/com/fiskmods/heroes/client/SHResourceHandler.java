@@ -48,12 +48,12 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.IReloadableResourceManager;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.client.resources.IResourceManagerReloadListener;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 
-public enum SHResourceHandler implements IResourceManagerReloadListener {
+public enum SHResourceHandler implements ResourceManagerReloadListener {
    INSTANCE;
 
    private static final String MISSING_TRAIL = "{\"fade\":10,\"lightning\":{\"color\":0xFF4D00,\"density\":6,\"differ\":0.435}}";

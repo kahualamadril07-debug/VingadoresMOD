@@ -1,8 +1,6 @@
 package com.fiskmods.heroes.client.compat;
 
-import net.minecraft.world.level.Level;
-
-/** Stub fiel de net.minecraft.client.IRenderHandler (1.7.10). */
-public interface IRenderHandler {
-   void render(float partialTicks, Level world, net.minecraft.client.Minecraft mc);
+/** Classe abstrata fiel de net.minecraftforge.client.IRenderHandler (1.7.10). */
+public abstract class IRenderHandler {
+   public abstract void render(float partialTicks, Object world, Object mc);
 }

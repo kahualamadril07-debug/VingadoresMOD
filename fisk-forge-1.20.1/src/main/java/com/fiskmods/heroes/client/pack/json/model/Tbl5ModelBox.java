@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBox;
 import com.fiskmods.heroes.client.compat.ModelRenderer;
 import com.fiskmods.heroes.client.compat.PositionTextureVertex;
-import com.fiskmods.heroes.client.compat.ModelBox;
+import com.fiskmods.heroes.client.compat.TexturedQuad;
 import com.fiskmods.heroes.client.compat.Tessellator;
 
 public class Tbl5ModelBox extends ModelBox {
