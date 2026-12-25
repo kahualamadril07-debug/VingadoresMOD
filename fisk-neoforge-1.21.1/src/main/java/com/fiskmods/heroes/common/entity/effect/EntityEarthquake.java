@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.entity.effect;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
@@ -20,7 +21,7 @@ public class EntityEarthquake extends AbstractEntityCastEffect {
       this.radius = radius;
       this.knockback = knockback;
       this.duration = duration;
-      this.setOwner(entity);
+      this.casterEntity = entity;
       this.setPos(vec3.x, vec3.y, vec3.z);
    }
 

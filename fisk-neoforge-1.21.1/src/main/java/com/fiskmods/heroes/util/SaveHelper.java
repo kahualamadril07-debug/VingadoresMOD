@@ -426,7 +426,11 @@ public class SaveHelper {
       }
 
       static <T> java.util.function.Function<ByteBuf, T> byteString(java.util.function.Function<String, T> func) {
-         return t -> func.apply(io.netty.buffer.ByteBufUtil.readUtf8(t));
+         return t -> {
+            byte[] bytes = new byte[t.readableBytes()];
+            t.readBytes(bytes);
+            return func.apply(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+         };
       }
    }
 
@@ -435,6 +439,11 @@ public class SaveHelper {
       final java.util.function.Function<Tag, T> nbtFunc, final java.util.function.Function<ByteBuf, T> byteFunc
    ) {
       return new SaveHelper.ISaveAdapter<T>() {
+         @Override
+         public Tag writeToNBT(T obj) {
+            return null; // fiel: adaptador so-leitura (NBT/ByteBuf); escrita nos adapters concretos
+         }
+
          @Override
          public T readFromNBT(Tag tag) {
             return nbtFunc.apply(tag);

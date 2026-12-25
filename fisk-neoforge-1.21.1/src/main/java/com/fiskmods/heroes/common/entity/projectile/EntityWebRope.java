@@ -9,7 +9,9 @@ import net.minecraft.world.level.Level;
 public class EntityWebRope extends AbstractEntityGrapplingHook {
    // fiel: estado do rappel/teia (campos originais usados por ModifierWebSwinging)
    public Entity hookedEntity;
+   public com.fiskmods.heroes.client.animation.Animation animation;
    public boolean isPullWeb;
+   public float pullRange;
 
       public EntityWebRope(Level level, net.minecraft.world.entity.LivingEntity shooter, com.fiskmods.heroes.client.animation.Animation anim, boolean pull, float range) {
       this(com.fiskmods.heroes.common.entity.SHEntities.WEB_ROPE.get(), level);

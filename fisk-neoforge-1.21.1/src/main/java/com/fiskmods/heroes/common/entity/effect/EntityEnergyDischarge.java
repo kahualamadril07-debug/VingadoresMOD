@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.entity.effect;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
@@ -16,7 +17,7 @@ public class EntityEnergyDischarge extends EntityLightningCast {
       this.target = entity;
       this.targetPos = vec3;
       this.explode = explode;
-      this.setOwner(caster);
+      this.casterEntity = caster;
       this.setPos(caster.getX(), caster.getEyeY() - 0.1F, caster.getZ());
    }
 

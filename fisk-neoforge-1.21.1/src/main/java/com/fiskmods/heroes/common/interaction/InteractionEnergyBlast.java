@@ -50,7 +50,8 @@ public class InteractionEnergyBlast extends InteractionBase {
             }
 
             if (mop == null) {
-               mop = net.minecraft.world.phys.BlockHitResult.createMiss(Vectors.getOffsetCoords(sender, 0.0, 0.0, range), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(Vectors.getOffsetCoords(sender, 0.0, 0.0, range)));
+               Vec3 missVec = Vectors.getOffsetCoords(sender, 0.0, 0.0, range);
+               mop = new net.minecraft.world.phys.BlockHitResult(missVec, net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(missVec), true);
             }
 
             sender.level().addFreshEntity(new EntityEnergyBlast(sender.level(), sender, mop.getLocation()));

@@ -69,10 +69,9 @@ public class InteractionGroundSmash extends InteractionBase {
                            && !state.hasBlockEntity()
                            && state.canOcclude()
                            && state.getDestroySpeed(world, pos) >= 0.0F) {
-                           FallingBlockEntity entity = new FallingBlockEntity(world, info.x + x + 0.5F, info.y + y + 0.5F, info.z + z + 0.5F, state);
+                           FallingBlockEntity entity = FallingBlockEntity.fall(world, pos, state); // 1.21.1: fabrica estatica (ctor direto nao existe)
                            entity.setDeltaMovement(entity.getDeltaMovement().add(0.0, 0.5, 0.0));
                            entity.time = -100;
-                           entity.cancelDrop = false;
                            entity.setHurtsEntities(100.0F, 100);
                            world.addFreshEntity(entity);
                            world.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);

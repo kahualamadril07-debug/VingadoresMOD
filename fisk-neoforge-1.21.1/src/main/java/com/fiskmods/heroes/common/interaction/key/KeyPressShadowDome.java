@@ -32,7 +32,7 @@ public class KeyPressShadowDome extends KeyPressBase {
       if (side.isServer()) {
          int id = Vars.LIGHTSOUT_ID.get(sender);
          Entity entity = sender.level().getEntity(id);
-         if (entity instanceof EntityShadowDome && entity.getId() > 10) {
+         if (entity instanceof EntityShadowDome && entity.tickCount > 10) {
             ((EntityShadowDome)entity).setDissolving(true);
          }
       }

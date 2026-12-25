@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.entity.effect;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
@@ -12,7 +13,7 @@ public class EntityEnergyBlast extends AbstractEntityCastEffect {
    public EntityEnergyBlast(Level level, net.minecraft.world.entity.LivingEntity caster, Vec3 vec3) {
       this(com.fiskmods.heroes.common.entity.SHEntities.ENERGY_BLAST.get(), level);
       this.target = vec3;
-      this.setOwner(caster);
+      this.casterEntity = caster;
       this.setPos(caster.getX(), caster.getEyeY() - 0.1F, caster.getZ());
    }
 

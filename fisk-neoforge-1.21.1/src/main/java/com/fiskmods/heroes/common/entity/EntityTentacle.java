@@ -9,6 +9,8 @@ import net.minecraft.world.level.Level;
 public class EntityTentacle extends Entity {
    // fiel: entidade presa pelo tentáculo
    public Entity hookedEntity;
+   // fiel: quem conjurou (original: private EntityLivingBase casterEntity)
+   public net.minecraft.world.entity.LivingEntity casterEntity;
    public EntityTentacle(EntityType<?> type, Level level) {
       super(type, level);
    }
@@ -36,7 +38,7 @@ public class EntityTentacle extends Entity {
       this.chargeTime = chargeTime;
       this.range = range;
       this.grief = grief;
-      this.setOwner(caster);
+      this.casterEntity = caster;
       this.setPos(caster.getX(), caster.getY(), caster.getZ());
    }
 

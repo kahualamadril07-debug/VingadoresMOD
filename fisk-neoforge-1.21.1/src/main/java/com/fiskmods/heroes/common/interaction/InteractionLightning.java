@@ -50,7 +50,8 @@ public class InteractionLightning extends InteractionBase {
             float range = e.get(PowerProperty.RANGE);
             HitResult mop = Raytrace.rayTrace(sender, range, 0, 1.0F);
             if (mop == null) {
-               mop = net.minecraft.world.phys.BlockHitResult.createMiss(Vectors.getOffsetCoords(sender, 0.0, 0.0, range), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(Vectors.getOffsetCoords(sender, 0.0, 0.0, range)));
+               Vec3 missVec = Vectors.getOffsetCoords(sender, 0.0, 0.0, range);
+               mop = new net.minecraft.world.phys.BlockHitResult(missVec, net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(missVec), true);
             }
 
             if (mop != null && mop.getLocation() != null) {
