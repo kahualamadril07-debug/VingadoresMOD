@@ -68,3 +68,17 @@ Fundacao: projeto NeoForge 1.21.1, classe principal fiel, proxies, CI com build 
 - Verificacao real: build + jar + SERVIDOR DEDICADO sobe limpo ("Done (") com tudo carregado
 
 **Proximos lotes da Fase 2:** comandos Brigadier (7 comandos originais), SHSounds (sons), entidades/projeteis.
+
+**Lote 2 — CONCLUÍDO E VERIFICADO (run 51751562897, VERDE):**
+- 7 comandos originais portados para Brigadier (nativos 1.21.1) com sintaxe, permissoes e chaves
+  de traducao originais preservadas: /speedxp, /seemartians, /suit, /stateffect, /fiskheroes
+  (reload/rules/structure/fabricator), /forceslow e /heropacks (apenas servidor dedicado,
+  condicao fiel do original — CommandSelection.name().contains("DEDICATED"))
+- CommandSH base fiel (PERM_NONE/LTD/OPANY/OPPLAYER/CONSOLE, helpers de feedback/estilo)
+- CommandSuit com todas as chaves NBT originais (Id, Random/TierBias, Iterate, Seed, Equip, Force,
+  Durability, Equipment) e a mensagem fiel bloqueando o traje spodermen
+- SHSounds: 56 sons originais registrados com identificadores fieis (fiskheroes:block.pizza.dig etc.)
+- SoundType BLOCK_PIZZA fiel (break/step = sons originais do pizza)
+- Verificacao real: build + jar + SERVIDOR DEDICADO sobe limpo ("Done (") com comandos e sons carregados
+
+**Proximo lote da Fase 2 (final):** entidades/projeteis + traducoes (en_US/pt_BR originais) — depois fase 3.
