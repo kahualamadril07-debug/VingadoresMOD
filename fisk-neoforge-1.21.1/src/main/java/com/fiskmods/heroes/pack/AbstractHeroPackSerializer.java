@@ -57,10 +57,10 @@ public abstract class AbstractHeroPackSerializer {
          FabricatorRecipe.class, new FabricatorRecipe.Adapter(), "Fabricator Recipe", "fabricator/recipes", (byte)6, IHeroPack::getFabricatorRecipes
       );
       LOADERS[7] = new HeroPackObjectLoader(
-         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, t -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
+         FiskTagWeapon.class, new FiskTagWeapon.Adapter(), "FiskTag Weapon", "fisktag/weapons", (byte)7, (IHeroPack t) -> (Map<ResourceLocation, FiskTagWeapon>)(Map<?, ?>)t.getFTWeapons()
       );
       LOADERS[8] = new HeroPackObjectLoader(
-         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, t -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
+         FiskTagConfig.class, new FiskTagConfig.Adapter(), "FiskTag Configuration", "fisktag/configurations", (byte)8, (IHeroPack t) -> (Map<ResourceLocation, FiskTagConfig>)(Map<?, ?>)t.getFTConfigs()
       );
    }
 }
