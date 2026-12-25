@@ -249,5 +249,23 @@ EffectTrail, HeroRenderer, RenderPropTrail, PropAccess, HeroRenderProp, Abstract
 overload, DataVarInterp.interpolate(Entity), WorldHelper.getLoadedBlockEntities (hook fase 7).
 Hooks: render/partículas/áudio cliente (fase 4), rede MessageUpdateEffects/MessageSoundDispatch (fase 7),
 carregamento de packs JSON (fase 3 lote heropacks), block entities carregados (fase 7).
-**PROXIMO: lote 5** (resto do núcleo de heróis: Hero/HeroTracker/HeroRegistry/SHPlayerData completo) →
-lotes 6–8.
+#### Lote 5 — CONCLUÍDA (run 51781511725 VERDE: build + jar + servidor "Done (")
+**ItemHeroArmor FIEL COMPLETO** (604 linhas originais): constantes NBT originais (HeroType/Temp/Upgrades/
+Equipment/NeedsUnlock — o port anterior usava chaves erradas!), canPlayerWear/getArmorType/getName (chave
+item.superhero_armor.name c/ .version/.alt)/damageArmor (canArmorBlock+DAMAGE_REDUCTION+durabilidade)/
+appendHoverText (tooltip completo: tier/equipamento/conjunto completo/poderes/atributos c/ augments)/
+getListItems (aba criativa)/getPageLink/register/create×2/get×2 (migracao Temp->HeroType)/set/getUpgrades/
+setUpgrades/getWeapons (CompoundTag simples + ListTag c/ Index)/setWeapons/isSurvival/setSurvival;
+ITachyonCharged (getTachyonMaxCharge=200/isTachyonBattery/renderTachyonBar)+IItemListEntry implementados.
+**Núcleo**: HeroIteration.lookup/vanityUnlock fiel (CommonProxy.ACHIEVEMENTS Map original -> AchievementSH
++VANITY_UNLOCKS), Hero.isHidden/getAttributeProfile(ItemStack), IDualItem.test estático fiel, PackReference
+campos originais (fileName/domain/name/watermark/marketplace), IAttributeProfile interface FIEL completa
+(postInit/addAttribute/inheritDefaults/revokeAugments/supply/get(ArmorAttribute)/Empty), HeroRegistry
+runtime registration deny fiel, CommonProxy.ACHIEVEMENTS, HeroPackLoader.INSTANCE público + getPack fiel c/
+mapa de packs, HeroRenderer membros p/ getTexture/getItemIcons/setupRenderLayers (render fase 4).
+SaveHelper.saveItemStack/loadItemStack (ItemStack NBT 1.21.1 via RegistryAccess.EMPTY).
+Hero/HeroIteration/HeroRegistry/LegacyHeroManager/SHPlayerData/SHEntityData verificados — já fiéis dos lotes
+anteriores (capability/rede são hooks legítimos das fases 7).
+Hooks: render de armadura/modelo/ícones (fase 4), encantamentos (fase 5), ISpecialArmor/propriedades de
+dano (fase 7), packs carregados (fase 3 lote heropacks), conquistas vanity (fase 7).
+**PROXIMO: lote 6** (fabricator/recipe) → lotes 7–8.
