@@ -325,3 +325,23 @@ dano (fase 7), packs carregados (fase 3 lote heropacks), conquistas vanity (fase
 **PROXIMO: lote wiring** (registros restantes em CommonProxy.init: ver seção) → **Fase 4**
 (cliente/render/GUI/keybinds — PowerHud já lido, reescrever fiel) → Fase 5 (gameboii/fsk/bookapi/
 asm) → Fase 6 (2884 assets) → Fase 7 (rede/datapacks/integrações) → Fase 8 (verificação total).
+
+#### Wiring — CONCLUÍDA (run 51816203618 VERDE: build + jar + servidor "Done (")
+- **CommonProxy.preInit() fiel**: Rule.init(), DataVar.init() (JS accessors + init de todas as
+  Vars — atenção: só funciona agora porque FiskRegistryEntry.setRegistryName minusculiza o path
+  do ResourceLocation, adaptação obrigatória 1.21.1; chaves dos mapas ficam originais),
+  Modifier.register(), StatEffect.register(), FabricatorCriteria.register(),
+  thread RewardHelper.fetchStats. Hooks marcados no código: Cartridge (fase 5),
+  SHNetworkManager pacotes (fase 7), SHPotions (já em FiskHeroes), ArrowTypeManager (lote
+  arrowtype), ModDimensions (fase 7 datapack), handlers de eventos + GuiHandler (fase 4).
+- **CommonProxy.init() fiel**: SHRecipes.register() ligado; ModBlocks/ModItems via RegisterEvent,
+  SHEntities em FiskHeroes.construction, SHAchievements/SHEnchantments/estruturas/worldgen/
+  villagers/loot via datapack na fase 7.
+- **registerAdapters() completo**: AnimationState.Adapter, CooldownContainer.Adapter,
+  WallCrawling.Adapter (novo, fiel: Side/Inverted, enabled = side != 1; WallCrawling agora
+  implementa ISerializableObject com writeToNBT/toBytes originais), DimensionalCoords e Hero via
+  ISaveAdapter.create (fábrica adicionada à interface; witness explícito <T> necessário).
+  Quiver fica pro lote arrowtype (ctor(long) + ISerializableObject no Quiver integral).
+
+**PROXIMO: Fase 4 — cliente** (ClientProxy, keybinds reais SHKeyBinds, PowerHud fiel já lido,
+render/GUI) → Fase 5 → 6 → 7 → 8.

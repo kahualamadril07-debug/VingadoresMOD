@@ -131,6 +131,12 @@ public class FiskHeroes {
       modEventBus.addListener(this::onRegisterEvent);
       modEventBus.addListener(this::preInit);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
+
+      // fiel: SHKeyBinds.register() no ClientProxy.preInit original — no 1.21.1 o registro
+      // de teclas acontece via RegisterKeyMappingsEvent (mod bus, somente cliente)
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         modEventBus.addListener(com.fiskmods.heroes.client.keybinds.SHKeyBinds::register);
+      }
    }
 
    // Fiel: construction(FMLConstructionEvent) — Hero.REGISTRY.construct + SHPotions.construct
