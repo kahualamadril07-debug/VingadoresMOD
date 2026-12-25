@@ -38,7 +38,7 @@ public class ModifierResistance extends Modifier {
       DamageType type;
       if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && (type = entry.get(PowerProperty.DAMAGE_TYPE)).isPresent(source)) {
          if (type == DamageType.BULLET && source instanceof DamageSourceProjectile dsp) {
-            SimulatedProjectile projectile = dsp.getProjectile();
+            SimulatedProjectile projectile = ((com.fiskmods.heroes.common.damage.DamageSourceProjectile)dsp).field_76382_s;
             if (projectile.behavior instanceof IPiercingProjectileBehavior piercing
                && piercing.canPierceDurability(projectile, entity)) {
                return amount;

@@ -91,8 +91,11 @@ public class SpellEarthSwallow extends Spell {
    }
 
    private boolean canTarget(LivingEntity caster, LivingEntity entity) {
-      return !(entity instanceof EntitySpellDuplicate)
-         && (!(caster instanceof EntitySpellDuplicate dup) || !dup.isOwner(entity))
+      // fiel: EntitySpellDuplicate era EntityLivingBase no original — checa via Entity (1.21.1)
+      Entity e = entity;
+      Entity c = caster;
+      return !(e instanceof EntitySpellDuplicate)
+         && (!(c instanceof EntitySpellDuplicate dup) || !dup.isOwner(entity))
          && !SHHelper.isEarthCrackTarget(entity);
    }
 

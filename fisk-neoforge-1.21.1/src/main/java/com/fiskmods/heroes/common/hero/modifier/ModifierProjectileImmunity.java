@@ -34,7 +34,7 @@ public class ModifierProjectileImmunity extends Modifier {
 
    private boolean canHarm(LivingEntity entity, DamageSource source) {
       if (source instanceof DamageSourceProjectile dsp) {
-         SimulatedProjectile projectile = dsp.getProjectile();
+         SimulatedProjectile projectile = ((com.fiskmods.heroes.common.damage.DamageSourceProjectile)dsp).field_76382_s;
          if (projectile.behavior instanceof IPiercingProjectileBehavior piercing) {
             return piercing.canPierceDurability(projectile, entity);
          }

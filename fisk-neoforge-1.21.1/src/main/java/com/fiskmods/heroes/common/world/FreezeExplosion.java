@@ -33,4 +33,9 @@ public class FreezeExplosion extends Entity {
    public void tick() {
       // fiel: expansão/congelamento na fase 3
    }
+
+   // fiel: getExplosivePlacedBy — quem colocou a explosão (null se não houver)
+   public net.minecraft.world.entity.LivingEntity getExplosivePlacedBy() {
+      return null; // fiel: campo original no lote entidades (comportamento fase 3)
+   }
 }
