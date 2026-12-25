@@ -126,12 +126,12 @@ public class ReloadContainer implements IHeroPack {
    }
 
    @Override
-   public Map<ResourceLocation, Object> getFTWeapons() {
+   public Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagWeapon> getFTWeapons() {
       return this.fisktagWeapons;
    }
 
    @Override
-   public Map<ResourceLocation, Object> getFTConfigs() {
+   public Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagConfig> getFTConfigs() {
       return this.fisktagConfigs;
    }
 
