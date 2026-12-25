@@ -18,12 +18,13 @@ public abstract class EntitySHSmokeFX extends EntitySHFX {
       this.zo = z;
    }
 
-   protected void setSize(float width, float height) {
+   @Override
+   public void setSize(float width, float height) {
       double x = this.x;
       double y = this.y;
       double z = this.z;
       super.setSize(width, height);
-      this.func_70107_b(x, y, z);
+      this.setPosition(x, y, z);
    }
 
    public void tick() {
@@ -46,3 +47,4 @@ public abstract class EntitySHSmokeFX extends EntitySHFX {
          this.zd *= 0.7;
       }
    }
+}

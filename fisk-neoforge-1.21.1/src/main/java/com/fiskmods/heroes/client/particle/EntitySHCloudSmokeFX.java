@@ -44,3 +44,4 @@ public class EntitySHCloudSmokeFX extends EntitySHSmokeFX {
          this.zd *= 0.7;
       }
    }
+}

@@ -20,3 +20,4 @@ public class EntitySHGunSmokeFX extends EntitySHSmokeFX {
       this.rCol = (float)(this.rCol + (0.4 - this.rCol) / this.lifetime);
       this.gCol = this.bCol = this.rCol;
    }
+}

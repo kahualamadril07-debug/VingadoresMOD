@@ -31,7 +31,6 @@ public class EntitySHFlightSmokeFX extends EntitySHSmokeFX {
          this.quadSize /= 1.5F;
       }
    }
-   }
 
    public static class Provider implements ParticleProvider<SimpleParticleType> {
       private final SpriteSet sprites;

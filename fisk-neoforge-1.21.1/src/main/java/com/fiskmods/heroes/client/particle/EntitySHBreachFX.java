@@ -57,3 +57,4 @@ public class EntitySHBreachFX extends EntitySHFX {
          this.remove();
       }
    }
+}
