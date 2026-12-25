@@ -59,7 +59,7 @@ public enum JSHeroesResources {
    }
 
    private void reload(List<IResourcePack> packs, HeroPackEngine.ResourceReloadScope scope) {
-      SimpleReloadableResourceManager manager = (SimpleReloadableResourceManager)mc.getResourceManager();
+      ReloadableResourceManager manager = (ReloadableResourceManager)mc.getResourceManager();
       ProgressBar bar = ProgressManager.push("Loading Resources", packs.size() + 1, true);
       Iterator<IResourcePack> iter = packs.iterator();
       this.warnings.clear();

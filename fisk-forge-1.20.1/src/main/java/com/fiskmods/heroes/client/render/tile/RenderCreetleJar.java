@@ -8,7 +8,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Render;
 import com.fiskmods.heroes.client.compat.RenderManager;
-import com.fiskmods.heroes.client.compat.RenderLiving;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import com.fiskmods.heroes.util.MovingObjectPosition;
@@ -47,14 +47,14 @@ public class RenderCreetleJar extends TileEntitySpecialRenderer {
          if (Minecraft.isGuiEnabled() && tile.getCustomName() != null) {
             MovingObjectPosition mop = Minecraft.getInstance().objectMouseOver;
             Render render = RenderManager.instance.getEntityRenderObject(creetle);
-            if (render instanceof RendererLivingEntity
+            if (render instanceof LivingEntityRenderer
                && mop != null
                && mop.blockX == tile.x
                && mop.blockY == tile.y
                && mop.blockZ == tile.z) {
                double dist = creetle.distanceToSqr(Minecraft.getInstance().player);
                float f = 0.02666667F;
-               SHReflection.renderNametag((RendererLivingEntity)render, creetle, 0.0, 0.4, 0.0, tile.getCustomName(), f, dist);
+               SHReflection.renderNametag((LivingEntityRenderer)render, creetle, 0.0, 0.4, 0.0, tile.getCustomName(), f, dist);
             }
          }
       }

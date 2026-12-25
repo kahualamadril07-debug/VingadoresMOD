@@ -24,7 +24,7 @@ import com.fiskmods.heroes.client.compat.RenderPig;
 import com.fiskmods.heroes.client.compat.RenderSheep;
 import com.fiskmods.heroes.client.compat.RenderSnowMan;
 import com.fiskmods.heroes.client.compat.RenderWolf;
-import com.fiskmods.heroes.client.compat.RenderLiving;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -115,9 +115,9 @@ public class RenderStickyWeb extends RenderWebProjectile {
                front /= 1.75F;
             }
 
-            if (!isFirstPerson && render instanceof RendererLivingEntity) {
+            if (!isFirstPerson && render instanceof LivingEntityRenderer) {
                GL11.glScalef(-1.0F, 1.0F, -1.0F);
-               SHReflection.rotateCorpse((RendererLivingEntity)render, web.hitEntity, web.hitEntity.tickCount + partialTicks, 0.0F, partialTicks);
+               SHReflection.rotateCorpse((LivingEntityRenderer)render, web.hitEntity, web.hitEntity.tickCount + partialTicks, 0.0F, partialTicks);
                GL11.glScalef(-1.0F, 1.0F, -1.0F);
             }
 

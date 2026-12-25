@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import com.fiskmods.heroes.client.compat.GuiScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.GuiContainer;
@@ -21,7 +21,7 @@ import com.fiskmods.heroes.client.compat.EntityRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import com.fiskmods.heroes.client.compat.WorldRenderer;
 import com.fiskmods.heroes.client.compat.RenderPlayer;
-import com.fiskmods.heroes.client.compat.RenderLiving;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.TextureManager;
 import com.fiskmods.heroes.client.compat.TextureMap;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
@@ -87,12 +87,12 @@ public class SHReflection {
       renderNametagMethod = SHReflection.MethodBuilder.in(RenderPlayer.class, void.class)
          .with(LivingEntity.class, double.class, double.class, double.class, String.class, float.class, double.class)
          .find("func_96449_a");
-      renderNametagLivingMethod = SHReflection.MethodBuilder.in(RendererLivingEntity.class, void.class)
+      renderNametagLivingMethod = SHReflection.MethodBuilder.in(LivingEntityRenderer.class, void.class)
          .with(LivingEntity.class, double.class, double.class, double.class, String.class, float.class, double.class)
          .find("func_96449_a");
-      clearResourcesMethod = SHReflection.MethodBuilder.in(SimpleReloadableResourceManager.class, void.class).with().find("func_110543_a", "clearResources");
+      clearResourcesMethod = SHReflection.MethodBuilder.in(ReloadableResourceManager.class, void.class).with().find("func_110543_a", "clearResources");
       drawHoveringTextMethod = SHReflection.MethodBuilder.in(GuiScreen.class, void.class).with(List.class, int.class, int.class).find("func_146283_a");
-      rotateCorpseMethod = SHReflection.MethodBuilder.in(RendererLivingEntity.class, void.class)
+      rotateCorpseMethod = SHReflection.MethodBuilder.in(LivingEntityRenderer.class, void.class)
          .with(LivingEntity.class, float.class, float.class, float.class)
          .find("func_77043_a", "rotateCorpse");
       setCurrentCreativeTabMethod = SHReflection.MethodBuilder.in(CreativeModeInventoryScreen.class, void.class)
@@ -111,8 +111,8 @@ public class SHReflection {
       mapRegisteredSpritesField = new SHReflection.GenericField<>(TextureMap.class, Map.class, "field_110574_e", "mapRegisteredSprites");
       damagedBlocksField = new SHReflection.GenericField<>(LevelRenderer.class, Map.class, "field_72738_E", "damagedBlocks");
       currentScrollField = new SHReflection.GenericField<>(CreativeModeInventoryScreen.class, float.class, "field_147067_x", "currentScroll");
-      serverBeingAddedField = new SHReflection.GenericField<>(GuiMultiplayer.class, ServerData.class, "field_146811_z");
-      addingServerField = new SHReflection.GenericField<>(GuiMultiplayer.class, boolean.class, "field_146806_v");
+      serverBeingAddedField = new SHReflection.GenericField<>(JoinMultiplayerScreen.class, ServerData.class, "field_146811_z");
+      addingServerField = new SHReflection.GenericField<>(JoinMultiplayerScreen.class, boolean.class, "field_146806_v");
       slotField = new SHReflection.GenericField<>(GuiContainer.class, Slot.class, "field_147006_u", "theSlot");
       worldRenderersField = new SHReflection.GenericField<>(LevelRenderer.class, WorldRenderer[].class, "field_72765_l", "worldRenderers");
 
@@ -154,13 +154,13 @@ public class SHReflection {
 
    @SideOnly(Side.CLIENT)
    public static void renderNametag(
-      RendererLivingEntity instance, LivingEntity entity, double x, double y, double z, String username, float p_96449_9_, double p_96449_10_
+      LivingEntityRenderer instance, LivingEntity entity, double x, double y, double z, String username, float p_96449_9_, double p_96449_10_
    ) {
       renderNametagLivingMethod.invoke(instance, entity, x, y, z, username, p_96449_9_, p_96449_10_);
    }
 
    @SideOnly(Side.CLIENT)
-   public static void clearResources(SimpleReloadableResourceManager instance) {
+   public static void clearResources(ReloadableResourceManager instance) {
       clearResourcesMethod.invoke(instance);
    }
 
@@ -170,7 +170,7 @@ public class SHReflection {
    }
 
    @SideOnly(Side.CLIENT)
-   public static void rotateCorpse(RendererLivingEntity instance, LivingEntity entity, float f, float f1, float f2) {
+   public static void rotateCorpse(LivingEntityRenderer instance, LivingEntity entity, float f, float f1, float f2) {
       rotateCorpseMethod.invoke(instance, entity, f, f1, f2);
    }
 
@@ -206,7 +206,7 @@ public class SHReflection {
    }
 
    @SideOnly(Side.CLIENT)
-   public static void addServer(GuiMultiplayer multiplayer, ServerData data) {
+   public static void addServer(JoinMultiplayerScreen multiplayer, ServerData data) {
       addingServerField.set(multiplayer, true);
       serverBeingAddedField.set(multiplayer, data);
       multiplayer.mc.displayGuiScreen(new GuiScreenAddServer(multiplayer, data));

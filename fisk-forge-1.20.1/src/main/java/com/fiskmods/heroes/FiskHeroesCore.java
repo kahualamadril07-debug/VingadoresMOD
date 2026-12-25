@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.storage.LevelStorageSource;
+import net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess;
 import net.minecraft.world.level.storage.LevelData;
 
 public class FiskHeroesCore extends DummyModContainer implements WorldAccessContainer {
@@ -77,7 +77,7 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
       return this;
    }
 
-   public CompoundTag getDataForWriting(SaveHandler handler, LevelData info) {
+   public CompoundTag getDataForWriting(LevelStorageSource.LevelStorageAccess handler, LevelData info) {
       CompoundTag tag = new CompoundTag();
       LegacyHeroManager.INSTANCE.save(tag);
       TickrateHandler.INSTANCE.save(tag);
@@ -85,7 +85,7 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
       return tag;
    }
 
-   public void readData(SaveHandler handler, LevelData info, Map<String, Tag> propertyMap, CompoundTag tag) {
+   public void readData(LevelStorageSource.LevelStorageAccess handler, LevelData info, Map<String, Tag> propertyMap, CompoundTag tag) {
       LegacyHeroManager.INSTANCE.readFromNBT(tag);
       TickrateHandler.INSTANCE.readFromNBT(tag);
       RuleHandler.INSTANCE.readFromNBT(tag);

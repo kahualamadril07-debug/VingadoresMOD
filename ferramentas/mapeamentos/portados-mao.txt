@@ -1,4 +1,3 @@
-client/compat/
 com/fiskmods/fsk/Compiler.java
 com/fiskmods/fsk/CompilerException.java
 com/fiskmods/fsk/FskMath.java
@@ -33,6 +32,7 @@ com/fiskmods/heroes/common/StackUnderflowError.java
 com/fiskmods/heroes/common/TrackedInputStream.java
 com/fiskmods/heroes/common/Triple.java
 com/fiskmods/heroes/common/Vec3Container.java
+com/fiskmods/heroes/common/command/
 com/fiskmods/heroes/common/command/CommandBase.java
 com/fiskmods/heroes/common/command/CommandException.java
 com/fiskmods/heroes/common/command/ICommand.java
@@ -46,6 +46,7 @@ com/fiskmods/heroes/common/config/Property.java
 com/fiskmods/heroes/common/config/SHConfig.java
 com/fiskmods/heroes/common/config/SHWorldConfig.java
 com/fiskmods/heroes/common/config/SyncedConfig.java
+com/fiskmods/heroes/common/network/
 com/fiskmods/heroes/common/network/AbstractMessage.java
 com/fiskmods/heroes/common/network/ByteBufUtils.java
 com/fiskmods/heroes/common/network/CustomNetworkWrapper.java
@@ -78,8 +79,5 @@ com/fiskmods/heroes/util/Raytrace.java
 com/fiskmods/heroes/util/SHFormatHelper.java
 com/fiskmods/heroes/util/Vectors.java
 com/fiskmods/heroes/util/function/TriFunction.java
-common/command/
-common/compat/
-common/network/
 mods/battlegear2/
 mods/battlegear2/api/

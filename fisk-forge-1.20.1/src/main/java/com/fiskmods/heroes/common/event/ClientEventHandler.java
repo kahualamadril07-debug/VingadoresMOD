@@ -42,7 +42,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import com.fiskmods.heroes.client.compat.GuiScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.common.compat.I18n;
@@ -171,9 +171,9 @@ public enum ClientEventHandler {
       } else if (event.gui instanceof GuiOptions) {
          List<GuiButton> buttonList = SHReflection.buttonListField.get(event.gui);
          buttonList.add(new GuiHeroPackButton(event.gui.width / 2 - 155, event.gui.height / 6 + 48 - 6));
-      } else if (event.gui instanceof GuiMultiplayer && SHClientConfig.serverButton) {
+      } else if (event.gui instanceof JoinMultiplayerScreen && SHClientConfig.serverButton) {
          List<GuiButton> buttonList = SHReflection.buttonListField.get(event.gui);
-         buttonList.add(new GuiFiskServerButton((GuiMultiplayer)event.gui, event.gui.width / 2 + 172, 50));
+         buttonList.add(new GuiFiskServerButton((JoinMultiplayerScreen)event.gui, event.gui.width / 2 + 172, 50));
       }
    }
 
@@ -196,7 +196,7 @@ public enum ClientEventHandler {
                );
             }
          }
-      } else if (event.gui instanceof GuiMultiplayer) {
+      } else if (event.gui instanceof JoinMultiplayerScreen) {
          for (GuiButton b : SHReflection.buttonListField.get(event.gui)) {
             if (b.isMouseOver() && b instanceof GuiFiskServerButton) {
                SHReflection.drawHoveringText(

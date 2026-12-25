@@ -28,10 +28,10 @@ public abstract class TileEntitySH extends BlockEntity {
    public Packet getDescriptionPacket() {
       CompoundTag tag = new CompoundTag();
       this.writeCustomNBT(tag);
-      return new S35PacketUpdateTileEntity(this.x, this.y, this.z, 1, tag);
+      return new ClientboundBlockEntityDataPacket(this.x, this.y, this.z, 1, tag);
    }
 
-   public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
       this.readCustomNBT(pkt.getNbtCompound());
    }
 

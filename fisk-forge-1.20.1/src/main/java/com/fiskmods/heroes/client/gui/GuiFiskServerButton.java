@@ -6,16 +6,16 @@ import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.GuiScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.RenderItem;
 import com.fiskmods.heroes.client.compat.TextureMap;
 import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiFiskServerButton extends GuiButton {
-   private final GuiMultiplayer parent;
+   private final JoinMultiplayerScreen parent;
 
-   public GuiFiskServerButton(GuiMultiplayer screen, int x, int y) {
+   public GuiFiskServerButton(JoinMultiplayerScreen screen, int x, int y) {
       super("FiskServer".hashCode(), x, y, 24, 20, "");
       this.parent = screen;
    }

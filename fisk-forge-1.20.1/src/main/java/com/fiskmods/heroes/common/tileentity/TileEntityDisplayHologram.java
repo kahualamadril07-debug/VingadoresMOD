@@ -158,11 +158,11 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
          }
       }
 
-      return new S35PacketUpdateTileEntity(this.x, this.y, this.z, 1, nbt);
+      return new ClientboundBlockEntityDataPacket(this.x, this.y, this.z, 1, nbt);
    }
 
    @Override
-   public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
       boolean flag = this.isRedstonePowered();
       ItemStack[] stacks = new ItemStack[this.getContainerSize()];
       System.arraycopy(this.getInventory(), 0, stacks, 0, this.getInventory().length);

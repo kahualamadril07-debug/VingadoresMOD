@@ -2,6 +2,7 @@ package com.fiskmods.heroes.common.compat;
 
 /** Stub fiel de net.minecraft.potion.PotionHelper (1.7.10) — removida no 1.20.1. */
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class PotionHelper {

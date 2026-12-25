@@ -7,7 +7,7 @@ import java.util.Arrays;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.GuiScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;
@@ -19,14 +19,14 @@ import com.fiskmods.heroes.client.compat.GL11;
 
 public class GuiFiskServer extends GuiScreen {
    public static final int PROMPT = 2;
-   private final GuiMultiplayer parent;
+   private final JoinMultiplayerScreen parent;
    private final int promptLevel;
    private final GuiFiskServer.ServerListEntryFisk baseServerEntry;
    private final GuiFiskServer.ServerListEntryFisk usFiskTagServerEntry;
    private GuiFiskServer.ServerListEntryFisk hoveredServer;
    private boolean addServerButtonHovered;
 
-   public GuiFiskServer(GuiMultiplayer parent, int promptLevel) {
+   public GuiFiskServer(JoinMultiplayerScreen parent, int promptLevel) {
       this.parent = parent;
       this.promptLevel = promptLevel;
       this.baseServerEntry = new GuiFiskServer.ServerListEntryFisk(parent, "gui.fisk_server.default", "heroes.fiskmods.com");
@@ -136,7 +136,7 @@ public class GuiFiskServer extends GuiScreen {
    }
 
    private static class ServerListEntryFisk extends ServerListEntryNormal {
-      public ServerListEntryFisk(GuiMultiplayer multiplayer, String name, String ip) {
+      public ServerListEntryFisk(JoinMultiplayerScreen multiplayer, String name, String ip) {
          super(multiplayer, new ServerData(I18n.format(name, new Object[0]), ip));
       }
    }

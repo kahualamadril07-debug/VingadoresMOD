@@ -178,6 +178,6 @@ public class FTHelper {
 
    public static void broadcastChatMessage(Level world, IChatComponent message) {
       MinecraftServer.getServer().sendSystemMessage(message);
-      MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayersInDimension(new S02PacketChat(message, true), world.provider.dimensionId);
+      MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayersInDimension(new ClientboundSystemChatPacket(message, true), world.provider.dimensionId);
    }
 }

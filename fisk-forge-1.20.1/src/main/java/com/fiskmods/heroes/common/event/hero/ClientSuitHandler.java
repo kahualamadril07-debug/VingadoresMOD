@@ -28,7 +28,7 @@ import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.Render;
 import com.fiskmods.heroes.client.compat.RenderManager;
 import com.fiskmods.heroes.client.compat.RenderPlayer;
-import com.fiskmods.heroes.client.compat.RenderLiving;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -124,7 +124,7 @@ public enum ClientSuitHandler {
                   && !player.isInvisibleToPlayer(this.mc.player)
                   && SHClientUtils.getInvisibility(player, this.mc.player, HeroTracker.iter(player)) > 0.2F) {
                   double dist = player.distanceToSqr(this.mc.player);
-                  float range = player.isShiftKeyDown() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
+                  float range = player.isShiftKeyDown() ? LivingEntityRenderer.NAME_TAG_RANGE_SNEAK : LivingEntityRenderer.NAME_TAG_RANGE;
                   if (dist < range * range) {
                      boolean flag = SHHelper.canPlayerSeeMartianInvis(this.mc.player);
                      double yOffset = player == this.mc.player ? -1.62F * (player.height / 1.8F - 1.0F) : 0.0;

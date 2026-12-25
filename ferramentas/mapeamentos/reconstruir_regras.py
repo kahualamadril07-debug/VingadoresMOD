@@ -10,6 +10,23 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.network\.NetworkManager', 'net.minecraft.network.Connection')
+add(r'net\.minecraft\.network\.play\.server\.S35PacketUpdateTileEntity', 'net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket')
+add(r'net\.minecraft\.network\.play\.server\.S02PacketChat', 'net.minecraft.network.protocol.game.ClientboundSystemChatPacket')
+add(r'net\.minecraft\.client\.renderer\.entity\.RendererLivingEntity', 'net.minecraft.client.renderer.entity.LivingEntityRenderer')
+add(r'net\.minecraft\.client\.gui\.GuiMultiplayer', 'net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen')
+add(r'net\.minecraft\.client\.resources\.SimpleReloadableResourceManager', 'net.minecraft.server.packs.resources.ReloadableResourceManager')
+add(r'net\.minecraft\.world\.storage\.SaveHandler', 'net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess')
+add(r'net\.minecraft\.world\.storage\.WorldInfo', 'net.minecraft.world.level.storage.LevelData')
+add(r'net\.minecraft\.world\.storage\.', 'net.minecraft.world.level.storage.')
+add(r'net\.minecraft\.client\.gui\.GuiDraw', 'com.fiskmods.heroes.client.compat.GuiDraw')
+add(r'net\.minecraft\.client\.gui\.inventory\.GuiContainer', 'com.fiskmods.heroes.client.compat.GuiContainer')
+add(r'net\.minecraft\.client\.gui\.GuiScreen', 'com.fiskmods.heroes.client.compat.GuiScreen')
+add(r'net\.minecraft\.client\.gui\.GuiButton', 'com.fiskmods.heroes.client.compat.GuiButton')
+add(r'net\.minecraft\.client\.renderer\.tileentity\.TileEntitySpecialRenderer', 'com.fiskmods.heroes.client.compat.TileEntitySpecialRenderer')
+add(r'net\.minecraft\.client\.renderer\.tileentity\.TileEntityRendererDispatcher', 'com.fiskmods.heroes.client.compat.TileEntityRendererDispatcher')
+add(r'net\.minecraft\.tileentity\.', 'com.fiskmods.heroes.common.tileentity.')
+
 add(r'net\.minecraft\.client\.event\.RenderLivingEvent', 'com.fiskmods.heroes.client.compat.event.RenderLivingEvent')
 add(r'net\.minecraft\.client\.event\.RenderLivingEvent\.', 'com.fiskmods.heroes.client.compat.event.RenderLivingEvent.')
 add(r'cpw\.mods\.fml\.client\.event\.ConfigChangedEvent', 'com.fiskmods.heroes.client.compat.event.ConfigChangedEvent')

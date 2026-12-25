@@ -45,7 +45,7 @@ import com.fiskmods.heroes.client.compat.InventoryEffectRenderer;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.Tessellator;
 import com.fiskmods.heroes.client.compat.RenderManager;
-import com.fiskmods.heroes.client.compat.RenderLiving;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.Options;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -227,7 +227,7 @@ public enum ClientEventHandlerFT {
             && event.entity.riddenByEntity == null) {
             float scale = 0.02666667F;
             double distSq = event.entity.distanceToSqr(RenderManager.instance.livingPlayer);
-            float maxRange = event.entity.isShiftKeyDown() ? RendererLivingEntity.NAME_TAG_RANGE_SNEAK : RendererLivingEntity.NAME_TAG_RANGE;
+            float maxRange = event.entity.isShiftKeyDown() ? LivingEntityRenderer.NAME_TAG_RANGE_SNEAK : LivingEntityRenderer.NAME_TAG_RANGE;
             if (distSq >= maxRange * maxRange) {
                return;
             }
