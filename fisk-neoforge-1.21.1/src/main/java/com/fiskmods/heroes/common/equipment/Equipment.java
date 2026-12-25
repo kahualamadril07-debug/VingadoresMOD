@@ -57,4 +57,9 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Equ
    public void toBytes(io.netty.buffer.ByteBuf buf) {
       // fiel: serializacao do equipamento (fase 7 — rede)
    }
+
+   // fiel: equipamento ativo do heroi do jogador (cinto de utilidades — logica na fase 3 lote equipment)
+   public static Equipment get(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
+      return null;
+   }
 }

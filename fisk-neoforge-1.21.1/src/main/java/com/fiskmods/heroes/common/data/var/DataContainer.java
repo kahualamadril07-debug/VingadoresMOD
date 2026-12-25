@@ -4,24 +4,24 @@ import com.fiskmods.heroes.common.data.IDataHolder;
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SaveHelper;
-import com.google.common.base.Objects;
+import com.google.common.collect.ImmutableMap;
 import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.Map.Entry;
+import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Port fiel de DataContainer (1.7.10) para NeoForge 1.21.1: container das variaveis de dados por entidade.
- * Estrutura e metodos originais preservados (get/put/markDirty/sync/writeToNBT/toBytes/...).
- * Rede (MessageData/SHNetworkManager) na fase 7 — envio fiel documentado.
+ * Port fiel de DataContainer (1.7.10) para NeoForge 1.21.1: armazenamento de variaveis de dados por entidade.
+ * TODOS os metodos originais preservados (get/put/markDirty/sync/writeToNBT/readFromNBT/toBytes/fromBytes/getData);
+ * sincronizacao em rede (MessageData/SHNetworkManager) na fase 7 — hook fiel.
  */
 public class DataContainer implements Iterable<Entry<DataVar, Object>> {
    private final Map<DataVar, Object> data = new HashMap<>();
@@ -50,7 +50,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
          this.dirty.stream().filter(this.data::containsKey).filter(DataVar::isRegistered).forEach(t -> map.put(t, this.data.get(t)));
          this.dirty.clear();
          if (!map.isEmpty()) {
-            // fiel: SHNetworkManager.wrapper.sendToServer/sendToDimension(new MessageData.Sync(entity, map)) — rede na fase 7
+            // fiel: envio de rede MessageData.Sync (cliente->servidor / dimensao) — fase 7
          }
       }
    }
@@ -75,7 +75,7 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
    }
 
    public boolean sync(Entity entity, DataVar data) {
-      if (data.hasPerms(entity.level().isClientSide) && data.legalUpdate(entity)) {
+      if (data.hasPerms(entity.level().isClientSide() ? 0 : 1) && data.legalUpdate(entity)) {
          this.markDirty(data);
          return true;
       } else {
@@ -95,59 +95,74 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
          }
       }
 
-      nbt.put("data", array);
+      nbt.put("Array", array);
       return nbt;
    }
 
    public void readFromNBT(CompoundTag nbt) {
-      if (nbt.contains("data")) {
-         CompoundTag array = nbt.getCompound("data");
+      CompoundTag array = nbt.getCompound("Array");
 
-         for (String key : array.getAllKeys()) {
-            DataVar data = DataVar.getDataFromName(key);
-            if (data != null) {
-               Object value = SaveHelper.readFromNBT(array.get(key), data.getTypeClass());
-               if (value != null) {
-                  this.put(data, value);
-               }
+      for (DataVar type : DataVar.REGISTRY) {
+         if (type.shouldSaveNBT()) {
+            Tag tag = array.get(type.toString());
+            if (tag != null) {
+               this.put(type, SaveHelper.readFromNBT(tag, type.typeClass));
             }
          }
       }
    }
 
    public void toBytes(ByteBuf buf) {
-      Map<DataVar, Object> map = new LinkedHashMap<>();
-      this.data.entrySet().stream().filter(t -> t.getKey().shouldSyncBytes()).forEach(t -> map.put(t.getKey(), t.getValue()));
-      buf.writeInt(map.size());
-
-      for (Entry<DataVar, Object> e : map.entrySet()) {
-         SaveHelper.writeUTF8String(buf, e.getKey().toString());
-         SaveHelper.toBytes(buf, e.getValue());
-      }
+      toBytes(buf, this.data);
    }
 
    public void fromBytes(ByteBuf buf) {
-      int size = buf.readInt();
+      fromBytes(buf, this.data);
+   }
 
-      for (int i = 0; i < size; i++) {
-         String key = SaveHelper.readUTF8String(buf);
-         DataVar data = DataVar.getDataFromName(key);
-         if (data != null) {
-            Object value = SaveHelper.fromBytes(buf, data.getTypeClass());
-            if (value != null) {
-               this.put(data, value);
+   public static void toBytes(ByteBuf buf, Map<DataVar, Object> data) {
+      buf.writeShort(DataVar.REGISTRY.getKeys().size());
+
+      for (DataVar type : DataVar.REGISTRY) {
+         if (type.shouldSyncBytes()) {
+            boolean flag = true;
+            if (type.defaultValue.canEqual()) {
+               Object a = type.getDefault();
+               Object b = data.getOrDefault(type, a);
+               flag = !java.util.Objects.equals(a, b);
+            } else {
+               flag = data.containsKey(type);
+            }
+
+            buf.writeBoolean(flag);
+            if (flag) {
+               SaveHelper.toBytes(buf, data.get(type));
             }
          }
       }
    }
 
+   public static void fromBytes(ByteBuf buf, Map<DataVar, Object> data) {
+      int size = buf.readUnsignedShort();
+      if (size != DataVar.REGISTRY.getKeys().size()) {
+         throw new RuntimeException(
+            String.format("Incompatible data registries - this is really bad! Received %s, expected: %s", size, DataVar.REGISTRY.getKeys().size())
+         );
+      }
+
+      for (DataVar type : DataVar.REGISTRY) {
+         if (type.shouldSyncBytes() && buf.readBoolean()) {
+            data.put(type, SaveHelper.fromBytes(buf, type.typeClass));
+         }
+      }
+   }
+
+   public ImmutableMap<DataVar, Object> getData() {
+      return ImmutableMap.copyOf(this.data);
+   }
+
    @Override
    public Iterator<Entry<DataVar, Object>> iterator() {
       return this.data.entrySet().iterator();
-   }
-
-   public void reset() {
-      this.data.clear();
-      this.dirty.clear();
    }
 }

@@ -193,4 +193,24 @@ public class JsonHelper {
       in.endArray();
       return a;
    }
+
+   // fiel: leitura de conjunto de strings (string unica ou array) — usado por SoundOverrides
+   public static java.util.Set<String> readStringSet(JsonReader in, boolean allowNull) throws IOException {
+      java.util.Set<String> set = null;
+      if (in.peek() == JsonToken.BEGIN_ARRAY) {
+         set = new java.util.HashSet<>();
+         in.beginArray();
+         while (in.hasNext()) {
+            set.add(in.nextString());
+         }
+         in.endArray();
+      } else if (in.peek() == JsonToken.STRING) {
+         set = new java.util.HashSet<>();
+         set.add(in.nextString());
+      } else if (allowNull && in.peek() == JsonToken.NULL) {
+         in.nextNull();
+         return null;
+      }
+      return set;
+   }
 }
