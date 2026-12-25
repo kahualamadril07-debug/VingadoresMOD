@@ -11,6 +11,9 @@ import com.fiskmods.heroes.common.entity.projectile.EntityRottenTomato;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
+import com.fiskmods.heroes.client.sound.MovingSoundColdGun;
+import com.fiskmods.heroes.client.sound.MovingSoundSpodermen;
+import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.util.SHReflection;
 import java.util.Optional;
@@ -35,7 +38,8 @@ import net.minecraft.world.phys.Vec3;
  * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
  *   texturas (HeroTextureMap/IconTextureMap), SHVillagers, Engine/Gameboii e
  *   BatfishCartridge — lotes render/texture/gameboii (Fase 4 resto/F5/F7);
- * - playSound (MovingSoundSpodermen/ColdGun/Absorb/CreetleFly): lote sound;
+ * - playSound: ramos spodermen/cold_gun implementados (MovingSoundSpodermen/
+ *   ColdGun, lote sound F4i); absorb/creetle_fly com os lotes tile/entity;
  *   openReloadScreen (GuiScreenReloading): lote gui;
  * - createSoundDispatcher (SoundDispatcherClient): lote pack/sons;
  *   getMarketplaceHandler (ClientMarketplaceHandler): lote marketplace (Fase 7);
@@ -57,6 +61,24 @@ public class ClientProxy extends CommonProxy {
    }
 
    public ClientProxy() {
+   }
+
+   // fiel: playSound original (ClientProxy cliente)
+   @Override
+   public void playSound(net.minecraft.world.entity.LivingEntity entity, String sound, float volume, float pitch, int... args) {
+      if (entity == null) {
+         entity = mc().player;
+      }
+
+      if ("spodermen".equals(sound)) {
+         mc().getSoundManager().play(new MovingSoundSpodermen(entity, volume, pitch));
+      } else if ("cold_gun".equals(sound)) {
+         mc().getSoundManager().play(new MovingSoundColdGun(entity, SHSounds.ITEM_COLDGUN_BEAM_START));
+         mc().getSoundManager().playDelayed(new MovingSoundColdGun.Loop(entity), 25);
+      }
+      // NOTA (lotes tile/entity): ramos "absorb" (MovingSoundAbsorb, shell
+      // TileEntityDensityAnomaly) e "creetle_fly" (MovingSoundCreetleFly, shell
+      // EntityCreetle) entram com os campos dessas shells nos seus lotes.
    }
 
    private static Minecraft mc() {

@@ -1,6 +1,8 @@
 package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.heroes.client.keybinds.KeyBindTranslator;
+import com.fiskmods.heroes.client.sound.PositionedSoundSarcastic;
+import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.data.world.ShadowDome;
@@ -14,18 +16,24 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.resources.sounds.AbstractSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.PlaySoundEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Port fiel de ClientEventHandler (1.7.10) — núcleo: shadow domes, fila de mensagens do chat,
  * sensibilidade do mouse no scope, tick do SHMapData.
  * Hooks de fase (corpos fiéis nas telas/sons): onGuiOpen/onInitGuiPost/onDrawScreenPost (GUI fase 4),
- * onPlaySound/onPlaySoundSource (sons fase 4), onTextureStitch (ícones fase 4), onItemTooltip (GUI fase 4),
+ * onPlaySoundSource (sons fase 4), onTextureStitch (ícones fase 4), onItemTooltip (GUI fase 4),
  * onConfigChanged/onDisconnect (config 1.21.1 via NeoForgeConfig).
  * Adaptacao 1.21.1: eventos ClientTickEvent (Pre/Post) e LevelEvent.Load do NeoForge.
  */
@@ -135,6 +143,41 @@ public enum ClientEventHandler {
    public void onClientTickPre(ClientTickEvent.Pre event) {
       if (this.mc.player != null && this.mc.level != null && !this.mc.isPaused()) {
          SHMapData.get(this.mc.level).onUpdate(this.mc.level);
+      }
+   }
+
+   // fiel: onPlaySound original — batfish em placa assinada vira Sarcastic
+   // NOTA (1.21.1): o teste de classe exata PositionedSoundRecord do 1.7.10 vira
+   // instanceof AbstractSoundInstance + mesma localização (o portão é a placa).
+   @SubscribeEvent
+   public void onPlaySound(PlaySoundEvent event) {
+      SoundInstance sound = event.getSound();
+      if (sound instanceof AbstractSoundInstance positioned
+         && positioned.getLocation().toString().equals(SHSounds.RANDOM_BATFISH.toString())
+         && this.mc.level != null) {
+         float pitchMultiplier = TickrateHandler.clientTickrate / 20.0F;
+         int x = Mth.floor(positioned.getX());
+         int y = Mth.floor(positioned.getY());
+         int z = Mth.floor(positioned.getZ());
+         BlockEntity tile = this.mc.level.getBlockEntity(new BlockPos(x, y, z));
+         if (tile instanceof SignBlockEntity sign) {
+            for (int i = 0; i < 4; i++) {
+               if (sign.getFrontText().getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
+                  event.setSound(new PositionedSoundSarcastic(
+                     positioned.getLocation(),
+                     positioned.getVolume(),
+                     positioned.getPitch() * pitchMultiplier,
+                     positioned.isLooping(),
+                     positioned.getRepeatDelay(),
+                     positioned.getAttenuation(),
+                     (float)positioned.getX(),
+                     (float)positioned.getY(),
+                     (float)positioned.getZ()
+                  ));
+                  return;
+               }
+            }
+         }
       }
    }
 }

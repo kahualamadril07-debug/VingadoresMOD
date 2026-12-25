@@ -458,3 +458,13 @@ smoke 2×, entrega do jar).
 - Auditoria F4d: removido double-register de ClientRenderHandler (preInit)
 - Adiados com NOTA: EntitySHBarrierFX (lote fisktag), EntitySHBulletCasingFX
   (lote model), atlas particles.png/UVs livres, som/blend do DwarfStarEnergy
+
+### F4i (sons de cliente) ✓ 2026-12-21 — CI pendente neste commit
+- IDistantSound, SoundSH, MovingSoundColdGun (+Loop), MovingSoundSpodermen e
+  PositionedSoundSarcastic portados (AbstractSoundInstance + TickableSound)
+- ClientProxy.playSound fiel (ramos spodermen/cold_gun; Loop com delay 25)
+- ClientEventHandler.onPlaySound fiel (placa bAtFiSh -> Sarcastic)
+- Adiados com NOTA: MovingSoundAbsorb/PositionedSoundFabricator/
+  MovingSoundCreetleFly (campos das shells tile/entity nos seus lotes),
+  ISoundHandlerSH/ISoundManagerSH (paulscode extinto), MovingSoundGameboii
+  (lib gameboii + GuiGameboii, Fase 7)
