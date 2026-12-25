@@ -407,3 +407,26 @@ render/GUI) → Fase 5 → 6 → 7 → 8.
 GuiEquipmentMenu/GuiSpellMenu, GuiGameboii) → Fase 5 (gameboii/fsk/bookapi/asm) → Fase 6
 (2884 assets) → Fase 7 (rede/datapacks/integrações) → Fase 8 (verificação total: build 2×,
 smoke 2×, entrega do jar).
+
+### F4d (fundação do cliente) ✓ 2026-12-21 — CI 51831577800 (`249030e5`)
+- `ClientProxy` integral adaptado: preInit/init/postInit fiéis (registros de lote com
+  notas), `getPlayer`/`isClientPlayer`/`getRenderTick` reais, `getMouseOver` real
+  (raycast de entidades fiel ao vanilla 1.7.10), `MovementInputClient` real;
+  `HeroPackEngine.INSTANCE.init(true, null)` no postInit
+- `ClientRenderHandler` real: FOV por modificador (speedster/treadmill/escopo/arcos/
+  teia), ticks Pre/Post com FlightMouseManager/GunEffectManager, partículas do Quantum
+  Realm, clamp de gamma, overlay de bloco/fogo, cancel invisible/stealth;
+  partes de lote (hat layer, perspective, fog noturno) marcadas
+- `FlightMouseManager`, `GunEffectManager` e `GLProxy` (PoseStack) fiéis;
+  `SHReflection.client()`, `ASMHooks.getDrawbackTime`, ticks do `ASMHooksClient`,
+  `SHResourceHandler` (INSTANCE/freezeLoading/register)
+
+### F4e (texturas + primeiros renderers) ✓ 2026-12-21 — CI 51835321162 (`905df58b`)
+- `client/texture/`: TextureOperation, HashedBufferedImage, CachedImage (draw
+  BufferBuilder 1.21.1), LazyCachedImage (NativeImage), ThreadCachedImage e
+  StitchedTexture (AbstractTexture), TextureHelper AWT fiel (+ ponte NativeImage),
+  Hero/IconTextureMap (holders; atlas dinâmico no lote pack);
+  TextureNexusBricks adiado com nota; `SHRenderHelper.hexToRGBI` fiel
+- `RenderInvisible` (genérico) e `RenderIronMan` registrados via
+  `EntityRenderersEvent.RegisterRenderers` (ShadowDome/Earthquake/Tentacle
+  invisíveis quando houver EntityType; RottenTomato via ThrownItemRenderer)
