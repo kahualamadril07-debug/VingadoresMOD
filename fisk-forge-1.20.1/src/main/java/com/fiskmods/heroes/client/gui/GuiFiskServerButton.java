@@ -6,7 +6,7 @@ import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.screens.multiplayer.JoinMultiplayerScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.RenderItem;
 import com.fiskmods.heroes.client.compat.TextureMap;

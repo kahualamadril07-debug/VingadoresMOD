@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.ContainerListener;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
 
 public class ContainerSuitIterator extends ContainerBasic implements TileEntityContainer.ITileContainerListener, ContainerListener {
-   public Container input = new SimpleContainer("Iterate", true, 4);
+   public IInventory input = new SimpleContainer("Iterate", true, 4);
    private int posX;
    private int posY;
    private int posZ;
@@ -61,7 +61,7 @@ public class ContainerSuitIterator extends ContainerBasic implements TileEntityC
       this.onCraftMatrixChanged(inventory);
    }
 
-   public void onCraftMatrixChanged(Container inventory) {
+   public void onCraftMatrixChanged(IInventory inventory) {
       if (inventory == this.input) {
          this.updateInput();
       }

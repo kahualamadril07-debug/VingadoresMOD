@@ -10,7 +10,6 @@ public class LivingHurtEvent extends Event {
    public LivingEntity entityLiving;
    public LivingEntity entity;
    public Object source;
-   public int amount;
    public float amount;
    public java.util.List drops;
    public int lootingLevel;

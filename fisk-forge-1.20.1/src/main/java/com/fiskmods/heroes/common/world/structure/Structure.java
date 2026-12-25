@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import com.fiskmods.heroes.common.compat.WeightedRandomChestContent;
 import net.minecraft.world.level.Level;
@@ -109,7 +109,7 @@ public abstract class Structure {
       int j = this.y + y;
       int k = this.z + z;
       if (this.level.getBlockState(i, j, k) == block) {
-         Container inventory = (Container)this.level.getBlockEntity(i, j, k);
+         IInventory inventory = (IInventory)this.level.getBlockEntity(i, j, k);
          if (inventory != null) {
             WeightedRandomChestContent.generateChestContents(random, chestContent, inventory, itemsToGenerate);
          }

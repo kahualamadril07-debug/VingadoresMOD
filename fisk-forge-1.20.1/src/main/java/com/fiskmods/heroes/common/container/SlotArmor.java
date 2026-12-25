@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +13,7 @@ public class SlotArmor extends Slot {
    protected final Player player;
    protected final int armorIndex;
 
-   public SlotArmor(Container inventory, int armorIndex, int index, int x, int y, Player player) {
+   public SlotArmor(IInventory inventory, int armorIndex, int index, int x, int y, Player player) {
       super(inventory, index, x, y);
       this.armorIndex = armorIndex;
       this.player = player;

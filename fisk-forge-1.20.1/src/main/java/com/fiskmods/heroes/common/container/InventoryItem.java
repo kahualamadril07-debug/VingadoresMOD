@@ -9,14 +9,14 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import com.fiskmods.heroes.common.compat.Container;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import com.fiskmods.heroes.common.compat.ReportedException;
 
-public abstract class InventoryItem<T extends InventoryItem<T>> implements Container {
+public abstract class InventoryItem<T extends InventoryItem<T>> implements IInventory {
    public final Player player;
    public final ItemStack containerItem;
    public final int itemSlot;

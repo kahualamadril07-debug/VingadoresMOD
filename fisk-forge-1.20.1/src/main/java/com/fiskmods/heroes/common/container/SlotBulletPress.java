@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.MinecraftForge;
@@ -12,10 +12,10 @@ import com.fiskmods.heroes.common.compat.player.PlayerDestroyItemEvent;
 public class SlotBulletPress extends Slot {
    private final TileEntityBulletPress tileentity;
    private final Player player;
-   private final Container craftMatrix;
+   private final IInventory craftMatrix;
    private int amountCrafted;
 
-   public SlotBulletPress(TileEntityBulletPress tile, Player player, Container matrix, Container result, int id, int x, int y) {
+   public SlotBulletPress(TileEntityBulletPress tile, Player player, IInventory matrix, IInventory result, int id, int x, int y) {
       super(result, id, x, y);
       this.tileentity = tile;
       this.player = player;

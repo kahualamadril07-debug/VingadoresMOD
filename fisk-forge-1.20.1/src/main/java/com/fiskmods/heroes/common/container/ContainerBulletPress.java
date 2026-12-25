@@ -7,7 +7,7 @@ import com.fiskmods.heroes.common.bullet.BulletTip;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> {
    public static final int OUTPUT = 0;
    public CraftingContainer craftMatrix = new CraftingContainer(this, 1, 3);
-   public Container craftResult = new InventoryCraftResult();
+   public IInventory craftResult = new InventoryCraftResult();
 
    public ContainerBulletPress(Inventory inventoryPlayer, TileEntityBulletPress tile) {
       super(tile);
@@ -31,7 +31,7 @@ public class ContainerBulletPress extends ContainerBasic<TileEntityBulletPress> 
       this.onCraftMatrixChanged(this.craftMatrix);
    }
 
-   public void onCraftMatrixChanged(Container inventory) {
+   public void onCraftMatrixChanged(IInventory inventory) {
       Bullet bullet = Bullet.fromCrafting(this.craftMatrix);
       ItemStack stack = null;
       if (bullet != null && bullet.getPropellant().power <= bullet.getCasing().tolerance) {

@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import com.fiskmods.heroes.common.compat.living.LivingDeathEvent;
 import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent;
-import com.fiskmods.heroes.common.compat.event.PlayerEvent.StartTracking;
+import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
 
 public enum DataEventHandler {
    INSTANCE;

@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 import net.minecraft.world.entity.Entity;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -110,7 +110,7 @@ public class Bullet {
       return new Bullet(stack.getDamageValue());
    }
 
-   public static Bullet fromCrafting(Container inventory) {
+   public static Bullet fromCrafting(IInventory inventory) {
       BulletTip tip = BulletTip.REGISTRY.fromStack(inventory.getItem(0));
       BulletCasing casing = BulletCasing.REGISTRY.fromStack(inventory.getItem(1));
       BulletPropellant propellant = BulletPropellant.REGISTRY.fromStack(inventory.getItem(2));

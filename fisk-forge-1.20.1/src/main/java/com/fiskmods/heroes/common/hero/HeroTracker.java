@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.ItemStack;
 
 public class HeroTracker {
@@ -43,7 +43,7 @@ public class HeroTracker {
       return prev != null ? b : 0;
    }
 
-   public static Hero getPartialHero(Container inventory) {
+   public static Hero getPartialHero(IInventory inventory) {
       Hero hero = null;
 
       for (int i = 0; i < 4; i++) {

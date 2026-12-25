@@ -74,7 +74,7 @@ import com.fiskmods.heroes.common.compat.living.LivingDropsEvent;
 import com.fiskmods.heroes.common.compat.living.LivingHurtEvent;
 import com.fiskmods.heroes.common.compat.event.LivingEvent.LivingUpdateEvent;
 import com.fiskmods.heroes.common.compat.event.EntityInteractEvent;
-import com.fiskmods.heroes.common.compat.event.PlayerEvent.LoadFromFile;
+import com.fiskmods.heroes.common.compat.player.PlayerEvent.LoadFromFile;
 
 public enum CommonEntityHandler {
    INSTANCE;

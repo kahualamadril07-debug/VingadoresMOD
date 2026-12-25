@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.ContainerListener;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 public class ContainerSuitAugmentor extends ContainerBasic {
    public static final int SUIT = 0;
    public static final int UPGRADE = 1;
-   public Container input = new SimpleContainer("Augment", true, 2);
+   public IInventory input = new SimpleContainer("Augment", true, 2);
    private int posX;
    private int posY;
    private int posZ;
@@ -50,7 +50,7 @@ public class ContainerSuitAugmentor extends ContainerBasic {
       this.addPlayerInventory(inventory, 49);
    }
 
-   public void onCraftMatrixChanged(Container inventory) {
+   public void onCraftMatrixChanged(IInventory inventory) {
       if (inventory == this.input) {
          ItemStack suit = this.input.getItem(0);
          Hero hero = suit != null ? HeroTracker.getHeroFromArmor(suit) : null;

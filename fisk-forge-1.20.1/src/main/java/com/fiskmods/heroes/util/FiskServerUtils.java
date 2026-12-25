@@ -14,7 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
@@ -93,7 +93,7 @@ public class FiskServerUtils {
       return slot >= 0 && slot < player.getInventory().getContainerSize() ? player.getInventory().getItem(slot) : null;
    }
 
-   public static float getInventoryFullness(Container inventory) {
+   public static float getInventoryFullness(IInventory inventory) {
       int num = 0;
 
       for (int i = 0; i < inventory.getContainerSize(); i++) {
@@ -209,8 +209,8 @@ public class FiskServerUtils {
 
    public static void dropItems(Level world, int x, int y, int z) {
       BlockEntity tile = world.getBlockEntity(x, y, z);
-      if (tile instanceof Container) {
-         Container inventory = (Container)tile;
+      if (tile instanceof IInventory) {
+         IInventory inventory = (IInventory)tile;
 
          for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);

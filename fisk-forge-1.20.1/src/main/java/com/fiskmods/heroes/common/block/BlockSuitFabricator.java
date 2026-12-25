@@ -15,7 +15,7 @@ import com.fiskmods.heroes.common.compat.IIconRegister;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import com.fiskmods.heroes.common.compat.Container;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -169,7 +169,7 @@ public class BlockSuitFabricator extends BaseEntityBlock implements EntityBlock 
          BlockEntity tile = isVertical(metadata) ? world.getBlockEntity(x, y - 1, z) : world.getBlockEntity(x - DIRECTIONS[dir][0], y, z - DIRECTIONS[dir][1]);
          return tile instanceof TileEntitySuitFabricator ? TileEntitySuitFabricator.calcRedstoneFromProgress(((TileEntitySuitFabricator)tile).printTime) : 0;
       } else {
-         return Container.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
+         return Container.calcRedstoneFromInventory((IInventory)world.getBlockEntity(x, y, z));
       }
    }
 

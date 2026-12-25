@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import com.fiskmods.heroes.common.compat.Container;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -293,7 +293,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
    }
 
    public int getComparatorInputOverride(Level world, int x, int y, int z, int metadata) {
-      return Container.calcRedstoneFromInventory((Container)world.getBlockEntity(x, y, z));
+      return Container.calcRedstoneFromInventory((IInventory)world.getBlockEntity(x, y, z));
    }
 
    @SideOnly(Side.CLIENT)

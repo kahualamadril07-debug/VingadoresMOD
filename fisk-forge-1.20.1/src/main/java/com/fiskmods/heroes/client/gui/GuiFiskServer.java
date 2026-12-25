@@ -7,7 +7,7 @@ import java.util.Arrays;
 import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import com.fiskmods.heroes.client.compat.Gui;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.screens.multiplayer.JoinMultiplayerScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.client.compat.ServerListEntryNormal;
 import net.minecraft.client.multiplayer.ServerData;

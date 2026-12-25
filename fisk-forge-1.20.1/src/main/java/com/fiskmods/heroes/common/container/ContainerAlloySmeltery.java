@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.CraftingContainer;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -109,7 +109,7 @@ public class ContainerAlloySmeltery extends ContainerBasic<TileEntityAlloySmelte
    }
 
    class Fuel extends Slot {
-      public Fuel(Container inventory, int index, int xPosition, int yPosition) {
+      public Fuel(IInventory inventory, int index, int xPosition, int yPosition) {
          super(inventory, index, xPosition, yPosition);
       }
 

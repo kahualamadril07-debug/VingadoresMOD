@@ -62,7 +62,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -93,9 +93,9 @@ import com.fiskmods.heroes.common.compat.event.EnderTeleportEvent;
 import com.fiskmods.heroes.common.compat.event.AchievementEvent;
 import com.fiskmods.heroes.common.compat.player.EntityItemPickupEvent;
 import com.fiskmods.heroes.common.compat.player.PlayerDestroyItemEvent;
-import com.fiskmods.heroes.common.compat.event.PlayerEvent.BreakSpeed;
-import com.fiskmods.heroes.common.compat.event.PlayerEvent.Clone;
-import com.fiskmods.heroes.common.compat.event.PlayerEvent.StartTracking;
+import com.fiskmods.heroes.common.compat.player.PlayerEvent.BreakSpeed;
+import com.fiskmods.heroes.common.compat.player.PlayerEvent.Clone;
+import com.fiskmods.heroes.common.compat.player.PlayerEvent.StartTracking;
 import com.fiskmods.heroes.common.compat.event.PlayerUseItemEvent.Finish;
 import com.fiskmods.heroes.common.compat.event.PlayerUseItemEvent.Tick;
 import com.fiskmods.heroes.common.compat.event.BlockEvent.BreakEvent;
@@ -402,7 +402,7 @@ public enum CommonEventHandler {
       } else if (stack.getItem() == Item.getItemFromBlock(ModBlocks.pizzaOven)) {
          player.triggerAchievement(SHAchievements.MASONRY_OVEN);
       } else if (stack.getItem() == ModItems.gameboii) {
-         Container inventory = event.craftMatrix;
+         IInventory inventory = event.craftMatrix;
          boolean flag = true;
 
          for (int i = 0; i < inventory.getContainerSize(); i++) {
@@ -417,7 +417,7 @@ public enum CommonEventHandler {
             player.triggerAchievement(SHAchievements.GAMEBOII);
          }
       } else if (stack.getItem() == ModItems.tachyonPrototype || stack.getItem() == ModItems.tachyonDevice) {
-         Container inventory = event.craftMatrix;
+         IInventory inventory = event.craftMatrix;
          boolean flag = true;
 
          for (int i = 0; i < inventory.getContainerSize(); i++) {
@@ -432,7 +432,7 @@ public enum CommonEventHandler {
             player.triggerAchievement(SHAchievements.TACHYONS);
          }
       } else if (stack.getItem() == ModItems.displayCase) {
-         Container inventory = event.craftMatrix;
+         IInventory inventory = event.craftMatrix;
 
          for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack1 = inventory.getItem(i);

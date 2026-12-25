@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.recipe.AlloyRecipes;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
@@ -13,7 +13,7 @@ public class SlotAlloyOutput extends Slot {
    private final Player player;
    private int removeCount;
 
-   public SlotAlloyOutput(Player player, Container inventory, int slotIndex, int xPosition, int yPosition) {
+   public SlotAlloyOutput(Player player, IInventory inventory, int slotIndex, int xPosition, int yPosition) {
       super(inventory, slotIndex, xPosition, yPosition);
       this.player = player;
    }

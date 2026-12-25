@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import com.fiskmods.heroes.common.compat.Container;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -41,8 +41,8 @@ public class ContainerBasic<T extends BlockEntity> extends Container {
 
    public boolean canInteractWith(Player player) {
       if (this.tileentity != null) {
-         return this.tileentity instanceof Container
-            ? ((Container)this.tileentity).stillValid(player)
+         return this.tileentity instanceof IInventory
+            ? ((IInventory)this.tileentity).stillValid(player)
             : player.distanceToSqr(this.tileentity.x + 0.5, this.tileentity.y + 0.5, this.tileentity.z + 0.5) <= 64.0;
       } else {
          return true;

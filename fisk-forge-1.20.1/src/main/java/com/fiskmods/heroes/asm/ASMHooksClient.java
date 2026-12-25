@@ -42,7 +42,7 @@ import com.fiskmods.heroes.client.compat.PositionedSoundRecord;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import com.fiskmods.heroes.client.compat.GuiButton;
-import com.fiskmods.heroes.client.compat.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.client.compat.EntityRenderer;
 import com.fiskmods.heroes.client.compat.RenderPlayer;
 import net.minecraft.client.KeyMapping;

@@ -4,12 +4,12 @@ import com.fiskmods.heroes.util.SHTileHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
-import com.fiskmods.heroes.common.compat.Container;
+import com.fiskmods.heroes.common.compat.IInventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 
-public abstract class TileEntityContainer extends TileEntitySH implements Container {
+public abstract class TileEntityContainer extends TileEntitySH implements IInventory {
    protected ItemStack[] inventory = new ItemStack[this.getContainerSize()];
    private List<TileEntityContainer.ITileContainerListener> listeners;
 
