@@ -117,27 +117,27 @@ public class SHParticlesClient {
    // providers de cliente por tipo (sprite sets do atlas de partículas)
    @SuppressWarnings("unchecked")
    public static void registerProviders(RegisterParticleProvidersEvent event) {
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FLAME.particle(), EntitySHFlameFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SHORT_FLAME.particle(), EntitySHShortFlameFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FREEZE_RAY.particle(), EntitySHFreezeRayFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.QUANTUM_PARTICLE.particle(), EntitySHQuantumParticleFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BLUE_FLAME.particle(), EntitySHBlueFlameFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FREEZE_SMOKE.particle(), EntitySHFreezeSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.THICK_SMOKE.particle(), EntitySHThickSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SUBATOMIC_CHARGE.particle(), EntitySHSubatomicChargeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SHADOW_SMOKE.particle(), EntitySHShadowSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.ETERNIUM_AURA.particle(), EntitySHEterniumAuraFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SPARK.particle(), EntitySHSparkFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BULLET_SPARK.particle(), EntitySHBulletSparkFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SMOKE.particle(), EntitySHFlightSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SMOKE_SMALL.particle(), EntitySHFlightSmokeFX.SmallProvider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.CRYO_SMOKE.particle(), EntitySHCryoSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.ENERGY_SMOKE.particle(), EntitySHEnergySmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FIREWORK_BACKGROUND.particle(), EntitySHFireworkBackgroundFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.DWARF_STAR_ENERGY.particle(), EntitySHDwarfStarEnergyFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FLAME_BALL.particle(), EntitySHFlameBallFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BIG_SMOKE.particle(), EntitySHBigSmokeFX.Provider::new);
-      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.MYSTERIO_SMOKE.particle(), EntitySHMysterioSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.FLAME.particle(), EntitySHFlameFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SHORT_FLAME.particle(), EntitySHShortFlameFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.FREEZE_RAY.particle(), EntitySHFreezeRayFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.QUANTUM_PARTICLE.particle(), EntitySHQuantumParticleFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.BLUE_FLAME.particle(), EntitySHBlueFlameFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.FREEZE_SMOKE.particle(), EntitySHFreezeSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.THICK_SMOKE.particle(), EntitySHThickSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SUBATOMIC_CHARGE.particle(), EntitySHSubatomicChargeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SHADOW_SMOKE.particle(), EntitySHShadowSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.ETERNIUM_AURA.particle(), EntitySHEterniumAuraFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SPARK.particle(), EntitySHSparkFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.BULLET_SPARK.particle(), EntitySHBulletSparkFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SMOKE.particle(), EntitySHFlightSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.SMOKE_SMALL.particle(), EntitySHFlightSmokeFX.SmallProvider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.CRYO_SMOKE.particle(), EntitySHCryoSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.ENERGY_SMOKE.particle(), EntitySHEnergySmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.FIREWORK_BACKGROUND.particle(), EntitySHFireworkBackgroundFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.DWARF_STAR_ENERGY.particle(), EntitySHDwarfStarEnergyFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.FLAME_BALL.particle(), EntitySHFlameBallFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.BIG_SMOKE.particle(), EntitySHBigSmokeFX.Provider::new);
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SimpleParticleType>) (Object) SHParticleType.MYSTERIO_SMOKE.particle(), EntitySHMysterioSmokeFX.Provider::new);
       // NOTA: BARRIER provider com EntitySHBarrierFX no lote fisktag (Fase 5)
    }
 }
