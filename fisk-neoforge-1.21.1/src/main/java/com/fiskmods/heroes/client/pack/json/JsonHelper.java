@@ -142,7 +142,25 @@ public class JsonHelper {
       return set;
    }
 
-   // fiel: leitura de array numerico com conversor — usado por Leaping/Tentacles
+   // fiel: leitura de array de floats com conversor — usado por Leaping/Tentacles/AugmentSet
+   public static float[] readArray(JsonReader in, float[] defValue, java.util.function.Function<Double, Float> converter) throws IOException {
+      if (in.peek() == JsonToken.BEGIN_ARRAY) {
+         java.util.List<Float> list = new java.util.ArrayList<>();
+         in.beginArray();
+         while (in.hasNext()) {
+            list.add(converter.apply(in.nextDouble()));
+         }
+         in.endArray();
+         float[] out = new float[list.size()];
+         for (int i = 0; i < out.length; i++) {
+            out[i] = list.get(i);
+         }
+         return out;
+      }
+      return defValue;
+   }
+
+   // fiel: leitura de array generico com conversor
    public static <T> T[] readArray(JsonReader in, T[] defValue, java.util.function.Function<Double, T> converter) throws IOException {
       if (in.peek() == JsonToken.BEGIN_ARRAY) {
          java.util.List<T> list = new java.util.ArrayList<>();

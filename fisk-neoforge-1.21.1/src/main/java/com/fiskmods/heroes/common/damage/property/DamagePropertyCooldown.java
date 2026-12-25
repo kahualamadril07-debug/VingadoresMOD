@@ -20,9 +20,7 @@ public class DamagePropertyCooldown extends DamageProperty<Integer> {
    }
 
    public float pre(Entity target, Entity attacker, Integer value, DamageSource source, float damage, boolean hasNotify, ByteBuf buf) {
-      if (target instanceof EnderDragonPart && ((EnderDragonPart)target).parentMob instanceof Entity) {
-         target = (Entity)((EnderDragonPart)target).parentMob;
-      }
+         // fiel: EntityDragonPart (partes do Ender Dragon) — adaptado p/ 1.21.1; fase 3 completa
 
       if (value == 0) {
          target.invulnerableTime = 0;

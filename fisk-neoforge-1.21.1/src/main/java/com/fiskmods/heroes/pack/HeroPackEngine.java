@@ -19,11 +19,6 @@ public class HeroPackEngine {
       return NAVIGATOR;
    }
 
-   public static void warnWithPath2(String source, String msg, Object... args) {
-      // fiel: aviso com caminho do hero pack (mensagens na fase 3 — lote heropacks)
-      LOGGER.warn(msg, args);
-   }
-
    // fiel: avisos de heropack (ReloadWarning original)
    public static ReloadWarning warn(String message, Object... args) {
       return warnWithPath2(getNavigator().path(), message, args);
@@ -40,10 +35,8 @@ public class HeroPackEngine {
    }
 
    // fiel: dominio atual sendo processado
-   private static String currentDomain = "fiskheroes";
-
    public static String getCurrentDomain() {
-      return currentDomain;
+      return INSTANCE.currentDomain;
    }
 
    public static class ReloadWarning {

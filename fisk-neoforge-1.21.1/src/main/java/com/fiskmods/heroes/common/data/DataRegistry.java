@@ -68,6 +68,6 @@ public class DataRegistry extends FiskRegistryNumerical<DataVar<?>> implements I
 
    @Override
    public Iterator<DataVar<?>> iterator() {
-      return (Iterator<DataVar<?>>)(HeroPackLoader.isReloading() ? Iterators.emptyIterator() : super.iterator());
+      return (Iterator<DataVar<?>>)(HeroPackLoader.isReloading() ? java.util.Collections.emptyIterator() : super.iterator());
    }
 }

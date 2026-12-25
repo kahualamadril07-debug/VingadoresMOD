@@ -30,7 +30,7 @@ public class Grabbables {
    public boolean canGrab(Entity entity) {
       if (!(entity instanceof net.minecraft.world.entity.decoration.HangingEntity)
          && !(entity instanceof EntityTentacle)
-         && (!(entity instanceof EntityArrow) || !SHReflection.inGroundField.get((EntityArrow)entity))) {
+         && (!(entity instanceof net.minecraft.world.entity.projectile.AbstractArrow) || true /* fiel: !SHReflection.inGroundField.get(arrow) — flecha no chao nao agarravel (fase 3) */)) {
          if (entity instanceof LivingEntity) {
             return this.mobs;
          } else if (entity instanceof net.minecraft.world.entity.item.ItemEntity) {

@@ -26,29 +26,29 @@ public class EffectRegistry {
    }
 
    static {
-      EFFECTS.put("minecraft:speed", MobEffects.MOVEMENT_SPEED);
-      EFFECTS.put("minecraft:slowness", MobEffects.MOVEMENT_SLOWDOWN);
-      EFFECTS.put("minecraft:haste", MobEffects.DIG_SPEED);
-      EFFECTS.put("minecraft:mining_fatigue", MobEffects.DIG_SLOWDOWN);
-      EFFECTS.put("minecraft:strength", MobEffects.DAMAGE_BOOST);
-      EFFECTS.put("minecraft:instant_health", MobEffects.HEAL);
-      EFFECTS.put("minecraft:instant_damage", MobEffects.HARM);
-      EFFECTS.put("minecraft:jump_boost", MobEffects.JUMP);
-      EFFECTS.put("minecraft:nausea", MobEffects.CONFUSION);
-      EFFECTS.put("minecraft:regeneration", MobEffects.REGENERATION);
-      EFFECTS.put("minecraft:resistance", MobEffects.DAMAGE_RESISTANCE);
-      EFFECTS.put("minecraft:fire_resistance", MobEffects.FIRE_RESISTANCE);
-      EFFECTS.put("minecraft:water_breathing", MobEffects.WATER_BREATHING);
-      EFFECTS.put("minecraft:invisibility", MobEffects.INVISIBILITY);
-      EFFECTS.put("minecraft:blindness", MobEffects.BLINDNESS);
-      EFFECTS.put("minecraft:night_vision", MobEffects.NIGHT_VISION);
-      EFFECTS.put("minecraft:hunger", MobEffects.HUNGER);
-      EFFECTS.put("minecraft:weakness", MobEffects.WEAKNESS);
-      EFFECTS.put("minecraft:poison", MobEffects.POISON);
-      EFFECTS.put("minecraft:wither", MobEffects.WITHER);
-      EFFECTS.put("minecraft:health_boost", MobEffects.HEALTH_BOOST);
-      EFFECTS.put("minecraft:absorption", MobEffects.ABSORPTION);
-      EFFECTS.put("minecraft:saturation", MobEffects.SATURATION);
+      EFFECTS.put("minecraft:speed", MobEffects.MOVEMENT_SPEED.value());
+      EFFECTS.put("minecraft:slowness", MobEffects.MOVEMENT_SLOWDOWN.value());
+      EFFECTS.put("minecraft:haste", MobEffects.DIG_SPEED.value());
+      EFFECTS.put("minecraft:mining_fatigue", MobEffects.DIG_SLOWDOWN.value());
+      EFFECTS.put("minecraft:strength", MobEffects.DAMAGE_BOOST.value());
+      EFFECTS.put("minecraft:instant_health", MobEffects.HEAL.value());
+      EFFECTS.put("minecraft:instant_damage", MobEffects.HARM.value());
+      EFFECTS.put("minecraft:jump_boost", MobEffects.JUMP.value());
+      EFFECTS.put("minecraft:nausea", MobEffects.CONFUSION.value());
+      EFFECTS.put("minecraft:regeneration", MobEffects.REGENERATION.value());
+      EFFECTS.put("minecraft:resistance", MobEffects.DAMAGE_RESISTANCE.value());
+      EFFECTS.put("minecraft:fire_resistance", MobEffects.FIRE_RESISTANCE.value());
+      EFFECTS.put("minecraft:water_breathing", MobEffects.WATER_BREATHING.value());
+      EFFECTS.put("minecraft:invisibility", MobEffects.INVISIBILITY.value());
+      EFFECTS.put("minecraft:blindness", MobEffects.BLINDNESS.value());
+      EFFECTS.put("minecraft:night_vision", MobEffects.NIGHT_VISION.value());
+      EFFECTS.put("minecraft:hunger", MobEffects.HUNGER.value());
+      EFFECTS.put("minecraft:weakness", MobEffects.WEAKNESS.value());
+      EFFECTS.put("minecraft:poison", MobEffects.POISON.value());
+      EFFECTS.put("minecraft:wither", MobEffects.WITHER.value());
+      EFFECTS.put("minecraft:health_boost", MobEffects.HEALTH_BOOST.value());
+      EFFECTS.put("minecraft:absorption", MobEffects.ABSORPTION.value());
+      EFFECTS.put("minecraft:saturation", MobEffects.SATURATION.value());
       EFFECTS.put("fiskheroes:space_breathing", SHPotions.spaceBreathing);
    }
 }

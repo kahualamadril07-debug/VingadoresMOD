@@ -147,11 +147,11 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
       T obj = this.get();
       if (entity != null && hero != null) {
          if (this.ofType(Float.class)) {
-            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).floatValue();
+            return (T)Float.valueOf(((Number)hero.modifyRuleValue(entity, this, obj)).floatValue());
          }
 
          if (this.ofType(Integer.class)) {
-            return (T)((Number)hero.modifyRuleValue(entity, this, obj)).intValue();
+            return (T)Integer.valueOf(((Number)hero.modifyRuleValue(entity, this, obj)).intValue());
          }
 
          if (this.ofType(Boolean.class)) {

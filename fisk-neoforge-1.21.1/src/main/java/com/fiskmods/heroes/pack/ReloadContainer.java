@@ -37,7 +37,7 @@ public class ReloadContainer implements IHeroPack {
    public final Map<ResourceLocation, Map<String, HeroIteration.Candidate>> iterations = new HashMap<>();
    public final Map<String, DataVar> dataVars = new TreeMap<>();
    public final Map<String, PackSounds> sounds = new HashMap<>();
-   public final Map<?, ?> remaps = new HashMap();
+   public final Map<Object, Object> remaps = new HashMap<>();
 
    public ReloadContainer() {
    }
@@ -51,7 +51,7 @@ public class ReloadContainer implements IHeroPack {
       this.process(pack, IHeroPack::getFTWeapons);
       this.process(pack, IHeroPack::getFTConfigs);
       if (pack.getRemaps() != null) {
-         this.remaps.putAll(pack.getRemaps());
+         this.remaps.putAll((Map<Object, Object>)pack.getRemaps());
       }
 
       if (pack.getSounds() != null) {

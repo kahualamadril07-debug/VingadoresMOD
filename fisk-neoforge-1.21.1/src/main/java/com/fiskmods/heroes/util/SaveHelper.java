@@ -121,7 +121,7 @@ public class SaveHelper {
 
          if (obj instanceof ItemStack) {
             ItemStack stack = (ItemStack)obj;
-            return stack.isEmpty() ? new CompoundTag() : (Tag)stack.saveOptional(net.minecraft.core.HolderLookup.Provider.create(java.util.stream.Stream.empty())).orElse(new CompoundTag());
+            return stack.isEmpty() ? new CompoundTag() : (Tag)(CompoundTag)ItemStack.OPTIONAL_CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, stack).result().orElse(new CompoundTag());
          }
       }
 

@@ -61,7 +61,7 @@ public class SpellType extends FiskRegistryEntry<SpellType> {
    }
 
    public String getName() {
-      return getNameForSpell(this) != null ? getNameForSpell(this) : this.name().toLowerCase();
+      return getNameForSpell(this) != null ? getNameForSpell(this) : "unknown";
    }
 
    public String toString() {
