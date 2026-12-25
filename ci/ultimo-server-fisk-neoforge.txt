@@ -59,141 +59,63 @@ Downloaded 3890 files with a total size of 790 MiB
 
 > Task :runServer
 WARN StatusConsoleListener Advanced terminal features are not available in this environment
-[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
-[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
-[07:25:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
-[07:25:28] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
-[07:25:28] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
-[07:25:28] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
-[07:25:28] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+[07:53:36] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[07:53:36] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[07:53:36] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[07:53:36] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[07:53:36] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[07:53:37] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[07:53:37] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
 		Fisk's Superheroes 2.4.0 (fiskheroes)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.268 (neoforge)
-[07:25:29] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
-[07:25:30] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[07:25:37] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[07:25:37] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
-[07:25:38] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Registry initialization, 1 errors found
-[07:25:38] [main/ERROR] [minecraft/CrashReport]: Negative index in crash report handler (0/21)
-[07:25:38] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 731f4ad7-e891-4118-b8e5-f3aad80faaa2
-[07:25:38] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-12-25_07.25.38-fml.txt
-[07:25:38] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 67d381e9-1e73-479a-9b11-7c2943af9d63
----- Minecraft Crash Report ----
-// Oops.
+[07:53:37] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[07:53:39] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[07:53:45] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:53:45] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:53:45] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:53:45] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:53:45] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:53:45] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[07:53:45] [modloading-sync-worker/INFO] [Fisk's Superheroes/]: Fisk's Superheroes 2.4.0 — registros fieis carregados (blocos, itens, pocoes, config).
+[07:53:45] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[07:53:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[07:53:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[07:53:46] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[07:53:46] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[07:53:46] [Worker-Main-1/ERROR] [ne.ne.bu.EventBus/EVENTBUS]: Exception caught during firing event: Cannot invoke "net.minecraft.server.MinecraftServer.isDedicatedServer()" because the return value of "net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer()" is null
+	Index: 0
+	Listeners:
+		0: com.fiskmods.heroes.FiskHeroes$$Lambda/0x00007efb90c46298@5df18fb5
+		1: net.neoforged.bus.EventListenerFactory$onCommandsRegister/0x00007efb90c50800@2e245d52
+java.lang.NullPointerException: Cannot invoke "net.minecraft.server.MinecraftServer.isDedicatedServer()" because the return value of "net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer()" is null
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.serverStart(FiskHeroes.java:183)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.event.EventHooks.onCommandRegister(EventHooks.java:839)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.<init>(Commands.java:251)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.ReloadableServerResources.<init>(ReloadableServerResources.java:49)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.ReloadableServerResources.lambda$loadResources$5(ReloadableServerResources.java:111)
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:614)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:653)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:483)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
 
-Time: 2026-12-25 07:25:38
-Description: Mod loading failures have occurred; consult the issue messages for more details
-
-net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed
-
-
-A detailed walkthrough of the error, its code path and all known details is as follows:
----------------------------------------------------------------------------------------
-
--- Head --
-Thread: main
-Stacktrace:
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:366) ~[neoforge-21.1.268.jar%23125!/:?] {re:mixin,re:classloading,pl:mixin:A}
--- Mod loading issue --
-Details:
-	Mod file: <No mod information provided>
-	Failure message: An uncaught parallel processing error has occurred.
-		java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
-	Mod version: <No mod information provided>
-	Mod issues URL: <No issues URL found>
-	Exception message: java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
-Stacktrace:
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:366) ~[neoforge-21.1.268.jar%23125!/:?] {re:mixin,re:classloading,pl:mixin:A}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.lambda$freezeData$3(GameData.java:70) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[?:?] {}
-	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[?:?] {}
-	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
-	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[?:?] {}
-	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[?:?] {}
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?] {}
-	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[?:?] {}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.registries.GameData.freezeData(GameData.java:70) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:55) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?] {}
-
-
--- System Details --
-Details:
-	Minecraft Version: 1.21.1
-	Minecraft Version ID: 1.21.1
-	Operating System: Linux (amd64) version 7.0.0-1024-azure
-	Java Version: 21.0.13.1, Eclipse Adoptium
-	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
-	Memory: 135834776 bytes (129 MiB) / 397410304 bytes (379 MiB) up to 2080374784 bytes (1984 MiB)
-	CPUs: 2
-	Processor Vendor: AuthenticAMD
-	Processor Name: AMD EPYC 9V74 80-Core Processor
-	Identifier: AuthenticAMD Family 25 Model 17 Stepping 1
-	Microarchitecture: Zen 3
-	Frequency (GHz): -0.00
-	Number of physical packages: 1
-	Number of physical CPUs: 1
-	Number of logical CPUs: 2
-	Graphics card #0 name: hyperv_drmdrmfb
-	Graphics card #0 vendor: unknown
-	Graphics card #0 VRAM (MiB): 0.00
-	Graphics card #0 deviceId: unknown
-	Graphics card #0 versionInfo: unknown
-	Virtual memory max (MiB): 7037.84
-	Virtual memory used (MiB): 2346.46
-	Swap memory total (MiB): 3072.00
-	Swap memory used (MiB): 0.00
-	Space in storage for jna.tmpdir (MiB): <path not set>
-	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
-	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 11339.95, total: 73317.05
-	Space in storage for workdir (MiB): available: 11339.95, total: 73317.05
-	JVM Flags: 0 total; 
-	ModLauncher: 11.0.5+main.901c6ea8
-	ModLauncher launch target: forgeserverdev
-	ModLauncher services: 
-		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
-		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
-		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
-		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
-		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
-		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
-		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
-	FML Language Providers: 
-		javafml@4.0
-		lowcodefml@4.0
-		minecraft@4.0
-	Mod List: 
-		main                                              |Fisk's Superheroes            |fiskheroes                    |2.4.0               |Manifest: NOSIGNATURE
-		neoforge-21.1.268.jar                             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
-		neoforge-21.1.268.jar                             |NeoForge                      |neoforge                      |21.1.268            |Manifest: NOSIGNATURE
-	Crash Report UUID: 67d381e9-1e73-479a-9b11-7c2943af9d63
-	FML: 4.0.45
-	NeoForge: 21.1.268
-[07:25:38] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
-net.neoforged.fml.ModLoadingException: Loading errors encountered:
-	- An uncaught parallel processing error has occurred.
-	  java.lang.IllegalStateException: Some intrusive holders were not registered: [Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}, Reference{null=Block{[unregistered]}}]
-
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.waitForFuture(ModLoader.java:281) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.waitForTask(ModLoader.java:183) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.runInitTask(ModLoader.java:163) ~[loader-4.0.45.jar%23102!/:4.0] {}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.internal.CommonModLoader.begin(CommonModLoader.java:51) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.server.loading.ServerModLoader.load(ServerModLoader.java:34) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:124) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+[07:53:46] [main/WARN] [minecraft/Main]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode
+java.util.concurrent.ExecutionException: java.lang.NullPointerException: Cannot invoke "net.minecraft.server.MinecraftServer.isDedicatedServer()" because the return value of "net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer()" is null
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:258) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0] {}
@@ -212,7 +134,26 @@ net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798183510807.json
+Caused by: java.lang.NullPointerException: Cannot invoke "net.minecraft.server.MinecraftServer.isDedicatedServer()" because the return value of "net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer()" is null
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.serverStart(FiskHeroes.java:183) ~[%23127!/:?] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23106!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23106!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23106!/:?] {}
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.event.EventHooks.onCommandRegister(EventHooks.java:839) ~[neoforge-21.1.268.jar%23126!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.<init>(Commands.java:251) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.ReloadableServerResources.<init>(ReloadableServerResources.java:49) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.ReloadableServerResources.lambda$loadResources$5(ReloadableServerResources.java:111) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:614) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:653) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:483) ~[?:?] {}
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387) ~[?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312) ~[?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843) ~[?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) ~[?:?] {}
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) ~[?:?] {}
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798185201901.json
 
-BUILD SUCCESSFUL in 32s
+BUILD SUCCESSFUL in 29s
 7 actionable tasks: 4 executed, 3 up-to-date
