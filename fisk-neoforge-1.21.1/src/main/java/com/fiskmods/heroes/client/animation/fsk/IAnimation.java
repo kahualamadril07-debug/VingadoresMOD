@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.animation.fsk;
 
 import java.util.function.BiConsumer;
-import net.minecraft.client.model.geom.Model;
+import net.minecraft.client.model.Model;
 
 /** Port fiel de IAnimation (1.7.10): interface das animações de modelo (FSK/engine na fase 5). */
 public interface IAnimation<T> {
