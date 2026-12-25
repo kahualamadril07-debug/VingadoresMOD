@@ -1,16 +1,37 @@
 package com.fiskmods.heroes.common.config;
 
-/** Port fiel de GriefRules (1.7.10): regras de griefing do mod — constantes originais preservadas; registro na fase 3. */
-public class GriefRules {
-   public static final Object FLAMEBLAST = new Object();
-   public static final Object CHARGEDBEAM = new Object();
-   public static final Object ENERGYPROJ = new Object();
-   public static final Object HEATVISION = new Object();
+import java.util.Locale;
 
-   public GriefRules() {
+/** Port fiel de GriefRules (1.7.10): regras de griefing do mod — enum original integral. */
+public enum GriefRules {
+   CANARYCRY,
+   COLDGUN,
+   CHARGEDBEAM,
+   ENERGYPROJ,
+   FIRECHARGEARROW,
+   FLAMEBLAST,
+   GEOKINESIS,
+   HEATGUN,
+   HEATVISION,
+   THROWNSHIELD,
+   TENTACLEJAB,
+   BULLET;
+
+   private static final Rule<Boolean> DISABLEALL = new Rule<>(false);
+   private Rule<Boolean> rule;
+
+   GriefRules() {
+   }
+
+   public boolean get() {
+      return this.rule != null && this.rule.get() && !DISABLEALL.get();
    }
 
    public static void register() {
-      // fiel: registro das regras de griefing (fase 3 lote griefing)
+      Rule.register("grief_disableall", DISABLEALL);
+
+      for (GriefRules rule : values()) {
+         Rule.register("grief_" + rule.name().toLowerCase(Locale.ROOT), rule.rule = new Rule<>(true));
+      }
    }
 }

@@ -123,4 +123,9 @@ public class Vectors {
    public static Vec3 multiply(Vec3 vec3, Vec3 vec31) {
       return new Vec3(vec3.x * vec31.x, vec3.y * vec31.y, vec3.z * vec31.z);
    }
+
+   // fiel: AABB que engloba dois pontos (lógica original)
+   public static net.minecraft.world.phys.AABB aabb(Vec3 a, Vec3 b) {
+      return new net.minecraft.world.phys.AABB(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z), Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z));
+   }
 }

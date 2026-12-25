@@ -1,0 +1,84 @@
+package com.fiskmods.heroes.common.bullet;
+
+import com.fiskmods.heroes.common.block.ModBlocks;
+import com.fiskmods.heroes.common.item.ModItems;
+import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.network.chat.Component;
+
+/**
+ * Port fiel de BulletPropellant (1.7.10): propelente da bala — TODOS os 7 propelentes originais
+ * com os mesmos valores/recoil; registro na mesma ordem. Ícones/texturas (fase 4).
+ */
+public class BulletPropellant extends BulletComponentRegistry.BulletComponent<BulletPropellant> implements ProjectileBehavior {
+   public static final BulletComponentRegistry<BulletPropellant> REGISTRY = new BulletComponentRegistry<>("gunpowder");
+   public static final BulletPropellant REDSTONE = new BulletPropellantIcons(1, -0.2F, -0.1F, -0.15F).setTexture("red_flash");
+   public static final BulletPropellant OLIVINE = new BulletPropellantIcons(1, -0.2F, 0.2F, -0.05F).setTexture("green_flash");
+   public static final BulletPropellant GLOWSTONE = new BulletPropellantIcons(1, -0.1F, 0.1F, -0.05F).setTexture("yellow_flash");
+   public static final BulletPropellant GUNPOWDER = new BulletPropellant(2, 0.0F, 0.0F, 0.0F);
+   public static final BulletPropellant BLAZE_POWDER = new BulletPropellant(3, 0.1F, 0.1F, 0.05F).setRecoil(1.5F);
+   public static final BulletPropellant NEXUS_SOIL = new BulletPropellantIcons(4, 0.2F, 0.3F, 0.2F).setTexture("purple_flash").setRecoil(2.0F);
+   public static final BulletPropellant DWARF_STAR = new BulletPropellantIcons(5, 0.3F, 0.2F, 0.15F).setTexture("blue_flash").setRecoil(1.5F);
+   public final int power;
+   public final float range;
+   public final float speed;
+   public final float damage;
+   private float recoil = 1.0F;
+   String texture;
+
+   public static BulletPropellant get(String key) {
+      return REGISTRY.getObject(key);
+   }
+
+   public static BulletPropellant get(int id) {
+      return REGISTRY.getObjectById(id);
+   }
+
+   public static String getName(BulletPropellant value) {
+      return REGISTRY.getNameForObject(value);
+   }
+
+   public static int getId(BulletPropellant value) {
+      return value == null ? 0 : REGISTRY.getIDForObject(value);
+   }
+
+   public static void register() {
+      REGISTRY.register(0, "gunpowder", GUNPOWDER, Items.GUNPOWDER);
+      REGISTRY.register(1, "glowstone", GLOWSTONE, Items.GLOWSTONE_DUST);
+      REGISTRY.register(2, "redstone", REDSTONE, Items.REDSTONE);
+      REGISTRY.register(3, "blaze_powder", BLAZE_POWDER, Items.BLAZE_POWDER);
+      REGISTRY.register(4, "radiant_olivine", OLIVINE, ModItems.radiantOlivineDust);
+      REGISTRY.register(5, "nexus_soil", NEXUS_SOIL, ModBlocks.nexusSoil.asItem());
+      REGISTRY.register(6, "dwarf_star", DWARF_STAR, ModItems.rawDwarfStar);
+   }
+
+   public BulletPropellant(int power, float range, float speed, float damage) {
+      this.power = power;
+      this.range = range + 1.0F;
+      this.speed = speed + 1.0F;
+      this.damage = damage + 1.0F;
+   }
+
+   public BulletPropellant setRecoil(float recoil) {
+      this.recoil = recoil;
+      return this;
+   }
+
+   public float getRecoil() {
+      return this.recoil;
+   }
+
+   // fiel: flash do muzzle — fase 4 (render de armas)
+   public void setupMuzzleFlash(Object[] icons) {
+   }
+
+   @Override
+   public String getLocalizedName() {
+      return Component.translatable("tooltip.bullet.propellant." + this.getName()).getString();
+   }
+
+   public String getTextureName() {
+      return this.getDomain() + ":bullet_propellant_" + this.getName();
+   }
+}

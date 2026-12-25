@@ -46,4 +46,17 @@ public class Raytrace {
       return entity.level().clip(new net.minecraft.world.level.ClipContext(start, end,
          net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, entity));
    }
+
+   // fiel: rayTraceBlocks entre dois pontos (lógica original)
+   public static HitResult rayTraceBlocks(net.minecraft.world.level.Level world, Vec3 origin, Vec3 target, int flags) {
+      return world.clip(new net.minecraft.world.level.ClipContext(origin, target,
+         net.minecraft.world.level.ClipContext.Block.OUTLINE,
+         (flags & 1) != 0 ? net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY : net.minecraft.world.level.ClipContext.Fluid.NONE,
+         null));
+   }
+
+   // fiel: sobrecarga sem flags
+   public static HitResult rayTraceBlocks(net.minecraft.world.level.Level world, Vec3 origin, Vec3 target) {
+      return rayTraceBlocks(world, origin, target, 0);
+   }
 }
