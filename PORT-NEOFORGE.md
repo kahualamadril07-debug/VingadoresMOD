@@ -51,7 +51,7 @@ Fonte descompilada preservada em `mod-analysis/fisk-src/` (1885 arquivos `.java`
 ### Fase 1 — CONCLUÍDA E VERIFICADA (run 51739365031)
 Fundacao: projeto NeoForge 1.21.1, classe principal fiel, proxies, CI com build + smoke de servidor real.
 
-### Fase 2 — EM ANDAMENTO
+### Fase 2 — CONCLUÍDA (todos os lotes verificados, smoke verde)
 **Lote 1 — CONCLUÍDO E VERIFICADO (run 51747433462, VERDE, 11m42s):**
 - RegistryBuilder fiel (API original preservada: block(name).ore().tab().item().tile().register(block))
   Adaptacao de plataforma 1.21.1: registros via RegisterEvent (registry congelado fora dele) — mesmos call sites e nomes.
@@ -81,4 +81,24 @@ Fundacao: projeto NeoForge 1.21.1, classe principal fiel, proxies, CI com build 
 - SoundType BLOCK_PIZZA fiel (break/step = sons originais do pizza)
 - Verificacao real: build + jar + SERVIDOR DEDICADO sobe limpo ("Done (") com comandos e sons carregados
 
-**Proximo lote da Fase 2 (final):** entidades/projeteis + traducoes (en_US/pt_BR originais) — depois fase 3.
+**Lote 3 (final) — CONCLUÍDO E VERIFICADO (run 51755299532, VERDE):**
+- 33 entidades portadas com hierarquias e nomes originais preservados (SHEntities):
+  EntityCactus, EntityCreetle, EntityIronMan, EntityIllusionDrone, EntityTentacle, EntityGrappleRope,
+  12 projeteis-throwable (ThrownShield, FireBlast, Icicle, RottenTomato, Grenade, ColdBall, SonicWave,
+  EnergyBolt, FreezeGrenade, SmokePellet, CactusSpike, SpellWhip), Batarang/ThrowingStar,
+  GrapplingHook/GrapplingPair/WebRope, 4 teias (StickyWeb, ImpactWeb, RapidWeb, RicochetWeb),
+  efeitos (Earthquake/GroundShockwave, EnergyBlast, GravityWave, LightningShot/LightningCast,
+  EnergyDischarge, ShadowDome, EarthCrack, SpellDuplicate) — todas as bases fiéis
+  (EntityTrickArrow extends AbstractArrow; EntityProjectile; AbstractEntityWeb;
+  AbstractEntityGrapplingHook; AbstractEntityEffect/CastEffect/BlastEffect)
+- SHEntities: mesmos nomes, ordem, trackingRange/updateFrequency/sendVelocityUpdates do original
+  (id 1.21.1 = snake_case do nome original, exigencia da plataforma); cores dos ovos originais
+  (Cactus 1348644/13949088, Creetle 5915790/5159568) anotadas para a fase 4; spawns na fase 7
+- Chaves de traducao originais preservadas (entity.fiskheroes.Cactus.name, .Creetle.name, .IllusionDrone.name)
+- Traducoes FIÉIS 1:1 convertidas dos .lang originais: en_us.json (1315 chaves),
+  zh_cn.json (1307) e zh_tw.json (1307) — SOMENTE os idiomas originais (en_US, zh_CN, zh_TW)
+- Verificacao real: build + jar (241 KB) + SERVIDOR DEDICADO sobe limpo ("Done (") com tudo carregado
+- Ajustes de plataforma fieis: defineSynchedData(SynchedEntityData.Builder) no 1.21.1;
+  interface IProjectile fundida na classe Projectile (comportamento fiel na fase 3)
+
+**PROXIMA FASE: 3 — herois/trajes/poderes/formulas/mercado/heropacks.**
