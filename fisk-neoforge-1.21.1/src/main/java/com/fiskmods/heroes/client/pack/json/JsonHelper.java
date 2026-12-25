@@ -221,7 +221,7 @@ public class JsonHelper {
       }
 
       if (in.peek() == com.google.gson.stream.JsonToken.BEGIN_OBJECT) {
-         return net.minecraft.network.chat.Component.Serializer.fromJson(com.google.gson.internal.Streams.parse(in));
+         return net.minecraft.network.chat.Component.Serializer.fromJson(com.google.gson.internal.Streams.parse(in), net.minecraft.core.RegistryAccess.EMPTY);
       }
 
       in.skipValue();
