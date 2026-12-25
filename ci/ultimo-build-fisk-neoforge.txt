@@ -19,141 +19,63 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.34s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.76s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.52s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.73s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.90s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.52s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.51s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.66s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.82s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.52s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.41s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.30s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.19s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 7.13s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.63s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.86s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.95s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.25s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.22s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.68s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.60s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.73s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.15s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.82s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.01s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.85s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.07s
-Total runtime: 26.72s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.62s
+Total runtime: 43.87s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemTachyonDevice.java:43: error: method setCharge(ItemStack,int) is already defined in class ItemTachyonDevice
-   public static boolean setCharge(net.minecraft.world.item.ItemStack stack, int charge) {
-                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemTachyonDevice.java:52: error: method getCharge(ItemStack) is already defined in class ItemTachyonDevice
-   public static int getCharge(net.minecraft.world.item.ItemStack stack) {
-                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemPizza.java:22: error: method get(ItemStack) is already defined in class ItemPizza
-   public static com.fiskmods.heroes.common.recipe.pizza.Pizza get(net.minecraft.world.item.ItemStack stack) {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonHelper.java:224: error: no suitable method found for fromJson(JsonElement)
+         return net.minecraft.network.chat.Component.Serializer.fromJson(com.google.gson.internal.Streams.parse(in));
                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/fabricator/FabricatorRecipe.java:86: error: cannot find symbol
-         this(stack.getItem(), 0, SaveHelper.getTagCopy(stack));
-                                  ^
-  symbol:   variable SaveHelper
-  location: class RecipeStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/fabricator/FabricatorRecipe.java:94: error: cannot find symbol
-            && this.tagPredicate.test(SaveHelper.getTagCopy(stack));
-                                      ^
-  symbol:   variable SaveHelper
-  location: class RecipeStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/fabricator/FabricatorRecipe.java:104: error: cannot find symbol
-            stack.applyComponents(SaveHelper.componentsFromTag(this.tag));
-                                  ^
-  symbol:   variable SaveHelper
-  location: class RecipeStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeManager.java:9: error: cannot infer type arguments for ArrowType<>
-   public static ArrowType NORMAL = new ArrowType<>();
-                                    ^
-  reason: cannot infer type-variable(s) T
-    (actual and formal argument lists differ in length)
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeManager.java:10: error: cannot infer type arguments for ArrowType<>
-   public static ArrowType TRIPLE = new ArrowType<>();
-                                    ^
-  reason: cannot infer type-variable(s) T
-    (actual and formal argument lists differ in length)
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeManager.java:11: error: cannot infer type arguments for ArrowType<>
-   public static ArrowType FIREWORK = new ArrowType<>();
-                                      ^
-  reason: cannot infer type-variable(s) T
-    (actual and formal argument lists differ in length)
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeManager.java:12: error: cannot infer type arguments for ArrowType<>
-   public static ArrowType FIRE_CHARGE = new ArrowType<>();
-                                         ^
-  reason: cannot infer type-variable(s) T
-    (actual and formal argument lists differ in length)
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeManager.java:13: error: cannot infer type arguments for ArrowType<>
-   public static ArrowType VIAL = new ArrowType<>();
-                                  ^
-  reason: cannot infer type-variable(s) T
-    (actual and formal argument lists differ in length)
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/recipe/ManualRecipeVialArrow.java:20: error: cannot find symbol
-      stacks[1].setHoverName(net.minecraft.network.chat.Component.translatable("book.metahumanLog.potionAny"));
-               ^
-  symbol:   method setHoverName(MutableComponent)
-  location: class ItemStack
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/recipe/RecipesVialArrow.java:23: error: cannot find symbol
-            if (ArrowTypeManager.NORMAL.matches(stack)) {
-                                       ^
-  symbol:   method matches(ItemStack)
-  location: variable NORMAL of type ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/recipe/RecipesPizzaBox.java:31: error: incompatible types: Object cannot be converted to Pizza
-      Pizza pizza = ItemPizza.get(get(inventory, 4));
-                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/recipe/SHRecipes.java:140: error: ResourceLocation(String,String) has private access in ResourceLocation
-      RECIPES.add(new NamedRecipe(new ResourceLocation(FiskHeroes.MODID, name), recipe, category, dependencies));
-                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/recipe/RecipesFireworkArrow.java:23: error: cannot find symbol
-            if (ArrowTypeManager.NORMAL.matches(stack)) {
-                                       ^
-  symbol:   method matches(ItemStack)
-  location: variable NORMAL of type ArrowType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/JsonHelper.java:224: error: cannot find symbol
-         return net.minecraft.network.chat.Component.Serializer.fromJson(JsonToString.toString(in));
-                                                                         ^
-  symbol:   variable JsonToString
-  location: class JsonHelper
+    method Serializer.fromJson(String,Provider) is not applicable
+      (actual and formal argument lists differ in length)
+    method Serializer.fromJson(JsonElement,Provider) is not applicable
+      (actual and formal argument lists differ in length)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-17 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798201804558.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798202024246.json
 
 FAILURE: Build failed with an exception.
 
@@ -165,5 +87,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 56s
+BUILD FAILED in 1m 30s
 2 actionable tasks: 2 executed
