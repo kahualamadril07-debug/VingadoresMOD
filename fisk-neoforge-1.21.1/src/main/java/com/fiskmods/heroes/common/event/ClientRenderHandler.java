@@ -206,7 +206,7 @@ public enum ClientRenderHandler {
    @SubscribeEvent
    public void onRenderTick(RenderFrameEvent.Post event) { // fiel: RenderTickEvent 1.7.10
       Minecraft mc = Minecraft.getInstance();
-      float partial = event.getPartialTick();
+      float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false); // 1.21.1: DeltaTracker
       renderTickPartial = partial;
       if (mc.level != null) {
          renderTick = (float) mc.level.getGameTime() + partial;
