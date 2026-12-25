@@ -19,67 +19,539 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.59s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.95s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.14s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.73s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.72s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.54s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.16s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.46s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.12s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.43s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.19s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.99s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.89s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.52s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 8.11s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.44s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.18s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 11.14s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.70s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.61s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.24s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.81s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.23s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.10s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.61s
-Total runtime: 28.12s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.63s
+Total runtime: 43.61s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBreachFX.java:59: error: reached end of file while parsing
-   }
-    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:60: error: class, interface, enum, or record expected
-}
-^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHGunSmokeFX.java:22: error: reached end of file while parsing
-   }
-    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHCloudSmokeFX.java:46: error: reached end of file while parsing
-   }
-    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSmokeFX.java:48: error: reached end of file while parsing
-   }
-    ^
-5 errors
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBulletSparkFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBulletSparkFX.java:50: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHBulletSparkFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBulletSparkFX.java:58: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:35: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFlightSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:43: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:47: error: cannot find symbol
+   public static class SmallProvider implements ParticleProvider<SimpleParticleType> {
+                                                                 ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFlightSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlightSmokeFX.java:55: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class SmallProvider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHMysterioSmokeFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHMysterioSmokeFX.java:64: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHMysterioSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHMysterioSmokeFX.java:72: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBigSmokeFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBigSmokeFX.java:63: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHBigSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBigSmokeFX.java:71: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShortFlameFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShortFlameFX.java:69: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHShortFlameFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShortFlameFX.java:77: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameFX.java:69: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFlameFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameFX.java:77: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticleType.java:4: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticleType.java:44: error: cannot find symbol
+   private SimpleParticleType particle;
+           ^
+  symbol:   class SimpleParticleType
+  location: class SHParticleType
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeRayFX.java:9: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeRayFX.java:82: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFreezeRayFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeRayFX.java:90: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHQuantumParticleFX.java:9: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHQuantumParticleFX.java:44: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHQuantumParticleFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHQuantumParticleFX.java:52: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeSmokeFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeSmokeFX.java:20: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFreezeSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFreezeSmokeFX.java:28: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEnergySmokeFX.java:9: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEnergySmokeFX.java:60: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHEnergySmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEnergySmokeFX.java:68: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSparkFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSparkFX.java:36: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHSparkFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSparkFX.java:44: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFireworkBackgroundFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFireworkBackgroundFX.java:73: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFireworkBackgroundFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFireworkBackgroundFX.java:81: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameBallFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameBallFX.java:69: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHFlameBallFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFlameBallFX.java:77: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBlueFlameFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBlueFlameFX.java:63: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHBlueFlameFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBlueFlameFX.java:71: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHThickSmokeFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHThickSmokeFX.java:42: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHThickSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHThickSmokeFX.java:50: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShadowSmokeFX.java:7: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShadowSmokeFX.java:23: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHShadowSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHShadowSmokeFX.java:31: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSubatomicChargeFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSubatomicChargeFX.java:59: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHSubatomicChargeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSubatomicChargeFX.java:67: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEterniumAuraFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEterniumAuraFX.java:46: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHEterniumAuraFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHEterniumAuraFX.java:54: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHDwarfStarEnergyFX.java:8: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHDwarfStarEnergyFX.java:87: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHDwarfStarEnergyFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHDwarfStarEnergyFX.java:95: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHCryoSmokeFX.java:6: error: cannot find symbol
+import net.minecraft.client.particle.SimpleParticleType;
+                                    ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHCryoSmokeFX.java:15: error: cannot find symbol
+   public static class Provider implements ParticleProvider<SimpleParticleType> {
+                                                            ^
+  symbol:   class SimpleParticleType
+  location: class EntitySHCryoSmokeFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHCryoSmokeFX.java:23: error: cannot find symbol
+      public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+                                     ^
+  symbol:   class SimpleParticleType
+  location: class Provider
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFX.java:13: error: EntitySHFX is not abstract and does not override abstract method getRenderType() in Particle
+public class EntitySHFX extends TextureSheetParticle {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBreachFX.java:30: error: incompatible types: RandomSource cannot be converted to Random
+      this.colors = new ParticleColors(color, this.random);
+                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSmokeFX.java:27: error: cannot find symbol
+      this.setPosition(x, y, z);
+          ^
+  symbol: method setPosition(double,double,double)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHCloudSmokeFX.java:18: error: incompatible types: RandomSource cannot be converted to Random
+      this.colors = new ParticleColors(color, this.random);
+                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHTelekinesisFX.java:27: error: incompatible types: RandomSource cannot be converted to Random
+      this.colors = new ParticleColors(color, this.random);
+                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHSpellWaveFX.java:24: error: EntitySHSpellWaveFX is not abstract and does not override abstract method getRenderType() in Particle
+public class EntitySHSpellWaveFX extends TextureSheetParticle {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHMysterioSmokeFX.java:13: error: EntitySHMysterioSmokeFX is not abstract and does not override abstract method getRenderType() in Particle
+public class EntitySHMysterioSmokeFX extends EntitySHTexturedFX {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHMysterioSmokeFX.java:24: error: cannot find symbol
+      this.noClip = false; this.hasPhysics = !false;
+          ^
+  symbol: variable noClip
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBigSmokeFX.java:13: error: EntitySHBigSmokeFX is not abstract and does not override abstract method getRenderType() in Particle
+public class EntitySHBigSmokeFX extends EntitySHTexturedFX {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHBigSmokeFX.java:24: error: cannot find symbol
+      this.noClip = false; this.hasPhysics = !false;
+          ^
+  symbol: variable noClip
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:56: error: incompatible types: ParticleType<CAP#1> cannot be converted to ParticleOptions
+            return mc.particleEngine.createParticle(type.particle(), x, y, z, motionX, motionY, motionZ);
+                                                                 ^
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends ParticleOptions from capture of ?
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:120: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FLAME.particle(), EntitySHFlameFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:121: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SHORT_FLAME.particle(), EntitySHShortFlameFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:122: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FREEZE_RAY.particle(), EntitySHFreezeRayFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:123: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.QUANTUM_PARTICLE.particle(), EntitySHQuantumParticleFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:124: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BLUE_FLAME.particle(), EntitySHBlueFlameFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:125: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FREEZE_SMOKE.particle(), EntitySHFreezeSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:126: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.THICK_SMOKE.particle(), EntitySHThickSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:127: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SUBATOMIC_CHARGE.particle(), EntitySHSubatomicChargeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:128: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SHADOW_SMOKE.particle(), EntitySHShadowSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:129: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.ETERNIUM_AURA.particle(), EntitySHEterniumAuraFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:130: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SPARK.particle(), EntitySHSparkFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:131: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BULLET_SPARK.particle(), EntitySHBulletSparkFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:132: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SMOKE.particle(), EntitySHFlightSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:133: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.SMOKE_SMALL.particle(), EntitySHFlightSmokeFX.SmallProvider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:134: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.CRYO_SMOKE.particle(), EntitySHCryoSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:135: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.ENERGY_SMOKE.particle(), EntitySHEnergySmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:136: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FIREWORK_BACKGROUND.particle(), EntitySHFireworkBackgroundFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:137: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.DWARF_STAR_ENERGY.particle(), EntitySHDwarfStarEnergyFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:138: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.FLAME_BALL.particle(), EntitySHFlameBallFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:139: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.BIG_SMOKE.particle(), EntitySHBigSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticlesClient.java:140: error: cannot find symbol
+      event.registerSpriteSet((net.minecraft.core.particles.ParticleType<net.minecraft.client.particle.SimpleParticleType>) (Object) SHParticleType.MYSTERIO_SMOKE.particle(), EntitySHMysterioSmokeFX.Provider::new);
+                                                                                                      ^
+  symbol:   class SimpleParticleType
+  location: package net.minecraft.client.particle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticleType.java:59: error: cannot find symbol
+            SimpleParticleType created = new SimpleParticleType(false);
+            ^
+  symbol:   class SimpleParticleType
+  location: class SHParticleType
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/SHParticleType.java:59: error: cannot find symbol
+            SimpleParticleType created = new SimpleParticleType(false);
+                                             ^
+  symbol:   class SimpleParticleType
+  location: class SHParticleType
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/particle/EntitySHFireworkBackgroundFX.java:20: error: EntitySHFireworkBackgroundFX is not abstract and does not override abstract method getRenderType() in Particle
+public class EntitySHFireworkBackgroundFX extends TextureSheetParticle {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/projectile/BulletProjectileRenderer.java:110: error: constructor EntitySHGunSmokeFX in class EntitySHGunSmokeFX cannot be applied to given types;
+               EntitySHGunSmokeFX smoke = new EntitySHGunSmokeFX(clientLevel, pos.x, pos.y, pos.z, look.x, look.y, look.z);
+                                          ^
+  required: ClientLevel,double,double,double,double,double,double,SpriteSet
+  found:    ClientLevel,double,double,double,double,double,double
+  reason: actual and formal argument lists differ in length
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+100 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798229616693.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798229840077.json
 
 FAILURE: Build failed with an exception.
 
@@ -91,5 +563,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 54s
+BUILD FAILED in 1m 35s
 2 actionable tasks: 2 executed
