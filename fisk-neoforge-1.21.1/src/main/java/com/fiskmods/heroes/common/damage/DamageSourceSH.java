@@ -4,6 +4,7 @@ import com.fiskmods.heroes.common.damage.type.ExtendedDamage;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
 import net.minecraft.core.Holder;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageScaling;
 import net.minecraft.world.damagesource.DamageType;
 
 /**
@@ -20,7 +21,7 @@ public class DamageSourceSH extends DamageSource implements IExtendedDamage<Dama
 
    // fiel-adaptado: holder do DamageType (placeholder MAGIC vanilla; real via datapack na fase 7)
    static Holder<DamageType> holder() {
-      return Holder.direct(new DamageType("fiskheroes", "default", 0.0F));
+      return Holder.direct(new DamageType("fiskheroes", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.0F));
    }
 
    @Override
