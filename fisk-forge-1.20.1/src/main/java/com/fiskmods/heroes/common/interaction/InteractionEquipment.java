@@ -54,7 +54,7 @@ public class InteractionEquipment extends InteractionBase {
    @Override
    public TargetPoint getTargetPoint(Player player, InteractionInfo Info) {
       return Equipment.get(player, HeroTracker.get(player)) instanceof IWebGadget
-         ? new TargetPoint(player.dimension, player.getX(), player.getY(), player.getZ(), 128.0)
+         ? new TargetPoint(player.dimension, player.posX, player.posY, player.posZ, 128.0)
          : TARGET_NONE;
    }
 }

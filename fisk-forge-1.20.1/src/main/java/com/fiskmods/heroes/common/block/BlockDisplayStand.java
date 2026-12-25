@@ -434,7 +434,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
          if (e.getValue() != null) {
             BlockStack stack = e.getValue();
-            AABB aabb1 = entity.getBoundingBox().addCoord(-x, -y, -z);
+            AABB aabb1 = entity.boundingBox.addCoord(-x, -y, -z);
 
             for (AABB aabb : e.getKey()) {
                if (aabb.intersectsWith(aabb1) && !(stack.block instanceof BlockDisplayStand)) {
@@ -454,7 +454,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       for (Entry<List<AABB>, BlockStack> e : map.entrySet()) {
          if (e.getValue() != null) {
             BlockStack stack = e.getValue();
-            AABB aabb1 = entity.getBoundingBox().addCoord(-x, -y, -z);
+            AABB aabb1 = entity.boundingBox.addCoord(-x, -y, -z);
             aabb1.maxY = aabb1.minY;
             aabb1 = aabb1.expand(0.0, 0.001F, 0.0);
 

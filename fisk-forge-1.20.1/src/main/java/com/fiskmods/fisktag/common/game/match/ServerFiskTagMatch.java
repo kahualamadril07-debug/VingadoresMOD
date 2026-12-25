@@ -218,10 +218,10 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       data.projectMap(null);
       ThrottledSchematicExecutor.create(
             agent -> {
-               int minX = data.mapCoords.getX() - s.width / 2 >> 4;
-               int maxX = data.mapCoords.getX() + s.width / 2 >> 4;
-               int minZ = data.mapCoords.getZ() - s.length / 2 >> 4;
-               int maxZ = data.mapCoords.getZ() + s.length / 2 >> 4;
+               int minX = data.mapCoords.posX - s.width / 2 >> 4;
+               int maxX = data.mapCoords.posX + s.width / 2 >> 4;
+               int minZ = data.mapCoords.posZ - s.length / 2 >> 4;
+               int maxZ = data.mapCoords.posZ + s.length / 2 >> 4;
                FTNetworkManager.wrapper
                   .sendToDimension(new MessageSyncBiomes(minX, minZ, maxX, maxZ, this.map.getBiome().biomeID), world.provider.dimensionId);
                MessageSyncBiomes.set(world, minX, minZ, maxX, maxZ, this.map.getBiome().biomeID);

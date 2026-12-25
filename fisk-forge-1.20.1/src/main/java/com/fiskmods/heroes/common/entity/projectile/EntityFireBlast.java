@@ -157,16 +157,16 @@ public class EntityFireBlast extends ThrowableProjectile implements INonSolid {
          for (int i = 0; i < 60; i++) {
             SHParticleType.SHORT_FLAME
                .spawn(
-                  this.getX() + (this.random.nextFloat() - 0.5F) * spread,
-                  this.getY() + (this.random.nextFloat() - 0.5F) * spread,
-                  this.getZ() + (this.random.nextFloat() - 0.5F) * spread,
+                  this.posX + (this.random.nextFloat() - 0.5F) * spread,
+                  this.posY + (this.random.nextFloat() - 0.5F) * spread,
+                  this.posZ + (this.random.nextFloat() - 0.5F) * spread,
                   (this.random.nextFloat() - 0.5F) * spread1,
                   (this.random.nextFloat() - 0.5F) * spread1,
                   (this.random.nextFloat() - 0.5F) * spread1
                );
          }
 
-         this.level.spawnParticle("largeexplode", this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+         this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
 
       super.handleHealthUpdate(b);

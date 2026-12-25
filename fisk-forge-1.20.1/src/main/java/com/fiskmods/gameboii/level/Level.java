@@ -71,12 +71,12 @@ public abstract class Level {
       float dist = Float.MAX_VALUE;
 
       for (LevelObject obj : this.getIntersectingObjects(exclude, box)) {
-         if (obj.getBoundingBox().isPointInside(src)) {
+         if (obj.boundingBox.isPointInside(src)) {
             selected = obj;
             break;
          }
 
-         Point2f p = obj.getBoundingBox().calculateIntercept(src, obj.getBoundingBox().center());
+         Point2f p = obj.boundingBox.calculateIntercept(src, obj.boundingBox.center());
          if (p != null) {
             float f = src.distanceToSqr(p);
             if (f < dist) {

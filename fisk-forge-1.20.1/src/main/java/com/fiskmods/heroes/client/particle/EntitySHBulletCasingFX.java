@@ -46,12 +46,12 @@ public class EntitySHBulletCasingFX extends EntityFX {
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float rotationX, float rotationZ, float rotationYZ, float rotationXY, float rotationXZ) {
       Entity entity = Minecraft.getInstance().renderViewEntity;
-      EntityFX.interpPosX = entity.lastTickPosX + (entity.getX() - entity.lastTickPosX) * partialTicks;
-      EntityFX.interpPosY = entity.lastTickPosY + (entity.getY() - entity.lastTickPosY) * partialTicks;
-      EntityFX.interpPosZ = entity.lastTickPosZ + (entity.getZ() - entity.lastTickPosZ) * partialTicks;
-      float x = (float)(SHRenderHelper.interpolate(this.getX(), this.xo) - interpPosX);
-      float y = (float)(SHRenderHelper.interpolate(this.getY(), this.yo) - interpPosY);
-      float z = (float)(SHRenderHelper.interpolate(this.getZ(), this.zo) - interpPosZ);
+      EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
+      EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
+      EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
+      float x = (float)(SHRenderHelper.interpolate(this.posX, this.xo) - interpPosX);
+      float y = (float)(SHRenderHelper.interpolate(this.posY, this.yo) - interpPosY);
+      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.zo) - interpPosZ);
       RenderHelper.enableStandardItemLighting();
       SHRenderHelper.setLighting(this.getBrightnessForRender(partialTicks));
       GL11.glEnable(32826);
@@ -75,8 +75,8 @@ public class EntitySHBulletCasingFX extends EntityFX {
       this.xRotO = this.xRot;
       if (this.onGround) {
          double d = 0.6;
-         this.getDeltaMovement().x *= d;
-         this.getDeltaMovement().z *= d;
+         this.motionX *= d;
+         this.motionZ *= d;
       } else {
          float f = 40.0F;
          this.yRot = this.yRot + this.rotYaw * f;

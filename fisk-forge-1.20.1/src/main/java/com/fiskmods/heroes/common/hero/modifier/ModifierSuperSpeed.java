@@ -71,14 +71,14 @@ public class ModifierSuperSpeed extends Modifier {
          double d = y;
          y = -height;
 
-         for (AABB aabb : getCollisions(entity, entity.getBoundingBox().addCoord(0.0, y, 0.0))) {
-            y = aabb.calculateYOffset(entity.getBoundingBox(), y);
+         for (AABB aabb : getCollisions(entity, entity.boundingBox.addCoord(0.0, y, 0.0))) {
+            y = aabb.calculateYOffset(entity.boundingBox, y);
          }
 
          if (!entity.field_70135_K && y0 != y) {
             y = 0.0;
          } else if (y > -height) {
-            entity.getBoundingBox().offset(0.0, y, 0.0);
+            entity.boundingBox.offset(0.0, y, 0.0);
          } else {
             y = d;
          }

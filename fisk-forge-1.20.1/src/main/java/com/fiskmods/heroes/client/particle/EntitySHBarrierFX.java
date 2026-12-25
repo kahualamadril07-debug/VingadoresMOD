@@ -34,9 +34,9 @@ public class EntitySHBarrierFX extends EntitySHTexturedFX {
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       } else {
-         int x = Mth.floor(this.getX());
-         int y = Mth.floor(this.getY());
-         int z = Mth.floor(this.getZ());
+         int x = Mth.floor(this.posX);
+         int y = Mth.floor(this.posY);
+         int z = Mth.floor(this.posZ);
          if (this.level.getBlockState(x, y, z) != FTBlocks.barrier) {
             this.discard();
          }

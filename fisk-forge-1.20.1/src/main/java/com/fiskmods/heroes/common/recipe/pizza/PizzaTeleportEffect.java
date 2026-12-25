@@ -30,7 +30,7 @@ public class PizzaTeleportEffect implements PizzaEffect {
             ((ServerPlayer)entity).mountEntity(null);
             ((ServerPlayer)entity)
                .playerNetServerHandler
-               .setPlayerLocation(entity.getX(), entity.getY(), entity.getZ(), entity.yRot, entity.xRot);
+               .setPlayerLocation(entity.posX, entity.posY, entity.posZ, entity.yRot, entity.xRot);
          }
       }
    }
@@ -47,9 +47,9 @@ public class PizzaTeleportEffect implements PizzaEffect {
    }
 
    protected boolean teleportRandomly(LivingEntity entity, float range) {
-      double d0 = entity.getX() + (entity.getRNG().nextDouble() - 0.5) * range;
-      double d1 = entity.getY() + (entity.getRNG().nextDouble() - 0.5) * range;
-      double d2 = entity.getZ() + (entity.getRNG().nextDouble() - 0.5) * range;
+      double d0 = entity.posX + (entity.getRNG().nextDouble() - 0.5) * range;
+      double d1 = entity.posY + (entity.getRNG().nextDouble() - 0.5) * range;
+      double d2 = entity.posZ + (entity.getRNG().nextDouble() - 0.5) * range;
       return this.teleportTo(entity, d0, d1, d2);
    }
 
@@ -59,16 +59,16 @@ public class PizzaTeleportEffect implements PizzaEffect {
          return false;
       }
 
-      double d3 = entity.getX();
-      double d4 = entity.getY();
-      double d5 = entity.getZ();
+      double d3 = entity.posX;
+      double d4 = entity.posY;
+      double d5 = entity.posZ;
       entity.posX = event.targetX;
       entity.posY = event.targetY;
       entity.posZ = event.targetZ;
       boolean flag = false;
-      int i = Mth.floor(entity.getX());
-      int j = Mth.floor(entity.getY());
-      int k = Mth.floor(entity.getZ());
+      int i = Mth.floor(entity.posX);
+      int j = Mth.floor(entity.posY);
+      int k = Mth.floor(entity.posZ);
       if (entity.level.hasChunkAt(i, j, k)) {
          boolean flag1 = false;
 
@@ -77,14 +77,14 @@ public class PizzaTeleportEffect implements PizzaEffect {
             if (block.defaultBlockState().blocksMovement()) {
                flag1 = true;
             } else {
-               entity.getY()--;
+               entity.posY--;
                j--;
             }
          }
 
          if (flag1) {
-            entity.setPos(entity.getX(), entity.getY(), entity.getZ());
-            if (entity.level.getCollisions(entity, entity.getBoundingBox()).isEmpty() && !entity.level.isAnyLiquid(entity.getBoundingBox())) {
+            entity.setPos(entity.posX, entity.posY, entity.posZ);
+            if (entity.level.getCollisions(entity, entity.boundingBox).isEmpty() && !entity.level.isAnyLiquid(entity.boundingBox)) {
                flag = true;
             }
          }
@@ -102,9 +102,9 @@ public class PizzaTeleportEffect implements PizzaEffect {
          float f = (entity.getRNG().nextFloat() - 0.5F) * 0.2F;
          float f1 = (entity.getRNG().nextFloat() - 0.5F) * 0.2F;
          float f2 = (entity.getRNG().nextFloat() - 0.5F) * 0.2F;
-         double d7 = d3 + (entity.getX() - d3) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
-         double d8 = d4 + (entity.getY() - d4) * d6 + entity.getRNG().nextDouble() * entity.height;
-         double d9 = d5 + (entity.getZ() - d5) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
+         double d7 = d3 + (entity.posX - d3) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
+         double d8 = d4 + (entity.posY - d4) * d6 + entity.getRNG().nextDouble() * entity.height;
+         double d9 = d5 + (entity.posZ - d5) * d6 + (entity.getRNG().nextDouble() - 0.5) * entity.width * 2.0;
          entity.level.spawnParticle("portal", d7, d8, d9, f, f1, f2);
       }
 

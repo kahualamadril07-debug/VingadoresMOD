@@ -37,8 +37,8 @@ public class SpodermenObject extends LivingLevelObject {
    @Override
    public void onUpdate() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.xo = this.getX();
-         this.yo = this.getY();
+         this.xo = this.posX;
+         this.yo = this.posY;
       } else {
          super.onUpdate();
       }
@@ -50,11 +50,11 @@ public class SpodermenObject extends LivingLevelObject {
 
    public void unmask() {
       if (!this.unmasked) {
-         SpodermenMask mask = new SpodermenMask(this.getX(), this.getY());
-         OldSpice ship = new OldSpice(Engine.getWidth() / 3 / 2 + 18, this.getY() + 40.0F);
-         mask.motionX = mask.getDeltaMovement().x + (this.facing ? -1 : 1) * 6;
-         mask.getDeltaMovement().y += 3.0F;
-         ship.motionY = (float)(ship.getDeltaMovement().y + 0.2);
+         SpodermenMask mask = new SpodermenMask(this.posX, this.posY);
+         OldSpice ship = new OldSpice(Engine.getWidth() / 3 / 2 + 18, this.posY + 40.0F);
+         mask.motionX = mask.motionX + (this.facing ? -1 : 1) * 6;
+         mask.motionY += 3.0F;
+         ship.motionY = (float)(ship.motionY + 0.2);
          this.level().addObject(mask);
          this.level().addObject(ship);
          this.unmasked = true;

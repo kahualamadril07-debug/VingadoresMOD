@@ -77,13 +77,13 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile imple
    public abstract void onUpdateInternal();
 
    public float getBrightness(float f) {
-      int x = Mth.floor(this.getX());
-      int y = Mth.floor(this.getBoundingBox().minY);
-      int z = Mth.floor(this.getZ());
+      int x = Mth.floor(this.posX);
+      int y = Mth.floor(this.boundingBox.minY);
+      int z = Mth.floor(this.posZ);
       if (this.getShooter() != null) {
-         x = Mth.floor(this.getShooter().getX());
-         y = Mth.floor(this.getShooter().getBoundingBox().minY);
-         z = Mth.floor(this.getShooter().getZ());
+         x = Mth.floor(this.getShooter().posX);
+         y = Mth.floor(this.getShooter().boundingBox.minY);
+         z = Mth.floor(this.getShooter().posZ);
       }
 
       return this.level.hasChunkAt(x, 0, z) ? this.level.getLightBrightness(x, y, z) : 0.0F;

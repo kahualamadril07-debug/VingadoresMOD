@@ -52,9 +52,9 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
          if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
             && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
             float f = 0.6F;
-            this.motionX = this.getDeltaMovement().x * ((1 - Math.abs(dir.offsetX) * 2) * f);
-            this.motionY = this.getDeltaMovement().y * ((1 - Math.abs(dir.offsetY) * 2) * f);
-            this.motionZ = this.getDeltaMovement().z * ((1 - Math.abs(dir.offsetZ) * 2) * f);
+            this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
+            this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
+            this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
             this.posX = mop.hitVec.x;
             this.posY = mop.hitVec.y;
             this.posZ = mop.hitVec.z;
@@ -74,7 +74,7 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
    private void doParticles() {
       for (int i = 0; i < 4; i++) {
          EntityFX fx = new EntityDiggingFX(
-            this.level, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0, Blocks.web, 0, 0
+            this.level, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, Blocks.web, 0, 0
          );
          fx.setRBGColorF(1.0F, 1.0F, 1.0F);
          SHParticlesClient.spawnParticleClient(fx, 24.0);

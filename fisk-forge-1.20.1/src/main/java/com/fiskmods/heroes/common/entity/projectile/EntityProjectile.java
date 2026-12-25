@@ -72,10 +72,10 @@ public class EntityProjectile extends EntityTrickArrow {
    protected void handlePostDamageEffects(LivingEntity entityHit) {
       int k = this.getKnockbackStrength();
       if (k > 0) {
-         float f3 = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
+         float f3 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          if (f3 > 0.0F) {
             double knockback = k * 0.6F / f3;
-            entityHit.push(this.getDeltaMovement().x * knockback, 0.1, this.getDeltaMovement().z * knockback);
+            entityHit.push(this.motionX * knockback, 0.1, this.motionZ * knockback);
          }
       }
 
@@ -107,9 +107,9 @@ public class EntityProjectile extends EntityTrickArrow {
                   this.discard();
                }
             } else {
-               this.getDeltaMovement().x *= -0.1F;
-               this.getDeltaMovement().y *= -0.1F;
-               this.getDeltaMovement().z *= -0.1F;
+               this.motionX *= -0.1F;
+               this.motionY *= -0.1F;
+               this.motionZ *= -0.1F;
                this.yRot += 180.0F;
                this.yRotO += 180.0F;
                this.ticksInAir = 0;
@@ -125,15 +125,15 @@ public class EntityProjectile extends EntityTrickArrow {
       this.zTile = mop.blockZ;
       this.inTile = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
       this.inData = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
-      this.motionX = (float)(mop.hitVec.x - this.getX());
-      this.motionY = (float)(mop.hitVec.y - this.getY());
-      this.motionZ = (float)(mop.hitVec.z - this.getZ());
+      this.motionX = (float)(mop.hitVec.x - this.posX);
+      this.motionY = (float)(mop.hitVec.y - this.posY);
+      this.motionZ = (float)(mop.hitVec.z - this.posZ);
       float f2 = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
-      this.posX = this.getX() - this.getDeltaMovement().x / f2 * 0.05F;
-      this.posY = this.getY() - this.getDeltaMovement().y / f2 * 0.05F;
-      this.posZ = this.getZ() - this.getDeltaMovement().z / f2 * 0.05F;
+      this.posX = this.posX - this.motionX / f2 * 0.05F;
+      this.posY = this.posY - this.motionY / f2 * 0.05F;
+      this.posZ = this.posZ - this.motionZ / f2 * 0.05F;
       this.inGround = true;
       this.arrowShake = 7;
       this.setIsCritical(false);

@@ -120,15 +120,15 @@ public class FreezeExplosion {
       for (Entity entity : list) {
          double dist = entity.distanceTo(this.explosionX, this.explosionY, this.explosionZ) / this.explosionSize;
          if (dist <= 1.0) {
-            double d5 = entity.getX() - this.explosionX;
-            double d6 = entity.getY() + entity.getEyeHeight() - this.explosionY;
-            double d7 = entity.getZ() - this.explosionZ;
+            double d5 = entity.posX - this.explosionX;
+            double d6 = entity.posY + entity.getEyeHeight() - this.explosionY;
+            double d7 = entity.posZ - this.explosionZ;
             double d9 = Mth.sqrt(d5 * d5 + d6 * d6 + d7 * d7);
             if (d9 != 0.0) {
                d5 /= d9;
                d6 /= d9;
                d7 /= d9;
-               double density = this.level.getBlockDensity(vec3, entity.getBoundingBox());
+               double density = this.level.getBlockDensity(vec3, entity.boundingBox);
                double d11 = (1.0 - dist) * density;
                if (this.damageProfile != null) {
                   if (!(entity instanceof HangingEntity)) {
@@ -149,9 +149,9 @@ public class FreezeExplosion {
                }
 
                double d8 = EnchantmentProtection.func_92092_a(entity, d11);
-               entity.getDeltaMovement().x += d5 * d8;
-               entity.getDeltaMovement().y += d6 * d8;
-               entity.getDeltaMovement().z += d7 * d8;
+               entity.motionX += d5 * d8;
+               entity.motionY += d6 * d8;
+               entity.motionZ += d7 * d8;
                if (entity instanceof Player) {
                   this.motionMap.put(entity, Vec3.create(d5 * d11, d6 * d11, d7 * d11));
                }

@@ -11,7 +11,7 @@ import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.MovingSound;
-import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
+import com.fiskmods.heroes.client.compat.AttenuationType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
@@ -166,8 +166,8 @@ public class MovingSoundEvent extends MovingSound implements IDistantSound {
          }
       }
 
-      this.xPosF = (float)this.theEntity.getX();
-      this.yPosF = (float)this.theEntity.getY();
-      this.zPosF = (float)this.theEntity.getZ();
+      this.xPosF = (float)this.theEntity.posX;
+      this.yPosF = (float)this.theEntity.posY;
+      this.zPosF = (float)this.theEntity.posZ;
    }
 }

@@ -89,9 +89,9 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
       if (this.lightningFactor != null) {
          float f = this.trail.lightning.get().getDiffer() / 0.435F * this.anchorEntity.width / 0.6F;
          return Vec3.create(
-            this.getX() + this.lightningFactor[index % this.lightningFactor.length] * f,
-            this.getY(),
-            this.getZ() + this.lightningFactor[(index + this.trail.lightning.get().getDensity()) % this.lightningFactor.length] * f
+            this.posX + this.lightningFactor[index % this.lightningFactor.length] * f,
+            this.posY,
+            this.posZ + this.lightningFactor[(index + this.trail.lightning.get().getDensity()) % this.lightningFactor.length] * f
          );
       } else {
          return this.getPosition(1.0F);
@@ -107,11 +107,11 @@ public class EntitySpeedBlur extends LivingEntity implements INonSolid, INonBrea
          float scale = this.anchorEntity.width / 0.6F;
          float f = this.trail.particles.getDiffer() / 0.435F * scale;
          return Vec3.create(
-            this.getX()
+            this.posX
                + this.particleFactor[index % this.particleFactor.length] * f
                + SHRenderHelper.interpolate(this.particleOffset[index][0], this.prevParticleOffset[index][0]) * scale,
-            this.getY() + SHRenderHelper.interpolate(this.particleOffset[index][1], this.prevParticleOffset[index][1]) * scale,
-            this.getZ()
+            this.posY + SHRenderHelper.interpolate(this.particleOffset[index][1], this.prevParticleOffset[index][1]) * scale,
+            this.posZ
                + this.particleFactor[(index + this.trail.particles.getDensity()) % this.particleFactor.length] * f
                + SHRenderHelper.interpolate(this.particleOffset[index][2], this.prevParticleOffset[index][2]) * scale
          );

@@ -166,7 +166,7 @@ public class EntityShadowDome extends Entity implements IEntityAdditionalSpawnDa
          }
       } else if (this.radius > 0.0F) {
          if (this.dome == null) {
-            this.dome = new ShadowDome(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
+            this.dome = new ShadowDome(this.posX, this.posY, this.posZ, 0.0F, 0.0F);
          }
 
          float f = Math.min(this.getCastTimer() * 2.0F, 1.0F);

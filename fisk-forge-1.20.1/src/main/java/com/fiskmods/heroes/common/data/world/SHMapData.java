@@ -50,9 +50,9 @@ public class SHMapData extends WorldSavedData {
       if (!this.power.isEmpty()) {
          this.power.entrySet().removeIf(e -> {
             if (e.getKey().dimension == world.provider.dimensionId && e.setValue(e.getValue() - 1) <= 0) {
-               int x = e.getKey().getX();
-               int y = e.getKey().getY();
-               int z = e.getKey().getZ();
+               int x = e.getKey().posX;
+               int y = e.getKey().posY;
+               int z = e.getKey().posZ;
                if (world.getChunkProvider().chunkExists(x >> 4, z >> 4)) {
                   Block block = world.getBlockState(x, y, z);
                   world.notifyBlockOfNeighborChange(x, y, z, block);
@@ -138,9 +138,9 @@ public class SHMapData extends WorldSavedData {
          int i = -1;
 
          for (Entry<DimensionalCoords, Integer> e : this.power.entrySet()) {
-            aint[++i] = e.getKey().getX();
-            aint[++i] = e.getKey().getY();
-            aint[++i] = e.getKey().getZ();
+            aint[++i] = e.getKey().posX;
+            aint[++i] = e.getKey().posY;
+            aint[++i] = e.getKey().posZ;
             aint[++i] = e.getKey().dimension;
             aint[++i] = e.getValue();
          }
@@ -168,10 +168,10 @@ public class SHMapData extends WorldSavedData {
 
    public void putStructureAt(DimensionalCoords coords, StructureType type) {
       StructureLocation location = new StructureLocation(type, coords);
-      int minX = coords.getX() - type.structureRadius >> 4;
-      int maxX = coords.getX() + type.structureRadius >> 4;
-      int minZ = coords.getZ() - type.structureRadius >> 4;
-      int maxZ = coords.getZ() + type.structureRadius >> 4;
+      int minX = coords.posX - type.structureRadius >> 4;
+      int maxX = coords.posX + type.structureRadius >> 4;
+      int minZ = coords.posZ - type.structureRadius >> 4;
+      int maxZ = coords.posZ + type.structureRadius >> 4;
 
       for (int x = minX; x <= maxX; x++) {
          for (int z = minZ; z <= maxZ; z++) {

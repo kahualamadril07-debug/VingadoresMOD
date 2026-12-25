@@ -230,17 +230,17 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public double posX() {
-      return this.entity.getX();
+      return this.entity.posX;
    }
 
    @Override
    public double posY() {
-      return this.entity.getBoundingBox().minY;
+      return this.entity.boundingBox.minY;
    }
 
    @Override
    public double posZ() {
-      return this.entity.getZ();
+      return this.entity.posZ;
    }
 
    @Override
@@ -255,22 +255,22 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public JSVector3 eyePos() {
-      return JSVector3.wrap(this.entity.getX(), this.entity.getY() + this.entity.getEyeHeight(), this.entity.getZ());
+      return JSVector3.wrap(this.entity.posX, this.entity.posY + this.entity.getEyeHeight(), this.entity.posZ);
    }
 
    @Override
    public double motionX() {
-      return this.entity.getX() - this.entity.xo;
+      return this.entity.posX - this.entity.xo;
    }
 
    @Override
    public double motionY() {
-      return this.entity.getY() - this.entity.yo;
+      return this.entity.posY - this.entity.yo;
    }
 
    @Override
    public double motionZ() {
-      return this.entity.getZ() - this.entity.zo;
+      return this.entity.posZ - this.entity.zo;
    }
 
    @Override

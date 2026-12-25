@@ -16,7 +16,7 @@ public class PizzaExplosionEffect implements PizzaEffect {
    public void execute(LivingEntity entity, Nutrition nutrition, int amplified) {
       entity.level
          .explode(
-            null, entity.getX(), entity.getY() + entity.getEyeHeight(), entity.getZ(), 1.0F + this.size * (1 + amplified), false
+            null, entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, 1.0F + this.size * (1 + amplified), false
          );
    }
 

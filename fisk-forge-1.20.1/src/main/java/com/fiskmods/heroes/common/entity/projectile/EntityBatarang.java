@@ -61,7 +61,7 @@ public class EntityBatarang extends EntityProjectile {
       if (!this.inGround) {
          this.spinTime = this.spinTime
             + Mth.sqrt(
-               this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+               this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
             );
       }
    }
@@ -90,7 +90,7 @@ public class EntityBatarang extends EntityProjectile {
    @Override
    protected float calculateDamage(Entity entityHit) {
       float velocity = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       return Math.min(velocity / this.getVelocityFactor() / 0.96F, 1.0F);
    }
@@ -114,9 +114,9 @@ public class EntityBatarang extends EntityProjectile {
                   this.discard();
                }
             } else {
-               this.getDeltaMovement().x *= -0.1;
-               this.getDeltaMovement().y *= -0.1;
-               this.getDeltaMovement().z *= -0.1;
+               this.motionX *= -0.1;
+               this.motionY *= -0.1;
+               this.motionZ *= -0.1;
                this.yRot += 180.0F;
                this.yRotO += 180.0F;
                this.ticksInAir = 0;

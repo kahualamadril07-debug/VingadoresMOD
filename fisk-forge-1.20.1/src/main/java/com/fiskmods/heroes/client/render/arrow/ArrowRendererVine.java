@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.render.arrow;
 
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
-import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelLeashKnot;
 import net.minecraft.resources.ResourceLocation;
 import com.fiskmods.heroes.client.compat.GL11;
 

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.dispenser;
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import com.fiskmods.heroes.common.compat.IBehaviorDispenseItem;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Position;
 import net.minecraft.world.item.ItemStack;

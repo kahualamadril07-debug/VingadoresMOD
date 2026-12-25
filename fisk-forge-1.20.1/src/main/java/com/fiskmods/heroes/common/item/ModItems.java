@@ -25,7 +25,7 @@ import com.fiskmods.heroes.common.item.weapon.ItemSwordSH;
 import com.fiskmods.heroes.common.item.weapon.ItemTacticalTonfa;
 import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.BehaviorProjectileDispense;
 import net.minecraft.core.Position;
 import com.fiskmods.heroes.common.compat.Projectile;
 import net.minecraft.world.level.block.Blocks;

@@ -58,8 +58,8 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
       this.refreshDimensions(0.8F, 0.09375F);
       this.setShieldItem(stack);
       this.motionX = this.getDeltaMovement().x + entity.getDeltaMovement().x / 2.0;
-      this.motionY = this.getDeltaMovement().y + entity.getDeltaMovement().y / 2.0;
-      this.motionZ = this.getDeltaMovement().z + entity.getDeltaMovement().z / 2.0;
+      this.motionY = this.motionY + entity.motionY / 2.0;
+      this.motionZ = this.motionZ + entity.motionZ / 2.0;
    }
 
    protected void defineSynchedData() {
@@ -136,9 +136,9 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          double dist = this.getDistanceToEntity(player);
          if (this.electroMagnetic && this.tickCount > 50) {
             Vec3 vec3 = Vec3.create(
-                  player.getX() - this.getX(),
-                  player.getBoundingBox().minY - this.getY() + player.height * 0.6,
-                  player.getZ() - this.getZ()
+                  player.posX - this.posX,
+                  player.boundingBox.minY - this.posY + player.height * 0.6,
+                  player.posZ - this.posZ
                )
                .normalize();
             double d = 0.2 + this.tickCount / 15.0F;
@@ -149,7 +149,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          }
 
          velocity = Mth.sqrt(
-            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+            this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
          if (!this.level.isClientSide && dist <= Mth.clamp(velocity * 3.0F, 1.0, 5.0)) {
             if (player.getInventory().getMainHandItem() == null) {
@@ -163,7 +163,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          }
       } else {
          velocity = Mth.sqrt(
-            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+            this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
       }
 
@@ -178,13 +178,13 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          super.onUpdate();
       } else {
          super.baseTick();
-         Vec3 pos = Vec3.create(this.getX(), this.getY(), this.getZ());
+         Vec3 pos = Vec3.create(this.posX, this.posY, this.posZ);
          Vec3 nextPos = Vec3.create(
-            this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z
+            this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ
          );
          MovingObjectPosition mop = this.level.rayTraceBlocks(pos, nextPos);
-         pos = Vec3.create(this.getX(), this.getY(), this.getZ());
-         nextPos = Vec3.create(this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z);
+         pos = Vec3.create(this.posX, this.posY, this.posZ);
+         nextPos = Vec3.create(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
          if (mop != null) {
             nextPos = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
          }
@@ -192,12 +192,12 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
          if (!this.level.isClientSide) {
             Entity entity = null;
             List<Entity> list = this.level
-               .getEntities(this, this.getBoundingBox().addCoord(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z).expand(1.0, 1.0, 1.0));
+               .getEntities(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
             double minDist = 0.0;
 
             for (Entity entity1 : list) {
                if (entity1.canBeCollidedWith() && (entity1 != this.getThrower() || this.tickCount >= 5)) {
-                  AABB aabb = entity1.getBoundingBox().expand(0.3F, 0.3F, 0.3F);
+                  AABB aabb = entity1.boundingBox.expand(0.3F, 0.3F, 0.3F);
                   MovingObjectPosition mop1 = aabb.calculateIntercept(pos, nextPos);
                   if (mop1 != null) {
                      double dist = pos.distanceTo(mop1.hitVec);
@@ -218,9 +218,9 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             this.onImpact(mop);
          }
 
-         float motion = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
-         this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
-         this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, motion) * 180.0 / Math.PI);
+         float motion = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRot = (float)(Math.atan2(this.motionY, motion) * 180.0 / Math.PI);
 
          while (this.xRot - this.xRotO < -180.0F) {
             this.xRotO -= 360.0F;
@@ -240,9 +240,9 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
          this.xRot = this.xRotO + (this.xRot - this.xRotO) * 0.2F;
          this.yRot = this.yRotO + (this.yRot - this.yRotO) * 0.2F;
-         this.posX = this.getX() + this.getDeltaMovement().x;
-         this.posY = this.getY() + this.getDeltaMovement().y;
-         this.posZ = this.getZ() + this.getDeltaMovement().z;
+         this.posX = this.posX + this.motionX;
+         this.posY = this.posY + this.motionY;
+         this.posZ = this.posZ + this.motionZ;
          float f = 0.99F;
          float f1 = this.getGravityVelocity();
          if (this.isInWater()) {
@@ -251,23 +251,23 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
                this.level
                   .spawnParticle(
                      "bubble",
-                     this.getX() - this.getDeltaMovement().x * f2,
-                     this.getY() - this.getDeltaMovement().y * f2,
-                     this.getZ() - this.getDeltaMovement().z * f2,
-                     this.getDeltaMovement().x,
-                     this.getDeltaMovement().y,
-                     this.getDeltaMovement().z
+                     this.posX - this.motionX * f2,
+                     this.posY - this.motionY * f2,
+                     this.posZ - this.motionZ * f2,
+                     this.motionX,
+                     this.motionY,
+                     this.motionZ
                   );
             }
 
             f = 0.8F;
          }
 
-         this.getDeltaMovement().x *= f;
-         this.getDeltaMovement().y *= f;
-         this.getDeltaMovement().z *= f;
-         this.getDeltaMovement().y -= f1;
-         this.setPos(this.getX(), this.getY(), this.getZ());
+         this.motionX *= f;
+         this.motionY *= f;
+         this.motionZ *= f;
+         this.motionY -= f1;
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
@@ -321,7 +321,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
       if (this.getThrower() != null && mop.entityHit != this.getThrower()) {
          float velocity = Mth.sqrt(
-            this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+            this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
          );
          float f = 0.75F;
          if (mop.entityHit != null) {
@@ -341,9 +341,9 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
             this.motionY = motion.y + 0.175;
             this.motionZ = motion.z;
          } else {
-            int x = Mth.floor(this.getX());
-            int y = Mth.floor(this.getY() + this.getEyeHeight());
-            int z = Mth.floor(this.getZ());
+            int x = Mth.floor(this.posX);
+            int y = Mth.floor(this.posY + this.getEyeHeight());
+            int z = Mth.floor(this.posZ);
             if (velocity < 0.75F && this.electroMagnetic && this.tickCount < 50) {
                this.tickCount = 50;
             } else if (!this.level.isEmptyBlock(x, y, z) && this.level.getBlockState(x, y, z).canOcclude()) {
@@ -363,9 +363,9 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
                if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
                   && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
-                  this.motionX = this.getDeltaMovement().x * ((1 - Math.abs(dir.offsetX) * 2) * f);
-                  this.motionY = this.getDeltaMovement().y * ((1 - Math.abs(dir.offsetY) * 2) * f);
-                  this.motionZ = this.getDeltaMovement().z * ((1 - Math.abs(dir.offsetZ) * 2) * f);
+                  this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
+                  this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
+                  this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
                }
             } else if (this.electroMagnetic) {
                if (this.tickCount < 50) {
@@ -397,7 +397,7 @@ public class EntityThrownShield extends ThrowableProjectile implements IEntityAd
 
          if (this.shieldItem != null) {
             ItemEntity entityitem = new ItemEntity(this.level);
-            entityitem.moveTo(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
+            entityitem.moveTo(this.posX, this.posY, this.posZ, 0.0F, 0.0F);
             entityitem.setEntityItemStack(this.shieldItem);
             this.level.addFreshEntity(entityitem);
          }

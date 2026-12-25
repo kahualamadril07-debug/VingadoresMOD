@@ -40,9 +40,9 @@ public class ObjectiveLocation {
 
    public ControlPoint makeControlPoint(ChunkPosition coords, Schematic s, int index) {
       coords = new ChunkPosition(coords);
-      coords.posX = coords.getX() + (this.x - s.width / 2);
-      coords.posY = coords.getY() + this.y;
-      coords.posZ = coords.getZ() + (this.z - s.length / 2);
+      coords.posX = coords.posX + (this.x - s.width / 2);
+      coords.posY = coords.posY + this.y;
+      coords.posZ = coords.posZ + (this.z - s.length / 2);
       return new ControlPoint(coords, this.type, this.map.getControlPointInfo(this.type), index);
    }
 

@@ -35,8 +35,8 @@ public class ItemSuitFabricator extends BlockItem {
       int z1 = BlockSuitFabricator.DIRECTIONS[dir][1];
       int y1 = 0;
       int i = 0;
-      if (Math.abs(player.getX() - x) < 2.0 && Math.abs(player.getZ() - z) < 2.0) {
-         double d0 = player.getY() + 1.82 - player.yOffset;
+      if (Math.abs(player.posX - x) < 2.0 && Math.abs(player.posZ - z) < 2.0) {
+         double d0 = player.posY + 1.82 - player.yOffset;
          if (d0 - y > 2.0 || y - d0 > 0.0) {
             i = 1;
             z1 = 0;

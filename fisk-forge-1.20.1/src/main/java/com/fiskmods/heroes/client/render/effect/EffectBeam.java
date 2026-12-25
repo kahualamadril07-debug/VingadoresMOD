@@ -79,9 +79,9 @@ public enum EffectBeam implements Effect {
             LocalPlayer player = (LocalPlayer)anchor;
             pitch -= (pitch - SHRenderHelper.interpolate(player.renderArmPitch, player.prevRenderArmPitch)) * 0.1F;
          } else {
-            double srcX = SHRenderHelper.interpolate(anchor.getX(), anchor.lastTickPosX);
-            double srcY = SHRenderHelper.interpolate(anchor.getY(), anchor.lastTickPosY) + (yOffset -= 0.21F * anchor.height / 1.8F);
-            double srcZ = SHRenderHelper.interpolate(anchor.getZ(), anchor.lastTickPosZ);
+            double srcX = SHRenderHelper.interpolate(anchor.posX, anchor.lastTickPosX);
+            double srcY = SHRenderHelper.interpolate(anchor.posY, anchor.lastTickPosY) + (yOffset -= 0.21F * anchor.height / 1.8F);
+            double srcZ = SHRenderHelper.interpolate(anchor.posZ, anchor.lastTickPosZ);
             biped = ModelHelper.getModel(anchor);
             Mocap.setup(anchor, m = new Matrix(), scale, srcX, srcY, srcZ, partialTicks);
          }

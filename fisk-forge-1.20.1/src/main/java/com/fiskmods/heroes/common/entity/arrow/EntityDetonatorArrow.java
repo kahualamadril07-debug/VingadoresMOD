@@ -37,7 +37,7 @@ public class EntityDetonatorArrow extends EntityTrickArrow {
          if (this.inTile != null && this.level.hasNeighborSignal(this.xTile, this.yTile, this.zTile)) {
             this.discard();
             if (!this.level.isClientSide) {
-               this.level.explode(this, this.getX(), this.getY(), this.getZ(), 4.0F, true);
+               this.level.explode(this, this.posX, this.posY, this.posZ, 4.0F, true);
             }
          }
       }

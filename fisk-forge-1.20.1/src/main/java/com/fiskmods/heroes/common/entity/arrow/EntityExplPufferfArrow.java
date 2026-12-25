@@ -42,11 +42,11 @@ public class EntityExplPufferfArrow extends EntityPufferfishArrow {
          this.playSound(SHSounds.ENTITY_ARROW_PUFFERFISH_PRIMED.toString(), 1.0F, 1.0F);
       } else if (this.ticksInGround > this.fuse) {
          if (!this.level.isClientSide) {
-            this.level.explode(this.getShooter(), this.getX(), this.getY(), this.getZ(), 1.5F, false);
+            this.level.explode(this.getShooter(), this.posX, this.posY, this.posZ, 1.5F, false);
             this.discard();
          }
       } else if (this.ticksInGround > 1) {
-         this.level.spawnParticle("smoke", this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+         this.level.spawnParticle("smoke", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
       }
    }
 

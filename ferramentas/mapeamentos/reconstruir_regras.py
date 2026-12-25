@@ -13,6 +13,17 @@ def add(pat, rep):
     if re.search(r'[A-Za-z0-9]$', pat) and not pat.endswith('\\b'):
         pat = pat + r'\b'
     REGRAS.append((pat, rep))
+add(r'net\.minecraft\.dispenser\.IBehaviorDispenseItem', 'com.fiskmods.heroes.common.compat.IBehaviorDispenseItem')
+add(r'net\.minecraft\.dispenser\.', 'net.minecraft.core.dispenser.')
+add(r'net\.minecraftforge\.common\.config\.ConfigElement', 'com.fiskmods.heroes.client.compat.config.ConfigElement')
+add(r'net\.minecraft\.client\.audio\.ISound\.AttenuationType', 'com.fiskmods.heroes.client.compat.AttenuationType')
+add(r'net\.minecraft\.client\.audio\.ISound\$AttenuationType', 'com.fiskmods.heroes.client.compat.AttenuationType')
+add(r'net\.minecraft\.client\.model\.ModelVillager', 'com.fiskmods.heroes.client.compat.ModelVillager')
+add(r'net\.minecraft\.client\.model\.ModelLeashKnot', 'com.fiskmods.heroes.client.compat.ModelLeashKnot')
+add(r'net\.minecraft\.client\.renderer\.entity\.RenderBiped', 'com.fiskmods.heroes.client.compat.RenderBiped')
+add(r'net\.minecraft\.client\.renderer\.entity\.RenderVillager', 'com.fiskmods.heroes.client.compat.RenderVillager')
+add(r'net\.minecraft\.client\.model\.ModelAnimationType', 'com.fiskmods.heroes.client.compat.ModelAnimationType')
+
 add(r'cpw\.mods\.fml\.common\.network\.IGuiHandler', 'com.fiskmods.heroes.common.network.IGuiHandler')
 add(r'cpw\.mods\.fml\.client\.config\.IConfigElement', 'com.fiskmods.heroes.client.compat.config.IConfigElement')
 add(r'cpw\.mods\.fml\.client\.config\.DummyConfigElement\.DummyCategoryElement', 'com.fiskmods.heroes.client.compat.config.DummyConfigElement.DummyCategoryElement')

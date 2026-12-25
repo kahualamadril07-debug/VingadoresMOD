@@ -69,9 +69,9 @@ public class RenderWebRope extends Render {
             boolean isFirstPerson = this.renderManager.options.thirdPersonView == 0 && target == Minecraft.getInstance().player;
             Tessellator tessellator = Tessellator.instance;
             Vec3 src = Vectors.getPosition(entity, partialTicks).addVector(0.0, entity.height / 2.0F, 0.0);
-            double targetPosX = SHRenderHelper.interpolate(target.getX(), target.xo);
-            double targetPosY = SHRenderHelper.interpolate(target.getY(), target.yo);
-            double targetPosZ = SHRenderHelper.interpolate(target.getZ(), target.zo);
+            double targetPosX = SHRenderHelper.interpolate(target.posX, target.xo);
+            double targetPosY = SHRenderHelper.interpolate(target.posY, target.yo);
+            double targetPosZ = SHRenderHelper.interpolate(target.posZ, target.zo);
             if (entity.hookedEntity != null) {
                Vec3 pos = Vectors.getPosition(entity.hookedEntity, partialTicks);
                double dx = targetPosX - pos.x;
@@ -148,7 +148,7 @@ public class RenderWebRope extends Render {
                   targetPosZ += v.z;
                }
             } else {
-               targetPosY = SHRenderHelper.interpolate(target.getY(), target.yo) + target.height / 2.0F;
+               targetPosY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
             }
 
             if (entity.isDetached()) {

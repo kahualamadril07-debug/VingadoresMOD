@@ -42,7 +42,7 @@ public abstract class Interaction {
    }
 
    public TargetPoint getTargetPoint(Player player, InteractionInfo info) {
-      return new TargetPoint(player.dimension, player.getX(), player.getY(), player.getZ(), 32.0);
+      return new TargetPoint(player.dimension, player.posX, player.posY, player.posZ, 32.0);
    }
 
    public int id() {

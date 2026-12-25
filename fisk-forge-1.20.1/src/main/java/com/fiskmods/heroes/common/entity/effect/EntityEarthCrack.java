@@ -65,12 +65,12 @@ public class EntityEarthCrack extends Entity implements IEntityAdditionalSpawnDa
          int ticks = 60;
          this.target.motionX = this.target.motionZ = 0.0;
          if (this.tickCount < ticks / 2.5F) {
-            this.target.motionY = this.target.getDeltaMovement().y + (0.075 + 0.04 * FiskMath.curveCrests(Math.min(this.tickCount * 2.5F / ticks, 1.0F)));
+            this.target.motionY = this.target.motionY + (0.075 + 0.04 * FiskMath.curveCrests(Math.min(this.tickCount * 2.5F / ticks, 1.0F)));
          } else if (this.tickCount < ticks - 5) {
-            this.target.getDeltaMovement().y *= 0.9;
-            this.target.getDeltaMovement().y += 0.075;
+            this.target.motionY *= 0.9;
+            this.target.motionY += 0.075;
          } else {
-            this.target.getDeltaMovement().y -= 0.65;
+            this.target.motionY -= 0.65;
             this.target.fallDistance = 0.0F;
          }
       }

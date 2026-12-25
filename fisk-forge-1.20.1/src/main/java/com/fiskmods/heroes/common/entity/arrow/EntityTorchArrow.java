@@ -40,9 +40,9 @@ public class EntityTorchArrow extends EntityTrickArrow {
             this.level
                .spawnParticle(
                   this.getParticleName(),
-                  this.getX(),
-                  this.getY(),
-                  this.getZ(),
+                  this.posX,
+                  this.posY,
+                  this.posZ,
                   (this.random.nextDouble() * 2.0 - 1.0) * f,
                   (this.random.nextDouble() * 2.0 - 1.0) * f,
                   (this.random.nextDouble() * 2.0 - 1.0) * f
@@ -51,9 +51,9 @@ public class EntityTorchArrow extends EntityTrickArrow {
             this.level
                .spawnParticle(
                   "flame",
-                  this.getX(),
-                  this.getY(),
-                  this.getZ(),
+                  this.posX,
+                  this.posY,
+                  this.posZ,
                   (this.random.nextDouble() * 2.0 - 1.0) * f,
                   (this.random.nextDouble() * 2.0 - 1.0) * f,
                   (this.random.nextDouble() * 2.0 - 1.0) * f

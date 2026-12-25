@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.entity;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.ModelBiped;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import com.fiskmods.heroes.client.compat.RenderBiped;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;

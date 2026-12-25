@@ -23,9 +23,9 @@ public class EntitySHSpellWaveFX extends EntityFX {
    }
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float f, float f1, float f2, float f3, float f4) {
-      float x = (float)(this.xo + (this.getX() - this.xo) * partialTicks - interpPosX);
-      float y = (float)(this.yo + (this.getY() - this.yo) * partialTicks - interpPosY);
-      float z = (float)(this.zo + (this.getZ() - this.zo) * partialTicks - interpPosZ);
+      float x = (float)(this.xo + (this.posX - this.xo) * partialTicks - interpPosX);
+      float y = (float)(this.yo + (this.posY - this.yo) * partialTicks - interpPosY);
+      float z = (float)(this.zo + (this.posZ - this.zo) * partialTicks - interpPosZ);
       float f5 = (this.particleAge + partialTicks) / this.particleMaxAge;
       float opacity = 0.4F * FiskMath.curve(1.0F - f5);
       float radius = f5 + f5 * (1.0F + f5) * 10.0F;
@@ -60,7 +60,7 @@ public class EntitySHSpellWaveFX extends EntityFX {
       GL11.glTranslatef(x, y + this.height / 2.0F, z);
       SHRenderHelper.faceVec(
          Vec3.create(this.lastTickPosX, this.lastTickPosY, this.lastTickPosZ),
-         Vec3.create(this.getX(), this.getY(), this.getZ())
+         Vec3.create(this.posX, this.posY, this.posZ)
       );
       SHRenderHelper.setLighting(15728880);
       tessellator.draw();
@@ -83,13 +83,13 @@ public class EntitySHSpellWaveFX extends EntityFX {
    }
 
    public void onUpdate() {
-      this.xo = this.getX();
-      this.yo = this.getY();
-      this.zo = this.getZ();
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
+      this.move(this.motionX, this.motionY, this.motionZ);
    }
 }

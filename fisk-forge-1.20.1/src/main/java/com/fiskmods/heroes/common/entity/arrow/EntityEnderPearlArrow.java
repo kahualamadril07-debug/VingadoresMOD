@@ -40,9 +40,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
          this.level
             .spawnParticle(
                this.getParticleName(),
-               this.getX(),
-               this.getY(),
-               this.getZ(),
+               this.posX,
+               this.posY,
+               this.posZ,
                (this.random.nextDouble() * 2.0 - 1.0) * f,
                (this.random.nextDouble() * 2.0 - 1.0) * f,
                (this.random.nextDouble() * 2.0 - 1.0) * f
@@ -58,9 +58,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
                this.level
                   .spawnParticle(
                      "portal",
-                     this.getX(),
-                     this.getY() + this.random.nextDouble() * 2.0,
-                     this.getZ(),
+                     this.posX,
+                     this.posY + this.random.nextDouble() * 2.0,
+                     this.posZ,
                      this.random.nextGaussian(),
                      0.0,
                      this.random.nextGaussian()
@@ -69,9 +69,9 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
          } else if (this.getShooter() instanceof ServerPlayer) {
             ServerPlayer player = (ServerPlayer)this.getShooter();
             if (player.playerNetServerHandler.getNetworkManager().isChannelOpen() && player.level == this.level) {
-               double x = this.getX();
-               double y = this.getY();
-               double z = this.getZ();
+               double x = this.posX;
+               double y = this.posY;
+               double z = this.posZ;
                if (mop.hitVec != null) {
                   x = mop.hitVec.x;
                   y = mop.hitVec.y;

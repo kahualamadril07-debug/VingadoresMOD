@@ -31,12 +31,12 @@ public abstract class EntitySHTexturedFX extends EntityFX {
 
    public void renderParticle(Tessellator tessellator, float partialTicks, float rx, float rz, float ryz, float rxy, float rxz) {
       Entity entity = Minecraft.getInstance().renderViewEntity;
-      EntityFX.interpPosX = entity.lastTickPosX + (entity.getX() - entity.lastTickPosX) * partialTicks;
-      EntityFX.interpPosY = entity.lastTickPosY + (entity.getY() - entity.lastTickPosY) * partialTicks;
-      EntityFX.interpPosZ = entity.lastTickPosZ + (entity.getZ() - entity.lastTickPosZ) * partialTicks;
-      float x = (float)(SHRenderHelper.interpolate(this.getX(), this.xo) - interpPosX);
-      float y = (float)(SHRenderHelper.interpolate(this.getY(), this.yo) - interpPosY);
-      float z = (float)(SHRenderHelper.interpolate(this.getZ(), this.zo) - interpPosZ);
+      EntityFX.interpPosX = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * partialTicks;
+      EntityFX.interpPosY = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * partialTicks;
+      EntityFX.interpPosZ = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * partialTicks;
+      float x = (float)(SHRenderHelper.interpolate(this.posX, this.xo) - interpPosX);
+      float y = (float)(SHRenderHelper.interpolate(this.posY, this.yo) - interpPosY);
+      float z = (float)(SHRenderHelper.interpolate(this.posZ, this.zo) - interpPosZ);
       float scale = 0.1F * this.particleScale;
       GL11.glDepthMask(false);
       GL11.glEnable(3042);

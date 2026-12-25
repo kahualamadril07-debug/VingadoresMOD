@@ -45,23 +45,23 @@ public class RenderSpellWhip extends Render {
          float time = entity.tickCount + partialTicks;
          Entity target = entity.getTarget();
          int hex = HeroRenderProp.getHex(HeroTracker.iter(caster), caster, RenderPropSpellcasting.class, t -> t.colorWhip, 16730112);
-         double srcX = SHRenderHelper.interpolate(caster.getX(), caster.lastTickPosX);
-         double srcY = SHRenderHelper.interpolate(caster.getY(), caster.lastTickPosY) + Vectors.getOffset(caster);
-         double srcZ = SHRenderHelper.interpolate(caster.getZ(), caster.lastTickPosZ);
+         double srcX = SHRenderHelper.interpolate(caster.posX, caster.lastTickPosX);
+         double srcY = SHRenderHelper.interpolate(caster.posY, caster.lastTickPosY) + Vectors.getOffset(caster);
+         double srcZ = SHRenderHelper.interpolate(caster.posZ, caster.lastTickPosZ);
          double dstX;
          double dstY;
          double dstZ;
          if (target != null) {
-            dstX = SHRenderHelper.interpolate(target.getX(), target.xo);
-            dstY = SHRenderHelper.interpolate(target.getY(), target.yo) + target.height / 2.0F;
-            dstZ = SHRenderHelper.interpolate(target.getZ(), target.zo);
+            dstX = SHRenderHelper.interpolate(target.posX, target.xo);
+            dstY = SHRenderHelper.interpolate(target.posY, target.yo) + target.height / 2.0F;
+            dstZ = SHRenderHelper.interpolate(target.posZ, target.zo);
             if (target instanceof Player) {
                dstY += Vectors.getOffset((Player)target) - Vars.SCALE.get(target) * 1.62F;
             }
          } else {
-            dstX = SHRenderHelper.interpolate(entity.getX(), entity.xo);
-            dstY = SHRenderHelper.interpolate(entity.getY(), entity.yo);
-            dstZ = SHRenderHelper.interpolate(entity.getZ(), entity.zo);
+            dstX = SHRenderHelper.interpolate(entity.posX, entity.xo);
+            dstY = SHRenderHelper.interpolate(entity.posY, entity.yo);
+            dstZ = SHRenderHelper.interpolate(entity.posZ, entity.zo);
          }
 
          float yawOffset = 0.0F;

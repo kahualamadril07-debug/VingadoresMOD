@@ -99,9 +99,9 @@ public class HeroEffectBooster extends AbstractHeroEffectPositioned {
          double vel = 0.0;
          if (this.speedScale > 0.0F) {
             vel = Math.sqrt(
-               (entity.xo - entity.getX()) * (entity.xo - entity.getX())
-                  + (entity.yo - entity.getY()) * (entity.yo - entity.getY())
-                  + (entity.zo - entity.getZ()) * (entity.zo - entity.getZ())
+               (entity.xo - entity.posX) * (entity.xo - entity.posX)
+                  + (entity.yo - entity.posY) * (entity.yo - entity.posY)
+                  + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
             );
             vel = Mth.clamp(vel, 0.0, 8.0) * this.speedScale;
          }

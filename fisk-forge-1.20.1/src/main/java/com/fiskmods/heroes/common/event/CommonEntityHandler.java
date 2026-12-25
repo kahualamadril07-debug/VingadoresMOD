@@ -273,7 +273,7 @@ public enum CommonEntityHandler {
       Vars.SWING_PROGRESS.set(player, (float)Vars.SWING_PROGRESS_INT.get(player).byteValue() / i);
       if (player.swingProgressInt == 1 && player.swingProgressInt == Vars.SWING_PROGRESS_INT.get(player)) {
          double radius = 1.5;
-         AABB aabb = player.getBoundingBox().expand(radius, 0.0, radius);
+         AABB aabb = player.boundingBox.expand(radius, 0.0, radius);
 
          for (Entity entity : player.level.getEntities(player, aabb)) {
             if (entity instanceof LivingEntity && player.canEntityBeSeen(entity)) {
@@ -304,7 +304,7 @@ public enum CommonEntityHandler {
          entity.hurt(ModDamageSources.SUFFOCATE, Rule.DMG_QR_SUFFOCATE.get(entity, iter));
       }
 
-      if (SHMapData.get(entity.level).getGravity(entity) < 0.0F && entity.getDeltaMovement().y >= 0.0) {
+      if (SHMapData.get(entity.level).getGravity(entity) < 0.0F && entity.motionY >= 0.0) {
          entity.fallDistance = 0.0F;
       } else if (entity.dimension == ModDimensions.QUANTUM_REALM_ID) {
          entity.fallDistance = 0.0F;

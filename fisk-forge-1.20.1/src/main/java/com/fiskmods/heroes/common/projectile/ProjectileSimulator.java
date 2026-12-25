@@ -98,9 +98,9 @@ public class ProjectileSimulator {
 
       for (ServerPlayer player : world.players()) {
          if (player.dimension == world.provider.dimensionId) {
-            double d4 = mid.x - player.getX();
-            double d5 = mid.y - player.getY();
-            double d6 = mid.z - player.getZ();
+            double d4 = mid.x - player.posX;
+            double d5 = mid.y - player.posY;
+            double d6 = mid.z - player.posZ;
             if (d4 * d4 + d5 * d5 + d6 * d6 < range * range) {
                trackingPlayers.add(player);
             }

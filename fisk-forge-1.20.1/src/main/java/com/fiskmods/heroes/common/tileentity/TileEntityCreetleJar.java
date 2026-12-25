@@ -139,7 +139,7 @@ public class TileEntityCreetleJar extends TileEntitySH {
          EntityCreetle entity = new EntityCreetle(this.level);
          entity.refreshDimensions(2);
          entity.moveTo(
-            this.creetle.getX(), this.creetle.getY(), this.creetle.getZ(), this.creetle.renderYawOffset, this.creetle.xRot
+            this.creetle.posX, this.creetle.posY, this.creetle.posZ, this.creetle.renderYawOffset, this.creetle.xRot
          );
          entity.renderYawOffset = this.creetle.renderYawOffset;
          if (this.customName != null) {

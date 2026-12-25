@@ -30,9 +30,9 @@ public class MovingSoundColdGun extends MovingSound {
          && ((Player)this.living).isUsingItem()
          && this.living.getMainHandItem() != null
          && this.living.getMainHandItem().getItem() == ModItems.coldGun) {
-         this.xPosF = (float)this.living.getX();
-         this.yPosF = (float)this.living.getY();
-         this.zPosF = (float)this.living.getZ();
+         this.xPosF = (float)this.living.posX;
+         this.yPosF = (float)this.living.posY;
+         this.zPosF = (float)this.living.posZ;
          this.pitch = TickrateHandler.clientTickrate / 20.0F;
          this.volume = this.volume();
       } else {

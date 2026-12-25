@@ -36,7 +36,7 @@ public class ModifierEterniumWeakness extends Modifier {
 
          float radius;
          if (!flag && (radius = entry.get(PowerProperty.RADIUS)) > 0.0F) {
-            AABB aabb = entity.getBoundingBox().expand(radius, radius, radius);
+            AABB aabb = entity.boundingBox.expand(radius, radius, radius);
             int minX = Mth.floor(aabb.minX);
             int maxX = Mth.floor(aabb.maxX + 1.0);
             int minY = Mth.floor(aabb.minY);

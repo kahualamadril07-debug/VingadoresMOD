@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.render.entity;
 import com.fiskmods.heroes.client.model.entity.ModelVillagerSH;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
-import com.fiskmods.heroes.client.compat.ModelBase;
+import com.fiskmods.heroes.client.compat.ModelVillager;
 import com.fiskmods.heroes.client.compat.RenderVillager;
 
 @SideOnly(Side.CLIENT)

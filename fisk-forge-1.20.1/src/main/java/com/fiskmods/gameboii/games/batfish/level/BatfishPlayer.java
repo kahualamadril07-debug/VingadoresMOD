@@ -107,8 +107,8 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
 
          for (int i = 0; i < max; i++) {
             float f = (float)i / max;
-            int x1 = Math.round(this.getDeltaMovement().x * 2.0F * f * scale);
-            int y1 = Math.round(this.getDeltaMovement().y * 2.0F * f * scale);
+            int x1 = Math.round(this.motionX * 2.0F * f * scale);
+            int y1 = Math.round(this.motionY * 2.0F * f * scale);
             g2d.setComposite(AlphaComposite.getInstance(3, f * 0.3F));
             this.drawBody(g2d, screen, x, y, scale, this.skin.getResource(), frameX, 0, 20, 20);
          }
@@ -135,31 +135,31 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
                }
 
                if (this.onGround && InputKey.UP.isPressed()) {
-                  this.getDeltaMovement().y += 10.0F;
+                  this.motionY += 10.0F;
                }
 
                speed = 1.0F;
             } else {
                if (Batfish.INSTANCE.worldPowerup == 0) {
-                  this.motionY = (float)(this.getDeltaMovement().y + 0.25 * boost);
+                  this.motionY = (float)(this.motionY + 0.25 * boost);
                } else {
-                  this.getDeltaMovement().y *= 0.8F;
+                  this.motionY *= 0.8F;
                }
 
                if (InputKey.UP.isPressed()) {
-                  this.getDeltaMovement().y += 2.0F;
+                  this.motionY += 2.0F;
                }
             }
 
             if (InputKey.LEFT.isPressed()) {
-               this.getDeltaMovement().x -= speed;
+               this.motionX -= speed;
             }
 
             if (InputKey.RIGHT.isPressed()) {
-               this.getDeltaMovement().x += speed;
+               this.motionX += speed;
             }
 
-            this.motionX = (float)(this.getDeltaMovement().x * Math.max(1.0 - speed * 0.05, 0.8));
+            this.motionX = (float)(this.motionX * Math.max(1.0 - speed * 0.05, 0.8));
          }
 
          boolean flag = this.hasPowerup(PowerupObject.Type.BOOST) || this.hasPowerup(PowerupObject.Type.SUPERBOOST);
@@ -188,8 +188,8 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
       this.currentCoins = 0;
       this.ticksPlayed = 0;
       this.powerups.clear();
-      if (this.getY() > this.highScore) {
-         this.highScore = this.getY();
+      if (this.posY > this.highScore) {
+         this.highScore = this.posY;
       }
 
       this.facing = false;
@@ -208,7 +208,7 @@ public class BatfishPlayer extends LivingLevelObject implements ISaveObject {
    public void setSkin(BatfishPlayer.Skin newSkin) {
       float f = newSkin.height - this.height;
       this.refreshDimensions(newSkin.width, newSkin.height);
-      this.setPos(this.getX(), this.getY() + f);
+      this.setPos(this.posX, this.posY + f);
       this.skin = newSkin;
       if (Batfish.INSTANCE.player != null) {
          Engine.save();

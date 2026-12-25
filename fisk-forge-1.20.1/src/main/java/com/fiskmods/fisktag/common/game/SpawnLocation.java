@@ -30,9 +30,9 @@ public class SpawnLocation {
 
    public CompoundTag save(CompoundTag nbt) {
       nbt.putByte("Team", (byte)this.team.ordinal());
-      nbt.putInt("x", this.spawnpoint.getX());
-      nbt.putInt("y", this.spawnpoint.getY());
-      nbt.putInt("z", this.spawnpoint.getZ());
+      nbt.putInt("x", this.spawnpoint.posX);
+      nbt.putInt("y", this.spawnpoint.posY);
+      nbt.putInt("z", this.spawnpoint.posZ);
       nbt.putByte("dir", (byte)this.direction);
       return nbt;
    }
@@ -44,12 +44,12 @@ public class SpawnLocation {
    public float distanceToSq(Entity entity) {
       FTMapData data = FTMapData.get(entity.level);
       Schematic s = this.map.getSchematic();
-      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
-      int y = this.spawnpoint.getY() + data.mapCoords.getY();
-      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
-      float dx = (float)(entity.getX() - x - 0.5);
-      float dy = (float)(entity.getY() - y);
-      float dz = (float)(entity.getZ() - z - 0.5);
+      int x = this.spawnpoint.posX + data.mapCoords.posX - s.width / 2;
+      int y = this.spawnpoint.posY + data.mapCoords.posY;
+      int z = this.spawnpoint.posZ + data.mapCoords.posZ - s.length / 2;
+      float dx = (float)(entity.posX - x - 0.5);
+      float dy = (float)(entity.posY - y);
+      float dz = (float)(entity.posZ - z - 0.5);
       return dx * dx + dy * dy + dz * dz;
    }
 
@@ -60,9 +60,9 @@ public class SpawnLocation {
    public void setToLocation(ServerPlayer player) {
       FTMapData data = FTMapData.get(player.level);
       Schematic s = this.map.getSchematic();
-      int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
-      int y = this.spawnpoint.getY() + data.mapCoords.getY();
-      int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
+      int x = this.spawnpoint.posX + data.mapCoords.posX - s.width / 2;
+      int y = this.spawnpoint.posY + data.mapCoords.posY;
+      int z = this.spawnpoint.posZ + data.mapCoords.posZ - s.length / 2;
       player.playerNetServerHandler.setPlayerLocation(x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
    }
 }

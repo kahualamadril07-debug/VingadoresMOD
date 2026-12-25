@@ -41,9 +41,9 @@ public class ModifierSentryMode extends Modifier {
                !(entity instanceof Player)
                   || ((Player)entity)
                      .mayBuild(
-                        Mth.floor(entity.getX()),
-                        Mth.floor(entity.getY()),
-                        Mth.floor(entity.getZ()),
+                        Mth.floor(entity.posX),
+                        Mth.floor(entity.posY),
+                        Mth.floor(entity.posZ),
                         0,
                         entity.getMainHandItem()
                      )
@@ -55,13 +55,13 @@ public class ModifierSentryMode extends Modifier {
             } else {
                entry.dispatchSoundAtEntity(entity, SoundTrigger.EXIT);
                EntityIronMan sentry = new EntityIronMan(entity.level);
-               sentry.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.yRot, entity.xRot);
+               sentry.moveTo(entity.posX, entity.posY, entity.posZ, entity.yRot, entity.xRot);
                sentry.renderYawOffset = sentry.prevRenderYawOffset = entity.renderYawOffset;
                sentry.rotationYawHead = sentry.prevRotationYawHead = entity.rotationYawHead;
                sentry.yRot = sentry.yRotO = entity.yRot;
-               sentry.motionX = entity.getDeltaMovement().x;
-               sentry.motionY = entity.getDeltaMovement().y;
-               sentry.motionZ = entity.getDeltaMovement().z;
+               sentry.motionX = entity.motionX;
+               sentry.motionY = entity.motionY;
+               sentry.motionZ = entity.motionZ;
                sentry.isAirBorne = true;
                sentry.exitTimer = 4;
 
@@ -78,9 +78,9 @@ public class ModifierSentryMode extends Modifier {
             }
 
             Vec3 vec3 = Vectors.getFrontCoordsRenderYawOffset(entity, 0.25, false);
-            entity.motionX = entity.getX() - vec3.x;
-            entity.motionY = entity.getY() - vec3.y;
-            entity.motionZ = entity.getZ() - vec3.z;
+            entity.motionX = entity.posX - vec3.x;
+            entity.motionY = entity.posY - vec3.y;
+            entity.motionZ = entity.posZ - vec3.z;
          }
       }
    }

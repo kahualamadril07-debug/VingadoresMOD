@@ -41,7 +41,7 @@ public class EntityVialArrow extends EntityTrickArrow {
             if (potionDamage != null) {
                List list = Items.potionitem.getEffects(potionDamage);
                if (list != null && !list.isEmpty()) {
-                  AABB aabb = this.getBoundingBox().expand(4.0, 2.0, 4.0);
+                  AABB aabb = this.boundingBox.expand(4.0, 2.0, 4.0);
                   List list1 = this.level.getEntitiesOfClass(LivingEntity.class, aabb);
                   if (list1 != null && !list1.isEmpty()) {
                      for (LivingEntity entity : list1) {
@@ -71,9 +71,9 @@ public class EntityVialArrow extends EntityTrickArrow {
                this.level
                   .levelEvent(
                      2002,
-                     (int)Math.round(this.getX()),
-                     (int)Math.round(this.getY()),
-                     (int)Math.round(this.getZ()),
+                     (int)Math.round(this.posX),
+                     (int)Math.round(this.posY),
+                     (int)Math.round(this.posZ),
                      potionDamage.getDamageValue()
                   );
             }

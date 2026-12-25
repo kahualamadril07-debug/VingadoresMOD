@@ -22,11 +22,11 @@ public class SpodermenMask extends MovingLevelObject {
    @Override
    public void onUpdate() {
       if (Batfish.INSTANCE.worldPowerup > 0) {
-         this.xo = this.getX();
-         this.yo = this.getY();
+         this.xo = this.posX;
+         this.yo = this.posY;
       } else {
          if (this.onGround) {
-            this.motionX = (float)(this.getDeltaMovement().x * 0.8);
+            this.motionX = (float)(this.motionX * 0.8);
          }
 
          super.onUpdate();

@@ -51,11 +51,11 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
          int k = 2;
          if (k > 0) {
             float velocity = Mth.sqrt(
-               this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+               this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
             );
             if (velocity > 0.0F) {
                double knockback = k * 0.6F / velocity;
-               entityHit.push(this.getDeltaMovement().x * knockback, this.getDeltaMovement().y * knockback, this.getDeltaMovement().z * knockback);
+               entityHit.push(this.motionX * knockback, this.motionY * knockback, this.motionZ * knockback);
             }
          }
       }
@@ -87,9 +87,9 @@ public class EntityBoxingGloveArrow extends EntityTrickArrow {
             }
          }
 
-         this.getDeltaMovement().x *= -0.1F;
-         this.getDeltaMovement().y *= -0.1F;
-         this.getDeltaMovement().z *= -0.1F;
+         this.motionX *= -0.1F;
+         this.motionY *= -0.1F;
+         this.motionZ *= -0.1F;
          this.yRot += 180.0F;
          this.yRotO += 180.0F;
          this.ticksInAir = 0;

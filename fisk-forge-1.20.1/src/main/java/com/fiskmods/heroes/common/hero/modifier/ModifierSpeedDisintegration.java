@@ -22,7 +22,7 @@ public class ModifierSpeedDisintegration extends Modifier {
    @Override
    public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, Phase phase, boolean enabled) {
       if (phase == Phase.START && !entity.level.isClientSide) {
-         Vec3 v = Vec3.create(entity.getX(), entity.getY(), entity.getZ());
+         Vec3 v = Vec3.create(entity.posX, entity.posY, entity.posZ);
          Vec3 v1 = this.prevPos.get(entity);
          float f = this.distanceWalked.getOrDefault(entity, 0.0F);
          if (enabled && v1 != null && (f = (float)(f + v.distanceTo(v1))) > 0.0F) {
@@ -31,7 +31,7 @@ public class ModifierSpeedDisintegration extends Modifier {
             while (f >= f1) {
                f -= f1;
                entity.hurtResistantTime = 0;
-               double[] motion = new double[]{entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z};
+               double[] motion = new double[]{entity.motionX, entity.motionY, entity.motionZ};
                entity.hurt(ModDamageSources.DISINTEGRATE, 1.0F);
                entity.motionX = motion[0];
                entity.motionY = motion[1];

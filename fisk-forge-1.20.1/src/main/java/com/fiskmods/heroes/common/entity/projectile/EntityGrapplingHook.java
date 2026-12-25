@@ -39,7 +39,7 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
          if (this.inGround || this.hookedEntity != null) {
             Entity e = player;
             Vec3 v = Vec3.create(
-                  this.getX() - player.getX(), this.getY() - player.getY(), this.getZ() - player.getZ()
+                  this.posX - player.posX, this.posY - player.posY, this.posZ - player.posZ
                )
                .normalize();
             double d = 0.9;
@@ -50,10 +50,10 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
             }
 
             v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
-            e.motionX = e.getDeltaMovement().x * d + v.x;
-            e.motionY = e.getDeltaMovement().y * d + v.y;
-            e.motionZ = e.getDeltaMovement().z * d + v.z;
-            if (e.getDeltaMovement().y >= 0.0 || v.y >= 0.0) {
+            e.motionX = e.motionX * d + v.x;
+            e.motionY = e.motionY * d + v.y;
+            e.motionZ = e.motionZ * d + v.z;
+            if (e.motionY >= 0.0 || v.y >= 0.0) {
                e.fallDistance = 0.0F;
             }
          }
@@ -82,9 +82,9 @@ public class EntityGrapplingHook extends AbstractEntityGrapplingHook {
 
       if (this.hookedEntity != null) {
          if (!this.hookedEntity.isDead) {
-            this.posX = this.hookedEntity.getX();
-            this.posY = this.hookedEntity.getBoundingBox().minY + this.hookedEntity.height / 2.0F;
-            this.posZ = this.hookedEntity.getZ();
+            this.posX = this.hookedEntity.posX;
+            this.posY = this.hookedEntity.boundingBox.minY + this.hookedEntity.height / 2.0F;
+            this.posZ = this.hookedEntity.posZ;
             return;
          }
 

@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.sound;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import com.fiskmods.heroes.client.compat.PositionedSound;
-import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
+import com.fiskmods.heroes.client.compat.AttenuationType;
 import net.minecraft.resources.ResourceLocation;
 
 @SideOnly(Side.CLIENT)

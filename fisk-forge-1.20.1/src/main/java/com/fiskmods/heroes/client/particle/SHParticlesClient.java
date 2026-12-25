@@ -32,9 +32,9 @@ public class SHParticlesClient {
          }
 
          maxDistance = Math.min(MC.gameSettings.renderDistanceChunks * 16, maxDistance);
-         double diffX = MC.renderViewEntity.getX() - x;
-         double diffY = MC.renderViewEntity.getY() - y;
-         double diffZ = MC.renderViewEntity.getZ() - z;
+         double diffX = MC.renderViewEntity.posX - x;
+         double diffY = MC.renderViewEntity.posY - y;
+         double diffZ = MC.renderViewEntity.posZ - z;
          boolean flag = type != SHParticleType.QUANTUM_PARTICLE;
          if (diffX * diffX + diffY * diffY + diffZ * diffZ > maxDistance * maxDistance && flag) {
             return null;
@@ -69,9 +69,9 @@ public class SHParticlesClient {
             particleSetting = 2;
          }
 
-         double diffX = MC.renderViewEntity.getX() - particle.getX();
-         double diffY = MC.renderViewEntity.getY() - particle.getY();
-         double diffZ = MC.renderViewEntity.getZ() - particle.getZ();
+         double diffX = MC.renderViewEntity.posX - particle.posX;
+         double diffY = MC.renderViewEntity.posY - particle.posY;
+         double diffZ = MC.renderViewEntity.posZ - particle.posZ;
          if (diffX * diffX + diffY * diffY + diffZ * diffZ > maxDistance * maxDistance) {
             return null;
          }

@@ -102,8 +102,8 @@ public class ContainerSuitAugmentor extends ContainerBasic {
 
    @Override
    public boolean canInteractWith(Player player) {
-      return this.level.getBlockState(this.getX(), this.getY(), this.getZ()) == ModBlocks.suitAugmentor
-         && player.distanceToSqr(this.getX() + 0.5, this.getY() + 0.5, this.getZ() + 0.5) <= 64.0;
+      return this.level.getBlockState(this.posX, this.posY, this.posZ) == ModBlocks.suitAugmentor
+         && player.distanceToSqr(this.posX + 0.5, this.posY + 0.5, this.posZ + 0.5) <= 64.0;
    }
 
    public ItemStack transferStackInSlot(Player player, int slotId) {

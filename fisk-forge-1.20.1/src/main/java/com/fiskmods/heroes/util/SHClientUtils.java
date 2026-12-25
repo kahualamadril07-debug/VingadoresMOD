@@ -51,8 +51,8 @@ public class SHClientUtils {
          return Math.sqrt(v.x * v.x + v.z * v.z);
       } else {
          return Math.sqrt(
-            (entity.xo - entity.getX()) * (entity.xo - entity.getX())
-               + (entity.zo - entity.getZ()) * (entity.zo - entity.getZ())
+            (entity.xo - entity.posX) * (entity.xo - entity.posX)
+               + (entity.zo - entity.posZ) * (entity.zo - entity.posZ)
          );
       }
    }
@@ -91,14 +91,14 @@ public class SHClientUtils {
       PREV_MOTION.put(
          player,
          Vec3.create(
-            player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo
+            player.posX - player.xo, player.posY - player.yo, player.posZ - player.zo
          )
       );
    }
 
    public static Vec3 getCurrMotion(Entity entity) {
       return Vec3.create(
-         entity.getX() - entity.xo, entity.getY() - entity.yo, entity.getZ() - entity.zo
+         entity.posX - entity.xo, entity.posY - entity.yo, entity.posZ - entity.zo
       );
    }
 

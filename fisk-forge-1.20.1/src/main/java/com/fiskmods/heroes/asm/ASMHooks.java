@@ -327,26 +327,26 @@ public class ASMHooks {
    public static void noClipCollide(Entity entity, double offsetX, double offsetY, double offsetZ) {
       boolean flag = DataVar.isTracking(entity) && Vars.INTANGIBLE.get(entity);
       if (!flag) {
-         entity.getBoundingBox().offset(offsetX, offsetY, offsetZ);
-         entity.posX = (entity.getBoundingBox().minX + entity.getBoundingBox().maxX) / 2.0;
-         entity.posY = entity.getBoundingBox().minY + entity.yOffset - entity.yOffset2;
-         entity.posZ = (entity.getBoundingBox().minZ + entity.getBoundingBox().maxZ) / 2.0;
+         entity.boundingBox.offset(offsetX, offsetY, offsetZ);
+         entity.posX = (entity.boundingBox.minX + entity.boundingBox.maxX) / 2.0;
+         entity.posY = entity.boundingBox.minY + entity.yOffset - entity.yOffset2;
+         entity.posZ = (entity.boundingBox.minZ + entity.boundingBox.maxZ) / 2.0;
       } else {
          int nextStepDistance = SHReflection.nextStepDistanceField.get(entity);
          entity.level.theProfiler.startSection("move");
          entity.yOffset2 *= 0.4F;
-         double d3 = entity.getX();
-         double d4 = entity.getY();
-         double d5 = entity.getZ();
+         double d3 = entity.posX;
+         double d4 = entity.posY;
+         double d5 = entity.posZ;
          double d6 = offsetX;
          double d7 = offsetY;
          double d8 = offsetZ;
-         AABB axisalignedbb = entity.getBoundingBox().copy();
+         AABB axisalignedbb = entity.boundingBox.copy();
          boolean flag1 = entity.onGround && entity.isShiftKeyDown() && entity instanceof Player;
          if (flag1) {
             double d9 = 0.05;
 
-            while (offsetX != 0.0 && getCollisions(entity, entity.getBoundingBox().getOffsetBoundingBox(offsetX, -1.0, 0.0)).isEmpty()) {
+            while (offsetX != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, 0.0)).isEmpty()) {
                if (offsetX < d9 && offsetX >= -d9) {
                   offsetX = 0.0;
                } else if (offsetX > 0.0) {
@@ -358,7 +358,7 @@ public class ASMHooks {
                d6 = offsetX;
             }
 
-            for (; offsetZ != 0.0 && getCollisions(entity, entity.getBoundingBox().getOffsetBoundingBox(0.0, -1.0, offsetZ)).isEmpty(); d8 = offsetZ) {
+            for (; offsetZ != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(0.0, -1.0, offsetZ)).isEmpty(); d8 = offsetZ) {
                if (offsetZ < d9 && offsetZ >= -d9) {
                   offsetZ = 0.0;
                } else if (offsetZ > 0.0) {
@@ -368,7 +368,7 @@ public class ASMHooks {
                }
             }
 
-            while (offsetX != 0.0 && offsetZ != 0.0 && getCollisions(entity, entity.getBoundingBox().getOffsetBoundingBox(offsetX, -1.0, offsetZ)).isEmpty()) {
+            while (offsetX != 0.0 && offsetZ != 0.0 && getCollisions(entity, entity.boundingBox.getOffsetBoundingBox(offsetX, -1.0, offsetZ)).isEmpty()) {
                if (offsetX < d9 && offsetX >= -d9) {
                   offsetX = 0.0;
                } else if (offsetX > 0.0) {
@@ -390,13 +390,13 @@ public class ASMHooks {
             }
          }
 
-         List list = getCollisions(entity, entity.getBoundingBox().addCoord(offsetX, offsetY, offsetZ));
+         List list = getCollisions(entity, entity.boundingBox.addCoord(offsetX, offsetY, offsetZ));
 
          for (Object aList : list) {
-            offsetY = ((AABB)aList).calculateYOffset(entity.getBoundingBox(), offsetY);
+            offsetY = ((AABB)aList).calculateYOffset(entity.boundingBox, offsetY);
          }
 
-         entity.getBoundingBox().offset(0.0, offsetY, 0.0);
+         entity.boundingBox.offset(0.0, offsetY, 0.0);
          if (!entity.field_70135_K && d7 != offsetY) {
             offsetZ = 0.0;
             offsetY = 0.0;
@@ -406,10 +406,10 @@ public class ASMHooks {
          boolean flag2 = entity.onGround || d7 != offsetY && d7 < 0.0;
 
          for (int j = 0; j < list.size(); j++) {
-            offsetX = ((AABB)list.get(j)).calculateXOffset(entity.getBoundingBox(), offsetX);
+            offsetX = ((AABB)list.get(j)).calculateXOffset(entity.boundingBox, offsetX);
          }
 
-         entity.getBoundingBox().offset(offsetX, 0.0, 0.0);
+         entity.boundingBox.offset(offsetX, 0.0, 0.0);
          if (!entity.field_70135_K && d6 != offsetX) {
             offsetZ = 0.0;
             offsetY = 0.0;
@@ -417,10 +417,10 @@ public class ASMHooks {
          }
 
          for (int var42 = 0; var42 < list.size(); var42++) {
-            offsetZ = ((AABB)list.get(var42)).calculateZOffset(entity.getBoundingBox(), offsetZ);
+            offsetZ = ((AABB)list.get(var42)).calculateZOffset(entity.boundingBox, offsetZ);
          }
 
-         entity.getBoundingBox().offset(0.0, 0.0, offsetZ);
+         entity.boundingBox.offset(0.0, 0.0, offsetZ);
          if (!entity.field_70135_K && d8 != offsetZ) {
             offsetZ = 0.0;
             offsetY = 0.0;
@@ -434,15 +434,15 @@ public class ASMHooks {
             offsetX = d6;
             offsetY = entity.stepHeight;
             offsetZ = d8;
-            AABB axisalignedbb1 = entity.getBoundingBox().copy();
-            entity.getBoundingBox().setBB(axisalignedbb);
-            list = getCollisions(entity, entity.getBoundingBox().addCoord(d6, offsetY, d8));
+            AABB axisalignedbb1 = entity.boundingBox.copy();
+            entity.boundingBox.setBB(axisalignedbb);
+            list = getCollisions(entity, entity.boundingBox.addCoord(d6, offsetY, d8));
 
             for (int k = 0; k < list.size(); k++) {
-               offsetY = ((AABB)list.get(k)).calculateYOffset(entity.getBoundingBox(), offsetY);
+               offsetY = ((AABB)list.get(k)).calculateYOffset(entity.boundingBox, offsetY);
             }
 
-            entity.getBoundingBox().offset(0.0, offsetY, 0.0);
+            entity.boundingBox.offset(0.0, offsetY, 0.0);
             if (!entity.field_70135_K && d7 != offsetY) {
                offsetZ = 0.0;
                offsetY = 0.0;
@@ -450,10 +450,10 @@ public class ASMHooks {
             }
 
             for (int var45 = 0; var45 < list.size(); var45++) {
-               offsetX = ((AABB)list.get(var45)).calculateXOffset(entity.getBoundingBox(), offsetX);
+               offsetX = ((AABB)list.get(var45)).calculateXOffset(entity.boundingBox, offsetX);
             }
 
-            entity.getBoundingBox().offset(offsetX, 0.0, 0.0);
+            entity.boundingBox.offset(offsetX, 0.0, 0.0);
             if (!entity.field_70135_K && d6 != offsetX) {
                offsetZ = 0.0;
                offsetY = 0.0;
@@ -461,10 +461,10 @@ public class ASMHooks {
             }
 
             for (int var46 = 0; var46 < list.size(); var46++) {
-               offsetZ = ((AABB)list.get(var46)).calculateZOffset(entity.getBoundingBox(), offsetZ);
+               offsetZ = ((AABB)list.get(var46)).calculateZOffset(entity.boundingBox, offsetZ);
             }
 
-            entity.getBoundingBox().offset(0.0, 0.0, offsetZ);
+            entity.boundingBox.offset(0.0, 0.0, offsetZ);
             if (!entity.field_70135_K && d8 != offsetZ) {
                offsetZ = 0.0;
                offsetY = 0.0;
@@ -479,25 +479,25 @@ public class ASMHooks {
                offsetY = -entity.stepHeight;
 
                for (int var47 = 0; var47 < list.size(); var47++) {
-                  offsetY = ((AABB)list.get(var47)).calculateYOffset(entity.getBoundingBox(), offsetY);
+                  offsetY = ((AABB)list.get(var47)).calculateYOffset(entity.boundingBox, offsetY);
                }
 
-               entity.getBoundingBox().offset(0.0, offsetY, 0.0);
+               entity.boundingBox.offset(0.0, offsetY, 0.0);
             }
 
             if (d12 * d12 + d11 * d11 >= offsetX * offsetX + offsetZ * offsetZ) {
                offsetX = d12;
                offsetY = d10;
                offsetZ = d11;
-               entity.getBoundingBox().setBB(axisalignedbb1);
+               entity.boundingBox.setBB(axisalignedbb1);
             }
          }
 
          entity.level.theProfiler.endSection();
          entity.level.theProfiler.startSection("rest");
-         entity.posX = (entity.getBoundingBox().minX + entity.getBoundingBox().maxX) / 2.0;
-         entity.posY = entity.getBoundingBox().minY + entity.yOffset - entity.yOffset2;
-         entity.posZ = (entity.getBoundingBox().minZ + entity.getBoundingBox().maxZ) / 2.0;
+         entity.posX = (entity.boundingBox.minX + entity.boundingBox.maxX) / 2.0;
+         entity.posY = entity.boundingBox.minY + entity.yOffset - entity.yOffset2;
+         entity.posZ = (entity.boundingBox.minZ + entity.boundingBox.maxZ) / 2.0;
          entity.isCollidedHorizontally = d6 != offsetX || d8 != offsetZ;
          entity.isCollidedVertically = d7 != offsetY;
          entity.onGround = d7 != offsetY && d7 < 0.0;
@@ -514,13 +514,13 @@ public class ASMHooks {
             entity.motionZ = 0.0;
          }
 
-         double d12 = entity.getX() - d3;
-         double d10 = entity.getY() - d4;
-         double d11 = entity.getZ() - d5;
+         double d12 = entity.posX - d3;
+         double d10 = entity.posY - d4;
+         double d11 = entity.posZ - d5;
          if (SHReflection.canTriggerWalking(entity) && !flag1 && entity.ridingEntity == null) {
-            int j1 = Mth.floor(entity.getX());
-            int k = Mth.floor(entity.getY() - 0.2 - entity.yOffset);
-            int l = Mth.floor(entity.getZ());
+            int j1 = Mth.floor(entity.posX);
+            int k = Mth.floor(entity.posY - 0.2 - entity.yOffset);
+            int l = Mth.floor(entity.posZ);
             Block block = entity.level.getBlockState(j1, k, l);
             int i1 = entity.level.getBlockState(j1, k - 1, l).getRenderShape();
             if (i1 == 11 || i1 == 32 || i1 == 21) {
@@ -642,7 +642,7 @@ public class ASMHooks {
       if (!entity.level.isClientSide
          && !entity.level
             .isAnyLiquid(
-               entity.getBoundingBox()
+               entity.boundingBox
                   .contract(0.0, entity.height / 2.0F, 0.0)
                   .offset(0.0, -entity.height / 2.0F - 0.01, 0.0)
                   .addCoord(0.0, -0.99, 0.0)
@@ -663,7 +663,7 @@ public class ASMHooks {
    }
 
    public static void applyEntityGravity(Entity entity) {
-      entity.motionY = entity.getDeltaMovement().y
+      entity.motionY = entity.motionY
          - Math.max(0.08 * (WorldHelper.getGravityFactor(entity) * SHMapData.get(entity.level).getGravity(entity) - 1.0F), 0.0);
    }
 

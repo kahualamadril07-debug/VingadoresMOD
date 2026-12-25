@@ -78,9 +78,9 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public CompoundTag save(CompoundTag nbt) {
-      nbt.putInt("x", this.coords.getX());
-      nbt.putInt("y", this.coords.getY());
-      nbt.putInt("z", this.coords.getZ());
+      nbt.putInt("x", this.coords.posX);
+      nbt.putInt("y", this.coords.posY);
+      nbt.putInt("z", this.coords.posZ);
       nbt.putByte("Type", (byte)this.type.ordinal());
       nbt.put("Info", this.info.save(new CompoundTag()));
       nbt.put("State", this.state.save(new CompoundTag()));
@@ -88,9 +88,9 @@ public class ControlPoint implements IDispatchContext {
    }
 
    public void toBytes(ByteBuf buf) {
-      buf.writeInt(this.coords.getX());
-      buf.writeInt(this.coords.getY());
-      buf.writeInt(this.coords.getZ());
+      buf.writeInt(this.coords.posX);
+      buf.writeInt(this.coords.posY);
+      buf.writeInt(this.coords.posZ);
       buf.writeByte(this.type.ordinal());
       this.info.toBytes(buf);
       buf.writeByte(this.index);
@@ -137,12 +137,12 @@ public class ControlPoint implements IDispatchContext {
          ? this.bounds
          : (
             this.bounds = AABB.getBoundingBox(
-                  this.coords.getX() + 0.5,
-                  this.coords.getY(),
-                  this.coords.getZ() + 0.5,
-                  this.coords.getX() + 0.5,
-                  this.coords.getY() + this.info.getHeight(),
-                  this.coords.getZ() + 0.5
+                  this.coords.posX + 0.5,
+                  this.coords.posY,
+                  this.coords.posZ + 0.5,
+                  this.coords.posX + 0.5,
+                  this.coords.posY + this.info.getHeight(),
+                  this.coords.posZ + 0.5
                )
                .expand(this.info.getRange(), 0.0, this.info.getRange())
          );
@@ -203,7 +203,7 @@ public class ControlPoint implements IDispatchContext {
             ScoreTeam team = ScoreTeam.get(player);
             if (team != null) {
                if (this.info.getEdges() != 4) {
-                  double dist = player.distanceToSqr(this.coords.getX() + 0.5, player.getY(), this.coords.getZ() + 0.5);
+                  double dist = player.distanceToSqr(this.coords.posX + 0.5, player.posY, this.coords.posZ + 0.5);
                   double d = this.info.getRange() + player.width / 2.0F;
                   if (dist > d * d) {
                      continue;
@@ -254,7 +254,7 @@ public class ControlPoint implements IDispatchContext {
 
    protected void dispatchSoundAt(Level world, SoundTrigger trigger) {
       this.makeDispatchData(world, trigger)
-         .ifPresent(t -> t.dispatch(world, this.coords.getX() + 0.5, this.coords.getY() + 0.5, this.coords.getZ() + 0.5));
+         .ifPresent(t -> t.dispatch(world, this.coords.posX + 0.5, this.coords.posY + 0.5, this.coords.posZ + 0.5));
    }
 
    @Override

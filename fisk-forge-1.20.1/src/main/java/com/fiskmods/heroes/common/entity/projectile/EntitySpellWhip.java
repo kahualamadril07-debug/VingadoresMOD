@@ -111,13 +111,13 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
          }
 
          if (caster.swingProgress > 0.0F && caster.prevSwingProgress == 0.0F && hooked != null) {
-            double d0 = caster.getX() - this.getX();
-            double d1 = caster.getY() - this.getY();
-            double d2 = caster.getZ() - this.getZ();
+            double d0 = caster.posX - this.posX;
+            double d1 = caster.posY - this.posY;
+            double d2 = caster.posZ - this.posZ;
             double d3 = Mth.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
-            hooked.getDeltaMovement().x += d0 / d3 * 2.0;
-            hooked.getDeltaMovement().y += d1 / d3 / 2.0;
-            hooked.getDeltaMovement().z += d2 / d3 * 2.0;
+            hooked.motionX += d0 / d3 * 2.0;
+            hooked.motionY += d1 / d3 / 2.0;
+            hooked.motionZ += d2 / d3 * 2.0;
          }
 
          if (!this.level.isClientSide) {
@@ -128,8 +128,8 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
                }
 
                double d = 0.5;
-               hooked.getDeltaMovement().x *= d;
-               hooked.getDeltaMovement().z *= d;
+               hooked.motionX *= d;
+               hooked.motionZ *= d;
             }
 
             if (caster.isDead
@@ -144,9 +144,9 @@ public class EntitySpellWhip extends ThrowableProjectile implements IEntityAddit
 
          if (hooked != null) {
             if (!hooked.isDead) {
-               this.posX = hooked.getX();
-               this.posY = hooked.getBoundingBox().minY + hooked.height / 2.0F;
-               this.posZ = hooked.getZ();
+               this.posX = hooked.posX;
+               this.posY = hooked.boundingBox.minY + hooked.height / 2.0F;
+               this.posZ = hooked.posZ;
                return;
             }
 

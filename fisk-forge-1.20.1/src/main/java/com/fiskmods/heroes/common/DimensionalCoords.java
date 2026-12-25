@@ -40,7 +40,7 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
    }
 
    public boolean isZero() {
-      return this.getX() == 0 && this.getY() == 0 && this.getZ() == 0 && this.dimension == 0;
+      return this.posX == 0 && this.posY == 0 && this.posZ == 0 && this.dimension == 0;
    }
 
    public DimensionalCoords set(int x, int y, int z, int dim) {
@@ -72,7 +72,7 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
    }
 
    public int[] toArray() {
-      return new int[]{this.getX(), this.getY(), this.getZ(), this.dimension};
+      return new int[]{this.posX, this.posY, this.posZ, this.dimension};
    }
 
    public static DimensionalCoords fromArray(int[] aint) {
@@ -87,7 +87,7 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
 
    @Override
    public int hashCode() {
-      return Objects.hash(this.getX(), this.getY(), this.getZ(), this.dimension);
+      return Objects.hash(this.posX, this.posY, this.posZ, this.dimension);
    }
 
    @Override
@@ -97,15 +97,15 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
       }
 
       DimensionalCoords coords = (DimensionalCoords)obj;
-      return this.getX() == coords.getX()
-         && this.getY() == coords.getY()
-         && this.getZ() == coords.getZ()
+      return this.posX == coords.posX
+         && this.posY == coords.posY
+         && this.posZ == coords.posZ
          && this.dimension == coords.dimension;
    }
 
    @Override
    public String toString() {
-      return "Pos{x=" + this.getX() + ", y=" + this.getY() + ", z=" + this.getZ() + ", dim=" + this.dimension + "}";
+      return "Pos{x=" + this.posX + ", y=" + this.posY + ", z=" + this.posZ + ", dim=" + this.dimension + "}";
    }
 
    public int compareTo(Object obj) {
@@ -115,27 +115,27 @@ public class DimensionalCoords extends ChunkPosition implements SaveHelper.ISeri
    public int compareTo(DimensionalCoords coords) {
       return this.dimension == coords.dimension
          ? (
-            this.getY() == coords.getY()
-               ? (this.getZ() == coords.getZ() ? this.getX() - coords.getX() : this.getZ() - coords.getZ())
-               : this.getY() - coords.getY()
+            this.posY == coords.posY
+               ? (this.posZ == coords.posZ ? this.posX - coords.posX : this.posZ - coords.posZ)
+               : this.posY - coords.posY
          )
          : this.dimension - coords.dimension;
    }
 
    public CompoundTag save() {
       CompoundTag nbt = new CompoundTag();
-      nbt.putInt("x", this.getX());
-      nbt.putInt("y", this.getY());
-      nbt.putInt("z", this.getZ());
+      nbt.putInt("x", this.posX);
+      nbt.putInt("y", this.posY);
+      nbt.putInt("z", this.posZ);
       nbt.putInt("dim", this.dimension);
       return nbt;
    }
 
    @Override
    public void toBytes(ByteBuf buf) {
-      buf.writeInt(this.getX());
-      buf.writeInt(this.getY());
-      buf.writeInt(this.getZ());
+      buf.writeInt(this.posX);
+      buf.writeInt(this.posY);
+      buf.writeInt(this.posZ);
       buf.writeInt(this.dimension);
    }
 }

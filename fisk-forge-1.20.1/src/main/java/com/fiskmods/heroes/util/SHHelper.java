@@ -122,17 +122,17 @@ public class SHHelper {
 
    public static void knockbackWithoutNotify(LivingEntity entity, Entity attacker, float amount) {
       if (attacker != null) {
-         double d1 = attacker.getX() - entity.getX();
+         double d1 = attacker.posX - entity.posX;
 
          double d0;
-         for (d0 = attacker.getZ() - entity.getZ(); d1 * d1 + d0 * d0 < 1.0E-4; d0 = (Math.random() - Math.random()) * 0.01) {
+         for (d0 = attacker.posZ - entity.posZ; d1 * d1 + d0 * d0 < 1.0E-4; d0 = (Math.random() - Math.random()) * 0.01) {
             d1 = (Math.random() - Math.random()) * 0.01;
          }
 
          entity.attackedAtYaw = (float)(Math.atan2(d0, d1) * 180.0 / Math.PI) - entity.yRot;
          entity.knockBack(attacker, 0.0F, d1 * amount, d0 * amount);
-         entity.getDeltaMovement().x *= amount;
-         entity.getDeltaMovement().z *= amount;
+         entity.motionX *= amount;
+         entity.motionZ *= amount;
       }
    }
 
@@ -233,9 +233,9 @@ public class SHHelper {
             .set(
                player,
                new DimensionalCoords(
-                  Mth.floor(player.getX()),
-                  Mth.floor(player.getBoundingBox().minY),
-                  Mth.floor(player.getZ()),
+                  Mth.floor(player.posX),
+                  Mth.floor(player.boundingBox.minY),
+                  Mth.floor(player.posZ),
                   player.dimension
                )
             )
@@ -259,9 +259,9 @@ public class SHHelper {
                );
             playerMP.playerNetServerHandler
                .setPlayerLocation(
-                  coords.getX() + v.x * f,
-                  coords.getY() + v.y * f,
-                  coords.getZ() + v.z * f,
+                  coords.posX + v.x * f,
+                  coords.posY + v.y * f,
+                  coords.posZ + v.z * f,
                   player.yRot,
                   player.xRot
                );
@@ -272,7 +272,7 @@ public class SHHelper {
                   .getConfigurationManager()
                   .transferPlayerToDimension(playerMP, coords.dimension, new TeleporterQR(playerMP.mcServer.worldServerForDimension(coords.dimension)));
                playerMP.playerNetServerHandler
-                  .setPlayerLocation(coords.getX(), coords.getY(), coords.getZ(), player.yRot, player.xRot);
+                  .setPlayerLocation(coords.posX, coords.posY, coords.posZ, player.yRot, player.xRot);
             } else {
                player.travelToDimension(0);
             }
@@ -551,7 +551,7 @@ public class SHHelper {
          Collision c = PowerProperty.COLLISION.getOr(e, Collision.GLIDING);
          if (c.any()) {
             double newVel = Math.sqrt(
-               entity.getDeltaMovement().x * entity.getDeltaMovement().x + entity.getDeltaMovement().y * entity.getDeltaMovement().y + entity.getDeltaMovement().z * entity.getDeltaMovement().z
+               entity.motionX * entity.motionX + entity.motionY * entity.motionY + entity.motionZ * entity.motionZ
             );
             double acceleration = vel - newVel;
             boolean flag = true;
@@ -576,7 +576,7 @@ public class SHHelper {
 
             float damage;
             if (flag && c.entitiesDamage && (damage = (float)newVel * 5.0F - 2.0F) > 0.0F) {
-               AABB aabb = entity.getBoundingBox().copy().expand(entity.width, 0.0, entity.width);
+               AABB aabb = entity.boundingBox.copy().expand(entity.width, 0.0, entity.width);
                List<LivingEntity> list = entity.level.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything);
                damage = ArmorAttribute.IMPACT_DAMAGE.get(entity, hero, damage);
                float knockback = PowerProperty.KNOCKBACK.getOr(e, 0.75F);
@@ -585,9 +585,9 @@ public class SHHelper {
                for (LivingEntity target : list) {
                   if (target != entity && target.hurt(ModDamageSources.COLLISION.apply(entity), damage)) {
                      if (knockback > 0.0F) {
-                        target.motionX = target.getDeltaMovement().x + entity.getDeltaMovement().x * knockback;
-                        target.motionY = target.getDeltaMovement().y + (entity.getDeltaMovement().y * knockback + 0.1);
-                        target.motionZ = target.getDeltaMovement().z + entity.getDeltaMovement().z * knockback;
+                        target.motionX = target.motionX + entity.motionX * knockback;
+                        target.motionY = target.motionY + (entity.motionY * knockback + 0.1);
+                        target.motionZ = target.motionZ + entity.motionZ * knockback;
                         target.isAirBorne = true;
                      }
 

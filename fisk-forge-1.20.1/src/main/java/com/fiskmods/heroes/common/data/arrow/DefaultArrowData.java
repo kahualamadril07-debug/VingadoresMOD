@@ -13,7 +13,7 @@ public class DefaultArrowData implements IArrowData {
    public DefaultArrowData(ArrowType type, EntityTrickArrow arrow) {
       this.arrowType = type;
       if (arrow != null) {
-         this.arrowEntity = type.newInstance(arrow.level, arrow.getX(), arrow.getY(), arrow.getZ());
+         this.arrowEntity = type.newInstance(arrow.level, arrow.posX, arrow.posY, arrow.posZ);
          if (this.arrowEntity != null) {
             this.arrowEntity.setEntityId(arrow.getId());
             this.arrowEntity.setArrowItem(arrow.getArrowItem());

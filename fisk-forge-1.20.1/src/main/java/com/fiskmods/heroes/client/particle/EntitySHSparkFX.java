@@ -30,6 +30,6 @@ public class EntitySHSparkFX extends EntityFX {
 
    public void onUpdate() {
       super.onUpdate();
-      this.getDeltaMovement().y -= 0.05;
+      this.motionY -= 0.05;
    }
 }

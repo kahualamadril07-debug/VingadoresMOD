@@ -39,20 +39,20 @@ public class EntitySHBlueFlameFX extends EntitySHFX {
    }
 
    public void onUpdate() {
-      this.xo = this.getX();
-      this.yo = this.getY();
-      this.zo = this.getZ();
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       if (++this.particleAge >= this.particleMaxAge) {
          this.discard();
       }
 
-      this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
-      this.getDeltaMovement().x *= 0.96;
-      this.getDeltaMovement().y *= 0.96;
-      this.getDeltaMovement().z *= 0.96;
+      this.move(this.motionX, this.motionY, this.motionZ);
+      this.motionX *= 0.96;
+      this.motionY *= 0.96;
+      this.motionZ *= 0.96;
       if (this.onGround) {
-         this.getDeltaMovement().x *= 0.7;
-         this.getDeltaMovement().z *= 0.7;
+         this.motionX *= 0.7;
+         this.motionZ *= 0.7;
       }
    }
 }

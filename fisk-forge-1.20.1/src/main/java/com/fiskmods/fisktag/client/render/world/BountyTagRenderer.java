@@ -40,14 +40,14 @@ public enum BountyTagRenderer {
          if (match != null && match.getGamemode() == Gamemode.BOUNTYHUNT) {
             Entity target = FTPlayerData.getData(this.mc.player).getBountyEntity();
             if (target != null && target.isAlive() && target != this.mc.renderViewEntity && !target.isInvisibleToPlayer(this.mc.player)) {
-               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.getX(), event.partialTicks);
-               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.getY(), event.partialTicks);
-               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.getZ(), event.partialTicks);
+               double d0 = FiskMath.lerp(this.mc.renderViewEntity.xo, this.mc.renderViewEntity.posX, event.partialTicks);
+               double d1 = FiskMath.lerp(this.mc.renderViewEntity.yo, this.mc.renderViewEntity.posY, event.partialTicks);
+               double d2 = FiskMath.lerp(this.mc.renderViewEntity.zo, this.mc.renderViewEntity.posZ, event.partialTicks);
                ScoreTeam team;
                if (target.isInRangeToRender3d(d0, d1, d2) && target instanceof LivingEntity && (team = ScoreTeam.get((LivingEntity)target)) != null) {
-                  double x = FiskMath.lerp(target.xo, target.getX(), event.partialTicks);
-                  double y = FiskMath.lerp(target.yo, target.getY(), event.partialTicks) + target.height + 0.3F;
-                  double z = FiskMath.lerp(target.zo, target.getZ(), event.partialTicks);
+                  double x = FiskMath.lerp(target.xo, target.posX, event.partialTicks);
+                  double y = FiskMath.lerp(target.yo, target.posY, event.partialTicks) + target.height + 0.3F;
+                  double z = FiskMath.lerp(target.zo, target.posZ, event.partialTicks);
                   float dist = this.distanceTo(x, y, z, this.mc.renderViewEntity, event.partialTicks);
                   float fov = FiskMath.lerp(
                      SHReflection.fovModifierHandPrevField.get(this.mc.entityRenderer),
@@ -133,9 +133,9 @@ public enum BountyTagRenderer {
    }
 
    private float distanceTo(double x, double y, double z, Entity entity2, float partialTicks) {
-      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.getX(), partialTicks));
-      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.getY(), partialTicks) - entity2.getEyeHeight());
-      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.getZ(), partialTicks));
+      float dx = (float)(x - FiskMath.lerp(entity2.xo, entity2.posX, partialTicks));
+      float dy = (float)(y - FiskMath.lerp(entity2.yo, entity2.posY, partialTicks) - entity2.getEyeHeight());
+      float dz = (float)(z - FiskMath.lerp(entity2.zo, entity2.posZ, partialTicks));
       return Mth.sqrt(dx * dx + dy * dy + dz * dz);
    }
 }

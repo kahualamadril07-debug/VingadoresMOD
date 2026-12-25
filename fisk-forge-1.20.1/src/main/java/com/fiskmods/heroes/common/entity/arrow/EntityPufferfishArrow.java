@@ -49,7 +49,7 @@ public class EntityPufferfishArrow extends EntityTrickArrow {
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
       float velocity = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       boolean flag = true;
       if (velocity > 0.25F) {
@@ -62,9 +62,9 @@ public class EntityPufferfishArrow extends EntityTrickArrow {
          if (block.getCollisionShape(this.level, mop.blockX, mop.blockY, mop.blockZ) != null
             && this.level.isEmptyBlock(mop.blockX + dir.offsetX, mop.blockY + dir.offsetY, mop.blockZ + dir.offsetZ)) {
             float f = 0.5F;
-            this.motionX = this.getDeltaMovement().x * ((1 - Math.abs(dir.offsetX) * 2) * f);
-            this.motionY = this.getDeltaMovement().y * ((1 - Math.abs(dir.offsetY) * 2) * f);
-            this.motionZ = this.getDeltaMovement().z * ((1 - Math.abs(dir.offsetZ) * 2) * f);
+            this.motionX = this.motionX * ((1 - Math.abs(dir.offsetX) * 2) * f);
+            this.motionY = this.motionY * ((1 - Math.abs(dir.offsetY) * 2) * f);
+            this.motionZ = this.motionZ * ((1 - Math.abs(dir.offsetZ) * 2) * f);
             this.arrowShake = 7;
             flag = false;
             float f1 = velocity * 0.125F;

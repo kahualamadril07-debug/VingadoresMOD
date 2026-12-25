@@ -222,7 +222,7 @@ public class EntityIronMan
       if (this.isOwner(player)) {
          if (player.isShiftKeyDown()) {
             if (!Vars.FLYING.get(this) && this.onGround) {
-               this.getDeltaMovement().y += 0.7;
+               this.motionY += 0.7;
             }
 
             Vars.FLYING.set(this, !Vars.FLYING.get(this)).sync();
@@ -249,7 +249,7 @@ public class EntityIronMan
 
    public AABB getBoundingBox() {
       if (this.tickCount > 10 && Vars.SUIT_OPEN.get(this)) {
-         AABB aabb = this.getBoundingBox().copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
+         AABB aabb = this.boundingBox.copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
          aabb.maxY = aabb.minY;
          return aabb;
       } else {
@@ -355,9 +355,9 @@ public class EntityIronMan
    }
 
    public void attackEntityWithRangedAttack(LivingEntity target, float f) {
-      double d0 = target.getX() - this.getX();
-      double d1 = target.getBoundingBox().minY + target.height * 0.75F - (this.getY() + this.getEyeHeight() - 0.1);
-      double d2 = target.getZ() - this.getZ();
+      double d0 = target.posX - this.posX;
+      double d1 = target.boundingBox.minY + target.height * 0.75F - (this.posY + this.getEyeHeight() - 0.1);
+      double d2 = target.posZ - this.posZ;
       double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
       if (d3 >= 1.0E-7) {
          float f2 = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;

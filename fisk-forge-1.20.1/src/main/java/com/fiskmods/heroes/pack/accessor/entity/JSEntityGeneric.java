@@ -115,12 +115,12 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public double posX() {
-      return this.entity.getX();
+      return this.entity.posX;
    }
 
    @Override
    public double posY() {
-      return this.entity.getBoundingBox().minY;
+      return this.entity.boundingBox.minY;
    }
 
    @Override
@@ -130,7 +130,7 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public double posZ() {
-      return this.entity.getZ();
+      return this.entity.posZ;
    }
 
    @Override
@@ -140,22 +140,22 @@ public class JSEntityGeneric extends JSEntity {
 
    @Override
    public JSVector3 eyePos() {
-      return JSVector3.wrap(this.entity.getX(), this.entity.getY() + this.entity.getEyeHeight(), this.entity.getZ());
+      return JSVector3.wrap(this.entity.posX, this.entity.posY + this.entity.getEyeHeight(), this.entity.posZ);
    }
 
    @Override
    public double motionX() {
-      return this.entity.getDeltaMovement().x;
+      return this.entity.motionX;
    }
 
    @Override
    public double motionY() {
-      return this.entity.getDeltaMovement().y;
+      return this.entity.motionY;
    }
 
    @Override
    public double motionZ() {
-      return this.entity.getDeltaMovement().z;
+      return this.entity.motionZ;
    }
 
    @Override

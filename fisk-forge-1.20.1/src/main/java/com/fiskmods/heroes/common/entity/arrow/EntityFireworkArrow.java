@@ -118,9 +118,9 @@ public class EntityFireworkArrow extends EntityTrickArrow {
          double y = mop.hitVec.y + mop.entityHit.height / 2.0F;
          double z = mop.hitVec.z;
          float f = 0.5F;
-         this.posX = this.getX() + (x - this.getX()) * f;
-         this.posY = this.getY() + (y - this.getY()) * f;
-         this.posZ = this.getZ() + (z - this.getZ()) * f;
+         this.posX = this.posX + (x - this.posX) * f;
+         this.posY = this.posY + (y - this.posY) * f;
+         this.posZ = this.posZ + (z - this.posZ) * f;
       }
 
       this.trigger(mop.entityHit);
@@ -138,7 +138,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
          CompoundTag firework = this.getFireworksTag();
          if (firework != null) {
             this.level
-               .makeFireworks(this.getX(), this.getY(), this.getZ(), this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z, firework);
+               .makeFireworks(this.posX, this.posY, this.posZ, this.motionX, this.motionY, this.motionZ, firework);
          }
       }
 
@@ -152,7 +152,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
       }
 
       if (this.radius > 0.0F) {
-         AABB aabb = this.getBoundingBox()
+         AABB aabb = this.boundingBox
             .expand(this.radius, this.radius, this.radius)
             .contract(this.width / 2.0F, this.height / 2.0F, this.width / 2.0F);
          List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb);

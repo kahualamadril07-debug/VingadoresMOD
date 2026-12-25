@@ -91,9 +91,9 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          shooter.getX(), shooter.getY() + shooter.getEyeHeight(), shooter.getZ(), shooter.yRot, shooter.xRot
       );
       this.posX = this.getX() - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-      this.getY() -= 0.1;
-      this.posZ = this.getZ() - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-      this.setPos(this.getX(), this.getY(), this.getZ());
+      this.posY -= 0.1;
+      this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+      this.setPos(this.posX, this.posY, this.posZ);
       this.yOffset = 0.0F;
       this.motionX = -Mth.sin(this.yRot / 180.0F * (float) Math.PI)
          * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
@@ -101,9 +101,9 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
       this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
       this.setThrowableHeading(
-         this.getDeltaMovement().x,
-         this.getDeltaMovement().y,
-         this.getDeltaMovement().z,
+         this.motionX,
+         this.motionY,
+         this.motionZ,
          velocity * this.getVelocityFactor(),
          this.getStrayFactor() * (this.horizontal ? 0.5F : 1.0F)
       );
@@ -244,9 +244,9 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    protected void updateAngles() {
       if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
-         float f = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
-         this.yRotO = this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
-         this.xRotO = this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, f) * 180.0 / Math.PI);
+         float f = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
+         this.yRotO = this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+         this.xRotO = this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
       }
 
       this.prevSpinTime = this.spinTime;
@@ -258,18 +258,18 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       if (!this.inGround) {
          this.spinTime = this.spinTime
             + Mth.sqrt(
-               this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+               this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
             );
       }
    }
 
    protected void updatePosition() {
-      this.posX = this.getX() + this.getDeltaMovement().x;
-      this.posY = this.getY() + this.getDeltaMovement().y;
-      this.posZ = this.getZ() + this.getDeltaMovement().z;
-      float f = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
-      this.yRot = (float)(Math.atan2(this.getDeltaMovement().x, this.getDeltaMovement().z) * 180.0 / Math.PI);
-      this.xRot = (float)(Math.atan2(this.getDeltaMovement().y, f) * 180.0 / Math.PI);
+      this.posX = this.posX + this.motionX;
+      this.posY = this.posY + this.motionY;
+      this.posZ = this.posZ + this.motionZ;
+      float f = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
+      this.yRot = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+      this.xRot = (float)(Math.atan2(this.motionY, f) * 180.0 / Math.PI);
 
       while (this.xRot - this.xRotO < -180.0F) {
          this.xRotO -= 360.0F;
@@ -296,12 +296,12 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
             this.level
                .spawnParticle(
                   "bubble",
-                  this.getX() - this.getDeltaMovement().x * f3,
-                  this.getY() - this.getDeltaMovement().y * f3,
-                  this.getZ() - this.getDeltaMovement().z * f3,
-                  this.getDeltaMovement().x,
-                  this.getDeltaMovement().y,
-                  this.getDeltaMovement().z
+                  this.posX - this.motionX * f3,
+                  this.posY - this.motionY * f3,
+                  this.posZ - this.motionZ * f3,
+                  this.motionX,
+                  this.motionY,
+                  this.motionZ
                );
          }
 
@@ -309,14 +309,14 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       }
 
       this.updateMotion(motionFactor, this.getGravityVelocity() * (this.horizontal ? 1.5F : 1.0F));
-      this.setPos(this.getX(), this.getY(), this.getZ());
+      this.setPos(this.posX, this.posY, this.posZ);
    }
 
    protected void updateMotion(float factor, float adjustY) {
-      this.getDeltaMovement().x *= factor;
-      this.getDeltaMovement().y *= factor;
-      this.getDeltaMovement().z *= factor;
-      this.motionY = this.getDeltaMovement().y - ASMHooks.getEntityGravity(adjustY, this);
+      this.motionX *= factor;
+      this.motionY *= factor;
+      this.motionZ *= factor;
+      this.motionY = this.motionY - ASMHooks.getEntityGravity(adjustY, this);
    }
 
    protected void checkInGround() {
@@ -324,7 +324,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       if (block.defaultBlockState() != Material.air) {
          block.setBlockBoundsBasedOnState(this.level, this.xTile, this.yTile, this.zTile);
          AABB axisalignedbb = block.getCollisionShape(this.level, this.xTile, this.yTile, this.zTile);
-         if (axisalignedbb != null && axisalignedbb.isVecInside(Vec3.create(this.getX(), this.getY(), this.getZ()))) {
+         if (axisalignedbb != null && axisalignedbb.isVecInside(Vec3.create(this.posX, this.posY, this.posZ))) {
             this.inGround = true;
          }
       }
@@ -340,9 +340,9 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
          }
       } else {
          this.inGround = false;
-         this.motionX = this.getDeltaMovement().x * (this.random.nextFloat() * 0.2F);
-         this.motionY = this.getDeltaMovement().y * (this.random.nextFloat() * 0.2F);
-         this.motionZ = this.getDeltaMovement().z * (this.random.nextFloat() * 0.2F);
+         this.motionX = this.motionX * (this.random.nextFloat() * 0.2F);
+         this.motionY = this.motionY * (this.random.nextFloat() * 0.2F);
+         this.motionZ = this.motionZ * (this.random.nextFloat() * 0.2F);
          this.ticksInGround = 0;
          this.ticksInAir = 0;
       }
@@ -368,21 +368,21 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    private MovingObjectPosition checkForImpact(Level world, Entity entity, Entity shooter, double hitBox, boolean flag) {
-      Vec3 vec3 = Vec3.create(entity.getX(), entity.getY(), entity.getZ());
+      Vec3 vec3 = Vec3.create(entity.posX, entity.posY, entity.posZ);
       Vec3 vec31 = Vec3.create(
-         entity.getX() + entity.getDeltaMovement().x, entity.getY() + entity.getDeltaMovement().y, entity.getZ() + entity.getDeltaMovement().z
+         entity.posX + entity.motionX, entity.posY + entity.motionY, entity.posZ + entity.motionZ
       );
       MovingObjectPosition mop = world.rayTraceBlocks(vec3, vec31, false, true, false);
-      vec3 = Vec3.create(entity.getX(), entity.getY(), entity.getZ());
+      vec3 = Vec3.create(entity.posX, entity.posY, entity.posZ);
       vec31 = Vec3.create(
-         entity.getX() + entity.getDeltaMovement().x, entity.getY() + entity.getDeltaMovement().y, entity.getZ() + entity.getDeltaMovement().z
+         entity.posX + entity.motionX, entity.posY + entity.motionY, entity.posZ + entity.motionZ
       );
       if (mop != null) {
          vec31 = Vec3.create(mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
       }
 
       List<Entity> list = world.getEntities(
-         entity, entity.getBoundingBox().addCoord(entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z).expand(1.0, 1.0, 1.0)
+         entity, entity.boundingBox.addCoord(entity.motionX, entity.motionY, entity.motionZ).expand(1.0, 1.0, 1.0)
       );
       Entity target = null;
       Vec3 hitVec = null;
@@ -390,7 +390,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
       for (Entity entity1 : list) {
          if (entity1.canBeCollidedWith() && (entity1 != shooter || flag)) {
-            AABB axisalignedbb = entity1.getBoundingBox().expand(hitBox, hitBox, hitBox);
+            AABB axisalignedbb = entity1.boundingBox.expand(hitBox, hitBox, hitBox);
             MovingObjectPosition mop1 = axisalignedbb.calculateIntercept(vec3, vec31);
             if (mop1 != null) {
                double d1 = vec3.distanceTo(mop1.hitVec);
@@ -452,12 +452,12 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
             this.level
                .spawnParticle(
                   this.getParticleName(),
-                  this.getX() + this.getDeltaMovement().x * i / 4.0,
-                  this.getY() + this.getDeltaMovement().y * i / 4.0,
-                  this.getZ() + this.getDeltaMovement().z * i / 4.0,
-                  -this.getDeltaMovement().x,
-                  -this.getDeltaMovement().y + 0.2,
-                  -this.getDeltaMovement().z
+                  this.posX + this.motionX * i / 4.0,
+                  this.posY + this.motionY * i / 4.0,
+                  this.posZ + this.motionZ * i / 4.0,
+                  -this.motionX,
+                  -this.motionY + 0.2,
+                  -this.motionZ
                );
          }
       }
@@ -494,9 +494,9 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
                   this.discard();
                }
             } else {
-               this.getDeltaMovement().x *= -0.1F;
-               this.getDeltaMovement().y *= -0.1F;
-               this.getDeltaMovement().z *= -0.1F;
+               this.motionX *= -0.1F;
+               this.motionY *= -0.1F;
+               this.motionZ *= -0.1F;
                this.yRot += 180.0F;
                this.yRotO += 180.0F;
                this.ticksInAir = 0;
@@ -515,15 +515,15 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
       this.zTile = mop.blockZ;
       this.inTile = this.level.getBlockState(this.xTile, this.yTile, this.zTile);
       this.inData = this.level.getBlockMetadata(this.xTile, this.yTile, this.zTile);
-      this.motionX = (float)(mop.hitVec.x - this.getX());
-      this.motionY = (float)(mop.hitVec.y - this.getY());
-      this.motionZ = (float)(mop.hitVec.z - this.getZ());
+      this.motionX = (float)(mop.hitVec.x - this.posX);
+      this.motionY = (float)(mop.hitVec.y - this.posY);
+      this.motionZ = (float)(mop.hitVec.z - this.posZ);
       float velocity = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
-      this.posX = this.getX() - this.getDeltaMovement().x / velocity * 0.05F;
-      this.posY = this.getY() - this.getDeltaMovement().y / velocity * 0.05F;
-      this.posZ = this.getZ() - this.getDeltaMovement().z / velocity * 0.05F;
+      this.posX = this.posX - this.motionX / velocity * 0.05F;
+      this.posY = this.posY - this.motionY / velocity * 0.05F;
+      this.posZ = this.posZ - this.motionZ / velocity * 0.05F;
       this.playSound("random.bowhit", 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
       this.inGround = true;
       this.arrowShake = 7;
@@ -538,12 +538,12 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
    }
 
    protected void doBlockCollisions() {
-      int i = Mth.floor(this.getBoundingBox().minX + 0.001);
-      int j = Mth.floor(this.getBoundingBox().minY + 0.001);
-      int k = Mth.floor(this.getBoundingBox().minZ + 0.001);
-      int l = Mth.floor(this.getBoundingBox().maxX - 0.001);
-      int i1 = Mth.floor(this.getBoundingBox().maxY - 0.001);
-      int j1 = Mth.floor(this.getBoundingBox().maxZ - 0.001);
+      int i = Mth.floor(this.boundingBox.minX + 0.001);
+      int j = Mth.floor(this.boundingBox.minY + 0.001);
+      int k = Mth.floor(this.boundingBox.minZ + 0.001);
+      int l = Mth.floor(this.boundingBox.maxX - 0.001);
+      int i1 = Mth.floor(this.boundingBox.maxY - 0.001);
+      int j1 = Mth.floor(this.boundingBox.maxZ - 0.001);
       if (this.level.checkChunksExist(i, j, k, l, i1, j1)) {
          for (int k1 = i; k1 <= l; k1++) {
             for (int l1 = j; l1 <= i1; l1++) {
@@ -566,7 +566,7 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
    protected float calculateDamage(Entity entityHit) {
       float velocity = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       float dmg = (float)(velocity * this.getDamage());
       if (this.getIsCritical()) {
@@ -591,10 +591,10 @@ public class EntityTrickArrow extends AbstractArrow implements IEntityAdditional
 
       int k = this.getKnockbackStrength();
       if (k > 0) {
-         float f3 = Mth.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z);
+         float f3 = Mth.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
          if (f3 > 0.0F) {
             double knockback = k * 0.6F / f3;
-            entityHit.push(this.getDeltaMovement().x * knockback, 0.1, this.getDeltaMovement().z * knockback);
+            entityHit.push(this.motionX * knockback, 0.1, this.motionZ * knockback);
          }
       }
 

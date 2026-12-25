@@ -72,9 +72,9 @@ public class EntityAIFollowOwner2 extends Goal {
          if (!this.petPathfinder.tryMoveToEntityLiving(this.theOwner, this.field_75336_f)
             && !this.theIronMan.getLeashed()
             && this.theIronMan.distanceToSqr(this.theOwner) >= 144.0) {
-            int i = Mth.floor(this.theOwner.getX()) - 2;
-            int j = Mth.floor(this.theOwner.getZ()) - 2;
-            int k = Mth.floor(this.theOwner.getBoundingBox().minY);
+            int i = Mth.floor(this.theOwner.posX) - 2;
+            int j = Mth.floor(this.theOwner.posZ) - 2;
+            int k = Mth.floor(this.theOwner.boundingBox.minY);
 
             for (int l = 0; l <= 4; l++) {
                for (int i1 = 0; i1 <= 4; i1++) {

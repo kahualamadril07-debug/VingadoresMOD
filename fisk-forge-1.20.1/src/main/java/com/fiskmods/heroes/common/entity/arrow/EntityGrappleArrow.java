@@ -55,16 +55,16 @@ public class EntityGrappleArrow extends EntityTrickArrow {
          if (this.inGround && (!(this instanceof EntityVineArrow) || !((EntityVineArrow)this).getIsSnake())) {
             Entity e = player;
             Vec3 v = Vec3.create(
-                  this.getX() - player.getX(), this.getY() - player.getY(), this.getZ() - player.getZ()
+                  this.posX - player.posX, this.posY - player.posY, this.posZ - player.posZ
                )
                .normalize();
             double d = 0.9;
             double d1 = 0.35;
             v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(player) / 4.0F, 1.0F) * d1);
-            e.motionX = e.getDeltaMovement().x * d + v.x;
-            e.motionY = e.getDeltaMovement().y * d + v.y;
-            e.motionZ = e.getDeltaMovement().z * d + v.z;
-            if (e.getDeltaMovement().y >= 0.0 || v.y >= 0.0) {
+            e.motionX = e.motionX * d + v.x;
+            e.motionY = e.motionY * d + v.y;
+            e.motionZ = e.motionZ * d + v.z;
+            if (e.motionY >= 0.0 || v.y >= 0.0) {
                e.fallDistance = 0.0F;
             }
          }
@@ -137,16 +137,16 @@ public class EntityGrappleArrow extends EntityTrickArrow {
                player.level.playSound(player, SHSounds.ENTITY_ARROW_GRAPPLE_DISCONNECT.toString(), 1.0F, 0.8F);
             }
 
-            if (this.xo == this.getX() && this.yo == this.getY() && this.zo == this.getZ()) {
+            if (this.xo == this.posX && this.yo == this.posY && this.zo == this.posZ) {
                player.fallDistance = 0.0F;
-               player.motionX = player.getDeltaMovement().x + (this.getX() - player.getX()) / 60.0;
-               player.motionY = player.getDeltaMovement().y + (this.getY() - player.getY()) / 60.0;
-               player.motionZ = player.getDeltaMovement().z + (this.getZ() - player.getZ()) / 60.0;
+               player.motionX = player.motionX + (this.posX - player.posX) / 60.0;
+               player.motionY = player.motionY + (this.posY - player.posY) / 60.0;
+               player.motionZ = player.motionZ + (this.posZ - player.posZ) / 60.0;
                if (player.getDistanceToEntity(living) > 10.0F) {
                   living.fallDistance = 0.0F;
-                  living.motionX = living.getDeltaMovement().x + (player.getX() - this.getX()) / 100.0;
-                  living.motionY = living.getDeltaMovement().y + (player.getY() - this.getY()) / 100.0;
-                  living.motionZ = living.getDeltaMovement().z + (player.getZ() - this.getZ()) / 100.0;
+                  living.motionX = living.motionX + (player.posX - this.posX) / 100.0;
+                  living.motionY = living.motionY + (player.posY - this.posY) / 100.0;
+                  living.motionZ = living.motionZ + (player.posZ - this.posZ) / 100.0;
                }
             }
 

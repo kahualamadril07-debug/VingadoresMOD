@@ -22,7 +22,7 @@ public class ModifierMetalSkin extends Modifier {
       if (phase == Phase.END) {
          float prevHeat = Vars.METAL_HEAT.get(entity);
          if (hero.hasEnabledModifier(entity, Modifier.METAL_SKIN)) {
-            AABB aabb = entity.getBoundingBox().contract(0.001, 0.001, 0.001);
+            AABB aabb = entity.boundingBox.contract(0.001, 0.001, 0.001);
             if (entity.isInWater()) {
                if (Vars.METAL_HEAT.get(entity) > 0.0F) {
                   if (entity.tickCount % 2 == 0) {
@@ -39,9 +39,9 @@ public class ModifierMetalSkin extends Modifier {
                      entity.level
                         .spawnParticle(
                            "largesmoke",
-                           entity.getX() + (entity.getRNG().nextDouble() - 0.5) * entity.width,
-                           entity.getBoundingBox().minY + entity.getRNG().nextDouble() * entity.height,
-                           entity.getZ() + (entity.getRNG().nextDouble() - 0.5) * entity.width,
+                           entity.posX + (entity.getRNG().nextDouble() - 0.5) * entity.width,
+                           entity.boundingBox.minY + entity.getRNG().nextDouble() * entity.height,
+                           entity.posZ + (entity.getRNG().nextDouble() - 0.5) * entity.width,
                            0.0,
                            0.0,
                            0.0

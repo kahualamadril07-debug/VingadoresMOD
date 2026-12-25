@@ -52,9 +52,9 @@ public class Mocap {
       Entity rope;
       float t;
       if (id > -1 && (t = SHClientUtils.getWebSwingTimer(entity)) > 0.0F && (rope = entity.level.getEntityByID(id)) instanceof EntityWebRope) {
-         double dx = FiskMath.lerp(rope.xo, rope.getX(), partialTicks) - anchorX;
-         double dy = FiskMath.lerp(rope.yo, rope.getY(), partialTicks) + rope.height / 2.0F - anchorY;
-         double dz = FiskMath.lerp(rope.zo, rope.getZ(), partialTicks) - anchorZ;
+         double dx = FiskMath.lerp(rope.xo, rope.posX, partialTicks) - anchorX;
+         double dy = FiskMath.lerp(rope.yo, rope.posY, partialTicks) + rope.height / 2.0F - anchorY;
+         double dz = FiskMath.lerp(rope.zo, rope.posZ, partialTicks) - anchorZ;
          ModelHelper.rotateWebSwing(entity, motion, m, dx, dy, dz, t, partialTicks);
       }
 

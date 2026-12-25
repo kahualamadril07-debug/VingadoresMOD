@@ -34,7 +34,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
       float width = attacker.width * 2.0F;
       Vec3 vec3 = Vectors.getOffsetCoords(attacker, 0.0, 0.0, -0.2F);
       AABB aabb = AABB.getBoundingBox(-width, 0.0, -width, width, attacker.height, width)
-         .offset(vec3.x, attacker.getBoundingBox().minY, vec3.z);
+         .offset(vec3.x, attacker.boundingBox.minY, vec3.z);
 
       for (LivingEntity entity : attacker.level.selectEntitiesWithinAABB(LivingEntity.class, aabb, IEntitySelector.selectAnything)) {
          if (entity != attacker) {
@@ -78,8 +78,8 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                   if (success) {
                      if (knockback > 0) {
                         double d = knockback * 0.25F;
-                        double x = attacker.getX() - entity.getX();
-                        double z = attacker.getZ() - entity.getZ();
+                        double x = attacker.posX - entity.posX;
+                        double z = attacker.posZ - entity.posZ;
 
                         while (Math.sqrt(x * x + z * z) > d) {
                            double d1 = 0.95;
@@ -94,8 +94,8 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                         }
 
                         entity.push(-x, 0.1, -z);
-                        attacker.getDeltaMovement().x *= 0.6;
-                        attacker.getDeltaMovement().z *= 0.6;
+                        attacker.motionX *= 0.6;
+                        attacker.motionZ *= 0.6;
                         attacker.setSprinting(false);
                      }
 

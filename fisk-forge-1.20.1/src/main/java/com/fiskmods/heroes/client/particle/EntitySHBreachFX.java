@@ -42,9 +42,9 @@ public class EntitySHBreachFX extends EntityFX {
    }
 
    public void onUpdate() {
-      this.xo = this.getX();
-      this.yo = this.getY();
-      this.zo = this.getZ();
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       float f = (float)this.particleAge / this.particleMaxAge;
       f = FiskMath.curveCrests(f * 2.0F);
       this.posX = this.origin.getX() + this.destX * f;

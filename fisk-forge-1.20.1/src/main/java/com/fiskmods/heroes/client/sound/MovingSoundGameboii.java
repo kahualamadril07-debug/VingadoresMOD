@@ -42,9 +42,9 @@ public class MovingSoundGameboii extends MovingSound implements ISoundInstance {
          && this.entity.getMainHandItem() != null
          && this.entity.getMainHandItem().getItem() == ModItems.gameboii
          && (this.entity != mc.player || mc.currentScreen instanceof GuiGameboii)) {
-         this.xPosF = (float)this.entity.getX();
-         this.yPosF = (float)this.entity.getY();
-         this.zPosF = (float)this.entity.getZ();
+         this.xPosF = (float)this.entity.posX;
+         this.yPosF = (float)this.entity.posY;
+         this.zPosF = (float)this.entity.posZ;
          this.volume = this.defVolume * this.category.getVolume();
          this.pitch = this.defPitch * TickrateHandler.clientTickrate / 20.0F;
       } else {

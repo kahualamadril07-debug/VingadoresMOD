@@ -34,9 +34,9 @@ public class SpectatorHandler {
          v = Vec3.create(-v.x, -v.y, -v.z);
       }
 
-      entity.posX = entity.getX() + v.x;
-      entity.posY = entity.getY() + v.y;
-      entity.posZ = entity.getZ() + v.z;
+      entity.posX = entity.posX + v.x;
+      entity.posY = entity.posY + v.y;
+      entity.posZ = entity.posZ + v.z;
       entity.xo = entity.xo + v.x;
       entity.yo = entity.yo + v.y;
       entity.zo = entity.zo + v.z;

@@ -51,9 +51,9 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
       if (this.hitEntity != null) {
          this.ignoreFrustumCheck = true;
          if (!this.hitEntity.isDead) {
-            this.posX = this.hitEntity.getX();
-            this.posY = this.hitEntity.getBoundingBox().minY + this.hitEntity.height / 2.0F;
-            this.posZ = this.hitEntity.getZ();
+            this.posX = this.hitEntity.posX;
+            this.posY = this.hitEntity.boundingBox.minY + this.hitEntity.height / 2.0F;
+            this.posZ = this.hitEntity.posZ;
             if (this.hitOffset != null && this.hitOffset.y < 0.5) {
                SHEntityData.getData(this.hitEntity).webSlowness++;
             }
@@ -69,7 +69,7 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
          super.updatePosition();
       } else {
          this.motionX = this.motionY = this.motionZ = 0.0;
-         this.setPos(this.getX(), this.getY(), this.getZ());
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
@@ -85,7 +85,7 @@ public class EntityStickyWeb extends AbstractEntityWeb implements MessageHookEnt
             ? ((LivingEntity)mop.entityHit).renderYawOffset
             : mop.entityHit.yRot;
          this.hitOffset = Vectors.yRot(
-            Vec3.create(mop.entityHit.getX(), mop.entityHit.getBoundingBox().minY, mop.entityHit.getZ())
+            Vec3.create(mop.entityHit.posX, mop.entityHit.boundingBox.minY, mop.entityHit.posZ)
                .subtract(mop.hitVec),
             Math.toRadians(this.yawOffset)
          );

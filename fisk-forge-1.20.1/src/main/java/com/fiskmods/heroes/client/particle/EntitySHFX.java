@@ -19,9 +19,9 @@ public class EntitySHFX extends EntityFX {
    }
 
    protected void refreshDimensions(float width, float height) {
-      double x = this.getX();
-      double y = this.getY();
-      double z = this.getZ();
+      double x = this.posX;
+      double y = this.posY;
+      double z = this.posZ;
       super.refreshDimensions(width, height);
       this.setPos(x, y, z);
    }

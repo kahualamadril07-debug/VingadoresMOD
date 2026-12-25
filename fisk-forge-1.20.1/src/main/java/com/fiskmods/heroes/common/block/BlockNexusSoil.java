@@ -28,9 +28,9 @@ public class BlockNexusSoil extends BlockSH {
 
    public void entityInside(Level world, int x, int y, int z, Entity entity) {
       double d = 0.75;
-      entity.motionX = entity.getDeltaMovement().x + (world.random.nextFloat() * 2.0F - 1.0F) * d;
-      entity.motionZ = entity.getDeltaMovement().z + (world.random.nextFloat() * 2.0F - 1.0F) * d;
-      entity.getDeltaMovement().y -= 100.0;
+      entity.motionX = entity.motionX + (world.random.nextFloat() * 2.0F - 1.0F) * d;
+      entity.motionZ = entity.motionZ + (world.random.nextFloat() * 2.0F - 1.0F) * d;
+      entity.motionY -= 100.0;
       entity.setInWeb();
       if (!world.isClientSide && world.isEmptyBlock(x, y + 1, z)) {
          world.setBlock(x, y + 1, z, Blocks.fire);

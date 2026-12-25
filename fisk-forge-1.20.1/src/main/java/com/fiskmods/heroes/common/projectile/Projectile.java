@@ -120,7 +120,7 @@ public abstract class Projectile {
       for (Entity entity : entities) {
          if (this.canCollideWith(entity)) {
             float border = entity.getCollisionBorderSize() + r;
-            AABB aabb = entity.getBoundingBox().expand(border, border, border);
+            AABB aabb = entity.boundingBox.expand(border, border, border);
             MovingObjectPosition mop = aabb.calculateIntercept(origin, target);
             if (mop != null) {
                double d = origin.distanceToSqr(mop.hitVec);
@@ -147,7 +147,7 @@ public abstract class Projectile {
       for (Entity entity : entities) {
          if (this.canCollideWith(entity)) {
             float border = entity.getCollisionBorderSize() + r;
-            AABB aabb = entity.getBoundingBox().expand(border, border, border);
+            AABB aabb = entity.boundingBox.expand(border, border, border);
             MovingObjectPosition mop = aabb.calculateIntercept(origin, target);
             if (mop == null) {
                if (aabb.isVecInside(origin)) {

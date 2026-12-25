@@ -148,9 +148,9 @@ public enum ClientEventHandlerFT {
                            float f = 0.25F;
 
                            for (int i = -1; i <= 1; i++) {
-                              double x = entity.getX() + entity.getDeltaMovement().x * f * i;
-                              double y = entity.getY() + entity.getDeltaMovement().y * f * i;
-                              double z = entity.getZ() + entity.getDeltaMovement().z * f * i;
+                              double x = entity.posX + entity.motionX * f * i;
+                              double y = entity.posY + entity.motionY * f * i;
+                              double z = entity.posZ + entity.motionZ * f * i;
                               EntityFX particle = SHParticlesClient.spawnParticleClient(
                                  SHParticleType.ENERGY_SMOKE, x, y, z, rgb.x, rgb.y, rgb.z, 128.0
                               );

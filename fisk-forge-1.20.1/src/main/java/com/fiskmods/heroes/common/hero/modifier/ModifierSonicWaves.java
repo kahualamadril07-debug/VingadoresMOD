@@ -36,7 +36,7 @@ public class ModifierSonicWaves extends Modifier {
             if (!(entity instanceof Player) || !((Player)entity).getAbilities.flying) {
                float f = Math.max(entity.xRot - 45.0F, 0.0F) / 45.0F;
                entity.fallDistance = Math.max(entity.fallDistance - 0.4F * f, 0.0F);
-               entity.getDeltaMovement().y += 0.05 * f;
+               entity.motionY += 0.05 * f;
             }
          }
 

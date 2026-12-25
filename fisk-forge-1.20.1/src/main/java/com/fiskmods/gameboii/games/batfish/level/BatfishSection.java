@@ -92,7 +92,7 @@ public class BatfishSection {
    public void onUpdate() {
       BatfishPlayer p = Batfish.INSTANCE.player;
       int h = Engine.getHeight();
-      int minY = ScreenIngame.getScreenPosY(h, p.getY(), this.y);
+      int minY = ScreenIngame.getScreenPosY(h, p.posY, this.y);
       if (minY >= 0 && this.generator) {
          new BatfishSection(this.random, this.y / 160 + 1, !this.prepareBoss).addTo((BatfishLevel)p.level());
          this.generator = false;

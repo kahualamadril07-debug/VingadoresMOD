@@ -59,12 +59,12 @@ public class GrenadeExplosion {
          for (Entity entity : list) {
             double dist = entity.distanceTo(x, y, z) / size;
             if (dist <= 1.0) {
-               double d5 = entity.getX() - x;
-               double d6 = entity.getY() + entity.getEyeHeight() - y;
-               double d7 = entity.getZ() - z;
+               double d5 = entity.posX - x;
+               double d6 = entity.posY + entity.getEyeHeight() - y;
+               double d7 = entity.posZ - z;
                double d9 = Mth.sqrt(d5 * d5 + d6 * d6 + d7 * d7);
                if (d9 != 0.0) {
-                  double density = world.getBlockDensity(vec3, entity.getBoundingBox());
+                  double density = world.getBlockDensity(vec3, entity.boundingBox);
                   double d11 = (1.0 - dist) * density;
                   d5 /= d9;
                   d6 /= d9;
@@ -76,9 +76,9 @@ public class GrenadeExplosion {
                   }
 
                   double d8 = EnchantmentProtection.func_92092_a(entity, d11);
-                  entity.getDeltaMovement().x += d5 * d8;
-                  entity.getDeltaMovement().y += d6 * d8;
-                  entity.getDeltaMovement().z += d7 * d8;
+                  entity.motionX += d5 * d8;
+                  entity.motionY += d6 * d8;
+                  entity.motionZ += d7 * d8;
                   if (entity instanceof Player) {
                      map.put(entity, Vec3.create(d5 * d11, d6 * d11, d7 * d11));
                   }
@@ -121,9 +121,9 @@ public class GrenadeExplosion {
 
       if (buf.isReadable()) {
          Player player = FiskHeroes.proxy.getPlayer();
-         player.motionX = player.getDeltaMovement().x + buf.readFloat();
-         player.motionZ = player.getDeltaMovement().z + buf.readFloat();
-         if ((player.motionY = player.getDeltaMovement().y + buf.readFloat()) >= -0.5) {
+         player.motionX = player.motionX + buf.readFloat();
+         player.motionZ = player.motionZ + buf.readFloat();
+         if ((player.motionY = player.motionY + buf.readFloat()) >= -0.5) {
             player.fallDistance = 0.0F;
          }
       }

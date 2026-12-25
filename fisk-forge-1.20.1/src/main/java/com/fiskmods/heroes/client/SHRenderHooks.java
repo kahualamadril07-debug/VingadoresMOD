@@ -142,7 +142,7 @@ public class SHRenderHooks {
          float progress = SHRenderHelper.interpolate(offhandRender.getEquippedProgressSH(), offhandRender.getPrevEquippedProgressSH());
          int brightness = mc.theWorld
             .getBrightness(
-               Mth.floor(player.getX()), Mth.floor(player.getY()), Mth.floor(player.getZ()), 0
+               Mth.floor(player.posX), Mth.floor(player.posY), Mth.floor(player.posZ), 0
             );
          GL11.glPushMatrix();
          GL11.glRotatef(SHRenderHelper.interpolate(player.xRot, player.xRotO), 1.0F, 0.0F, 0.0F);

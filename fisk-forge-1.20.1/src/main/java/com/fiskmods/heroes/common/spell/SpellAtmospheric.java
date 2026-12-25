@@ -52,7 +52,7 @@ public class SpellAtmospheric extends Spell {
       if (!caster.level.isClientSide && this.pushPower > 0.0F) {
          double range = 34.0;
          Vec3 look = caster.getViewVector(1.0F);
-         AABB bounds = caster.getBoundingBox()
+         AABB bounds = caster.boundingBox
             .addCoord(look.x * range, look.y * range, look.z * range)
             .expand(1.0, 1.0, 1.0);
          List<Entity> list = caster.level.getEntities(caster, bounds, IEntitySelector.selectAnything);
@@ -63,9 +63,9 @@ public class SpellAtmospheric extends Spell {
             if (this.canTarget(caster, entity)) {
                Vec3 vec3 = look.normalize();
                Vec3 vec31 = Vec3.create(
-                  entity.getX() - caster.getX(),
-                  entity.getBoundingBox().minY + entity.getEyeHeight() - (caster.getY() + caster.getEyeHeight()),
-                  entity.getZ() - caster.getZ()
+                  entity.posX - caster.posX,
+                  entity.boundingBox.minY + entity.getEyeHeight() - (caster.posY + caster.getEyeHeight()),
+                  entity.posZ - caster.posZ
                );
                double d0 = vec31.length();
                double d1 = vec3.dot(vec31.normalize());
@@ -78,9 +78,9 @@ public class SpellAtmospheric extends Spell {
                      }
 
                      d /= push;
-                     entity.motionX = entity.getDeltaMovement().x + look.x / d;
-                     entity.motionY = entity.getDeltaMovement().y + look.y / d;
-                     entity.motionZ = entity.getDeltaMovement().z + look.z / d;
+                     entity.motionX = entity.motionX + look.x / d;
+                     entity.motionY = entity.motionY + look.y / d;
+                     entity.motionZ = entity.motionZ + look.z / d;
                   }
                }
             }
@@ -102,9 +102,9 @@ public class SpellAtmospheric extends Spell {
          .addEffect(
             new EntitySHSpellWaveFX(
                caster.level,
-               caster.getX(),
-               caster.getY() + caster.getEyeHeight(),
-               caster.getZ(),
+               caster.posX,
+               caster.posY + caster.getEyeHeight(),
+               caster.posZ,
                caster.getLookAngle(),
                SHRenderHelper.hexToRGB(hex)
             )

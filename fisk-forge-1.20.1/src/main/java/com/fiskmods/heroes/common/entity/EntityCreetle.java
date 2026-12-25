@@ -61,7 +61,7 @@ public class EntityCreetle extends Monster {
    public void refreshDimensions(int size) {
       this.entityData.updateObject(13, (byte)size);
       this.refreshDimensions(0.7F * size, 0.3F * size);
-      this.setPos(this.getX(), this.getY(), this.getZ());
+      this.setPos(this.posX, this.posY, this.posZ);
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(16 + Math.max((size - 1) * 34, 0));
       this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2 * size);
       this.setHealth(this.getMaxHealth());
@@ -122,9 +122,9 @@ public class EntityCreetle extends Monster {
       } else if ((this.entityAge & 31) != 31 || (result = ForgeEventFactory.canEntityDespawn(this)) == Result.DEFAULT) {
          Player player = this.level.getNearestPlayer(this, -1.0);
          if (player != null) {
-            double dx = player.getX() - this.getX();
-            double dy = player.getY() - this.getY();
-            double dz = player.getZ() - this.getZ();
+            double dx = player.posX - this.posX;
+            double dy = player.posY - this.posY;
+            double dz = player.posZ - this.posZ;
             double distSq = dx * dx + dy * dy + dz * dz;
             double d = 128.0;
             if (distSq > d * d) {
@@ -135,8 +135,8 @@ public class EntityCreetle extends Monster {
             d = 32.0;
             if (this.entityAge > 600 && this.random.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
                this.level
-                  .levelEvent(2001, (int)this.getX(), (int)this.getY(), (int)this.getZ(), Block.getIdFromBlock(Blocks.gravel));
-               this.level.levelEvent(2006, (int)this.getX(), (int)this.getY() - 1, (int)this.getZ(), 10);
+                  .levelEvent(2001, (int)this.posX, (int)this.posY, (int)this.posZ, Block.getIdFromBlock(Blocks.gravel));
+               this.level.levelEvent(2006, (int)this.posX, (int)this.posY - 1, (int)this.posZ, 10);
                this.discard();
             } else if (distSq < d * d) {
                this.entityAge = 0;
@@ -208,8 +208,8 @@ public class EntityCreetle extends Monster {
          }
       } else if (this.attackTime <= 0
          && dist < (this.flying() ? 2.0F : 1.2F)
-         && entity.getBoundingBox().maxY > this.getBoundingBox().minY
-         && entity.getBoundingBox().minY < this.getBoundingBox().maxY) {
+         && entity.boundingBox.maxY > this.boundingBox.minY
+         && entity.boundingBox.minY < this.boundingBox.maxY) {
          this.attackTime = 10;
          this.attackEntityAsMob(entity);
       }
@@ -304,7 +304,7 @@ public class EntityCreetle extends Monster {
       this.prevFlightTimer = this.flightTimer;
       if (!this.level.isClientSide) {
          if (!this.dead && this.getMainHandItem() == null && this.getSize() == 1) {
-            for (ItemEntity entity : this.level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().expand(1.0, 0.0, 1.0))) {
+            for (ItemEntity entity : this.level.getEntitiesOfClass(ItemEntity.class, this.boundingBox.expand(1.0, 0.0, 1.0))) {
                if (!entity.isDead) {
                   ItemStack stack = entity.getEntityItem();
                   if (stack != null && stack.getItem() == ModItems.desertEagle) {
@@ -322,7 +322,7 @@ public class EntityCreetle extends Monster {
             this.setAngry(this.entityToAttack != null);
             if (this.entityToAttack != null) {
                float f = Math.max(24 * this.getSize(), 96);
-               AABB aabb = this.getBoundingBox().expand(f, f, f);
+               AABB aabb = this.boundingBox.expand(f, f, f);
 
                for (EntityCreetle e : this.level.getEntitiesOfClass(EntityCreetle.class, aabb)) {
                   if (e != this && !e.isAngry()) {
@@ -342,7 +342,7 @@ public class EntityCreetle extends Monster {
             if (this.fallDistance > 1.0F) {
                shouldFly = true;
             } else if (this.entityToAttack == null
-               || !(this.entityToAttack.getY() > this.getY() + 2.0)
+               || !(this.entityToAttack.posY > this.posY + 2.0)
                   && this.hasPath()
                   && this.canEntityBeSeen(this.entityToAttack)
                   && !this.hasGun()) {
@@ -359,20 +359,20 @@ public class EntityCreetle extends Monster {
                this.setFlying(false);
             } else if (this.entityToAttack != null) {
                double d = 4.0;
-               double d0 = this.entityToAttack.getX() - this.entityToAttack.getDeltaMovement().x * d - this.getX();
-               double d1 = this.entityToAttack.getBoundingBox().minY
-                  - this.entityToAttack.getDeltaMovement().y * d
+               double d0 = this.entityToAttack.posX - this.entityToAttack.motionX * d - this.posX;
+               double d1 = this.entityToAttack.boundingBox.minY
+                  - this.entityToAttack.motionY * d
                   + this.entityToAttack.height / 2.0F
-                  - this.getY()
+                  - this.posY
                   - this.getEyeHeight();
-               double d2 = this.entityToAttack.getZ() - this.entityToAttack.getDeltaMovement().z * d - this.getZ();
+               double d2 = this.entityToAttack.posZ - this.entityToAttack.motionZ * d - this.posZ;
                double d3 = Mth.sqrt(d0 * d0 + d2 * d2);
                float f = (float)(Math.atan2(d2, d0) * 180.0 / Math.PI) - 90.0F;
                float f1 = (float)(-(Math.atan2(d1, d3) * 180.0 / Math.PI));
                this.xRot = Mth.wrapDegrees(f1);
                this.renderYawOffset = this.yRot = Mth.wrapDegrees(f);
                if (this.isCollidedHorizontally) {
-                  this.getDeltaMovement().y += 0.1;
+                  this.motionY += 0.1;
                }
 
                this.moveEntityWithHeading(0.0F, 2.0F);
@@ -397,7 +397,7 @@ public class EntityCreetle extends Monster {
       if (this.level.isClientSide) {
          int size = this.getSize();
          this.refreshDimensions(0.7F * size, 0.3F * size);
-         this.setPos(this.getX(), this.getY(), this.getZ());
+         this.setPos(this.posX, this.posY, this.posZ);
       }
    }
 
@@ -407,23 +407,23 @@ public class EntityCreetle extends Monster {
          this.fallDistance = 0.0F;
          if (!this.level.isClientSide) {
             if (this.entityToAttack != null) {
-               double d = this.entityToAttack.getBoundingBox().minY + this.entityToAttack.height * 0.75 + this.random.nextDouble() - 0.5;
+               double d = this.entityToAttack.boundingBox.minY + this.entityToAttack.height * 0.75 + this.random.nextDouble() - 0.5;
                d += this.random.nextGaussian() * Math.min(this.getDistanceToEntity(this.entityToAttack), 10.0F);
-               double d1 = Math.min(Math.abs(this.getY() - d), 2.0) / 2.0 * 0.04;
-               if (this.getY() < d) {
-                  this.getDeltaMovement().y += d1;
+               double d1 = Math.min(Math.abs(this.posY - d), 2.0) / 2.0 * 0.04;
+               if (this.posY < d) {
+                  this.motionY += d1;
                } else {
-                  this.getDeltaMovement().y -= d1;
+                  this.motionY -= d1;
                }
             } else if (!this.onGround) {
-               this.getDeltaMovement().y -= 0.006;
+               this.motionY -= 0.006;
             }
          }
       }
    }
 
    public boolean getCanSpawnHere() {
-      return Mth.floor(this.getBoundingBox().minY) >= 63 && super.getCanSpawnHere();
+      return Mth.floor(this.boundingBox.minY) >= 63 && super.getCanSpawnHere();
    }
 
    public MobType getCreatureAttribute() {
@@ -448,24 +448,24 @@ public class EntityCreetle extends Monster {
       } else {
          if (this.isInWater()) {
             this.moveFlying(strafe, forward, 0.02F);
-            this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
-            this.getDeltaMovement().x *= 0.8;
-            this.getDeltaMovement().y *= 0.8;
-            this.getDeltaMovement().z *= 0.8;
+            this.move(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.8;
+            this.motionY *= 0.8;
+            this.motionZ *= 0.8;
          } else if (this.handleLavaMovement()) {
             this.moveFlying(strafe, forward, 0.02F);
-            this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
-            this.getDeltaMovement().x *= 0.5;
-            this.getDeltaMovement().y *= 0.5;
-            this.getDeltaMovement().z *= 0.5;
+            this.move(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.5;
+            this.motionY *= 0.5;
+            this.motionZ *= 0.5;
          } else {
             float f = 0.91F;
             if (this.onGround) {
                f = this.level
                      .getBlockState(
-                        Mth.floor(this.getX()),
-                        Mth.floor(this.getBoundingBox().minY) - 1,
-                        Mth.floor(this.getZ())
+                        Mth.floor(this.posX),
+                        Mth.floor(this.boundingBox.minY) - 1,
+                        Mth.floor(this.posZ)
                      )
                      .slipperiness
                   * 0.91F;
@@ -477,23 +477,23 @@ public class EntityCreetle extends Monster {
             if (this.onGround) {
                f = this.level
                      .getBlockState(
-                        Mth.floor(this.getX()),
-                        Mth.floor(this.getBoundingBox().minY) - 1,
-                        Mth.floor(this.getZ())
+                        Mth.floor(this.posX),
+                        Mth.floor(this.boundingBox.minY) - 1,
+                        Mth.floor(this.posZ)
                      )
                      .slipperiness
                   * 0.91F;
             }
 
-            this.move(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z);
-            this.getDeltaMovement().x *= f;
-            this.getDeltaMovement().y *= f;
-            this.getDeltaMovement().z *= f;
+            this.move(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= f;
+            this.motionY *= f;
+            this.motionZ *= f;
          }
 
          this.prevLimbSwingAmount = this.limbSwingAmount;
-         double dx = this.getX() - this.xo;
-         double dz = this.getZ() - this.zo;
+         double dx = this.posX - this.xo;
+         double dz = this.posZ - this.zo;
          float f = Mth.sqrt(dx * dx + dz * dz) * 4.0F;
          if (f > 1.0F) {
             f = 1.0F;

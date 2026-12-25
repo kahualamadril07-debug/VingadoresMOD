@@ -64,20 +64,20 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
             this.motionZ = Mth.cos(this.yRot / 180.0F * (float) Math.PI)
                * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
             this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
-            this.setThrowableHeading(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z, velocity * this.getVelocityFactor(), 0.0F);
+            this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, velocity * this.getVelocityFactor(), 0.0F);
          } else if (!shooter.level.isClientSide) {
             float f = (this.shootSide == 0 ? 1 : -1) * 0.17F;
             this.moveTo(
-               shooter.getX(),
-               shooter.getBoundingBox().minY + shooter.height * 0.8F,
-               shooter.getZ(),
+               shooter.posX,
+               shooter.boundingBox.minY + shooter.height * 0.8F,
+               shooter.posZ,
                this.shootYaw = shooter.yRot,
                this.shootPitch = shooter.xRot
             );
-            this.posX = this.getX() - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * f;
-            this.getY() -= 0.1;
-            this.posZ = this.getZ() - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * f;
-            this.setPos(this.getX(), this.getY(), this.getZ());
+            this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * f;
+            this.posY -= 0.1;
+            this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * f;
+            this.setPos(this.posX, this.posY, this.posZ);
             this.yOffset = 0.0F;
          }
       }
@@ -150,7 +150,7 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
    @Override
    protected float calculateDamage(Entity entityHit) {
       float velocity = Mth.sqrt(
-         this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().y * this.getDeltaMovement().y + this.getDeltaMovement().z * this.getDeltaMovement().z
+         this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ
       );
       return Math.min(velocity / this.getVelocityFactor() / 0.96F, 1.0F);
    }
@@ -188,9 +188,9 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
                   this.discard();
                }
             } else if (mop.entityHit.isAlive()) {
-               this.getDeltaMovement().x *= -0.1;
-               this.getDeltaMovement().y *= -0.1;
-               this.getDeltaMovement().z *= -0.1;
+               this.motionX *= -0.1;
+               this.motionY *= -0.1;
+               this.motionZ *= -0.1;
                this.yRot += 180.0F;
                this.yRotO += 180.0F;
                this.ticksInAir = 0;

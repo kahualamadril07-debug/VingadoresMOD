@@ -37,7 +37,7 @@ public class EntitySmokeBombArrow extends EntityTrickArrow {
    @Override
    public boolean onCaught(LivingEntity entity) {
       if (super.onCaught(entity)) {
-         this.trigger(this.getX(), this.getY(), this.getZ());
+         this.trigger(this.posX, this.posY, this.posZ);
          return true;
       } else {
          return false;

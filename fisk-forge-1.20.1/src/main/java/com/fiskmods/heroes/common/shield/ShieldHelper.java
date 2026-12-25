@@ -39,9 +39,9 @@ public class ShieldHelper {
             if (src != null && source.canBeBlocked()) {
                Coverage coverage = info.getCoverage();
                Vec3 d = Vec3.create(
-                  src.getX() - entity.getX(),
-                  src.getBoundingBox().minY + src.height / 2.0F - (entity.getY() + Vectors.getOffset(entity)),
-                  src.getZ() - entity.getZ()
+                  src.posX - entity.posX,
+                  src.boundingBox.minY + src.height / 2.0F - (entity.posY + Vectors.getOffset(entity)),
+                  src.posZ - entity.posZ
                );
                double diff = Math.sqrt(d.x * d.x + d.z * d.z);
                float yaw = (float)(Math.atan2(d.z, d.x) * 180.0 / Math.PI) - 90.0F;

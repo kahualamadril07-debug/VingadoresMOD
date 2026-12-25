@@ -18,7 +18,7 @@ public class TextureNexusBricks extends TextureAtlasSprite {
          Minecraft mc = Minecraft.getInstance();
          Player p = mc.player;
          if (p != null) {
-            int i = (int)(Math.abs(p.getX() + p.getY() + p.getZ()) * this.framesTextureData.size() / 4.0 % this.framesTextureData.size());
+            int i = (int)(Math.abs(p.posX + p.posY + p.posZ) * this.framesTextureData.size() / 4.0 % this.framesTextureData.size());
             if (i != this.frameCounter && i >= 0 && i < this.framesTextureData.size()) {
                this.frameCounter = i;
                TextureUtil.uploadTextureMipmap(

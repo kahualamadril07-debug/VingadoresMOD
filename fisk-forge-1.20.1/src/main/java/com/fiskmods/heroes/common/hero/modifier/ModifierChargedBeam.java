@@ -80,9 +80,9 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
          if (!entity.level.isClientSide) {
             float scale = Vars.SCALE.get(entity);
             float f = 0.2F * progress * Mth.sqrt(scale);
-            target.motionX = target.getDeltaMovement().x + look.x * f;
-            target.motionY = target.getDeltaMovement().y + (look.y * f + 0.01 * scale);
-            target.motionZ = target.getDeltaMovement().z + look.z * f;
+            target.motionX = target.motionX + look.x * f;
+            target.motionY = target.motionY + (look.y * f + 0.01 * scale);
+            target.motionZ = target.motionZ + look.z * f;
          }
       }
 

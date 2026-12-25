@@ -59,7 +59,7 @@ public class ModifierTeleportation extends Modifier {
 
                         if (spawn != null) {
                            playerMP.mcServer.getConfigurationManager().transferPlayerToDimension(playerMP, 0, new TeleporterMoon(world));
-                           playerMP.playerNetServerHandler.setPlayerLocation(spawn.getX() + 0.5, spawn.getY() + 0.5, spawn.getZ() + 0.5, 0.0F, 0.0F);
+                           playerMP.playerNetServerHandler.setPlayerLocation(spawn.posX + 0.5, spawn.posY + 0.5, spawn.posZ + 0.5, 0.0F, 0.0F);
                         }
                      } else {
                         playerMP.mcServer
@@ -70,9 +70,9 @@ public class ModifierTeleportation extends Modifier {
                         playerMP.triggerAchievement(SHAchievements.MOON);
                      }
                   } else {
-                     Block block = entity.level.getBlockState(coords.getX(), coords.getY() - 1, coords.getZ());
-                     AABB aabb = block.getCollisionShape(entity.level, coords.getX(), coords.getY() - 1, coords.getZ());
-                     entity.teleportTo(coords.getX() + 0.5, aabb == null ? coords.getY() - 1 : aabb.maxY, coords.getZ() + 0.5);
+                     Block block = entity.level.getBlockState(coords.posX, coords.posY - 1, coords.posZ);
+                     AABB aabb = block.getCollisionShape(entity.level, coords.posX, coords.posY - 1, coords.posZ);
+                     entity.teleportTo(coords.posX + 0.5, aabb == null ? coords.posY - 1 : aabb.maxY, coords.posZ + 0.5);
                      entity.fallDistance = 0.0F;
                   }
                }

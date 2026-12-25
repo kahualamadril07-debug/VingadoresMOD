@@ -62,16 +62,16 @@ public class ModifierTentacles extends Modifier {
 
          if (lift && climbing) {
             if (entity.isInWater()) {
-               entity.getDeltaMovement().y += 0.02;
+               entity.motionY += 0.02;
             } else {
-               entity.getDeltaMovement().y += 0.078;
+               entity.motionY += 0.078;
             }
 
-            entity.motionY = entity.getDeltaMovement().y - WorldHelper.getExtraGravity(entity);
+            entity.motionY = entity.motionY - WorldHelper.getExtraGravity(entity);
             double d = 0.9;
-            entity.getDeltaMovement().x *= d;
-            entity.getDeltaMovement().y *= d;
-            entity.getDeltaMovement().z *= d;
+            entity.motionX *= d;
+            entity.motionY *= d;
+            entity.motionZ *= d;
             entity.fallDistance = 0.0F;
          }
 
@@ -105,11 +105,11 @@ public class ModifierTentacles extends Modifier {
                this.prevJumping = FiskHeroes.proxy.getMovementInput().jump();
                if (lift && climbing) {
                   if (this.prevJumping) {
-                     player.getDeltaMovement().y += f;
+                     player.motionY += f;
                   }
 
                   if (FiskHeroes.proxy.getMovementInput().sneak()) {
-                     player.getDeltaMovement().y -= f;
+                     player.motionY -= f;
                   }
 
                   if (player.isSprinting()) {
@@ -127,9 +127,9 @@ public class ModifierTentacles extends Modifier {
             float range = entry.get(PowerProperty.RANGE);
             double d = (grabbed instanceof ItemEntity ? 1.0F : FiskMath.lerp(2.0F, range, Vars.GRAB_DISTANCE.get(entity))) * scale;
             Vec3 v = Vectors.getOffsetCoords(entity, 0.0, 0.0, d).subtract(Vectors.centerOf(grabbed));
-            grabbed.motionX = grabbed.getDeltaMovement().x * 0.2 - v.x * 0.2;
-            grabbed.motionY = grabbed.getDeltaMovement().y * 0.2 - v.y * 0.2;
-            grabbed.motionZ = grabbed.getDeltaMovement().z * 0.2 - v.z * 0.2;
+            grabbed.motionX = grabbed.motionX * 0.2 - v.x * 0.2;
+            grabbed.motionY = grabbed.motionY * 0.2 - v.y * 0.2;
+            grabbed.motionZ = grabbed.motionZ * 0.2 - v.z * 0.2;
             grabbed.fallDistance = 0.0F;
          } else if (Vars.GRAB_ID.get(entity) > -1) {
             forEach(entity, list, t -> t.hook(null));

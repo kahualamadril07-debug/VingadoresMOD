@@ -61,7 +61,7 @@ public class ModifierSizeManipulation extends Modifier {
                      double h = player.height / scale * d;
                      w = (w - player.width) / 2.0;
                      double dh = h - player.height;
-                     AABB aabb = player.getBoundingBox().expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
+                     AABB aabb = player.boundingBox.expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
                      if (WorldHelper.getCollisions(player, aabb).isEmpty()
                         || WorldHelper.getCollisions(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
                         flag = true;
@@ -125,7 +125,7 @@ public class ModifierSizeManipulation extends Modifier {
                double h = player.height / scale * max;
                w = (w - player.width) / 2.0;
                double dh = h - player.height;
-               AABB aabb = player.getBoundingBox().expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
+               AABB aabb = player.boundingBox.expand(w, 0.0, w).addCoord(0.0, dh, 0.0);
                if (!WorldHelper.getCollisions(player, aabb).isEmpty()
                   && !WorldHelper.getCollisions(player, aabb.offset(0.0, -dh / 2.0, 0.0)).isEmpty()) {
                   return;

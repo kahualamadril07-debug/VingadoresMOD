@@ -62,12 +62,12 @@ public class RenderBlastEffect extends Render {
          float time = entity.tickCount + partialTicks;
          float alpha = (float)Math.sin(Math.PI * time / this.maxTicks);
          float scale = isFirstPerson ? 1.0F : Vars.SCALE.interpolate(caster);
-         double srcX = SHRenderHelper.interpolate(anchor.getX(), anchor.lastTickPosX);
-         double srcY = SHRenderHelper.interpolate(anchor.getY(), anchor.lastTickPosY);
-         double srcZ = SHRenderHelper.interpolate(anchor.getZ(), anchor.lastTickPosZ);
-         double dstX = SHRenderHelper.interpolate(entity.getX(), entity.lastTickPosX);
-         double dstY = SHRenderHelper.interpolate(entity.getY(), entity.lastTickPosY);
-         double dstZ = SHRenderHelper.interpolate(entity.getZ(), entity.lastTickPosZ);
+         double srcX = SHRenderHelper.interpolate(anchor.posX, anchor.lastTickPosX);
+         double srcY = SHRenderHelper.interpolate(anchor.posY, anchor.lastTickPosY);
+         double srcZ = SHRenderHelper.interpolate(anchor.posZ, anchor.lastTickPosZ);
+         double dstX = SHRenderHelper.interpolate(entity.posX, entity.lastTickPosX);
+         double dstY = SHRenderHelper.interpolate(entity.posY, entity.lastTickPosY);
+         double dstZ = SHRenderHelper.interpolate(entity.posZ, entity.lastTickPosZ);
          float yawOffset;
          ModelBiped biped;
          Matrix m;

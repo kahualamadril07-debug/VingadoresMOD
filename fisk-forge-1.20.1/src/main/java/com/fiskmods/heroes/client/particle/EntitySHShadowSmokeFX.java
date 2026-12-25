@@ -14,8 +14,8 @@ public class EntitySHShadowSmokeFX extends EntitySHCloudSmokeFX {
    public EntitySHShadowSmokeFX(Level world, double x, double y, double z, double motionX, double motionY, double motionZ) {
       super(world, COLOR, x, y, z, motionX, motionY, motionZ);
       this.particleScale = (float)(this.particleScale * 0.25);
-      this.getDeltaMovement().x *= 0.25;
-      this.getDeltaMovement().y *= 0.25;
-      this.getDeltaMovement().z *= 0.25;
+      this.motionX *= 0.25;
+      this.motionY *= 0.25;
+      this.motionZ *= 0.25;
    }
 }

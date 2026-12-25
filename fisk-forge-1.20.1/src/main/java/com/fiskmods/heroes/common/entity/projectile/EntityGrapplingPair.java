@@ -41,15 +41,15 @@ public class EntityGrapplingPair extends AbstractEntityGrapplingHook {
 
    public void update(Entity e) {
       if (this.hookedEntity == e && this.inGround) {
-         Vec3 v = Vec3.create(this.getX() - e.getX(), this.getY() - e.getY(), this.getZ() - e.getZ())
+         Vec3 v = Vec3.create(this.posX - e.posX, this.posY - e.posY, this.posZ - e.posZ)
             .normalize();
          double d = 0.9;
          double d1 = 0.35;
          v = Vectors.multiply(v, Math.min(this.getDistanceToEntity(e) / 4.0F, 1.0F) * d1);
-         e.motionX = e.getDeltaMovement().x * d + v.x;
-         e.motionY = e.getDeltaMovement().y * d + v.y;
-         e.motionZ = e.getDeltaMovement().z * d + v.z;
-         if (e.getDeltaMovement().y >= 0.0 || v.y >= 0.0) {
+         e.motionX = e.motionX * d + v.x;
+         e.motionY = e.motionY * d + v.y;
+         e.motionZ = e.motionZ * d + v.z;
+         if (e.motionY >= 0.0 || v.y >= 0.0) {
             e.fallDistance = 0.0F;
          }
       }

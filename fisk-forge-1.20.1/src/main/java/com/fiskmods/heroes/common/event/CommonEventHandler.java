@@ -307,9 +307,9 @@ public enum CommonEventHandler {
          double y = event.y + 0.5;
          double z = event.z + 0.5;
          if (player instanceof ServerPlayer && ((ServerPlayer)player).playerNetServerHandler != null && !(player instanceof FakePlayer)) {
-            double dx = x - player.getX();
-            double dy = y - player.getBoundingBox().minY;
-            double dz = z - player.getZ();
+            double dx = x - player.posX;
+            double dy = y - player.boundingBox.minY;
+            double dz = z - player.posZ;
             double d = -Mth.sqrt(dx * dx + dy * dy + dz * dz);
             d *= player.distanceTo(x, y, z) / 2.0;
             SHNetworkManager.wrapper.sendTo(new MessageApplyMotion(dx / d, dy / d, dz / d), (ServerPlayer)player);
@@ -528,7 +528,7 @@ public enum CommonEventHandler {
                }
             } else {
                float r = 32.0F;
-               AABB aabb = event.entity.getBoundingBox().expand(r, r, r);
+               AABB aabb = event.entity.boundingBox.expand(r, r, r);
 
                for (Entity entity : event.entity.level.getEntities(event.entity, aabb)) {
                   if (Vars.GRAB_ID.get(entity) == event.entity.getId()) {

@@ -47,7 +47,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
          * Mth.cos(this.xRot / 180.0F * (float) Math.PI)
          * f;
       this.motionY = -Mth.sin((this.xRot + this.func_70183_g()) / 180.0F * (float) Math.PI) * f;
-      this.setThrowableHeading(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z, this.func_70182_d(), 1.0F);
+      this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.func_70182_d(), 1.0F);
    }
 
    public EntitySonicWave(Level world, LivingEntity entity, DamageProfile profile, float knockback) {
@@ -88,7 +88,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
       super.onUpdate();
       float radius = this.getRadius(0.0F);
       if (this.tickCount < this.getMaxTicksExisted() - 4) {
-         AABB aabb = this.getBoundingBox().expand(radius, radius, radius);
+         AABB aabb = this.boundingBox.expand(radius, radius, radius);
          List<Entity> list = this.level.getEntities(this.getThrower(), aabb);
          if (!this.level.isClientSide) {
             int minX = Mth.floor(aabb.minX);
@@ -121,7 +121,7 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
                   EntityThrownShield shield = (EntityThrownShield)entity;
                   if (!this.level.isClientSide) {
                      ItemEntity entityitem = new ItemEntity(this.level);
-                     entityitem.moveTo(shield.getX(), shield.getY(), shield.getZ(), 0.0F, 0.0F);
+                     entityitem.moveTo(shield.posX, shield.posY, shield.posZ, 0.0F, 0.0F);
                      entityitem.setEntityItemStack(shield.getShieldItem());
                      this.level.addFreshEntity(entityitem);
                   }
@@ -151,9 +151,9 @@ public class EntitySonicWave extends ThrowableProjectile implements INonSolid {
                      if (flag) {
                         float mass = entity.width * entity.width * entity.height;
                         float f = this.knockback / Mth.sqrt(mass) * (1.0F - (float)this.tickCount / this.getMaxTicksExisted());
-                        entity.motionX = entity.getDeltaMovement().x + (this.getX() - this.xo) * f;
-                        entity.motionY = entity.getDeltaMovement().y + (this.getY() - this.yo) * f;
-                        entity.motionZ = entity.getDeltaMovement().z + (this.getZ() - this.zo) * f;
+                        entity.motionX = entity.motionX + (this.posX - this.xo) * f;
+                        entity.motionY = entity.motionY + (this.posY - this.yo) * f;
+                        entity.motionZ = entity.motionZ + (this.posZ - this.zo) * f;
                      }
                   }
                }

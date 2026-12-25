@@ -84,17 +84,17 @@ public class HeroEffectCape extends HeroEffectJson {
             float scale = Vars.SCALE.interpolate(entity);
             double d3 = (
                   SHRenderHelper.interpolate(player.field_71094_bP, player.field_71091_bM)
-                     - SHRenderHelper.interpolate(player.getX(), player.xo)
+                     - SHRenderHelper.interpolate(player.posX, player.xo)
                )
                / scale;
             double d4 = (
                   SHRenderHelper.interpolate(player.field_71095_bQ, player.field_71096_bN)
-                     - SHRenderHelper.interpolate(player.getY(), player.yo)
+                     - SHRenderHelper.interpolate(player.posY, player.yo)
                )
                / scale;
             double d0 = (
                   SHRenderHelper.interpolate(player.field_71085_bR, player.field_71097_bO)
-                     - SHRenderHelper.interpolate(player.getZ(), player.zo)
+                     - SHRenderHelper.interpolate(player.posZ, player.zo)
                )
                / scale;
             float bodyYaw = SHRenderHelper.interpolate(player.renderYawOffset, player.prevRenderYawOffset);

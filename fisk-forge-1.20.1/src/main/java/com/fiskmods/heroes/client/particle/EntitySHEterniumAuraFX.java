@@ -30,9 +30,9 @@ public class EntitySHEterniumAuraFX extends EntityFX {
    }
 
    public void onUpdate() {
-      this.xo = this.getX();
-      this.yo = this.getY();
-      this.zo = this.getZ();
+      this.xo = this.posX;
+      this.yo = this.posY;
+      this.zo = this.posZ;
       float f = (this.particleMaxAge - this.particleAge) / 8.0F * this.direction;
       float f1 = 0.75F;
       this.posX = this.originX + Mth.cos(f) * f1;

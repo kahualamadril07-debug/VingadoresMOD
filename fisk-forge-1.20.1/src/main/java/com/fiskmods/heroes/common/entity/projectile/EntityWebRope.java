@@ -113,24 +113,24 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             * Mth.cos(this.xRot / 180.0F * (float) Math.PI);
          this.motionY = -Mth.sin(this.xRot / 180.0F * (float) Math.PI);
          this.setThrowableHeading(
-            this.getDeltaMovement().x,
-            this.getDeltaMovement().y,
-            this.getDeltaMovement().z,
+            this.motionX,
+            this.motionY,
+            this.motionZ,
             velocity * this.getVelocityFactor(),
             this.getStrayFactor() * (this.horizontal ? 0.5F : 1.0F)
          );
       } else if (!shooter.level.isClientSide) {
          this.moveTo(
-            shooter.getX(),
-            shooter.getY() + shooter.getEyeHeight(),
-            shooter.getZ(),
+            shooter.posX,
+            shooter.posY + shooter.getEyeHeight(),
+            shooter.posZ,
             this.shootYaw = shooter.yRot,
             this.shootPitch = shooter.xRot
          );
-         this.posX = this.getX() - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-         this.getY() -= 0.1;
-         this.posZ = this.getZ() - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
-         this.setPos(this.getX(), this.getY(), this.getZ());
+         this.posX = this.posX - Mth.cos(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+         this.posY -= 0.1;
+         this.posZ = this.posZ - Mth.sin(this.yRot / 180.0F * (float) Math.PI) * 0.16F;
+         this.setPos(this.posX, this.posY, this.posZ);
          this.yOffset = 0.0F;
       }
    }
@@ -169,21 +169,21 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
       Entity shooter = this.getShooter();
       if (shooter != null) {
          if (this.tickCount > 10 && shooter instanceof LivingEntity && ((LivingEntity)shooter).swingProgress > 0.0F) {
-            double d0 = shooter.getX() - this.getX();
-            double d1 = shooter.getY() - this.getY();
-            double d2 = shooter.getZ() - this.getZ();
+            double d0 = shooter.posX - this.posX;
+            double d1 = shooter.posY - this.posY;
+            double d2 = shooter.posZ - this.posZ;
             double d3 = Mth.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
-            this.hookedEntity.getDeltaMovement().x += d0 / d3 * 2.0;
-            this.hookedEntity.getDeltaMovement().y += d1 / d3 * 1.5;
-            this.hookedEntity.getDeltaMovement().z += d2 / d3 * 2.0;
+            this.hookedEntity.motionX += d0 / d3 * 2.0;
+            this.hookedEntity.motionY += d1 / d3 * 1.5;
+            this.hookedEntity.motionZ += d2 / d3 * 2.0;
             this.setDisconnected(true);
          } else {
-            double posX = shooter.getX();
-            double posY = shooter.getBoundingBox().minY + shooter.height / 2.0F;
-            double posZ = shooter.getZ();
-            double x = e.getX();
-            double y = e.getY() + e.height / 2.0F;
-            double z = e.getZ();
+            double posX = shooter.posX;
+            double posY = shooter.boundingBox.minY + shooter.height / 2.0F;
+            double posZ = shooter.posZ;
+            double x = e.posX;
+            double y = e.posY + e.height / 2.0F;
+            double z = e.posZ;
             if (this.getLength() < 0.0F) {
                this.setLength((float)this.distanceTo(posX, posY, posZ));
             }
@@ -193,9 +193,9 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             Vec3 v = this.restrictMotion(posX, posY, posZ, x, y, z, stiffness);
             if (v != null) {
                e.move(v.x, v.y, v.z);
-               e.motionX = e.getDeltaMovement().x + v.x;
-               e.motionY = e.getDeltaMovement().y + v.y;
-               e.motionZ = e.getDeltaMovement().z + v.z;
+               e.motionX = e.motionX + v.x;
+               e.motionY = e.motionY + v.y;
+               e.motionZ = e.motionZ + v.z;
                e.fallDistance = 0.0F;
             }
          }
@@ -222,17 +222,17 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                   double d = 1.0;
                   double d1 = 0.5;
                   v = Vectors.multiply(v, d1);
-                  player.motionX = player.getDeltaMovement().x * d + v.x;
-                  player.motionY = player.getDeltaMovement().y * d + v.y;
-                  player.motionZ = player.getDeltaMovement().z * d + v.z;
+                  player.motionX = player.motionX * d + v.x;
+                  player.motionY = player.motionY * d + v.y;
+                  player.motionZ = player.motionZ * d + v.z;
                   player.fallDistance = 0.0F;
                   if (!this.level.isClientSide) {
                      double w = 0.0;
-                     List<Entity> list = this.level.getEntities(player, player.getBoundingBox().expand(w, w, w));
+                     List<Entity> list = this.level.getEntities(player, player.boundingBox.expand(w, w, w));
                      Entity target = null;
 
                      for (Entity t : list) {
-                        if (t.canBeCollidedWith() && t.getBoundingBox() != null && t.getBoundingBox().intersectsWith(player.getBoundingBox())) {
+                        if (t.canBeCollidedWith() && t.boundingBox != null && t.boundingBox.intersectsWith(player.boundingBox)) {
                            target = t;
                            break;
                         }
@@ -240,7 +240,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
                      if (target == null) {
                         MovingObjectPosition mop = Raytrace.rayTrace(
-                           player, src, Vec3.create(this.getDeltaMovement().x, this.getDeltaMovement().y, this.getDeltaMovement().z), 0.3F, 0
+                           player, src, Vec3.create(this.motionX, this.motionY, this.motionZ), 0.3F, 0
                         );
                         if (mop != null && mop.entityHit != null && mop.entityHit instanceof Player) {
                            Player p = (Player)mop.entityHit;
@@ -256,9 +256,9 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
                      if (target != null) {
                         double vel = Math.sqrt(
-                           player.getDeltaMovement().x * player.getDeltaMovement().x
-                              + player.getDeltaMovement().y * player.getDeltaMovement().y
-                              + player.getDeltaMovement().z * player.getDeltaMovement().z
+                           player.motionX * player.motionX
+                              + player.motionY * player.motionY
+                              + player.motionZ * player.motionZ
                         );
                         float damage = (float)vel * 3.0F - 1.0F;
                         if (damage > 0.0F) {
@@ -269,13 +269,13 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
                            double knockback = 0.75;
                            if (target != player && target.hurt(ModDamageSources.COLLISION.apply(player), damage)) {
-                              target.motionX = target.getDeltaMovement().x + player.getDeltaMovement().x * knockback;
-                              target.motionY = target.getDeltaMovement().y + (player.getDeltaMovement().y * knockback + 0.1);
-                              target.motionZ = target.getDeltaMovement().z + player.getDeltaMovement().z * knockback;
+                              target.motionX = target.motionX + player.motionX * knockback;
+                              target.motionY = target.motionY + (player.motionY * knockback + 0.1);
+                              target.motionZ = target.motionZ + player.motionZ * knockback;
                               target.isAirBorne = true;
-                              player.motionX = player.getDeltaMovement().x - player.getDeltaMovement().x * knockback / 2.0;
-                              player.motionY = player.getDeltaMovement().y - player.getDeltaMovement().y * knockback / 2.0;
-                              player.motionZ = player.getDeltaMovement().z - player.getDeltaMovement().z * knockback / 2.0;
+                              player.motionX = player.motionX - player.motionX * knockback / 2.0;
+                              player.motionY = player.motionY - player.motionY * knockback / 2.0;
+                              player.motionZ = player.motionZ - player.motionZ * knockback / 2.0;
                               player.hurtResistantTime = player.maxHurtResistantTime;
                               player.fallDistance = 0.0F;
                               player.isAirBorne = true;
@@ -292,7 +292,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                   }
                } else if (this.inGround && ++this.pullTicks <= 5) {
                   Entity e = player;
-                  Vec3 v = Vec3.create(this.getX() - e.getX(), this.getY() - e.getY(), this.getZ() - e.getZ())
+                  Vec3 v = Vec3.create(this.posX - e.posX, this.posY - e.posY, this.posZ - e.posZ)
                      .normalize();
                   double d = 1.0;
                   double d1 = 0.4;
@@ -302,22 +302,22 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                   }
 
                   v = Vectors.multiply(v, d1);
-                  e.motionX = e.getDeltaMovement().x * d + v.x;
-                  e.motionY = e.getDeltaMovement().y * d + v.y + 0.15;
-                  e.motionZ = e.getDeltaMovement().z * d + v.z;
+                  e.motionX = e.motionX * d + v.x;
+                  e.motionY = e.motionY * d + v.y + 0.15;
+                  e.motionZ = e.motionZ * d + v.z;
                   e.fallDistance = 0.0F;
                }
             } else if (player.swingProgress > 0.0F && this.tickCount > 10) {
                if (this.inGround) {
                   Vec3 v = Vec3.create(
-                     player.getDeltaMovement().x,
-                     player.getDeltaMovement().y + Mth.clamp((this.getY() - player.getY()) * 0.1, -1.0, 1.0),
-                     player.getDeltaMovement().z
+                     player.motionX,
+                     player.motionY + Mth.clamp((this.posY - player.posY) * 0.1, -1.0, 1.0),
+                     player.motionZ
                   );
                   double d = 0.9;
-                  player.motionX = player.getDeltaMovement().x * d + v.x;
-                  player.motionY = player.getDeltaMovement().y * d + v.y;
-                  player.motionZ = player.getDeltaMovement().z * d + v.z;
+                  player.motionX = player.motionX * d + v.x;
+                  player.motionY = player.motionY * d + v.y;
+                  player.motionZ = player.motionZ * d + v.z;
                   if (!player.onGround && this.prevShooterPos.distanceToSqr(Vectors.centerOf(player)) > 2.0) {
                      Animation anim = Animation.SWING_TRICK;
                      if (this.animation != Animation.SWING_DEFAULT && this.random.nextDouble() > 0.3) {
@@ -325,16 +325,16 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                      }
 
                      float f = Mth.sqrt(
-                        this.prevShooterPos.distanceToSqr(player.getX(), this.prevShooterPos.y, player.getZ())
+                        this.prevShooterPos.distanceToSqr(player.posX, this.prevShooterPos.y, player.posZ)
                      );
                      Vars.PLAYER_ANIMATION.get(player).add(anim, (int)(30.0F - Math.min(f + 0.5F, 3.0F) * 4.0F), new AnimationEntry(Animation.SWING_DIVE, 5));
                      SHHelper.dispatchSound(player, SoundTrigger.RELEASE, Modifier.WEB_SWINGING);
                   }
 
                   if (!this.level.isClientSide) {
-                     int x = Mth.floor(this.getX());
-                     int y = Mth.floor(this.getY());
-                     int z = Mth.floor(this.getZ());
+                     int x = Mth.floor(this.posX);
+                     int y = Mth.floor(this.posY);
+                     int z = Mth.floor(this.posZ);
                      Block block = this.level.getBlockState(x, y, z);
                      if (block == Blocks.lever) {
                         block.setBlockBoundsBasedOnState(this.level, x, y, z);
@@ -346,7 +346,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                            y + block.getBlockBoundsMaxY(),
                            z + block.getBlockBoundsMaxZ()
                         );
-                        if (aabb.intersectsWith(this.getBoundingBox())) {
+                        if (aabb.intersectsWith(this.boundingBox)) {
                            block.use(this.level, x, y, z, player, 0, 0.0F, 0.0F, 0.0F);
                         }
                      }
@@ -365,12 +365,12 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
                this.applyMotion(
                   player,
-                  this.getX(),
-                  this.getY(),
-                  this.getZ(),
-                  player.getX(),
-                  player.getBoundingBox().maxY,
-                  player.getZ(),
+                  this.posX,
+                  this.posY,
+                  this.posZ,
+                  player.posX,
+                  player.boundingBox.maxY,
+                  player.posZ,
                   player.xxa,
                   player.zza,
                   this.motionProxy
@@ -392,7 +392,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             this.endY = this.endY + v.y;
             this.endZ = this.endZ + v.z;
          } else {
-            float vel = Mth.sqrt(e.getDeltaMovement().x * e.getDeltaMovement().x + e.getDeltaMovement().y * e.getDeltaMovement().y + e.getDeltaMovement().z * e.getDeltaMovement().z);
+            float vel = Mth.sqrt(e.motionX * e.motionX + e.motionY * e.motionY + e.motionZ * e.motionZ);
             e.moveFlying(strafe, forward, Math.min(vel, 2.0F * speed) / 12.0F * speed);
             e.move(v.x, v.y, v.z);
             proxy.add(v);
@@ -501,14 +501,14 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             Vec3 v = Vectors.centerOf(this.hookedEntity);
             this.refreshDimensions(0.4F, 0.4F);
             if (this.hookedEntity != null && this.getShooter() != null) {
-               double dx = this.getShooter().getX() - this.hookedEntity.getX();
-               double dz = this.getShooter().getZ() - this.hookedEntity.getZ();
+               double dx = this.getShooter().posX - this.hookedEntity.posX;
+               double dz = this.getShooter().posZ - this.hookedEntity.posZ;
                v = Vec3.create(0.0, 0.0, -(this.hookedEntity.width + this.width) / 4.0F);
                v.yRot(-((float)(Math.atan2(dz, dx) + (Math.PI / 2))));
                v = v.addVector(
-                  this.hookedEntity.getX(),
-                  this.hookedEntity.getBoundingBox().minY + (this.hookedEntity.height - this.height) / 2.0F,
-                  this.hookedEntity.getZ()
+                  this.hookedEntity.posX,
+                  this.hookedEntity.boundingBox.minY + (this.hookedEntity.height - this.height) / 2.0F,
+                  this.hookedEntity.posZ
                );
             }
 
@@ -527,7 +527,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
       if (this.getLength() < 0.0F && (this.isPullWeb || this.hookedEntity == null) && (this.inGround || this.hookedEntity != null)) {
          float length = (float)this.distanceTo(
-            this.getShooter().getX(), this.getShooter().getBoundingBox().minY + this.getShooter().height, this.getShooter().getZ()
+            this.getShooter().posX, this.getShooter().boundingBox.minY + this.getShooter().height, this.getShooter().posZ
          );
          this.setLength(length);
       }
@@ -561,13 +561,13 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             if (this.isPullWeb) {
             }
 
-            this.endX = this.getShooter().getX();
-            this.endY = this.getShooter().getY();
-            this.endZ = this.getShooter().getZ();
+            this.endX = this.getShooter().posX;
+            this.endY = this.getShooter().posY;
+            this.endZ = this.getShooter().posZ;
             if (!this.isPullWeb || !this.inGround && this.hookedEntity == null) {
-               this.endMotX = this.getShooter().getDeltaMovement().x;
-               this.endMotY = this.getShooter().getDeltaMovement().y;
-               this.endMotZ = this.getShooter().getDeltaMovement().z;
+               this.endMotX = this.getShooter().motionX;
+               this.endMotY = this.getShooter().motionY;
+               this.endMotZ = this.getShooter().motionZ;
             }
          }
 
@@ -579,7 +579,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                this.motionProxy = new EntityWebRope.RopeMotionProxy();
             }
 
-            this.applyMotion(this, this.getX(), this.getY(), this.getZ(), this.endX, this.endY, this.endZ, 0.0F, 0.0F, this.motionProxy);
+            this.applyMotion(this, this.posX, this.posY, this.posZ, this.endX, this.endY, this.endZ, 0.0F, 0.0F, this.motionProxy);
          }
 
          Vec3 vec3 = Vec3.create(this.endX, this.endY, this.endZ);
@@ -603,10 +603,10 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             this.endMotY -= 0.02;
          }
 
-         this.getDeltaMovement().x *= d;
-         this.getDeltaMovement().y *= d;
-         this.getDeltaMovement().z *= d;
-         this.getDeltaMovement().y -= 0.01;
+         this.motionX *= d;
+         this.motionY *= d;
+         this.motionZ *= d;
+         this.motionY -= 0.01;
          this.endX = this.endX + this.endMotX;
          this.endY = this.endY + this.endMotY;
          this.endZ = this.endZ + this.endMotZ;
@@ -624,10 +624,10 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
          this.isDetached()
             ? this.distanceTo(this.endX, this.endY, this.endZ)
             : this.distanceTo(
-               this.getShooter().getX(),
-               this.getShooter().getBoundingBox().minY
+               this.getShooter().posX,
+               this.getShooter().boundingBox.minY
                   + (!this.isPullWeb && this.hookedEntity == null ? this.getShooter().height : this.getShooter().height / 2.0F),
-               this.getShooter().getZ()
+               this.getShooter().posZ
             )
       );
       this.tension = this.tension - (this.tension - (this.inGround ? Math.min((length + 1.0F) / this.getLength(), 1.0F) : 1.0F)) / 4.0F;
@@ -662,9 +662,9 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
    @Override
    protected void onImpactBlock(MovingObjectPosition mop) {
       if (this.isPullWeb && this.isDisconnected()) {
-         this.endMotX = this.getDeltaMovement().x;
-         this.endMotY = this.getDeltaMovement().y;
-         this.endMotZ = this.getDeltaMovement().z;
+         this.endMotX = this.motionX;
+         this.endMotY = this.motionY;
+         this.endMotZ = this.motionZ;
       }
 
       super.onImpactBlock(mop);
@@ -736,17 +736,17 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
       @Override
       public double x() {
-         return this.entity.getDeltaMovement().x;
+         return this.entity.motionX;
       }
 
       @Override
       public double y() {
-         return this.entity.getDeltaMovement().y;
+         return this.entity.motionY;
       }
 
       @Override
       public double z() {
-         return this.entity.getDeltaMovement().z;
+         return this.entity.motionZ;
       }
 
       @Override

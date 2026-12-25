@@ -76,7 +76,7 @@ public class BlockCreetleJar extends Block implements EntityBlock {
                   Vec3 pos = Vec3.create((world.random.nextFloat() - 0.5) * 0.3, -world.random.nextFloat() * 0.6 - 0.3, 0.6);
                   pos.xRot(player.xRot * (float) Math.PI / 180.0F);
                   pos.yRot(-(player.yRot + 180.0F) * (float) Math.PI / 180.0F);
-                  pos = pos.addVector(creetle.getX(), creetle.getY() + creetle.getEyeHeight(), creetle.getZ());
+                  pos = pos.addVector(creetle.posX, creetle.posY + creetle.getEyeHeight(), creetle.posZ);
                   world.spawnParticle(s, pos.x, pos.y, pos.z, mot.x, mot.y + 0.05, mot.z);
                }
             }

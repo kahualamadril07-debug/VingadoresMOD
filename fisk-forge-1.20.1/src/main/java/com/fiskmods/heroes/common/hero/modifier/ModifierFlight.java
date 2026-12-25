@@ -35,10 +35,10 @@ public class ModifierFlight extends Modifier {
                if (hovering) {
                   float scale = Vars.SCALE.get(entity);
                   float f = Math.max(scale, 1.0F);
-                  if (entity.getDeltaMovement().y < -0.125F * f) {
-                     entity.getDeltaMovement().y += 0.125F * f - g;
-                  } else if (entity.getDeltaMovement().y > 0.05F * f) {
-                     entity.getDeltaMovement().y -= 0.05F * f + g;
+                  if (entity.motionY < -0.125F * f) {
+                     entity.motionY += 0.125F * f - g;
+                  } else if (entity.motionY > 0.05F * f) {
+                     entity.motionY -= 0.05F * f + g;
                   } else {
                      if (scale < 1.0F) {
                         scale = (1.0F - scale) / 2.0F;
@@ -46,8 +46,8 @@ public class ModifierFlight extends Modifier {
 
                      entity.motionY = Mth.sin(entity.tickCount / 15.0F) * 0.025F * scale - g;
                   }
-               } else if (entity.getDeltaMovement().y - g < 0.0) {
-                  entity.getDeltaMovement().y += 0.07 - g;
+               } else if (entity.motionY - g < 0.0) {
+                  entity.motionY += 0.07 - g;
                }
             }
 
@@ -68,11 +68,11 @@ public class ModifierFlight extends Modifier {
                entity.moveFlying(entity.xxa, entity.zza, 0.075F * f);
                f = 1.0F + (f - 1.0F) / 3.0F;
                if (FiskHeroes.proxy.getMovementInput().jump()) {
-                  entity.getDeltaMovement().y += (hovering ? 0.2F : 0.125F) * f - g;
+                  entity.motionY += (hovering ? 0.2F : 0.125F) * f - g;
                }
 
                if (FiskHeroes.proxy.getMovementInput().sneak()) {
-                  entity.getDeltaMovement().y -= (hovering ? 0.125F : 0.075F) * f;
+                  entity.motionY -= (hovering ? 0.125F : 0.075F) * f;
                }
             }
          } else if (entity.level.isClientSide && entity.onGround && !Vars.PREV_ON_GROUND.get(entity)) {

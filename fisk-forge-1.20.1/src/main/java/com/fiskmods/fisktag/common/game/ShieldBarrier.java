@@ -284,7 +284,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
    }
 
    public double distanceToSqr(Entity entity) {
-      return this.pos.distanceToSqr(entity.getX(), entity.getY(), entity.getZ());
+      return this.pos.distanceToSqr(entity.posX, entity.posY, entity.posZ);
    }
 
    public void damage(Entity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon, int damage) {

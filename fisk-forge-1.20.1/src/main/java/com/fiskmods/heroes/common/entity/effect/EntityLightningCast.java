@@ -22,7 +22,7 @@ public class EntityLightningCast extends AbstractEntityBlastEffect {
       if (this.doExplosion > 0) {
          if (this.level.isClientSide) {
             if ((this.doExplosion & 1) == 1) {
-               this.level.spawnParticle("largeexplode", this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+               this.level.spawnParticle("largeexplode", this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
             }
          } else if ((this.doExplosion & 2) == 2) {
             this.playSound("random.explode", 6.0F, 0.6F + this.random.nextFloat() * 0.2F);
