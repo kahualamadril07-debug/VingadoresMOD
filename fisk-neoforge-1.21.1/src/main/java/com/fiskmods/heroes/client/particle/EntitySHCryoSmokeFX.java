@@ -3,7 +3,7 @@ package com.fiskmods.heroes.client.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.SimpleParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.client.particle.SpriteSet;
 
 public class EntitySHCryoSmokeFX extends EntitySHFreezeSmokeFX {

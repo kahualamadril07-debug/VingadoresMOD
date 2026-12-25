@@ -1,7 +1,7 @@
 package com.fiskmods.heroes.client.particle;
 
 import com.fiskmods.heroes.FiskHeroes;
-import net.minecraft.client.particle.SimpleParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredRegister;

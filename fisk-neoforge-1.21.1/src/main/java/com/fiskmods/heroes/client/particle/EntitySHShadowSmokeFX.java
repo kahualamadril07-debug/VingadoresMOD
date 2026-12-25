@@ -4,7 +4,7 @@ import com.fiskmods.heroes.client.pack.json.cloud.ParticleColor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.SimpleParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.client.particle.SpriteSet;
 
 public class EntitySHShadowSmokeFX extends EntitySHCloudSmokeFX {
