@@ -69,7 +69,9 @@ public class ClientProxy extends CommonProxy {
       SHReflection.client();
       // fiel: SHKeyBinds.register() — no 1.21.1 via RegisterKeyMappingsEvent em FiskHeroes
       // fiel: registerEventHandler(ClientEventHandler/ClientInputHandler/guiOverlay) em FiskHeroes
-      this.registerEventHandler(ClientRenderHandler.INSTANCE);
+      // NOTA (auditoria F4h): ClientRenderHandler é registrado uma única vez no ctor
+      // cliente de FiskHeroes (como os demais handlers de cliente); registrar aqui
+      // também duplicaria os listeners no EVENT_BUS.
       this.registerEventHandler(ProjectileRenderHandler.INSTANCE);
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
       // (ver javadoc da classe) entram com suas classes.

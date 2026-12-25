@@ -447,3 +447,14 @@ smoke 2×, entrega do jar).
   primeira pessoa fiel (terceira pessoa nos lotes model/prop)
 - ProjectileRenderType: BULLET_SUIT/BULLET_GUN -> BulletProjectileRenderer via FQCN
   (classe comum sem importar o cliente); Laser/beam com o lote render hero
+
+### F4h (partículas) ✓ 2026-12-21 — CI 51842970199 (`6eec64e2`)
+- SHParticleType em DeferredRegister (22 tipos) + SHParticlesClient com spawn
+  fiel (regras de setting/distância) e providers via RegisterParticleProvidersEvent
+- EntitySHFX/EntitySHTexturedFX sobre TextureSheetParticle; 22 FX simples
+  portados dos originais + manuais (FireworkBackground, DwarfStarEnergy,
+  SpellWave, Telekinesis, Chain); ParticleColor/ParticleColors/Vec3Container
+- BulletProjectileRenderer spawna GunSmoke fiel
+- Auditoria F4d: removido double-register de ClientRenderHandler (preInit)
+- Adiados com NOTA: EntitySHBarrierFX (lote fisktag), EntitySHBulletCasingFX
+  (lote model), atlas particles.png/UVs livres, som/blend do DwarfStarEnergy
