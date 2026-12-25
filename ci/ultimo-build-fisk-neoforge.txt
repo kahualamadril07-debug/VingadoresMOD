@@ -19,116 +19,73 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.51s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.56s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.82s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.93s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.01s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.54s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.01s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.75s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.35s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.33s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.28s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.97s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.89s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.89s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.03s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.97s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.88s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.99s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.48s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.65s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.20s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.73s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.44s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.83s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.45s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.22s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.34s
-Total runtime: 33.99s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.33s
+Total runtime: 43.12s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:16: error: variable isPullWeb is already defined in class EntityWebRope
-   public boolean isPullWeb;
-                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:26: error: cannot find symbol
-         com.fiskmods.heroes.common.hero.power.ModifierEntry entry, Vec3 offset, int i,
-                                                                    ^
-  symbol:   class Vec3
-  location: class EntityTentacle
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:9: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:10: error: cannot find symbol
    public Entity target;
           ^
   symbol:   class Entity
   location: class EntityEnergyDischarge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:10: error: cannot find symbol
-   public Vec3 targetPos;
-          ^
-  symbol:   class Vec3
-  location: class EntityEnergyDischarge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:13: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:14: error: cannot find symbol
    public EntityEnergyDischarge(Level level, net.minecraft.world.entity.LivingEntity caster, Entity entity, Vec3 vec3, int explode) {
                                                                                              ^
   symbol:   class Entity
   location: class EntityEnergyDischarge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:13: error: cannot find symbol
-   public EntityEnergyDischarge(Level level, net.minecraft.world.entity.LivingEntity caster, Entity entity, Vec3 vec3, int explode) {
-                                                                                                            ^
-  symbol:   class Vec3
-  location: class EntityEnergyDischarge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyBlast.java:9: error: cannot find symbol
-   public Vec3 target;
-          ^
-  symbol:   class Vec3
-  location: class EntityEnergyBlast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyBlast.java:11: error: cannot find symbol
-   public EntityEnergyBlast(Level level, net.minecraft.world.entity.LivingEntity caster, Vec3 vec3) {
-                                                                                         ^
-  symbol:   class Vec3
-  location: class EntityEnergyBlast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:9: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:10: error: cannot find symbol
    public Entity target;
           ^
   symbol:   class Entity
   location: class EntityLightningCast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:10: error: cannot find symbol
-   public Vec3 targetPos;
-          ^
-  symbol:   class Vec3
-  location: class EntityLightningCast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:13: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:14: error: cannot find symbol
    public EntityLightningCast(Level level, net.minecraft.world.entity.LivingEntity caster, Entity entity, Vec3 vec3, int explode) {
                                                                                            ^
   symbol:   class Entity
   location: class EntityLightningCast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:13: error: cannot find symbol
-   public EntityLightningCast(Level level, net.minecraft.world.entity.LivingEntity caster, Entity entity, Vec3 vec3, int explode) {
-                                                                                                          ^
-  symbol:   class Vec3
-  location: class EntityLightningCast
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthquake.java:9: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthquake.java:10: error: cannot find symbol
    public com.fiskmods.heroes.util.Vectors.Point pos;
                                           ^
   symbol:   class Point
   location: class Vectors
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthquake.java:15: error: cannot find symbol
-   public EntityEarthquake(Level level, net.minecraft.world.entity.LivingEntity entity, Vec3 vec3,
-                                                                                        ^
-  symbol:   class Vec3
-  location: class EntityEarthquake
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:429: error: cannot find symbol
          return t -> func.apply(io.netty.buffer.ByteBufUtil.readUtf8(t));
                                                            ^
@@ -139,56 +96,39 @@ Total runtime: 33.99s
                                               ^
   where T is a type-variable:
     T extends ISerializableObject<T> declared in method <T>createAdapter(Function<Tag,T>,Function<ByteBuf,T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthquake.java:22: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthquake.java:23: error: cannot find symbol
       this.setOwner(entity);
           ^
   symbol: method setOwner(LivingEntity)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:18: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityLightningCast.java:19: error: cannot find symbol
       this.setOwner(caster);
           ^
   symbol: method setOwner(LivingEntity)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyBlast.java:14: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyBlast.java:15: error: cannot find symbol
       this.setOwner(caster);
           ^
   symbol: method setOwner(LivingEntity)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:18: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEnergyDischarge.java:19: error: cannot find symbol
       this.setOwner(caster);
           ^
   symbol: method setOwner(LivingEntity)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:38: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:39: error: cannot find symbol
       this.setOwner(caster);
           ^
   symbol: method setOwner(LivingEntity)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/animation/Animation.java:25: error: incompatible types: Entity cannot be converted to LivingEntity
-   WALL_CRAWL("WALL_CRAWL", AnimationBehavior.builder().persist().require(t -> WallCrawling.getCrawlSide(t) > 1)),
-                                                                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/animation/Animation.java:26: error: cannot find symbol
-   CEILING_CRAWL("CEILING_CRAWL", AnimationBehavior.builder().persist().override(t -> Vars.WALL_CRAWLING.get(t).invertTimer)),
-                                                                                                               ^
-  symbol:   variable invertTimer
-  location: class WallCrawling
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/animation/AnimationState.java:98: error: Adapter is not abstract and does not override abstract method writeToNBT(AnimationState) in ISaveAdapter
-   public static class Adapter implements SaveHelper.ISaveAdapter<AnimationState> {
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/type/CooldownContainer.java:74: error: Adapter is not abstract and does not override abstract method writeToNBT(CooldownContainer) in ISaveAdapter
-   public static class Adapter implements SaveHelper.ISaveAdapter<CooldownContainer> {
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBase.java:17: warning: non-varargs call of varargs method with inexact argument type for last parameter;
-      this.reqTypes = ImmutableList.builder().add(types).build();
-                                                  ^
-  cast to Object for a varargs call
-  cast to Object[] for a non-varargs call and to suppress this warning
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBase.java:17: error: incompatible types: ImmutableList<Object> cannot be converted to ImmutableList<InteractionType>
-      this.reqTypes = ImmutableList.builder().add(types).build();
-                                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:16: error: cannot find symbol
+      this.animation = anim;
+          ^
+  symbol: variable animation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:18: error: cannot find symbol
+      this.pullRange = range;
+          ^
+  symbol: variable pullRange
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionEnergyBlast.java:53: error: cannot find symbol
                mop = net.minecraft.world.phys.BlockHitResult.createMiss(Vectors.getOffsetCoords(sender, 0.0, 0.0, range), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(Vectors.getOffsetCoords(sender, 0.0, 0.0, range)));
                                                             ^
   symbol:   method createMiss(Vec3,Direction,BlockPos)
   location: class BlockHitResult
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/keybinds/SHKeyBinding.java:14: error: package net.minecraft.client.InputConstants does not exist
-      super(description, net.minecraft.client.InputConstants.Type.KEYSYM, key, category);
-                                                            ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/key/KeyPressReload.java:33: error: incompatible types: Item cannot be converted to ItemFTWeapon
                || stack.getItem() instanceof ItemFTWeapon && FTHelper.isGameInProgress(player.level()) && !Vars.SCOPING.get(player)
                                ^
@@ -197,30 +137,6 @@ Total runtime: 33.99s
                                                 ^
   symbol:   method canReload(ItemStack,Player,Hero)
   location: interface IReloadableWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBatfish.java:26: error: method getMessage in class SignText cannot be applied to given types;
-               if (front.getMessage(i).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
-                        ^
-  required: int,boolean
-  found:    int
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBatfish.java:30: error: method getMessage in class SignText cannot be applied to given types;
-               if (back.getMessage(i).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
-                       ^
-  required: int,boolean
-  found:    int
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBatfish.java:48: error: method getMessage in class SignText cannot be applied to given types;
-               if (front.getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
-                        ^
-  required: int,boolean
-  found:    int
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionBatfish.java:53: error: method getMessage in class SignText cannot be applied to given types;
-               if (back.getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
-                       ^
-  required: int,boolean
-  found:    int
-  reason: actual and formal argument lists differ in length
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionLightning.java:53: error: cannot find symbol
                mop = net.minecraft.world.phys.BlockHitResult.createMiss(Vectors.getOffsetCoords(sender, 0.0, 0.0, range), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(Vectors.getOffsetCoords(sender, 0.0, 0.0, range)));
                                                             ^
@@ -245,11 +161,10 @@ Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-38 errors
-1 warning
+21 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798214336491.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798214558896.json
 
 FAILURE: Build failed with an exception.
 
@@ -261,5 +176,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 10s
+BUILD FAILED in 1m 35s
 2 actionable tasks: 2 executed
