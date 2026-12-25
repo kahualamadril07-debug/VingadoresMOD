@@ -5,10 +5,9 @@ import com.fiskmods.heroes.common.entity.projectile.EntityGrenade;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancelable;
 
-/** Port fiel de GrenadeExplodeEvent (1.7.10): evento de explosão de granada — campos originais mutáveis. */
-public class GrenadeExplodeEvent extends Event implements ICancelable {
+/** Port fiel de GrenadeExplodeEvent (1.7.10): evento cancelável de explosão de granada — campos originais mutáveis. */
+public class GrenadeExplodeEvent extends Event {
    public final Level world;
    public final Entity exploder;
    public final EntityGrenade grenade;
@@ -18,6 +17,7 @@ public class GrenadeExplodeEvent extends Event implements ICancelable {
    public double y;
    public double z;
    public float radius;
+   private boolean canceled;
 
    public GrenadeExplodeEvent(Level world, Entity exploder, EntityGrenade grenade, DamageProfile profile, boolean affectsUser, float radius, double x, double y, double z) {
       this.world = world;
@@ -29,5 +29,15 @@ public class GrenadeExplodeEvent extends Event implements ICancelable {
       this.x = x;
       this.y = y;
       this.z = z;
+   }
+
+   @Override
+   public boolean isCanceled() {
+      return this.canceled;
+   }
+
+   @Override
+   public void setCanceled(boolean canceled) {
+      this.canceled = canceled;
    }
 }

@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.world.sfx;
 
+import com.fiskmods.fisktag.common.world.FiskTagExplosion;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;

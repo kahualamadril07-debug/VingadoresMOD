@@ -52,7 +52,7 @@ public class Raytrace {
       return world.clip(new net.minecraft.world.level.ClipContext(origin, target,
          net.minecraft.world.level.ClipContext.Block.OUTLINE,
          (flags & 1) != 0 ? net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY : net.minecraft.world.level.ClipContext.Fluid.NONE,
-         null));
+         net.minecraft.world.phys.shapes.CollisionContext.empty()));
    }
 
    // fiel: sobrecarga sem flags
