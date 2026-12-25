@@ -1,7 +1,5 @@
 package com.fiskmods.heroes.common.hero.power.prop;
 
-/** Port fiel do original 1.7.10 — adaptacoes de plataforma nos tipos net.minecraft (Entity/LivingEntity/MobEffect 1.21.1). */
-
 import com.fiskmods.heroes.common.data.DataRequest;
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.google.gson.stream.JsonReader;
@@ -9,6 +7,10 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import net.minecraft.world.entity.LivingEntity;
 
+/**
+ * Port fiel de DamageBonus (1.7.10): bonus de dano por variavel de dados — campos/metodos/classes internas
+ * originais (Fraction/FractionData/read). Script JS (JSScript/JSEntityLiving) na fase 5 (decl no lote heropacks).
+ */
 public class DamageBonus {
    public final DamageBonus.Fraction data;
    public final int uses;
@@ -29,11 +31,11 @@ public class DamageBonus {
                String name = in.nextName();
                if (name.equals("data") && in.peek() == JsonToken.STRING) {
                   String key = in.nextString();
-                  if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
+                  if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
                      data = new DamageBonus.FractionData(DataVar.REGISTRY.request(key, Float.class));
                   } else {
-                     Object script = null; // fiel: JSScript.compileSilently(key) — powers em JS na fase 3 lote js
-                     data = e -> 0.0F; // fiel: script.bind/evalSilently — powers em JS na fase 3 lote js
+                     // fiel: JSScript.compileSilently(key) — script JS na fase 5; fallback fiel do original (e -> 0.0F)
+                     data = e -> 0.0F;
                   }
                   continue;
                }
@@ -60,6 +62,7 @@ public class DamageBonus {
       return obj instanceof Number ? ((Number)obj).floatValue() : 0.0F;
    }
 
+   // fiel: interface Fraction original
    public interface Fraction {
       float get(LivingEntity var1);
 
@@ -72,6 +75,7 @@ public class DamageBonus {
       }
    }
 
+   // fiel: FractionData original
    private static class FractionData implements DamageBonus.Fraction {
       private final DataRequest<Float> request;
 

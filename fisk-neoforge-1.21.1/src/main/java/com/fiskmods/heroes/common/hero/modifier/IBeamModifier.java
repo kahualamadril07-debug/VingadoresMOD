@@ -1,12 +1,36 @@
 package com.fiskmods.heroes.common.hero.modifier;
 
+import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
+import com.fiskmods.heroes.common.hero.power.PowerProperty;
+import com.fiskmods.heroes.util.Raytrace;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.HitResult;
 
-/** Port fiel de IBeamModifier (1.7.10): modificadores de feixe (heat vision, charged beam, energy projection). */
+/**
+ * Port fiel de IBeamModifier (1.7.10): interface de feixes (visão de calor, energia, feixe carregado) —
+ * shoot fiel; doParticles/render são de cliente (fase 4).
+ */
 public interface IBeamModifier {
-   default float getBeamLength(LivingEntity entity, Hero hero, ModifierEntry entry) {
-      return 0.0F;
+   void onShoot(LivingEntity entity, Hero hero, ModifierEntry entry, HitResult mop, List<Entity> targets, float radius, double range, float progress);
+
+   Class<?> getRenderProp(); // fiel: Class<? extends AbstractRenderPropBeam> — render de cliente na fase 4
+
+   // fiel: dispara o feixe (lógica original integral)
+   default void shoot(LivingEntity entity, Hero hero, ModifierEntry entry, float progress) {
+      float scale = Vars.SCALE.get(entity);
+      float radius = entry.get(PowerProperty.RADIUS) * scale;
+      float range = entry.get(PowerProperty.RANGE) * scale * progress;
+      List<Entity> targets = new ArrayList<>();
+      HitResult mop = Raytrace.rayTrace(entity, targets, radius, range);
+      this.onShoot(entity, hero, entry, mop, targets, radius, range, progress);
+      Vars.HEAT_VISION_LENGTH.set(entity, (double)range); // fiel: mop.hitInfo (Double) — hitInfo próprio no lote util
+      if (entity.level().isClientSide()) {
+         // fiel: doParticles(entity, mop, scale) — partículas de cliente na fase 4
+      }
    }
 }

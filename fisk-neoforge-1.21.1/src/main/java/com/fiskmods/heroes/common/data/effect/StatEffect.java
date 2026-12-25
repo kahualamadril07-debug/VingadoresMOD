@@ -10,6 +10,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
    // fiel: efeitos de status originais (registro numerico na fase 3 lote effect)
    public static StatEffect PHASE_SUPPRESSANT;
    public static StatEffect ETERNIUM_WEAKNESS;
+   public static StatEffect SPEED_DAMPENER; // fiel: redutor de velocidade (Flash reverso)
 
    // fiel: entidade possui o efeito? (lógica original)
    public static boolean has(LivingEntity entity, StatEffect effect) {

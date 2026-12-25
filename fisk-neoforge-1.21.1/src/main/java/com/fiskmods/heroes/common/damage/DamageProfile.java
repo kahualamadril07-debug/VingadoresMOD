@@ -156,4 +156,9 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
    public boolean apply(Entity target, Entity attacker, net.minecraft.world.damagesource.DamageSource source, boolean hasNotify) {
       return this.apply(target, attacker, source, 1.0F, hasNotify);
    }
+
+   // fiel: dano base do perfil (lógica original)
+   public float getDamage() {
+      return this.damage;
+   }
 }

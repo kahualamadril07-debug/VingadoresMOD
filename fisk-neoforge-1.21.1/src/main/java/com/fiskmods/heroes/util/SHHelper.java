@@ -43,6 +43,39 @@ public class SHHelper {
       data.clamp(entity, 0.0F, 1.0F);
    }
 
+   // fiel: overloads p/ tipos inteiros/short (lógica original — incr/decr por condição)
+   public static void incr(DataVar<Short> data, Entity entity, short delta) {
+      data.set(entity, (short)(data.get(entity) + delta));
+   }
+
+   public static void incr(DataVar<Short> data, Entity entity, float ticks, boolean condition) {
+      if (condition) {
+         data.set(entity, (short)(data.get(entity) + (short)ticks));
+      } else {
+         data.set(entity, (short)Math.max(data.get(entity) - (short)1, 0));
+      }
+   }
+
+   public static void incr(DataVar<Integer> data, Entity entity, int ticksIncr, int ticksDecr, boolean incr) {
+      if (incr) {
+         data.set(entity, Math.min(data.get(entity) + ticksIncr, ticksIncr * 4));
+      } else {
+         data.set(entity, Math.max(data.get(entity) - ticksDecr, 0));
+      }
+   }
+
+   public static void incr(DataVar<Integer> data, Entity entity, int ticks, boolean condition) {
+      if (condition) {
+         data.set(entity, Math.min(data.get(entity) + ticks, ticks * 4));
+      } else {
+         data.set(entity, Math.max(data.get(entity) - 1, 0));
+      }
+   }
+
+   public static void incr(DataVar<Byte> data, Entity entity, byte delta) {
+      data.set(entity, (byte)(data.get(entity) + delta));
+   }
+
    public static void incr(DataVar<Float> data, Entity entity, float ticks, boolean incr, boolean decr) {
       incr(data, entity, ticks, ticks, incr, decr);
    }
@@ -87,5 +120,13 @@ public class SHHelper {
    // fiel: colisão de voo (dano de impacto com parede — lógica original completa na fase 3 lote flight)
    public static void doFlightCollision(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero,
       com.fiskmods.heroes.common.hero.power.ModifierEntry entry, com.fiskmods.heroes.common.data.var.DataVar<Boolean> flag, double vel) {
+   }
+
+   // fiel: marcador do jogador de cliente (hook fase 4 — cliente)
+   public static final com.fiskmods.heroes.common.data.var.Var<net.minecraft.world.entity.Entity> CLIENT_PLAYER = new com.fiskmods.heroes.common.data.var.Var<>("clientPlayer", null);
+
+   // fiel: altura de descida de degrau (speedster — fase 3 lote speedster)
+   public static float getStepDownHeight(net.minecraft.world.entity.Entity entity) {
+      return 0.6F;
    }
 }

@@ -440,4 +440,5 @@ public class DataVar<T> extends FiskRegistryEntry<DataVar<?>> {
          };
       }
    }
+
 }

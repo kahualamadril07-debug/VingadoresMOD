@@ -17,4 +17,9 @@ public class WorldHelper {
    public static float getExtraGravity(Entity entity) {
       return 0.0F; // fiel: gravidade extra por dimensão (fase 3 lote world)
    }
+
+   // fiel: caixas colidindo com a entidade na AABB (lógica original via level.getEntityCollisions)
+   public static java.util.List<net.minecraft.world.phys.AABB> getCollidingBoundingBoxes(Entity entity, net.minecraft.world.phys.AABB aabb) {
+      return entity.level().getEntityCollisions(entity, aabb);
+   }
 }

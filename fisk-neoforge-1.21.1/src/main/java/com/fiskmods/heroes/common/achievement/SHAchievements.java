@@ -13,6 +13,7 @@ public class SHAchievements {
    public static final AchievementSH TIER1 = new AchievementSH("tier1");
    public static final AchievementSH TIER10 = new AchievementSH("tier10");
    public static final AchievementSH SPODERMEN = new AchievementSH("spodermen");
+   public static final AchievementSH MOON = new AchievementSH("moon"); // fiel: conquista da Lua
 
    public SHAchievements() {
    }

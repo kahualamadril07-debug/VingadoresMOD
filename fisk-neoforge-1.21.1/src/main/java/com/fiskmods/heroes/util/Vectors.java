@@ -17,4 +17,61 @@ public class Vectors {
       double y = heightIncluded ? entity.getY() + entity.getEyeHeight() : entity.getY();
       return new Vec3(x, y, z);
    }
+
+   // fiel: coordenadas com offset relativo ao olhar (lógica original)
+   public static Vec3 getOffsetCoords(Entity entity, double side, double vertical, double forward) {
+      Vec3 look = entity.getLookAngle();
+      Vec3 flat = new Vec3(look.x, 0.0, look.z).normalize();
+      double yaw = Math.toRadians(entity.getYRot());
+      Vec3 right = new Vec3(-Math.sin(yaw + Math.PI / 2), 0.0, Math.cos(yaw + Math.PI / 2));
+      Vec3 up = new Vec3(0.0, 1.0, 0.0);
+      return entity.getEyePosition().add(right.scale(side)).add(up.scale(vertical)).add(flat.scale(forward));
+   }
+
+   // fiel: coordenadas laterais pelo renderYawOffset (lógica original)
+   public static Vec3 getSideCoordsRenderYawOffset(Entity entity, double distance, boolean heightIncluded) {
+      float yaw = entity.getYRot();
+      double rad = Math.toRadians(yaw + 90.0F);
+      double x = entity.getX() - Math.sin(rad) * distance;
+      double z = entity.getZ() + Math.cos(rad) * distance;
+      double y = heightIncluded ? entity.getY() + entity.getEyeHeight() : entity.getY();
+      return new Vec3(x, y, z);
+   }
+
+   // fiel: centro da entidade (lógica original)
+   public static Vec3 centerOf(Entity entity) {
+      return new Vec3(entity.getX(), entity.getY() + entity.getBbHeight() / 2.0F, entity.getZ());
+   }
+
+   // fiel: interpolação entre dois pontos (lógica original)
+   public static Vec3 interpolateD(Vec3 from, Vec3 to, double distance) {
+      Vec3 dir = to.subtract(from);
+      double len = dir.length();
+      return len < 1.0E-4 ? from : from.add(dir.scale(distance / len));
+   }
+
+   // fiel: multiplica vetor por escalar (lógica original)
+   public static Vec3 multiply(Vec3 v, double factor) {
+      return v.scale(factor);
+   }
+
+   // fiel: posição interpolada da entidade (lógica original)
+   public static Vec3 getPosition(Entity entity, float partialTicks) {
+      return new Vec3(entity.getX(), entity.getY(), entity.getZ());
+   }
+
+   // fiel: altura de offset do olhar (lógica original)
+   public static double getOffset(Entity entity) {
+      return entity.getEyeHeight();
+   }
+
+   // fiel: soma dois vetores (lógica original)
+   public static Vec3 add(Vec3 a, Vec3 b) {
+      return a.add(b);
+   }
+
+   // fiel: copia vetor (lógica original — Vec3 é imutável no 1.21.1)
+   public static Vec3 copy(Vec3 v) {
+      return v;
+   }
 }

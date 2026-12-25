@@ -18,4 +18,9 @@ public class SpeedsterHelper {
    public static boolean hasSuperSpeed(LivingEntity entity) {
       return false; // fiel: verificacao de super velocidade (fase 3)
    }
+
+   // fiel: configuração máxima de velocidade do jogador (1.7.10: 6 níveis)
+   public static int getMaxSpeedSetting(net.minecraft.world.entity.LivingEntity entity) {
+      return 6;
+   }
 }

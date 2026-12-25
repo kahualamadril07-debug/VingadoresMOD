@@ -12,6 +12,10 @@ public class ModDamageSources {
    // fiel: desintegração (velocidade do Flash) — 1.7.10: setDamageBypassesArmor
    public static final ModDamageSource DISINTEGRATE = new ModDamageSource("disintegrate");
    public static final ModDamageSource THORNS = new ModDamageSource("thorns");
+   public static final ModDamageSource PLASMA = new ModDamageSource("plasma");
+   public static final ModDamageSource ENERGY = new ModDamageSource("energy");
+   public static final ModDamageSource BURN = new ModDamageSource("burn");
+   public static final ModDamageSource SUFFOCATE = new ModDamageSource("suffocate");
 
    public ModDamageSources() {
    }
