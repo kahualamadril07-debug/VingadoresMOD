@@ -3,100 +3,20 @@ Daemon will be stopped at the end of the build
 > Task :clean
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:115: error: cannot find symbol
-   public void onEntityConstruct(EntityConstructing event) {
-                                 ^
-  symbol:   class EntityConstructing
-  location: class CommonEventHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:181: error: cannot find symbol
-   public void onDrawScreenPost(com.fiskmods.heroes.client.compat.event.GuiScreenEvent.DrawScreenEvent.Post event) {
-                                                                                                      ^
-  symbol:   class Post
-  location: class DrawScreenEvent
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:37: error: cannot find symbol
-import net.minecraft.util.Util;
-                         ^
-  symbol:   class Util
-  location: package net.minecraft.util
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:38: error: cannot find symbol
-import net.minecraft.Util$OperatingSystem;
-                    ^
-  symbol:   class Util$OperatingSystem
-  location: package net.minecraft
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/PizzeriaCreationHandler.java:24: error: cannot find symbol
-   public Object buildComponent(PieceWeight villagePiece, Start startPiece, List pieces, Random random, int p1, int p2, int p3, int p4, int p5) {
-                                                          ^
-  symbol:   class Start
-  location: class PizzeriaCreationHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/StructurePizzeria.java:26: error: cannot find symbol
-   public StructurePizzeria(Start start, int type, Random random, StructureBoundingBox bb, int dir) {
-                            ^
-  symbol:   class Start
-  location: class StructurePizzeria
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/StructurePizzeria.java:32: error: cannot find symbol
-   public static StructurePizzeria func_74915_a(Start start, List pieces, Random random, int minX, int minY, int minZ, int dir, int type) {
-                                                ^
-  symbol:   class Start
-  location: class StructurePizzeria
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/VillagerPizzaChef.java:10: error: cannot find symbol
-import com.fiskmods.heroes.common.compat.VillagerRegistry.IVillageTradeHandler;
-                                                         ^
-  symbol:   class IVillageTradeHandler
-  location: class VillagerRegistry
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/VillagerPizzaChef.java:20: error: cannot find symbol
-public enum VillagerPizzaChef implements IVillageTradeHandler {
-                                         ^
-  symbol: class IVillageTradeHandler
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemTrickArrow.java:21: error: cannot find symbol
-public class ItemTrickArrow extends ItemFood implements IItemListEntry {
-                                    ^
-  symbol: class ItemFood
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:11: error: cannot find symbol
-   public static class Pickaxe extends ItemPickaxe {
-                                       ^
-  symbol:   class ItemPickaxe
-  location: class ItemToolSH
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:12: error: cannot find symbol
-      public Pickaxe(ToolMaterial material) {
-                     ^
-  symbol:   class ToolMaterial
-  location: class Pickaxe
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:17: error: cannot find symbol
-   public static class Shovel extends ItemSpade {
-                                      ^
-  symbol:   class ItemSpade
-  location: class ItemToolSH
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:18: error: cannot find symbol
-      public Shovel(ToolMaterial material) {
-                    ^
-  symbol:   class ToolMaterial
-  location: class Shovel
+import net.minecraft.Util.OperatingSystem;
+                         ^
+  symbol:   class OperatingSystem
+  location: class Util
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemSauce.java:7: error: cannot find symbol
 public class ItemSauce extends ItemSoup {
                                ^
   symbol: class ItemSoup
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemCreetleChip.java:11: error: cannot find symbol
-public class ItemCreetleChip extends ItemFood {
-                                     ^
-  symbol: class ItemFood
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemGameboiiCartridge.java:29: error: cannot find symbol
    public EnumRarity getRarity(ItemStack stack) {
           ^
   symbol:   class EnumRarity
   location: class ItemGameboiiCartridge
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ModItems.java:44: error: cannot find symbol
-   public static final ToolMaterial MATERIAL_TUTRIDIUM = EnumHelper.addToolMaterial("TUTRIDIUM", 3, 1652, 10.0F, 2.0F, 8);
-                       ^
-  symbol:   class ToolMaterial
-  location: class ModItems
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemSwordSH.java:11: error: cannot find symbol
-public class ItemSwordSH extends ItemSword {
-                                 ^
-  symbol: class ItemSword
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemCompoundBow.java:38: error: cannot find symbol
-public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
-                                     ^
-  symbol: class ItemBow
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/BiomeGenQuantumRealm.java:9: error: cannot inherit from final Biome
 public class BiomeGenQuantumRealm extends Biome {
                                           ^
@@ -9628,10 +9548,10 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
   symbol:   variable potionitem
   location: class Items
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:29: error: cannot find symbol
-            if (!ItemPotion.isSplash(potion.getDamageValue())) {
-                 ^
-  symbol:   variable ItemPotion
-  location: class RecipeHandlerVialArrow
+            if (!PotionItem.isSplash(potion.getDamageValue())) {
+                           ^
+  symbol:   method isSplash(int)
+  location: class PotionItem
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:32: error: cannot find symbol
                potion1.setMetadata(potion.getDamageValue() | 16384);
                       ^
@@ -9670,10 +9590,10 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
   symbol:   variable potionitem
   location: class Items
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:59: error: cannot find symbol
-            if (!ItemPotion.isSplash(potion.getDamageValue())) {
-                 ^
-  symbol:   variable ItemPotion
-  location: class RecipeHandlerVialArrow
+            if (!PotionItem.isSplash(potion.getDamageValue())) {
+                           ^
+  symbol:   method isSplash(int)
+  location: class PotionItem
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:62: error: cannot find symbol
                potion1.setMetadata(potion.getDamageValue() | 16384);
                       ^
@@ -9686,15 +9606,15 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
   found:    RecipeHandlerVialArrow,List<ItemStack>,ItemStack
   reason: actual and formal argument lists differ in length
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:67: error: cannot find symbol
-      } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
+      } else if (ingredient.getItem() == Items.potionitem && !PotionItem.isSplash(ingredient.getDamageValue())) {
                                               ^
   symbol:   variable potionitem
   location: class Items
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:67: error: cannot find symbol
-      } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
-                                                              ^
-  symbol:   variable ItemPotion
-  location: class RecipeHandlerVialArrow
+      } else if (ingredient.getItem() == Items.potionitem && !PotionItem.isSplash(ingredient.getDamageValue())) {
+                                                                        ^
+  symbol:   method isSplash(int)
+  location: class PotionItem
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:70: error: cannot find symbol
          potion.setMetadata(ingredient.getDamageValue() | 16384);
                ^
@@ -10200,12 +10120,10 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
   symbol:   variable potionitem
   location: class Items
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:35: error: cannot find symbol
-         if (!ItemPotion.isSplash(potion.getDamageValue())) {
-              ^
-  symbol:   variable ItemPotion
-  location: class ArrowTypeVial<T>
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowTypeVial
+         if (!PotionItem.isSplash(potion.getDamageValue())) {
+                        ^
+  symbol:   method isSplash(int)
+  location: class PotionItem
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:37: error: cannot find symbol
             potion.setMetadata(potion.getDamageValue() & -8193 | 16384);
                   ^
@@ -13476,6 +13394,76 @@ public class EntityIronMan
   required: Entity
   found:    double,double,double
   reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:183: error: cannot assign a value to final variable y
+            this.getDeltaMovement().y *= d;
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:186: error: cannot find symbol
+         FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.END);
+                         ^
+  symbol:   method tickSuitEntity(EntityIronMan,HeroIteration,Phase)
+  location: variable proxy of type CommonProxy
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:191: error: cannot find symbol
+      if (source == DamageSource.magic
+                                ^
+  symbol:   variable magic
+  location: class DamageSource
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:192: error: cannot find symbol
+         || source == DamageSource.starve
+                                  ^
+  symbol:   variable starve
+  location: class DamageSource
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:193: error: cannot find symbol
+         || source == DamageSource.cactus
+                                  ^
+  symbol:   variable cactus
+  location: class DamageSource
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:194: error: cannot find symbol
+         || source == DamageSource.drown) {
+                                  ^
+  symbol:   variable drown
+  location: class DamageSource
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:200: error: incompatible types: int cannot be converted to EquipmentSlot
+            ItemStack stack = this.getItemBySlot(i);
+                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:202: error: cannot find symbol
+               stack.damageItem((int)Math.max(amount / 4.0F, 1.0F), this);
+                    ^
+  symbol:   method damageItem(int,EntityIronMan)
+  location: variable stack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:203: error: cannot find symbol
+               if (stack.stackSize <= 0) {
+                        ^
+  symbol:   variable stackSize
+  location: variable stack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:204: error: incompatible types: int cannot be converted to EquipmentSlot
+                  this.setItemSlot(i, null);
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:205: error: cannot find symbol
+                  this.hurtResistantTime = 0;
+                      ^
+  symbol: variable hurtResistantTime
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:224: error: onGround has private access in Entity
+            if (!Vars.FLYING.get(this) && this.onGround) {
+                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:225: error: cannot assign a value to final variable y
+               this.getDeltaMovement().y += 0.7;
+                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:243: error: incompatible types: bad type in conditional expression
+      return this.hasCustomName() ? this.getName() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getName().getString());
+                                                ^
+    Component cannot be converted to String
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:250: error: getBoundingBox() in EntityIronMan cannot override getBoundingBox() in Entity
+   public AABB getBoundingBox() {
+               ^
+  overridden method is final
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:252: error: cannot find symbol
+         AABB aabb = this.getBoundingBox().copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
+                                                               ^
+  symbol: variable width
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:252: error: cannot find symbol
+         AABB aabb = this.getBoundingBox().copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
+                                                                                       ^
+  symbol: variable width
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/SHAchievements.java:16: warning: non-varargs call of varargs method with inexact argument type for last parameter;
    public static final AchievementPage PAGE = new AchievementPage("Fisk's Superheroes", new Achievement[0]);
                                                                                         ^
@@ -13664,7 +13652,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798170326020.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798171637180.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -14004,76 +13992,16 @@ Execution failed for task ':compileJava'.
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,Predicate) is not applicable
         (argument mismatch; int cannot be converted to boolean)
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,boolean) is not applicable
-        (argument mismatch; int cannot be converted to boolean)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/CommonEventHandler.java:115: error: cannot find symbol
-     public void onEntityConstruct(EntityConstructing event) {
-                                   ^
-    symbol:   class EntityConstructing
-    location: class CommonEventHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:181: error: cannot find symbol
-     public void onDrawScreenPost(com.fiskmods.heroes.client.compat.event.GuiScreenEvent.DrawScreenEvent.Post event) {
-                                                                                                        ^
-    symbol:   class Post
-    location: class DrawScreenEvent
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:37: error: cannot find symbol
-  import net.minecraft.util.Util;
+        (argument mismatch; int cannot be converted to boolean)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:38: error: cannot find symbol
+  import net.minecraft.Util.OperatingSystem;
                            ^
-    symbol:   class Util
-    location: package net.minecraft.util
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/heropacks/GuiScreenHeroPacks.java:38: error: cannot find symbol
-  import net.minecraft.Util$OperatingSystem;
-                      ^
-    symbol:   class Util$OperatingSystem
-    location: package net.minecraft
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/PizzeriaCreationHandler.java:24: error: cannot find symbol
-     public Object buildComponent(PieceWeight villagePiece, Start startPiece, List pieces, Random random, int p1, int p2, int p3, int p4, int p5) {
-                                                            ^
-    symbol:   class Start
-    location: class PizzeriaCreationHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/StructurePizzeria.java:26: error: cannot find symbol
-     public StructurePizzeria(Start start, int type, Random random, StructureBoundingBox bb, int dir) {
-                              ^
-    symbol:   class Start
-    location: class StructurePizzeria
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/StructurePizzeria.java:32: error: cannot find symbol
-     public static StructurePizzeria func_74915_a(Start start, List pieces, Random random, int minX, int minY, int minZ, int dir, int type) {
-                                                  ^
-    symbol:   class Start
-    location: class StructurePizzeria
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/VillagerPizzaChef.java:10: error: cannot find symbol
-  import com.fiskmods.heroes.common.compat.VillagerRegistry.IVillageTradeHandler;
-                                                           ^
-    symbol:   class IVillageTradeHandler
-    location: class VillagerRegistry
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:11: error: cannot find symbol
-     public static class Pickaxe extends ItemPickaxe {
-                                         ^
-    symbol:   class ItemPickaxe
-    location: class ItemToolSH
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:12: error: cannot find symbol
-        public Pickaxe(ToolMaterial material) {
-                       ^
-    symbol:   class ToolMaterial
-    location: class Pickaxe
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:17: error: cannot find symbol
-     public static class Shovel extends ItemSpade {
-                                        ^
-    symbol:   class ItemSpade
-    location: class ItemToolSH
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemToolSH.java:18: error: cannot find symbol
-        public Shovel(ToolMaterial material) {
-                      ^
-    symbol:   class ToolMaterial
-    location: class Shovel
+    symbol:   class OperatingSystem
+    location: class Util
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemGameboiiCartridge.java:29: error: cannot find symbol
      public EnumRarity getRarity(ItemStack stack) {
             ^
     symbol:   class EnumRarity
     location: class ItemGameboiiCartridge
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ModItems.java:44: error: cannot find symbol
-     public static final ToolMaterial MATERIAL_TUTRIDIUM = EnumHelper.addToolMaterial("TUTRIDIUM", 3, 1652, 10.0F, 2.0F, 8);
-                         ^
-    symbol:   class ToolMaterial
-    location: class ModItems
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/BiomeGenQuantumRealm.java:24: error: cannot find symbol
      public BiomeDecorator createBiomeDecorator() {
             ^
@@ -16377,11 +16305,6 @@ Execution failed for task ':compileJava'.
                                                                ^
     symbol:   variable potionitem
     location: class Items
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:29: error: cannot find symbol
-              if (!ItemPotion.isSplash(potion.getDamageValue())) {
-                   ^
-    symbol:   variable ItemPotion
-    location: class RecipeHandlerVialArrow
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:56: error: cannot find symbol
            Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
                                              ^
@@ -16397,21 +16320,11 @@ Execution failed for task ':compileJava'.
                                                                ^
     symbol:   variable potionitem
     location: class Items
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:59: error: cannot find symbol
-              if (!ItemPotion.isSplash(potion.getDamageValue())) {
-                   ^
-    symbol:   variable ItemPotion
-    location: class RecipeHandlerVialArrow
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:67: error: cannot find symbol
-        } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
+        } else if (ingredient.getItem() == Items.potionitem && !PotionItem.isSplash(ingredient.getDamageValue())) {
                                                 ^
     symbol:   variable potionitem
     location: class Items
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:67: error: cannot find symbol
-        } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
-                                                                ^
-    symbol:   variable ItemPotion
-    location: class RecipeHandlerVialArrow
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerBulletPress.java:21: error: cannot find symbol
         return Language.translateToLocal("recipe.bullet_press");
                ^
@@ -16563,13 +16476,6 @@ Execution failed for task ':compileJava'.
                                                             ^
     symbol:   variable potionitem
     location: class Items
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:35: error: cannot find symbol
-           if (!ItemPotion.isSplash(potion.getDamageValue())) {
-                ^
-    symbol:   variable ItemPotion
-    location: class ArrowTypeVial<T>
-    where T is a type-variable:
-      T extends EntityTrickArrow declared in class ArrowTypeVial
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:47: error: cannot find symbol
         ItemTrickArrow.setItem(stack, new ItemStack(Items.potionitem, 1));
                                                          ^
@@ -17345,7 +17251,32 @@ Execution failed for task ':compileJava'.
                     this.newRotationYaw = this.yRot = this.renderYawOffset = this.rotationYawHead = owner.renderYawOffset;
                                                                                                          ^
     symbol:   variable renderYawOffset
-    location: variable owner of type LivingEntityNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
+    location: variable owner of type LivingEntity
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:191: error: cannot find symbol
+        if (source == DamageSource.magic
+                                  ^
+    symbol:   variable magic
+    location: class DamageSource
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:192: error: cannot find symbol
+           || source == DamageSource.starve
+                                    ^
+    symbol:   variable starve
+    location: class DamageSource
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:193: error: cannot find symbol
+           || source == DamageSource.cactus
+                                    ^
+    symbol:   variable cactus
+    location: class DamageSource
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:194: error: cannot find symbol
+           || source == DamageSource.drown) {
+                                    ^
+    symbol:   variable drown
+    location: class DamageSource
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:203: error: cannot find symbol
+                 if (stack.stackSize <= 0) {
+                          ^
+    symbol:   variable stackSize
+    location: variable stack of type ItemStackNote: Some input files use unchecked or unsafe operations./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/asm/ASMHooks.java:77: error: reference to getEntities is ambiguous
         List<Entity> list = world.getEntities(null, aabb, null);
                                  ^
     both method getEntities(Entity,AABB,Predicate<? super Entity>) in Level and method <T>getEntities(EntityTypeTest<Entity,T>,AABB,Predicate<? super T>) in Level match
@@ -18634,7 +18565,10 @@ Execution failed for task ':compileJava'.
                                               ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:171: error: onGround has private access in Entity
               if (Vars.FLYING.get(this) && this.onGround) {
-                                               ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
+                                               ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:224: error: onGround has private access in Entity
+              if (!Vars.FLYING.get(this) && this.onGround) {
+                                                ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
      DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),
                      ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:18: error: ArmorAttribute is abstract; cannot be instantiated
@@ -18723,30 +18657,14 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandClient.java:26: error: discard() in EntityDisplayStandClient cannot override discard() in Entity
      public void discard() {
                  ^
-    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/villager/VillagerPizzaChef.java:20: error: cannot find symbol
-  public enum VillagerPizzaChef implements IVillageTradeHandler {
-                                           ^
-    symbol: class IVillageTradeHandler
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemTrickArrow.java:21: error: cannot find symbol
-  public class ItemTrickArrow extends ItemFood implements IItemListEntry {
-                                      ^
-    symbol: class ItemFood
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemSauce.java:7: error: cannot find symbol
+    overridden method is final
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:250: error: getBoundingBox() in EntityIronMan cannot override getBoundingBox() in Entity
+     public AABB getBoundingBox() {
+                 ^
+    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemSauce.java:7: error: cannot find symbol
   public class ItemSauce extends ItemSoup {
                                  ^
     symbol: class ItemSoup
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/ItemCreetleChip.java:11: error: cannot find symbol
-  public class ItemCreetleChip extends ItemFood {
-                                       ^
-    symbol: class ItemFood
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemSwordSH.java:11: error: cannot find symbol
-  public class ItemSwordSH extends ItemSword {
-                                   ^
-    symbol: class ItemSword
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemCompoundBow.java:38: error: cannot find symbol
-  public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
-                                       ^
-    symbol: class ItemBow
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/biome/BiomeDecoratorEmpty.java:6: error: cannot find symbol
   public class BiomeDecoratorEmpty extends BiomeDecorator {
                                            ^
@@ -19890,7 +19808,19 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:160: error: cannot find symbol
                     this.newRotationYaw = this.yRot = this.renderYawOffset = this.rotationYawHead = owner.renderYawOffset;
                                                                                  ^
-    symbol: variable rotationYawHead/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: interface expected here
+    symbol: variable rotationYawHead
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:205: error: cannot find symbol
+                    this.hurtResistantTime = 0;
+                        ^
+    symbol: variable hurtResistantTime
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:252: error: cannot find symbol
+           AABB aabb = this.getBoundingBox().copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
+                                                                 ^
+    symbol: variable width
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:252: error: cannot find symbol
+           AABB aabb = this.getBoundingBox().copy().contract(this.width / 5.0F, 0.0, this.width / 5.0F);
+                                                                                         ^
+    symbol: variable width/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:31: error: interface expected here
   public class ChunkProviderQR implements ChunkSource {
                                           ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderMoon.java:34: error: interface expected here
@@ -20821,7 +20751,17 @@ Execution failed for task ':compileJava'.
                                                                            ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:141: error: incompatible types: int cannot be converted to EquipmentSlot
                              player.setItemSlot(i, this.getItemBySlot(i));
-                                                                      ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                                                                      ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:200: error: incompatible types: int cannot be converted to EquipmentSlot
+              ItemStack stack = this.getItemBySlot(i);
+                                                   ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:204: error: incompatible types: int cannot be converted to EquipmentSlot
+                    this.setItemSlot(i, null);
+                                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:243: error: incompatible types: bad type in conditional expression
+        return this.hasCustomName() ? this.getName() : ((hero = HeroTracker.get(this)) != null ? hero.getLocalizedName() : super.getName().getString());
+                                                  ^
+      Component cannot be converted to String/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroIteration.java:50: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
         this.registryName = this.isDefault() ? hero.getRegistryName() : new ResourceLocation(s + "_" + key);
                                                                         ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/HeroRegistry.java:165: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
@@ -26173,6 +26113,11 @@ Execution failed for task ':compileJava'.
                                    ^
     symbol:   method getSmeltingExperience(ItemStack)
     location: class Item
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:29: error: cannot find symbol
+              if (!PotionItem.isSplash(potion.getDamageValue())) {
+                             ^
+    symbol:   method isSplash(int)
+    location: class PotionItem
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:32: error: cannot find symbol
                  potion1.setMetadata(potion.getDamageValue() | 16384);
                         ^
@@ -26183,11 +26128,21 @@ Execution failed for task ':compileJava'.
                     ^
     symbol:   method setMetadata(int)
     location: variable potion of type ItemStack
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:59: error: cannot find symbol
+              if (!PotionItem.isSplash(potion.getDamageValue())) {
+                             ^
+    symbol:   method isSplash(int)
+    location: class PotionItem
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:62: error: cannot find symbol
                  potion1.setMetadata(potion.getDamageValue() | 16384);
                         ^
     symbol:   method setMetadata(int)
     location: variable potion1 of type ItemStack
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:67: error: cannot find symbol
+        } else if (ingredient.getItem() == Items.potionitem && !PotionItem.isSplash(ingredient.getDamageValue())) {
+                                                                          ^
+    symbol:   method isSplash(int)
+    location: class PotionItem
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/nei/RecipeHandlerVialArrow.java:70: error: cannot find symbol
            potion.setMetadata(ingredient.getDamageValue() | 16384);
                  ^
@@ -26313,6 +26268,11 @@ Execution failed for task ':compileJava'.
              ^
     symbol:   method setMetadata(int)
     location: variable arrow of type ItemStack
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:35: error: cannot find symbol
+           if (!PotionItem.isSplash(potion.getDamageValue())) {
+                          ^
+    symbol:   method isSplash(int)
+    location: class PotionItem
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowTypeVial.java:37: error: cannot find symbol
               potion.setMetadata(potion.getDamageValue() & -8193 | 16384);
                     ^
@@ -27031,7 +26991,17 @@ Execution failed for task ':compileJava'.
               this.getNavigation().setPath(null, 0.0);
                                   ^
     symbol:   method setPath(<null>,double)
-    location: class PathNavigation/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
+    location: class PathNavigation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:186: error: cannot find symbol
+           FiskHeroes.proxy.tickSuitEntity(this, this.getWornSuit(), Phase.END);
+                           ^
+    symbol:   method tickSuitEntity(EntityIronMan,HeroIteration,Phase)
+    location: variable proxy of type CommonProxy
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:202: error: cannot find symbol
+                 stack.damageItem((int)Math.max(amount / 4.0F, 1.0F), this);
+                      ^
+    symbol:   method damageItem(int,EntityIronMan)
+    location: variable stack of type ItemStack/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
@@ -27203,7 +27173,13 @@ Execution failed for task ':compileJava'.
                                             ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthCrack.java:73: error: cannot assign a value to final variable y
               this.target.getDeltaMovement().y -= 0.65;
-                                            ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:29: error: import requires canonical name for EventType
+                                            ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:183: error: cannot assign a value to final variable y
+              this.getDeltaMovement().y *= d;
+                                     ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:225: error: cannot assign a value to final variable y
+                 this.getDeltaMovement().y += 0.7;
+                                        ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/chunk/ChunkProviderQR.java:29: error: import requires canonical name for EventType
   import com.fiskmods.heroes.common.compat.event.PopulateChunkEvent.Populate.EventType;
                                                                             ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:27: error: import requires canonical name for EventType
@@ -27302,5 +27278,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 34s
+BUILD FAILED in 28s
 2 actionable tasks: 2 executed
