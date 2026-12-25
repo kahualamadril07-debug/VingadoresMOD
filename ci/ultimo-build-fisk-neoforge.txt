@@ -19,142 +19,115 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.41s
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.57s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.51s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.77s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.84s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.24s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.50s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.93s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.03s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.19s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.30s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.80s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.31s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.63s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.77s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.40s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.37s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.41s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.22s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.08s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.74s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.25s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.15s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.90s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.06s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.12s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.37s
-Total runtime: 28.72s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.90s
+Total runtime: 38.29s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:54: error: cannot find symbol
-   public static java.util.List<StatusEffect> get(LivingEntity entity) {
-                                                  ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:59: error: cannot find symbol
-   public static StatusEffect get(LivingEntity entity, StatEffect effect) {
-                                  ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:64: error: cannot find symbol
-   public static boolean has(LivingEntity entity, StatEffect effect) {
-                             ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:73: error: cannot find symbol
-   public static void clear(LivingEntity entity) {
-                            ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:34: error: getChunks() has protected access in ChunkMap
-         for (net.minecraft.world.level.chunk.ChunkAccess chunk : serverLevel.getChunkSource().chunkMap.getChunks()) {
-                                                                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:34: error: incompatible types: ChunkHolder cannot be converted to ChunkAccess
-         for (net.minecraft.world.level.chunk.ChunkAccess chunk : serverLevel.getChunkSource().chunkMap.getChunks()) {
-                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:35: error: cannot find symbol
-            list.addAll(chunk.getBlockEntities().values());
-                             ^
-  symbol:   method getBlockEntities()
-  location: variable chunk of type ChunkAccess
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Climbing.java:112: error: cannot find symbol
-                     list.add(JsonHelper.readEnumSet(in, Climbing.Direction::valueOf));
-                                        ^
-  symbol:   method readEnumSet(JsonReader,Climbing.D[...]lueOf)
-  location: class JsonHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/power/prop/Leaping.java:43: error: cannot find symbol
-      return in.peek() == JsonToken.BEGIN_ARRAY ? new Leaping(JsonHelper.readArray(in, new float[2], t -> t)) : null;
-                                                                        ^
-  symbol:   method readArray(JsonReader,float[],(t)->t)
-  location: class JsonHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/augment/AugmentSet.java:91: error: cannot find symbol
-                              map.put(attribute, new AugmentEntry(attribute, ++index, JsonHelper.readArray(in, new float[2], f -> f)));
-                                                                                                ^
-  symbol:   method readArray(JsonReader,float[],(f)->f)
-  location: class JsonHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:69: error: cannot find symbol
-      return entity instanceof LivingEntity && has((LivingEntity)entity, effect);
-                               ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatusEffect.java:69: error: cannot find symbol
-      return entity instanceof LivingEntity && has((LivingEntity)entity, effect);
-                                                    ^
-  symbol:   class LivingEntity
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/effect/StatEffectV9.java:14: error: cannot find symbol
-         StatusEffect.add(entity, StatEffect.SPEED_SICKNESS, 32767, status.amplifier);
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:8: error: cannot find symbol
+import net.minecraft.resources.ResourceManager;
+                              ^
+  symbol:   class ResourceManager
+  location: package net.minecraft.resources
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/IJsonObject.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceManager;
+                              ^
+  symbol:   class ResourceManager
+  location: package net.minecraft.resources
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrailParticles.java:6: error: cannot find symbol
+import net.minecraft.util.StringUtils;
+                         ^
+  symbol:   class StringUtils
+  location: package net.minecraft.util
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:28: error: cannot find symbol
+   public static JsonTrail read(ResourceManager manager, String key) throws IOException {
+                                ^
+  symbol:   class ResourceManager
+  location: class JsonTrail
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:99: error: cannot find symbol
+   public void init(ResourceManager manager) throws IOException {
+                    ^
+  symbol:   class ResourceManager
+  location: class JsonTrail
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:110: error: cannot find symbol
+   public void postInit(ResourceManager manager) throws IOException {
+                        ^
+  symbol:   class ResourceManager
+  location: class JsonTrail
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/IJsonObject.java:10: error: cannot find symbol
+   default void init(ResourceManager manager) throws IOException {
                      ^
-  symbol:   method add(LivingEntity,StatEffect,int,int)
-  location: class StatusEffect
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/speedster/TrailHandler.java:66: error: cannot find symbol
-            && (variables || !type.flicker.get().isConfined() && HeroTracker.has(entity))
-                                          ^
-  symbol:   method get()
-  location: variable flicker of type JsonFlicker
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/speedster/TrailHandler.java:67: error: cannot find symbol
-            && Math.random() < type.flicker.get().getFrequency().floatValue()) {
-                                           ^
-  symbol:   method get()
-  location: variable flicker of type JsonFlicker
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/speedster/SpeedsterSoundHandler.java:67: error: cannot find symbol
-            SHResourceHandler.getV9Sounds().dispatchSoundAtEntity(entity, trigger);
-                                           ^
-  symbol:   method dispatchSoundAtEntity(LivingEntity,SoundTrigger)
-  location: class SoundDispatcher
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/speedster/SpeedsterSoundHandler.java:70: error: cannot find symbol
-            if (iter != null && (e = iter.hero.getEnabledModifier(entity, Modifier.SUPER_SPEED)) != null && e.getDispatcher().hasTrigger(trigger)) {
-                                                                                                                             ^
-  symbol:   method hasTrigger(SoundTrigger)
-  location: class SoundDispatcher
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/SoundOverrides.java:114: error: cannot find symbol
-               Set<String> set = JsonHelper.readStringSet(in, true);
-                                           ^
-  symbol:   method readStringSet(JsonReader,boolean)
-  location: class JsonHelper
+  symbol:   class ResourceManager
+  location: interface IJsonObject<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in interface IJsonObject
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/IJsonObject.java:13: error: cannot find symbol
+   default void postInit(ResourceManager manager) throws IOException {
+                         ^
+  symbol:   class ResourceManager
+  location: interface IJsonObject<T>
+  where T is a type-variable:
+    T extends IJsonObject<T> declared in interface IJsonObject
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrailRGB.java:5: error: cannot find symbol
+import net.minecraft.resources.ResourceManager;
+                              ^
+  symbol:   class ResourceManager
+  location: package net.minecraft.resources
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrailRGB.java:14: error: cannot find symbol
+   public JsonTrailRGB(ResourceManager manager, int step) throws IOException {
+                       ^
+  symbol:   class ResourceManager
+  location: class JsonTrailRGB
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrailParticles.java:26: error: cannot find symbol
+      if (StringUtils.isNullOrEmpty(this.texture.get())) {
+          ^
+  symbol:   variable StringUtils
+  location: class JsonTrailParticles
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-18 errors
+11 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798197200466.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798197557888.json
 
 FAILURE: Build failed with an exception.
 
@@ -166,5 +139,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 3s
+BUILD FAILED in 1m 22s
 2 actionable tasks: 2 executed
