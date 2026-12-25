@@ -19,45 +19,45 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.51s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.33s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.90s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.47s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.48s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.71s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.05s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.10s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.25s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.89s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.05s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.68s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.34s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.78s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.12s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.94s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.06s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.16s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.50s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.55s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.30s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.55s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.80s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.15s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.88s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.11s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.91s
-Total runtime: 42.45s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.16s
+Total runtime: 26.77s
 
 
 > Task :compileJava
@@ -78,24 +78,6 @@ public class EntityIllusionDrone extends FlyingMob {
                                                    ^
   symbol:   class FlyingMob
   location: class EntityIllusionDrone
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceSH.java:5: error: cannot find symbol
-import net.minecraft.world.damagesource.EntityDamageSource;
-                                       ^
-  symbol:   class EntityDamageSource
-  location: package net.minecraft.world.damagesource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceSH.java:9: error: cannot find symbol
-public class EntityDamageSourceSH extends EntityDamageSource implements IExtendedDamage<EntityDamageSourceSH> {
-                                          ^
-  symbol: class EntityDamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceIndirectSH.java:5: error: cannot find symbol
-import net.minecraft.world.damagesource.EntityDamageSourceIndirect;
-                                       ^
-  symbol:   class EntityDamageSourceIndirect
-  location: package net.minecraft.world.damagesource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceIndirectSH.java:9: error: cannot find symbol
-public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect implements IExtendedDamage<EntityDamageSourceIndirectSH> {
-                                                  ^
-  symbol: class EntityDamageSourceIndirect
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/GameProfileHelper.java:95: error: cannot find symbol
                this.cape = skin.cape();
                                ^
@@ -148,32 +130,11 @@ public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect imp
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/SHEntityAttributes.java:19: error: incompatible types: EntityType<EntityIllusionDrone> cannot be converted to EntityType<? extends LivingEntity>
       event.put(SHEntities.ILLUSION_DRONE.get(), EntityIllusionDrone.createAttributes().build());
                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceSH.java:9: error: type argument EntityDamageSourceSH is not within bounds of type-variable T
-public class EntityDamageSourceSH extends EntityDamageSource implements IExtendedDamage<EntityDamageSourceSH> {
-                                                                                        ^
-  where T is a type-variable:
-    T extends DamageSource,IExtendedDamage<T> declared in interface IExtendedDamage
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/CustomEntityDamageSourceSH.java:19: error: cannot find symbol
-      return Component.translatable(this.message, entity.getDisplayName(), this.getEntity().getDisplayName());
-                                                                               ^
-  symbol: method getEntity()
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/type/IExtendedDamage.java:53: error: cannot find symbol
          if (source.is(DamageTypeTags.IS_MAGIC)) {
                                      ^
   symbol:   variable IS_MAGIC
   location: interface DamageTypeTags
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/DamageSourceSH.java:23: error: no suitable constructor found for DamageType(String,String,float)
-      return Holder.direct(new DamageType("fiskheroes", "default", 0.0F));
-                           ^
-    constructor DamageType.DamageType(String,DamageScaling,float) is not applicable
-      (argument mismatch; String cannot be converted to DamageScaling)
-    constructor DamageType.DamageType(String,float,DamageEffects) is not applicable
-      (argument mismatch; String cannot be converted to float)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceIndirectSH.java:9: error: type argument EntityDamageSourceIndirectSH is not within bounds of type-variable T
-public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect implements IExtendedDamage<EntityDamageSourceIndirectSH> {
-                                                                                                        ^
-  where T is a type-variable:
-    T extends DamageSource,IExtendedDamage<T> declared in interface IExtendedDamage
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:35: error: cannot find symbol
    BURN("burn", t -> ((IExtendedDamage)t).setIndirect().put(DamageType.FIRE, 1.0F).setDamageIsAbsolute()),
                                                        ^
@@ -254,43 +215,14 @@ public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect imp
                                                                                                              ^
   symbol:   method setDamageBypassesInvulnerability()
   location: class DamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:62: error: incompatible types: EntityDamageSourceSH cannot be converted to T
-      this.func = entity -> (EntityDamageSourceSH)f.apply((T)(new EntityDamageSourceSH(s, entity)));
-                                                             ^
-  where T is a type-variable:
-    T extends DamageSource,IExtendedDamage<T> declared in constructor <T>ModDamageSources(String,Function<T,DamageSource>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:70: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("batarang", batarang, entity).put(DamageType.SHURIKEN, 1.0F).setDamageIsAbsolute();
-                                                                                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:74: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("throwingStar", throwingStar, entity).put(DamageType.SHURIKEN, 1.0F).setDamageIsAbsolute();
-                                                                                                                                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:78: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("fireball", fireball, entity).put(DamageType.FIRE, 1.0F).setDamageIsAbsolute();
-                                                                                                                                                        ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:94: error: cannot find symbol
       return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("laser", laser, entity).put(DamageType.ENERGY, 1.0F).setDamageIsAbsolute().setDamageBypassesInvulnerability();
                                                                                                                                                       ^
   symbol:   method setDamageBypassesInvulnerability()
   location: class DamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:98: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("icicle", icicle, entity).inherit(DamageProfiles.ICICLE).setDamageIsAbsolute();
-                                                                                                                                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:102: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("spike", spike, entity).inherit(DamageProfiles.SPIKE).setDamageIsAbsolute();
-                                                                                                                                                     ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:106: error: incompatible types: EntityIllusionDrone cannot be converted to Entity
       return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("bullet", drone, entity).put(DamageType.BULLET, 1.0F).setDamageIsAbsolute();
                                                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:110: error: incompatible types: DamageSource cannot be converted to DamageSourceProjectile
-      return (DamageSourceProjectile)new DamageSourceProjectile("bullet", entity, projectile).put(DamageType.BULLET, 1.0F).setDamageIsAbsolute();
-                                                                                                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:114: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("jab", tentacle, entity).inherit(DamageProfiles.TENTACLE_JAB).setDamageIsAbsolute();
-                                                                                                                                                             ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:118: error: incompatible types: DamageSource cannot be converted to EntityDamageSourceIndirectSH
-      return (EntityDamageSourceIndirectSH)new EntityDamageSourceIndirectSH("web", web, entity).inherit(DamageProfiles.IMPACT_WEB).setDamageIsAbsolute();
-                                                                                                                                                      ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:122: error: cannot find symbol
       return explosion != null && explosion.getExplosivePlacedBy() != null
                                            ^
@@ -301,14 +233,6 @@ public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect imp
                                                                  ^
   symbol:   method getExplosivePlacedBy()
   location: variable explosion of type FreezeExplosion
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:123: error: incompatible types: bad type in conditional expression
-         ? new EntityDamageSourceSH("explosion.player", explosion.getExplosivePlacedBy()).inherit(DamageProfiles.COLD_BALL).setIndirect()
-                                                                                                                                       ^
-    EntityDamageSourceSH cannot be converted to DamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/ModDamageSources.java:129: error: incompatible types: bad type in conditional expression
-         ? new EntityDamageSourceIndirectSH("explosion.player", grenade, grenade.getOwner()).inherit(DamageProfiles.GRENADE).setIndirect()
-                                                                                                                                        ^
-    EntityDamageSourceIndirectSH cannot be converted to DamageSource
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/spell/SpellWhip.java:41: error: cannot find symbol
             .getEntitiesOfClass(EntitySpellWhip.class, AABB.encapsulatingFullCube())
                                                            ^
@@ -364,58 +288,30 @@ public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect imp
                                                                                       ^
   symbol:   method encapsulatingFullCube()
   location: class AABB
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFlameBlast.java:37: error: incompatible types: EntityDamageSourceSH cannot be converted to DamageSource
-            } else if (entry.get(PowerProperty.DAMAGE_PROFILE).apply(target, entity, ModDamageSources.BURN.apply(entity), true)
-                                                                                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierEnergyProjection.java:52: error: incompatible types: EntityDamageSourceSH cannot be converted to DamageSource
-         entry.get(PowerProperty.DAMAGE_PROFILE).apply(target, entity, ModDamageSources.ENERGY.apply(entity), true);
-                                                                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierProjectileImmunity.java:36: error: incompatible types: DamageSource cannot be converted to DamageSourceProjectile
-      if (source instanceof DamageSourceProjectile dsp) {
-          ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierProjectileImmunity.java:37: error: cannot find symbol
          SimulatedProjectile projectile = dsp.getProjectile();
                                              ^
   symbol:   method getProjectile()
   location: variable dsp of type DamageSourceProjectile
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierResistance.java:40: error: incompatible types: DamageSource cannot be converted to DamageSourceProjectile
-         if (type == DamageType.BULLET && source instanceof DamageSourceProjectile dsp) {
-                                          ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierResistance.java:41: error: cannot find symbol
             SimulatedProjectile projectile = dsp.getProjectile();
                                                 ^
   symbol:   method getProjectile()
   location: variable dsp of type DamageSourceProjectile
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierHeatVision.java:48: error: incompatible types: EntityDamageSourceSH cannot be converted to DamageSource
-         entry.get(PowerProperty.DAMAGE_PROFILE).apply(target, entity, ModDamageSources.BURN.apply(entity), true);
-                                                                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierThorns.java:25: error: no suitable method found for apply(LivingEntity,LivingEntity,EntityDamageSourceSH,float,boolean)
-         profile.apply(
-                ^
-    method DamageProfile.apply(Entity,Entity,DamageSource,Supplier<Float>,boolean) is not applicable
-      (argument mismatch; EntityDamageSourceSH cannot be converted to DamageSource)
-    method DamageProfile.apply(Entity,Entity,DamageSource,float,boolean) is not applicable
-      (argument mismatch; EntityDamageSourceSH cannot be converted to DamageSource)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierImmunity.java:52: error: incompatible types: DamageSource cannot be converted to DamageSourceProjectile
-      if (type == DamageType.BULLET && source instanceof DamageSourceProjectile dsp) {
-                                       ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierImmunity.java:53: error: cannot find symbol
          SimulatedProjectile projectile = dsp.getProjectile();
                                              ^
   symbol:   method getProjectile()
   location: variable dsp of type DamageSourceProjectile
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierChargedBeam.java:68: error: incompatible types: EntityDamageSourceSH cannot be converted to DamageSource
-         entry.get(PowerProperty.DAMAGE_PROFILE).apply(target, entity, ModDamageSources.PLASMA.apply(entity), true);
-                                                                                                    ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-80 errors
+53 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798207874973.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798208081013.json
 
 FAILURE: Build failed with an exception.
 
@@ -427,5 +323,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 25s
+BUILD FAILED in 53s
 2 actionable tasks: 2 executed
