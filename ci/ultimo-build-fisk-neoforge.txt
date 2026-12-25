@@ -19,62 +19,225 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.48s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.56s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.62s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.73s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.08s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.30s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.62s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.02s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.16s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.18s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.14s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.40s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.26s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.36s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.34s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.10s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.06s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.78s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.81s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.01s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.52s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.44s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.43s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.90s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.26s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.05s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.50s
-Total runtime: 34.40s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.00s
+Total runtime: 37.71s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowType.java:57: error: incompatible types: ArrowType<T> cannot be converted to ArrowType<EntityTrickArrow>
-      return REGISTRY.getIDForObject(this);
-                                     ^
-  where T is a type-variable:
-    T extends EntityTrickArrow declared in class ArrowType
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/Hero.java:236: error: cannot find symbol
+   public SoundDispatcher getDispatcher() {
+          ^
+  symbol:   class SoundDispatcher
+  location: class Hero
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/Hero.java:237: error: cannot find symbol
+      return SoundDispatcher.EMPTY; // fiel: dispatcher de sons do herói (sons do traje na fase 3 lote som)
+             ^
+  symbol:   variable SoundDispatcher
+  location: class Hero
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/DamageProfile.java:128: error: cannot find symbol
+         ext.getExtendedDamage().clear();
+                                ^
+  symbol:   method clear()
+  location: class ExtendedDamage
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityStickyWeb.java:8: error: EntityStickyWeb is not abstract and does not override abstract method canPierceDurability(LivingEntity) in IPiercingProjectile
+public class EntityStickyWeb extends AbstractEntityWeb {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityImpactWeb.java:8: error: EntityImpactWeb is not abstract and does not override abstract method canPierceDurability(LivingEntity) in IPiercingProjectile
+public class EntityImpactWeb extends AbstractEntityWeb {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityRapidWeb.java:8: error: EntityRapidWeb is not abstract and does not override abstract method canPierceDurability(LivingEntity) in IPiercingProjectile
+public class EntityRapidWeb extends AbstractEntityWeb {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityRicochetWeb.java:8: error: EntityRicochetWeb is not abstract and does not override abstract method canPierceDurability(LivingEntity) in IPiercingProjectile
+public class EntityRicochetWeb extends AbstractEntityWeb {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/damage/DamageSourceProjectile.java:13: error: incompatible types: bad type in conditional expression
+      super(directEntity != null ? directEntity.damageSources().arrow(null, null).typeHolder() : net.minecraft.world.damagesource.DamageTypes.ARROW);
+                                                                                                                                             ^
+    ResourceKey<DamageType> cannot be converted to Holder<DamageType>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierHealingFactor.java:20: error: cannot find symbol
+      if (phase == TickPhase.END
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFireWeakness.java:25: error: cannot find symbol
+      if (phase == TickPhase.END && enabled && !entity.level().isClientSide()) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierShadowForm.java:26: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierEquipment.java:28: error: cannot find symbol
+      if (phase == TickPhase.END && entity.level().isClientSide()) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFlight.java:22: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFireResistance.java:17: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFireResistance.java:18: error: remainingFireTicks has private access in Entity
+         entity.remainingFireTicks = entry.get(PowerProperty.DURATION); // fiel: field_70174_ab
+               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFireResistance.java:24: error: remainingFireTicks has private access in Entity
+      entity.remainingFireTicks = 1; // fiel: field_70174_ab = 1
+            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierShield.java:20: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierCooldown.java:20: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierArchery.java:24: error: cannot find symbol
+      if (phase == TickPhase.END && entity.level().isClientSide() && entity instanceof Player player) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierInvisibility.java:21: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierGliding.java:32: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierBlade.java:20: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierPropelledFlight.java:20: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierSlowMotion.java:20: error: cannot find symbol
+      if (phase == TickPhase.END && enabled && entity.level().isClientSide() && !entry.get(PowerProperty.IS_TOGGLE)) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierWaterBreathing.java:15: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierFrostWalking.java:19: error: cannot find symbol
+      if (phase == TickPhase.END && enabled && !entity.level().isClientSide() && entity.onGround() && !entity.isInWater()) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierPotionImmunity.java:28: error: cannot find symbol
+      if (phase == TickPhase.START && enabled) {
+                            ^
+  symbol:   variable START
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierPotionImmunity.java:35: error: incompatible types: MobEffect cannot be converted to Holder<MobEffect>
+               entity.removeEffect(effect);
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierControlledFlight.java:32: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierSpellcasting.java:22: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierSpellcasting.java:24: error: invalid method reference
+            entry.get(PowerProperty.SPELLS).forEach(Spell::onUpdate);
+                                                    ^
+  cannot find symbol
+    symbol:   method onUpdate(E)
+    location: class Spell
+  where E is a type-variable:
+    E extends Object declared in class ArrayList
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierEterniumWeakness.java:25: error: cannot find symbol
+      if (phase == TickPhase.END && enabled && !entity.level().isClientSide() && entity.tickCount % 10 == 0) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierIntangibility.java:28: error: cannot find symbol
+      if (phase == TickPhase.END && enabled) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierSentryMode.java:22: error: cannot find symbol
+      if (phase == TickPhase.END) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierHover.java:20: error: cannot find symbol
+      if (phase == TickPhase.END && enabled && entity.level().isClientSide() && !entry.get(PowerProperty.IS_TOGGLE)) {
+                            ^
+  symbol:   variable END
+  location: class TickPhase
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ModifierSpeedDisintegration.java:24: error: cannot find symbol
+      if (phase == TickPhase.START && !entity.level().isClientSide()) {
+                            ^
+  symbol:   variable START
+  location: class TickPhase
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-1 error
+36 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798191638302.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798193119808.json
 
 FAILURE: Build failed with an exception.
 
@@ -86,5 +249,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 21s
+BUILD FAILED in 1m 30s
 2 actionable tasks: 2 executed
