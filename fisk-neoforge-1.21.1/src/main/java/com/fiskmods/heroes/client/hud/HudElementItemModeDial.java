@@ -5,7 +5,7 @@ import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
@@ -21,10 +21,11 @@ import org.joml.Matrix4f;
  */
 public class HudElementItemModeDial extends HudElement {
 
-   private static BufferBuilder vertex(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z) {
-      org.joml.Vector3f v = new org.joml.Vector3f(x, y, z);
-      v.mul(matrix);
-      return buffer.vertex(v.x, v.y, v.z);
+   private static com.mojang.blaze3d.vertex.VertexConsumer vertex(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z) {
+      float nx = matrix.m00() * x + matrix.m10() * y + matrix.m20() * z + matrix.m30();
+      float ny = matrix.m01() * x + matrix.m11() * y + matrix.m21() * z + matrix.m31();
+      float nz = matrix.m02() * x + matrix.m12() * y + matrix.m22() * z + matrix.m32();
+      return buffer.addVertex(nx, ny, nz);
    }
    private final float[] highlight;
    private final float[] prevHighlight;
@@ -102,14 +103,14 @@ public class HudElementItemModeDial extends HudElement {
             float hl = this.getHighlight(i);
             Vec3 seg = SHRenderHelper.fade(0, this.state.color, hl);
             float sa = 0.15F + hl * 0.4F;
-            BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+            BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
             for (float f = angleIncr; f > 0.0F; f--) {
                float rad0 = (float)Math.toRadians(offset + f + i * angleIncr - 1.0F);
                float rad1 = (float)Math.toRadians(offset + f + i * angleIncr);
-               vertex(buffer, matrix, Mth.cos(rad1) * r0, Mth.sin(rad1) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               vertex(buffer, matrix, Mth.cos(rad1) * r1, Mth.sin(rad1) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               vertex(buffer, matrix, Mth.cos(rad0) * r1, Mth.sin(rad0) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
-               vertex(buffer, matrix, Mth.cos(rad0) * r0, Mth.sin(rad0) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+               vertex(buffer, matrix, Mth.cos(rad1) * r0, Mth.sin(rad1) * r0, 0.0F).setColor((float)seg.x, (float)seg.y, (float)seg.z, sa);
+               vertex(buffer, matrix, Mth.cos(rad1) * r1, Mth.sin(rad1) * r1, 0.0F).setColor((float)seg.x, (float)seg.y, (float)seg.z, sa);
+               vertex(buffer, matrix, Mth.cos(rad0) * r1, Mth.sin(rad0) * r1, 0.0F).setColor((float)seg.x, (float)seg.y, (float)seg.z, sa);
+               vertex(buffer, matrix, Mth.cos(rad0) * r0, Mth.sin(rad0) * r0, 0.0F).setColor((float)seg.x, (float)seg.y, (float)seg.z, sa);
             }
 
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
