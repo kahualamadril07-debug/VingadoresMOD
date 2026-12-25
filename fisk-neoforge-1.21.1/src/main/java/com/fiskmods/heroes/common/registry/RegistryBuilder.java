@@ -42,7 +42,7 @@ public class RegistryBuilder {
    /** fiel: nomes de ore dictionary originais, preservados (nomeDoRegistro -> oreNames). */
    public static final Map<String, List<String>> ORE_ENTRIES = new LinkedHashMap<>();
    /** fiel: membros de cada aba criativa original (aba -> itens registrados nela). */
-   public static final Map<Supplier<CreativeModeTab>, List<Supplier<Item>>> TAB_ENTRIES = new LinkedHashMap<>();
+   public static final Map<String, List<Supplier<Item>>> TAB_ENTRIES = new LinkedHashMap<>();
    /** fiel: tile entities registradas (nome -> tipo). */
    public static final Map<String, BlockEntityType<?>> TILE_ENTRIES = new LinkedHashMap<>();
    private static BlockEntityType<?> fallbackTileType;
@@ -90,15 +90,21 @@ public class RegistryBuilder {
       return new RegistryBuilder.ItemRegistryBuilder(name);
    }
 
-   /** fiel: popula o conteudo das abas criativas (chamado pelas abas no 1.21.1). */
-   public static void fillTab(CreativeModeTab tab, java.util.function.Consumer<net.minecraft.world.item.ItemStack> out) {
-      for (Map.Entry<Supplier<CreativeModeTab>, List<Supplier<Item>>> e : TAB_ENTRIES.entrySet()) {
-         if (e.getKey().get() == tab) {
-            for (Supplier<Item> s : e.getValue()) {
-               out.accept(new net.minecraft.world.item.ItemStack(s.get()));
-            }
+   /** fiel: popula o conteudo das abas criativas pelo nome de registro da aba (1.21.1). */
+   public static void fillTabByName(String tabName, java.util.function.Consumer<net.minecraft.world.item.ItemStack> out) {
+      List<Supplier<Item>> list = TAB_ENTRIES.get(tabName);
+      if (list != null) {
+         for (Supplier<Item> s : list) {
+            out.accept(new net.minecraft.world.item.ItemStack(s.get()));
          }
       }
+   }
+
+   private static String tabKey(Supplier<CreativeModeTab> tab) {
+      if (tab instanceof net.neoforged.neoforge.registries.DeferredHolder<?, ?> h) {
+         return h.getId().getPath();
+      }
+      return tab == null ? null : "misc";
    }
 
    public static class BlockRegistryBuilder {
@@ -167,9 +173,9 @@ public class RegistryBuilder {
             ORE_ENTRIES.computeIfAbsent(this.name, k -> new ArrayList<>()).addAll(Arrays.asList(this.oreNames));
          }
 
-         final Supplier<CreativeModeTab> tab = this.tab;
-         if (tab != null) {
-            TAB_ENTRIES.computeIfAbsent(tab, k -> new ArrayList<>()).add(() -> block.asItem());
+         final String tabKey = tabKey(this.tab);
+         if (this.tab != null) {
+            TAB_ENTRIES.computeIfAbsent(tabKey, k -> new ArrayList<>()).add(() -> block.asItem());
          } else if (RegistryBuilder.hideWithoutTab) {
             RegistryBuilder.exceptions.add(null); // fiel: marcador de item oculto (resolvido pos-registro)
          }
@@ -229,9 +235,9 @@ public class RegistryBuilder {
             ORE_ENTRIES.computeIfAbsent(this.name, k -> new ArrayList<>()).addAll(Arrays.asList(this.oreNames));
          }
 
-         final Supplier<CreativeModeTab> tab = this.tab;
-         if (tab != null) {
-            TAB_ENTRIES.computeIfAbsent(tab, k -> new ArrayList<>()).add(() -> item);
+         final String tabKey = tabKey(this.tab);
+         if (this.tab != null) {
+            TAB_ENTRIES.computeIfAbsent(tabKey, k -> new ArrayList<>()).add(() -> item);
          } else if (RegistryBuilder.hideWithoutTab) {
             RegistryBuilder.exceptions.add(item);
          }

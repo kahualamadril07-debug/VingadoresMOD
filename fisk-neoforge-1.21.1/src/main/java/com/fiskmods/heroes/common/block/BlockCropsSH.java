@@ -36,7 +36,7 @@ public abstract class BlockCropsSH extends CropBlock {
          for (int z1 = -1; z1 <= 1; z1++) {
             float f1 = 0.0F;
             BlockState below = world.getBlockState(pos.offset(x1, -1, z1));
-            if (below.canSustainPlant(world, pos.offset(x1, -1, z1), net.minecraft.core.Direction.UP, this)) {
+            if (below.canSustainPlant(world, pos.offset(x1, -1, z1), net.minecraft.core.Direction.UP, this.defaultBlockState())) {
                f1 = 1.0F;
                if (below.is(net.minecraft.world.level.block.Blocks.FARMLAND)) {
                   f1 = 3.0F;

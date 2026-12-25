@@ -111,6 +111,8 @@ public class ModBlocks {
    public static Block radiantOlivineDust2;
    public static Block quantumMatterSlabDummy; // nao registrado (placeholder fiel)
 
+   public static Block treadmill;
+
    public ModBlocks() {
    }
 

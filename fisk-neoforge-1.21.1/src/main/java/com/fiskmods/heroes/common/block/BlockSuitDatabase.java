@@ -28,4 +28,13 @@ public class BlockSuitDatabase extends BaseEntityBlock {
    }
 
    // fiel a func_149727_a (onBlockActivated): abre GUI 9/10 — comportamento completo na fase 3
+
+
+   // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
+   private static final com.mojang.serialization.MapCodec<BlockSuitDatabase> CODEC = com.mojang.serialization.MapCodec.unit(new BlockSuitDatabase());
+
+   @Override
+   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+      return CODEC;
+   }
 }

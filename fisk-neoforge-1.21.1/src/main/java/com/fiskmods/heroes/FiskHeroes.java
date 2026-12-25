@@ -49,7 +49,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes"))
          .icon(() -> new ItemStack(ModItems.metahumanLog != null ? ModItems.metahumanLog : net.minecraft.world.item.Items.BOOK))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_SUITS.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes", out::accept))
          .build());
 
    // fiel: icone ModItems.tutridiumGem
@@ -57,7 +57,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.items"))
          .icon(() -> new ItemStack(ModItems.tutridiumGem != null ? ModItems.tutridiumGem : net.minecraft.world.item.Items.BOOK))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ITEMS.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.items", out::accept))
          .build());
 
    // fiel: icone ModBlocks.tutridiumBlock
@@ -65,7 +65,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.blocks"))
          .icon(() -> new ItemStack(ModBlocks.tutridiumBlock != null ? ModBlocks.tutridiumBlock : net.minecraft.world.item.Items.STONE))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_BLOCKS.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.blocks", out::accept))
          .build());
 
    // fiel: icone ModItems.captainAmericasShield
@@ -73,7 +73,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.equipment"))
          .icon(() -> new ItemStack(ModItems.captainAmericasShield != null ? ModItems.captainAmericasShield : net.minecraft.world.item.Items.SHIELD))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_EQUIPMENT.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.equipment", out::accept))
          .build());
 
    // fiel: icone ModItems.compoundBow
@@ -81,7 +81,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.archery"))
          .icon(() -> new ItemStack(ModItems.compoundBow != null ? ModItems.compoundBow : net.minecraft.world.item.Items.BOW))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_ARCHERY.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.archery", out::accept))
          .build());
 
    // fiel: CreativeTabFirearms — icone ModItems.bullet
@@ -89,7 +89,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.firearms"))
          .icon(() -> new ItemStack(ModItems.bullet != null ? ModItems.bullet : net.minecraft.world.item.Items.IRON_NUGGET))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_FIREARMS.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.firearms", out::accept))
          .build());
 
    // fiel: icone ModBlocks.displayStand
@@ -97,7 +97,7 @@ public class FiskHeroes {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.fiskheroes.display"))
          .icon(() -> new ItemStack(ModBlocks.displayStand != null ? ModBlocks.displayStand : net.minecraft.world.item.Items.ARMOR_STAND))
-         .displayItems((params, out) -> RegistryBuilder.fillTab(TAB_DISPLAY.get(), out::accept))
+         .displayItems((params, out) -> RegistryBuilder.fillTabByName("fiskheroes.display", out::accept))
          .build());
 
    public static CommonProxy proxy;

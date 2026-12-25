@@ -10,11 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class BlockModStairs extends StairBlock {
    public BlockModStairs(Block block, int metadata) {
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block));
+      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()));
    }
 
    public BlockModStairs(Block block, int metadata, float hardness, float resistance) {
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block).strength(hardness, resistance));
+      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()).strength(hardness, resistance));
    }
 
    public BlockModStairs(BlockState state, BlockBehaviour.Properties properties) {

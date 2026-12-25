@@ -11,4 +11,13 @@ public class BlockMoonshroom extends net.minecraft.world.level.block.BushBlock {
    public BlockMoonshroom(float light) {
       super(Material.props(Material.plants, 0.0F, -1.0F, light, net.minecraft.world.level.block.SoundType.GRASS));
    }
+
+
+   // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
+   private static final com.mojang.serialization.MapCodec<BlockMoonshroom> CODEC = com.mojang.serialization.MapCodec.unit(new BlockMoonshroom());
+
+   @Override
+   public com.mojang.serialization.MapCodec<? extends BushBlock> codec() {
+      return CODEC;
+   }
 }

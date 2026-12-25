@@ -40,7 +40,7 @@ public class BlockFrostedIce extends IceBlock {
 
    protected void tryMelt(Level world, BlockPos pos, RandomSource rand, boolean cascade) {
       BlockState state = world.getBlockState(pos);
-      int metadata = state.getValueOrDefault(FROST, 0);
+      int metadata = state.getOptionalValue(FROST).orElse(0);
       if (metadata < 3) {
          world.setBlock(pos, state.setValue(FROST, metadata + 1), 2);
          world.scheduleTick(pos, this, 20 + rand.nextInt(21));
@@ -67,7 +67,7 @@ public class BlockFrostedIce extends IceBlock {
          for (Direction dir : Direction.values()) {
             BlockPos p = pos.relative(dir);
             if (world.getBlockState(p).getBlock() == ModBlocks.iceLayer
-               && world.getBlockState(p).getValueOrDefault(LAYER_DIR, 0) == dir.ordinal()) {
+               && world.getBlockState(p).getOptionalValue(LAYER_DIR).orElse(-1) == dir.ordinal()) {
                world.removeBlock(p, false);
             }
          }
