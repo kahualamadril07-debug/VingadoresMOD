@@ -19,90 +19,427 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.38s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.80s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.56s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.35s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.86s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.42s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.07s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.35s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.13s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.56s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.73s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.50s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.03s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.59s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.03s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.31s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.75s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.99s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.22s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.42s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.78s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.84s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.19s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.96s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.02s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.82s
-Total runtime: 37.94s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.40s
+Total runtime: 27.59s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:112: error: cannot find symbol
-               if (this.mc.options.keySneak.isDown() == false && stack != null && (scope = IScopeWeapon.get(stack)) != null && scope.canUseScope(stack)) {
-                                  ^
-  symbol:   variable keySneak
-  location: variable options of type Options
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:102: error: cannot find symbol
-         net.minecraft.client.KeyMapping.setKeyBindState(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(button), event.getAction() == 1);
-                                        ^
-  symbol:   method setKeyBindState(Key,boolean)
-  location: class KeyMapping
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:216: error: cannot find symbol
-         boolean rightSwing = player.swinging && player.getSwingingArm() == InteractionHand.MAIN_HAND;
-                                                       ^
-  symbol:   method getSwingingArm()
-  location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:252: error: cannot find symbol
-                     this.mc.gameMode.attackEntity(this.mc.player, ehr.getEntity());
-                                     ^
-  symbol:   method attackEntity(LocalPlayer,Entity)
-  location: variable gameMode of type MultiPlayerGameMode
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:263: error: cannot find symbol
-            float f = (float)this.mc.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_REACH);
-                                                                                                                 ^
-  symbol:   variable BLOCK_REACH
-  location: class Attributes
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:274: error: cannot find symbol
-                        this.mc.gameMode.attackEntity(this.mc.player, target);
-                                        ^
-  symbol:   method attackEntity(LocalPlayer,Entity)
-  location: variable gameMode of type MultiPlayerGameMode
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientInputHandler.java:352: error: incompatible types: Window cannot be converted to long
-      return com.mojang.blaze3d.platform.InputConstants.isKeyDown(this.mc.getWindow(), 292);
-                                                                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/TemperatureHelper.java:14: error: package net.minecraft.world.biome does not exist
+import net.minecraft.world.biome.Biome;
+                                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:8: error: cannot find symbol
+import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+                                ^
+  symbol:   class DefaultVertexFormats
+  location: package com.mojang.blaze3d.vertex
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementObjective.java:10: error: cannot find symbol
+import net.minecraft.client.gui.components.FormattedText;
+                                          ^
+  symbol:   class FormattedText
+  location: package net.minecraft.client.gui.components
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:12: error: cannot find symbol
+import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+                                ^
+  symbol:   class DefaultVertexFormats
+  location: package com.mojang.blaze3d.vertex
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:13: error: cannot find symbol
+import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+                                ^
+  symbol:   class DefaultVertexFormats
+  location: package com.mojang.blaze3d.vertex
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:17: error: cannot find symbol
+import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+                                ^
+  symbol:   class DefaultVertexFormats
+  location: package com.mojang.blaze3d.vertex
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:8: error: cannot find symbol
+import com.mojang.blaze3d.vertex.DefaultVertexFormats;
+                                ^
+  symbol:   class DefaultVertexFormats
+  location: package com.mojang.blaze3d.vertex
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/TemperatureHelper.java:37: error: cannot find symbol
+      Biome biome = world.getBiome(new BlockPos(x, y, z)).value();
+      ^
+  symbol:   class Biome
+  location: class TemperatureHelper
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemChronosRifle.java:4: error: ItemChronosRifle is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemChronosRifle extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemRipHuntersGun.java:4: error: ItemRipHuntersGun is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemRipHuntersGun extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemDesertEagle.java:4: error: ItemDesertEagle is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemDesertEagle extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemColdGun.java:4: error: ItemColdGun is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemColdGun extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBeretta93R.java:4: error: ItemBeretta93R is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemBeretta93R extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemHeatGun.java:4: error: ItemHeatGun is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemHeatGun extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemGrapplingGun.java:4: error: ItemGrapplingGun is not abstract and does not override abstract method getMaxAmmo(ItemStack) in IReloadableWeapon
+public class ItemGrapplingGun extends ItemGun {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:90: error: cannot find symbol
+         this.graphics.pose().rotateY((float)Math.toRadians(80.0F));
+                             ^
+  symbol:   method rotateY(float)
+  location: class PoseStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:99: error: cannot find symbol
+            BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+                                                                                           ^
+  symbol:   variable DefaultVertexFormats
+  location: class HudElementItemModeDial
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:103: error: cannot find symbol
+               buffer.vertex(matrix, Mth.cos(rad1) * r0, Mth.sin(rad1) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                     ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:104: error: cannot find symbol
+               buffer.vertex(matrix, Mth.cos(rad1) * r1, Mth.sin(rad1) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                     ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:105: error: cannot find symbol
+               buffer.vertex(matrix, Mth.cos(rad0) * r1, Mth.sin(rad0) * r1, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                     ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:106: error: cannot find symbol
+               buffer.vertex(matrix, Mth.cos(rad0) * r0, Mth.sin(rad0) * r0, 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                     ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:112: error: cannot find symbol
+            BufferUploader.drawWithShader(buffer.end());
+                                                ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementItemModeDial.java:126: error: cannot find symbol
+            this.graphics.pose().rotateY((float)Math.toRadians(-80.0F));
+                                ^
+  symbol:   method rotateY(float)
+  location: class PoseStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/quiver/QuiverHelper.java:25: error: cannot find symbol
+      return quiver != null ? quiver.getType(quiver.getActiveSlot(player)) : null;
+                                                   ^
+  symbol:   method getActiveSlot(Player)
+  location: variable quiver of type Quiver
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudLayout.java:81: error: incompatible types: DeltaTracker cannot be converted to float
+            if (!e.preRender(type, w, h, mouseX, mouseY, event.getPartialTick())) {
+                                                                             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudLayout.java:104: error: incompatible types: DeltaTracker cannot be converted to float
+            e.postRender(type, w, h, mouseX, mouseY, event.getPartialTick());
+                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudLayout.java:120: error: incompatible types: DeltaTracker cannot be converted to float
+            e.preRender(HudElement.ElementType.HELMET, w, h, mouseX, mouseY, event.getPartialTick());
+                                                                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudLayout.java:125: error: incompatible types: DeltaTracker cannot be converted to float
+            e.postRender(HudElement.ElementType.ALL, w, h, mouseX, mouseY, event.getPartialTick());
+                                                                                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementObjective.java:56: error: cannot find symbol
+         List<FormattedCharSequence> lines = this.mc.font.split(FormattedText.of(this.criteriaDesc), maxWidth);
+                                                                ^
+  symbol:   variable FormattedText
+  location: class HudElementObjective
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementHotbar.java:41: error: cannot find symbol
+         boolean flag = this.mc.player.getAbilities().creativeMode;
+                                                     ^
+  symbol:   variable creativeMode
+  location: class Abilities
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:63: error: cannot find symbol
+               BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+                                                                                              ^
+  symbol:   variable DefaultVertexFormats
+  location: class HudElementPowerDial
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:85: error: cannot find symbol
+                     buffer.vertex(matrix, x + Mth.cos(rad1) * r[0], y + Mth.sin(rad1) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:86: error: cannot find symbol
+                     buffer.vertex(matrix, x + Mth.cos(rad1) * r[1], y + Mth.sin(rad1) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:87: error: cannot find symbol
+                     buffer.vertex(matrix, x + Mth.cos(rad0) * r[1], y + Mth.sin(rad0) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:88: error: cannot find symbol
+                     buffer.vertex(matrix, x + Mth.cos(rad0) * r[0], y + Mth.sin(rad0) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:95: error: cannot find symbol
+               BufferUploader.drawWithShader(buffer.end());
+                                                   ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:104: error: cannot find symbol
+            BufferBuilder needle = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+                                                                                           ^
+  symbol:   variable DefaultVertexFormats
+  location: class HudElementPowerDial
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:106: error: cannot find symbol
+            needle.vertex(matrix, x + Mth.cos(rad1) * r[0], y + Mth.sin(rad1) * r[0], 0.0F).color(0.0F, 0.0F, 0.0F, na).endVertex();
+                  ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable needle of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:107: error: cannot find symbol
+            needle.vertex(matrix, x + Mth.cos(rad1) * r2, y + Mth.sin(rad1) * r2, 0.0F).color(0.0F, 0.0F, 0.0F, na).endVertex();
+                  ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable needle of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:108: error: cannot find symbol
+            needle.vertex(matrix, x + Mth.cos(rad0) * r2, y + Mth.sin(rad0) * r2, 0.0F).color(0.0F, 0.0F, 0.0F, na).endVertex();
+                  ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable needle of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:109: error: cannot find symbol
+            needle.vertex(matrix, x + Mth.cos(rad0) * r[0], y + Mth.sin(rad0) * r[0], 0.0F).color(0.0F, 0.0F, 0.0F, na).endVertex();
+                  ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable needle of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerDial.java:113: error: cannot find symbol
+            BufferUploader.drawWithShader(needle.end());
+                                                ^
+  symbol:   method end()
+  location: variable needle of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:70: error: cannot find symbol
+                     BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+                                                                                                    ^
+  symbol:   variable DefaultVertexFormats
+  location: class HudElementPowerCircle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:90: error: cannot find symbol
+                        buffer.vertex(matrix, x + Mth.cos(rad1) * r[0], y + Mth.sin(rad1) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:91: error: cannot find symbol
+                        buffer.vertex(matrix, x + Mth.cos(rad1) * r[1], y + Mth.sin(rad1) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:92: error: cannot find symbol
+                        buffer.vertex(matrix, x + Mth.cos(rad0) * r[1], y + Mth.sin(rad0) * r[1], 0.0F).color(vr, vg, vb, va).endVertex();
+                              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:93: error: cannot find symbol
+                        buffer.vertex(matrix, x + Mth.cos(rad0) * r[0], y + Mth.sin(rad0) * r[0], 0.0F).color(vr, vg, vb, va).endVertex();
+                              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementPowerCircle.java:99: error: cannot find symbol
+                     BufferUploader.drawWithShader(buffer.end());
+                                                         ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementKeybinds.java:106: error: incompatible types: Type cannot be converted to int
+            return InputConstants.getKey(InputConstants.Type.KEYSYM, keyCode).getDisplayName().getString();
+                                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:105: error: cannot find symbol
+               this.graphics.pose().rotateX((float)Math.toRadians(80.0F));
+                                   ^
+  symbol:   method rotateX(float)
+  location: class PoseStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:116: error: cannot find symbol
+                  BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormats.POSITION_COLOR);
+                                                                                                 ^
+  symbol:   variable DefaultVertexFormats
+  location: class HudElementUtilityBelt
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:120: error: cannot find symbol
+                     buffer.vertex(matrix, Mth.cos(rad1) * r[0], Mth.sin(rad1) * r[0], 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:121: error: cannot find symbol
+                     buffer.vertex(matrix, Mth.cos(rad1) * r[1], Mth.sin(rad1) * r[1], 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:122: error: cannot find symbol
+                     buffer.vertex(matrix, Mth.cos(rad0) * r[1], Mth.sin(rad0) * r[1], 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:123: error: cannot find symbol
+                     buffer.vertex(matrix, Mth.cos(rad0) * r[0], Mth.sin(rad0) * r[0], 0.0F).color((float)seg.x, (float)seg.y, (float)seg.z, sa).endVertex();
+                           ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:129: error: cannot find symbol
+                  BufferUploader.drawWithShader(buffer.end());
+                                                      ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/hud/HudElementUtilityBelt.java:147: error: cannot find symbol
+                        this.graphics.pose().rotateX((float)Math.toRadians(-80.0F));
+                                            ^
+  symbol:   method rotateX(float)
+  location: class PoseStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:43: error: cannot find symbol
+            graphics.drawCenteredString(graphics.font(), entry.getIcon().text, 0, -4, c);
+                                                ^
+  symbol:   method font()
+  location: variable graphics of type GuiGraphics
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:73: error: cannot find symbol
+      BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormats.POSITION_COLOR);
+                                                                                            ^
+  symbol:   variable DefaultVertexFormats
+  location: class Node
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:80: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:81: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:82: error: cannot find symbol
+      buffer.vertex(matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:83: error: cannot find symbol
+      buffer.vertex(matrix, 12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:84: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:85: error: cannot find symbol
+      buffer.vertex(matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:86: error: cannot find symbol
+      buffer.vertex(matrix, 12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:87: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:88: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:89: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:90: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:91: error: cannot find symbol
+      buffer.vertex(matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:92: error: cannot find symbol
+      buffer.vertex(matrix, -12.0F * scale, 6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:93: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:94: error: cannot find symbol
+      buffer.vertex(matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:95: error: cannot find symbol
+      buffer.vertex(matrix, -12.0F * scale, -6.928203F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:96: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, 0.0F, z).color(r2, g2, b2, a2 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:97: error: cannot find symbol
+      buffer.vertex(matrix, 0.0F, -13.856406F * scale, z).color(r1, g1, b1, a1 / 255.0F).endVertex();
+            ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/nodes/Node.java:101: error: cannot find symbol
+      BufferUploader.drawWithShader(buffer.end());
+                                          ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/RenderPropEnergyManip.java:13: error: incompatible types: RenderPropEnergyManip cannot be converted to HeroRenderProp
+         return new RenderPropEnergyManip();
+                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/RenderPropEquipmentWheel.java:13: error: incompatible types: RenderPropEquipmentWheel cannot be converted to HeroRenderProp
+         return new RenderPropEquipmentWheel();
+                ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-7 errors
+80 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798219266776.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798220639015.json
 
 FAILURE: Build failed with an exception.
 
@@ -114,5 +451,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 34s
+BUILD FAILED in 1m 4s
 2 actionable tasks: 2 executed
