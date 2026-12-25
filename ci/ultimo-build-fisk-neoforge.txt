@@ -19,97 +19,158 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.55s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.38s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.75s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.55s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.30s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.94s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.03s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.63s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.58s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.89s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.78s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.76s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 7.25s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.09s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.69s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.10s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.49s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.42s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.18s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.50s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.36s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.68s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.92s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.24s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.03s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.99s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.70s
-Total runtime: 43.53s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.35s
+Total runtime: 27.71s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:20: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends BushBlock> codec() {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/ModBlocks.java:194: error: cannot find symbol
+      RegistryBuilder.BlockRegistryBuilder.registerTile("suit_fabricator", TileEntitySuitFabricator.class, suitFabricator, cosmicFabricator);
+                                          ^
+  symbol:   method registerTile(String,Class<TileEntitySuitFabricator>,Block,Block)
+  location: class BlockRegistryBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/ModBlocks.java:219: error: cannot find symbol
+      RegistryBuilder.BlockRegistryBuilder.registerTile("Display Stand", TileEntityDisplayStand.class, displayStand, displayStandTop, glassDisplayStand, glassDisplayStandTop, clayDisplayStand, clayDisplayStandTop, woodDisplayStand, woodDisplayStandTop);
+                                          ^
+  symbol:   method registerTile(String,Class<TileEntityDisplayStand>,Block,Block,Block,Block,Block,Block,Block,Block)
+  location: class BlockRegistryBuilder
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:130: error: ResourceLocation(String,String) has private access in ResourceLocation
+            tileEvent.register(Registries.BLOCK_ENTITY_TYPE, new ResourceLocation(domain, tileName.toLowerCase().replace(' ', '_')), type);
+                                                             ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:130: error: no suitable method found for register(ResourceKey<Registry<BlockEntityType<?>>>,ResourceLocation,BlockEntityType<CAP#1>)
+            tileEvent.register(Registries.BLOCK_ENTITY_TYPE, new ResourceLocation(domain, tileName.toLowerCase().replace(' ', '_')), type);
+                     ^
+    method RegisterEvent.<T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; BlockEntityType<CAP#1> cannot be converted to Supplier<T#1>))
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends BlockEntity from capture of ?
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:202: error: ResourceLocation(String,String) has private access in ResourceLocation
+            blockEvent.register(Registries.BLOCK, new ResourceLocation(RegistryBuilder.domain, this.name), block);
+                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:202: error: no suitable method found for register(ResourceKey<Registry<Block>>,ResourceLocation,T#1)
+            blockEvent.register(Registries.BLOCK, new ResourceLocation(RegistryBuilder.domain, this.name), block);
+                      ^
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,ResourceLocation,Supplier<T#2>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (argument mismatch; T#1 cannot be converted to Supplier<T#2>))
+    method RegisterEvent.<T#3>register(ResourceKey<? extends Registry<T#3>>,Consumer<RegisterHelper<T#3>>) is not applicable
+      (cannot infer type-variable(s) T#3
+        (actual and formal argument lists differ in length))
+  where T#1,T#2,T#3 are type-variables:
+    T#1 extends Block declared in method <T#1>register(T#1)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,ResourceLocation,Supplier<T#2>)
+    T#3 extends Object declared in method <T#3>register(ResourceKey<? extends Registry<T#3>>,Consumer<RegisterHelper<T#3>>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:213: error: ResourceLocation(String,String) has private access in ResourceLocation
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
                                                       ^
-  symbol:   class BushBlock
-  location: class BlockMoonshroom
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockTreadmill.java:26: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:213: error: no suitable method found for register(ResourceKey<Registry<Item>>,ResourceLocation,BlockItem)
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                           ^
+    method RegisterEvent.<T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; BlockItem cannot be converted to Supplier<T#1>))
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:221: error: ResourceLocation(String,String) has private access in ResourceLocation
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
                                                       ^
-  symbol:   class HorizontalDirectionalBlock
-  location: class BlockTreadmill
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWood.java:31: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:221: error: no suitable method found for register(ResourceKey<Registry<Item>>,ResourceLocation,Item)
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                           ^
+    method RegisterEvent.<T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; Item cannot be converted to Supplier<T#1>))
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:228: error: ResourceLocation(String,String) has private access in ResourceLocation
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
                                                       ^
-  symbol:   class BaseEntityBlock
-  location: class BlockDisplayStandWood
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandClay.java:29: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-                                                      ^
-  symbol:   class BaseEntityBlock
-  location: class BlockDisplayStandClay
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandWool.java:31: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-                                                      ^
-  symbol:   class BaseEntityBlock
-  location: class BlockDisplayStandWool
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStandGlass.java:31: error: cannot find symbol
-   public com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-                                                      ^
-  symbol:   class BaseEntityBlock
-  location: class BlockDisplayStandGlass
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:39: error: incompatible types: TriState cannot be converted to boolean
-            if (below.canSustainPlant(world, pos.offset(x1, -1, z1), net.minecraft.core.Direction.UP, this.defaultBlockState())) {
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockModStairs.java:13: error: cannot find symbol
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()));
-                                                               ^
-  symbol:   method copy(BlockState)
-  location: class Properties
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockModStairs.java:17: error: cannot find symbol
-      this(block.defaultBlockState(), BlockBehaviour.Properties.copy(block.defaultBlockState()).strength(hardness, resistance));
-                                                               ^
-  symbol:   method copy(BlockState)
-  location: class Properties
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:228: error: no suitable method found for register(ResourceKey<Registry<Item>>,ResourceLocation,BlockItem)
+                  itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, itemName), bi);
+                           ^
+    method RegisterEvent.<T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; BlockItem cannot be converted to Supplier<T#1>))
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>register(ResourceKey<? extends Registry<T#1>>,ResourceLocation,Supplier<T#1>)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,Consumer<RegisterHelper<T#2>>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:287: error: ResourceLocation(String,String) has private access in ResourceLocation
+            itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, this.name), item);
+                                                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/registry/RegistryBuilder.java:287: error: no suitable method found for register(ResourceKey<Registry<Item>>,ResourceLocation,T#1)
+            itemEvent.register(Registries.ITEM, new ResourceLocation(RegistryBuilder.domain, this.name), item);
+                     ^
+    method RegisterEvent.<T#2>register(ResourceKey<? extends Registry<T#2>>,ResourceLocation,Supplier<T#2>) is not applicable
+      (cannot infer type-variable(s) T#2
+        (argument mismatch; T#1 cannot be converted to Supplier<T#2>))
+    method RegisterEvent.<T#3>register(ResourceKey<? extends Registry<T#3>>,Consumer<RegisterHelper<T#3>>) is not applicable
+      (cannot infer type-variable(s) T#3
+        (actual and formal argument lists differ in length))
+  where T#1,T#2,T#3 are type-variables:
+    T#1 extends Item declared in method <T#1>register(T#1)
+    T#2 extends Object declared in method <T#2>register(ResourceKey<? extends Registry<T#2>>,ResourceLocation,Supplier<T#2>)
+    T#3 extends Object declared in method <T#3>register(ResourceKey<? extends Registry<T#3>>,Consumer<RegisterHelper<T#3>>)
 Note: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/SyncedConfig.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-9 errors
+14 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798181984678.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798182682140.json
 
 FAILURE: Build failed with an exception.
 
@@ -121,5 +182,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 30s
+BUILD FAILED in 1m 3s
 2 actionable tasks: 2 executed
