@@ -4,6 +4,8 @@ import com.fiskmods.heroes.common.bullet.Bullet;
 import com.fiskmods.heroes.common.bullet.BulletTip;
 import com.fiskmods.heroes.common.item.weapon.IGun;
 import com.fiskmods.heroes.common.projectile.ProjectileRenderType;
+import com.fiskmods.heroes.client.particle.EntitySHGunSmokeFX;
+import com.fiskmods.heroes.client.particle.SHParticlesClient;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -13,6 +15,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -100,8 +103,15 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
                tip = bullet.getTip();
             }
 
-            // NOTA: origem refinada pelo IProjectileWeapon.getProjectileOffset e
-            // partículas (fumaça/casing) nos lotes weapons/particle/prop.
+            // NOTA: origem refinada pelo IProjectileWeapon.getProjectileOffset (lote weapons)
+            // e casing (ModelBulletCasing no lote model); fumaça de arma fiel:
+            if (entity.level() instanceof ClientLevel clientLevel) {
+               Vec3 look = entity.getViewVector(1.0F).scale(0.05F);
+               EntitySHGunSmokeFX smoke = new EntitySHGunSmokeFX(clientLevel, pos.x, pos.y, pos.z, look.x, look.y, look.z);
+               smoke.setScale(scale);
+               SHParticlesClient.spawnParticleClient(smoke);
+            }
+
             projectile.clientData = SHRenderHelper.hexToRGB(tip.getColor());
             projectile.ray.setClientOffset(pos);
          }

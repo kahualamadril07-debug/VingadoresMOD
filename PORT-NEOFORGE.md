@@ -438,3 +438,12 @@ smoke 2×, entrega do jar).
   DefaultWingAnimation e ControlledFlightWingAnimation fiéis (getMotion -> delta
   atual com nota lote SHClientUtils); DoubleIterator e GLProxy.RENDER criados
 - FSK (FskAnimation/ModelAnimationType/AnimationType/json) adiado à Fase 5
+
+### F4g (render de projéteis) ✓ 2026-12-21 — CI 51839743871 (`2f1f21cf`)
+- ProjectileRenderer/ProjectileRenderLayer/ProjectileRenderLayers fiéis
+  (PoseStack/RenderSystem no 1.21.1, notas dos equivalentes sem GL imediato)
+- BulletProjectileRenderer: tracer cônico BufferBuilder fiel; ProjectileRenderHandler:
+  RenderLevelStageEvent AFTER_ENTITIES, trilhas POSITION_COLOR, start-tracking
+  primeira pessoa fiel (terceira pessoa nos lotes model/prop)
+- ProjectileRenderType: BULLET_SUIT/BULLET_GUN -> BulletProjectileRenderer via FQCN
+  (classe comum sem importar o cliente); Laser/beam com o lote render hero

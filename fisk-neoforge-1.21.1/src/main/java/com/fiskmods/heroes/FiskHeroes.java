@@ -126,6 +126,8 @@ public class FiskHeroes {
       SHPotions.EFFECTS.register(modEventBus);
       SHSounds.SOUND_EVENTS.register(modEventBus);
       SHEntities.ENTITIES.register(modEventBus);
+      // tipos de partícula (providers no cliente abaixo)
+      com.fiskmods.heroes.client.particle.SHParticleType.initTypes().register(modEventBus);
 
       modEventBus.addListener(this::construction);
       modEventBus.addListener(this::onRegisterEvent);
@@ -141,6 +143,8 @@ public class FiskHeroes {
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);
          // fiel: registerEventHandler(ClientRenderHandler) no ClientProxy original
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientRenderHandler.INSTANCE);
+         // fiel: registro de providers de partícula (cliente)
+         modEventBus.addListener(com.fiskmods.heroes.client.particle.SHParticlesClient::registerProviders);
          // fiel: registerEntityRenderers() no ClientProxy.init original
          modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerEntityRenderers(e));
          // fiel: registerEventHandler(guiOverlay) no ClientProxy original (HUD)
