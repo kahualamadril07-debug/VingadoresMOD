@@ -222,7 +222,7 @@ public enum HeroPackEngine {
    @SubscribeEvent
    public void onServerConnectionFromClient(ServerConnectionFromClientEvent event) {
       if (this.lastPackData instanceof HeroPackSerializer) {
-         this.syncing.add(((NetHandlerPlayServer)event.handler).playerEntity.getUUID());
+         this.syncing.add(((ServerGamePacketListenerImpl)event.handler).playerEntity.getUUID());
          NetworkDispatcher dispatcher = NetworkDispatcher.get(event.manager);
          MessageHeroPacks.sync(
             (HeroPackSerializer)this.lastPackData, HeroPackEngine.ResourceReloadScope.ALL, false, t -> SHNetworkManager.wrapper.sendTo(t, dispatcher)

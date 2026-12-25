@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import com.fiskmods.heroes.common.compat.PotionHelper;
 import net.minecraft.util.Mth;
 
 public class PotionHelperSH {

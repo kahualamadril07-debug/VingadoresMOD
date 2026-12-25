@@ -36,7 +36,7 @@ public class AngelicaCompat {
       return isEnabled;
    }
 
-   public static void scheduleTerrainUpdate(RenderGlobal renderGlobal) {
+   public static void scheduleTerrainUpdate(LevelRenderer renderGlobal) {
       scheduleTerrainUpdate.invoke(renderGlobal);
    }
 }

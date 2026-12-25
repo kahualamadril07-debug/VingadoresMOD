@@ -221,7 +221,7 @@ public class ASMHooksClient {
 
    public static boolean skipRendering(boolean result, Block block, BlockGetter world, int x, int y, int z, int side) {
       return result
-         || shadowform && !(block instanceof BlockLeavesBase) && world.getBlockState(x, y, z) instanceof BlockLeavesBase
+         || shadowform && !(block instanceof LeavesBlock) && world.getBlockState(x, y, z) instanceof LeavesBlock
          || intangible && !SHConfig.get().canPhase(block) && SHConfig.get().canPhase(world.getBlockState(x, y, z));
    }
 

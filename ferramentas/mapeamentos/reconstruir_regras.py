@@ -10,6 +10,20 @@ REGRAS = []
 def add(pat, rep):
     REGRAS.append((pat, rep))
 
+add(r'net\.minecraft\.potion\.PotionHelper', 'com.fiskmods.heroes.common.compat.PotionHelper')
+add(r'net\.minecraft\.world\.level\.block\.BlockBasePressurePlate', 'net.minecraft.world.level.block.BasePressurePlateBlock')
+add(r'net\.minecraft\.world\.level\.block\.BlockLeavesBase', 'net.minecraft.world.level.block.LeavesBlock')
+add(r'net\.minecraft\.world\.level\.BlockBasePressurePlate', 'net.minecraft.world.level.block.BasePressurePlateBlock')
+add(r'net\.minecraft\.world\.level\.BlockLeavesBase', 'net.minecraft.world.level.block.LeavesBlock')
+add(r'net\.minecraft\.network\.NetHandlerPlayServer', 'net.minecraft.server.network.ServerGamePacketListenerImpl')
+add(r'net\.minecraft\.server\.network\.NetHandlerPlayServer', 'net.minecraft.server.network.ServerGamePacketListenerImpl')
+add(r'net\.minecraft\.client\.renderer\.RenderGlobal', 'net.minecraft.client.renderer.LevelRenderer')
+add(r'net\.minecraft\.client\.renderer\.RenderGlobal\.', 'net.minecraft.client.renderer.LevelRenderer.')
+add(r'net\.minecraft\.client\.renderer\.RenderGlobal\b', 'net.minecraft.client.renderer.LevelRenderer')
+add(r'cpw\.mods\.fml\.common\.event\.FMLConstructionEvent', 'com.fiskmods.heroes.common.compat.FMLConstructModEvent')
+add(r'cpw\.mods\.fml\.common\.network\.FMLNetworkEvent', 'com.fiskmods.heroes.common.network.FMLNetworkEvent')
+add(r'cpw\.mods\.fml\.common\.network\.handshake\.NetworkDispatcher', 'com.fiskmods.heroes.common.network.handshake.NetworkDispatcher')
+
 add(r'net\.minecraftforge\.event\.world\.ChunkEvent\.Load', 'com.fiskmods.heroes.common.compat.event.ChunkEvent.Load')
 add(r'net\.minecraftforge\.event\.world\.ChunkEvent', 'com.fiskmods.heroes.common.compat.event.ChunkEvent')
 add(r'net\.minecraftforge\.event\.terraingen\.DecorateBiomeEvent\.Post', 'com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Post')

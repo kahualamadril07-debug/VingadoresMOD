@@ -34,7 +34,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import com.fiskmods.heroes.common.compat.PotionHelper;
 import com.fiskmods.heroes.util.MovingObjectPosition;
 
 public class SHReflection {
@@ -62,11 +62,11 @@ public class SHReflection {
    private static SHReflection.GenericField<Object, Object> serverBeingAddedField;
    private static SHReflection.GenericField<Object, Boolean> addingServerField;
    @SideOnly(Side.CLIENT)
-   public static SHReflection.GenericField<RenderGlobal, WorldRenderer[]> worldRenderersField;
+   public static SHReflection.GenericField<LevelRenderer, WorldRenderer[]> worldRenderersField;
    @SideOnly(Side.CLIENT)
    private static SHReflection.GenericField<Object, List> worldRenderersToUpdateField;
    @SideOnly(Side.CLIENT)
-   private static SHReflection.GenericField<RenderGlobal, Object> worldRenderersToUpdateFieldOF;
+   private static SHReflection.GenericField<LevelRenderer, Object> worldRenderersToUpdateFieldOF;
    private static SHReflection.GenericMethod<Entity, Void> setSizeMethod;
    private static SHReflection.GenericMethod<LivingEntity, Integer> getArmSwingAnimationEndMethod;
    private static SHReflection.GenericMethod<Entity, Boolean> canTriggerWalkingMethod;
@@ -109,19 +109,19 @@ public class SHReflection {
       fovModifierHandPrevField = new SHReflection.GenericField<>(EntityRenderer.class, float.class, "field_78506_S", "fovModifierHandPrev");
       defaultResourcePacksField = new SHReflection.GenericField<>(Minecraft.class, List.class, "field_110449_ao", "defaultResourcePacks");
       mapRegisteredSpritesField = new SHReflection.GenericField<>(TextureMap.class, Map.class, "field_110574_e", "mapRegisteredSprites");
-      damagedBlocksField = new SHReflection.GenericField<>(RenderGlobal.class, Map.class, "field_72738_E", "damagedBlocks");
+      damagedBlocksField = new SHReflection.GenericField<>(LevelRenderer.class, Map.class, "field_72738_E", "damagedBlocks");
       currentScrollField = new SHReflection.GenericField<>(CreativeModeInventoryScreen.class, float.class, "field_147067_x", "currentScroll");
       serverBeingAddedField = new SHReflection.GenericField<>(GuiMultiplayer.class, ServerData.class, "field_146811_z");
       addingServerField = new SHReflection.GenericField<>(GuiMultiplayer.class, boolean.class, "field_146806_v");
       slotField = new SHReflection.GenericField<>(GuiContainer.class, Slot.class, "field_147006_u", "theSlot");
-      worldRenderersField = new SHReflection.GenericField<>(RenderGlobal.class, WorldRenderer[].class, "field_72765_l", "worldRenderers");
+      worldRenderersField = new SHReflection.GenericField<>(LevelRenderer.class, WorldRenderer[].class, "field_72765_l", "worldRenderers");
 
       try {
-         worldRenderersToUpdateField = new SHReflection.GenericField<>(RenderGlobal.class, List.class, "field_72767_j", "worldRenderersToUpdate");
+         worldRenderersToUpdateField = new SHReflection.GenericField<>(LevelRenderer.class, List.class, "field_72767_j", "worldRenderersToUpdate");
       } catch (IllegalArgumentException e) {
          try {
             Class c = Class.forName("CompactArrayList");
-            worldRenderersToUpdateFieldOF = new SHReflection.GenericField<>(RenderGlobal.class, c, "t");
+            worldRenderersToUpdateFieldOF = new SHReflection.GenericField<>(LevelRenderer.class, c, "t");
             worldRenderersToUpdateField = new SHReflection.GenericField<>(c, ArrayList.class, "list");
          } catch (ClassNotFoundException e1) {
             throw new RuntimeException(e);
@@ -199,7 +199,7 @@ public class SHReflection {
    }
 
    @SideOnly(Side.CLIENT)
-   public static List getWorldRenderersToUpdate(RenderGlobal renderGlobal) {
+   public static List getWorldRenderersToUpdate(LevelRenderer renderGlobal) {
       return worldRenderersToUpdateFieldOF != null
          ? worldRenderersToUpdateField.get(worldRenderersToUpdateFieldOF.get(renderGlobal))
          : worldRenderersToUpdateField.get(renderGlobal);

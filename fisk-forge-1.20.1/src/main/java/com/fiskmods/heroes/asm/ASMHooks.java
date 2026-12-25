@@ -85,7 +85,7 @@ public class ASMHooks {
             && (Vars.INTANGIBLE.get(entity) || Vars.SHADOWFORM.get(entity) || Vars.SCALE.get(entity) < 0.125F && entity.fallDistance < 0.5F);
    }
 
-   public static void unpressPressurePlate(BlockBasePressurePlate block, Level world, int x, int y, int z) {
+   public static void unpressPressurePlate(BasePressurePlateBlock block, Level world, int x, int y, int z) {
       block.setBlockBoundsBasedOnState(world, x, y, z);
 
       for (Entity entity : world.getEntitiesOfClass(
@@ -231,7 +231,7 @@ public class ASMHooks {
       }
    }
 
-   public static void addLeafCollisionBoxesToList(BlockLeavesBase block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
+   public static void addLeafCollisionBoxesToList(LeavesBlock block, Level world, int x, int y, int z, AABB aabb, List list, Entity entity) {
       if (!Vars.SHADOWFORM.get(entity)) {
          AABB aabb1 = block.getCollisionShape(world, x, y, z);
          if (aabb1 != null && aabb.intersectsWith(aabb1)) {
@@ -628,7 +628,7 @@ public class ASMHooks {
       }
    }
 
-   public static double getReachDistanceSq(NetHandlerPlayServer handler, double distSq) {
+   public static double getReachDistanceSq(ServerGamePacketListenerImpl handler, double distSq) {
       float f = SHHelper.getReachDistance(handler.playerEntity, Math.sqrt(distSq));
       return distSq * f * f;
    }
