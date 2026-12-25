@@ -26,7 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.PlaySoundEvent;
+import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
@@ -162,13 +162,13 @@ public enum ClientEventHandler {
          BlockEntity tile = this.mc.level.getBlockEntity(new BlockPos(x, y, z));
          if (tile instanceof SignBlockEntity sign) {
             for (int i = 0; i < 4; i++) {
-               if (sign.getFrontText().getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
+               if (sign.getFrontText().getMessage(i, false).getString().matches("bAtFiSh|BaTfIsH")) {
                   event.setSound(new PositionedSoundSarcastic(
                      positioned.getLocation(),
                      positioned.getVolume(),
                      positioned.getPitch() * pitchMultiplier,
                      positioned.isLooping(),
-                     positioned.getRepeatDelay(),
+                     positioned.getDelay(),
                      positioned.getAttenuation(),
                      (float)positioned.getX(),
                      (float)positioned.getY(),

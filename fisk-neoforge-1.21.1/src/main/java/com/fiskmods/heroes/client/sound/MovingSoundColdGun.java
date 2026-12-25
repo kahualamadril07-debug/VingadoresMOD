@@ -3,8 +3,7 @@ package com.fiskmods.heroes.client.sound;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.event.TickrateHandler;
 import com.fiskmods.heroes.common.item.ModItems;
-import net.minecraft.client.resources.sounds.AbstractSoundInstance;
-import net.minecraft.client.resources.sounds.TickableSound;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,13 +11,12 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Port fiel de MovingSoundColdGun (1.7.10): loop sonoro da cold gun em uso.
- * NOTA (1.21.1): MovingSound vira AbstractSoundInstance + TickableSound
- * (o donePlaying field_147668_j vira o flag done de isStopped()).
+ * NOTA (1.21.1): MovingSound vira AbstractTickableSoundInstance
+ * (o donePlaying field_147668_j vira stop()).
  */
-public class MovingSoundColdGun extends AbstractSoundInstance implements TickableSound {
+public class MovingSoundColdGun extends AbstractTickableSoundInstance {
    private static final RandomSource RANDOM = RandomSource.create();
    public final LivingEntity living;
-   private boolean done;
 
    public MovingSoundColdGun(LivingEntity entity, SHSounds sound) {
       super(sound.getEvent(), SoundSource.PLAYERS, RANDOM);
@@ -42,13 +40,8 @@ public class MovingSoundColdGun extends AbstractSoundInstance implements Tickabl
          this.pitch = TickrateHandler.clientTickrate / 20.0F;
          this.volume = this.volume();
       } else {
-         this.done = true;
+         this.stop();
       }
-   }
-
-   @Override
-   public boolean isStopped() {
-      return this.done;
    }
 
    public static class Loop extends MovingSoundColdGun implements IDistantSound {
