@@ -1974,8 +1974,14 @@ def translate_code(src, srg_tab):
     # apenas nos trechos de codigo — reprocessar por tokens
     return code
 
+_PACOTES_CACHE = {}
+
 def aplica_pacotes(txt):
-    """Uma passada com placeholders: regras nao reaplicam no texto ja reescrito."""
+    """Uma passada com placeholders: regras nao reaplicam no texto ja reescrito. (com cache)"""
+    _hit = _PACOTES_CACHE.get(txt)
+    if _hit is not None:
+        return _hit
+    txt_orig = txt
     placeholders = {}
     for pat, rep in PACKAGE_RENAMES:
         def _sub(m, rep=rep):
@@ -1985,7 +1991,10 @@ def aplica_pacotes(txt):
         txt = re.sub(pat, _sub, txt)
     for key, val in placeholders.items():
         txt = txt.replace(key, val)
+    _PACOTES_CACHE[txt_orig] = txt
     return txt
+
+_IMPORT_CACHE = {}
 
 def apply_segment(code, srg_tab):
     linhas = code.split('\n')
@@ -2002,8 +2011,14 @@ def apply_segment(code, srg_tab):
     if buf:
         out.append(('code', '\n'.join(buf)))
     partes = []
+    cls_pat = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CLASS_RENAMES if CLASS_RENAMES[k]) + r')\b')
     for tipo, txt in out:
         if tipo == 'import':
+            txt_imp = txt
+            _ic = _IMPORT_CACHE.get(txt)
+            if _ic is not None:
+                partes.append(_ic)
+                continue
             # 1a passada: regras de pacote
             txt = aplica_pacotes(txt)
             # class renames SEMPRE em imports que nao sao com.fiskmods
@@ -2011,7 +2026,6 @@ def apply_segment(code, srg_tab):
                 def cls_sub(m):
                     w = m.group(0)
                     return CLASS_RENAMES.get(w, w)
-                cls_pat = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CLASS_RENAMES if CLASS_RENAMES[k]) + r')\b')
                 txt = cls_pat.sub(cls_sub, txt)
                 # 2a passada: SO se o import atual nao aponta p/ classe valida 1.20.1
                 if not import_valido(txt):
