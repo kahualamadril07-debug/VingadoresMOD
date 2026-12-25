@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import java.util.function.Function;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import com.fiskmods.heroes.common.compat.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 

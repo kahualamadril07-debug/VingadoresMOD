@@ -5,7 +5,7 @@ import com.fiskmods.heroes.common.data.type.DataManager;
 import com.fiskmods.heroes.common.network.Side;
 import com.fiskmods.heroes.common.compat.SideOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.stats.StatFormatter;
+import com.fiskmods.heroes.common.compat.IStatStringFormat;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.I18n;
 

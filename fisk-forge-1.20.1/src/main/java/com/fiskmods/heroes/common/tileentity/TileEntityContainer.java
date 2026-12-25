@@ -4,7 +4,7 @@ import com.fiskmods.heroes.util.SHTileHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.Container;
+import com.fiskmods.heroes.common.compat.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

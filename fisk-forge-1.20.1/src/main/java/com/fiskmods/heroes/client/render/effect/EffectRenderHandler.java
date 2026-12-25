@@ -23,7 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import com.fiskmods.heroes.client.compat.event.RenderWorldLastEvent;
-import com.fiskmods.heroes.common.compat.EntityJoinLevelEvent;
+import com.fiskmods.heroes.common.compat.EntityJoinWorldEvent;
 import com.fiskmods.heroes.common.compat.event.WorldEvent.Load;
 import com.fiskmods.heroes.client.compat.GL11;
 

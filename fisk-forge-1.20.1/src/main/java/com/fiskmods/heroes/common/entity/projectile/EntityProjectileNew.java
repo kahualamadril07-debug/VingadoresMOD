@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import com.fiskmods.heroes.common.compat.Material;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.Projectile;
+import com.fiskmods.heroes.common.compat.Projectile;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;

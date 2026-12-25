@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiScreen;
 import com.fiskmods.heroes.common.compat.I18n;
-import net.minecraft.stats.StatFormatter;
+import com.fiskmods.heroes.common.compat.IStatStringFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 

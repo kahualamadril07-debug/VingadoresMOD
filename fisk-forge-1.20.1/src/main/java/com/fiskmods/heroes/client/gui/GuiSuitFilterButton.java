@@ -8,7 +8,7 @@ import com.fiskmods.heroes.pack.HeroPackLoader;
 import net.minecraft.client.Minecraft;
 import com.fiskmods.heroes.client.compat.GuiButton;
 import com.fiskmods.heroes.client.compat.GuiScreen;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import com.fiskmods.heroes.client.compat.screens.inventory.CreativeModeInventoryScreen;
 import com.fiskmods.heroes.client.compat.OpenGlHelper;
 import com.fiskmods.heroes.client.compat.GL11;
 

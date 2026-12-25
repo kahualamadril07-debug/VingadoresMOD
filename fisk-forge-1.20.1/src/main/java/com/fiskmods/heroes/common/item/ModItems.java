@@ -27,7 +27,7 @@ import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.core.Position;
-import net.minecraft.world.entity.projectile.Projectile;
+import com.fiskmods.heroes.common.compat.Projectile;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;

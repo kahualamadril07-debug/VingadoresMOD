@@ -3,7 +3,7 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
 import com.fiskmods.heroes.common.compat.FMLCommonHandler;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.Container;
+import com.fiskmods.heroes.common.compat.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import com.fiskmods.heroes.common.compat.MinecraftForge;

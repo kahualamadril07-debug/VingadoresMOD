@@ -77,7 +77,7 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
       return this;
    }
 
-   public CompoundTag getDataForWriting(LevelStorageSource.LevelStorageAccess handler, LevelData info) {
+   public CompoundTag getDataForWriting(LevelStorageAccess handler, LevelData info) {
       CompoundTag tag = new CompoundTag();
       LegacyHeroManager.INSTANCE.save(tag);
       TickrateHandler.INSTANCE.save(tag);
@@ -85,7 +85,7 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
       return tag;
    }
 
-   public void readData(LevelStorageSource.LevelStorageAccess handler, LevelData info, Map<String, Tag> propertyMap, CompoundTag tag) {
+   public void readData(LevelStorageAccess handler, LevelData info, Map<String, Tag> propertyMap, CompoundTag tag) {
       LegacyHeroManager.INSTANCE.readFromNBT(tag);
       TickrateHandler.INSTANCE.readFromNBT(tag);
       RuleHandler.INSTANCE.readFromNBT(tag);

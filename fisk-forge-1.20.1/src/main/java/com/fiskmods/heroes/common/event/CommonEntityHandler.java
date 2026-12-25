@@ -67,7 +67,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import com.fiskmods.heroes.common.compat.DimensionManager;
-import com.fiskmods.heroes.common.compat.EntityJoinLevelEvent;
+import com.fiskmods.heroes.common.compat.EntityJoinWorldEvent;
 import com.fiskmods.heroes.common.compat.living.LivingAttackEvent;
 import com.fiskmods.heroes.common.compat.living.LivingDeathEvent;
 import com.fiskmods.heroes.common.compat.living.LivingDropsEvent;
