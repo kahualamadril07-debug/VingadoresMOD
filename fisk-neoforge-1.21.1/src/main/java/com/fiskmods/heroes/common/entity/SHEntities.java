@@ -34,6 +34,7 @@ public class SHEntities {
    public static final DeferredHolder<EntityType<?>, EntityType<EntityFireBlast>> FIRE_BLAST = register("FireBlast", EntityFireBlast::new, 64, 10, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityEarthquake>> GROUND_SHOCKWAVE = register("GroundShockwave", EntityEarthquake::new, 64, 10, false);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityShadowDome>> SHADOW_DOME = register("ShadowDome", EntityShadowDome::new, 256, 10, false);
+   public static final DeferredHolder<EntityType<?>, EntityType<com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur>> SPEED_BLUR = register("SpeedBlur", com.fiskmods.heroes.common.entity.effect.EntitySpeedBlur::new, 64, 1, false); // fiel: afterimage do velocista
    public static final DeferredHolder<EntityType<?>, EntityType<EntityIcicle>> ICICLE = register("Icicle", EntityIcicle::new, 64, 10, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityCactusSpike>> CACTUS_SPIKE = register("CactusSpike", EntityCactusSpike::new, 64, 10, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityBatarang>> BATARANG = register("Batarang", EntityBatarang::new, 64, 10, true);

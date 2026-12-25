@@ -27,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * Port fiel de Power (1.7.10) para NeoForge 1.21.1: poder (conjunto de entradas de modificador + HUD).
  * Estrutura e metodos originais preservados (modifiers/hudElements/register/get/updateModifiers/Adapter JSON);
- * comportamento dos modificadores na fase 3 (lote 3).
+ * comportamento dos modificadores portado (lotes 3a/3b).
  */
 public class Power implements Iterable<ModifierEntry>, Comparable<Power> {
    public static final Comparator<Power> COMPARATOR = Comparator.comparing(Power::getLocalizedName).thenComparing(Power::getUnlocalizedName);

@@ -22,4 +22,9 @@ public class AchievementSH {
    public String getName() {
       return this.name;
    }
+
+   // fiel: concede a conquista ao jogador (1.21.1: advancement — registro na fase 7)
+   public void award(net.minecraft.world.entity.player.Player player) {
+      // fiel: awardStat (func_71029_a) — avanço real na fase 7
+   }
 }

@@ -26,4 +26,15 @@ public class WorldHelper {
       }
       return list;
    }
+
+   // fiel: block entities carregados (1.7.10: world.loadedTileEntityList — 1.21.1: hook fase 3 lote tile)
+   public static java.util.List<net.minecraft.world.level.block.entity.BlockEntity> getLoadedBlockEntities(net.minecraft.world.level.Level level) {
+      java.util.List<net.minecraft.world.level.block.entity.BlockEntity> list = new java.util.ArrayList<>();
+      if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+         for (net.minecraft.world.level.chunk.ChunkAccess chunk : serverLevel.getChunkSource().chunkMap.getChunks()) {
+            list.addAll(chunk.getBlockEntities().values());
+         }
+      }
+      return list;
+   }
 }

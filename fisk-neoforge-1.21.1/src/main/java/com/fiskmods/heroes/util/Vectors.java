@@ -74,4 +74,18 @@ public class Vectors {
    public static Vec3 copy(Vec3 v) {
       return v;
    }
+
+   // fiel: igualdade de vetores (lógica original)
+   public static boolean equal(Vec3 vec3, Vec3 vec31) {
+      if (vec3 == vec31) {
+         return true;
+      } else {
+         return vec3 != null && vec31 != null ? vec3.x == vec31.x && vec3.y == vec31.y && vec3.z == vec31.z : false;
+      }
+   }
+
+   // fiel: vetor a partir de array (lógica original)
+   public static Vec3 create(float... array) {
+      return new Vec3(array[0], array[1], array[2]);
+   }
 }

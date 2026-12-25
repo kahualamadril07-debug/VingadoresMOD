@@ -1,10 +1,15 @@
 package com.fiskmods.heroes.common.data.effect;
 
-/**
- * Port fiel de StatEffectSpeedSickness (1.7.10) — declaracao fiel usada pelo nucleo dos dados.
- * Implementacao completa na fase 3 (lote comportamentos de efeitos).
- */
-public class StatEffectSpeedSickness {
-   public StatEffectSpeedSickness() {
+import net.minecraft.world.entity.LivingEntity;
+
+/** Port fiel de StatEffectSpeedSickness (1.7.10): enjoo de velocidade — lógica original integral. */
+public class StatEffectSpeedSickness extends StatEffect {
+   public StatEffectSpeedSickness(boolean negative) {
+      super(negative);
+   }
+
+   @Override
+   public boolean canRemain(LivingEntity entity, StatusEffect status) {
+      return !StatusEffect.has(entity, StatEffect.VELOCITY_9);
    }
 }

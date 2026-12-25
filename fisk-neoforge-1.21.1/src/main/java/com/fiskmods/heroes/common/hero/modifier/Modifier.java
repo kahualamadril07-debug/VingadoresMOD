@@ -397,6 +397,11 @@ public class Modifier extends FiskRegistryEntry<Modifier> implements Comparable<
       return COMPARATOR.compare(this, o);
    }
 
+   // fiel: teste por entidade sem iteração (overload original)
+   public boolean test(LivingEntity entity) {
+      return this.test(entity, null);
+   }
+
    public boolean test(LivingEntity entity, HeroIteration iter) {
       return iter != null && iter.hero.hasEnabledModifier(entity, this);
    }

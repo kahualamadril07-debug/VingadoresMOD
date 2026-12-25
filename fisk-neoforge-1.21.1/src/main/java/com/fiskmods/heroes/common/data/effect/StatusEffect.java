@@ -49,4 +49,36 @@ public class StatusEffect implements Comparable<StatusEffect> {
    public int compareTo(StatusEffect o) {
       return Integer.compare(o.duration, this.duration);
    }
+
+   // fiel: efeitos ativos da entidade (lógica original via SHEntityData)
+   public static java.util.List<StatusEffect> get(LivingEntity entity) {
+      return com.fiskmods.heroes.common.data.SHEntityData.getData(entity).activeEffects;
+   }
+
+   // fiel: efeito específico da entidade (lógica original)
+   public static StatusEffect get(LivingEntity entity, StatEffect effect) {
+      return get(entity).stream().filter(t -> t.effect == effect).findFirst().orElse(null);
+   }
+
+   // fiel: entidade possui o efeito? (lógica original)
+   public static boolean has(LivingEntity entity, StatEffect effect) {
+      return get(entity, effect) != null;
+   }
+
+   public static boolean has(net.minecraft.world.entity.Entity entity, StatEffect effect) {
+      return entity instanceof LivingEntity && has((LivingEntity)entity, effect);
+   }
+
+   // fiel: limpa todos os efeitos (lógica original — rede fase 7)
+   public static void clear(LivingEntity entity) {
+      if (!entity.level().isClientSide()) {
+         java.util.List<StatusEffect> list = get(entity);
+         if (!list.isEmpty()) {
+            java.util.List<StatusEffect> removed = new java.util.ArrayList<>(list);
+            list.clear();
+            removed.forEach(t -> t.effect.onRemoved(entity, t, false));
+            // fiel: MessageUpdateEffects — rede na fase 7
+         }
+      }
+   }
 }

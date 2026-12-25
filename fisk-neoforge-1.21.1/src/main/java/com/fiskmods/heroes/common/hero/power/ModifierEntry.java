@@ -52,14 +52,25 @@ public class ModifierEntry implements IDispatchTarget<ModifierEntry> {
 
    public static ModifierEntry fromBytes(ByteBuf buf) {
       String powerName = SaveHelper.readUTF8String(buf);
-      int index = buf.readShort();
-      // fiel: resolucao pelo PowerRegistry (fase 3 — lote poderes)
-      return null;
+      int index = buf.readShort() & 65535; // fiel: buf.readShort() & '\uffff'
+      Power power = PowerRegistry.get(powerName);
+      return power != null ? power.get(index) : null;
+   }
+
+   // fiel: serializacao NBT original
+   public net.minecraft.nbt.CompoundTag writeToNBT(net.minecraft.nbt.CompoundTag nbt) {
+      nbt.putString("Power", this.power.getName());
+      nbt.putShort("Index", (short)this.index);
+      return nbt;
+   }
+
+   public static ModifierEntry readFromNBT(net.minecraft.nbt.CompoundTag nbt) {
+      Power power = PowerRegistry.get(nbt.getString("Power"));
+      return power != null ? power.get(nbt.getShort("Index") & 65535) : null;
    }
 
    public <T> T get(PowerProperty<T> property) {
-      PropertyGetter<T> getter = this.properties.get(property);
-      return getter != null ? getter.get() : null;
+      return (T)this.properties.get(property).get(); // fiel: original sem null-check
    }
 
    public Power getPower() {

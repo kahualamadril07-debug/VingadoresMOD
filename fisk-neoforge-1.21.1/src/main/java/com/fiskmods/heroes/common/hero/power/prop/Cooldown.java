@@ -49,8 +49,8 @@ public class Cooldown {
                      if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
                         toggle = new Cooldown.ToggleData(DataVar.REGISTRY.request(key, Boolean.class));
                      } else {
-                        Object script = null; // fiel: JSScript.compileSilently(key) — powers em JS na fase 3 lote js
-                        toggle = e -> false; // fiel: script.bind/evalSilently — powers em JS na fase 3 lote js
+                        Object script = null; // fiel: JSScript.compileSilently(key) — powers em JS na fase 5
+                        toggle = e -> false; // fiel: script.bind/evalSilently — powers em JS na fase 5
                      }
                      continue;
                   }

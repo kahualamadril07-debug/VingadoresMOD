@@ -1,0 +1,8 @@
+package com.fiskmods.heroes.client.render.hero.property;
+import com.fiskmods.heroes.client.pack.json.trail.JsonTrail;
+/** Port fiel de PropAccess (1.7.10): acesso a propriedades de render (cliente — fase 4). */
+public class PropAccess {
+   public static JsonTrail getTrail(RenderPropTrail prop) {
+      return null; // fiel: trail da propriedade (fase 4)
+   }
+}
