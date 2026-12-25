@@ -19,192 +19,84 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.40s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.60s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.83s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.89s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.49s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.45s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.23s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.87s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.52s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.15s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.67s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.97s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.73s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.42s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.52s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 8.64s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.90s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.12s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.02s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.76s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.31s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.21s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.82s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.97s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.12s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.56s
-Total runtime: 27.47s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.49s
+Total runtime: 43.67s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/GrenadeExplodeEvent.java:7: error: cannot find symbol
-import net.neoforged.bus.api.Cancelable;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/GrenadeExplodeEvent.java:8: error: cannot find symbol
+import net.neoforged.bus.api.ICancelable;
                             ^
-  symbol:   class Cancelable
+  symbol:   class ICancelable
   location: package net.neoforged.bus.api
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/GrenadeExplodeEvent.java:11: error: cannot find symbol
-@Cancelable
- ^
-  symbol: class Cancelable
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/GrenadeExplosion.java:95: error: cannot find symbol
-   public static void executeClient(Level world, ByteBuf buf) {
-                                                 ^
-  symbol:   class ByteBuf
-  location: class GrenadeExplosion
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:26: error: reference to BlockPos is ambiguous
-   public static void executeBlock(Level world, Vec3 hitVec, BlockPos pos, int side) {
-                                                             ^
-  both class com.fiskmods.heroes.common.BlockPos in com.fiskmods.heroes.common and class net.minecraft.core.BlockPos in net.minecraft.core match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:6: error: a type with the same simple name is already defined by the single-type-import of BlockPos
-import net.minecraft.core.BlockPos;
-^
+public class GrenadeExplodeEvent extends Event implements ICancelable {
+                                                          ^
+  symbol: class ICancelable
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/Raytrace.java:52: error: reference to ClipContext is ambiguous
       return world.clip(new net.minecraft.world.level.ClipContext(origin, target,
                         ^
   both constructor ClipContext(Vec3,Vec3,Block,Fluid,Entity) in ClipContext and constructor ClipContext(Vec3,Vec3,Block,Fluid,CollisionContext) in ClipContext match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/ProjectileTracker.java:22: error: incompatible types: ResourceLocation cannot be converted to Integer
-      return SHMapData.get(world).getProjectileTrackers().computeIfAbsent(world.dimension().location(), k -> new ProjectileTracker());
-                                                                                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/Projectile.java:113: error: incompatible types: Optional<Vec3> cannot be converted to HitResult
-            HitResult mop = aabb.clip(origin, target);
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/Projectile.java:139: error: incompatible types: Optional<Vec3> cannot be converted to HitResult
-            HitResult mop = aabb.clip(origin, target);
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/TrackingProjectile.java:48: error: cannot find symbol
-               SHRenderHelper.interpolate(this.ray.progress, this.ray.prevProgress)
-                             ^
-  symbol:   method interpolate(double,double)
-  location: class SHRenderHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/ProjectileRay.java:72: error: cannot find symbol
-      return Vectors.fromPitchYaw(pitch, yaw);
-                    ^
-  symbol:   method fromPitchYaw(float,float)
-  location: class Vectors
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletCasing.java:72: error: ResourceLocation(String,String) has private access in ResourceLocation
-      return new net.minecraft.resources.ResourceLocation(this.getDomain(), "textures/models/bullets/bullet_casing_" + this.getName() + ".png");
-             ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:123: error: cannot find symbol
-      BlockState state = world.getBlockState(pos.toMinecraft());
-                                                ^
-  symbol:   method toMinecraft()
-  location: variable pos of type BlockPos
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:126: error: cannot find symbol
-      MapColor mapColor = state.getMapColor(world, pos.toMinecraft());
-                                                      ^
-  symbol:   method toMinecraft()
-  location: variable pos of type BlockPos
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:135: error: cannot find symbol
-         float hardness = state.getDestroySpeed(world, pos.toMinecraft());
-                                                          ^
-  symbol:   method toMinecraft()
-  location: variable pos of type BlockPos
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:137: error: cannot find symbol
             if (state.is(BlockTags.SLABS) || state.is(BlockTags.WALLS) || state.is(BlockTags.FENCES) || state.is(BlockTags.PANE)) {
                                                                                                                           ^
   symbol:   variable PANE
   location: class BlockTags
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:147: error: cannot find symbol
-               flag = world.destroyBlock(pos.toMinecraft(), true);
-                                            ^
-  symbol:   method toMinecraft()
-  location: variable pos of type BlockPos
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:171: error: no suitable method found for apply(Entity,Entity,DamageSourceProjectile,BiFunction<Entity,Hero,Float>,boolean)
-      boolean flag = profile.apply(entity, shooter, ModDamageSources.causeBulletDamage(projectile, shooter), damageFunc, false);
-                            ^
-    method DamageProfile.apply(Entity,Entity,DamageSource,Supplier<Float>,boolean) is not applicable
-      (argument mismatch; BiFunction<Entity,Hero,Float> cannot be converted to Supplier<Float>)
-    method DamageProfile.apply(Entity,Entity,DamageSource,float,boolean) is not applicable
-      (argument mismatch; BiFunction<Entity,Hero,Float> cannot be converted to float)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/bullet/BulletTip.java:179: error: no suitable method found for playSound(<null>,double,double,double,SoundEvent,float,float)
-         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), com.fiskmods.heroes.client.sound.SHSounds.SUIT_BULLET_DEFLECT.getEvent(), 1.0F, 1.1F - entity.level().random.nextFloat() * 0.3F);
-                       ^
-    method LevelAccessor.playSound(Player,BlockPos,SoundEvent,SoundSource) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Entity,BlockPos,SoundEvent,SoundSource,float,float) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Player,BlockPos,SoundEvent,SoundSource,float,float) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Player,double,double,double,SoundEvent,SoundSource) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Player,double,double,double,SoundEvent,SoundSource,float,float) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Player,double,double,double,Holder<SoundEvent>,SoundSource,float,float) is not applicable
-      (actual and formal argument lists differ in length)
-    method Level.playSound(Player,Entity,SoundEvent,SoundSource,float,float) is not applicable
-      (actual and formal argument lists differ in length)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/projectile/ProjectileSimulator.java:62: error: incompatible types: Collection<ServerPlayer> cannot be converted to Collection<Player>
-      projectile.addTrackingPlayers(this.collectTrackingPlayers(ray));
-                                                               ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXType.java:23: error: cannot find symbol
    FISKTAG_EXPLODE(FiskTagExplosion::executeClient);
                    ^
   symbol:   variable FiskTagExplosion
   location: class SFXType
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/GrenadeExplosion.java:40: error: bad operand type GrenadeExplodeEvent for unary operator '!'
-      if (!NeoForge.EVENT_BUS.post(event)) {
-          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/GrenadeExplosion.java:56: error: method distanceTo in class Entity cannot be applied to given types;
-            double dist = entity.distanceTo(x, y, z) / size;
-                                ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:31: error: reference to BlockPos is ambiguous
-         BlockPos.toBytes(buf, pos);
-         ^
-  both class com.fiskmods.heroes.common.BlockPos in com.fiskmods.heroes.common and class net.minecraft.core.BlockPos in net.minecraft.core match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:57: error: reference to BlockPos is ambiguous
-         BlockPos pos = BlockPos.fromBytes(buf);
-         ^
-  both class com.fiskmods.heroes.common.BlockPos in com.fiskmods.heroes.common and class net.minecraft.core.BlockPos in net.minecraft.core match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:57: error: reference to BlockPos is ambiguous
-         BlockPos pos = BlockPos.fromBytes(buf);
-                        ^
-  both class com.fiskmods.heroes.common.BlockPos in com.fiskmods.heroes.common and class net.minecraft.core.BlockPos in net.minecraft.core match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/SFXBulletImpact.java:59: error: reference to BlockPos is ambiguous
-         if (!world.getBlockState(new BlockPos(pos.x, pos.y, pos.z)).isAir()) {
-                                      ^
-  both class com.fiskmods.heroes.common.BlockPos in com.fiskmods.heroes.common and class net.minecraft.core.BlockPos in net.minecraft.core match
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/DwarfStarExplosion.java:41: error: method distanceTo in class Entity cannot be applied to given types;
-         double dist = entity.distanceTo(x, y, z) / size;
-                             ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/sfx/GrenadeExplosion.java:41: error: cannot find symbol
+      if (!event.isCanceled()) {
+                ^
+  symbol:   method isCanceled()
+  location: variable event of type GrenadeExplodeEvent
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-28 errors
+6 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211074634.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211351754.json
 
 FAILURE: Build failed with an exception.
 
@@ -216,5 +108,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 57s
+BUILD FAILED in 1m 34s
 2 actionable tasks: 2 executed
