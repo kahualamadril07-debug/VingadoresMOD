@@ -1,0 +1,73 @@
+name: Compilar FiskHeroes NeoForge 1.21.1
+
+on:
+  push:
+    branches: [ "arena/**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build (javac)
+        id: build
+        working-directory: fisk-neoforge-1.21.1
+        run: gradle build --no-daemon 2>&1 | tee build-log.txt
+
+      - name: Guardar log em caso de falha
+        if: failure()
+        run: |
+          mkdir -p ci
+          cp fisk-neoforge-1.21.1/build-log.txt ci/ultimo-build-fisk-neoforge.txt 2>/dev/null || true
+          git config user.name "ci"
+          git config user.email "ci@local"
+          git add -f ci/ultimo-build-fisk-neoforge.txt
+          git commit -m "ci: log do build FiskHeroes NeoForge com falha [skip ci]" || true
+          git push || true
+
+      - name: Guardar jar pronto
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fiskheroes-neoforge-jar
+          path: fisk-neoforge-1.21.1/build/libs/*.jar
+
+      - name: Smoke servidor (runServer 600s, procura "Done (")
+        if: success()
+        working-directory: fisk-neoforge-1.21.1
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          echo "online-mode=false" > run/server.properties
+          echo "level-type=minecraft\\:flat" >> run/server.properties
+          echo "max-tick-time=-1" >> run/server.properties
+          timeout 600 gradle runServer --no-daemon 2>&1 | tee server-log.txt || true
+          if grep -q "Done (" server-log.txt; then
+            echo "SERVIDOR INICIOU OK"
+          else
+            echo "SERVIDOR FALHOU"
+            tail -100 server-log.txt
+            mkdir -p ../ci
+            cp server-log.txt ../ci/ultimo-server-fisk-neoforge.txt
+            cd ..
+            git config user.name "ci"
+            git config user.email "ci@local"
+            git add -f ci/ultimo-server-fisk-neoforge.txt
+            git commit -m "ci: log do servidor FiskHeroes NeoForge com falha [skip ci]" || true
+            git push || true
+            exit 1
+          fi
