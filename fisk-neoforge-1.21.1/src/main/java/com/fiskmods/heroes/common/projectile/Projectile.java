@@ -110,8 +110,9 @@ public abstract class Projectile {
          if (this.canCollideWith(entity)) {
             float border = entity.getBbHeight() + r;
             AABB aabb = entity.getBoundingBox().inflate(border, border, border);
-            HitResult mop = aabb.clip(origin, target);
-            if (mop != null) {
+            java.util.Optional<Vec3> clip = aabb.clip(origin, target);
+            if (clip.isPresent()) {
+               HitResult mop = new net.minecraft.world.phys.BlockHitResult(clip.get(), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(clip.get()), false);
                double d = origin.distanceTo(mop.getLocation());
                if (!(d >= maxDist)) {
                   map.put(mop, d);
@@ -136,12 +137,13 @@ public abstract class Projectile {
          if (this.canCollideWith(entity)) {
             float border = entity.getBbHeight() + r;
             AABB aabb = entity.getBoundingBox().inflate(border, border, border);
-            HitResult mop = aabb.clip(origin, target);
-            if (mop == null) {
+            java.util.Optional<Vec3> clip = aabb.clip(origin, target);
+            if (clip.isEmpty()) {
                if (aabb.contains(origin)) {
                   return new EntityHitResult(entity, origin);
                }
             } else {
+               HitResult mop = new net.minecraft.world.phys.BlockHitResult(clip.get(), net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(clip.get()), false);
                double d = origin.distanceTo(mop.getLocation());
                if (d < minDist) {
                   rayTrace = mop;

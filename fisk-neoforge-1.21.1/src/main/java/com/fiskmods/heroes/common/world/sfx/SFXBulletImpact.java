@@ -3,7 +3,6 @@ package com.fiskmods.heroes.common.world.sfx;
 import com.fiskmods.heroes.client.particle.SHParticleType;
 import com.fiskmods.heroes.common.BlockPos;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -56,7 +55,7 @@ public class SFXBulletImpact {
          float z = buf.readFloat();
          BlockPos pos = BlockPos.fromBytes(buf);
          int side = buf.readByte();
-         if (!world.getBlockState(new BlockPos(pos.x, pos.y, pos.z)).isAir()) {
+         if (!world.getBlockState(new net.minecraft.core.BlockPos(pos.x, pos.y, pos.z)).isAir()) {
             // fiel: partículas de crack do bloco + som — fase 4 (render/sons cliente)
          }
       }

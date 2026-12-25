@@ -38,7 +38,7 @@ public class TrackingProjectile extends Projectile {
       Vec3 v = this.ray.getOffsetPosition(0.0);
       int x = Mth.floor(v.x);
       int z = Mth.floor(v.z);
-      return world.hasChunkAt(new net.minecraft.core.BlockPos(x, 0, z)) ? world.getBrightness(net.minecraft.world.level.LightLayer.SKY, new net.minecraft.core.BlockPos(x, Mth.floor(v.y), z)) : 0;
+      return world.isLoaded(new net.minecraft.core.BlockPos(x, 0, z)) ? world.getBrightness(net.minecraft.world.level.LightLayer.SKY, new net.minecraft.core.BlockPos(x, Mth.floor(v.y), z)) : 0;
    }
 
    // fiel: fade do rastro (fase 4)

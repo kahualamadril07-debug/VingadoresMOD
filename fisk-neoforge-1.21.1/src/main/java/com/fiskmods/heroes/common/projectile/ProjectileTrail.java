@@ -46,6 +46,6 @@ public class ProjectileTrail {
    public int getBrightnessForRender(Level world, Vec3 v) {
       int x = Mth.floor(v.x);
       int z = Mth.floor(v.z);
-      return world.hasChunkAt(new net.minecraft.core.BlockPos(x, 0, z)) ? world.getBrightness(net.minecraft.world.level.LightLayer.SKY, new net.minecraft.core.BlockPos(x, Mth.floor(v.y), z)) : 0;
+      return world.isLoaded(new net.minecraft.core.BlockPos(x, 0, z)) ? world.getBrightness(net.minecraft.world.level.LightLayer.SKY, new net.minecraft.core.BlockPos(x, Mth.floor(v.y), z)) : 0;
    }
 }

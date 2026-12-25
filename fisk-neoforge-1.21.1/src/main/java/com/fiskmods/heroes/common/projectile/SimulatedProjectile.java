@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 public class SimulatedProjectile extends Projectile {
    public final ProjectileBehavior behavior;
    public final ProjectileRenderType renderType;
-   private final Collection<Player> trackingPlayers = new ArrayList<>();
+   private final Collection<ServerPlayer> trackingPlayers = new ArrayList<>();
    private final Set<Object> impacts = new HashSet<>();
 
    public SimulatedProjectile(short id, ProjectileRay ray, ProjectileBehavior behavior, ProjectileRenderType renderType) {
@@ -41,11 +41,11 @@ public class SimulatedProjectile extends Projectile {
       return flag && (!this.ray.isPiercing() || obj instanceof CollisionObject && !((CollisionObject)obj).canPierce(this));
    }
 
-   public void addTrackingPlayers(Collection<Player> trackingPlayers) {
+   public void addTrackingPlayers(Collection<ServerPlayer> trackingPlayers) {
       this.trackingPlayers.addAll(trackingPlayers);
    }
 
-   public Collection<Player> getTrackingPlayers() {
+   public Collection<ServerPlayer> getTrackingPlayers() {
       return Collections.unmodifiableCollection(this.trackingPlayers);
    }
 }

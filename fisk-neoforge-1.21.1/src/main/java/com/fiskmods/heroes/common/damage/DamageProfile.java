@@ -161,4 +161,26 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
    public float getDamage() {
       return this.damage;
    }
+
+   // fiel: apply com multiplicador BiFunction<Entity, Hero, Float> (original integral)
+   public <T extends net.minecraft.world.damagesource.DamageSource & com.fiskmods.heroes.common.damage.type.IExtendedDamage<T>> boolean apply(
+      Entity target, Entity attacker, T source, java.util.function.BiFunction<Entity, com.fiskmods.heroes.common.hero.Hero, Float> multiplier, boolean hasNotify
+   ) {
+      return this.apply(target, attacker, source, multiplier, com.fiskmods.heroes.common.hero.HeroTracker.get(attacker), hasNotify);
+   }
+
+   // fiel: apply com multiplicador BiFunction + hero explícito (original integral)
+   public <T extends net.minecraft.world.damagesource.DamageSource & com.fiskmods.heroes.common.damage.type.IExtendedDamage<T>> boolean apply(
+      Entity target, Entity attacker, T source, java.util.function.BiFunction<Entity, com.fiskmods.heroes.common.hero.Hero, Float> multiplier,
+      com.fiskmods.heroes.common.hero.Hero hero, boolean hasNotify
+   ) {
+      return this.apply(target, attacker, source, multiplier.apply(attacker, hero), hasNotify);
+   }
+
+   // fiel: apply com Function<Entity, T> de fonte (original integral)
+   public <T extends net.minecraft.world.damagesource.DamageSource & com.fiskmods.heroes.common.damage.type.IExtendedDamage<T>> boolean apply(
+      Entity target, Entity attacker, java.util.function.Function<Entity, T> source, boolean hasNotify
+   ) {
+      return this.apply(target, attacker, source.apply(attacker), hasNotify);
+   }
 }

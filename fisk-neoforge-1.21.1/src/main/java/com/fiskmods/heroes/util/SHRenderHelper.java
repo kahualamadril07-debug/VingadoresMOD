@@ -45,4 +45,9 @@ public class SHRenderHelper {
          return percentage == 0.0F ? getColorFromHex(from) : fade(getColorFromHex(from), getColorFromHex(to), percentage);
       }
    }
+
+   // fiel: interpolacao de ticks de render (lógica original)
+   public static double interpolate(double prev, double current) {
+      return current + (prev - current) * com.fiskmods.heroes.FiskHeroes.proxy.getRenderTickPartial();
+   }
 }

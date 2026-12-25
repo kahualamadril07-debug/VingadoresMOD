@@ -19,7 +19,7 @@ public class ProjectileTracker {
    }
 
    public static ProjectileTracker get(Level world) {
-      return SHMapData.get(world).getProjectileTrackers().computeIfAbsent(world.dimension().location(), k -> new ProjectileTracker());
+      return SHMapData.get(world).getProjectileTrackers().computeIfAbsent(world.dimension().hashCode(), k -> new ProjectileTracker());
    }
 
    public void tick(Level world) {

@@ -6,6 +6,7 @@ import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.damage.type.IExtendedDamage;
 import com.fiskmods.heroes.common.entity.projectile.EntityGrenade;
 import com.fiskmods.heroes.common.event.GrenadeExplodeEvent;
+import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,7 +38,7 @@ public class GrenadeExplosion {
       Level world, Entity exploder, GrenadeExplosion.GrenadeInfo info, double x, double y, double z, float size, DamageProfile profile, boolean affectsUser
    ) {
       GrenadeExplodeEvent event = new GrenadeExplodeEvent(world, exploder, info.grenade, profile, affectsUser, size, x, y, z);
-      if (!NeoForge.EVENT_BUS.post(event)) {
+      if (!event.isCanceled()) {
          x = event.x;
          y = event.y;
          z = event.z;
@@ -53,7 +54,7 @@ public class GrenadeExplosion {
          Vec3 vec3 = new Vec3(x, y, z);
 
          for (Entity entity : list) {
-            double dist = entity.distanceTo(x, y, z) / size;
+            double dist = Math.sqrt(entity.distanceToSqr(x, y, z)) / size;
             if (dist <= 1.0) {
                double d5 = entity.getX() - x;
                double d6 = entity.getY() + entity.getEyeHeight() - y;

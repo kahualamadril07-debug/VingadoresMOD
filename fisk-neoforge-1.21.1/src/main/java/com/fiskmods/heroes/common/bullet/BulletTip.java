@@ -12,7 +12,6 @@ import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.world.sfx.SFXBulletImpact;
 import java.util.function.BiFunction;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -21,6 +20,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
@@ -119,7 +119,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
 
    // fiel: colisão com bloco — destrói blocos macios conforme GriefRules.BULLET (lógica original integral)
    public void handleBlockCollision(SimulatedProjectile projectile, Level world, ProjectileTarget target, Vec3 direction) {
-      BlockPos pos = new BlockPos(target.blockPos.x, target.blockPos.y, target.blockPos.z);
+      com.fiskmods.heroes.common.BlockPos pos = new com.fiskmods.heroes.common.BlockPos(target.blockPos.x, target.blockPos.y, target.blockPos.z);
       BlockState state = world.getBlockState(pos.toMinecraft());
       Block block = state.getBlock();
       boolean flag = false;
@@ -176,7 +176,7 @@ public class BulletTip extends BulletComponentRegistry.BulletComponent<BulletTip
 
       if (!flag) {
          SFXBulletImpact.executeEntity(entity.level(), hitVec, direction);
-         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), com.fiskmods.heroes.client.sound.SHSounds.SUIT_BULLET_DEFLECT.getEvent(), 1.0F, 1.1F - entity.level().random.nextFloat() * 0.3F);
+         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), com.fiskmods.heroes.client.sound.SHSounds.SUIT_BULLET_DEFLECT.getEvent(), net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, 1.1F - entity.level().random.nextFloat() * 0.3F);
       }
 
       return flag;

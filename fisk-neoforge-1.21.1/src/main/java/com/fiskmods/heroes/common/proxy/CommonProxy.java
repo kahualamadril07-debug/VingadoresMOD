@@ -33,6 +33,10 @@ public abstract class CommonProxy {
       return false;
    }
 
+   public float getRenderTickPartial() {
+      return com.fiskmods.heroes.common.event.ClientRenderHandler.renderTickPartial;
+   }
+
    public float getRenderTick() {
       return 1.0F;
    }

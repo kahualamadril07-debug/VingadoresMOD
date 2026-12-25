@@ -38,7 +38,7 @@ public class DwarfStarExplosion {
       Vec3 vec3 = new Vec3(x, y, z);
 
       for (Entity entity : list) {
-         double dist = entity.distanceTo(x, y, z) / size;
+         double dist = Math.sqrt(entity.distanceToSqr(x, y, z)) / size;
          if (dist <= 1.0) {
             double d5 = entity.getX() - x;
             double d6 = entity.getY() + entity.getEyeHeight() - y;

@@ -4,12 +4,11 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.entity.projectile.EntityGrenade;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.Cancelable;
 import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancelable;
 
 /** Port fiel de GrenadeExplodeEvent (1.7.10): evento de explosão de granada — campos originais mutáveis. */
-@Cancelable
-public class GrenadeExplodeEvent extends Event {
+public class GrenadeExplodeEvent extends Event implements ICancelable {
    public final Level world;
    public final Entity exploder;
    public final EntityGrenade grenade;

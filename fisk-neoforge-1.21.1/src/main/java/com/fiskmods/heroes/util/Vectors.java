@@ -128,4 +128,10 @@ public class Vectors {
    public static net.minecraft.world.phys.AABB aabb(Vec3 a, Vec3 b) {
       return new net.minecraft.world.phys.AABB(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z), Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z));
    }
+
+   // fiel: fromPitchYaw (lógica original)
+   public static Vec3 fromPitchYaw(float pitch, float yaw) {
+      float f = (float)Math.cos(-pitch * ((float)Math.PI / 180F));
+      return new Vec3(Math.sin(-yaw * ((float)Math.PI / 180F)) * f, -Math.sin(-pitch * ((float)Math.PI / 180F)), Math.cos(-yaw * ((float)Math.PI / 180F)) * f);
+   }
 }

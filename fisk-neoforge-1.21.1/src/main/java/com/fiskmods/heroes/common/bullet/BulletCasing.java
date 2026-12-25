@@ -69,6 +69,6 @@ public class BulletCasing extends BulletComponentRegistry.BulletComponent<Bullet
 
    // fiel: textura do casing — fase 4 (render)
    public net.minecraft.resources.ResourceLocation getTextureLocation() {
-      return new net.minecraft.resources.ResourceLocation(this.getDomain(), "textures/models/bullets/bullet_casing_" + this.getName() + ".png");
+      return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(this.getDomain(), "textures/models/bullets/bullet_casing_" + this.getName() + ".png");
    }
 }
