@@ -76,6 +76,11 @@ public class CooldownContainer implements SaveHelper.ISerializableObject<Cooldow
       }
 
       @Override
+      public Tag writeToNBT(CooldownContainer container) {
+         return container != null ? container.writeToNBT() : null;
+      }
+
+      @Override
       public CooldownContainer readFromNBT(Tag tag) {
          if (tag instanceof ListTag nbttaglist && nbttaglist.getElementType() == 10) {
             CooldownContainer cooldowns = new CooldownContainer();

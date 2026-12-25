@@ -22,8 +22,8 @@ public enum Animation {
    SWING_SHOOT_LEFT("WEBSWING_SHOOT_LEFT", AnimationBehavior.BEHAVIOR_SWING_SHOOT),
    WEB_SHOOT_RIGHT("WEBSHOOTER_SHOOT_RIGHT"),
    WEB_SHOOT_LEFT("WEBSHOOTER_SHOOT_LEFT"),
-   WALL_CRAWL("WALL_CRAWL", AnimationBehavior.builder().persist().require(t -> WallCrawling.getCrawlSide(t) > 1)),
-   CEILING_CRAWL("CEILING_CRAWL", AnimationBehavior.builder().persist().override(t -> Vars.WALL_CRAWLING.get(t).invertTimer)),
+   WALL_CRAWL("WALL_CRAWL", AnimationBehavior.builder().persist().require(t -> WallCrawling.getCrawlSide((net.minecraft.world.entity.LivingEntity)t) > 1)),
+   CEILING_CRAWL("CEILING_CRAWL", AnimationBehavior.builder().persist().override(t -> (float)WallCrawling.getCrawlSide((net.minecraft.world.entity.LivingEntity)t) == 0 ? 1.0F : 0.0F)), // fiel: invertTimer (1.21.1: lado 0 = teto)
    FLIGHT_DIVE("FLIGHT_DIVE", AnimationBehavior.builder().persist().require(Vars.FLIGHT_DIVING::get)),
    FLIGHT_DIVE_ROLL("FLIGHT_DIVE_ROLL");
 

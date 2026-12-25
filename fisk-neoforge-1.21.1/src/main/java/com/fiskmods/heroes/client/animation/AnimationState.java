@@ -100,6 +100,11 @@ public class AnimationState implements Iterable<AnimationEntry>, SaveHelper.ISer
       }
 
       @Override
+      public Tag writeToNBT(AnimationState state) {
+         return state != null ? state.writeToNBT() : null;
+      }
+
+      @Override
       public AnimationState readFromNBT(Tag tag) {
          AnimationState state = new AnimationState();
          if (tag instanceof CompoundTag nbt) {

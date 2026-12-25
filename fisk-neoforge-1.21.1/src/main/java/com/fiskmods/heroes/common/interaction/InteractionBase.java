@@ -14,7 +14,7 @@ public abstract class InteractionBase extends Interaction {
    protected BiPredicate<Player, Hero> predicate = (e, h) -> h != null;
 
    public InteractionBase(InteractionType... types) {
-      this.reqTypes = ImmutableList.builder().add(types).build();
+      this.reqTypes = ImmutableList.<InteractionType>builder().add(types).build();
    }
 
    public InteractionBase() {

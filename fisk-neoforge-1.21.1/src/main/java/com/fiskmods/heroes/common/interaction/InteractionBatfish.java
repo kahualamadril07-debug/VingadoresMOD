@@ -23,11 +23,11 @@ public class InteractionBatfish extends Interaction {
             SignText back = sign.getBackText();
 
             for (int i = 0; i < 4; i++) {
-               if (front.getMessage(i).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
+               if (front.getMessage(i, false).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
                   return true;
                }
 
-               if (back.getMessage(i).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
+               if (back.getMessage(i, false).getString().toLowerCase(Locale.ROOT).contains("batfish")) {
                   return true;
                }
             }
@@ -45,12 +45,12 @@ public class InteractionBatfish extends Interaction {
             SignText back = sign.getBackText();
 
             for (int i = 0; i < 4; i++) {
-               if (front.getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
+               if (front.getMessage(i, false).getString().matches("bAtFiSh|BaTfIsH")) {
                   SHAchievements.SECRET.award(sender); // fiel: func_71029_a(SECRET)
                   break;
                }
 
-               if (back.getMessage(i).getString().matches("bAtFiSh|BaTfIsH")) {
+               if (back.getMessage(i, false).getString().matches("bAtFiSh|BaTfIsH")) {
                   SHAchievements.SECRET.award(sender); // fiel: func_71029_a(SECRET)
                   break;
                }

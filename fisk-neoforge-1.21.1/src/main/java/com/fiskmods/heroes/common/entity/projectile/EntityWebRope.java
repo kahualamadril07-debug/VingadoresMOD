@@ -11,12 +11,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook {
    public Entity hookedEntity;
    public boolean isPullWeb;
 
-      // fiel: campos originais da corda de teia
-   public com.fiskmods.heroes.client.animation.Animation animation;
-   public boolean isPullWeb;
-   public float pullRange;
-
-   public EntityWebRope(Level level, net.minecraft.world.entity.LivingEntity shooter, com.fiskmods.heroes.client.animation.Animation anim, boolean pull, float range) {
+      public EntityWebRope(Level level, net.minecraft.world.entity.LivingEntity shooter, com.fiskmods.heroes.client.animation.Animation anim, boolean pull, float range) {
       this(com.fiskmods.heroes.common.entity.SHEntities.WEB_ROPE.get(), level);
       this.animation = anim;
       this.isPullWeb = pull;

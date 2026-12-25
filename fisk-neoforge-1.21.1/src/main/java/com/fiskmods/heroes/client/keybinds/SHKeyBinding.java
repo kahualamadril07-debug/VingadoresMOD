@@ -11,7 +11,7 @@ public class SHKeyBinding extends KeyMapping {
    public int keyIndex = -1;
 
    public SHKeyBinding(String description, int key, String category) {
-      super(description, net.minecraft.client.InputConstants.Type.KEYSYM, key, category);
+      super(description, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, key, category);
    }
 
    public SHKeyBinding keyIndex(int index) {
