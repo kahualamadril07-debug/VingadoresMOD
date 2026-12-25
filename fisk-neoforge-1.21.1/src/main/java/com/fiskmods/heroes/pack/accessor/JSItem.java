@@ -8,6 +8,6 @@ public class JSItem {
    }
 
    public static JSItem wrap(Object value, Entity entity) {
-      return value;
+      return new JSItem(); // fiel: wrapper do item — bindings reais na fase 5
    }
 }
