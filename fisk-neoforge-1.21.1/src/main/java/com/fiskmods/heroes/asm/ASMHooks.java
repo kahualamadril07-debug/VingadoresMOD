@@ -12,6 +12,11 @@ public class ASMHooks {
       return -0.08F; // fiel: aceleração vanilla (instrumentação ASM na fase 5)
    }
 
+   // fiel: tempo de drawback do arco usado (hook ASM original — 1.21.1: padrão vanilla 20 ticks)
+   public static float getDrawbackTime(net.minecraft.world.entity.LivingEntity entity) {
+      return 20.0F;
+   }
+
    // fiel: escala de força (hook ASM original — 1.21.1: 1.0; instrumentação na fase 5)
    public static float getStrengthScale(net.minecraft.world.entity.player.Player player) {
       return 1.0F;

@@ -1,13 +1,43 @@
 package com.fiskmods.heroes.common.proxy;
 
+import com.fiskmods.heroes.client.SHResourceHandler;
+import com.fiskmods.heroes.common.event.ClientRenderHandler;
+import com.fiskmods.heroes.pack.HeroPackEngine;
+import com.fiskmods.heroes.util.SHReflection;
+import java.util.Optional;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
 /**
- * Port fiel do ClientProxy (1.7.10) para NeoForge 1.21.1.
- * Renderers, keybinds, sons e GUI entram nas fases correspondentes do port.
+ * Port fiel do ClientProxy (1.7.10): lado cliente do proxy.
+ * Entram aqui apenas o que compila e roda no 1.21.1; o restante tem lote próprio:
+ * - registros de keybind, ClientInputHandler, ClientEventHandler e do GuiOverlay:
+ *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
+ * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, TextureGetter,
+ *   HeroEffectManager/HeroEffects, RenderProps, AngelicaCompat, handler
+ *   Battlegear, ClientSuitHandler, EffectRenderHandler, ProjectileRenderHandler
+ *   e JSHeroesResources — lotes book/effects(JS)/render/packs;
+ * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
+ *   texturas (HeroTextureMap/IconTextureMap), SHVillagers, Engine/Gameboii e
+ *   BatfishCartridge — lotes render/texture/gameboii (Fase 4 resto/F5/F7);
+ * - playSound (MovingSoundSpodermen/ColdGun/Absorb/CreetleFly): lote sound;
+ *   openReloadScreen (GuiScreenReloading): lote gui;
+ * - createSoundDispatcher (SoundDispatcherClient): lote pack/sons;
+ *   getMarketplaceHandler (ClientMarketplaceHandler): lote marketplace (Fase 7);
+ *   tickSuitEntity (ClientSuitHandler): lote render hero.
  */
 public class ClientProxy extends CommonProxy {
    // fiel: GuiOverlay do HUD (campo estatico no original; criacao preguiçosa aqui
    // porque a construcao do mod pode preceder Minecraft.getInstance())
    public static com.fiskmods.heroes.client.gui.GuiOverlay guiOverlay;
+
+   private final CommonProxy.IMovementInput movementInput = new ClientProxy.MovementInputClient();
 
    public static com.fiskmods.heroes.client.gui.GuiOverlay getGuiOverlay() {
       if (guiOverlay == null) {
@@ -20,18 +50,139 @@ public class ClientProxy extends CommonProxy {
    public ClientProxy() {
    }
 
+   private static Minecraft mc() {
+      return Minecraft.getInstance();
+   }
+
    @Override
    public void preInit() {
       super.preInit();
+      SHReflection.client();
+      // fiel: SHKeyBinds.register() — no 1.21.1 via RegisterKeyMappingsEvent em FiskHeroes
+      // fiel: registerEventHandler(ClientEventHandler/ClientInputHandler/guiOverlay) em FiskHeroes
+      this.registerEventHandler(ClientRenderHandler.INSTANCE);
+      // NOTA (lotes book/effects/render/compat): demais registros do preInit original
+      // (ver javadoc da classe) entram com suas classes.
    }
 
    @Override
    public void init() {
       super.init();
+      // fiel: SHAchievements.ALL_SUITS/ALL_ARROWS com formatos de estatística — lote advancements (Fase 7)
+      // fiel: ArrowRendererManager.register()/EquipmentRenderer.register() — lotes render
+      SHResourceHandler.register();
+      // fiel: HeroTextureMap.register()/IconTextureMap.register() — lote texture
+      // fiel: SHVillagers.registerClient() — lote villager
+      // fiel: registerEntityRenderers()/registerItemRenderers()/registerTileRenderers() — lotes render (Fase 4 resto)
+      // fiel: Engine.init(MCGameboiiSystem, MCDisplayScreen) + reloadResources + triggers Batfish — lote gameboii
+      SHResourceHandler.INSTANCE.freezeLoading = false;
    }
 
    @Override
    public void postInit() {
       super.postInit();
+      HeroPackEngine.INSTANCE.init(true, null);
+   }
+
+   @Override
+   public Player getPlayer() {
+      return mc().player;
+   }
+
+   @Override
+   public boolean isClientPlayer(Object entity) {
+      return entity == this.getPlayer();
+   }
+
+   @Override
+   public float getRenderTick() {
+      return ClientRenderHandler.renderTick;
+   }
+
+   // fiel: raycast do mouse sobre blocos e entidades (código vanilla 1.7.10 adaptado)
+   @Override
+   public HitResult getMouseOver(float partialTicks, float dist) {
+      LocalPlayer player = mc().player;
+      if (player == null || mc().level == null) {
+         return null;
+      }
+
+      HitResult objectMouseOver = player.pick(dist, partialTicks, false);
+      double d1 = dist;
+      Vec3 vec3 = player.getEyePosition(partialTicks);
+      if (objectMouseOver != null) {
+         d1 = objectMouseOver.getLocation().distanceTo(vec3);
+      }
+
+      Vec3 vec31 = player.getViewVector(partialTicks);
+      Vec3 vec32 = vec3.add(vec31.x * dist, vec31.y * dist, vec31.z * dist);
+      Entity pointedEntity = null;
+      Vec3 pointedPos = null;
+      float f1 = 1.0F;
+      AABB box = player.getBoundingBox().expandTowards(vec31.x * dist, vec31.y * dist, vec31.z * dist).inflate(f1, f1, f1);
+      double d2 = d1;
+
+      for (Entity entity : mc().level.getEntities(player, box)) {
+         if (entity.canBeCollidedWith()) {
+            float f2 = entity.getPickRadius();
+            AABB axisalignedbb = entity.getBoundingBox().inflate(f2, f2, f2);
+            Optional<Vec3> hit = axisalignedbb.clip(vec3, vec32);
+            if (axisalignedbb.contains(vec3)) {
+               if (0.0 < d2 || d2 == 0.0) {
+                  pointedEntity = entity;
+                  pointedPos = vec3;
+                  d2 = 0.0;
+               }
+            } else if (hit.isPresent()) {
+               double d3 = vec3.distanceTo(hit.get());
+               if (d3 < d2 || d2 == 0.0) {
+                  pointedEntity = entity;
+                  pointedPos = hit.get();
+                  d2 = d3;
+               }
+            }
+         }
+      }
+
+      if (pointedEntity != null && (d2 < d1 || objectMouseOver == null)) {
+         return new EntityHitResult(pointedEntity, pointedPos != null ? pointedPos : vec3);
+      }
+
+      return objectMouseOver;
+   }
+
+   // fiel: input de movimento do jogador local (MovementInputClient original)
+   @Override
+   public CommonProxy.IMovementInput getMovementInput() {
+      return this.movementInput;
+   }
+
+   private class MovementInputClient implements CommonProxy.IMovementInput {
+      private MovementInputClient() {
+      }
+
+      @Override
+      public float forward() {
+         LocalPlayer player = mc().player;
+         return player != null ? player.input.forwardImpulse : 0.0F;
+      }
+
+      @Override
+      public float strafe() {
+         LocalPlayer player = mc().player;
+         return player != null ? player.input.leftImpulse : 0.0F;
+      }
+
+      @Override
+      public boolean jump() {
+         LocalPlayer player = mc().player;
+         return player != null && player.input.jump;
+      }
+
+      @Override
+      public boolean sneak() {
+         LocalPlayer player = mc().player;
+         return player != null && player.input.shift;
+      }
    }
 }

@@ -139,6 +139,8 @@ public class FiskHeroes {
          // fiel: handlers de cliente registrados no ClientProxy original (fase 4)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientInputHandler.INSTANCE);
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);
+         // fiel: registerEventHandler(ClientRenderHandler) no ClientProxy original
+         NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientRenderHandler.INSTANCE);
          // fiel: registerEventHandler(guiOverlay) no ClientProxy original (HUD)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.proxy.ClientProxy.getGuiOverlay());
       }

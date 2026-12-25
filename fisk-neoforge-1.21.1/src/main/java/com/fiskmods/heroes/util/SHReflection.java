@@ -9,6 +9,10 @@ public class SHReflection {
    public SHReflection() {
    }
 
+   // fiel: desbloqueio cliente original (reflection de métodos internos 1.7.10) — sem equivalente no 1.21.1
+   public static void client() {
+   }
+
    // fiel: força impacto de projétil arremessado (reflection original — fase 3 lote projéteis)
    public static void onImpact(ThrowableProjectile projectile, HitResult mop) {
    }

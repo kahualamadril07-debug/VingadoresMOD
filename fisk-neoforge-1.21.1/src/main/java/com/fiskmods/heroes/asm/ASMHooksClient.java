@@ -7,4 +7,12 @@ public class ASMHooksClient {
 
    public ASMHooksClient() {
    }
+
+   // fiel: hook de tick do cliente (instrumentação ASM/canvas na fase 5)
+   public static void onClientTick() {
+   }
+
+   // fiel: hook de render tick do cliente (instrumentação ASM/canvas na fase 5)
+   public static void onRenderTick() {
+   }
 }

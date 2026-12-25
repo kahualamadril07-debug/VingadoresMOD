@@ -6,7 +6,15 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Port fiel de SHResourceHandler (1.7.10): recursos de cliente — render/som na fase 4. */
 public class SHResourceHandler {
+   public static final SHResourceHandler INSTANCE = new SHResourceHandler();
+   // fiel: trava de carregamento durante o init do cliente (ClientProxy libera no fim do init)
+   public boolean freezeLoading = true;
+
    public SHResourceHandler() {
+   }
+
+   // fiel: registro de recursos de cliente (agendamento real de texturas/sons — lote pack/render)
+   public static void register() {
    }
 
    // fiel: sons do Velocidade 9 (V9SoundHandler original — dispatcher na fase 4)
