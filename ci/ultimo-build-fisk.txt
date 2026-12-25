@@ -3,100 +3,29 @@ Daemon will be stopped at the end of the build
 > Task :clean
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
-public class WorldProviderQR extends WorldProvider {
-                                     ^
-  symbol: class WorldProvider
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/feature/WorldGenTutridium.java:11: error: cannot find symbol
-public class WorldGenTutridium extends WorldGenMinable {
-                                       ^
-  symbol: class WorldGenMinable
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:27: error: import requires canonical name for EventType
-import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;
-                                                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:17: error: cannot find symbol
-public class WorldProviderMoon extends WorldProvider {
-                                       ^
-  symbol: class WorldProvider
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceIndirectSH.java:9: error: cannot find symbol
-public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect implements IExtendedDamage<EntityDamageSourceIndirectSH> {
-                                                  ^
-  symbol: class EntityDamageSourceIndirect
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/dispenser/BehaviorTrickArrowDispense.java:12: error: cannot find symbol
 public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
                                                    ^
   symbol: class IBehaviorDispenseItem
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:13: error: cannot find symbol
-public class BlockMoonshroom extends BlockBush implements IGrowable {
-                                     ^
-  symbol: class BlockBush
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:13: error: cannot find symbol
-public class BlockMoonshroom extends BlockBush implements IGrowable {
-                                                          ^
-  symbol: class IGrowable
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:98: error: method canSurvive(Level,int,int,int) is already defined in class BlockMoonshroom
-   public boolean canSurvive(Level world, int x, int y, int z) {
-                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:11: error: cannot find symbol
-public abstract class BlockCropsSH extends BlockCrops {
-                                           ^
-  symbol: class BlockCrops
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizza.java:83: error: method canSurvive(Level,int,int,int) is already defined in class BlockPizza
-   public boolean canSurvive(Level world, int x, int y, int z) {
-                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockDwarfStar.java:12: error: cannot find symbol
-public class BlockDwarfStar extends BlockRotatedPillar {
-                                    ^
-  symbol: class BlockRotatedPillar
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockFrostedIce.java:14: error: cannot find symbol
-public class BlockFrostedIce extends BlockIce {
-                                     ^
-  symbol: class BlockIce
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
-   public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
-                                           ^
-  symbol:   class IMovementInput
-  location: class CommonProxy
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:309: error: variable particleScale is already defined in class EntityFX
-   public float particleScale = 1, particleGravity = 0;
-                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posX is already defined in class EntityFX
-   public double posX = 0, posY = 0, posZ = 0;
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posY is already defined in class EntityFX
-   public double posX = 0, posY = 0, posZ = 0;
-                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posZ is already defined in class EntityFX
-   public double posX = 0, posY = 0, posZ = 0;
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosX is already defined in class EntityFX
-   public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosY is already defined in class EntityFX
-   public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosZ is already defined in class EntityFX
-   public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                                             ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionX is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionX is already defined in class EntityFX
    public double motionX = 0, motionY = 0, motionZ = 0;
                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionY is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionY is already defined in class EntityFX
    public double motionX = 0, motionY = 0, motionZ = 0;
                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionZ is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionZ is already defined in class EntityFX
    public double motionX = 0, motionY = 0, motionZ = 0;
                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:313: error: variable noClip is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:306: error: variable noClip is already defined in class EntityFX
    public boolean noClip = false;
                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:314: error: variable isDead is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:307: error: variable isDead is already defined in class EntityFX
    public boolean isDead = false;
                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:315: error: variable worldObj is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:308: error: variable worldObj is already defined in class EntityFX
    public Object worldObj = null;
                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:320: error: method setDead() is already defined in class EntityFX
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:313: error: method setDead() is already defined in class EntityFX
    public void setDead() { isDead = true; }
                ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/LegacyHeroManager.java:7: error: cannot find symbol
@@ -4203,19 +4132,11 @@ public class FTMapData extends WorldSavedData {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:485: error: incompatible types: Level cannot be converted to BlockState
          if (block.getCollisionShape(world, x, y, z) == null) {
                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:535: error: cannot find symbol
-      if (source instanceof EntityDamageSourceIndirect) {
-                            ^
-  symbol:   class EntityDamageSourceIndirect
-  location: class SHHelper
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:536: error: cannot find symbol
          newSource = new EntityDamageSourceIndirectSH(source.damageType, attacker, source.getEntity());
                                                             ^
   symbol:   variable damageType
   location: variable source of type DamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:536: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-         newSource = new EntityDamageSourceIndirectSH(source.damageType, attacker, source.getEntity());
-                     ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:538: error: cannot find symbol
          newSource = new EntityDamageSourceSH(source.damageType, attacker);
                                                     ^
@@ -6518,10 +6439,10 @@ public class FTMapData extends WorldSavedData {
             if (++this.idlingTick > Rule.TICKS_CACTUSLIFESPAN.get() && !this.level.isClientSide) {
                                                                             ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:128: error: level has private access in Entity
-               if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
-                                                ^
+               if (Blocks.cactus.canBlockStay(this.level, x, y, z)) {
+                                                  ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:128: error: cannot find symbol
-               if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
+               if (Blocks.cactus.canBlockStay(this.level, x, y, z)) {
                          ^
   symbol:   variable cactus
   location: class Blocks
@@ -7189,43 +7110,6 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:502: error: level has private access in Entity
             if (flag && block.getCollisionShape(this.level, x, y, z) == null) {
                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:527: error: no suitable method found for apply(Entity,LivingEntity,EntityDamageSourceIndirectSH,float,boolean)
-            profile.apply(mop.entityHit, caster, ModDamageSources.causeTentacleDamage(this, caster), mult, false);
-                   ^
-    method DamageProfile.<T#1>apply(Entity,Entity,T#1,Supplier<Float>,boolean) is not applicable
-      (cannot infer type-variable(s) T#1
-        (argument mismatch; float cannot be converted to Supplier<Float>))
-    method DamageProfile.<T#2>apply(Entity,Entity,T#2,float,boolean) is not applicable
-      (inference variable T#2 has incompatible bounds
-        lower bounds: DamageSource,IExtendedDamage<T#2>
-        lower bounds: EntityDamageSourceIndirectSH)
-    method DamageProfile.<T#3>apply(Entity,Entity,T#3,boolean) is not applicable
-      (cannot infer type-variable(s) T#3
-        (actual and formal argument lists differ in length))
-    method DamageProfile.<T#4>apply(Entity,Entity,T#4,BiFunction<Entity,Hero,Float>,Hero,boolean) is not applicable
-      (cannot infer type-variable(s) T#4
-        (actual and formal argument lists differ in length))
-    method DamageProfile.<T#5>apply(Entity,Entity,T#5,BiFunction<Entity,Hero,Float>,boolean) is not applicable
-      (cannot infer type-variable(s) T#5
-        (argument mismatch; float cannot be converted to BiFunction<Entity,Hero,Float>))
-    method DamageProfile.<T#6>apply(Entity,Entity,Function<Entity,T#6>,boolean) is not applicable
-      (cannot infer type-variable(s) T#6
-        (actual and formal argument lists differ in length))
-    method DamageProfile.<T#7>apply(Entity,Entity,Function<Entity,T#7>,BiFunction<Entity,Hero,Float>,Hero,boolean) is not applicable
-      (cannot infer type-variable(s) T#7
-        (actual and formal argument lists differ in length))
-    method DamageProfile.<T#8>apply(Entity,Entity,Function<Entity,T#8>,BiFunction<Entity,Hero,Float>,boolean) is not applicable
-      (cannot infer type-variable(s) T#8
-        (argument mismatch; EntityDamageSourceIndirectSH cannot be converted to Function<Entity,T#8>))
-  where T#1,T#2,T#3,T#4,T#5,T#6,T#7,T#8 are type-variables:
-    T#1 extends DamageSource,IExtendedDamage<T#1> declared in method <T#1>apply(Entity,Entity,T#1,Supplier<Float>,boolean)
-    T#2 extends DamageSource,IExtendedDamage<T#2> declared in method <T#2>apply(Entity,Entity,T#2,float,boolean)
-    T#3 extends DamageSource,IExtendedDamage<T#3> declared in method <T#3>apply(Entity,Entity,T#3,boolean)
-    T#4 extends DamageSource,IExtendedDamage<T#4> declared in method <T#4>apply(Entity,Entity,T#4,BiFunction<Entity,Hero,Float>,Hero,boolean)
-    T#5 extends DamageSource,IExtendedDamage<T#5> declared in method <T#5>apply(Entity,Entity,T#5,BiFunction<Entity,Hero,Float>,boolean)
-    T#6 extends DamageSource,IExtendedDamage<T#6> declared in method <T#6>apply(Entity,Entity,Function<Entity,T#6>,boolean)
-    T#7 extends DamageSource,IExtendedDamage<T#7> declared in method <T#7>apply(Entity,Entity,Function<Entity,T#7>,BiFunction<Entity,Hero,Float>,Hero,boolean)
-    T#8 extends DamageSource,IExtendedDamage<T#8> declared in method <T#8>apply(Entity,Entity,Function<Entity,T#8>,BiFunction<Entity,Hero,Float>,boolean)
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:535: error: cannot find symbol
       this.entityData.addObject(2, (byte)0);
                      ^
@@ -11200,18 +11084,12 @@ public class FiskHeroesCore extends DummyModContainer implements WorldAccessCont
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityPhantomArrow.java:29: error: level has private access in Entity
       if (!this.level.isClientSide) {
                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:60: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-      return ModDamageSources.causeFireballDamage(this, this.getShooter());
-                                                 ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:79: error: level has private access in Entity
          if (!this.level.isClientSide) {
                   ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:84: error: level has private access in Entity
             for (Entity entity : Vectors.getEntitiesNear(Entity.class, this.level, v.x, v.y, v.z, radius)) {
                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:87: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-                  if (entity.hurt(ModDamageSources.causeFireballDamage(this, this.getShooter()), Math.max(dmg * f, 1.0F))) {
-                                                                      ^
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:108: error: level has private access in Entity
             this.level.spawnParticle("largeexplode", v.x, v.y, v.z, 0.0, 0.0, 0.0);
                 ^
@@ -12990,10 +12868,6 @@ public class FabricatorDummyWorld extends Level {
   symbol: class IPlayerFileData
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
          public IChunkLoader getChunkLoader(WorldProvider provider) {
-                                            ^
-  symbol: class WorldProvider
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
-         public IChunkLoader getChunkLoader(WorldProvider provider) {
                 ^
   symbol: class IChunkLoader
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:60: error: cannot find symbol
@@ -13456,6 +13330,129 @@ public class EntityAIFollowOwner2 extends Goal {
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: yRot has private access in Entity
                      this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
                                                                                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: xRot has private access in Entity
+                     this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
+                                                                                                                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:86: error: cannot find symbol
+                     this.petPathfinder.clearPathEntity();
+                                       ^
+  symbol:   method clearPathEntity()
+  location: variable petPathfinder of type PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:41: error: constructor Monster in class Monster cannot be applied to given types;
+      super(world);
+      ^
+  required: EntityType<? extends Monster>,Level
+  found:    Level
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:42: error: cannot find symbol
+      this.renderDistanceWeight = 2.0;
+          ^
+  symbol: variable renderDistanceWeight
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:44: error: cannot find symbol
+      this.getNavigation().setAvoidsWater(true);
+                          ^
+  symbol:   method setAvoidsWater(boolean)
+  location: class PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:45: error: cannot find symbol
+      this.getNavigation().setAvoidSun(true);
+                          ^
+  symbol:   method setAvoidSun(boolean)
+  location: class PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:49: error: cannot find symbol
+      super.applyEntityAttributes();
+           ^
+  symbol: method applyEntityAttributes()
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:57: error: cannot find symbol
+      this.entityData.addObject(12, (byte)0);
+                     ^
+  symbol:   method addObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:58: error: cannot find symbol
+      this.entityData.addObject(13, (byte)1);
+                     ^
+  symbol:   method addObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:62: error: cannot find symbol
+      this.entityData.updateObject(13, (byte)size);
+                     ^
+  symbol:   method updateObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:63: error: no suitable method found for refreshDimensions(float,float)
+      this.refreshDimensions(0.7F * size, 0.3F * size);
+          ^
+    method Entity.refreshDimensions() is not applicable
+      (actual and formal argument lists differ in length)
+    method EntityCreetle.refreshDimensions(int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:68: error: cannot find symbol
+      this.experienceValue = 10 * size;
+          ^
+  symbol: variable experienceValue
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:76: error: cannot find symbol
+      return this.entityData.getWatchableObjectByte(13);
+                            ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:80: error: cannot find symbol
+      return (this.entityData.getWatchableObjectByte(12) & 1) == 1;
+                             ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:84: error: cannot find symbol
+      byte b = this.entityData.getWatchableObjectByte(12);
+                              ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:85: error: cannot find symbol
+      this.entityData.updateObject(12, (byte)(flying ? b | 1 : b & -2));
+                     ^
+  symbol:   method updateObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:89: error: cannot find symbol
+      return (this.entityData.getWatchableObjectByte(12) & 2) == 2;
+                             ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:93: error: cannot find symbol
+      byte b = this.entityData.getWatchableObjectByte(12);
+                              ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:94: error: cannot find symbol
+      this.entityData.updateObject(12, (byte)(angry ? b | 2 : b & -3));
+                     ^
+  symbol:   method updateObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:98: error: cannot find symbol
+      return (this.entityData.getWatchableObjectByte(12) & 4) >> 2;
+                             ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:102: error: cannot find symbol
+      byte b = this.entityData.getWatchableObjectByte(12);
+                              ^
+  symbol:   method getWatchableObjectByte(int)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:103: error: cannot find symbol
+      this.entityData.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
+                     ^
+  symbol:   method updateObject(int,byte)
+  location: variable entityData of type SynchedEntityData
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: level has private access in Entity
+      return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
+                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: cannot find symbol
+      return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
+                       ^
+  symbol:   method getClosestVulnerablePlayerToEntity(EntityCreetle,int)
+  location: variable level of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:115: error: level has private access in Entity
+      return this.level.isDay() && !this.flying() && !this.isAngry();
+                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:120: error: cannot find symbol
+      if (this.isNoDespawnRequired()) {
+              ^
+  symbol: method isNoDespawnRequired()
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/achievement/SHAchievements.java:16: warning: non-varargs call of varargs method with inexact argument type for last parameter;
    public static final AchievementPage PAGE = new AchievementPage("Fisk's Superheroes", new Achievement[0]);
                                                                                         ^
@@ -13644,7 +13641,7 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 100 warnings
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798175594011.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798176894013.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/build/reports/problems/problems-report.html
 
@@ -13799,43 +13796,6 @@ Execution failed for task ':compileJava'.
         (actual and formal argument lists differ in length)
       method LevelReader.hasChunkAt(BlockPos) is not applicable
         (actual and formal argument lists differ in length)
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityTentacle.java:527: error: no suitable method found for apply(Entity,LivingEntity,EntityDamageSourceIndirectSH,float,boolean)
-              profile.apply(mop.entityHit, caster, ModDamageSources.causeTentacleDamage(this, caster), mult, false);
-                     ^
-      method DamageProfile.<T#1>apply(Entity,Entity,T#1,Supplier<Float>,boolean) is not applicable
-        (cannot infer type-variable(s) T#1
-          (argument mismatch; float cannot be converted to Supplier<Float>))
-      method DamageProfile.<T#2>apply(Entity,Entity,T#2,float,boolean) is not applicable
-        (inference variable T#2 has incompatible bounds
-          lower bounds: DamageSource,IExtendedDamage<T#2>
-          lower bounds: EntityDamageSourceIndirectSH)
-      method DamageProfile.<T#3>apply(Entity,Entity,T#3,boolean) is not applicable
-        (cannot infer type-variable(s) T#3
-          (actual and formal argument lists differ in length))
-      method DamageProfile.<T#4>apply(Entity,Entity,T#4,BiFunction<Entity,Hero,Float>,Hero,boolean) is not applicable
-        (cannot infer type-variable(s) T#4
-          (actual and formal argument lists differ in length))
-      method DamageProfile.<T#5>apply(Entity,Entity,T#5,BiFunction<Entity,Hero,Float>,boolean) is not applicable
-        (cannot infer type-variable(s) T#5
-          (argument mismatch; float cannot be converted to BiFunction<Entity,Hero,Float>))
-      method DamageProfile.<T#6>apply(Entity,Entity,Function<Entity,T#6>,boolean) is not applicable
-        (cannot infer type-variable(s) T#6
-          (actual and formal argument lists differ in length))
-      method DamageProfile.<T#7>apply(Entity,Entity,Function<Entity,T#7>,BiFunction<Entity,Hero,Float>,Hero,boolean) is not applicable
-        (cannot infer type-variable(s) T#7
-          (actual and formal argument lists differ in length))
-      method DamageProfile.<T#8>apply(Entity,Entity,Function<Entity,T#8>,BiFunction<Entity,Hero,Float>,boolean) is not applicable
-        (cannot infer type-variable(s) T#8
-          (argument mismatch; EntityDamageSourceIndirectSH cannot be converted to Function<Entity,T#8>))
-    where T#1,T#2,T#3,T#4,T#5,T#6,T#7,T#8 are type-variables:
-      T#1 extends DamageSource,IExtendedDamage<T#1> declared in method <T#1>apply(Entity,Entity,T#1,Supplier<Float>,boolean)
-      T#2 extends DamageSource,IExtendedDamage<T#2> declared in method <T#2>apply(Entity,Entity,T#2,float,boolean)
-      T#3 extends DamageSource,IExtendedDamage<T#3> declared in method <T#3>apply(Entity,Entity,T#3,boolean)
-      T#4 extends DamageSource,IExtendedDamage<T#4> declared in method <T#4>apply(Entity,Entity,T#4,BiFunction<Entity,Hero,Float>,Hero,boolean)
-      T#5 extends DamageSource,IExtendedDamage<T#5> declared in method <T#5>apply(Entity,Entity,T#5,BiFunction<Entity,Hero,Float>,boolean)
-      T#6 extends DamageSource,IExtendedDamage<T#6> declared in method <T#6>apply(Entity,Entity,Function<Entity,T#6>,boolean)
-      T#7 extends DamageSource,IExtendedDamage<T#7> declared in method <T#7>apply(Entity,Entity,Function<Entity,T#7>,BiFunction<Entity,Hero,Float>,Hero,boolean)
-      T#8 extends DamageSource,IExtendedDamage<T#8> declared in method <T#8>apply(Entity,Entity,Function<Entity,T#8>,BiFunction<Entity,Hero,Float>,boolean)
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowType.java:219: error: no suitable constructor found for ItemStack(Item,int,int)
         return new ItemStack(ModItems.trickArrow, stackSize, getIdFromArrow(this));
                ^
@@ -13984,12 +13944,14 @@ Execution failed for task ':compileJava'.
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,Predicate) is not applicable
         (argument mismatch; int cannot be converted to boolean)
       constructor NearestAttackableTargetGoal.NearestAttackableTargetGoal(Mob,Class,boolean,boolean) is not applicable
-        (argument mismatch; int cannot be converted to boolean)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/modifier/ToggleInput.java:17: error: cannot find symbol
-     public ToggleInput(Predicate<CommonProxy.IMovementInput> p) {
-                                             ^
-    symbol:   class IMovementInput
-    location: class CommonProxy
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/LegacyHeroManager.java:7: error: cannot find symbol
+        (argument mismatch; int cannot be converted to boolean)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:63: error: no suitable method found for refreshDimensions(float,float)
+        this.refreshDimensions(0.7F * size, 0.3F * size);
+            ^
+      method Entity.refreshDimensions() is not applicable
+        (actual and formal argument lists differ in length)
+      method EntityCreetle.refreshDimensions(int) is not applicable
+        (actual and formal argument lists differ in length)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/hero/LegacyHeroManager.java:7: error: cannot find symbol
   import com.fiskmods.heroes.common.compat.GameRegistry.Type;
                                                        ^
     symbol:   class Type
@@ -14969,11 +14931,6 @@ Execution failed for task ':compileJava'.
                                                                            ^
     symbol:   variable provider
     location: variable level of type Level
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:535: error: cannot find symbol
-        if (source instanceof EntityDamageSourceIndirect) {
-                              ^
-    symbol:   class EntityDamageSourceIndirect
-    location: class SHHelper
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:536: error: cannot find symbol
            newSource = new EntityDamageSourceIndirectSH(source.damageType, attacker, source.getEntity());
                                                               ^
@@ -15713,7 +15670,7 @@ Execution failed for task ':compileJava'.
     symbol:   variable getAbilities
     location: class Player
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:128: error: cannot find symbol
-                 if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
+                 if (Blocks.cactus.canBlockStay(this.level, x, y, z)) {
                            ^
     symbol:   variable cactus
     location: class Blocks
@@ -17675,8 +17632,8 @@ Execution failed for task ':compileJava'.
               if (++this.idlingTick > Rule.TICKS_CACTUSLIFESPAN.get() && !this.level.isClientSide) {
                                                                               ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:128: error: level has private access in Entity
-                 if (Blocks.cactus.canSurvive(this.level, x, y, z)) {
-                                                  ^
+                 if (Blocks.cactus.canBlockStay(this.level, x, y, z)) {
+                                                    ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCactus.java:130: error: level has private access in Entity
                        this.level.setBlock(x, y + i, z, Blocks.cactus);
                            ^
@@ -18447,7 +18404,16 @@ Execution failed for task ':compileJava'.
                               ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: yRot has private access in Entity
                        this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
-                                                                                             ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
+                                                                                             ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:85: error: xRot has private access in Entity
+                       this.theIronMan.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.theIronMan.yRot, this.theIronMan.xRot);
+                                                                                                                   ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: level has private access in Entity
+        return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
+                   ^
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:115: error: level has private access in Entity
+        return this.level.isDay() && !this.flying() && !this.isAngry();
+                   ^Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:17: error: ArmorAttribute is abstract; cannot be instantiated
      DAMAGE_REDUCTION("damageReduction", true, 0, AugmentFunc.builder().set(1, (d, l) -> 1.0 - (1.0 - d) / (1.0 + l.intValue() * 0.1)).create(1)),
                      ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/attribute/ArmorAttribute.java:18: error: ArmorAttribute is abstract; cannot be instantiated
@@ -18535,46 +18501,10 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:250: error: getBoundingBox() in EntityIronMan cannot override getBoundingBox() in Entity
      public AABB getBoundingBox() {
                  ^
-    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderQR.java:14: error: cannot find symbol
-  public class WorldProviderQR extends WorldProvider {
-                                       ^
-    symbol: class WorldProvider
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/feature/WorldGenTutridium.java:11: error: cannot find symbol
-  public class WorldGenTutridium extends WorldGenMinable {
-                                         ^
-    symbol: class WorldGenMinable
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/WorldProviderMoon.java:17: error: cannot find symbol
-  public class WorldProviderMoon extends WorldProvider {
-                                         ^
-    symbol: class WorldProvider
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/damage/EntityDamageSourceIndirectSH.java:9: error: cannot find symbol
-  public class EntityDamageSourceIndirectSH extends EntityDamageSourceIndirect implements IExtendedDamage<EntityDamageSourceIndirectSH> {
-                                                    ^
-    symbol: class EntityDamageSourceIndirect
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/dispenser/BehaviorTrickArrowDispense.java:12: error: cannot find symbol
+    overridden method is final/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/dispenser/BehaviorTrickArrowDispense.java:12: error: cannot find symbol
   public class BehaviorTrickArrowDispense implements IBehaviorDispenseItem {
                                                      ^
     symbol: class IBehaviorDispenseItem
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:13: error: cannot find symbol
-  public class BlockMoonshroom extends BlockBush implements IGrowable {
-                                       ^
-    symbol: class BlockBush
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:13: error: cannot find symbol
-  public class BlockMoonshroom extends BlockBush implements IGrowable {
-                                                            ^
-    symbol: class IGrowable
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockCropsSH.java:11: error: cannot find symbol
-  public abstract class BlockCropsSH extends BlockCrops {
-                                             ^
-    symbol: class BlockCrops
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockDwarfStar.java:12: error: cannot find symbol
-  public class BlockDwarfStar extends BlockRotatedPillar {
-                                      ^
-    symbol: class BlockRotatedPillar
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockFrostedIce.java:14: error: cannot find symbol
-  public class BlockFrostedIce extends BlockIce {
-                                       ^
-    symbol: class BlockIce
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/gui/SHGuiHandler.java:35: error: cannot find symbol
   public class SHGuiHandler implements IGuiHandler {
                                        ^
@@ -19609,10 +19539,6 @@ Execution failed for task ':compileJava'.
     symbol: class IPlayerFileData
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
            public IChunkLoader getChunkLoader(WorldProvider provider) {
-                                              ^
-    symbol: class WorldProvider
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/player/FabricatorDummyWorld.java:51: error: cannot find symbol
-           public IChunkLoader getChunkLoader(WorldProvider provider) {
                   ^
     symbol: class IChunkLoader
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:66: error: cannot find symbol
@@ -19682,7 +19608,15 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIOwnerHurtByTarget2.java:30: error: cannot find symbol
         this.taskOwner.setTarget(this.theOwnerAttacker);
             ^
-    symbol: variable taskOwner/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationEventHolder.java:45: error: float cannot be dereferenced
+    symbol: variable taskOwner
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:42: error: cannot find symbol
+        this.renderDistanceWeight = 2.0;
+            ^
+    symbol: variable renderDistanceWeight
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:68: error: cannot find symbol
+        this.experienceValue = 10 * size;
+            ^
+    symbol: variable experienceValue/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/AnimationEventHolder.java:45: error: float cannot be dereferenced
         float random = random.nextFloat() * totalWeight;
                              ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:155: error: incompatible types: Object cannot be converted to DestroyBlockProgress
            for (DestroyBlockProgress progress : damagedBlocks.values()) {
@@ -19996,9 +19930,6 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:485: error: incompatible types: Level cannot be converted to BlockState
            if (block.getCollisionShape(world, x, y, z) == null) {
                                        ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:536: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-           newSource = new EntityDamageSourceIndirectSH(source.damageType, attacker, source.getEntity());
-                       ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:562: error: incompatible types: bad type in conditional expression
                        entity.playSound(f > 4.0F ? "game.player.hurt.fall.big" : "game.player.hurt.fall.small", 1.0F, 1.0F);
                                                    ^
@@ -20517,12 +20448,6 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireChargeArrow.java:77: error: incompatible types: Direction cannot be converted to int
               && FiskServerUtils.canEntityEdit(this.getShooter(), x, y, z, mop.sideHit, this.getArrowItem())) {
                                                                               ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:60: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-        return ModDamageSources.causeFireballDamage(this, this.getShooter());
-                                                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:87: error: incompatible types: EntityDamageSourceIndirectSH cannot be converted to DamageSource
-                    if (entity.hurt(ModDamageSources.causeFireballDamage(this, this.getShooter()), Math.max(dmg * f, 1.0F))) {
-                                                                        ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireballArrow.java:111: error: incompatible types: String cannot be converted to SoundEvent
            this.playSound(SHSounds.ENTITY_FIREBALL_EXPLODE.toString(), 1.5F, 0.9F);
                                                                    ^
@@ -21898,7 +21823,15 @@ Execution failed for task ':compileJava'.
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:29: error: cannot find symbol
         this.setMutexBits(3);
             ^
-    symbol: method setMutexBits(int)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
+    symbol: method setMutexBits(int)
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:49: error: cannot find symbol
+        super.applyEntityAttributes();
+             ^
+    symbol: method applyEntityAttributes()
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:120: error: cannot find symbol
+        if (this.isNoDespawnRequired()) {
+                ^
+    symbol: method isNoDespawnRequired()/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/SkyRendererMoon.java:14: error: no interface expected here
   public class SkyRendererMoon extends IRenderHandler {
                                        ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:94: error: unexpected type
         this.getY() -= 0.1;
@@ -22809,6 +22742,12 @@ Execution failed for task ':compileJava'.
                                         ^
     required: BlockPos
     found:    int,int,int
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:41: error: constructor Monster in class Monster cannot be applied to given types;
+        super(world);
+        ^
+    required: EntityType<? extends Monster>,Level
+    found:    Level
     reason: actual and formal argument lists differ in length/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SaveHelper.java:221: error: bad operand types for binary operator '!='
               return (T)nbt.getByte() != 0;
                                       ^
@@ -27005,7 +26944,92 @@ Execution failed for task ':compileJava'.
                        && Level.doesBlockHaveSolidTopSurface(this.theWorld, i + l, k - 1, j + i1)
                                ^
     symbol:   method doesBlockHaveSolidTopSurface(Level,int,int,int)
-    location: class Level/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
+    location: class Level
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:86: error: cannot find symbol
+                       this.petPathfinder.clearPathEntity();
+                                         ^
+    symbol:   method clearPathEntity()
+    location: variable petPathfinder of type PathNavigation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:44: error: cannot find symbol
+        this.getNavigation().setAvoidsWater(true);
+                            ^
+    symbol:   method setAvoidsWater(boolean)
+    location: class PathNavigation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:45: error: cannot find symbol
+        this.getNavigation().setAvoidSun(true);
+                            ^
+    symbol:   method setAvoidSun(boolean)
+    location: class PathNavigation
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:57: error: cannot find symbol
+        this.entityData.addObject(12, (byte)0);
+                       ^
+    symbol:   method addObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:58: error: cannot find symbol
+        this.entityData.addObject(13, (byte)1);
+                       ^
+    symbol:   method addObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:62: error: cannot find symbol
+        this.entityData.updateObject(13, (byte)size);
+                       ^
+    symbol:   method updateObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:76: error: cannot find symbol
+        return this.entityData.getWatchableObjectByte(13);
+                              ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:80: error: cannot find symbol
+        return (this.entityData.getWatchableObjectByte(12) & 1) == 1;
+                               ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:84: error: cannot find symbol
+        byte b = this.entityData.getWatchableObjectByte(12);
+                                ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:85: error: cannot find symbol
+        this.entityData.updateObject(12, (byte)(flying ? b | 1 : b & -2));
+                       ^
+    symbol:   method updateObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:89: error: cannot find symbol
+        return (this.entityData.getWatchableObjectByte(12) & 2) == 2;
+                               ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:93: error: cannot find symbol
+        byte b = this.entityData.getWatchableObjectByte(12);
+                                ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:94: error: cannot find symbol
+        this.entityData.updateObject(12, (byte)(angry ? b | 2 : b & -3));
+                       ^
+    symbol:   method updateObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:98: error: cannot find symbol
+        return (this.entityData.getWatchableObjectByte(12) & 4) >> 2;
+                               ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:102: error: cannot find symbol
+        byte b = this.entityData.getWatchableObjectByte(12);
+                                ^
+    symbol:   method getWatchableObjectByte(int)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:103: error: cannot find symbol
+        this.entityData.updateObject(12, (byte)(bosnian ? b | 4 : b & -5));
+                       ^
+    symbol:   method updateObject(int,byte)
+    location: variable entityData of type SynchedEntityData
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityCreetle.java:111: error: cannot find symbol
+        return this.level.getClosestVulnerablePlayerToEntity(this, Math.min(8 * this.getSize(), 64));
+                         ^
+    symbol:   method getClosestVulnerablePlayerToEntity(EntityCreetle,int)
+    location: variable level of type Level/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
               GL11.glTranslatef(-anchor.offsetX, -anchor.offsetY, -anchor.offsetZ);
                                 ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/model/ModelBipedMultiLayer.java:200: error: bad operand type Object for unary operator '-'
@@ -27186,58 +27210,29 @@ Execution failed for task ':compileJava'.
                                         ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:253: error: cannot assign a value to final variable maxY
            aabb.maxY = aabb.minY;
-               ^/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/world/gen/SHWorldGen.java:27: error: import requires canonical name for EventType
-  import com.fiskmods.heroes.common.compat.event.DecorateBiomeEvent.Decorate.EventType;
-                                                                            ^Note: Some input files use or override a deprecated API./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:26: error: name clash: <T>addEnum(Class<T>,String,Object...) in SHEnumHelper and addEnum(Class,String,Object...) in EnumHelper have the same erasure, yet neither hides the other
+               ^Note: Some input files use or override a deprecated API./home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/util/SHEnumHelper.java:26: error: name clash: <T>addEnum(Class<T>,String,Object...) in SHEnumHelper and addEnum(Class,String,Object...) in EnumHelper have the same erasure, yet neither hides the other
      public static <T extends Enum<?>> T addEnum(Class<T> enumType, String enumName, Object... paramValues) {
                                          ^
     where T is a type-variable:
-      T extends Enum<?> declared in method <T>addEnum(Class<T>,String,Object...)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockMoonshroom.java:98: error: method canSurvive(Level,int,int,int) is already defined in class BlockMoonshroom
-     public boolean canSurvive(Level world, int x, int y, int z) {
-                    ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizza.java:83: error: method canSurvive(Level,int,int,int) is already defined in class BlockPizza
-     public boolean canSurvive(Level world, int x, int y, int z) {
-                    ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:309: error: variable particleScale is already defined in class EntityFX
-     public float particleScale = 1, particleGravity = 0;
-                  ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posX is already defined in class EntityFX
-     public double posX = 0, posY = 0, posZ = 0;
-                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posY is already defined in class EntityFX
-     public double posX = 0, posY = 0, posZ = 0;
-                             ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:310: error: variable posZ is already defined in class EntityFX
-     public double posX = 0, posY = 0, posZ = 0;
-                                       ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosX is already defined in class EntityFX
-     public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                   ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosY is already defined in class EntityFX
-     public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                                 ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:311: error: variable prevPosZ is already defined in class EntityFX
-     public double prevPosX = 0, prevPosY = 0, prevPosZ = 0;
-                                               ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionX is already defined in class EntityFX
+      T extends Enum<?> declared in method <T>addEnum(Class<T>,String,Object...)/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionX is already defined in class EntityFX
      public double motionX = 0, motionY = 0, motionZ = 0;
                    ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionY is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionY is already defined in class EntityFX
      public double motionX = 0, motionY = 0, motionZ = 0;
                                 ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:312: error: variable motionZ is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:305: error: variable motionZ is already defined in class EntityFX
      public double motionX = 0, motionY = 0, motionZ = 0;
                                              ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:313: error: variable noClip is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:306: error: variable noClip is already defined in class EntityFX
      public boolean noClip = false;
                     ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:314: error: variable isDead is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:307: error: variable isDead is already defined in class EntityFX
      public boolean isDead = false;
                     ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:315: error: variable worldObj is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:308: error: variable worldObj is already defined in class EntityFX
      public Object worldObj = null;
                    ^
-  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:320: error: method setDead() is already defined in class EntityFX
+  /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/EntityFX.java:313: error: method setDead() is already defined in class EntityFX
      public void setDead() { isDead = true; }
                  ^
   /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-forge-1.20.1/src/main/java/com/fiskmods/heroes/client/compat/RenderManager.java:9: error: variable options is already defined in class RenderManager
@@ -27264,5 +27259,5 @@ Execution failed for task ':compileJava'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 22s
+BUILD FAILED in 29s
 2 actionable tasks: 2 executed
