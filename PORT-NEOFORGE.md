@@ -345,3 +345,65 @@ asm) → Fase 6 (2884 assets) → Fase 7 (rede/datapacks/integrações) → Fase
 
 **PROXIMO: Fase 4 — cliente** (ClientProxy, keybinds reais SHKeyBinds, PowerHud fiel já lido,
 render/GUI) → Fase 5 → 6 → 7 → 8.
+
+#### F4a — CONCLUÍDA (run 51819299705 VERDE)
+- **Keybinds fiéis**: SHKeyBinding (extends KeyMapping, ctor nome/índice/código GLFW,
+  auto-registro em SHKeyBinds.KEY_MAPPINGS[7], isDown/consumeClick respeitam
+  ClientInputHandler.blockKeyPresses), KeyBindingHero (load via KeySetup; mapa LWJGL2→GLFW:
+  MASK 54→344, WEAPON 56→342, abilities 46/47/48/33/34→67/86/66/70/71), SHKeyBinds
+  (7 teclas; get(i)=i>=1&&i<7?KEY_MAPPINGS[i+1]:null; registro via RegisterKeyMappingsEvent).
+- **PowerHud integral** (fade 0.2F/tick, DIAL lerp /3.0F, readColor hex ou domain:path).
+- ClientInputHandler shell (blockKeyPresses) substituído no F4b.
+
+#### F4b — CONCLUÍDA (run 51821370445 VERDE)
+- **ClientInputHandler integral**: scroll (IScrollAction > hero.onScrollWheel > FT stub;
+  throttle 200ms×20/tickrate clamp ±1 via MouseScrollingEvent), interact (shield/shadowform
+  cancela; botão/alavanca escala≤0.125), polling de teclas no ClientTickEvent.Post
+  (KEY_PRESS/KEY_HOLD 10 ticks/KEY_RELEASE), AIMING sync, swing-end duel, offhand right-click,
+  reach estendido via proxy.getMouseOver (hook render), tachyon slot, FLIGHT_ANIMATION, bloqueio
+  de teclas por TUTRIDIUM_POISON.
+- **ClientEventHandler núcleo** (common/event): shadow domes (WeakHashMap), fila de mensagens,
+  scope sensitivity (SCOPE_TIMER, zoom×0.7), SHMapData.onUpdate, KeyBindTranslator.translate.
+  Hooks GUI/sons/stitch/config comentados p/ lotes próprios. Stub client/ClientEventHandler removido.
+- **ShadowDome integral**, IDualItem fiel, IScrollAction, TickrateHandler (decl; manipulação
+  real na fase 7), KeyBindTranslator integral. Adapt.: keyShift (não keySneak), sem
+  setKeyBindState (só click), player.swinging, gameMode.attack, alcance abilities 5/4.5,
+  window.getWindow(), getLightEngine().checkBlock.
+- Handlers registrados no FiskHeroes apenas no cliente.
+
+#### F4c — CONCLUÍDA (run 51825033247 VERDE)
+- **HUD cliente completo**: HudElement (base + enum ElementType propio; GuiGraphics no lugar de
+  Gui/GL imediato, RenderSystem.setShaderColor no lugar de glColor4f), HudLayout (dispatch via
+  RenderGuiLayerEvent.Pre/Post por nome da camada — crosshair/hotbar/boss — + RenderGuiEvent.Post
+  p/ HELMET por cima e ALL; tick Post→updateTick; keyPress por sondagem quando sem tela),
+  GuiOverlay (18 elementos na ordem original; hooks GuiEquipmentMenu comentados p/ lote GUI).
+- **19 elementos fiéis**: Flashbang, ChronosScope, Hotbar (cursor estatico propio leftHeight,
+  base 39 e incrementos originais — GuiIngameForge.left_height não existe na 1.21.1),
+  Treadmill, Quiver (corpo adiado: InventoryQuiver no lote arrowtype), EnergyCharge,
+  SpellSequence, UtilityBelt, PowerCircle, PowerDial (anéis via BufferBuilder POSITION_COLOR),
+  ShieldIndicator, GunCrosshair (retorna false p/ cancelar a mira vanilla; blend via
+  RenderSystem.blendFunc; field_74319_N sem equivalente → falso, comentado), GunAmmo, Keybinds
+  (getButtonName -100/-99 convertidos de mouse GLFW), PowerIcons (cursor estatico xPos/yPos),
+  SpeedBars, StatusEffects, Objective (fillGradient; viewport GL propio → dims do GuiGraphics),
+  ItemModeDial (criado pelo ModeState, fora da lista do GuiOverlay como no original).
+- **Dependências fiéis**: ModeState integral (NBT "Mode", gunPred), KeySequence integral
+  (Sequencer WASD; Key.get() resolvido sob demanda — lambdas de cliente no clinit causam crash
+  DIST no servidor), IGun (extends IReloadableWeapon; defaults nas assinaturas de arma),
+  escudo integral (Shield/Coverage/ShieldInfo/DefaultShieldInfo/SuitShieldInfo/
+  ShieldInfoProvider/ShieldHelper), TemperatureHelper (rede na fase 7), DataManager
+  (MessageAddArrowToEntity na fase 7), QuiverHelper (inventário no lote arrowtype), CachedColor,
+  RenderPropSpellcasting/EnergyManip/EquipmentWheel (marcadores; getHex devolve default até a
+  fase de render), SHRenderHelper (+BLACK, setGlColor, hexToRGB, blend, interpolate(float,float)),
+  Equipment.get delegando ao set + getRenderCooldown, EquipmentType.getLocalizedName,
+  IScopeWeapon.get→NULL, IReloadableWeapon defaults 0 (valores nas armas), ClientProxy.guiOverlay
+  (criação preguiçosa + registro no FiskHeroes só-cliente).
+- **Aprendizados 1.21.1**: DefaultVertexFormat (singular, blaze3d.vertex); BufferBuilder com
+  addVertex/setColor (sem color/endVertex/vertex(Matrix4f)); build()→MeshData via
+  BufferUploader.drawWithShader; PoseStack sem rotateX/Y (mulPose Quaternionf);
+  RenderGuiLayerEvent em 21.1.x devolve DeltaTracker (getGameTimeDeltaPartialTick(false));
+  Abilities.instabuild = criativo; GuiGraphics sem font() (Minecraft.font).
+
+**PROXIMO: resto da Fase 4** (ClientProxy completo, render de heróis/projeteis, telas GUI,
+GuiEquipmentMenu/GuiSpellMenu, GuiGameboii) → Fase 5 (gameboii/fsk/bookapi/asm) → Fase 6
+(2884 assets) → Fase 7 (rede/datapacks/integrações) → Fase 8 (verificação total: build 2×,
+smoke 2×, entrega do jar).
