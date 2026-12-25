@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+
 import com.fiskmods.heroes.common.damage.type.DamageTypeRegistry;
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.common.fabricator.FabricatorRecipe;

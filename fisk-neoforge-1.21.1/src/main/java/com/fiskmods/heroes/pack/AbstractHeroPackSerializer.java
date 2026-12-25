@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+
 import com.fiskmods.heroes.common.hero.augment.AugmentSet;
 import com.fiskmods.heroes.common.hero.power.Power;
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;

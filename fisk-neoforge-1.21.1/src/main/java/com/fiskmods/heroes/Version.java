@@ -1,5 +1,7 @@
 package com.fiskmods.heroes;
 
+import com.fiskmods.heroes.pack.exception.HeroPackMinVersionException;
+
 import com.fiskmods.heroes.pack.HeroPackMinVersionException;
 import java.util.Objects;
 import java.util.regex.Matcher;

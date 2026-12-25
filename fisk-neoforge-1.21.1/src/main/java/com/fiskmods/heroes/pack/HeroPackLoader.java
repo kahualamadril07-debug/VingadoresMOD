@@ -1,5 +1,11 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
+import com.fiskmods.heroes.pack.exception.HeroPackDuplicateException;
+import com.fiskmods.heroes.pack.exception.HeroPackLicenseException;
+import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
+
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.BackupMap;
 import com.fiskmods.heroes.common.data.var.DataVar;

@@ -1,5 +1,9 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
+import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
+
 import com.fiskmods.heroes.client.ClientEventHandler;
 import com.fiskmods.heroes.common.Navigator;
 import com.fiskmods.heroes.common.network.MessageHeroPacks;

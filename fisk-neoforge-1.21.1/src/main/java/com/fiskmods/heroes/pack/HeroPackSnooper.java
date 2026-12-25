@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+
 import com.fiskmods.heroes.util.SaveHelper;
 import com.fiskmods.heroes.util.function.HandledSupplier;
 import io.netty.buffer.ByteBuf;

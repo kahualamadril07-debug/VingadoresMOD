@@ -1,5 +1,9 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.pack.exception.HeroPackException;
+import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
+import com.fiskmods.heroes.pack.exception.HeroPackMinVersionException;
+
 import com.fiskmods.heroes.Version;
 import com.fiskmods.heroes.VersionFormat;
 import com.fiskmods.heroes.client.texture.HashedBufferedImage;

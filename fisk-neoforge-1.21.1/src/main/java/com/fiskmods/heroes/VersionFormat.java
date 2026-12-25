@@ -1,5 +1,7 @@
 package com.fiskmods.heroes;
 
+import com.fiskmods.heroes.pack.exception.HeroPackVersionException;
+
 import com.fiskmods.heroes.pack.HeroPackVersionException;
 
 /** Port fiel de VersionFormat (1.7.10): formato de heropack — lógica original integral. */
