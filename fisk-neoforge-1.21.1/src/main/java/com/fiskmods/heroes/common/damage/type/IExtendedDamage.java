@@ -3,6 +3,7 @@ package com.fiskmods.heroes.common.damage.type;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.type.DamageType;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 
 /**
@@ -50,7 +51,7 @@ public interface IExtendedDamage<T extends DamageSource & IExtendedDamage<T>> {
             t.setFireDamage();
          }
 
-         if (source.is(DamageTypeTags.IS_MAGIC)) {
+         if (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)) {
             t.setMagicDamage();
          }
       }

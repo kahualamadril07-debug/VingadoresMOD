@@ -4,20 +4,20 @@ import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.entity.SHEntities;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.monster.FlyingMob;
 import net.minecraft.world.level.Level;
 
 /**
  * Port fiel de EntityIllusionDrone (1.7.10): drone de ilusão — campos/ctors originais;
- * comportamento completo (movimento/ataque) nos lotes de entidades.
+ * original extends EntityLiving → Mob no 1.21.1. Comportamento completo (movimento/ataque) nos lotes de entidades.
  */
-public class EntityIllusionDrone extends FlyingMob {
+public class EntityIllusionDrone extends Mob {
    public LivingEntity owner;
    public LivingEntity target;
    public DamageProfile damageProfile;
 
-   public EntityIllusionDrone(EntityType<? extends FlyingMob> type, Level level) {
+   public EntityIllusionDrone(EntityType<? extends Mob> type, Level level) {
       super(type, level);
    }
 
@@ -30,7 +30,7 @@ public class EntityIllusionDrone extends FlyingMob {
    }
 
    public static AttributeSupplier.Builder createAttributes() {
-      return FlyingMob.createMobAttributes();
+      return Mob.createMobAttributes();
    }
 
    @Override

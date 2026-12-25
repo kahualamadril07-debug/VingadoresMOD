@@ -20,6 +20,6 @@ public class EntityCactus extends AbstractGolem implements INonBreathing {
       return net.minecraft.network.chat.Component.translatable("entity.fiskheroes.Cactus.name");
    }
    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() {
-      return net.minecraft.world.entity.monster.AbstractGolem.createMobAttributes();
+      return net.minecraft.world.entity.Mob.createMobAttributes();
    }
 }
