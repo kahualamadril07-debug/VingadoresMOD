@@ -64,6 +64,16 @@ public class EquipmentType extends FiskRegistryEntry<EquipmentType> {
    }
 
    // fiel: equipamento padrao do tipo (instancia nova do construtor)
+   // fiel: nome nao-localizado do tipo de equipamento (logica original integral)
+   public String getUnlocalizedName() {
+      return "equipment." + this.getRegistryName().toString().replace(':', '.');
+   }
+
+   // fiel: nome localizado do tipo de equipamento (logica original integral)
+   public String getLocalizedName() {
+      return net.minecraft.client.resources.language.I18n.get(this.getUnlocalizedName() + ".name");
+   }
+
    public Equipment getDefault() {
       return this.constructor.apply(EquipmentSet.ALL);
    }

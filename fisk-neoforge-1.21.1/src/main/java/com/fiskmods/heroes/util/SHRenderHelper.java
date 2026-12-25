@@ -4,6 +4,7 @@ import net.minecraft.world.phys.Vec3;
 public class SHRenderHelper {
    public static final Vec3 WHITE = new Vec3(1.0, 1.0, 1.0);
    public static final Vec3 RED = new Vec3(1.0, 0.0, 0.0);
+   public static final Vec3 BLACK = new Vec3(0.0, 0.0, 0.0);
 
    // fiel: cor a partir de hex (lógica original)
    public static Vec3 getColorFromHex(int hex) {
@@ -45,6 +46,68 @@ public class SHRenderHelper {
          return percentage == 0.0F ? getColorFromHex(from) : fade(getColorFromHex(from), getColorFromHex(to), percentage);
       }
    }
+   // fiel: cor GL (1.21.1: via RenderSystem.setShaderColor)
+   public static void setGlColor(int color, float alpha) {
+      com.mojang.blaze3d.systems.RenderSystem.setShaderColor((color >> 16 & 0xFF) / 255.0F, (color >> 8 & 0xFF) / 255.0F, (color & 0xFF) / 255.0F, alpha);
+   }
+
+   public static void setGlColor(int color) {
+      setGlColor(color, 1.0F);
+   }
+
+   public static void setGlColor(Vec3 color, float alpha) {
+      com.mojang.blaze3d.systems.RenderSystem.setShaderColor((float)color.x, (float)color.y, (float)color.z, alpha);
+   }
+
+   public static void setGlColor(Vec3 color) {
+      setGlColor(color, 1.0F);
+   }
+
+   public static void setGlColor(float[] color, float alpha) {
+      com.mojang.blaze3d.systems.RenderSystem.setShaderColor(color[0], color[1], color[2], alpha);
+   }
+
+   public static void setGlColor(float[] color) {
+      setGlColor(color, 1.0F);
+   }
+
+   // fiel: hex para RGB (logica original integral)
+   public static float[] hexToRGB(int hex) {
+      float r = ((hex & 0xFF0000) >> 16) / 255.0F;
+      float g = ((hex & 0xFF00) >> 8) / 255.0F;
+      float b = (hex & 0xFF) / 255.0F;
+      return new float[]{r, g, b};
+   }
+
+   // fiel: mistura duas cores hex (logica original integral)
+   public static int blend(int c1, int c2, float ratio) {
+      if (ratio > 1.0F) {
+         ratio = 1.0F;
+      } else if (ratio < 0.0F) {
+         ratio = 0.0F;
+      }
+
+      int a1 = c1 >> 24 & 0xFF;
+      int r1 = (c1 & 0xFF0000) >> 16;
+      int g1 = (c1 & 0xFF00) >> 8;
+      int b1 = c1 & 0xFF;
+      int a2 = c2 >> 24 & 0xFF;
+      int r2 = (c2 & 0xFF0000) >> 16;
+      int g2 = (c2 & 0xFF00) >> 8;
+      int b2 = c2 & 0xFF;
+      float ir = 1.0F - ratio;
+      int a = (int)(a1 * ir + a2 * ratio);
+      int r = (int)(r1 * ir + r2 * ratio);
+      int g = (int)(g1 * ir + g2 * ratio);
+      int b = (int)(b1 * ir + b2 * ratio);
+      return a << 24 | r << 16 | g << 8 | b;
+   }
+
+   // fiel: interpolacao float de ticks de render (logica original: FiskMath.lerp com renderTick)
+   public static float interpolate(float curr, float prev) {
+      return FiskMath.lerp(prev, curr, com.fiskmods.heroes.common.event.ClientRenderHandler.renderTickPartial);
+   }
+
 
    // fiel: interpolacao de ticks de render (lógica original)
    public static double interpolate(double prev, double current) {

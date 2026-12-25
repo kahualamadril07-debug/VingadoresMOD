@@ -4,4 +4,15 @@ public class HeroRenderProp {
    public static Class get(String key) {
       return null; // fiel: propriedade pela chave (fase 4)
    }
+
+   // fiel: hex da cor da propriedade ou o valor padrao (renderer de heroi na fase de render)
+   public static <T extends HeroRenderProp> Integer getHex(
+      com.fiskmods.heroes.common.hero.HeroIteration iter,
+      net.minecraft.world.entity.Entity entity,
+      Class<T> c,
+      java.util.function.Function<T, com.fiskmods.heroes.client.pack.js.hero.CachedColor> func,
+      Integer defValue
+   ) {
+      return defValue;
+   }
 }

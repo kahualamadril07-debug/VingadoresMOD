@@ -62,7 +62,12 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Equ
 
    // fiel: equipamento ativo do heroi do jogador (cinto de utilidades — logica na fase 3 lote equipment)
    public static Equipment get(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
-      return null;
+      return EquipmentSet.get(entity, hero).getActive(entity);
+   }
+
+   // fiel: fracao de cooldown para renderizacao (logica original integral)
+   public float getRenderCooldown() {
+      return com.fiskmods.heroes.util.SHRenderHelper.interpolate(this.cooldown, this.prevCooldown) / this.getMaxCooldown();
    }
 
    // fiel: atualização do equipamento (cooldowns/usos — regras JSON completas no lote equipment)
