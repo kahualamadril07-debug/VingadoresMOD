@@ -31,8 +31,8 @@ import com.fiskmods.heroes.common.compat.Projectile;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
+import com.fiskmods.heroes.common.compat.item.ItemFood;
+import com.fiskmods.heroes.common.compat.item.ItemSeeds;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ArmorMaterial;
@@ -41,7 +41,7 @@ import com.fiskmods.heroes.common.compat.EnumHelper;
 
 public class ModItems {
    public static final ArmorMaterial MATERIAL_SUPERHERO = EnumHelper.addArmorMaterial("FISKHEROES", 125, new int[4], 0);
-   public static final ToolMaterial MATERIAL_TUTRIDIUM = EnumHelper.addToolMaterial("TUTRIDIUM", 3, 1652, 10.0F, 2.0F, 8);
+   public static final Tier MATERIAL_TUTRIDIUM = EnumHelper.addToolMaterial("TUTRIDIUM", 3, 1652, 10.0F, 2.0F, 8);
    public static ItemHeroArmor[] heroArmor;
    public static Item suitCore;
    public static Item suitUpgrade;

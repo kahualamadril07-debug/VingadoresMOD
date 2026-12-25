@@ -8,11 +8,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 
-public class ItemSwordSH extends ItemSword {
+public class ItemSwordSH extends SwordItem {
    public final float attackDamage;
 
    public ItemSwordSH(float damage, int durability) {
-      super(ToolMaterial.IRON);
+      super(Tier.IRON);
       this.setMaxDurability(durability);
       this.attackDamage = damage;
    }

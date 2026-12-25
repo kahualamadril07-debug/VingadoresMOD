@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import com.fiskmods.heroes.common.compat.StructureBoundingBox;
 import com.fiskmods.heroes.common.compat.StructureComponent;
-import com.fiskmods.heroes.common.compat.StructureStart;
+import com.fiskmods.heroes.common.compat.StructureVillagePieces.Start;
 import com.fiskmods.heroes.common.compat.StructureVillagePieces.Village;
 import com.fiskmods.heroes.common.compat.ChestGenHooks;
 

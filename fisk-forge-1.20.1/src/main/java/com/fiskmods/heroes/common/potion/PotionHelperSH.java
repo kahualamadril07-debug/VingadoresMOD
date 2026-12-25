@@ -369,8 +369,8 @@ public class PotionHelperSH {
 
    public static void refresh() {
       new SHReflection.GenericField<>(PotionHelper.class, HashMap.class, "field_77925_n").get(null).clear();
-      new SHReflection.GenericField<>(ItemPotion.class, HashMap.class, "effectCache").get(Items.potionitem).clear();
-      new SHReflection.GenericField<>(ItemPotion.class, Map.class, "field_77835_b").get(Items.potionitem).clear();
+      new SHReflection.GenericField<>(PotionItem.class, HashMap.class, "effectCache").get(Items.potionitem).clear();
+      new SHReflection.GenericField<>(PotionItem.class, Map.class, "field_77835_b").get(Items.potionitem).clear();
       new SHReflection.GenericField<>(BrewingRecipeHandler.class, HashSet.class, "apotions").get(null).clear();
       SHPotions.register();
       BrewingRecipeHandler.searchPotions();

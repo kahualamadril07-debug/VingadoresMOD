@@ -23,7 +23,7 @@ public class RecipesVialArrow implements Recipe {
             if (ArrowTypeManager.NORMAL.matches(stack)) {
                arrow++;
             } else {
-               if (stack.getItem() != Items.potionitem || ItemPotion.isSplash(stack.getDamageValue())) {
+               if (stack.getItem() != Items.potionitem || PotionItem.isSplash(stack.getDamageValue())) {
                   return false;
                }
 

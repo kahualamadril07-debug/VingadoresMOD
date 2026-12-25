@@ -8,14 +8,14 @@ public abstract class ItemToolSH {
    public ItemToolSH() {
    }
 
-   public static class Pickaxe extends ItemPickaxe {
-      public Pickaxe(ToolMaterial material) {
+   public static class Pickaxe extends PickaxeItem {
+      public Pickaxe(Tier material) {
          super(material);
       }
    }
 
-   public static class Shovel extends ItemSpade {
-      public Shovel(ToolMaterial material) {
+   public static class Shovel extends ShovelItem {
+      public Shovel(Tier material) {
          super(material);
       }
    }

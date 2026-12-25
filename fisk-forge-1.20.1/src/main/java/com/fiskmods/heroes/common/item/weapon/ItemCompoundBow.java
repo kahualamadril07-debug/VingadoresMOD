@@ -35,7 +35,7 @@ import com.fiskmods.heroes.common.compat.I18n;
 import net.minecraft.world.level.Level;
 
 @Interface(modid = "battlegear2", iface = "mods.battlegear2.api.IOffhandWield")
-public class ItemCompoundBow extends ItemBow implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
+public class ItemCompoundBow extends BowItem implements IPunchWeapon, IScrollAction, IBattlegearSheathed, IOffhandWield {
    @SideOnly(Side.CLIENT)
    private IIcon iconBroken;
 

@@ -44,7 +44,7 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
 
    public String getDescriptionId(ItemStack stack) {
       int i = Mth.clamp(stack.getDamageValue(), 0, 15);
-      return super.getDescriptionId() + "." + ItemDye.dyeColorNames[i];
+      return super.getDescriptionId() + "." + DyeItem.dyeColorNames[i];
    }
 
    @Override
@@ -136,8 +136,8 @@ public class ItemSuitDrive extends Item implements MessageItemTrigger.IItemDataC
       this.iconsActive = new IIcon[16];
 
       for (int i = 0; i < this.icons.length; i++) {
-         this.icons[i] = iconRegister.registerIcon(this.getIconString() + "_" + ItemDye.dyeIcons[i]);
-         this.iconsActive[i] = iconRegister.registerIcon(this.getIconString() + "_" + ItemDye.dyeIcons[i] + "_active");
+         this.icons[i] = iconRegister.registerIcon(this.getIconString() + "_" + DyeItem.dyeIcons[i]);
+         this.iconsActive[i] = iconRegister.registerIcon(this.getIconString() + "_" + DyeItem.dyeIcons[i] + "_active");
       }
    }
 

@@ -14,7 +14,10 @@ public class GuiScreenEvent extends Event {
    public static class ActionPerformedEvent extends GuiScreenEvent {
       public Object button;
    }
-   public static class DrawScreenEvent extends GuiScreenEvent { }
+   public static class DrawScreenEvent extends GuiScreenEvent {
+      public static class Pre extends DrawScreenEvent { }
+      public static class Post extends DrawScreenEvent { }
+   }
    public static class BackgroundDrawnEvent extends GuiScreenEvent { }
    public static class MouseInputEvent extends GuiScreenEvent { }
    public static class KeyboardInputEvent extends GuiScreenEvent { }

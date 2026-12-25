@@ -26,7 +26,7 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
          Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
          for (ItemStack potion : subItems) {
-            if (!ItemPotion.isSplash(potion.getDamageValue())) {
+            if (!PotionItem.isSplash(potion.getDamageValue())) {
                ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
                ItemStack potion1 = potion.copy();
                potion1.setMetadata(potion.getDamageValue() | 16384);
@@ -56,7 +56,7 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
          Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
          for (ItemStack potion : subItems) {
-            if (!ItemPotion.isSplash(potion.getDamageValue())) {
+            if (!PotionItem.isSplash(potion.getDamageValue())) {
                ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
                ItemStack potion1 = potion.copy();
                potion1.setMetadata(potion.getDamageValue() | 16384);
@@ -64,7 +64,7 @@ public class RecipeHandlerVialArrow extends ShapelessRecipeHandler {
                this.arecipes.add(new CachedShapelessRecipe(this, Arrays.asList(ingredient, potion), arrow));
             }
          }
-      } else if (ingredient.getItem() == Items.potionitem && !ItemPotion.isSplash(ingredient.getDamageValue())) {
+      } else if (ingredient.getItem() == Items.potionitem && !PotionItem.isSplash(ingredient.getDamageValue())) {
          ItemStack arrow = ArrowTypeManager.VIAL.makeItem();
          ItemStack potion = ingredient.copy();
          potion.setMetadata(ingredient.getDamageValue() | 16384);

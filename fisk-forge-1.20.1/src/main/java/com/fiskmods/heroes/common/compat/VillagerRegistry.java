@@ -23,4 +23,8 @@ public class VillagerRegistry {
    public static class Start extends StructureStart {
       public int getTerrainAverageHeight() { return 0; }
    }
+
+   public interface IVillageTradeHandler {
+      void manipulateTradesForVillager(Object villager, Object recipeList, Object random);
+   }
 }

@@ -32,7 +32,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
       Items.potionitem.getSubItems(Items.potionitem, Items.potionitem.getCreativeTab(), subItems);
 
       for (ItemStack potion : subItems) {
-         if (!ItemPotion.isSplash(potion.getDamageValue())) {
+         if (!PotionItem.isSplash(potion.getDamageValue())) {
             ItemStack stack = this.makeItem();
             potion.setMetadata(potion.getDamageValue() & -8193 | 16384);
             ItemTrickArrow.setItem(stack, potion);

@@ -81,12 +81,12 @@ public class ItemVel9 extends Item {
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconFromDamage(int p_77617_1_) {
-      return ItemPotion.func_94589_d("bottle_drinkable");
+      return PotionItem.func_94589_d("bottle_drinkable");
    }
 
    @SideOnly(Side.CLIENT)
    public IIcon getIconFromDamageForRenderPass(int damage, int pass) {
-      return pass == 0 ? ItemPotion.func_94589_d("overlay") : ItemPotion.func_94589_d("bottle_drinkable");
+      return pass == 0 ? PotionItem.func_94589_d("overlay") : PotionItem.func_94589_d("bottle_drinkable");
    }
 
    public void registerIcons(IIconRegister iconRegister) {

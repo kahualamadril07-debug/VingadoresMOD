@@ -26,7 +26,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
    private final ModelBiped model2 = new ModelMannequin(0.5F, true);
    private final ModelBiped model3 = new ModelMannequin(0.025F, true);
    private final String[] texturePrefixes = new String[]{"", "clay_"};
-   private final ResourceLocation[][] textures = new ResourceLocation[this.texturePrefixes.length][ItemDye.dyeIcons.length + 1];
+   private final ResourceLocation[][] textures = new ResourceLocation[this.texturePrefixes.length][DyeItem.dyeIcons.length + 1];
    private final ResourceLocation[] woodTextures = new ResourceLocation[RotatedPillarBlock.field_150096_a.length];
    private final ResourceLocation glassTexture = new ResourceLocation("fiskheroes", "textures/models/tiles/display_stand/glass_display_mannequin.png");
 
@@ -38,7 +38,7 @@ public class RenderDisplayStand extends TileEntitySpecialRenderer {
                String.format(
                   "textures/models/tiles/display_stand/%sdisplay_mannequin%s.png",
                   this.texturePrefixes[i],
-                  j == 16 ? "" : "_" + ItemDye.dyeIcons[ItemDye.dyeIcons.length - 1 - j]
+                  j == 16 ? "" : "_" + DyeItem.dyeIcons[DyeItem.dyeIcons.length - 1 - j]
                )
             );
          }

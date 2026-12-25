@@ -29,8 +29,8 @@ public class ItemDisplayStand extends BlockItem implements IItemListEntry {
       if (this.blockInstance == ModBlocks.woodDisplayStand) {
          return s + "." + RotatedPillarBlock.field_150096_a[Mth.clamp(meta, 0, RotatedPillarBlock.field_150096_a.length - 1)];
       } else if (meta != 16 && this.blockInstance != ModBlocks.glassDisplayStand) {
-         int i = ItemDye.dyeColorNames.length - 1;
-         return s + "." + ItemDye.dyeColorNames[Mth.clamp(i - meta, 0, i)];
+         int i = DyeItem.dyeColorNames.length - 1;
+         return s + "." + DyeItem.dyeColorNames[Mth.clamp(i - meta, 0, i)];
       } else {
          return s;
       }

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.util.Mth;
 import com.fiskmods.heroes.common.compat.StructureVillagePieces.PieceWeight;
-import com.fiskmods.heroes.common.compat.StructureStart;
+import com.fiskmods.heroes.common.compat.StructureVillagePieces.Start;
 
 public enum PizzeriaCreationHandler implements IVillageCreationHandler {
    INSTANCE;

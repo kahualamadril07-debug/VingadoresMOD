@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.google.common.collect.Iterables;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import com.fiskmods.heroes.common.compat.item.ItemFood;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
