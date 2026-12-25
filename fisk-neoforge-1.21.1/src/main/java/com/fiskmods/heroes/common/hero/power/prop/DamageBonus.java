@@ -31,7 +31,7 @@ public class DamageBonus {
                String name = in.nextName();
                if (name.equals("data") && in.peek() == JsonToken.STRING) {
                   String key = in.nextString();
-                  if (key.matches("^\w+?:\w+$|^\w+?:dyn\/\w+$")) {
+                  if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
                      data = new DamageBonus.FractionData(DataVar.REGISTRY.request(key, Float.class));
                   } else {
                      // fiel: JSScript.compileSilently(key) — script JS na fase 5; fallback fiel do original (e -> 0.0F)
