@@ -136,6 +136,9 @@ public class FiskHeroes {
       // de teclas acontece via RegisterKeyMappingsEvent (mod bus, somente cliente)
       if (FMLEnvironment.dist == Dist.CLIENT) {
          modEventBus.addListener(com.fiskmods.heroes.client.keybinds.SHKeyBinds::register);
+         // fiel: handlers de cliente registrados no ClientProxy original (fase 4)
+         NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientInputHandler.INSTANCE);
+         NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);
       }
    }
 

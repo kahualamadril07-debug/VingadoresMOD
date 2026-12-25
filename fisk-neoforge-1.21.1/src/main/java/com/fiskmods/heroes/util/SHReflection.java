@@ -14,6 +14,11 @@ public class SHReflection {
    }
 
    // fiel: força explosão de creeper (reflection original — 1.21.1: ignite + explode)
+   // fiel: fim da animacao de swing (original: reflection func_82166_i — padrao vanilla = 6)
+   public static int getArmSwingAnimationEnd(net.minecraft.world.entity.LivingEntity entity) {
+      return 6;
+   }
+
    public static void creeperExplode(Creeper creeper) {
       creeper.ignite();
    }

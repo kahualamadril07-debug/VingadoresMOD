@@ -76,6 +76,11 @@ public abstract class CommonProxy {
    public void playSound(net.minecraft.world.entity.LivingEntity entity, String sound, float volume, float pitch, int... args) {
    }
 
+   // fiel: raycast do mouse (base retorna null; ClientProxy sobrescreve na fase de render)
+   public net.minecraft.world.phys.HitResult getMouseOver(float renderTick, float dist) {
+      return null;
+   }
+
    public void registerEventHandler(Object obj) {
       NeoForge.EVENT_BUS.register(obj);
    }

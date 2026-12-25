@@ -26,6 +26,10 @@ public interface IScopeWeapon {
       return false;
    }
 
+   static IScopeWeapon get(ItemStack stack) {
+      return stack != null && stack.getItem() instanceof IScopeWeapon scope ? scope : null;
+   }
+
    static boolean hasScope(ItemStack stack) {
       return stack != null && stack.getItem() instanceof IScopeWeapon && ((IScopeWeapon)stack.getItem()).canUseScope(stack);
    }

@@ -222,6 +222,40 @@ public class SHHelper {
    }
 
    // fiel: knockback sem notificar o cliente (original: knockbackWithoutNotify)
+   // fiel: distancia de alcance (original: getReachDistance — escala + REACH_DISTANCE)
+   public static float getReachDistance(net.minecraft.world.entity.player.Player player, double dist) {
+      float scale = com.fiskmods.heroes.common.data.var.Vars.SCALE.get(player);
+      dist = com.fiskmods.heroes.common.entity.attribute.ArmorAttribute.REACH_DISTANCE.get(player, dist);
+      return (float)(scale > 1.0F ? Math.max((scale - 1.0F) * 0.35 + 1.0, 1.0) * dist : dist);
+   }
+
+   // fiel: swing do item da outra mao (original: swingOffhandItem)
+   public static void swingOffhandItem(net.minecraft.world.entity.player.Player player) {
+      net.minecraft.world.item.ItemStack stack = player.getMainHandItem();
+      if (!stack.isEmpty()) {
+         net.minecraft.world.item.Item item = stack.getItem();
+         if (item instanceof com.fiskmods.heroes.common.item.weapon.IDualItem dual && dual.isDual(stack) && dual.onEntitySwingOffHand(player, stack)) {
+            return;
+         }
+      }
+
+      if (!com.fiskmods.heroes.common.data.var.Vars.IS_SWING_IN_PROGRESS.get(player)
+         || com.fiskmods.heroes.common.data.var.Vars.SWING_PROGRESS_INT.get(player) >= SHReflection.getArmSwingAnimationEnd(player) / 2
+         || com.fiskmods.heroes.common.data.var.Vars.SWING_PROGRESS_INT.get(player) < 0) {
+         com.fiskmods.heroes.common.data.var.Vars.SWING_PROGRESS_INT.set(player, (byte)-1);
+         com.fiskmods.heroes.common.data.var.Vars.IS_SWING_IN_PROGRESS.set(player, true);
+      }
+   }
+
+   // fiel: alguma tecla do heroi dispara pelo clique esquerdo? (original: hasLeftClickKey)
+   public static boolean hasLeftClickKey(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
+      return hero != null
+         && hero.hasKeyBinding(-1)
+         && hero.getKeyBindsMatching(-1)
+            .stream()
+            .anyMatch(key -> hero.isKeyBindEnabled(entity, key) && (!key.equals("AIM") || hero.getFuncBoolean(entity, "canAim", true)));
+   }
+
    public static void knockbackWithoutNotify(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.Entity attacker, float amount) {
       if (attacker != null) {
          double d1 = attacker.getX() - entity.getX();

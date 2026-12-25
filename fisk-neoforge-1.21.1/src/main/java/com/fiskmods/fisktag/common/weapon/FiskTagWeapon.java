@@ -28,4 +28,9 @@ public class FiskTagWeapon implements IDispatchTarget<FiskTagWeapon> {
    // fiel: som de reload no portador da arma
    public void dispatchSoundAtEntity(LivingEntity entity, com.fiskmods.heroes.client.pack.json.sound.SoundTrigger trigger) {
    }
+
+   // fiel: arma usa ammo? (stub fase 5 — implementacao real no sistema fisktag)
+   public boolean usesAmmo() {
+      return false;
+   }
 }

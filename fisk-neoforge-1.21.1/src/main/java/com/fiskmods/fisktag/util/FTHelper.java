@@ -11,6 +11,15 @@ public class FTHelper {
    }
 
    // fiel: existe partida de fisktag em andamento no mundo? (fase 5 — fisktag session)
+   // fiel: controles novos de arma FT? (stub fase 5 — sem armas FT nao ha controles novos)
+   public static boolean hasNewWeaponControls(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.item.ItemStack stack) {
+      return false;
+   }
+
+   public static boolean hasNewWeaponControls(net.minecraft.world.entity.LivingEntity entity) {
+      return hasNewWeaponControls(entity, entity.getMainHandItem());
+   }
+
    public static boolean isGameInProgress(Level world) {
       return false;
    }
