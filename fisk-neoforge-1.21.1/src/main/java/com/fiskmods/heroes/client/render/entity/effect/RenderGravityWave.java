@@ -65,7 +65,7 @@ public class RenderGravityWave extends EntityRenderer<EntityGravityWave> {
 
       // fiel: setupRenderLightning/finishRenderLightning (estado GL do original)
       RenderSystem.enableBlend();
-      RenderSystem.blendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL_ONE);
+      RenderSystem.blendFunc(770 /* GL_SRC_ALPHA */, 1 /* GL_ONE */);
       RenderSystem.depthMask(false);
       RenderSystem.disableCull();
       BufferUploader.drawWithShader(buffer.build());

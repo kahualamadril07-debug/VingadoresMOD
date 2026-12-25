@@ -41,7 +41,7 @@ public class RenderGrappleRope extends EntityRenderer<EntityGrappleRope> {
       LivingEntity entity = cable.entity;
       if (cable.isAlive() && player != null) {
          Minecraft mc = Minecraft.getInstance();
-         float f9 = player.getSwingProgress(partialTicks);
+         float f9 = player.getAttackAnim(partialTicks);
          float f10 = Mth.sin(Mth.cos(f9) * (float)Math.PI);
          Vec3 vec3 = new Vec3(-0.35, -0.1, 0.35);
          vec3 = rotateAroundX(vec3, -SHRenderHelper.interpolate(player.getXRot(), player.xRotO) * (float)Math.PI / 180.0F);
@@ -158,6 +158,6 @@ public class RenderGrappleRope extends EntityRenderer<EntityGrappleRope> {
 
    @Override
    public ResourceLocation getTextureLocation(EntityGrappleRope entity) {
-      return new ResourceLocation("minecraft", "textures/entity/arrow.png");
+      return ResourceLocation.fromNamespaceAndPath("minecraft", "textures/entity/arrow.png");
    }
 }

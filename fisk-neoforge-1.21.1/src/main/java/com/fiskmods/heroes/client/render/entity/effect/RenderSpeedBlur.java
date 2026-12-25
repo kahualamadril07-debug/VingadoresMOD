@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -50,11 +51,11 @@ public class RenderSpeedBlur extends EntityRenderer<EntitySpeedBlur> {
             float bodyYaw = FiskMath.rotLerp(anchor.yBodyRotO, anchor.yBodyRot, 1.0F);
             float headYaw = FiskMath.rotLerp(anchor.yHeadRotO, anchor.yHeadRot, 1.0F);
             float ticks = entity.tickCount + 1;
-            float pitch = anchor.getXRot(partialTicks);
+            float pitch = net.minecraft.util.Mth.lerp(partialTicks, anchor.xRotO, anchor.getXRot());
             float progress = 1.0F - (entity.progress + partialTicks) / entity.trail.fade;
             float limbSwingAmount = anchor.walkAnimation.speed();
             float limbSwing = anchor.walkAnimation.position();
-            if (anchor.isSneaking()) {
+            if (anchor.isCrouching()) {
                limbSwing *= 3.0F;
             }
             if (limbSwingAmount > 1.0F) {
@@ -69,7 +70,7 @@ public class RenderSpeedBlur extends EntityRenderer<EntitySpeedBlur> {
                | (tint.x < 0.0F ? 0 : tint.x > 1.0F ? 255 : (int)(tint.x * 255.0F)) << 16
                | (tint.y < 0.0F ? 0 : tint.y > 1.0F ? 255 : (int)(tint.y * 255.0F)) << 8
                | (tint.z < 0.0F ? 0 : tint.z > 1.0F ? 255 : (int)(tint.z * 255.0F));
-            ResourceLocation texture = anchor instanceof Player player ? player.getSkin().texture() : TextureHelper.NULL_TEXTURE;
+            ResourceLocation texture = anchor instanceof AbstractClientPlayer clientPlayer ? clientPlayer.getSkin().texture() : TextureHelper.NULL_TEXTURE;
             poseStack.pushPose();
             poseStack.mulPose(new Quaternionf().rotateY((180.0F - bodyYaw) * (float)Math.PI / 180.0F));
             poseStack.scale(-scale, -scale, scale);
