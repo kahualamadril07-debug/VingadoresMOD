@@ -22,4 +22,12 @@ public class EntityTrickArrow extends AbstractArrow {
    // fiel: atualizacao com a flecha cravada na entidade (logica original na fase 3 lote arrow)
    public void inEntityUpdate(net.minecraft.world.entity.LivingEntity entity) {
    }
+
+   // fiel: flecha aparada (Gavião Arqueiro) — lógica original integral
+   public boolean onCaught(net.minecraft.world.entity.LivingEntity entity) {
+      net.minecraft.world.item.ItemStack arrowItem = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW);
+      entity.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, arrowItem); // fiel: func_70062_b(0, ...)
+      this.discard(); // fiel: func_70106_y()
+      return true;
+   }
 }

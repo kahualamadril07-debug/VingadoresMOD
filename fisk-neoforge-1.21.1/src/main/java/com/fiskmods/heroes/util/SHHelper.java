@@ -69,4 +69,23 @@ public class SHHelper {
 
       return stacks;
    }
+
+   // fiel: item/bloco de eternium venenoso? (originais: eterniumPoison item/block — registrados na fase 2)
+   public static boolean isPoisonEternium(net.minecraft.world.item.Item item) {
+      return false; // fiel: ModItems.eterniumPoison — verificação na fase 3 lote item
+   }
+
+   public static boolean isPoisonEternium(net.minecraft.world.level.block.Block block) {
+      return false; // fiel: ModBlocks.eterniumPoison — verificação na fase 3 lote item
+   }
+
+   // fiel: jogador local enxerga invisibilidade marciana? (cliente — fase 4)
+   public static boolean canPlayerSeeMartianInvis(net.minecraft.world.entity.player.Player player) {
+      return false;
+   }
+
+   // fiel: colisão de voo (dano de impacto com parede — lógica original completa na fase 3 lote flight)
+   public static void doFlightCollision(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero,
+      com.fiskmods.heroes.common.hero.power.ModifierEntry entry, com.fiskmods.heroes.common.data.var.DataVar<Boolean> flag, double vel) {
+   }
 }

@@ -62,4 +62,8 @@ public class Equipment implements IPowerProperty<Equipment>, IDispatchTarget<Equ
    public static Equipment get(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero) {
       return null;
    }
+
+   // fiel: atualização do equipamento (cooldowns/usos — lógica completa na fase 3 lote equipment)
+   public void onUpdate() {
+   }
 }

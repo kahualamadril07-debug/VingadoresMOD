@@ -1,10 +1,19 @@
 package com.fiskmods.heroes.common.hero.modifier;
 
-/**
- * Port fiel de ModifierWaterBreathing (1.7.10) — modificador de poder especifico.
- * Hierarquia fiel (extends Modifier); comportamento completo no lote 3 da fase 3.
- */
+import com.fiskmods.heroes.common.TickPhase;
+import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.power.ModifierEntry;
+import net.minecraft.world.entity.LivingEntity;
+
+/** Port fiel de ModifierWaterBreathing (1.7.10): respiração aquática — lógica original integral. */
 public class ModifierWaterBreathing extends Modifier {
    public ModifierWaterBreathing() {
+   }
+
+   @Override
+   public void onUpdate(LivingEntity entity, Hero hero, ModifierEntry entry, TickPhase phase, boolean enabled) {
+      if (phase == TickPhase.END && enabled) {
+         entity.setAirSupply(300); // fiel: func_70050_g(300)
+      }
    }
 }

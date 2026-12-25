@@ -233,6 +233,11 @@ public abstract class Hero implements Comparable<Hero>, Predicate<Entity>, SaveH
    }
 
    @Override
+   public SoundDispatcher getDispatcher() {
+      return SoundDispatcher.EMPTY; // fiel: dispatcher de sons do herói (sons do traje na fase 3 lote som)
+   }
+
+   @Override
    public final DispatchTargetFormat getFormat() {
       return DispatchTargetFormat.SUIT;
    }

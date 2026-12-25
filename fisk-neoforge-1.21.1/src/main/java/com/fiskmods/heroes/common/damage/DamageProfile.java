@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.Map.Entry;
 import java.util.function.Function;
 import net.minecraft.nbt.CompoundTag;
@@ -119,5 +120,40 @@ public class DamageProfile implements IPowerProperty<DamageProfile> {
       nbt.putFloat("Damage", this.damage);
       // fiel: tipos e propriedades no NBT (fase 3 — lote dano)
       return nbt;
+   }
+
+   // fiel: aplica o perfil de dano (propriedades pre/post + dano) — lógica original integral
+   public boolean apply(Entity target, Entity attacker, net.minecraft.world.damagesource.DamageSource source, Supplier<Float> damage, boolean hasNotify) {
+      if (source instanceof com.fiskmods.heroes.common.damage.type.IExtendedDamage ext) {
+         ext.getExtendedDamage().clear();
+         this.types.forEach((type, frac) -> ext.getExtendedDamage().put(type, frac));
+      }
+
+      if (this.sortedProps == null) {
+         this.sortedProps = this.properties.entrySet().stream()
+            .sorted((o1, o2) -> o1.getKey().compareTo(o2.getKey()))
+            .collect(java.util.stream.Collectors.toList());
+      }
+
+      io.netty.buffer.ByteBuf buf = io.netty.buffer.Unpooled.buffer();
+      float dmg = damage.get();
+
+      for (Entry<DamageProperty, Object> e : this.sortedProps) {
+         if ((dmg = e.getKey().pre(target, attacker, e.getValue(), source, dmg, hasNotify, buf)) <= 0.0F) {
+            return false;
+         }
+      }
+
+      boolean flag = target.hurt(source, dmg); // fiel: func_70097_a
+      this.sortedProps.forEach(ex -> ex.getKey().post(target, attacker, ex.getValue(), source, flag, hasNotify, buf));
+      return flag;
+   }
+
+   public boolean apply(Entity target, Entity attacker, net.minecraft.world.damagesource.DamageSource source, float multiplier, boolean hasNotify) {
+      return this.apply(target, attacker, source, () -> this.damage() * multiplier, hasNotify);
+   }
+
+   public boolean apply(Entity target, Entity attacker, net.minecraft.world.damagesource.DamageSource source, boolean hasNotify) {
+      return this.apply(target, attacker, source, 1.0F, hasNotify);
    }
 }
