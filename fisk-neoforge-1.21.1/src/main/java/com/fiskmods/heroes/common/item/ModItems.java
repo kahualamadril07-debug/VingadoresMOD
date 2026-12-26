@@ -184,6 +184,8 @@ public class ModItems {
       chronosRifle = RegistryBuilder.item("chronos_rifle").register(new ItemChronosRifle());
       grapplingGun = RegistryBuilder.item("grappling_gun").register(new ItemGrapplingGun());
       gameboii = RegistryBuilder.item("gameboii").register(new ItemGameboii());
+      com.fiskmods.heroes.common.container.InventoryItemFactory.register(com.fiskmods.heroes.common.container.InventoryQuiver.FACTORY);
+      // NOTA: InventoryAmmoBag.FACTORY adiado (InventoryAmmoBag nao portado)
    }
 
    public static void registerEquipment() {
