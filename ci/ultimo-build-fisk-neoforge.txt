@@ -19,270 +19,248 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.57s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.31s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.89s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.50s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.51s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.00s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.41s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.33s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.41s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.98s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.85s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.96s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.61s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.52s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.83s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.11s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.19s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.38s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.90s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.13s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.49s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.63s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.83s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.11s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.01s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.91s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.65s
-Total runtime: 43.27s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.38s
+Total runtime: 26.63s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrail.java:50: error: inherit(JsonTrail) in JsonTrail cannot implement inherit(T) in IJsonObject
-   public void inherit(JsonTrail parent) throws IOException {
-               ^
-  overridden method does not throw IOException
-  where T is a type-variable:
-    T extends IJsonObject<T> declared in interface IJsonObject
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:46: error: cannot find symbol
-         throw new StackUnderflowError();
-                   ^
-  symbol:   class StackUnderflowError
-  location: class Matrix
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:61: error: cannot find symbol
-      matrix.mul(new Matrix4d().rotateAxis(angle * (Math.PI / 180.0), x, y, z));
-                               ^
-  symbol:   method rotateAxis(double,double,double,double)
-  location: class Matrix4d
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:82: error: m00 is not public in Matrix4d; cannot be accessed from outside package
-      double nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
-                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:82: error: m10 is not public in Matrix4d; cannot be accessed from outside package
-      double nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:82: error: m20 is not public in Matrix4d; cannot be accessed from outside package
-      double nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
-                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:82: error: m30 is not public in Matrix4d; cannot be accessed from outside package
-      double nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
-                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:83: error: m01 is not public in Matrix4d; cannot be accessed from outside package
-      double ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
-                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:83: error: m11 is not public in Matrix4d; cannot be accessed from outside package
-      double ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:83: error: m21 is not public in Matrix4d; cannot be accessed from outside package
-      double ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
-                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:83: error: m31 is not public in Matrix4d; cannot be accessed from outside package
-      double ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
-                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:84: error: m02 is not public in Matrix4d; cannot be accessed from outside package
-      double nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
-                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:84: error: m12 is not public in Matrix4d; cannot be accessed from outside package
-      double nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:84: error: m22 is not public in Matrix4d; cannot be accessed from outside package
-      double nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
-                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:84: error: m32 is not public in Matrix4d; cannot be accessed from outside package
-      double nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
-                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:85: error: m03 is not public in Matrix4d; cannot be accessed from outside package
-      double nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
-                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:85: error: m13 is not public in Matrix4d; cannot be accessed from outside package
-      double nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
-                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:85: error: m23 is not public in Matrix4d; cannot be accessed from outside package
-      double nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
-                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:85: error: m33 is not public in Matrix4d; cannot be accessed from outside package
-      double nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
-                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:97: error: m30 is not public in Matrix4d; cannot be accessed from outside package
-      return new Vector3f((float)m.m30, (float)m.m31, (float)m.m32);
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:89: error: m00 is not public in Matrix4f; cannot be accessed from outside package
+      float nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:89: error: m10 is not public in Matrix4f; cannot be accessed from outside package
+      float nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
+                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:89: error: m20 is not public in Matrix4f; cannot be accessed from outside package
+      float nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
+                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:89: error: m30 is not public in Matrix4f; cannot be accessed from outside package
+      float nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
+                                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:90: error: m01 is not public in Matrix4f; cannot be accessed from outside package
+      float ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:90: error: m11 is not public in Matrix4f; cannot be accessed from outside package
+      float ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
+                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:90: error: m21 is not public in Matrix4f; cannot be accessed from outside package
+      float ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
+                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:90: error: m31 is not public in Matrix4f; cannot be accessed from outside package
+      float ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
+                                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:91: error: m02 is not public in Matrix4f; cannot be accessed from outside package
+      float nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:91: error: m12 is not public in Matrix4f; cannot be accessed from outside package
+      float nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
+                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:91: error: m22 is not public in Matrix4f; cannot be accessed from outside package
+      float nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
+                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:91: error: m32 is not public in Matrix4f; cannot be accessed from outside package
+      float nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
+                                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:92: error: m03 is not public in Matrix4f; cannot be accessed from outside package
+      float nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
+                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:92: error: m13 is not public in Matrix4f; cannot be accessed from outside package
+      float nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
+                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:92: error: m23 is not public in Matrix4f; cannot be accessed from outside package
+      float nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
+                                          ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:92: error: m33 is not public in Matrix4f; cannot be accessed from outside package
+      float nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
+                                                      ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m30 is not public in Matrix4f; cannot be accessed from outside package
+      return new Vector3f(m.m30, m.m31, m.m32);
+                           ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m31 is not public in Matrix4f; cannot be accessed from outside package
+      return new Vector3f(m.m30, m.m31, m.m32);
                                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:97: error: m31 is not public in Matrix4d; cannot be accessed from outside package
-      return new Vector3f((float)m.m30, (float)m.m31, (float)m.m32);
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:97: error: m32 is not public in Matrix4d; cannot be accessed from outside package
-      return new Vector3f((float)m.m30, (float)m.m31, (float)m.m32);
-                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m00 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m32 is not public in Matrix4f; cannot be accessed from outside package
+      return new Vector3f(m.m30, m.m31, m.m32);
+                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m00 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m00 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m00 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m01 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m01 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m01 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m01 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m02 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m02 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:104: error: m02 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m02 is not public in Matrix4f; cannot be accessed from outside package
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
                                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m10 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m10 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m10 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m10 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m11 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m11 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m11 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m11 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m12 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m12 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:105: error: m12 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m12 is not public in Matrix4f; cannot be accessed from outside package
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
                                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m20 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m20 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m20 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m20 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m21 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m21 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m21 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m21 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m22 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m22 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:106: error: m22 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m22 is not public in Matrix4f; cannot be accessed from outside package
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
                                                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:111: error: m00 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:119: error: m00 is not public in Matrix4f; cannot be accessed from outside package
       double m00 = m.m00 / sx;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:112: error: m10 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:120: error: m10 is not public in Matrix4f; cannot be accessed from outside package
       double m01 = m.m10 / sy;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:113: error: m20 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:121: error: m20 is not public in Matrix4f; cannot be accessed from outside package
       double m02 = m.m20 / sz;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:114: error: m01 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:122: error: m01 is not public in Matrix4f; cannot be accessed from outside package
       double m10 = m.m01 / sx;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:115: error: m11 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:123: error: m11 is not public in Matrix4f; cannot be accessed from outside package
       double m11 = m.m11 / sy;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:116: error: m21 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:124: error: m21 is not public in Matrix4f; cannot be accessed from outside package
       double m12 = m.m21 / sz;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:117: error: m02 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:125: error: m02 is not public in Matrix4f; cannot be accessed from outside package
       double m20 = m.m02 / sx;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:118: error: m12 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:126: error: m12 is not public in Matrix4f; cannot be accessed from outside package
       double m21 = m.m12 / sy;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:119: error: m22 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:127: error: m22 is not public in Matrix4f; cannot be accessed from outside package
       double m22 = m.m22 / sz;
                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m00 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m00 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m00 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m00 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m01 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m01 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m01 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m01 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m02 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m02 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:174: error: m02 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:182: error: m02 is not public in Matrix4f; cannot be accessed from outside package
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
                                                                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m10 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m10 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m10 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m10 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m11 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m11 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m11 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m11 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m12 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m12 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:175: error: m12 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:183: error: m12 is not public in Matrix4f; cannot be accessed from outside package
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
                                                                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m20 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m20 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m20 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m20 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m21 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m21 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                                                  ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m21 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m21 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                                                               ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m22 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m22 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:176: error: m22 is not public in Matrix4d; cannot be accessed from outside package
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/Matrix.java:184: error: m22 is not public in Matrix4f; cannot be accessed from outside package
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
                                                                                                         ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/trail/JsonTrailRGB.java:23: error: inherit(JsonTrail) in JsonTrailRGB cannot implement inherit(T) in IJsonObject
-   public void inherit(JsonTrail parent) throws IOException {
-               ^
-  overridden method does not throw IOException
-  where T is a type-variable:
-    T extends IJsonObject<T> declared in interface IJsonObject
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-68 errors
+64 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798266100086.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798266332016.json
 
 FAILURE: Build failed with an exception.
 
@@ -294,5 +272,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 29s
+BUILD FAILED in 1m
 2 actionable tasks: 2 executed
