@@ -159,6 +159,8 @@ public class FiskHeroes {
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);
          // fiel: registerEventHandler(ClientRenderHandler) no ClientProxy original
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientRenderHandler.INSTANCE);
+         // fiel: registerEventHandler(ClientSuitHandler) no ClientProxy original (Fase 6z)
+         NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.hero.ClientSuitHandler.INSTANCE);
          // fiel: SHEntityRenderer substituia o EntityRenderer (ASM) no original — lote F4q como helper estatico
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.client.render.entity.SHEntityRenderer.class);
          // fiel: registro de providers de partícula (cliente)

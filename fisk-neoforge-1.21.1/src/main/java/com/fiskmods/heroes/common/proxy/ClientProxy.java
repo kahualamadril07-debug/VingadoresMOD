@@ -76,7 +76,7 @@ import net.minecraft.world.phys.Vec3;
  *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
  * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, TextureGetter,
  *   HeroEffectManager/HeroEffects, AngelicaCompat, handler
- *   Battlegear, ClientSuitHandler, ProjectileRenderHandler (F4g),
+ *   Battlegear, ProjectileRenderHandler (F4g),
  *   EffectRenderHandler (F4k) e JSHeroesResources — lotes book/effects(JS)/render/packs;
  * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
  *   texturas (HeroTextureMap/IconTextureMap), SHVillagers — lotes
@@ -85,8 +85,7 @@ import net.minecraft.world.phys.Vec3;
  *   ColdGun, lote sound F4i); absorb/creetle_fly com os lotes tile/entity;
  *   openReloadScreen (GuiScreenReloading): lote gui;
  * - createSoundDispatcher (SoundDispatcherClient): lote pack/sons;
- *   getMarketplaceHandler (ClientMarketplaceHandler): lote marketplace (Fase 7);
- *   tickSuitEntity (ClientSuitHandler): lote render hero.
+ *   getMarketplaceHandler (ClientMarketplaceHandler): lote marketplace (Fase 7).
  */
 public class ClientProxy extends CommonProxy {
    // fiel: GuiOverlay do HUD (campo estatico no original; criacao preguiçosa aqui
@@ -277,6 +276,15 @@ public class ClientProxy extends CommonProxy {
       }
 
       return objectMouseOver;
+   }
+
+   // fiel: tickSuitEntity do ClientProxy original — super + ClientSuitHandler no lado cliente
+   @Override
+   public void tickSuitEntity(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.HeroIteration iter, com.fiskmods.heroes.client.pack.js.hero.Phase phase) {
+      super.tickSuitEntity(entity, iter, phase);
+      if (entity.level().isClientSide()) {
+         com.fiskmods.heroes.common.event.hero.ClientSuitHandler.tick(entity, iter, phase);
+      }
    }
 
    // fiel: input de movimento do jogador local (MovementInputClient original)
