@@ -995,3 +995,20 @@ integracao MC, asm adaptado).
   json/beam.
 - Adiados: demais efeitos JSON; engine JS; lotes json próprios;
   equipment render; reload hook; assets/GUI/fisktag/rede.
+
+### Fase 6i — efeitos booster/wings (CI `51970508452` SUCCESS, `cf1e91d5`)
+
+- **Novos fiéis**: `ModelFalconWings` (ShapeRenderer 32×16, reset/setAngles),
+  `AbstractHeroEffectBooster` (velocidade→escala, ícones via
+  `IconTextureMap`/atlas de blocos), `HeroEffectBooster` (mirror),
+  `HeroEffectWings` (voo+escudo, braço em 1ª pessoa), `HeroEffectEars`,
+  `HeroEffectAntennae`, `HeroEffectFlames` (máscara timer2; condição
+  EntityBookPlayer → Player+!inanimate c/ NOTA), `HeroEffectVibration`
+  (camadas deslocadas na PoseStack), `HeroEffectMetalHeat`.
+- **`SHRenderHooks.renderFire`** adicionado ao port (geometria fiel do
+  `RenderFireBlast`; overload ícones + overload atlas de blocos).
+- **`HeroEffectManager`** += wings/ears/antennae/flames/vibration/
+  metal_heat/booster. Faltam 10 JSON (archery, chest, sheaths, shield,
+  opening_mask, spell, mantapack, chestplate, model, beam) — F6j.
+- Adiados: demais efeitos JSON; engine JS; lotes json próprios;
+  equipment render; reload hook; assets/GUI/fisktag/rede.
