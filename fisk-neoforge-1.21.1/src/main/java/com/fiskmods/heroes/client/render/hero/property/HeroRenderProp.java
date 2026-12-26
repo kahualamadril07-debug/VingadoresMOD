@@ -15,4 +15,12 @@ public class HeroRenderProp {
    ) {
       return defValue;
    }
+
+   // fiel (fase 6b): predicado de ativacao da prop — o restante ligado ao JS
+   // (setActive via JSEntity etc.) entra no lote de props
+   java.util.function.Predicate<net.minecraft.world.entity.Entity> predicate;
+
+   protected final boolean isActive(net.minecraft.world.entity.Entity entity) {
+      return this.predicate == null || this.predicate.test(entity);
+   }
 }

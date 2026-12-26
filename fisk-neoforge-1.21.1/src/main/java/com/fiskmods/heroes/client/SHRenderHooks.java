@@ -214,4 +214,10 @@ public class SHRenderHooks {
       poseStack.mulPose(new Quaternionf().rotateY(-yaw * Mth.DEG_TO_RAD));
       poseStack.mulPose(new Quaternionf().rotateX(pitch * Mth.DEG_TO_RAD));
    }
+
+   // fiel: progresso do swing interpolado (Vars.SWING_PROGRESS) — fase 6b
+   public static float getSwingProgress(LivingEntity entity, float partialTicks) {
+      float f = Vars.SWING_PROGRESS.get(entity) - Vars.SWING_PROGRESS.getPrev(entity);
+      return Vars.SWING_PROGRESS.getPrev(entity) + (f < 0.0F ? ++f : f) * partialTicks;
+   }
 }

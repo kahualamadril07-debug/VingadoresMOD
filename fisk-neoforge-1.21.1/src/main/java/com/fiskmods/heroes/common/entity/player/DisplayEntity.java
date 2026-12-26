@@ -11,4 +11,10 @@ public class DisplayEntity {
    public static boolean isInanimate(Entity entity) {
       return false; // fiel: entity instanceof DisplayEntity — classe completa na fase 3 lote entity
    }
+
+   // fiel: entidade estatica de exibicao (fase 6b) — sem o mapa de tipos
+   // ainda, vale o orElse(false) do original ate o lote entity
+   public static boolean isStatic(Entity entity) {
+      return false;
+   }
 }

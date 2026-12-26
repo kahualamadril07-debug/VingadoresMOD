@@ -56,8 +56,19 @@ public class ModelBipedMultiLayer {
    public ModelPart leftLeg;
    public HeroRenderer renderer;
    public int armorSlot;
+   // fiel: estado de pose que o ModelBiped 1.7 carregava (field_78095_p etc.)
+   public float onGround;
+   public boolean aimedBow;
+   public boolean isChild;
+   public boolean isRiding;
+   public boolean sneak;
+   public int itemLeft;
+   public int itemRight;
+   // raiz bakeada (ModelBiped.field_78092_r: lista de todas as pecas)
+   public final ModelPart root;
 
    public ModelBipedMultiLayer(ModelPart root) {
+      this.root = root;
       this.head = root.getChild("head");
       this.hatLayer = root.getChild("hatLayer");
       this.body = root.getChild("body");
@@ -154,9 +165,11 @@ public class ModelBipedMultiLayer {
       Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale,
       PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color
    ) {
-      // NOTA (1.21.1): a pose vanilla (func_78087_a/setRotationAngles) e o
-      // ModelHelper.renderBipedPre (cache MODEL p/ props) sao do lote
-      // hero-render — aqui so o sync das camadas e os passes do HeroRenderer.
+      // NOTA (lote hero-render): a pose vanilla (func_78087_a) aplicada aqui
+      // no 1.7 vem do HumanoidModel do jogador no 1.21.1 (setupAnim do MC) —
+      // o gancho que copia essa pose para este holder entra nesse lote.
+      // O cache p/ props (renderBipedPre) e fiel desde a fase 6b:
+      ModelHelper.renderBipedPre(this, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
       this.sync();
       int pass = HeroRenderer.Pass.detectPass();
       if (pass == 0) {
@@ -279,10 +292,16 @@ public class ModelBipedMultiLayer {
       this.sync();
    }
 
-   // fiel: reset do original — NOTA (1.21.1): os flags de pose do ModelBiped
-   // (aimedBow/isChild/isRiding/sneak/onGround/itens) vivem no HumanoidModel
-   // do jogador; aqui zeramos as rotacoes de todas as pecas.
+   // fiel: reset do original (flags de pose zerados + rotacoes zeradas;
+   // o setRotationAngles(0...) vanilla do 1.7 vira zerar as rotacoes aqui)
    public static void reset(ModelBipedMultiLayer model) {
+      model.aimedBow = false;
+      model.isChild = false;
+      model.isRiding = false;
+      model.sneak = false;
+      model.onGround = 0.0F;
+      model.itemLeft = 0;
+      model.itemRight = 0;
       setRotateAngle(model.head, 0.0F, 0.0F, 0.0F);
       for (ModelPart part : model.headL2) {
          setRotateAngle(part, 0.0F, 0.0F, 0.0F);

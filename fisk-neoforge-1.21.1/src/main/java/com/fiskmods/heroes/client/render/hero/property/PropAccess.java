@@ -5,4 +5,9 @@ public class PropAccess {
    public static JsonTrail getTrail(RenderPropTrail prop) {
       return null; // fiel: trail da propriedade (fase 4)
    }
+
+   // fiel: delega ao predicado da prop (fase 6b)
+   public static boolean isActive(HeroRenderProp prop, net.minecraft.world.entity.Entity entity) {
+      return prop.isActive(entity);
+   }
 }
