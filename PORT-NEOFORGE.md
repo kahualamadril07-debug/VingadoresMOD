@@ -1063,3 +1063,19 @@ integracao MC, asm adaptado).
 - Adiados: `EffectBeam` (render/effect — driver dos beam props);
   engine JS real; lotes json/cloud|particles; equipment renderers (7);
   reload hook; assets Fase 6, GUI, fisktag, rede F7.
+
+### Fase 6m — lotes json/cloud + json/particles (CI `51978628673` SUCCESS, `0671f147` fix1 de `4eecf65d`)
+
+- **Novos fiéis**: `JsonCloud` completo (Adapter + `READER`; escrita
+  start/end/base/rand integral), `JsonParticles` (Adapter + `READER`),
+  `ParticleEmitter` (perspectives amounts/offsets; ramo vanilla via
+  registro de tipos c/ NOTA — nomes legados reddust/mobSpell_* sem
+  equivalente), `PerspectiveArg`, `PerspectiveBoolean` (JS c/ NOTA da
+  engine), `JsonReaderFunc`.
+- **Fiação dos props**: `RenderPropCloud` com spawn real do
+  `EntitySHCloudSmokeFX` (spread/thickness fieis, SpriteSet null padrão
+  BulletProjectileRenderer); `RenderPropParticles` com tick/orient/setup
+  fieis (Vec3 imutável, `ModelHelper`/`Mocap`/`Matrix` do port;
+  `setSize` protected → `EntitySHFX.setScale` c/ NOTA).
+- Adiados: `EffectBeam`; engine JS real (incl. `effect/js/*`); equipment
+  renderers (7); reload hook; assets Fase 6, GUI, fisktag, rede F7.
