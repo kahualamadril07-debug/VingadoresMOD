@@ -17,7 +17,7 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.util.RewardHelper;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.RenderSystem;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -122,7 +122,7 @@ public enum RewardGemRenderer implements EquipmentRenderer {
          return;
       }
 
-      renderIcon(pose, sprite, depth, r, g, b, a, sprite.getWidth(), sprite.getHeight(), sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1());
+      renderIcon(pose, sprite, depth, r, g, b, a, sprite.contents().width(), sprite.contents().height(), sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1());
    }
 
    private static void renderIcon(PoseStack pose, TextureAtlasSprite sprite, float depth, float r, float g, float b, float a, float w, float h, float u0, float v0, float u1, float v1) {

@@ -4,8 +4,9 @@ package com.fiskmods.heroes.client.render.equipment;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 
-public class RenderEquipmentEvent extends Event {
+public class RenderEquipmentEvent extends Event implements ICancellableEvent {
    public final Player player;
    public final HeroIteration iter;
    public final EquipmentRenderer renderer;
@@ -26,8 +27,4 @@ public class RenderEquipmentEvent extends Event {
       this(player, iter, renderer, offset[0], offset[1], offset[2]);
    }
 
-   @Override
-   public boolean isCancelable() {
-      return true;
-   }
 }

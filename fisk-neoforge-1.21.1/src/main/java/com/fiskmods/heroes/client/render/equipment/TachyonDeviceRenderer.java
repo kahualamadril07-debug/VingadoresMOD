@@ -13,7 +13,7 @@ import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterHelper;
-import com.mojang.blaze3d.platform.RenderSystem;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -57,10 +57,10 @@ public enum TachyonDeviceRenderer implements EquipmentRenderer {
       RenderSystem.setShaderTexture(0, TachyonPrototypeRenderer.TEXTURE);
       RenderSystem.disableCull();
       BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-      vertex(buffer, pose, -size, size, 0.0, 1.0, 0.2F, 0.4F, 1.0F, 0.4F * charge);
-      vertex(buffer, pose, size, size, 0.0, 1.0, 1.0, 0.2F, 0.4F, 1.0F, 0.4F * charge);
-      vertex(buffer, pose, size, -size, 0.0, 1.0, 0.0, 0.2F, 0.4F, 1.0F, 0.4F * charge);
-      vertex(buffer, pose, -size, -size, 0.0, 0.0, 0.0, 0.2F, 0.4F, 1.0F, 0.4F * charge);
+      vertex(buffer, pose, -size, size, 0.0F, 0.0F, 1.0F, 0.2F, 0.4F, 1.0F, 0.4F * charge);
+      vertex(buffer, pose, size, size, 0.0F, 1.0F, 1.0F, 0.2F, 0.4F, 1.0F, 0.4F * charge);
+      vertex(buffer, pose, size, -size, 0.0F, 1.0F, 0.0F, 0.2F, 0.4F, 1.0F, 0.4F * charge);
+      vertex(buffer, pose, -size, -size, 0.0F, 0.0F, 0.0F, 0.2F, 0.4F, 1.0F, 0.4F * charge);
       BufferUploader.drawWithShader(buffer.build());
       RenderSystem.enableCull();
    }

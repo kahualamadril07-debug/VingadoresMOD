@@ -13,7 +13,7 @@ import java.util.function.BiPredicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.NeoForge;
+import net.neoforged.neoforge.common.NeoForge;
 
 public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
    Map<String, EquipmentRenderer> REGISTRY = new HashMap<>();
