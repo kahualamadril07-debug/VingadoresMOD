@@ -1,8 +1,6 @@
 // Port fiel do original 1.7.10 (Fases 4/F6b/F6d): propriedade de render de heroi —
 // registro por chave, predicado de ativacao, ciclo init/load/tick.
-// NOTA (1.21.1): Phase e o enum local do lote js/hero; o getHex abaixo e a
-// assinatura do lote F4 (HudElementSpellSequence) — o get/getHex fieis
-// completos entram no lote props integral.
+// NOTA (1.21.1): Phase e o enum local do lote js/hero.
 package com.fiskmods.heroes.client.render.hero.property;
 
 import com.fiskmods.heroes.client.pack.js.hero.CachedColor;
@@ -70,14 +68,42 @@ public abstract class HeroRenderProp extends InitializableResource implements He
    protected void load(ResourceManager manager) throws IOException {
    }
 
-   // fiel: hex da cor da propriedade ou o valor padrao (renderer de heroi na fase de render)
-   public static <T extends HeroRenderProp> Integer getHex(
-      com.fiskmods.heroes.common.hero.HeroIteration iter,
-      net.minecraft.world.entity.Entity entity,
-      Class<T> c,
-      java.util.function.Function<T, com.fiskmods.heroes.client.pack.js.hero.CachedColor> func,
-      Integer defValue
+   public static <T extends HeroRenderProp, V> V get(HeroIteration iter, Entity entity, Class<T> c, Function<T, V> func, V defValue) {
+      if (iter != null) {
+         HeroRenderer renderer = HeroRenderer.get(iter, entity);
+         T effect = renderer.getProp(c, entity);
+         if (effect != null) {
+            return func.apply(effect);
+         }
+      }
+
+      return defValue;
+   }
+
+   public static <T extends HeroRenderProp, V> V get(
+      HeroIteration iter, Entity entity, Class<T> c, java.util.function.BiFunction<HeroRenderer, T, V> func, V defValue
    ) {
+      if (iter != null) {
+         HeroRenderer renderer = HeroRenderer.get(iter, entity);
+         T effect = renderer.getProp(c, entity);
+         if (effect != null) {
+            return func.apply(renderer, effect);
+         }
+      }
+
+      return defValue;
+   }
+
+   public static <T extends HeroRenderProp> Integer getHex(HeroIteration iter, Entity entity, Class<T> c, Function<T, CachedColor> func, Integer defValue) {
+      if (iter != null) {
+         HeroRenderer renderer = HeroRenderer.get(iter, entity);
+         T effect = renderer.getProp(c, entity);
+         if (effect != null) {
+            CachedColor color = func.apply(effect);
+            return color.isNull() ? defValue : color.getHex();
+         }
+      }
+
       return defValue;
    }
 }

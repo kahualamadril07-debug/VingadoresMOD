@@ -75,7 +75,7 @@ import net.minecraft.world.phys.Vec3;
  * - registros de keybind, ClientInputHandler, ClientEventHandler e do GuiOverlay:
  *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
  * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, TextureGetter,
- *   HeroEffectManager/HeroEffects, RenderProps, AngelicaCompat, handler
+ *   HeroEffectManager/HeroEffects, AngelicaCompat, handler
  *   Battlegear, ClientSuitHandler, ProjectileRenderHandler (F4g),
  *   EffectRenderHandler (F4k) e JSHeroesResources — lotes book/effects(JS)/render/packs;
  * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
@@ -150,6 +150,7 @@ public class ClientProxy extends CommonProxy {
       // fiel: SHAchievements.ALL_SUITS/ALL_ARROWS com formatos de estatística — lote advancements (Fase 7)
       // fiel: ArrowRendererManager.register()/EquipmentRenderer.register() — lotes render
       SHResourceHandler.register();
+      com.fiskmods.heroes.client.render.hero.property.RenderProps.register(); // fiel: ClientProxy original (L224)
       HeroTextureMap.register();
       IconTextureMap.register();
       // fiel: SHVillagers.registerClient() — lote villager
