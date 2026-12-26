@@ -1,8 +1,7 @@
-// Port fiel do original 1.7.10 (Fase 6j) - simbolo de magia (shape de linhas) na mao.
-// NOTA (1.21.1): JsonShape completo (reader de shapes) entra no lote
-// json/shape — aqui o campo shape fica null e renderSpell nao desenha (a
-// estrutura/transforms/estado GL sao fieis); field_74320_O==0 (1a pessoa)
-// vira options.getCameraType().isFirstPerson().
+// Port fiel do original 1.7.10 (Fases 6j/6k) - simbolo de magia (shape de linhas) na mao.
+// NOTA (1.21.1): field_74320_O==0 (1a pessoa) vira
+// options.getCameraType().isFirstPerson(); o desenho do formato usa
+// BufferBuilder LINES com cor explicita (ver IShapeFormat).
 package com.fiskmods.heroes.client.render.hero.effect;
 
 import com.fiskmods.heroes.FiskHeroes;
@@ -122,9 +121,15 @@ public class HeroEffectSpell extends HeroEffectJson {
          pose.scale(this.scale, this.scale, this.scale);
       }
 
-      // NOTA (1.21.1): lote json/shape — this.shape.dataFormat.format.render(...)
-      // entra com o JsonShape completo (curve(mult) + tempo do tick incluidos la).
-      FiskMath.curve(mult);
+      this.shape.dataFormat.format.render(
+         this.shape,
+         entity,
+         FiskMath.curve(mult),
+         entity.tickCount + FiskHeroes.proxy.getRenderTick(),
+         pose,
+         SHRenderHelper.getColorFromHex(this.color),
+         1.0F
+      );
    }
 
    private void translateToPart(com.mojang.blaze3d.vertex.PoseStack pose, ModelPart r) {
@@ -146,8 +151,7 @@ public class HeroEffectSpell extends HeroEffectJson {
       if (name.equals("data")) {
          this.data = FloatData.read(in);
       } else if (name.equals("shape") && next == JsonToken.STRING) {
-         // NOTA (1.21.1): JsonShape.READER entra no lote json/shape
-         in.skipValue();
+         this.shape = JsonShape.READER.read(this.mc.getResourceManager(), net.minecraft.resources.ResourceLocation.parse(in.nextString()));
       } else if (name.equals("mirror") && next == JsonToken.BOOLEAN) {
          this.mirror = in.nextBoolean();
       } else if (name.equals("scale") && next == JsonToken.NUMBER) {
