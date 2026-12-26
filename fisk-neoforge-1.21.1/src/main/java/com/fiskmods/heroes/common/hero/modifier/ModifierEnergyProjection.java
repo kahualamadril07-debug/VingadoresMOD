@@ -27,6 +27,10 @@ public class ModifierEnergyProjection extends Modifier implements IBeamModifier 
       if (phase == TickPhase.END) {
          boolean flag = Vars.ENERGY_PROJECTION.get(entity);
          if (enabled) {
+            if (entity.level().isClientSide() && Vars.ENERGY_PROJECTION_TIMER.get(entity) > 0.0F) {
+               com.fiskmods.heroes.client.render.effect.EffectRenderHandler.addPersistent(entity, com.fiskmods.heroes.client.render.effect.EffectBeam.ENERGY_PROJ);
+            }
+
             if (flag) {
                this.shoot(entity, hero, entry, 1.0F);
             }

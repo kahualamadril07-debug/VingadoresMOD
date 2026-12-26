@@ -17,6 +17,9 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
    public int side = 1;
    public int prevSide = 1;
    public float timer;
+   // fiel (F6n): timers de inversao (usados por CameraHandler)
+   public float invertTimer;
+   public float prevInvertTimer;
 
    public WallCrawling() {
    }
@@ -43,6 +46,20 @@ public class WallCrawling implements SaveHelper.ISerializableObject<WallCrawling
 
    public void onUpdate(Entity entity) {
       // fiel: atualizacao da escalada (fase 3)
+      // NOTA (1.21.1): so o bloco de inversao do onUpdate original (timer/
+      // ceilTimer seguem no lote de movimento de wall-crawling)
+      this.prevInvertTimer = this.invertTimer;
+      if (this.invertTimer < 1.0F && this.inverted) {
+         this.invertTimer += 0.16666667F;
+      } else if (this.invertTimer > 0.0F && !this.inverted) {
+         this.invertTimer -= 0.16666667F;
+      }
+   }
+
+   // fiel (F6n): timer de inversao interpolado (CameraHandler)
+   public static float getInvertTimer(Entity entity) {
+      WallCrawling crawling = com.fiskmods.heroes.common.data.var.Vars.WALL_CRAWLING.get(entity);
+      return com.fiskmods.heroes.util.SHRenderHelper.interpolate(crawling.invertTimer, crawling.prevInvertTimer);
    }
 
    // fiel: ativa/desativa wall crawling (lógica original)

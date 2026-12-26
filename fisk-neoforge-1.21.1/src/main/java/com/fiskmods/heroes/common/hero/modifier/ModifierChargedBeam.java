@@ -30,6 +30,10 @@ public class ModifierChargedBeam extends Modifier implements IBeamModifier {
          boolean charging = Vars.BEAM_CHARGING.get(entity);
          float charge = Vars.BEAM_CHARGE.get(entity);
          if (enabled) {
+            if (entity.level().isClientSide() && Vars.BEAM_SHOOTING_TIMER.get(entity) > 0.0F) {
+               com.fiskmods.heroes.client.render.effect.EffectRenderHandler.addPersistent(entity, com.fiskmods.heroes.client.render.effect.EffectBeam.CHARGED_BEAM);
+            }
+
             if (charging && charge >= 1.0F) {
                float f = Vars.BEAM_SHOOTING.get(entity);
                if (f < 1.0F) {

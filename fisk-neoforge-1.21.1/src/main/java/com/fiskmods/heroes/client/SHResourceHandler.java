@@ -27,6 +27,60 @@ public class SHResourceHandler {
       return JsonTrail.DEFAULT;
    }
 
+   // fiel (fase 6n): beam renderers padrao (carregados no ciclo de load; ate la null)
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamHeatVision;
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamEnergyProj;
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamCharged;
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamEnergyManip;
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamLightning;
+   private com.fiskmods.heroes.client.pack.json.beam.JsonBeam beamRepulsor;
+
+   // fiel (fase 6n): carrega um beam padrao com fallback LASER embutido
+   public void loadBeam(net.minecraft.server.packs.resources.ResourceManager manager, String name, java.util.function.Consumer<com.fiskmods.heroes.client.pack.json.beam.JsonBeam> c) {
+      ResourceLocation location = ResourceLocation.fromNamespaceAndPath("fiskheroes", name);
+      c.accept(null);
+
+      try {
+         c.accept(com.fiskmods.heroes.client.pack.json.beam.JsonBeam.READER.read(manager, location));
+      } catch (java.io.IOException e) {
+         e.printStackTrace();
+         com.fiskmods.heroes.pack.HeroPackEngine.LOGGER.warn("Using fallback beam renderer for {}", new Object[]{location});
+
+         try {
+            c.accept(com.fiskmods.heroes.client.pack.json.beam.JsonBeam.READER.read(manager, new java.io.StringReader("{\"aspects\":[{\"type\":\"LASER\",\"core\":{},\"bloom\":{}}]}"), location));
+         } catch (Exception e1) {
+            throw new RuntimeException(
+               "An error was caught while reading the fallback beam renderer, something has gone horribly, horribly wrong! (Please contact your local FiskFille.)",
+               e1
+            );
+         }
+      }
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getHeatVisionBeam() {
+      return INSTANCE.beamHeatVision;
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getEnergyProjBeam() {
+      return INSTANCE.beamEnergyProj;
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getChargedBeam() {
+      return INSTANCE.beamCharged;
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getEnergyManipBeam() {
+      return INSTANCE.beamEnergyManip;
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getLightningBeam() {
+      return INSTANCE.beamLightning;
+   }
+
+   public static com.fiskmods.heroes.client.pack.json.beam.JsonBeam getRepulsorBeam() {
+      return INSTANCE.beamRepulsor;
+   }
+
    // fiel (fase 6d): registro de texturas escutadas + cache de valores por tick
    // NOTA (1.21.1): o ItemStack do 1.7 era chave por identidade — aqui
    // IdentityHashMap preserva a semantica (o equals do 1.21 e por conteudo)
