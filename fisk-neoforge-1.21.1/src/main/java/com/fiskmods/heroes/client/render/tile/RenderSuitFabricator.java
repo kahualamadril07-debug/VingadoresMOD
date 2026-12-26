@@ -21,13 +21,12 @@ import org.joml.Quaternionf;
  * planos de corte GL e feixe de impressao) fica adiada para o lote entity —
  * clip planes nao tem equivalente no BlockEntityRenderer do 1.21.1.
  */
-public class RenderSuitFabricator extends BlockEntityRenderer<TileEntitySuitFabricator> {
+public class RenderSuitFabricator implements BlockEntityRenderer<TileEntitySuitFabricator> {
    private static final ResourceLocation[] TEXTURE = new ResourceLocation[2];
    private static final ResourceLocation[] TEXTURE_LIGHTS = new ResourceLocation[2];
    private static final ModelSuitFabricator MODEL = new ModelSuitFabricator(ModelSuitFabricator.createBodyLayer().bakeRoot());
 
    public RenderSuitFabricator(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    static {

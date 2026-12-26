@@ -18,12 +18,11 @@ import org.joml.Quaternionf;
  * NOTA (1.21.1): o overlay de rachadura (getBlockDestroyProgress + texture
  * matrix GL) fica adiado — o helper nao foi portado (lote util/entity).
  */
-public class RenderBulletPress extends BlockEntityRenderer<TileEntityBulletPress> {
+public class RenderBulletPress implements BlockEntityRenderer<TileEntityBulletPress> {
    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/bullet_press.png");
    public static final ModelBulletPress MODEL = new ModelBulletPress(ModelBulletPress.createBodyLayer().bakeRoot());
 
    public RenderBulletPress(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

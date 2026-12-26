@@ -18,9 +18,8 @@ import org.joml.Quaternionf;
  * e planos de corte GL) fica adiado para o lote entity — aqui so os
  * transforms fiéis; o corpo de renderPlayer e vazio ate la.
  */
-public class RenderDisplayHologram extends BlockEntityRenderer<TileEntityDisplayHologram> {
+public class RenderDisplayHologram implements BlockEntityRenderer<TileEntityDisplayHologram> {
    public RenderDisplayHologram(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

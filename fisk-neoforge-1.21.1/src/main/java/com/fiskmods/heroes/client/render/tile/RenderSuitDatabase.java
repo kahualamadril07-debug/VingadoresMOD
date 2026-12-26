@@ -21,9 +21,8 @@ import com.mojang.blaze3d.vertex.VertexFormat;
  * NOTA (1.21.1): Tessellator/imediato vira BufferBuilder POSITION_COLOR
  * relativo a origem do bloco (padrao RenderGrappleRope da F4j).
  */
-public class RenderSuitDatabase extends BlockEntityRenderer<TileEntitySuitDatabase> {
+public class RenderSuitDatabase implements BlockEntityRenderer<TileEntitySuitDatabase> {
    public RenderSuitDatabase(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

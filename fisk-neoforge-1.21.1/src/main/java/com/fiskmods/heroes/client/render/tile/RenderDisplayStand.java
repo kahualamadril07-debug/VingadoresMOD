@@ -24,7 +24,7 @@ import org.joml.Quaternionf;
  * adiado para o lote entity; a textura de pele usa o SkinManager do 1.21.1.
  * NOTA: nomes de corantes/cores de madeira 1.7 hardcodados (ItemDye/BlockWood).
  */
-public class RenderDisplayStand extends BlockEntityRenderer<TileEntityDisplayStand> {
+public class RenderDisplayStand implements BlockEntityRenderer<TileEntityDisplayStand> {
    private final ModelMannequin model1 = new ModelMannequin(ModelMannequin.createBodyLayer(0.5F, false).bakeRoot());
    private final ModelMannequin model2 = new ModelMannequin(ModelMannequin.createBodyLayer(0.5F, true).bakeRoot());
    private final ModelMannequin model3 = new ModelMannequin(ModelMannequin.createBodyLayer(0.025F, true).bakeRoot());
@@ -36,7 +36,6 @@ public class RenderDisplayStand extends BlockEntityRenderer<TileEntityDisplaySta
    private final ResourceLocation glassTexture = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/display_stand/glass_display_mannequin.png");
 
    public RenderDisplayStand(BlockEntityRendererProvider.Context context) {
-      super(context);
       for (int i = 0; i < this.textures.length; i++) {
          for (int j = 0; j < this.textures[i].length; j++) {
             this.textures[i][j] = ResourceLocation.fromNamespaceAndPath(

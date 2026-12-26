@@ -28,9 +28,8 @@ import org.joml.Quaternionf;
  * por transform) e o quad de icone do item (func_78439_a) vira quad com o
  * sprite do modelo; passes/tint por item adiados (lote item).
  */
-public class RenderDensityAnomaly extends BlockEntityRenderer<TileEntityDensityAnomaly> {
+public class RenderDensityAnomaly implements BlockEntityRenderer<TileEntityDensityAnomaly> {
    public RenderDensityAnomaly(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

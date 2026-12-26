@@ -21,12 +21,11 @@ import org.joml.Quaternionf;
  * NOTA (1.21.1): o nametag ao mirar (SHReflection.renderNametag) fica adiado
  * (lote entity); o renderer do creetle entra no lote entity tambem.
  */
-public class RenderCreetleJar extends BlockEntityRenderer<TileEntityCreetleJar> {
+public class RenderCreetleJar implements BlockEntityRenderer<TileEntityCreetleJar> {
    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/creetle_jar.png");
    public static final ModelCreetleJar MODEL = new ModelCreetleJar(ModelCreetleJar.createBodyLayer().bakeRoot());
 
    public RenderCreetleJar(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

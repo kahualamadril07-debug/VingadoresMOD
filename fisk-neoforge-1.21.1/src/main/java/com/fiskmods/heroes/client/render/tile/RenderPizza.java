@@ -12,12 +12,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
 /** Port fiel de RenderPizza (1.7.10): fatias da pizza por metadata. */
-public class RenderPizza extends BlockEntityRenderer<TileEntityPizza> {
+public class RenderPizza implements BlockEntityRenderer<TileEntityPizza> {
    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/pizza.png");
    public static final ModelPizza MODEL = new ModelPizza();
 
    public RenderPizza(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

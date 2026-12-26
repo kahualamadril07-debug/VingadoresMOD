@@ -13,12 +13,11 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Quaternionf;
 
 /** Port fiel de RenderTreadmill (1.7.10): esteira animada pela velocidade do jogador. */
-public class RenderTreadmill extends BlockEntityRenderer<TileEntityTreadmill> {
+public class RenderTreadmill implements BlockEntityRenderer<TileEntityTreadmill> {
    private final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/treadmill.png");
    private final ModelTreadmill model = new ModelTreadmill(ModelTreadmill.createBodyLayer().bakeRoot());
 
    public RenderTreadmill(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

@@ -25,13 +25,12 @@ import org.joml.Quaternionf;
  * NOTA: Items.field_151044_h (SRG) mapeado para COAL por memoria — o lote
  * entity confirma a identificacao.
  */
-public class RenderPizzaOven extends BlockEntityRenderer<TileEntityPizzaOven> {
+public class RenderPizzaOven implements BlockEntityRenderer<TileEntityPizzaOven> {
    private final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/mini_pizza.png");
    private final ModelMiniPizza modelCooked = new ModelMiniPizza(0, 0);
    private final ModelMiniPizza modelRaw = new ModelMiniPizza(10, 0);
 
    public RenderPizzaOven(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

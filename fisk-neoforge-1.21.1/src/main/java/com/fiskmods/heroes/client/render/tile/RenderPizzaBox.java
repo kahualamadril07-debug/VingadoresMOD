@@ -14,12 +14,11 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Quaternionf;
 
 /** Port fiel de RenderPizzaBox (1.7.10): caixa de pizza com tampa articulada. */
-public class RenderPizzaBox extends BlockEntityRenderer<TileEntityPizzaBox> {
+public class RenderPizzaBox implements BlockEntityRenderer<TileEntityPizzaBox> {
    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/models/tiles/pizza_box.png");
    public static final ModelPizzaBox MODEL = new ModelPizzaBox(ModelPizzaBox.createBodyLayer().bakeRoot());
 
    public RenderPizzaBox(BlockEntityRendererProvider.Context context) {
-      super(context);
    }
 
    @Override

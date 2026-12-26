@@ -28,8 +28,6 @@ public class TileEntityDensityAnomaly extends BlockEntity {
       return this.inventory[slot];
    }
 
-   // fiel: CoreType.get(metadata) — NOTA: sem metadata no 1.21.1 (bloco sem propriedade; fase block)
-   public BlockDensityAnomaly.CoreType getType() {
-      return BlockDensityAnomaly.CoreType.POSITIVE;
-   }
+   // NOTA (1.21.1): o getType() original (CoreType) colide com
+   // BlockEntity.getType() — o renderer usa CoreType.get(metadata) direto
 }
