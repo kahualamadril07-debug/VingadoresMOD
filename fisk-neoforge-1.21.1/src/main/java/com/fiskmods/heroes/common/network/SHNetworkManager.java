@@ -19,5 +19,9 @@ public class SHNetworkManager {
       public void sendTo(Object message, ServerPlayer player) {
          // NOTA (Fase 7): envio real ao jogador pendente
       }
+
+      public void sendToDimension(Object message, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
+         // NOTA (Fase 7): envio real as dimensoes pendente
+      }
    }
 }
