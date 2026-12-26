@@ -951,3 +951,28 @@ integracao MC, asm adaptado).
   com o hook de render do jogador.
 - Adiados: reload hook, engine JS (`JSHeroRenderer`/`HeroRendererJS`/
   Martian), props integral, efeitos restantes, lotes json próprios.
+
+### Fase 6g — lote props integral (CI `51926094677` SUCCESS, `8a1b1075`)
+
+- **27 props registrados** (`RenderProps.register()` × `ClientProxy.init`,
+  fiel L224 do original): camera_shake, charged_beam, cold_gun,
+  energy_blast/bolt/manipulation/projection, equipment_wheel,
+  equipped_item, forcefield, gravity_manipulation, heat_vision,
+  lightning_cast, livery, night_vision, opacity, particle_cloud,
+  particles, repulsor_blast, shadowdome, spellcasting, telekinesis,
+  telekinesis_chain, teleportation, tentacles, trail, webs.
+- **Fiéis novos**: `AbstractRenderPropBeam` (+mirror `HolderAccess`),
+  `AbstractRenderPropCloud`, `BeamRenderData` (5 presets),
+  `RenderPropEquippedItem`, `RenderPropTentacles`, `RenderPropTrail`
+  (fiel c/ `TickPhase` do núcleo), `RenderPropShadowDome`,
+  `RenderPropTelekinesisChain`, `JsonToString` (fluxo Gson puro).
+- **Completados**: `AbstractRenderPropColor` (Effect + 3× get),
+  `HeroRenderProp.get`×2/`getHex` reais, `PropAccess` completo
+  (getTrail/getCloud/getTentacles/getItems/getOffsets/getOffset/getShape).
+- **NOTAs**: `EquipmentRenderer` = só `REGISTRY` (7 renderers no lote
+  equipment); spawn do `RenderPropCloud` e tick do `RenderPropParticles`
+  adiados p/ lotes json/cloud e json/particles (`JsonCloud`/`JsonParticles`
+  seguem stubs tipados); `JsonBeam` stub idem.
+- Adiados: efeitos concretos restantes + `HeroEffectManager` completo;
+  engine JS; lotes json/cloud|beam|particles|shape; equipment render;
+  reload hook; assets/GUI/fisktag/rede.
