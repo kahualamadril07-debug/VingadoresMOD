@@ -368,11 +368,11 @@ public enum CommonSuitHandler {
             int id = Vars.WEB_ROPE_ID.get(entity);
             AnimationEntry entry = null;
             Entity ent;
-            // NOTA (1.21.1): isDetached (original) ≈ isDisconnected no stub de grapple (lote grapples confirma)
+            // fiel a isDetached original (desconectada ou pull-web ancorada — EntityWebRope F6y)
             if (id <= -1
                || !(Vars.WEB_SWINGING_TIMER.get(entity) > 0.0F)
                || !((ent = entity.level().getEntity(id)) instanceof EntityWebRope)
-               || ((EntityWebRope)ent).isDisconnected()) {
+               || ((EntityWebRope)ent).isDetached()) {
                entry = new AnimationEntry(Animation.SWING_LEAP, 17, new AnimationEntry(Animation.SWING_DIVE, 5));
                Vars.PLAYER_ANIMATION.get(entity).add(entry);
             }

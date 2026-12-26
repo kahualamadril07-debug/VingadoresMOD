@@ -11,12 +11,14 @@ import com.fiskmods.heroes.common.damage.EntityDamageSourceSH;
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+import com.fiskmods.heroes.common.entity.projectile.INonSolid;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
+import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +32,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
@@ -501,5 +506,32 @@ public class SHHelper {
       }
 
       return profile.apply(target, attacker, newSource, () -> amount, false);
+   }
+
+   // fiel: pode ser segurado/preso por habilidades (original: canBeHeld)
+   public static boolean canBeHeld(Entity entity, boolean physically) {
+      if (!physically || !SHPredicates.IS_INTANGIBLE.test(entity) && !Vars.SHADOWFORM.get(entity)) {
+         if (entity instanceof AbstractArrow arrow) {
+            return !SHReflection.getInGround(arrow);
+         } else if (!physically) {
+            return true;
+         } else {
+            return !(entity instanceof LivingEntity) && !(entity instanceof ItemEntity) && !(entity instanceof Projectile)
+               ? entity.canBeCollidedWith()
+               : !(entity instanceof INonSolid);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   // fiel: incendeia a entidade (original: ignite — func_70015_d(seconds))
+   public static boolean ignite(Entity entity, int seconds) {
+      if (seconds <= 0 || !(entity instanceof LivingEntity) && !(entity instanceof com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow)) {
+         return false;
+      }
+
+      entity.setRemainingFireTicks(seconds * 20);
+      return true;
    }
 }

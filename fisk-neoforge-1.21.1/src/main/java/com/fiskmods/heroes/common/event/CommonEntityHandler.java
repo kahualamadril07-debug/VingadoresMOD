@@ -18,6 +18,8 @@ import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.entity.EntityCreetle;
+import com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow;
+import com.fiskmods.heroes.common.entity.projectile.AbstractEntityGrapplingHook;
 import com.fiskmods.heroes.common.fabricator.FabricatorCriteria;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
@@ -162,10 +164,18 @@ public enum CommonEntityHandler {
       Hero hero = iter != null ? iter.hero : null;
       ItemStack heldItem = player.getMainHandItem();
 
-      // NOTA (fase 3): loop original sobre todas as entidades chamando
-      // EntityGrappleArrow.update(player, hero, heldItem) para a flecha do jogador e
-      // AbstractEntityGrapplingHook.updateAll(player, iter, heldItem) para os hooks —
-      // stubs da fase 3 ainda nao tem esses metodos
+      // fiel: tick END do jogador — update da flecha gancho propria e dos hooks (original:
+      // Lists.newArrayList(world.loadedEntityList); 1.21.1: ServerLevel.getEntities().getAll())
+      if (player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+         for (Entity e : new ArrayList<>(serverLevel.getEntities().getAll())) {
+            if (e instanceof EntityGrappleArrow arrow && arrow.getShooter() == player) {
+               arrow.update(player, hero, heldItem);
+            } else if (e instanceof AbstractEntityGrapplingHook hook) {
+               hook.updateAll(player, iter, heldItem);
+            }
+         }
+      }
+
       this.updateArmSwingProgress(player);
       if (!player.level().isClientSide()) {
          ItemStack quiver = QuiverHelper.getEquippedQuiver(player);

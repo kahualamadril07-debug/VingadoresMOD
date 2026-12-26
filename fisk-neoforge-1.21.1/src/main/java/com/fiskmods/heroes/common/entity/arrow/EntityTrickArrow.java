@@ -75,6 +75,11 @@ public class EntityTrickArrow extends AbstractArrow {
    public void inEntityUpdate(net.minecraft.world.entity.LivingEntity entity) {
    }
 
+   // fiel: atirador da flecha (original: getShooter — field_70250_c/shootingEntity -> getOwner 1.21.1)
+   public net.minecraft.world.entity.Entity getShooter() {
+      return this.getOwner();
+   }
+
    // fiel: flecha aparada (Gavião Arqueiro) — lógica original integral
    public boolean onCaught(net.minecraft.world.entity.LivingEntity entity) {
       net.minecraft.world.item.ItemStack arrowItem = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW);

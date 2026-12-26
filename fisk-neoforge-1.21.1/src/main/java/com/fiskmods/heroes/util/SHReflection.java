@@ -75,4 +75,29 @@ public class SHReflection {
          return 0;
       }
    }
+
+   private static final java.lang.reflect.Field IN_GROUND_FIELD = findInGroundField();
+
+   private static java.lang.reflect.Field findInGroundField() {
+      try {
+         java.lang.reflect.Field field = net.minecraft.world.entity.projectile.AbstractArrow.class.getDeclaredField("inGround");
+         field.setAccessible(true);
+         return field;
+      } catch (ReflectiveOperationException e) {
+         return null;
+      }
+   }
+
+   // fiel: SHReflection.inGroundField original — 1.21.1: campo inGround protegido do AbstractArrow, via reflection
+   public static boolean getInGround(net.minecraft.world.entity.projectile.AbstractArrow arrow) {
+      if (IN_GROUND_FIELD == null) {
+         return false;
+      }
+
+      try {
+         return IN_GROUND_FIELD.getBoolean(arrow);
+      } catch (ReflectiveOperationException e) {
+         return false;
+      }
+   }
 }
