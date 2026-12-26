@@ -3,6 +3,7 @@ package com.fiskmods.heroes.common.container;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,7 +58,8 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
       }
 
       if (i >= 0) {
-         if (--this.stacks[i].getCount() <= 0) {
+         this.stacks[i].setCount(this.stacks[i].getCount() - 1);
+         if (this.stacks[i].getCount() <= 0) {
             this.stacks[i] = null;
          }
 
@@ -66,8 +68,8 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
    }
 
    @Override
-   public net.minecraft.network.chat.Component getName() {
-      return net.minecraft.network.chat.Component.translatable("gui.quiver");
+   public Component getName() {
+      return Component.translatable("gui.quiver");
    }
 
    @Override

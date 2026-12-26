@@ -2,10 +2,11 @@ package com.fiskmods.heroes.common.container;
 
 import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SaveHelper;
+import net.minecraft.CrashReport;
+import net.minecraft.CrashReportCategory;
+import net.minecraft.ReportedException;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.crash.CrashReport;
-import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -15,14 +16,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.ReportedException;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Port fiel de InventoryItem (1.7.10): inventario de item (aljava etc.) persistido
  * na tag NBT "Slots" do stack contenedor. Adaptacoes 1.21.1: IInventory vira
- * Container (getItem retorna EMPTY em vez de null; array interno mantem null).
+ * Container (getItem retorna EMPTY em vez de null; array interno mantem null);
+ * tags do stack via SaveHelper (getTag/setTag nao existem na 21.1.1);
+ * CrashReport fica na raiz (pacote crash so existe em versoes novas);
+ * isEmpty/getMaxStackSize declarados aqui (Container 21.1.1 os declara abstrato/
+ * nao tem getMaxStackSize).
  * NOTA: createContainer (ContainerItem/ContainerBasic) adiado para o lote de
  * menus/GUI; o campo animacao de insercao (field_77992_b) nao existe no 1.21.1.
  */
@@ -39,11 +43,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
       this.itemSlot = slot;
       stack = this.getContainerItem();
       if (stack != null && !stack.isEmpty()) {
-         if (!stack.hasTag()) {
-            stack.setTag(new CompoundTag());
-         }
-
-         this.readFromNBT(stack.getTag());
+         this.readFromNBT(SaveHelper.getOrCreateTag(stack));
       }
    }
 
@@ -171,8 +171,9 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
 
          if (this.stacks[slot] == null) {
             this.stacks[slot] = new ItemStack(item, 0);
-            if (stack.hasTag()) {
-               this.stacks[slot].setTag(stack.getTag().copy());
+            CompoundTag tagCopy = SaveHelper.getTagCopy(stack);
+            if (tagCopy != null) {
+               this.stacks[slot].applyComponents(SaveHelper.componentsFromTag(tagCopy));
             }
          }
 
