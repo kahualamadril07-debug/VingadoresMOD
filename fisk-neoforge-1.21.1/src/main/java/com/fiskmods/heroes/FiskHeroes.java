@@ -140,10 +140,10 @@ public class FiskHeroes {
             for (com.fiskmods.heroes.common.gameboii.GameboiiColor color : com.fiskmods.heroes.common.gameboii.GameboiiColor.values()) {
                net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(ModItems.gameboii);
                com.fiskmods.heroes.common.gameboii.GameboiiColor.set(stack, color);
-               e.getEntries().accept(stack);
+               e.accept(stack);
             }
 
-            com.fiskmods.gameboii.Cartridge.values().forEach(cartridge -> e.getEntries().accept(com.fiskmods.heroes.common.item.ItemGameboiiCartridge.create(cartridge)));
+            com.fiskmods.gameboii.Cartridge.values().forEach(cartridge -> e.accept(com.fiskmods.heroes.common.item.ItemGameboiiCartridge.create(cartridge)));
          }
       });
 

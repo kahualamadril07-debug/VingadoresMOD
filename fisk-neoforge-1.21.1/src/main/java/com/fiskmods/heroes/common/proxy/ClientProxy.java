@@ -79,8 +79,8 @@ import net.minecraft.world.phys.Vec3;
  *   Battlegear, ClientSuitHandler, ProjectileRenderHandler (F4g),
  *   EffectRenderHandler (F4k) e JSHeroesResources — lotes book/effects(JS)/render/packs;
  * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
- *   texturas (HeroTextureMap/IconTextureMap), SHVillagers, Engine/Gameboii e
- *   BatfishCartridge — lotes render/texture/gameboii (Fase 4 resto/F5/F7);
+ *   texturas (HeroTextureMap/IconTextureMap), SHVillagers — lotes
+ *   render/texture (Fase 4 resto/F7);
  * - playSound: ramos spodermen/cold_gun implementados (MovingSoundSpodermen/
  *   ColdGun, lote sound F4i); absorb/creetle_fly com os lotes tile/entity;
  *   openReloadScreen (GuiScreenReloading): lote gui;
@@ -154,7 +154,11 @@ public class ClientProxy extends CommonProxy {
       IconTextureMap.register();
       // fiel: SHVillagers.registerClient() — lote villager
       // fiel: registerEntityRenderers()/registerItemRenderers()/registerTileRenderers() — lotes render (Fase 4 resto)
-      // fiel: Engine.init(MCGameboiiSystem, MCDisplayScreen) + reloadResources + triggers Batfish — lote gameboii
+      // fiel: Engine.init(MCGameboiiSystem, MCDisplayScreen) + reloadResources + triggers Batfish (lote gameboii F5f)
+      Engine.init(new MCGameboiiSystem(), new MCDisplayScreen());
+      Engine.reloadResources();
+      BatfishCartridge.INSTANCE.registerTrigger(0, () -> SHNetworkManager.wrapper.sendToServer(new MessageBatfish(0)));
+      BatfishCartridge.INSTANCE.registerTrigger(1, () -> SHNetworkManager.wrapper.sendToServer(new MessageBatfish(1)));
       SHResourceHandler.INSTANCE.freezeLoading = false;
    }
 

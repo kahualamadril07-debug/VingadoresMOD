@@ -33,11 +33,18 @@ public class MovingSoundGameboii extends AbstractTickableSoundInstance implement
    private final float defPitch;
 
    public MovingSoundGameboii(ResourceLocation location, LivingEntity entity, Sound.Category category, float volume, float pitch) {
-      super(() -> SoundEvent.createVariableRangeEvent(location), SoundSource.PLAYERS, RandomSource.create());
+      super(SoundEvent.createVariableRangeEvent(location), SoundSource.PLAYERS, RandomSource.create());
       this.entity = entity;
       this.category = category;
       this.defPitch = this.pitch = pitch;
       this.defVolume = this.volume = volume;
+   }
+
+   // NOTA (1.21.1): o stop() protegido do AbstractTickableSoundInstance nao
+   // satisfaz o ISoundInstance (publico) — exposicao publica delegando
+   @Override
+   public void stop() {
+      super.stop();
    }
 
    @Override
