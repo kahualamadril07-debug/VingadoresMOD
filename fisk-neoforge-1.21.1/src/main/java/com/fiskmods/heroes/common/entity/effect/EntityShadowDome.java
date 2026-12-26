@@ -25,7 +25,7 @@ public class EntityShadowDome extends Entity {
    private static final EntityDataAccessor<Float> CAST_TIMER = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.FLOAT);
    private static final EntityDataAccessor<Byte> DISSOLVING = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.BYTE);
    private static final EntityDataAccessor<String> CASTER_UUID = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.STRING);
-   public static final EntityDataAccessor<ResourceLocation> TEXTURE = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.RESOURCE_LOCATION);
+   public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.STRING);
 
    private LivingEntity casterEntity;
    public ModifierEntry modifierEntry;
@@ -36,8 +36,7 @@ public class EntityShadowDome extends Entity {
    public EntityShadowDome(EntityType<?> type, Level level) {
       super(type, level);
       this.noPhysics = true;
-      this.noGravity = true;
-      this.setBoundingBoxDimensions(1.0F, 1.0F);
+      this.setNoGravity(true);
    }
 
    public EntityShadowDome(Level level, EntityType<?> type, LivingEntity entity, ModifierEntry entry) {
@@ -54,7 +53,7 @@ public class EntityShadowDome extends Entity {
       builder.define(CAST_TIMER, 0.0F);
       builder.define(DISSOLVING, (byte)0);
       builder.define(CASTER_UUID, "");
-      builder.define(TEXTURE, shadowDomeTexture());
+      builder.define(TEXTURE, shadowDomeTexture().toString());
    }
 
    @Override
@@ -84,7 +83,8 @@ public class EntityShadowDome extends Entity {
             return null;
          }
          if (this.level() instanceof ServerLevel serverLevel) {
-            return this.casterEntity = serverLevel.getEntity(uuid);
+            Entity found = serverLevel.getEntity(uuid);
+            return this.casterEntity = found instanceof LivingEntity living ? living : null;
          }
          return this.casterEntity = this.level().players().stream().filter(p -> uuid.equals(p.getUUID())).findFirst().orElse(null);
       } catch (IllegalArgumentException e) {
@@ -119,7 +119,11 @@ public class EntityShadowDome extends Entity {
    }
 
    public ResourceLocation getTexture() {
-      return this.entityData.get(TEXTURE);
+      return ResourceLocation.parse(this.entityData.get(TEXTURE));
+   }
+
+   public void setTexture(ResourceLocation texture) {
+      this.entityData.set(TEXTURE, texture.toString());
    }
 
    private static ResourceLocation shadowDomeTexture() {

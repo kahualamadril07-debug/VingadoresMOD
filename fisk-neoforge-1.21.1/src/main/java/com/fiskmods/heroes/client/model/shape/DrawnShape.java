@@ -50,7 +50,7 @@ public class DrawnShape {
             .setUv(this.vertexPositions[i + 3] * uvScaleU + uvOffU, this.vertexPositions[i + 4] * uvScaleV + uvOffV)
             .setOverlay(0)
             .setLight(15728880)
-            .setNormal(poseStack.last().normal(), 0.0F, 1.0F, 0.0F);
+            .setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);
       }
    }
 }

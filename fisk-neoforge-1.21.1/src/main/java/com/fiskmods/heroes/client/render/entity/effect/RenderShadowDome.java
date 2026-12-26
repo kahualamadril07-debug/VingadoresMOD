@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Port fiel de RenderShadowDome (1.7.10): esfera rotativa (chain texture).
@@ -26,6 +27,11 @@ public class RenderShadowDome extends EntityRenderer<EntityShadowDome> {
 
    public RenderShadowDome(EntityRendererProvider.Context context) {
       super(context);
+   }
+
+   @Override
+   public ResourceLocation getTextureLocation(EntityShadowDome entity) {
+      return entity.getTexture();
    }
 
    @Override
