@@ -126,10 +126,12 @@ public class HeroRenderer {
       return false;
    }
 
-   // fiel: caminho "sem prop de opacidade" do original (RenderPropOpacity —
-   // lote props) — com a prop presente o original compara a opacidade do slot
+   // fiel: sem a prop de opacidade (ou opaca) renderiza o modelo padrao
    public boolean shouldRenderDefaultModel(Player player, HeroIteration iter, boolean body) {
-      return true;
+      com.fiskmods.heroes.client.render.hero.property.RenderPropOpacity opacity = this.getProp(
+         com.fiskmods.heroes.client.render.hero.property.RenderPropOpacity.class, player
+      );
+      return opacity == null || PropAccess.getOpacity(opacity, player, SlotType.values()[this.model != null ? this.model.armorSlot : 0].name()) >= 1.0F;
    }
 
    public boolean preRenderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
@@ -141,8 +143,20 @@ public class HeroRenderer {
    }
 
    protected boolean preRender(Entity entity, SlotType slot, int pass) {
-      // NOTA: ramo da RenderPropOpacity (lote props) — sem a prop, o
-      // original retorna true direto (depthMask/alpha so com mult < 1)
+      com.fiskmods.heroes.client.render.hero.property.RenderPropOpacity opacity = this.getProp(
+         com.fiskmods.heroes.client.render.hero.property.RenderPropOpacity.class, entity
+      );
+      if (opacity != null) {
+         float mult = PropAccess.getOpacity(opacity, entity, slot.name());
+         if (mult < 1.0F) {
+            if (pass != 2 && pass != 3 && mult < 0.75F) {
+               com.mojang.blaze3d.systems.RenderSystem.depthMask(false);
+            }
+
+            com.fiskmods.heroes.util.SHRenderHelper.setAlpha(com.fiskmods.heroes.util.SHRenderHelper.getAlpha() * mult);
+         }
+      }
+
       return true;
    }
 

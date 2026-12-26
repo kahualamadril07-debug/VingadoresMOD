@@ -141,4 +141,32 @@ public class Vectors {
    ) {
       return world.getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius), t -> true);
    }
+
+   // fiel (fase 6d): helpers de ponto do original (vecmath -> shim VecMath.Point3f)
+   public static com.fiskmods.heroes.util.VecMath.Point3f avg(com.fiskmods.heroes.util.VecMath.Point3f a, com.fiskmods.heroes.util.VecMath.Point3f b) {
+      return new com.fiskmods.heroes.util.VecMath.Point3f((a.x + b.x) / 2.0F, (a.y + b.y) / 2.0F, (a.z + b.z) / 2.0F);
+   }
+
+   public static com.fiskmods.heroes.util.VecMath.Point3f normalize(com.fiskmods.heroes.util.VecMath.Point3f p) {
+      float f = net.minecraft.util.Mth.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
+      return f < 1.0E-4F
+         ? new com.fiskmods.heroes.util.VecMath.Point3f()
+         : new com.fiskmods.heroes.util.VecMath.Point3f(p.x / f, p.y / f, p.z / f);
+   }
+
+   public static com.fiskmods.heroes.util.VecMath.Point3f subtract(com.fiskmods.heroes.util.VecMath.Point3f a, com.fiskmods.heroes.util.VecMath.Point3f b) {
+      return new com.fiskmods.heroes.util.VecMath.Point3f(a.x - b.x, a.y - b.y, a.z - b.z);
+   }
+
+   public static com.fiskmods.heroes.util.VecMath.Point3f crossProduct(com.fiskmods.heroes.util.VecMath.Point3f a, com.fiskmods.heroes.util.VecMath.Point3f b) {
+      return new com.fiskmods.heroes.util.VecMath.Point3f(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+   }
+
+   public static com.fiskmods.heroes.util.VecMath.Point3f computeNormals(com.fiskmods.heroes.util.VecMath.Point3f... v) {
+      return normalize(crossProduct(subtract(v[2], v[1]), subtract(v[0], v[1])));
+   }
+
+   public static com.fiskmods.heroes.util.VecMath.Point3f interpolate(com.fiskmods.heroes.util.VecMath.Point3f a, com.fiskmods.heroes.util.VecMath.Point3f b, float f) {
+      return new com.fiskmods.heroes.util.VecMath.Point3f(FiskMath.lerp(a.x, b.x, f), FiskMath.lerp(a.y, b.y, f), FiskMath.lerp(a.z, b.z, f));
+   }
 }

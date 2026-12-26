@@ -219,14 +219,14 @@ public class ModelHelper {
                   }
 
                   model.head.xRot = model.hatLayer.xRot = model.head.xRot * (1.0F - t) - t * (float)(Math.PI / 4);
-                  boolean wingsuit = false; // NOTA: HeroEffectWingsuit (lote hero-effect) — hasEffect da base e false
+                  boolean wingsuit = renderer.hasEffect(com.fiskmods.heroes.client.render.hero.effect.HeroEffectWingsuit.class);
                   if (model.aimedBow) {
                      float f2 = SHPredicates.GLIDING_FLIGHT2.test(living, iter) ? t : 1.0F;
                      model.rightArm.xRot = FiskMath.lerp(model.rightArm.xRot, -t * (float)(Math.PI * 3.0 / 4.0), f2);
                      model.leftArm.xRot = FiskMath.lerp(model.leftArm.xRot, -t * (float)(Math.PI * 3.0 / 4.0), f2);
                   } else if (iter != null && (heldItem == null || heldItem.getItem() != ModItems.captainAmericasShield || wingsuit)) {
                      float f2 = f1 * -1.570796F - (1.0F - f1) * 0.261799F;
-                     boolean cape = false; // NOTA: HeroEffectCape (lote hero-effect)
+                     boolean cape = renderer.hasEffect(com.fiskmods.heroes.client.render.hero.effect.HeroEffectCape.class);
                      if (!cape) {
                         if (wingsuit) {
                            model.rightArm.zRot = (float)(model.rightArm.zRot - t * f2 * 0.8 * f);

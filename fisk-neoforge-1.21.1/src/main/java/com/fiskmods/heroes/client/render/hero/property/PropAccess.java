@@ -10,4 +10,9 @@ public class PropAccess {
    public static boolean isActive(HeroRenderProp prop, net.minecraft.world.entity.Entity entity) {
       return prop.isActive(entity);
    }
+
+   // fiel: delega a opacidade da prop (fase 6d)
+   public static float getOpacity(RenderPropOpacity prop, net.minecraft.world.entity.Entity entity, String renderLayer) {
+      return prop.getOpacity(entity, renderLayer);
+   }
 }
