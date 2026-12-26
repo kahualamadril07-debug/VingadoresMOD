@@ -21,8 +21,36 @@ public class TextFormatted extends TextString {
    }
 
    private ChatFormatting parseFormatting(String s, boolean style) {
-      ChatFormatting formatting = ChatFormatting.get(s);
-      return formatting != null && (formatting.getColorValue() == null) == style ? formatting : null;
+      // NOTA (1.21.1): EnumChatFormatting.getFromName/isFormat sem equivalentes
+      // diretos confirmados — mapa de nomes conhecido (reset omitido)
+      if (s == null) {
+         return null;
+      }
+
+      return switch (s) {
+         case "bold" -> style ? ChatFormatting.BOLD : null;
+         case "italic" -> style ? ChatFormatting.ITALIC : null;
+         case "underlined" -> style ? ChatFormatting.UNDERLINED : null;
+         case "strikethrough" -> style ? ChatFormatting.STRIKETHROUGH : null;
+         case "obfuscated" -> style ? ChatFormatting.OBFUSCATED : null;
+         case "black" -> style ? null : ChatFormatting.BLACK;
+         case "dark_blue" -> style ? null : ChatFormatting.DARK_BLUE;
+         case "dark_green" -> style ? null : ChatFormatting.DARK_GREEN;
+         case "dark_aqua" -> style ? null : ChatFormatting.DARK_AQUA;
+         case "dark_red" -> style ? null : ChatFormatting.DARK_RED;
+         case "dark_purple" -> style ? null : ChatFormatting.DARK_PURPLE;
+         case "gold" -> style ? null : ChatFormatting.GOLD;
+         case "gray" -> style ? null : ChatFormatting.GRAY;
+         case "dark_gray" -> style ? null : ChatFormatting.DARK_GRAY;
+         case "blue" -> style ? null : ChatFormatting.BLUE;
+         case "green" -> style ? null : ChatFormatting.GREEN;
+         case "aqua" -> style ? null : ChatFormatting.AQUA;
+         case "red" -> style ? null : ChatFormatting.RED;
+         case "light_purple" -> style ? null : ChatFormatting.LIGHT_PURPLE;
+         case "yellow" -> style ? null : ChatFormatting.YELLOW;
+         case "white" -> style ? null : ChatFormatting.WHITE;
+         default -> null;
+      };
    }
 
    private int parseHex(String s) {

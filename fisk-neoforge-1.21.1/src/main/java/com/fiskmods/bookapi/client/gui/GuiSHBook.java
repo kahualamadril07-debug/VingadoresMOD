@@ -4,8 +4,12 @@ package com.fiskmods.bookapi.client.gui;
 import com.fiskmods.bookapi.Page;
 import com.fiskmods.bookapi.PageAggregator;
 import com.fiskmods.bookapi.component.IPageComponent;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Rectangle;
 import java.io.File;
 import java.io.FileInputStream;
@@ -16,7 +20,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -54,7 +58,7 @@ public class GuiSHBook extends Screen {
    }
 
    @Override
-   public boolean shouldPause() {
+   public boolean isPauseScreen() {
       return false;
    }
 
@@ -93,12 +97,13 @@ public class GuiSHBook extends Screen {
    public void drawTexturedModalRect(int x, int y, int u, int v, int width, int height, int texWidth, int texHeight) {
       float f = 1.0F / texWidth;
       float f1 = 1.0F / texHeight;
-      VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.guiTextured(BOOK_TEXTURES));
-      PoseStack pose = new PoseStack();
-      var matrix = pose.last().pose();
-      buffer.addVertex(matrix, x, y + height, 0.0F).setColor(255, 255, 255, 255).setUv(u * f, (v + height) * f1);
-      buffer.addVertex(matrix, x + width, y + height, 0.0F).setColor(255, 255, 255, 255).setUv((u + width) * f, (v + height) * f1);
-      buffer.addVertex(matrix, x + width, y, 0.0F).setColor(255, 255, 255, 255).setUv((u + width) * f, v * f1);
-      buffer.addVertex(matrix, x, y, 0.0F).setColor(255, 255, 255, 255).setUv(u * f, v * f1);
+      RenderSystem.setShader(GameRenderer::getPositionTexShader);
+      RenderSystem.setShaderTexture(0, BOOK_TEXTURES);
+      BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+      buffer.addVertex(x, y + height, 0.0F).setUv(u * f, (v + height) * f1);
+      buffer.addVertex(x + width, y + height, 0.0F).setUv((u + width) * f, (v + height) * f1);
+      buffer.addVertex(x + width, y, 0.0F).setUv((u + width) * f, v * f1);
+      buffer.addVertex(x, y, 0.0F).setUv(u * f, v * f1);
+      BufferUploader.drawWithShader(buffer.build());
    }
 }
