@@ -60,14 +60,21 @@ public class SHClientUtils {
    }
 
    // fiel: ponderacao de invisibilidade do jogador (render) — retorna 0..1 (1 = visivel)
-   // NOTA (lote render hero): HeroRendererMartianManhunter[Json] nao portados — o ramo de
-   // invisibilidade proporcional ao movimento do Martian Manhunter fica adiado
+   // fiel: opacidade de visibilidade — quem pode ver a invisibilidade marciana vê 0.4;
+   // o Caçador de Marte fica proporcional ao movimento (variante JS adiada c/ a engine JS)
    public static float getInvisibility(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.player.Player clientPlayer, com.fiskmods.heroes.common.hero.HeroIteration iter) {
       float f = com.fiskmods.heroes.common.data.var.Vars.INVISIBILITY_TIMER.interpolate(entity);
-      if (!com.fiskmods.heroes.util.SHHelper.canPlayerSeeMartianInvis(clientPlayer)) {
-         return f > 0.0F ? 0.0F : 1.0F;
+      float invis = 1.0F;
+      if (com.fiskmods.heroes.util.SHHelper.canPlayerSeeMartianInvis(clientPlayer)) {
+         invis = 0.4F;
+      } else {
+         if (!(com.fiskmods.heroes.client.render.hero.HeroRenderer.get(iter, entity) instanceof com.fiskmods.heroes.client.render.hero.HeroRendererMartianManhunterJson)) {
+            return f > 0.0F ? 0.0F : 1.0F;
+         }
+
+         invis = net.minecraft.util.Mth.clamp((float)getMotion(entity).length() / 20.0F, 0.0F, 0.1F);
       }
 
-      return com.fiskmods.heroes.util.FiskMath.lerp(1.0F, 0.4F, f);
+      return com.fiskmods.heroes.util.FiskMath.lerp(1.0F, invis, f);
    }
 }

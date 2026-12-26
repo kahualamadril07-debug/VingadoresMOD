@@ -11,6 +11,7 @@ package com.fiskmods.heroes.client;
 import com.fiskmods.heroes.client.pack.json.hero.JsonHeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJson;
+import com.fiskmods.heroes.client.render.hero.HeroRendererMartianManhunterJson;
 import com.fiskmods.heroes.common.config.SHClientConfig;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.pack.HeroPackEngine;
@@ -80,7 +81,10 @@ public class HeroRendererLoader {
    public static boolean loadHeroRenderer(ResourceManager manager, String domain, String name, ResourceLocation location) {
       try {
          JsonHeroRenderer json = JsonHeroRenderer.READER.read(manager, location);
-         HeroRenderer renderer = new HeroRendererJson(domain, json);
+         // fiel: variante Martian para os dois heróis Caçador de Marte (JS adiada — ver NOTA acima)
+         HeroRenderer renderer = name.equals("fiskheroes:martian_manhunter") || name.equals("fiskheroes:martian_manhunter_comics")
+            ? new HeroRendererMartianManhunterJson(domain, json)
+            : new HeroRendererJson(domain, json);
          renderer.bakeModel();
          HeroRenderer.register(name, renderer);
          HeroPackEngine.LOGGER.debug("Using old hero model format for {}", location);
