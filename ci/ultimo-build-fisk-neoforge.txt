@@ -19,79 +19,69 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.47s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.65s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.62s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.86s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.19s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.38s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.79s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.25s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.30s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.24s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.00s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.64s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.79s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.88s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.28s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.32s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 8.27s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.80s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.97s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 10.51s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.10s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.61s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.61s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.75s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.54s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.09s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.36s
-Total runtime: 32.34s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.62s
+Total runtime: 43.00s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:28: error: cannot find symbol
-   public static final EntityDataAccessor<ResourceLocation> TEXTURE = SynchedEntityData.defineId(EntityShadowDome.class, EntityDataSerializers.RESOURCE_LOCATION);
-                                                                                                                                              ^
-  symbol:   variable RESOURCE_LOCATION
-  location: class EntityDataSerializers
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:39: error: cannot find symbol
-      this.noGravity = true;
-          ^
-  symbol: variable noGravity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:40: error: cannot find symbol
-      this.setBoundingBoxDimensions(1.0F, 1.0F);
-          ^
-  symbol: method setBoundingBoxDimensions(float,float)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityShadowDome.java:87: error: incompatible types: Entity cannot be converted to LivingEntity
-            return this.casterEntity = serverLevel.getEntity(uuid);
-                                                            ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/shape/DrawnShape.java:53: error: incompatible types: Matrix3f cannot be converted to Pose
-            .setNormal(poseStack.last().normal(), 0.0F, 1.0F, 0.0F);
-                                              ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/entity/effect/RenderShadowDome.java:23: error: RenderShadowDome is not abstract and does not override abstract method getTextureLocation(EntityShadowDome) in EntityRenderer
-public class RenderShadowDome extends EntityRenderer<EntityShadowDome> {
-       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/shape/DrawnShape.java:45: error: cannot find symbol
+      this.draw(poseStack, consumer, scale, new Matrix3f().translate(uvOffU, uvOffV).scale(uvScaleU, uvScaleV, 1.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+                                                          ^
+  symbol:   method translate(float,float)
+  location: class Matrix3f
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/hero/property/RenderPropForcefield.java:131: error: no suitable method found for rotate(float)
+         Matrix3f uvMatrix = new Matrix3f().scale(f2, f2, 1.0F).rotate((float)Math.toRadians(30 - i * 60)).translate(0.0F, f1);
+                                                               ^
+    method Matrix3f.rotate(Quaternionfc) is not applicable
+      (argument mismatch; float cannot be converted to Quaternionfc)
+    method Matrix3f.rotate(AxisAngle4f) is not applicable
+      (argument mismatch; float cannot be converted to AxisAngle4f)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-6 errors
+2 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798243890604.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798245034148.json
 
 FAILURE: Build failed with an exception.
 
@@ -103,5 +93,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 10s
+BUILD FAILED in 1m 27s
 2 actionable tasks: 2 executed
