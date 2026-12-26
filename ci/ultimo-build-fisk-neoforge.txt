@@ -19,133 +19,224 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.32s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.48s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.42s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.87s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.65s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.24s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.93s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.73s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.67s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.05s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.49s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.75s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.73s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.93s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.43s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.22s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.64s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.04s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.26s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.41s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.15s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.71s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.31s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.09s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.66s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.73s
-Total runtime: 30.47s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.01s
+Total runtime: 24.95s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:25: error: cannot find symbol
-import net.minecraft.world.entity.monster.Enderman;
-                                         ^
-  symbol:   class Enderman
-  location: package net.minecraft.world.entity.monster
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:227: error: method distanceTo in class Entity cannot be applied to given types;
-               this.setLength((float)this.distanceTo(posX, posY, posZ));
-                                         ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:301: error: cannot find symbol
-                           if (p.getAbilities().instabuild || !player.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_PVP)) {
-                                                                                                                                           ^
-  symbol:   variable RULE_PVP
-  location: class GameRules
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:366: error: method distanceTo in class Vec3 cannot be applied to given types;
-                     float f = (float)this.prevShooterPos.distanceTo(player.getX(), this.prevShooterPos.y, player.getZ());
-                                                         ^
-  required: Vec3
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:379: error: entityInside(BlockState,Level,BlockPos,Entity) has protected access in BlockBehaviour
-                        state.getBlock().entityInside(state, this.level(), pos, this);
-                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:575: error: method distanceTo in class Entity cannot be applied to given types;
-         float length = (float)this.distanceTo(
-                                   ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:635: error: cannot find symbol
-         if (mop.getType() == HitResult.Type.BLOCK && !mop.getBlockState().getCollisionShape(this.level(), mop.getBlockPos()).isEmpty()) {
-                                                          ^
-  symbol:   method getBlockState()
-  location: variable mop of type BlockHitResult
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:667: error: method distanceTo in class Entity cannot be applied to given types;
-            ? this.distanceTo(this.endX, this.endY, this.endZ)
-                  ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:668: error: method distanceTo in class Entity cannot be applied to given types;
-            : this.distanceTo(
-                  ^
-  required: Entity
-  found:    double,double,double
-  reason: actual and formal argument lists differ in length
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:678: error: discard() in EntityWebRope cannot override discard() in Entity
-   public void discard() {
-               ^
-  overridden method is final
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:719: error: cannot find symbol
-         this.setX(pos.getX() + (dir.getStepX() > 0 ? shape.maxX : shape.minX) + dir.getStepX() * this.getBbWidth() / 2.0F);
-             ^
-  symbol: method setX(double)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:724: error: cannot find symbol
-         this.setY(pos.getY() + (dir.getStepY() > 0 ? shape.maxY + 0.03125 : shape.minY - this.getBbHeight()));
-             ^
-  symbol: method setY(double)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/projectile/EntityWebRope.java:729: error: cannot find symbol
-         this.setZ(pos.getZ() + (dir.getStepZ() > 0 ? shape.maxZ : shape.minZ) + dir.getStepZ() * this.getBbWidth() / 2.0F);
-             ^
-  symbol: method setZ(double)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:91: error: cannot find symbol
-      return !(entity instanceof Enderman);
-                                 ^
-  symbol:   class Enderman
-  location: class EntityGrappleArrow
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityGrappleArrow.java:115: error: cannot find symbol
-         if (target instanceof LivingEntity living && !(target instanceof Enderman)) {
-                                                                          ^
-  symbol:   class Enderman
-  location: class EntityGrappleArrow
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:170: error: cannot infer type arguments for ArrayList<>
-         for (Entity e : new ArrayList<>(serverLevel.getEntities().getAll())) {
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityRenderItemPlayer.java:15: error: cannot find symbol
+public class EntityRenderItemPlayer extends RemotePlayer implements IHeroTrackedEntity, DisplayEntity {
+                                                                    ^
+  symbol: class IHeroTrackedEntity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityBookPlayer.java:16: error: cannot find symbol
+public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity, DisplayEntity {
+                                                              ^
+  symbol: class IHeroTrackedEntity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayHologram.java:29: error: cannot find symbol
+   public <T extends BlockEntity> net.minecraft.world.ticks.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+                                                           ^
+  symbol:   class BlockEntityTicker
+  location: package net.minecraft.world.ticks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockDisplayStand.java:57: error: cannot find symbol
+   public <T extends BlockEntity> net.minecraft.world.ticks.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+                                                           ^
+  symbol:   class BlockEntityTicker
+  location: package net.minecraft.world.ticks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayHologramClient.java:128: error: incompatible types: byte cannot be converted to T
+               return (T)(byte)5;
                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>get(DataVar<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayHologramClient.java:132: error: incompatible types: byte cannot be converted to T
+               return (T)InventoryAmmoBag.pack(EntityDisplayHologramClient.this.backItem, 5);
+                                              ^
+  where T is a type-variable:
+    T extends Object declared in method <T>get(DataVar<T>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:182: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:184: error: method saveAdditional in class BlockEntity cannot be applied to given types;
+      super.saveAdditional(compound);
+           ^
+  required: CompoundTag,Provider
+  found:    CompoundTag
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:207: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:209: error: method loadAdditional in class BlockEntity cannot be applied to given types;
+      super.loadAdditional(compound);
+           ^
+  required: CompoundTag,Provider
+  found:    CompoundTag
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityContainer.java:223: error: cannot find symbol
+               this.getItemStacks()[slot] = ItemStack.parseOptional(this.level.registryAccess(), tag).orElse(ItemStack.EMPTY);
+                                                                                                     ^
+  symbol:   method orElse(ItemStack)
+  location: class ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:26: error: TileEntityDisplayHologram is not abstract and does not override abstract method clearContent() in Clearable
+public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:49: error: getType() in TileEntityDisplayHologram cannot override getType() in BlockEntity
+   private static BlockEntityType<TileEntityDisplayHologram> getType() {
+                                                             ^
+  overriding method is static
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:50: error: incompatible types: BlockEntityType<CAP#1> cannot be converted to BlockEntityType<TileEntityDisplayHologram>
+      return com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntityDisplayHologram");
+                                                                            ^
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends BlockEntity from capture of ?
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:122: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:132: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:172: error: cannot find symbol
+                  this.transitionInventory[slot] = ItemStack.parseOptional(this.level.registryAccess(), tag).orElse(ItemStack.EMPTY);
+                                                                                                            ^
+  symbol:   method orElse(ItemStack)
+  location: class ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:196: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:198: error: method getUpdateTag in class BlockEntity cannot be applied to given types;
+      CompoundTag tag = super.getUpdateTag();
+                             ^
+  required: Provider
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:221: error: getUpdatePacket() in TileEntityDisplayHologram cannot override getUpdatePacket() in BlockEntity
+   public Packet<?> getUpdatePacket() {
+                    ^
+  return type Packet<?> is not compatible with Packet<ClientGamePacketListener>
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:220: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandBaseClient.java:100: error: incompatible types: boolean cannot be converted to U
+         return (U)this.displayStand.isRedstonePowered();
+                                                      ^
+  where U is a type-variable:
+    U extends Object declared in method <U>get(DataVar<U>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandBaseClient.java:102: error: incompatible types: byte cannot be converted to U
+         return (U)(byte)this.maskOpenTimer;
+                   ^
+  where U is a type-variable:
+    U extends Object declared in method <U>get(DataVar<U>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandBaseClient.java:104: error: incompatible types: float cannot be converted to U
+         return (U)this.maskOpenAnim;
+                       ^
+  where U is a type-variable:
+    U extends Object declared in method <U>get(DataVar<U>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityRenderItemPlayer.java:26: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityBookPlayer.java:20: error: cannot find symbol
+      super((ClientLevel)Minecraft.getInstance().level, Minecraft.getInstance().getUser().getGameProfile());
+                                                                                         ^
+  symbol:   method getGameProfile()
+  location: class User
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityBookPlayer.java:26: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandClient.java:44: error: incompatible types: byte cannot be converted to U
+            return (U)(byte)4;
+                      ^
+  where U is a type-variable:
+    U extends Object declared in method <U>get(DataVar<U>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/player/EntityDisplayStandClient.java:48: error: incompatible types: byte cannot be converted to U
+            return (U)InventoryAmmoBag.pack(stack, 4);
+                                           ^
+  where U is a type-variable:
+    U extends Object declared in method <U>get(DataVar<U>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:43: error: TileEntityDisplayStand is not abstract and does not override abstract method clearContent() in Clearable
+public class TileEntityDisplayStand extends TileEntityDisplayStandBase implements IMultiTile {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:57: error: getType() in TileEntityDisplayStand cannot override getType() in BlockEntity
+   private static BlockEntityType<TileEntityDisplayStand> getType() {
+                                                          ^
+  overriding method is static
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:58: error: incompatible types: BlockEntityType<CAP#1> cannot be converted to BlockEntityType<TileEntityDisplayStand>
+      return com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntityDisplayStand");
+                                                                            ^
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends BlockEntity from capture of ?
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:196: error: cannot find symbol
+         && (!this.displayProfile.isComplete() || !this.displayProfile.getProperties().containsKey("textures"))) {
+                                 ^
+  symbol:   method isComplete()
+  location: variable displayProfile of type GameProfile
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:214: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:225: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:234: error: cannot find symbol
+      this.displayProfile = compound.contains("Username", 10) ? NbtUtils.readGameProfile(compound.getCompound("Username")) : null;
+                                                                        ^
+  symbol:   method readGameProfile(CompoundTag)
+  location: class NbtUtils
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:242: error: cannot find symbol
+         compound.put("Username", NbtUtils.writeGameProfile(new CompoundTag(), this.displayProfile));
+                                          ^
+  symbol:   method writeGameProfile(CompoundTag,GameProfile)
+  location: class NbtUtils
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDisplayStand.java:105: error: method render in class EntityRenderDispatcher cannot be applied to given types;
+               Minecraft.getInstance().getEntityRenderDispatcher().render(tile.fakePlayer, 0.0, 0.0, 0.0, partialTicks, poseStack, bufferSource, packedLight);
+                                                                  ^
+  required: E,double,double,double,float,float,PoseStack,MultiBufferSource,int
+  found:    Player,double,double,double,float,PoseStack,MultiBufferSource,int
+  reason: cannot infer type-variable(s) E
+    (actual and formal argument lists differ in length)
+  where E is a type-variable:
+    E extends Entity declared in method <E>render(E,double,double,double,float,float,PoseStack,MultiBufferSource,int)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-16 errors
+38 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798322855784.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798328447648.json
 
 FAILURE: Build failed with an exception.
 
@@ -157,5 +248,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 13s
+BUILD FAILED in 54s
 2 actionable tasks: 2 executed
