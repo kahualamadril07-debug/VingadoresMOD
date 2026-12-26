@@ -674,3 +674,31 @@ smoke 2×, entrega do jar).
   sem get/getColorValue confirmados no 1.21.1; reset omitido)
 - Adiados com NOTA: toggle de unicode do Font (Font 1.21.1 sempre unicode),
   drawTexturedModalRect com bind explicito (original nao bindava)
+
+### F5d+F5e (lote gameboii engine+jogo) — 2026-12-21 — CI 51900449139 `d4ecc38c` e 51901883259 `c45fdb20` SUCCESS
+- com.fiskmods.gameboii completo (75 arquivos copiados fieis, Java puro
+  sem refs a Minecraft/LWJGL): engine (Abstract2DGame sobre AWT,
+  Cartridge/Engine, saves por ByteBuffer), graphics (telas/botoes/
+  dialogo), resource, sound (ISoundInstance), level e o jogo Batfish
+  integral (telas, niveis, dialogos)
+
+### F5f (integracao gameboii) — 2026-12-21 — CI 51904485451 `c928c432` SUCCESS (fix1 APIs; fix2 ISoundInstance via wrapper — stop final na base; fix3 setVolume orfao)
+- GuiGameboii como Screen (start 576x432, camera FP forzada, input GLFW
+  traduzido p/ AWT da engine + sondagem por tick dos InputKeys, fullscreen
+  com blit da textura do canvas)
+- MCGameboiiSystem/MCDisplayScreen/MCGameboiiSave adaptados (recursos via
+  ResourceManager, DynamicTexture, save em fiskutils/gameboii via
+  servidor) + registro do BatfishCartridge (CommonProxy) e Engine.init/
+  reloadResources/triggers (ClientProxy); GameboiiButtons.update() no
+  ClientRenderHandler (gate gameboiiAnimations + tela aberta)
+- Itens reais ItemGameboii/ItemGameboiiCartridge (cor original 8 cores via
+  tag do SaveHelper — metadata nao existe; variantes criativas por evento;
+  getCraftingRemainingItem devolve o cartucho); GameboiiColor na ordem
+  original; RenderItemGameboii com cor real, letras Z/X/C/V 3D via
+  Font.drawInBatch e tela do jogo sob a pose do item (activePose)
+- Rede em shell (Fase 7): SHNetworkManager/AbstractMessage/MessageGameboii/
+  MessageBatfish fieis na estrutura, transporte no-op; saves nao persistem
+  ate a Fase 7 (SaveHelper hook)
+- Assets do dominio batfish (28 PNGs) + texturas do console/cartucho
+  copiados; .ogg do batfish ausentes na analise (sons mudos ate o lote de
+  assets); bracos FP do RenderPlayer seguem adiados (lote hero)
