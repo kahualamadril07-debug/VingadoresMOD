@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 
 /**
@@ -148,6 +149,54 @@ public class ShapeRenderer {
             }
             this.drawShapes(poseStack, consumer, scale, uvOffU, uvOffV, uvScaleU, uvScaleV);
             this.renderChildren(poseStack, consumer, scale, uvOffU, uvOffV, uvScaleU, uvScaleV);
+            poseStack.popPose();
+         }
+
+         poseStack.translate(-this.offsetX, -this.offsetY, -this.offsetZ);
+      }
+   }
+
+   private void drawShapes(PoseStack poseStack, VertexConsumer consumer, float scale, Matrix3f uvMatrix, float r, float g, float b, float a) {
+      for (DrawnShape shape : this.shapeList) {
+         shape.draw(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+      }
+   }
+
+   private void renderChildren(PoseStack poseStack, VertexConsumer consumer, float scale, Matrix3f uvMatrix, float r, float g, float b, float a) {
+      if (this.childModels != null) {
+         for (int i = 0; i < this.childModels.size(); i++) {
+            this.childModels.get(i).render(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+         }
+      }
+   }
+
+   public void render(PoseStack poseStack, VertexConsumer consumer, float scale, Matrix3f uvMatrix, float r, float g, float b, float a) {
+      if (!this.isHidden && this.showModel) {
+         poseStack.translate(this.offsetX, this.offsetY, this.offsetZ);
+         if (this.rotateAngleX == 0.0F && this.rotateAngleY == 0.0F && this.rotateAngleZ == 0.0F) {
+            if (this.rotationPointX == 0.0F && this.rotationPointY == 0.0F && this.rotationPointZ == 0.0F) {
+               this.drawShapes(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+               this.renderChildren(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+            } else {
+               poseStack.translate(this.rotationPointX * scale, this.rotationPointY * scale, this.rotationPointZ * scale);
+               this.drawShapes(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+               this.renderChildren(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+               poseStack.translate(-this.rotationPointX * scale, -this.rotationPointY * scale, -this.rotationPointZ * scale);
+            }
+         } else {
+            poseStack.pushPose();
+            poseStack.translate(this.rotationPointX * scale, this.rotationPointY * scale, this.rotationPointZ * scale);
+            if (this.rotateAngleZ != 0.0F) {
+               poseStack.mulPose(new Quaternionf().rotateZ(this.rotateAngleZ));
+            }
+            if (this.rotateAngleY != 0.0F) {
+               poseStack.mulPose(new Quaternionf().rotateY(this.rotateAngleY));
+            }
+            if (this.rotateAngleX != 0.0F) {
+               poseStack.mulPose(new Quaternionf().rotateX(this.rotateAngleX));
+            }
+            this.drawShapes(poseStack, consumer, scale, uvMatrix, r, g, b, a);
+            this.renderChildren(poseStack, consumer, scale, uvMatrix, r, g, b, a);
             poseStack.popPose();
          }
 

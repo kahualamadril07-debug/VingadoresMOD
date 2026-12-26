@@ -4,6 +4,7 @@ import com.fiskmods.heroes.client.model.shape.ShapeRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
 
 /**
  * Port fiel de ModelSphere (1.7.10): esfera procedural de quads com UV por fração.
@@ -58,6 +59,10 @@ public class ModelSphere {
 
    public void render(PoseStack poseStack, VertexConsumer consumer, float scale, float uvOffU, float uvOffV, float uvScaleU, float uvScaleV) {
       this.shape.render(poseStack, consumer, scale, uvOffU, uvOffV, uvScaleU, uvScaleV);
+   }
+
+   public void render(PoseStack poseStack, VertexConsumer consumer, float scale, Matrix3f uvMatrix, float r, float g, float b, float a) {
+      this.shape.render(poseStack, consumer, scale, uvMatrix, r, g, b, a);
    }
 
    // fiéis: rotações do Vec3 1.7.10 (fórmulas literais)

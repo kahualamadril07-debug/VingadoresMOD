@@ -3,6 +3,7 @@ package com.fiskmods.heroes.client.model.shape;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
 
 /**
  * Port fiel de DrawnShape (1.7.10): lote de vértices (pos+uv) de um ShapeRenderer.
@@ -41,13 +42,22 @@ public class DrawnShape {
    }
 
    public void draw(PoseStack poseStack, VertexConsumer consumer, float scale, float uvOffU, float uvOffV, float uvScaleU, float uvScaleV) {
+      this.draw(poseStack, consumer, scale, new Matrix3f().translate(uvOffU, uvOffV).scale(uvScaleU, uvScaleV, 1.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+   }
+
+   // fiel: matriz de textura do GL 1.7 (escala/rotacao/translacao de UV) + cor do setGlColor
+   public void draw(PoseStack poseStack, VertexConsumer consumer, float scale, Matrix3f uvMatrix, float r, float g, float b, float a) {
       for (int i = 0; i < this.vertexPositions.length; i += 5) {
+         float u = this.vertexPositions[i + 3];
+         float v = this.vertexPositions[i + 4];
+         float uu = uvMatrix.m00 * u + uvMatrix.m01 * v + uvMatrix.m02;
+         float vv = uvMatrix.m10 * u + uvMatrix.m11 * v + uvMatrix.m12;
          consumer.addVertex(poseStack.last().pose(),
                this.vertexPositions[i] * scale,
                this.vertexPositions[i + 1] * scale,
                this.vertexPositions[i + 2] * scale)
-            .setColor(1.0F, 1.0F, 1.0F, 1.0F)
-            .setUv(this.vertexPositions[i + 3] * uvScaleU + uvOffU, this.vertexPositions[i + 4] * uvScaleV + uvOffV)
+            .setColor(r, g, b, a)
+            .setUv(uu, vv)
             .setOverlay(0)
             .setLight(15728880)
             .setNormal(poseStack.last(), 0.0F, 1.0F, 0.0F);

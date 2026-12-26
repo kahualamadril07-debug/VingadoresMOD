@@ -492,7 +492,7 @@ smoke 2×, entrega do jar).
 - Adiados com NOTA: EffectBeam (lote render/hero beams), EffectForcefield
   (props), EffectTentacles (hero/model/JS)
 
-### F4l (models pequenos + ShadowDome + casing) — 2026-12-21 — CI pendente neste commit
+### F4l (models pequenos + ShadowDome + casing) — 2026-12-21 — CI 51869280868 `cd29bb32` SUCCESS
 - client/model/shape/{DrawnShape,ShapeRenderer}: montador de malhas fiel
   (display lists do GL viram emissão no VertexConsumer com UV offset/escala)
 - ModelSphere procedural (quads + fan, UV por fração) e ModelBulletCasing
@@ -508,3 +508,15 @@ smoke 2×, entrega do jar).
   spawnCasing fiel no BulletProjectileRenderer (origem NOTA lote weapons)
 - Adiados com NOTA: prop RenderPropShadowDome/textura por hero (lote
   render/hero), resto de client/model (56 arq., lote model/hero)
+
+### F4m (EffectForcefield) — 2026-12-21 — CI pendente neste commit
+- EffectForcefield fiel (escala/offset/rotação yBodyRot, blend 770/771,
+  depthMask) sobre RenderType translúcida RES_ITEM_GLINT
+- RenderPropForcefield portada: setters, shouldRender/opacity via FloatData,
+  renderForcefield com 2 passes de ModelSphere e matriz de UV (escala 1/3,
+  rotZ, translação por tick); cor CachedColor fiel em AbstractRenderPropColor
+- DrawnShape/ShapeRenderer/ModelSphere ganham draw com Matrix3f de UV + cor
+- HeroRenderer ganha getProps/getPropStream (vazios até o lote render/hero)
+- Adiados com NOTA: isActive/hook onClientTick/JSON da prop (lote
+  render/hero), EffectBeam (CameraHandler/ModelHelper/Mocap), EffectTentacles
+  (model/hero/JS), LaserProjectileRenderer (sistema beam JsonBeam/props)

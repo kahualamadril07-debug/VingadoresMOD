@@ -15,6 +15,17 @@ public class HeroRenderer {
       return null; // fiel: qualquer propriedade (fase 4)
    }
 
+   // fiel: props filtradas do traje; NOTA (lote render/hero): nenhuma prop
+   // registrada ainda (JSON de heroi), lista/stream vazios como no original
+   // sem props casadas.
+   public <T> java.util.List<T> getProps(Class<T> clazz, java.util.function.Predicate<T> predicate) {
+      return java.util.List.of();
+   }
+
+   public <T> java.util.stream.Stream<T> getPropStream(Class<T> clazz, java.util.function.Predicate<T> predicate) {
+      return java.util.stream.Stream.of();
+   }
+
    // fiel: modelo/estado usados por ItemHeroArmor.getArmorModel (render de cliente — fase 4)
    public Object model;
    public int armorSlot;
