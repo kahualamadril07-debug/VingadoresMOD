@@ -976,3 +976,22 @@ integracao MC, asm adaptado).
 - Adiados: efeitos concretos restantes + `HeroEffectManager` completo;
   engine JS; lotes json/cloud|beam|particles|shape; equipment render;
   reload hook; assets/GUI/fisktag/rede.
+
+### Fase 6h — efeitos overlay (CI `51927685339` SUCCESS, `d737bc6a`)
+
+- **Novos fiéis**: `AbstractHeroEffectOverlay` (re-render passe 4 +
+  `includeEffects`), `HeroEffectOverlay` (textura/opacity/data),
+  `HeroEffectGlowerlay` (passe 1, cor/data; metade vanilla/renderPlayer
+  adiado p/ hook de render do jogador c/ NOTA),
+  `HeroEffectArmOverlay` (side/offset/rotation via PoseStack +
+  `FiskMath.curve`).
+- **`RenderPropForcefield.Effect`**added fiel (data/translation/rotation/
+  scale/shape; `Vector3f.set(float[])` → `set(x,y,z)` c/ NOTA).
+- **`HeroEffectManager` quase completo**: +overlay/glowerlay/arm_overlay
+  e os 21 prop-Effects da F6g (charged_beam…trail). Faltam 17 efeitos
+  JSON (archery, chest, flames, wings, ears, metal_heat, vibration,
+  sheaths, antennae, shield, opening_mask, spell, mantapack, booster,
+  chestplate, model, beam) — lotes seguintes; `beam` depende do lote
+  json/beam.
+- Adiados: demais efeitos JSON; engine JS; lotes json próprios;
+  equipment render; reload hook; assets/GUI/fisktag/rede.
