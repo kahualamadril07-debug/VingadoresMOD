@@ -121,4 +121,21 @@ public class SHRenderHelper {
       return new int[]{r, g, b};
    }
 
+
+   // NOTA (1.21.1): o original mexia no estado GL global (blend/alphaFunc/
+   // lighting) por passe de render do heroi; no pipeline Blaze3D isso vira
+   // RenderType — passes reais no lote hero-render. getAlpha devolve 1.0
+   // (padrao do glColor corrente no 1.7) para o fluxo dos chamadores valer.
+   public static void setupRenderHero(boolean light) {
+   }
+
+   public static void finishRenderHero(boolean light) {
+   }
+
+   public static void setAlpha(float alpha) {
+   }
+
+   public static float getAlpha() {
+      return 1.0F;
+   }
 }

@@ -227,4 +227,21 @@ public class JsonHelper {
       in.skipValue();
       return null;
    }
+
+   // fiel: itera os strings de um array JSON (animacoes — fase 6a)
+   // NOTA (1.21.1): HandledConsumer do original -> Consumer (excecoes
+   // checadas do consumidor viram runtime no chamador)
+   public static void iterateStrings(com.google.gson.stream.JsonReader in, java.util.function.Consumer<String> c) throws IOException {
+      in.beginArray();
+
+      while (in.hasNext()) {
+         if (in.peek() == com.google.gson.stream.JsonToken.STRING) {
+            c.accept(in.nextString());
+         } else {
+            in.skipValue();
+         }
+      }
+
+      in.endArray();
+   }
 }

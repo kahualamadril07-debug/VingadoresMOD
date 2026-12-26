@@ -42,4 +42,41 @@ public class HeroRenderer {
    public void setupRenderLayers(Object model, int slot) {
       // fiel: camadas do modelo (fase 4)
    }
+
+   // NOTA (lote hero-render): passes do render do heroi; no 1.7 detectPass
+   // lia o estado do RenderPlayer vanilla — aqui devolve o passe 0.
+   public static class Pass {
+      public static int detectPass() {
+         return 0;
+      }
+   }
+
+   public boolean preRenderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
+      return true; // NOTA lote hero-render
+   }
+
+   public void postRenderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
+      // NOTA lote hero-render
+   }
+
+   public net.minecraft.resources.ResourceLocation getLightsTexture(Entity entity, int slot) {
+      return null; // NOTA lote hero-render
+   }
+
+   public void applyRotations(
+      net.minecraft.world.entity.LivingEntity entity,
+      net.minecraft.world.phys.Vec3 motion,
+      net.minecraft.world.phys.Vec3 look,
+      com.fiskmods.heroes.client.animation.GLProxy gl,
+      com.fiskmods.heroes.client.animation.AnimationState animation,
+      float scale,
+      float limbSwing,
+      float limbSwingAmount,
+      float ticks,
+      float bodyYaw,
+      float yaw,
+      float pitch
+   ) {
+      // NOTA lote hero-render: aplica rotacoes de voo/web-swing ao modelo
+   }
 }

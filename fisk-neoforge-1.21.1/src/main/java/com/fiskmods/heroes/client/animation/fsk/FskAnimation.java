@@ -143,8 +143,16 @@ public class FskAnimation<T> implements IAnimation<T> {
    }
 
    public static <T> IAnimation<T> read(ResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {
-      // NOTA: ramo .anim.json (JsonAnimation) adiado — lote pack/json
-      return readInternal(manager, location, type);
+      if (location.getPath().endsWith(".anim.json")) {
+         String s = location.toString();
+         com.fiskmods.heroes.client.animation.json.JsonAnimation<T> anim =
+            com.fiskmods.heroes.client.animation.json.JsonAnimation.getReader(type)
+               .read(manager, ResourceLocation.parse(s.substring(0, s.length() - 5)));
+         anim.load(manager, type);
+         return anim.get();
+      } else {
+         return readInternal(manager, location, type);
+      }
    }
 
    public static <T> FskAnimation<T> readInternal(ResourceManager manager, ResourceLocation location, AnimationType<T> type) throws IOException {

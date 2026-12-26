@@ -12,4 +12,8 @@ public interface IJsonObject<T extends IJsonObject<T>> {
 
    default void postInit(ResourceManager manager) throws IOException {
    }
+
+   // fiel: heranca de pack (pai copiado na leitura — fase 6a)
+   default void inherit(T other) {
+   }
 }
