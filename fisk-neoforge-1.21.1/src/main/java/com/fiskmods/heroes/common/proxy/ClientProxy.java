@@ -192,25 +192,6 @@ public class ClientProxy extends CommonProxy {
    // lote tile: os 11 renderers registrados pelos tipos do RegistryBuilder
    // fiel: registerItemRenderers() do original (ClientProxy 1.7.10) — lote F4p:
    // no 1.21.1 o registro e via RegisterClientExtensionsEvent no mod bus
-   // fiel: SHResourceHandler.onResourceManagerReload do 1.7 (HeroRendererLoader
-   // .load/loadTextures) — no 1.21.1 via RegisterClientReloadListenersEvent
-   public void registerClientReloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
-      event.addListener(new net.minecraft.server.packs.resources.SimplePreparableReloadListener<Void>() {
-         @Override
-         protected Void prepare(net.minecraft.server.packs.resources.ResourceManager manager, net.minecraft.util.profiling.ProfilerFiller filler) {
-            // fiel: onResourceManagerReload chamava load() na fase de leitura
-            com.fiskmods.heroes.client.HeroRendererLoader.load(manager);
-            return null;
-         }
-
-         @Override
-         protected void apply(Void prepared, net.minecraft.server.packs.resources.ResourceManager manager, net.minecraft.util.profiling.ProfilerFiller filler) {
-            // fiel: loadTextures logo apos o load (mesmo reload do 1.7)
-            com.fiskmods.heroes.client.HeroRendererLoader.loadTextures(manager);
-         }
-      });
-   }
-
    public void registerItemRenderers(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
       com.fiskmods.heroes.client.render.item.ItemClientRenderers.register(event);
    }
