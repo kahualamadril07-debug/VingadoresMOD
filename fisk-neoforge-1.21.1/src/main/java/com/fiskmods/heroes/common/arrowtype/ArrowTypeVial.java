@@ -52,7 +52,7 @@ public class ArrowTypeVial<T extends EntityTrickArrow> extends ArrowType<T> {
          ItemStack potion = ItemTrickArrow.getItem(stack);
          if (potion != null) {
             PotionContents contents = potion.get(DataComponents.POTION_CONTENTS);
-            return contents != null && !contents.getAllEffects().isEmpty();
+            return contents != null && contents.getAllEffects().iterator().hasNext();
          }
       }
 
