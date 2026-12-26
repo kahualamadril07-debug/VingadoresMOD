@@ -7,7 +7,12 @@ import com.fiskmods.heroes.client.render.entity.effect.RenderEarthCrack;
 import com.fiskmods.heroes.client.render.entity.effect.RenderGravityWave;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpeedBlur;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpellDuplicate;
+import com.fiskmods.heroes.client.render.arrow.ArrowRendererManager;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
+import com.fiskmods.heroes.client.render.entity.projectile.RenderFireBlast;
+import com.fiskmods.heroes.client.render.entity.projectile.RenderGrapplingHook;
+import com.fiskmods.heroes.client.render.entity.projectile.RenderTrickArrow;
+import net.minecraft.world.entity.EntityType;
 import com.fiskmods.heroes.client.render.entity.effect.RenderShadowDome;
 import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
 import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
@@ -103,6 +108,7 @@ public class ClientProxy extends CommonProxy {
       // também duplicaria os listeners no EVENT_BUS.
       this.registerEventHandler(ProjectileRenderHandler.INSTANCE);
       this.registerEventHandler(EffectRenderHandler.INSTANCE);
+      ArrowRendererManager.register(); // fiel: ClientProxy original (preInit)
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
       // (ver javadoc da classe) entram com suas classes.
    }
@@ -140,6 +146,10 @@ public class ClientProxy extends CommonProxy {
       event.registerEntityRenderer(SHEntities.SPEED_BLUR.get(), RenderSpeedBlur::new);
       event.registerEntityRenderer(SHEntities.GRAVITY_WAVE.get(), RenderGravityWave::new);
       event.registerEntityRenderer(SHEntities.GRAPPLE_ROPE.get(), RenderGrappleRope::new);
+      event.registerEntityRenderer(SHEntities.FIRE_BLAST.get(), RenderFireBlast::new);
+      event.registerEntityRenderer(SHEntities.GRAPPLING_HOOK.get(), RenderGrapplingHook::new);
+      // fiel: um renderer por tipo de flecha truque (RenderTrickArrow despacha por ArrowType)
+      SHEntities.ARROW_TYPES.values().forEach(holder -> event.registerEntityRenderer((EntityType)holder.get(), RenderTrickArrow::new));
       event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F, false)); // 1.21.1: item via getDefaultItem()
    }
 

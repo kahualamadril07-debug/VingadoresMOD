@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.arrowtype;
 
+import com.fiskmods.heroes.common.data.arrow.DefaultArrowData;
 import com.fiskmods.heroes.common.data.arrow.IArrowData;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
@@ -105,6 +106,66 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
 
    public ItemStack makeItem() {
       return this.makeItem(1);
+   }
+
+   // fiel: setDefaultDataFactory (fábrica de dados padrão de outro tipo)
+   public ArrowType setDefaultDataFactory(ArrowType type) {
+      return this.setDataFactory((t, e) -> new DefaultArrowData(type, e));
+   }
+
+   // NOTA (lote entity): shoot/onShoot completos (dispenser/velocidade) no
+   // lote de comportamento das flechas; assinatura fiel via BlockSource
+   public T shoot(Level world, LivingEntity shooter, net.minecraft.core.dispenser.BlockSource source, ItemStack bow, ItemStack arrow, float f) {
+      return null;
+   }
+
+   public void onShoot(LivingEntity shooter, net.minecraft.core.dispenser.BlockSource source, T entity, ItemStack bow, ItemStack arrow, float f) {
+   }
+
+   // fiel: canDispense padrão
+   public boolean canDispense(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
+      return true;
+   }
+
+   // fiel: defaults de consumo/item (subclasses sobrescrevem)
+   public ItemStack[] onEaten(ItemStack stack, Level world, net.minecraft.world.entity.player.Player player) {
+      return new ItemStack[0];
+   }
+
+   public boolean isEdible(ItemStack stack, net.minecraft.world.entity.player.Player player) {
+      return false;
+   }
+
+   public int getHealAmount(ItemStack stack) {
+      return 0;
+   }
+
+   public float getSaturationModifier(ItemStack stack) {
+      return 0.0F;
+   }
+
+   public net.minecraft.world.item.UseAnim getItemUseAction(ItemStack stack) {
+      return net.minecraft.world.item.UseAnim.NONE;
+   }
+
+   public int getMaxItemUseDuration(ItemStack stack) {
+      return 32;
+   }
+
+   public boolean hasEffect(ItemStack stack, int pass) {
+      return false;
+   }
+
+   public int getRenderPasses(int metadata) {
+      return 1;
+   }
+
+   public int getColor(ItemStack stack, int pass) {
+      return -1;
+   }
+
+   public String getTextureName() {
+      return this.getRegistryName().getNamespace() + ":arrows/" + this.getRegistryName().getPath() + "_arrow";
    }
 
    // fiel: matches (1.7.10): o stack é deste tipo de flecha? (lógica original)

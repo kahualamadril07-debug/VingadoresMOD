@@ -509,7 +509,7 @@ smoke 2×, entrega do jar).
 - Adiados com NOTA: prop RenderPropShadowDome/textura por hero (lote
   render/hero), resto de client/model (56 arq., lote model/hero)
 
-### F4m (EffectForcefield) — 2026-12-21 — CI pendente neste commit
+### F4m (EffectForcefield) — 2026-12-21 — CI 51871335587 `c5276bda` SUCCESS
 - EffectForcefield fiel (escala/offset/rotação yBodyRot, blend 770/771,
   depthMask) sobre RenderType translúcida RES_ITEM_GLINT
 - RenderPropForcefield portada: setters, shouldRender/opacity via FloatData,
@@ -520,3 +520,24 @@ smoke 2×, entrega do jar).
 - Adiados com NOTA: isActive/hook onClientTick/JSON da prop (lote
   render/hero), EffectBeam (CameraHandler/ModelHelper/Mocap), EffectTentacles
   (model/hero/JS), LaserProjectileRenderer (sistema beam JsonBeam/props)
+
+### F4n (flechas truque) — 2026-12-21 — CI pendente neste commit
+- client/render/arrow/: ArrowRenderer base (registry + renderItem), manager
+  com os 28 tipos e os 21 renderizadores fiéis (item na ponta, modelos de
+  luva/pelota, gancho com cabo, vinha, vial, glitch, phantom, triple)
+- RenderTrickArrow: orientação yaw/pitch + spin, truque pt>=85 fiel,
+  dispatch por ArrowType.getArrowById; RenderGrapplingHook e RenderFireBlast
+  (cruzes de fogo do atlas) portados e registrados
+- TexturePair mínima fiel (NULL/of/Impl + render base/lights por RenderType)
+- ModelArrow/ModelBoxingGlove/ModelSmokePellet/ModelGrapplingHook via
+  LayerDefinition gerado dos originais (64x32, hierarquias fiéis)
+- common: ArrowTypeManager completo (28 tipos, ids 0-27), ArrowTypeGrapple/
+  Triple/Carrot/Firework/Vial, 23 entidades de flecha (shells fiéis +
+  campos DW/timers dos renderers), EntityTrickArrow com spinTime/getArrowId/
+  getArrowItem/hero DW17, ItemTrickArrow.getItem, ctors de Default/GrappleArrowData
+- SHEntities: loop "arrow_<nome>" (64/20/true) populando ARROW_TYPES;
+  ClientProxy registra ArrowRendererManager no preInit e os renderers
+- Adiados com NOTA: textura/livery por herói (lote render/hero), shoot/
+  comportamento das flechas (lote entity), splash do vial (lote item),
+  identificação SRG de item em Excessive/Gross/GrapplingHook (lote item),
+  RenderGrapplingPair (lote entity)

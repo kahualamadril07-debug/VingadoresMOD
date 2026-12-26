@@ -14,6 +14,18 @@ public class ItemTrickArrow extends net.minecraft.world.item.Item {
    }
 
 
+   // fiel: getItem (1.7.10): item embutido ("AttachedItem" -> "ArrowItem" do port)
+   public static net.minecraft.world.item.ItemStack getItem(net.minecraft.world.item.ItemStack stack) {
+      if (stack != null && !stack.isEmpty()) {
+         net.minecraft.nbt.CompoundTag tag = com.fiskmods.heroes.util.SaveHelper.getOrCreateTag(stack);
+         if (tag.contains("ArrowItem")) {
+            return com.fiskmods.heroes.util.SaveHelper.loadItemStack(tag.getCompound("ArrowItem"));
+         }
+      }
+
+      return null;
+   }
+
    // fiel: getType (1.7.10): tipo da flecha (lógica original — NBT "ArrowType")
    public static com.fiskmods.heroes.common.arrowtype.ArrowType getType(net.minecraft.world.item.ItemStack stack) {
       return null; // hook fase 3 lote arrowtype: parse do tipo via NBT

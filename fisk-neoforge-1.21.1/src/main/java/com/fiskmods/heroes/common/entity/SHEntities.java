@@ -1,14 +1,21 @@
 package com.fiskmods.heroes.common.entity;
 
+import com.fiskmods.heroes.common.arrowtype.ArrowType;
+import com.fiskmods.heroes.common.arrowtype.ArrowTypeManager;
+import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
 import com.fiskmods.heroes.common.entity.effect.*;
 import com.fiskmods.heroes.common.entity.projectile.*;
+import java.lang.reflect.Constructor;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -77,8 +84,38 @@ public class SHEntities {
    // fiel: register() do original — mantido como ponto de entrada
    public static void register() {
       nextID = -1;
-      // fiel: laco ArrowType.REGISTRY ("arrow_<registryName>") — fase 3 (ArrowType)
+      ArrowTypeManager.register();
+
+      for (ArrowType type : ArrowType.REGISTRY) {
+         ARROW_TYPES.put(type, registerArrow("arrow_" + ArrowType.getNameForArrow(type), type));
+      }
       // fiel: registerSpawning() — spawns de Creetle nos biomas — fase 7 (datapacks)
+   }
+
+   // fiel: tipos de flecha truque registrados por ArrowType ("arrow_<nome>")
+   public static final Map<ArrowType, DeferredHolder<EntityType<?>, EntityType<?>>> ARROW_TYPES = new HashMap<>();
+
+   // fiel: registerEntity(type.entity, "arrow_<nome>", 64, 20, true) do original
+   private static DeferredHolder<EntityType<?>, EntityType<?>> registerArrow(String id, ArrowType type) {
+      nextID++;
+      return ENTITIES.register(id, () -> EntityType.Builder.of((entityType, level) -> newArrowInstance(type, entityType, level), MobCategory.MISC)
+         .sized(0.5F, 0.5F)
+         .clientTrackingRange(64)
+         .updateInterval(20)
+         .setShouldReceiveVelocityUpdates(true)
+         .build(id));
+   }
+
+   // NOTA (1.21.1): o ctor (EntityType, Level) de cada subclasse de flecha e
+   // invocado por reflexao (o original usava o construtor (World) da classe)
+   private static EntityTrickArrow newArrowInstance(ArrowType type, EntityType<?> entityType, Level level) {
+      try {
+         Constructor<?> ctor = type.entity.getDeclaredConstructor(EntityType.class, Level.class);
+         ctor.setAccessible(true);
+         return (EntityTrickArrow)ctor.newInstance(entityType, level);
+      } catch (ReflectiveOperationException e) {
+         throw new IllegalStateException("Falha ao instanciar flecha truque: " + type.entity, e);
+      }
    }
 
    // fiel: registerEntity(Class, name, trackingRange, updateFrequency, sendVelocityUpdates)
