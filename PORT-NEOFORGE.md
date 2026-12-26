@@ -521,7 +521,7 @@ smoke 2×, entrega do jar).
   render/hero), EffectBeam (CameraHandler/ModelHelper/Mocap), EffectTentacles
   (model/hero/JS), LaserProjectileRenderer (sistema beam JsonBeam/props)
 
-### F4n (flechas truque) — 2026-12-21 — CI pendente neste commit
+### F4n (flechas truque) — 2026-12-21 — CI 51875016280 `39b03867` SUCCESS (fix1 alchemy/getYRot/atlas-Function, fix2 Iterable, fix3 id arrow_fiskheroes_<nome>)
 - client/render/arrow/: ArrowRenderer base (registry + renderItem), manager
   com os 28 tipos e os 21 renderizadores fiéis (item na ponta, modelos de
   luva/pelota, gancho com cabo, vinha, vial, glitch, phantom, triple)
