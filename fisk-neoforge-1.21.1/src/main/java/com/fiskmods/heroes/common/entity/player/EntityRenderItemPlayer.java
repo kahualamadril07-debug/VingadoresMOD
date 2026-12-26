@@ -2,6 +2,7 @@
 // NOTA (1.21.1): EntityOtherPlayerMP -> RemotePlayer; perfil aleatório como no original.
 package com.fiskmods.heroes.common.entity.player;
 
+import com.fiskmods.heroes.common.entity.IHeroTrackedEntity;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SHHelper;

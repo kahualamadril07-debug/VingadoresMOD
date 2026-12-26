@@ -41,11 +41,11 @@ public class EntityDisplayStandClient extends EntityDisplayStandBaseClient<TileE
 
          if (data == Vars.EQUIPPED_QUIVER_SLOT && stack.getItem() == ModItems.quiver
             || data == Vars.EQUIPPED_TACHYON_DEVICE_SLOT && stack.getItem() == ModItems.tachyonDevice) {
-            return (U)(byte)4;
+            return (U)(Object)(byte)4;
          }
 
          if (data == Vars.EQUIPPED_AMMO_BAG && stack.getItem() == ModItems.ammoBag) {
-            return (U)InventoryAmmoBag.pack(stack, 4);
+            return (U)(Object)InventoryAmmoBag.pack(stack, 4);
          }
       }
 

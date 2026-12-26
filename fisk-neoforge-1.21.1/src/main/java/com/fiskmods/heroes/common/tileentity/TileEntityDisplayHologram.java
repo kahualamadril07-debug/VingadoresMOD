@@ -41,12 +41,12 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    private AABB playerBounds;
 
    public TileEntityDisplayHologram(BlockPos pos, BlockState state) {
-      super(getType(), pos, state);
+      super(createType(), pos, state);
       this.transitionInventory = new ItemStack[this.getSizeInventory()];
       Arrays.fill(this.transitionInventory, ItemStack.EMPTY);
    }
 
-   private static BlockEntityType<TileEntityDisplayHologram> getType() {
+   private static BlockEntityType<?> createType() {
       return com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntityDisplayHologram");
    }
 
@@ -135,26 +135,26 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    }
 
    @Override
-   protected void loadAdditional(CompoundTag compound) {
+   protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
       ItemStack[] stacks = null;
       boolean fromPacket = this.level != null && this.level.isClientSide() && compound.contains("UpdateMarkers", 1);
       if (fromPacket) {
          stacks = Arrays.copyOf(this.inventory, this.inventory.length);
       }
 
-      super.loadAdditional(compound);
+      super.loadAdditional(compound, registries);
       this.rotation = compound.getFloat("Rotation");
       this.normalizeScale = compound.getBoolean("NormalizeScale");
       this.idleAnimations = compound.getBoolean("IdleAnimations");
       // fiel: marcadores do pacote de update (func_145844_m/onDataPacket originais)
       if (fromPacket) {
          if (stacks != null) {
-            this.handleUpdateMarkers(compound, stacks);
+            this.handleUpdateMarkers(compound, stacks, registries);
          }
       }
    }
 
-   private void handleUpdateMarkers(CompoundTag compound, ItemStack[] stacks) {
+   private void handleUpdateMarkers(CompoundTag compound, ItemStack[] stacks, net.minecraft.core.HolderLookup.Provider registries) {
       int markers = compound.getByte("UpdateMarkers");
       if ((markers & 1) == 1) {
          this.interferenceTicks = 5;
@@ -168,8 +168,8 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
             for (int i = 0; i < list.size(); i++) {
                CompoundTag tag = list.getCompound(i);
                byte slot = tag.getByte("Slot");
-               if (slot >= 0 && slot < this.transitionInventory.length && this.level != null) {
-                  this.transitionInventory[slot] = ItemStack.parseOptional(this.level.registryAccess(), tag).orElse(ItemStack.EMPTY);
+               if (slot >= 0 && slot < this.transitionInventory.length) {
+                  this.transitionInventory[slot] = ItemStack.parseOptional(registries, tag);
                }
             }
          }
@@ -186,26 +186,26 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    }
 
    @Override
-   protected void saveAdditional(CompoundTag compound) {
-      super.saveAdditional(compound);
+   protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.saveAdditional(compound, registries);
       compound.putFloat("Rotation", this.rotation);
       compound.putBoolean("NormalizeScale", this.normalizeScale);
       compound.putBoolean("IdleAnimations", this.idleAnimations);
    }
 
    @Override
-   public CompoundTag getUpdateTag() {
-      CompoundTag tag = super.getUpdateTag();
+   public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+      CompoundTag tag = super.getUpdateTag(registries);
       if (this.updateMarkers != 0) {
          tag.putByte("UpdateMarkers", (byte)this.updateMarkers);
          if ((this.updateMarkers & 2) == 2) {
             ListTag list = new ListTag();
 
             for (int i = 0; i < this.transitionInventory.length; i++) {
-               if (!this.transitionInventory[i].isEmpty() && this.level != null) {
+               if (!this.transitionInventory[i].isEmpty()) {
                   CompoundTag itemTag = new CompoundTag();
                   itemTag.putByte("Slot", (byte)i);
-                  this.transitionInventory[i].save(this.level.registryAccess(), itemTag);
+                  this.transitionInventory[i].save(registries, itemTag);
                   list.add(itemTag);
                }
             }
@@ -218,7 +218,7 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
    }
 
    @Override
-   public Packet<?> getUpdatePacket() {
+   public Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }
 

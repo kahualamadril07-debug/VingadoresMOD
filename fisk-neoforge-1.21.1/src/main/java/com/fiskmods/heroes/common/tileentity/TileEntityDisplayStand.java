@@ -51,10 +51,10 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
    public boolean fixHatLayer;
 
    public TileEntityDisplayStand(BlockPos pos, BlockState state) {
-      super(getType(), pos, state);
+      super(createType(), pos, state);
    }
 
-   private static BlockEntityType<TileEntityDisplayStand> getType() {
+   private static BlockEntityType<?> createType() {
       return com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntityDisplayStand");
    }
 
@@ -193,7 +193,7 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
       if (this.displayProfile != null
          && this.displayProfile.getName() != null
          && !this.displayProfile.getName().isEmpty()
-         && (!this.displayProfile.isComplete() || !this.displayProfile.getProperties().containsKey("textures"))) {
+         && (this.displayProfile.getId() == null || !this.displayProfile.getProperties().containsKey("textures"))) {
          String name = this.displayProfile.getName();
          MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
          Optional<GameProfile> found = server != null ? server.getProfileCache().get(name) : Optional.empty();
@@ -228,19 +228,67 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
    }
 
    @Override
-   protected void loadAdditional(CompoundTag compound) {
-      super.loadAdditional(compound);
+   protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.loadAdditional(compound, registries);
       this.displayColor = compound.getByte("Color");
-      this.displayProfile = compound.contains("Username", 10) ? NbtUtils.readGameProfile(compound.getCompound("Username")) : null;
+      this.displayProfile = compound.contains("Username", 10) ? readGameProfile(compound.getCompound("Username")) : null;
    }
 
    @Override
-   protected void saveAdditional(CompoundTag compound) {
-      super.saveAdditional(compound);
+   protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.saveAdditional(compound, registries);
       compound.putByte("Color", (byte)this.displayColor);
       if (this.displayProfile != null) {
-         compound.put("Username", NbtUtils.writeGameProfile(new CompoundTag(), this.displayProfile));
+         compound.put("Username", writeGameProfile(new CompoundTag(), this.displayProfile));
       }
+   }
+
+   // fiel: formato NBTUtil 1.7 (Name/UUIDMost/UUIDLeast/Properties) — NbtUtils moderno nao tem os metodos
+   private static GameProfile readGameProfile(CompoundTag tag) {
+      String name = tag.getString("Name");
+      java.util.UUID id = tag.contains("UUIDMost", 4) && tag.contains("UUIDLeast", 4)
+         ? new java.util.UUID(tag.getLong("UUIDMost"), tag.getLong("UUIDLeast"))
+         : null;
+      GameProfile profile = new GameProfile(id, name);
+      if (tag.contains("Properties", 10)) {
+         CompoundTag properties = tag.getCompound("Properties");
+         for (String key : properties.getAllKeys()) {
+            net.minecraft.nbt.ListTag list = properties.getList(key, 10);
+            for (int i = 0; i < list.size(); i++) {
+               CompoundTag entry = list.getCompound(i);
+               String value = entry.getString("Value");
+               String signature = entry.contains("Signature", 8) ? entry.getString("Signature") : null;
+               profile.getProperties().put(key, new com.mojang.authlib.properties.Property(key, value, signature));
+            }
+         }
+      }
+
+      return profile;
+   }
+
+   private static CompoundTag writeGameProfile(CompoundTag tag, GameProfile profile) {
+      tag.putString("Name", profile.getName() != null ? profile.getName() : "");
+      if (profile.getId() != null) {
+         tag.putLong("UUIDMost", profile.getId().getMostSignificantBits());
+         tag.putLong("UUIDLeast", profile.getId().getLeastSignificantBits());
+      }
+
+      CompoundTag properties = new CompoundTag();
+      for (java.util.Map.Entry<String, com.mojang.authlib.properties.Property> entry : profile.getProperties().entries()) {
+         com.mojang.authlib.properties.Property property = entry.getValue();
+         CompoundTag propertyTag = new CompoundTag();
+         propertyTag.putString("Value", property.value());
+         if (property.hasSignature()) {
+            propertyTag.putString("Signature", property.signature());
+         }
+
+         net.minecraft.nbt.ListTag list = properties.contains(property.name(), 9) ? properties.getList(property.name(), 10) : new net.minecraft.nbt.ListTag();
+         list.add(propertyTag);
+         properties.put(property.name(), list);
+      }
+
+      tag.put("Properties", properties);
+      return tag;
    }
 
    // fiel: func_94041_b (isItemValidForSlot)

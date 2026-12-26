@@ -97,13 +97,13 @@ public abstract class EntityDisplayStandBaseClient<T extends TileEntityDisplaySt
    @Override
    public <U> U get(DataVar<U> data) {
       if (data == Vars.MASK_OPEN) {
-         return (U)this.displayStand.isRedstonePowered();
+         return (U)(Object)this.displayStand.isRedstonePowered();
       } else if (data == Vars.MASK_OPEN_TIMER) {
-         return (U)(byte)this.maskOpenTimer;
+         return (U)(Object)(byte)this.maskOpenTimer;
       } else if (data == Vars.MASK_OPEN_TIMER2) {
-         return (U)this.maskOpenAnim;
+         return (U)(Object)this.maskOpenAnim;
       } else {
-         return (U)(data == Vars.MASK_OPEN_TIMER2.getPrevData() ? this.prevMaskOpenAnim : data.getDefault());
+         return (U)(data == Vars.MASK_OPEN_TIMER2.getPrevData() ? (Object)this.prevMaskOpenAnim : data.getDefault());
       }
    }
 }

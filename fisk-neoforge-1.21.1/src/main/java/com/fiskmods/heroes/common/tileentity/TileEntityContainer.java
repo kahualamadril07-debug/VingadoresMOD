@@ -180,12 +180,8 @@ public abstract class TileEntityContainer extends BlockEntity implements Contain
    }
 
    @Override
-   protected void saveAdditional(CompoundTag compound) {
-      super.saveAdditional(compound);
-      if (this.level == null) {
-         return;
-      }
-
+   protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.saveAdditional(compound, registries);
       boolean flag = SHTileHelper.getTileBase(this) == this;
       compound.putBoolean("LoadInventory", flag);
       if (flag) {
@@ -195,7 +191,7 @@ public abstract class TileEntityContainer extends BlockEntity implements Contain
             if (!this.getItemStacks()[i].isEmpty()) {
                CompoundTag tag = new CompoundTag();
                tag.putByte("Slot", (byte)i);
-               this.getItemStacks()[i].save(this.level.registryAccess(), tag);
+               this.getItemStacks()[i].save(registries, tag);
                list.add(tag);
             }
          }
@@ -205,12 +201,8 @@ public abstract class TileEntityContainer extends BlockEntity implements Contain
    }
 
    @Override
-   protected void loadAdditional(CompoundTag compound) {
-      super.loadAdditional(compound);
-      if (this.level == null) {
-         return;
-      }
-
+   protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.loadAdditional(compound, registries);
       if (!compound.contains("LoadInventory", 1) || compound.getBoolean("LoadInventory")) {
          ListTag list = compound.getList("Items", 10);
          this.setItemStacks(new ItemStack[this.getSizeInventory()]);
@@ -220,9 +212,19 @@ public abstract class TileEntityContainer extends BlockEntity implements Contain
             CompoundTag tag = list.getCompound(i);
             byte slot = tag.getByte("Slot");
             if (slot >= 0 && slot < this.getItemStacks().length) {
-               this.getItemStacks()[slot] = ItemStack.parseOptional(this.level.registryAccess(), tag).orElse(ItemStack.EMPTY);
+               this.getItemStacks()[slot] = ItemStack.parseOptional(registries, tag);
             }
          }
+      }
+   }
+
+   @Override
+   public void clearContent() {
+      ItemStack[] stacks = this.getItemStacks();
+      for (int i = 0; i < stacks.length; i++) {
+         ItemStack prev = stacks[i];
+         stacks[i] = ItemStack.EMPTY;
+         this.notifyInventoryListeners(i, ItemStack.EMPTY, prev);
       }
    }
 

@@ -125,11 +125,11 @@ public class EntityDisplayHologramClient extends RemotePlayer implements IDataHo
 
             if (type == Vars.EQUIPPED_QUIVER_SLOT && EntityDisplayHologramClient.this.backItem.getItem() == ModItems.quiver
                || type == Vars.EQUIPPED_TACHYON_DEVICE_SLOT && EntityDisplayHologramClient.this.backItem.getItem() == ModItems.tachyonDevice) {
-               return (T)(byte)5;
+               return (T)(Object)(byte)5;
             }
 
             if (type == Vars.EQUIPPED_AMMO_BAG && EntityDisplayHologramClient.this.backItem.getItem() == ModItems.ammoBag) {
-               return (T)InventoryAmmoBag.pack(EntityDisplayHologramClient.this.backItem, 5);
+               return (T)(Object)InventoryAmmoBag.pack(EntityDisplayHologramClient.this.backItem, 5);
             }
          }
 

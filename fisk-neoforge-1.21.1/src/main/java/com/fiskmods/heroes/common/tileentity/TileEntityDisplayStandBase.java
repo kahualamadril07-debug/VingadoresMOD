@@ -179,8 +179,8 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer {
    }
 
    @Override
-   protected void saveAdditional(CompoundTag compound) {
-      super.saveAdditional(compound);
+   protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.saveAdditional(compound, registries);
       compound.putBoolean("Powered", this.isRedstonePowered);
       if (this.owner != null) {
          CompoundTag tag = new CompoundTag();
@@ -191,8 +191,8 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer {
    }
 
    @Override
-   protected void loadAdditional(CompoundTag compound) {
-      super.loadAdditional(compound);
+   protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
+      super.loadAdditional(compound, registries);
       this.isRedstonePowered = compound.getBoolean("Powered");
       if (compound.contains("Owner", 10)) {
          CompoundTag tag = compound.getCompound("Owner");

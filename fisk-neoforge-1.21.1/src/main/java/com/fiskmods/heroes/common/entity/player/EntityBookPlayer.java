@@ -4,6 +4,7 @@ package com.fiskmods.heroes.common.entity.player;
 
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.common.entity.IHeroTrackedEntity;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
@@ -17,7 +18,10 @@ public class EntityBookPlayer extends RemotePlayer implements IHeroTrackedEntity
    public HeroIteration wornSuit;
 
    public EntityBookPlayer() {
-      super((ClientLevel)Minecraft.getInstance().level, Minecraft.getInstance().getUser().getGameProfile());
+      super(
+         (ClientLevel)Minecraft.getInstance().level,
+         Minecraft.getInstance().player != null ? Minecraft.getInstance().player.getGameProfile() : new com.mojang.authlib.GameProfile(null, Minecraft.getInstance().getUser().getName())
+      );
       this.getAbilities().mayfly = true;
       this.yBodyRot = 0.0F;
       this.discard();

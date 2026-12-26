@@ -26,7 +26,7 @@ public class BlockDisplayHologram extends BaseEntityBlock {
    // fiel: update da tile 1.7 (func_145845_h) via ticker 1.21.1
    @Override
    @SuppressWarnings("unchecked")
-   public <T extends BlockEntity> net.minecraft.world.ticks.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+   public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
       return (lvl, pos, st, tile) -> ((TileEntityDisplayHologram)tile).tick();
    }
 
