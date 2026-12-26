@@ -81,15 +81,15 @@ public class RenderDensityAnomaly implements BlockEntityRenderer<TileEntityDensi
    static void renderItemIcon(ItemStack stack, PoseStack poseStack, MultiBufferSource bufferSource) {
       net.minecraft.client.resources.model.BakedModel model = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(stack);
       TextureAtlasSprite sprite = model.getParticleIcon();
-      VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_ITEMS));
+      VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/atlas/items.png")) // NOTA (1.21.1): LOCATION_ITEMS so existe no 1.21.2+);
       float u0 = sprite.getU0();
       float u1 = sprite.getU1();
       float v0 = sprite.getV0();
       float v1 = sprite.getV1();
-      consumer.addVertex(poseStack.last().pose(), 0.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v1).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
-      consumer.addVertex(poseStack.last().pose(), 1.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v1).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
-      consumer.addVertex(poseStack.last().pose(), 1.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v0).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
-      consumer.addVertex(poseStack.last().pose(), 0.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v0).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
+      consumer.addVertex(poseStack.last().pose(), 0.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v1).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+      consumer.addVertex(poseStack.last().pose(), 1.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v1).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+      consumer.addVertex(poseStack.last().pose(), 1.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v0).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
+      consumer.addVertex(poseStack.last().pose(), 0.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v0).setNormal(poseStack.last(), 0.0F, 0.0F, 1.0F);
    }
 
    // NOTA (1.21.1): metadata 1.7 vira a propriedade FACING do bloco quando
