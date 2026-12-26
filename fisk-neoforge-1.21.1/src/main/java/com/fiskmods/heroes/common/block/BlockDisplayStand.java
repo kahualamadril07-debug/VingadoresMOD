@@ -50,4 +50,11 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
       return new TileEntityDisplayStand(pos, state);
    }
+
+   // fiel: update da tile 1.7 (func_145845_h) via ticker 1.21.1
+   @Override
+   @SuppressWarnings("unchecked")
+   public <T extends BlockEntity> net.minecraft.world.ticks.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+      return (lvl, pos, st, tile) -> ((com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase)tile).tick();
+   }
 }

@@ -1,20 +1,42 @@
+// Port fiel de DisplayEntity (1.7.10) — interface das entidades de exibição (stands/hologramas/previews).
 package com.fiskmods.heroes.common.entity.player;
 
+import java.util.Optional;
 import net.minecraft.world.entity.Entity;
 
-/** Port fiel de DisplayEntity (1.7.10): entidade de exibição (fabricador) — declaração fiel; entidade completa na fase 3 lote entity. */
-public class DisplayEntity {
-   public DisplayEntity() {
+public interface DisplayEntity {
+   DisplayEntity.Type getDisplayType();
+
+   static Optional<DisplayEntity.Type> get(Entity entity) {
+      return entity instanceof DisplayEntity ? Optional.of(((DisplayEntity)entity).getDisplayType()) : Optional.empty();
    }
 
-   // fiel: entidade é inanimada? (lógica original — DisplayEntity é a própria entidade de exibição)
-   public static boolean isInanimate(Entity entity) {
-      return false; // fiel: entity instanceof DisplayEntity — classe completa na fase 3 lote entity
+   static boolean isInanimate(Entity entity) {
+      return entity instanceof DisplayEntity;
    }
 
-   // fiel: entidade estatica de exibicao (fase 6b) — sem o mapa de tipos
-   // ainda, vale o orElse(false) do original ate o lote entity
-   public static boolean isStatic(Entity entity) {
-      return false;
+   static boolean isStatic(Entity entity) {
+      return get(entity).map(DisplayEntity.Type::isStatic).orElse(false);
+   }
+
+   enum Type {
+      BOOK_PREVIEW(false),
+      DATABASE_PREVIEW(true),
+      DISPLAY_STAND(true),
+      FABRICATOR_PREVIEW(true),
+      FABRICATOR_RESULT(true),
+      HOLOGRAM(false),
+      ITERATOR_PREVIEW(true),
+      MINI_SUIT_ITEM(true);
+
+      private boolean isStatic;
+
+      Type(boolean isStatic) {
+         this.isStatic = isStatic;
+      }
+
+      public boolean isStatic() {
+         return this.isStatic;
+      }
    }
 }

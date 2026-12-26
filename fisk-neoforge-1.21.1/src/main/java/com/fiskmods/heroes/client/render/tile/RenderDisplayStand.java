@@ -96,9 +96,14 @@ public class RenderDisplayStand implements BlockEntityRenderer<TileEntityDisplay
             model.render(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture)), packedLight, packedOverlay, -1);
             RenderSystem.enableCull();
             poseStack.popPose();
-            // fiel: secao do fakePlayer vestido — NOTA: dispatch adiado (lote entity)
+            // fiel: secao do fakePlayer vestido (RenderManager.func_147940_a original)
+            // NOTA: a pose do manequim com o fakePlayer (model.render(entity) 1.7) fica p/ lote de render
             if (tile.fakePlayer != null && FiskServerUtils.nonNull(tile.getItemStacks()) != null) {
-               // RenderManager.func_147940_a(fakePlayer, ...) entra com os fake players
+               poseStack.pushPose();
+               poseStack.mulPose(new Quaternionf().rotateX((float)Math.toRadians(180.0F)));
+               poseStack.translate(0.0F, -1.5F, 0.0F);
+               Minecraft.getInstance().getEntityRenderDispatcher().render(tile.fakePlayer, 0.0, 0.0, 0.0, partialTicks, poseStack, bufferSource, packedLight);
+               poseStack.popPose();
             }
          } catch (Exception e) {
             e.printStackTrace();

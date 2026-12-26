@@ -6,7 +6,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 /** Port fiel de ItemTachyonDevice (1.7.10): dispositivo de táquions — getCharge/setCharge originais (NBT -> CustomData 1.21.1). */
-public class ItemTachyonDevice extends net.minecraft.world.item.Item {
+public class ItemTachyonDevice extends net.minecraft.world.item.Item implements IEquipmentItem {
+   // fiel: canEquip original (sempre true)
+   @Override
+   public boolean canEquip(net.minecraft.world.item.ItemStack stack, com.fiskmods.heroes.common.tileentity.TileEntityDisplayStandBase tile) {
+      return true;
+   }
    public ItemTachyonDevice() {
       super(new net.minecraft.world.item.Item.Properties().stacksTo(1));
    }
