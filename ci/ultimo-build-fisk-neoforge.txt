@@ -19,66 +19,79 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.58s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.59s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.97s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.93s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.79s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.58s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.71s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.35s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.54s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.67s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.15s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.77s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.81s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.18s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.18s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.93s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 5.79s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.78s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.93s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 11.33s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.65s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.44s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
  [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.74s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.05s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 3.23s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.76s
-Total runtime: 43.38s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.63s
+Total runtime: 43.19s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/HolderAccess.java:58: error: cannot find symbol
-      ModelHolder model, boolean mirrored, PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color, float scale
-                                           ^
-  symbol:   class PoseStack
-  location: class HolderAccess
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/js/hero/HolderAccess.java:58: error: cannot find symbol
-      ModelHolder model, boolean mirrored, PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color, float scale
-                                                           ^
-  symbol:   class VertexConsumer
-  location: class HolderAccess
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/FloatData.java:34: error: method apply in class JSVarInterpreter cannot be applied to given types;
+      Object obj = this.interpreter.apply(entity, context);
+                                   ^
+  required: Entity
+  found:    Entity,Object
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/BoolData.java:31: error: method apply in class JSVarInterpreter cannot be applied to given types;
+      return this.interpreter == null ? defValue : FiskServerUtils.getAsBoolean(this.interpreter.apply(entity, context), defValue);
+                                                                                                ^
+  required: Entity
+  found:    Entity,Object
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/data/DataRegistry.java:56: error: cannot find symbol
+      JSVarInterpreter.flush();
+                      ^
+  symbol:   method flush()
+  location: class JSVarInterpreter
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/pack/json/hero/TexturePathModifier.java:40: error: constructor StitchedTexture in class StitchedTexture cannot be applied to given types;
+         manager.register(out, new StitchedTexture(in, tx, this.transforms, args));
+                               ^
+  required: ResourceLocation,List<Pair<TextureOperation,Object>>,Object[]
+  found:    ResourceLocation,ResourceVarTx,ImmutableList<Pair<TextureOperation,Object>>,Object[]
+  reason: actual and formal argument lists differ in length
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+4 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798269957925.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798271171595.json
 
 FAILURE: Build failed with an exception.
 
@@ -90,5 +103,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 33s
+BUILD FAILED in 1m 27s
 2 actionable tasks: 2 executed
