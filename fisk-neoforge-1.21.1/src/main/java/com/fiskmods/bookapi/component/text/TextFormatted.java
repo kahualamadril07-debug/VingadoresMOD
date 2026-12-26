@@ -30,7 +30,7 @@ public class TextFormatted extends TextString {
       return switch (s) {
          case "bold" -> style ? ChatFormatting.BOLD : null;
          case "italic" -> style ? ChatFormatting.ITALIC : null;
-         case "underlined" -> style ? ChatFormatting.UNDERLINED : null;
+         case "underlined" -> style ? ChatFormatting.UNDERLINE : null;
          case "strikethrough" -> style ? ChatFormatting.STRIKETHROUGH : null;
          case "obfuscated" -> style ? ChatFormatting.OBFUSCATED : null;
          case "black" -> style ? null : ChatFormatting.BLACK;
