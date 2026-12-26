@@ -376,6 +376,7 @@ public class SHRenderHooks {
    public static void addPlayerLayers(EntityRenderersEvent.AddLayers e) {
       LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer =
          (LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>) (Object) e.getRenderer(EntityType.PLAYER);
+      renderer.addLayer(new com.fiskmods.heroes.client.render.layer.HeroArrowsLayer(renderer));
       renderer.addLayer(new com.fiskmods.heroes.client.render.layer.HeroPlayerLayer(renderer));
    }
 

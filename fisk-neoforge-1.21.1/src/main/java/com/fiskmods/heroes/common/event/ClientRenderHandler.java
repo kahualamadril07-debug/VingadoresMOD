@@ -9,16 +9,20 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterHelper;
 import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.util.FiskMath;
+import com.fiskmods.heroes.util.SHClientUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
@@ -43,8 +47,9 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * - fakePlayer de render (EntityRenderItemPlayer/EntityBookPlayer) e animações
  *   do Gameboii — lote gui/entity de cliente;
  * - PlayerPerspective (tick/renderTick) — lote perspective;
- * - hat layer de herói, poses dual-item e capa de disfarce (Specials.Pre/Post)
- *   — lote render hero (HeroRenderer/EquipmentRenderer);
+ * - troca do headwear (fixHatLayer), pose dual do Pre, supressão de capa e
+ *   capa de disfarce (Specials.Pre) — sem equivalente direto 1.21.1, ver NOTAs
+ *   nos handlers; flechas cravadas do Specials.Pre em HeroArrowsLayer (Fase 6w);
  * - fog de visão noturna (ASMHooksClient.nightVision) — lote asm/render;
  * - bloco do atributo speedster no FOV (SHAttributes ainda sem o atributo) e
  *   movimento interpolado (SHClientUtils.getCurrMotion) — lotes atributo/utils;
@@ -171,7 +176,7 @@ public enum ClientRenderHandler {
       }
    }
 
-   // fiel: parte do onRenderPlayerPre aplicável sem o lote render hero
+   // fiel: onRenderPlayerPre original (invisibilidade ponderada + esconder partes do modelo padrao)
    @SubscribeEvent
    public void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
       AbstractClientPlayer player = (AbstractClientPlayer) event.getEntity();
@@ -181,19 +186,47 @@ public enum ClientRenderHandler {
          return;
       }
 
-      boolean shadowform = Vars.SHADOWFORM_TIMER.interpolate(player) >= 1.0F;
-      // NOTA (lote render hero): o original ponderava SHClientUtils.getInvisibility;
-      // aqui o mesmo predicado booleanos de INVISIBLE/SHADOWFORM.
-      if ((Vars.INVISIBLE.get(player) || shadowform) && player != me && !SHHelper.canPlayerSeeMartianInvis(me)) {
-         event.setCanceled(true);
-         return;
-      }
+      HeroIteration iter = HeroTracker.iter(player);
+      if ((!Vars.INVISIBLE.get(player) || !(SHClientUtils.getInvisibility(player, me, iter) <= 0.0F))
+         && (!(Vars.SHADOWFORM_TIMER.interpolate(player) >= 1.0F) || SHHelper.canPlayerSeeMartianInvis(me))
+         && !StatusEffect.has(player, StatEffect.STEALTH)) {
+         if (iter != null) {
+            HeroRenderer renderer = HeroRenderer.get(iter, player);
+            if (renderer != null && !renderer.shouldRenderDefaultModel(player, iter, true)) {
+               // NOTA (1.21.1): os 3 modelos 1.7.10 (field_77108_b/77111_i/77109_a) viram o modelo unico;
+               // esconder as partes = pivot y 256 (rotationPointY no original), resetado no Post
+               PlayerModel<AbstractClientPlayer> model = event.getRenderer().getModel();
+               model.head.y = 256.0F;
+               model.hat.y = 256.0F;
+               model.body.y = 256.0F;
+               model.rightArm.y = 256.0F;
+               model.leftArm.y = 256.0F;
+               model.rightLeg.y = 256.0F;
+               model.leftLeg.y = 256.0F;
+            }
+         }
 
-      if (StatusEffect.has(player, StatEffect.STEALTH)) {
+         // NOTA (1.21.1): troca do headwear por ModelRendererHatLayer (fixHatLayer) sem equivalente
+         // direto — o capacete do heroi e desenhado pelo EquipmentRenderer sobre a hatLayer do traje;
+         // NOTA (1.21.1): pose dual-item (aimRight/aimBow do ModelBiped) sem equivalente — o setupAnim
+         // sobrescreve as rotacoes; a pose dual vive na camada (SHRenderHooks.renderItemIn3rdPerson)
+      } else {
          event.setCanceled(true);
       }
-      // NOTA (lote render hero): hat layer do herói, pose dual-item (IDualItem) e
-      // invisibilidade parcial entram com HeroRenderer/ModelRendererHatLayer.
+   }
+
+   // fiel: onRenderPlayerPost original (LOWEST) — reseta os pivots escondidos no Pre
+   @SubscribeEvent(priority = EventPriority.LOWEST)
+   public void onRenderPlayerPost(RenderPlayerEvent.Post event) {
+      // NOTA (1.21.1): modelo unico (ver NOTA no Pre); aimRight/troca de headwear nao tem o que resetar
+      PlayerModel<AbstractClientPlayer> model = event.getRenderer().getModel();
+      model.head.y = 0.0F;
+      model.hat.y = 0.0F;
+      model.body.y = 0.0F;
+      model.rightArm.y = 0.0F;
+      model.leftArm.y = 0.0F;
+      model.rightLeg.y = 0.0F;
+      model.leftLeg.y = 0.0F;
    }
 
    // fiel: onRenderBlockOverlay — suprime overlay de bloco/fogo para poderes equivalentes

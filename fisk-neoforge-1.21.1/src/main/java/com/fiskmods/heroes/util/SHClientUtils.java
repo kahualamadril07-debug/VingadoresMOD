@@ -58,4 +58,16 @@ public class SHClientUtils {
    public static void updatePrevMotion(net.minecraft.world.entity.player.Player player) {
       PREV_MOTION.put(player, getCurrMotion(player));
    }
+
+   // fiel: ponderacao de invisibilidade do jogador (render) — retorna 0..1 (1 = visivel)
+   // NOTA (lote render hero): HeroRendererMartianManhunter[Json] nao portados — o ramo de
+   // invisibilidade proporcional ao movimento do Martian Manhunter fica adiado
+   public static float getInvisibility(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.player.Player clientPlayer, com.fiskmods.heroes.common.hero.HeroIteration iter) {
+      float f = com.fiskmods.heroes.common.data.var.Vars.INVISIBILITY_TIMER.interpolate(entity);
+      if (!com.fiskmods.heroes.util.SHHelper.canPlayerSeeMartianInvis(clientPlayer)) {
+         return f > 0.0F ? 0.0F : 1.0F;
+      }
+
+      return com.fiskmods.heroes.util.FiskMath.lerp(1.0F, 0.4F, f);
+   }
 }
