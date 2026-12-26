@@ -1354,3 +1354,47 @@ integracao MC, asm adaptado).
   `CommonSuitHandler`/`SuitMovementHandler`; `MessagePlayerJoin`/
   `MessageKnockback` (rede F7); capa de disfarce; renderers Martian
   Manhunter.
+
+### Fase 6x — CommonSuitHandler + SuitMovementHandler (CI `52013209336` SUCCESS, `773fc10b`)
+
+- **Completado fiel**: `CommonSuitHandler` integral (tick END do traje —
+  escudo cooldown/regen, webs de tiro, sprinting, escala+colisão,
+  QR_TIMER→`setInQuantumRealm`, máscara/bow/hat/aim/web-aim timers,
+  `SpeedsterHelper`/`CooldownContainer`, troca de herói
+  `onRemoved`/`DataVar.onRemoveSuit`; tick START — `applyModifiers` +
+  `PREV_ON_GROUND`/`MessageOnGround`); eventos `onLivingAttackFirst`
+  (HIGHEST, intangibilidade/melee override via `attackEntityMelee`),
+  `onLivingAttack` (canTakeDamage), `onLivingHurt` (HIGHEST,
+  calculateItemDamage/knockback de armadura/gancho aéreo ×1.5,
+  damageDealt/Taken/Reduction, TIME_SINCE_DAMAGED),
+  `onLivingJump` (leaping via `travel()`, jumpHeight, animação
+  SWING_LEAP/DIVE local), `onLivingFall` (FLIGHT cancela,
+  FALL_RESISTANCE, escala, SUPERHERO_LANDING deadpool). Novo
+  `SuitMovementHandler` + wiring no `CommonProxy` (`tickSuitEntity`
+  real, `getMovementHandler` por lado, registro após
+  `CommonEntityHandler` como no original). **`SHHelper` +4 métodos**:
+  `getDefaultScale` (shape-shift), `setInQuantumRealm`
+  (`teleportTo(ServerLevel)`; sem nível QR o teleporte aguarda o
+  datapack), `calculateItemDamage` ×2, `attackEntityMelee` (perfil +
+  fontes SH com inherit/setMelee).
+- **Mapeamentos 1.21.1 apurados**: attack/hurt colapsados em
+  `LivingIncomingDamageEvent` (guarda `isCanceled()` no hurt replica a
+  sequência 1.7); `LivingFallEvent`/`LivingJumpEvent` existem;
+  `getDamageBonus` **removido** → soma manual fiel 1.7 (sharpness
+  1.25/nvl, smite/bane 2.5/nvl vs tags UNDEAD/ARTHROPOD);
+  `getKnockbackModifier` removido → nível KNOCKBACK;
+  `AABB.copy()` inexistente (imutável); entidades globais via
+  `ServerLevel.getEntities().getAll()`; `getRandom()` = RandomSource;
+  `MobEffects.WEAKNESS` (não DAMAGE_WEAKNESS); `onClimbable()`.
+- **NOTAs**: `MessagePlayAnimation` (rede F7 — add local fiel);
+  `isFiskTagActive` via `isGameInProgress` (stub false preserva ramo);
+  grapple `hookedEntity`/`getShooter`/`isDetached` ≈
+  `getAttachment`/`getOwner`/`isDisconnected` dos stubs (lote grapples
+  confirma); retorno do QR por dimensão inteira adiado (fase 7);
+  strip `fiskheroes.` dos nomes de dano adiado (datapack fase 7);
+  `ClientSuitHandler` (lado cliente do `tickSuitEntity`) no lote de
+  render hero.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
+  display; grapples integrais; capa de disfarce; renderers Martian
+  Manhunter; `ClientSuitHandler`.
