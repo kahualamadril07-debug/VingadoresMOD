@@ -134,6 +134,19 @@ public class FiskHeroes {
       modEventBus.addListener(this::preInit);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
 
+      // fiel: getSubItems() por cor/cartucho do original — variantes criativas do gameboii (1.21.1: evento de tabs)
+      modEventBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
+         if (e.getTabKey().equals(TAB_ITEMS.getKey())) {
+            for (com.fiskmods.heroes.common.gameboii.GameboiiColor color : com.fiskmods.heroes.common.gameboii.GameboiiColor.values()) {
+               net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(ModItems.gameboii);
+               com.fiskmods.heroes.common.gameboii.GameboiiColor.set(stack, color);
+               e.getEntries().accept(stack);
+            }
+
+            com.fiskmods.gameboii.Cartridge.values().forEach(cartridge -> e.getEntries().accept(com.fiskmods.heroes.common.item.ItemGameboiiCartridge.create(cartridge)));
+         }
+      });
+
       // fiel: SHKeyBinds.register() no ClientProxy.preInit original — no 1.21.1 o registro
       // de teclas acontece via RegisterKeyMappingsEvent (mod bus, somente cliente)
       if (FMLEnvironment.dist == Dist.CLIENT) {

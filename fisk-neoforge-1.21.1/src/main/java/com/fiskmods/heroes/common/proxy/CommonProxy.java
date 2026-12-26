@@ -15,7 +15,7 @@ public abstract class CommonProxy {
 
    // Fiel: preInit() original (ordem e chamadas originais; hooks de fase marcados).
    public void preInit() {
-      // fiel: Cartridge.register(BatfishCartridge.INSTANCE) — gameboii na fase 5
+      com.fiskmods.gameboii.Cartridge.register(com.fiskmods.gameboii.games.batfish.BatfishCartridge.INSTANCE); // fiel: registro do cartucho (lote gameboii F5f)
       com.fiskmods.heroes.common.config.Rule.init();
       com.fiskmods.heroes.common.data.var.DataVar.init();
       // fiel: SHReflection.common() — reflection interna 1.7.10, sem equivalente (hooks nos métodos)

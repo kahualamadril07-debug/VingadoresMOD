@@ -149,8 +149,12 @@ public enum ClientRenderHandler {
          }
       }
 
-      // NOTA (lote gui/entity): upkeep dos fakePlayers (EntityRenderItemPlayer/
-      // EntityBookPlayer) e GameboiiButtons com SHClientConfig.gameboiiAnimations.
+      // fiel: GameboiiButtons.update() com gameboiiAnimations e GuiGameboii aberta (lote gameboii F5f)
+      if (SHClientConfig.gameboiiAnimations && mc.screen instanceof GuiGameboii) {
+         GameboiiButtons.update();
+      }
+
+      // NOTA (lote gui/entity): upkeep dos fakePlayers (EntityRenderItemPlayer/EntityBookPlayer).
    }
 
    // fiel: onClientTick START — voo por mouse e efeitos de arma por tick
