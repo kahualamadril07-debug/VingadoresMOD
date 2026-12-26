@@ -167,12 +167,8 @@ public class FiskHeroes {
          modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerEntityRenderers(e));
          // fiel: bindTileEntitySpecialRenderer no ClientProxy.init original (lote tile)
          modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerBlockEntityRenderers(e));
-         // fiel: onRenderPlayerSpecialsPost (item 3rd person + equipment) — no 1.21.1 vira camada apos a armadura (Fase 6q)
-         modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers e) -> {
-            net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer, net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>> renderer =
-               (net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer, net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>>) (Object) e.getRenderer(net.minecraft.world.entity.EntityType.PLAYER);
-            renderer.addLayer(new com.fiskmods.heroes.client.render.layer.HeroPlayerLayer(renderer));
-         });
+         // fiel: onRenderPlayerSpecialsPost (item 3rd person + equipment) — no 1.21.1 vira camada apos a armadura (Fase 6q; registro via metodo estatico p/ nao carregar RenderLayer no servidor)
+         modEventBus.addListener(com.fiskmods.heroes.client.SHRenderHooks::addPlayerLayers);
          // fiel: registerItemRenderers() no ClientProxy.init original — lote F4p (builtin renderers)
          modEventBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerItemRenderers(e));
          // fiel: registerEventHandler(guiOverlay) no ClientProxy original (HUD)

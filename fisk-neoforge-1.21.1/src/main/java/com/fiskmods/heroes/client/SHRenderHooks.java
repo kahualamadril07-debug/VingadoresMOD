@@ -33,7 +33,12 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Quaternionf;
 
 /**
@@ -365,6 +370,13 @@ public class SHRenderHooks {
          mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, packedLight(player), OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, 0);
          pose.popPose();
       }
+   }
+
+   // fiel (Fase 6q): registro da camada de specials do jogador (AddLayers) — metodo estatico p/ o ctor comum nao referenciar RenderLayer no servidor
+   public static void addPlayerLayers(EntityRenderersEvent.AddLayers e) {
+      LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer =
+         (LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>) (Object) e.getRenderer(EntityType.PLAYER);
+      renderer.addLayer(new com.fiskmods.heroes.client.render.layer.HeroPlayerLayer(renderer));
    }
 
    private static int packedLight(LivingEntity entity) {
