@@ -542,7 +542,7 @@ smoke 2×, entrega do jar).
   identificação SRG de item em Excessive/Gross/GrapplingHook (lote item),
   RenderGrapplingPair (lote entity)
 
-### F4o (lote tile) — 2026-12-21 — CI pendente neste commit
+### F4o (lote tile) — 2026-12-21 — CI 51878230814 `6dd4e569` SUCCESS (fix1 BlockEntityRenderer-interface/getType/CubeDeformation, fix2 atlas RL + setNormal(Pose), fix3/4 parens)
 - client/render/tile/: os 11 renderizadores fiéis (BulletPress, CreetleJar,
   DensityAnomaly, DisplayHologram, DisplayStand, Pizza, PizzaBox, PizzaOven,
   SuitDatabase, SuitFabricator, Treadmill) como BlockEntityRenderer
