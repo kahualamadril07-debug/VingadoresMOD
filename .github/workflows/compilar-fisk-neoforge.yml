@@ -23,12 +23,16 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Versoes pinadas (ModDevGradle + NeoForge do build.gradle)
+      - name: Versao do ModDevGradle (ultima 2.0.x); NeoForge pinado no repo
         working-directory: fisk-neoforge-1.21.1
         run: |
           set -e
-          # NOTA (F6t fix2): o bump dinamico para a versao mais nova quebrou a API
-          # entre runs (getCustomRenderer); versoes agora sao as pinadas no repo.
+          META=$(curl -s https://plugins.gradle.org/m2/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/maven-metadata.xml)
+          VER=$(echo "$META" | grep -o '<version>2\.0\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "ModDevGradle: $VER"
+          sed -i "s/id 'net.neoforged.moddev' version '[^']*'/id 'net.neoforged.moddev' version '$VER'/" build.gradle
+          # NeoForge NAO sofre bump: a versao mais nova ja removeu APIs entre runs
+          # (getCustomRenderer, F6t); fica o pin 21.1.1 do build.gradle.
           grep -E "moddev|version = '21" build.gradle
           sed -n '1,25p' build.gradle
 
