@@ -19,14 +19,17 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 
 public class HeroPlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
+   private final LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer;
+
    public HeroPlayerLayer(LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer) {
       super(renderer);
+      this.renderer = renderer;
    }
 
    @Override
    public void render(PoseStack pose, MultiBufferSource buffers, int packedLight, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
       HeroIteration iter = HeroTracker.iter(player);
-      PlayerModel<AbstractClientPlayer> model = this.getModel();
+      PlayerModel<AbstractClientPlayer> model = this.renderer.getModel();
       ModelBipedMultiLayer biped = ModelBipedMultiLayer.wrap(model.head, model.hat, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg);
       SHRenderHooks.renderItemIn3rdPerson(player, biped, partialTicks, pose, buffers);
       EquipmentRenderer.render(player, iter, biped, partialTicks, pose, buffers);

@@ -170,7 +170,7 @@ public class FiskHeroes {
          // fiel: onRenderPlayerSpecialsPost (item 3rd person + equipment) — no 1.21.1 vira camada apos a armadura (Fase 6q)
          modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers e) -> {
             net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer, net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>> renderer =
-               (net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer, net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>>) e.getRenderers().get(net.minecraft.world.entity.EntityType.PLAYER);
+               (net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer, net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>>) e.getRenderer(net.minecraft.world.entity.EntityType.PLAYER);
             renderer.addLayer(new com.fiskmods.heroes.client.render.layer.HeroPlayerLayer(renderer));
          });
          // fiel: registerItemRenderers() no ClientProxy.init original — lote F4p (builtin renderers)
