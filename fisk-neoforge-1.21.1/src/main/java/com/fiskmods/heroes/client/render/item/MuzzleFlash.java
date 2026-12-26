@@ -94,7 +94,15 @@ public final class MuzzleFlash {
     * (4 por camada), com rotateX(180) e scale aplicados ao desenho.
     * UVs do atlas viram 0..1 nas texturas standalone.
     */
-   private static void renderFire(PoseStack pose, MultiBufferSource buffers, ResourceLocation tex0, ResourceLocation tex1, float scale, float scaleY) {
+   /**
+    * Fiel: SHRenderHooks.renderFire(float scale, float scaleY) — atlas de
+    * blocos com os icones do fogo vanilla (Blocks.field_150480_ab).
+    */
+   public static void renderFire(PoseStack pose, MultiBufferSource buffers, float scale, float scaleY) {
+      renderFire(pose, buffers, FIRE_0, FIRE_1, scale, scaleY);
+   }
+
+   public static void renderFire(PoseStack pose, MultiBufferSource buffers, ResourceLocation tex0, ResourceLocation tex1, float scale, float scaleY) {
       VertexConsumer c0 = buffers.getBuffer(RenderType.entityTranslucent(tex0));
       VertexConsumer c1 = buffers.getBuffer(RenderType.entityTranslucent(tex1));
       pose.pushPose();

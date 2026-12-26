@@ -9,6 +9,7 @@ import com.fiskmods.heroes.client.render.entity.effect.RenderSpeedBlur;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpellDuplicate;
 import com.fiskmods.heroes.client.render.arrow.ArrowRendererManager;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
+import com.fiskmods.heroes.client.render.entity.projectile.RenderCactusSpike;
 import com.fiskmods.heroes.client.render.entity.projectile.RenderFireBlast;
 import com.fiskmods.heroes.client.render.entity.projectile.RenderGrapplingHook;
 import com.fiskmods.heroes.client.render.entity.projectile.RenderTrickArrow;
