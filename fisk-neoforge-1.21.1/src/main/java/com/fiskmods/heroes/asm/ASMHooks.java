@@ -71,11 +71,11 @@ public class ASMHooks {
 
    public static List<Entity> getAllowedPressureEntitiesWithinAABB(Level world, Class<?> clazz, AABB aabb) {
       List<Entity> list = new ArrayList<>();
-      world.getEntities(null, aabb, t -> clazz.isAssignableFrom(t.getClass()) || t instanceof EntityTrickArrow).forEach(list::add);
+      world.getEntities((Entity) null, aabb, t -> clazz.isAssignableFrom(t.getClass()) || t instanceof EntityTrickArrow).forEach(list::add);
       return list;
    }
 
-   public static boolean doesEntityNotTriggerPressurePlate(boolean result, Entity entity, PressurePlateBlock.Sensitivity sensitivity) {
+   public static boolean doesEntityNotTriggerPressurePlate(boolean result, Entity entity) {
       return result
          || DataVar.isTracking(entity)
             && (Vars.INTANGIBLE.get(entity) || Vars.SHADOWFORM.get(entity) || Vars.SCALE.get(entity) < 0.125F && entity.getBbHeight() < 0.5F);
@@ -83,10 +83,10 @@ public class ASMHooks {
 
    public static void unpressPressurePlate(PressurePlateBlock block, Level world, BlockPos pos) {
       BlockState state = world.getBlockState(pos);
-      block.neighborChanged(state, world, pos, block, pos, false);
+      world.neighborChanged(pos, block, pos);
       AABB aabb = state.getShape(world, pos).bounds().move(pos);
 
-      for (Entity entity : world.getEntities(null, aabb, t -> true)) {
+      for (Entity entity : world.getEntities((Entity) null, aabb, t -> true)) {
          if (Vars.SCALE.get(entity) <= 0.125F) {
             entity.push(0.0, 0.3, 0.0);
             entity.setOnGround(true);
@@ -301,7 +301,7 @@ public class ASMHooks {
    public static void addTangibleCollisionBoxesToList(Level world, BlockPos pos, AABB aabb, List<AABB> list, Entity entity) {
       if (Vars.SCALE.get(entity) <= 0.125F) {
          BlockState state = world.getBlockState(pos);
-         state.neighborChanged(world, pos, state.getBlock(), pos, false);
+         world.neighborChanged(pos, state.getBlock(), pos);
          VoxelShape shape = state.getCollisionShape(world, pos);
          if (!shape.isEmpty()) {
             AABB aabb1 = shape.bounds().move(pos);
@@ -635,9 +635,9 @@ public class ASMHooks {
       );
    }
 
-   // NOTA (1.21.1): Blocks.field_150480_ab assumido SAPLING
+   // NOTA (1.21.1): Blocks.field_150480_ab assumido sapling (OAK_SAPLING representativo)
    public static int skipSetBlock(int maxHeight, Level world, BlockPos pos, Block block, int metadata, int flags) {
-      return block == Blocks.SAPLING && world.dimension().hashCode() == ModDimensions.MOON_ID ? -1 : 256;
+      return block == Blocks.OAK_SAPLING && world.dimension().hashCode() == ModDimensions.MOON_ID ? -1 : 256;
    }
 
    // NOTA (1.21.1): Blocks.field_150478_aa assumido TORCH
