@@ -8,6 +8,7 @@ package com.fiskmods.heroes.client.render.layer;
 import com.fiskmods.heroes.client.SHRenderHooks;
 import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import com.fiskmods.heroes.client.render.equipment.EquipmentRenderer;
+import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -28,6 +29,11 @@ public class HeroPlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
 
    @Override
    public void render(PoseStack pose, MultiBufferSource buffers, int packedLight, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+      // fiel: cancel do Specials.Pre original quando disfarçado (shape-shifting suprime os specials)
+      if (Vars.DISGUISE.get(player) != null) {
+         return;
+      }
+
       HeroIteration iter = HeroTracker.iter(player);
       PlayerModel<AbstractClientPlayer> model = this.renderer.getModel();
       ModelBipedMultiLayer biped = ModelBipedMultiLayer.wrap(model.head, model.hat, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg);

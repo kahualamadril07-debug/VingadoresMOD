@@ -138,8 +138,9 @@ public class SHHelper {
    }
 
    // fiel: jogador local enxerga invisibilidade marciana? (cliente — fase 4)
+   // fiel: pode ver a invisibilidade marciana (original: Vars.PENETRATE_MARTIAN_INVIS)
    public static boolean canPlayerSeeMartianInvis(net.minecraft.world.entity.player.Player player) {
-      return false;
+      return Vars.PENETRATE_MARTIAN_INVIS.get(player);
    }
 
    // fiel: colisão de voo (dano de impacto com parede — lógica original completa na fase 3 lote flight)

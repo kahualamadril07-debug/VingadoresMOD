@@ -35,6 +35,11 @@ public class HeroArrowsLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
          return;
       }
 
+      // fiel: cancel do Specials.Pre original quando disfarçado (shape-shifting suprime os specials)
+      if (Vars.DISGUISE.get(player) != null) {
+         return;
+      }
+
       if ((Vars.INVISIBLE.get(player) || Vars.SHADOWFORM_TIMER.get(player) >= 1.0F) && !SHHelper.canPlayerSeeMartianInvis(me)) {
          return;
       }

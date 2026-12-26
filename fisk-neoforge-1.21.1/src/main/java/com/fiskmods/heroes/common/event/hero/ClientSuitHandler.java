@@ -87,8 +87,9 @@ public enum ClientSuitHandler {
 
    // NOTA (1.21.1): onRenderLivingSpecialsPre/Post originais (escala GL dos specials via
    // push/scale/pop + nametag/cancel do disguise) nao tem evento equivalente no 1.21.1 —
-   // o port trata specials via RenderLayer (HeroPlayerLayer F6q); escala global dos specials
-   // e o disguise ficam p/ layer dedicada (ver NOTAs da F6w no ClientRenderHandler)
+   // o port trata specials via RenderLayer (HeroPlayerLayer F6q) e a supressao do disguise
+   // vive nelas (Fase 7a); a escala GL global dos specials e a nametag custom do disguise
+   // (SHReflection.renderNametag) exigem mixin em renderNameTag — lote ASM com RenderPlayerHand
 
    @SubscribeEvent
    public void onRenderEquipment(RenderEquipmentEvent event) {
