@@ -63,7 +63,7 @@ public class HeroRenderer {
    public static final Map<String, HeroRenderer> REGISTRY = new HashMap<>();
    public static final HeroRenderer DEFAULT = new HeroRenderer("fiskheroes");
    // NOTA (1.21.1): nao-final — no 1.7 o ctor criava o modelo na hora; aqui
-   // o bake (EntityModelLayers) so pode rodar no cliente (ver bakeModel)
+   // o bake so pode rodar no cliente (ver bakeModel)
    public ModelBipedMultiLayer model;
    public final String domain;
    protected ResourceLocation[][] defaultTex = new ResourceLocation[4][2];
@@ -97,19 +97,13 @@ public class HeroRenderer {
       this(domain, null);
    }
 
-   // NOTA (1.21.1): bake tardio do modelo via EntityModelLayers (o ctor do
-   // 1.7 executava `new ModelBipedMultiLayer()` inline) — chamado pelo
-   // HeroRendererLoader apenas no cliente; idempotente
+   // NOTA (1.21.1): bake tardio do modelo (o ctor do 1.7 executava
+   // `new ModelBipedMultiLayer()` inline) — chamado pelo HeroRendererLoader
+   // apenas no cliente; idempotente. Padrao do port p/ os demais modelos:
+   // createBodyLayer().bakeRoot() direto (sem EntityModelLayers).
    public void bakeModel() {
       if (this.model == null) {
-         ModelPart root;
-         try {
-            root = Minecraft.getInstance().getEntityModels().bakeLayer(ModelBipedMultiLayer.MODEL_LAYER);
-         } catch (Exception e) {
-            // camada nao registrada (ex.: loader fora do fluxo client) — bake direto
-            root = ModelBipedMultiLayer.createBodyLayer().bakeRoot();
-         }
-
+         ModelPart root = ModelBipedMultiLayer.createBodyLayer().bakeRoot();
          this.model = new ModelBipedMultiLayer(root);
          this.model.renderer = this;
       }

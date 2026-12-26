@@ -192,19 +192,10 @@ public class ClientProxy extends CommonProxy {
    // lote tile: os 11 renderers registrados pelos tipos do RegistryBuilder
    // fiel: registerItemRenderers() do original (ClientProxy 1.7.10) — lote F4p:
    // no 1.21.1 o registro e via RegisterClientExtensionsEvent no mod bus
-   // fiel (lote hero-render): camada do modelo bipede de heroi p/ bake
-   // tardio (EntityModelLayers) — o ctor do 1.7 criava o modelo inline
-   public void registerLayerDefinitions(net.neoforged.neoforge.client.event.RegisterLayerDefinitionsEvent event) {
-      event.registerLayerDefinition(
-         com.fiskmods.heroes.client.model.ModelBipedMultiLayer.MODEL_LAYER,
-         com.fiskmods.heroes.client.model.ModelBipedMultiLayer::createBodyLayer
-      );
-   }
-
    // fiel: SHResourceHandler.onResourceManagerReload do 1.7 (HeroRendererLoader
    // .load/loadTextures) — no 1.21.1 via RegisterClientReloadListenersEvent
    public void registerClientReloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
-      event.addListener(new net.minecraft.server.packs.resources.SimpleReloadableResourceListener<Void>() {
+      event.addListener(new net.minecraft.server.packs.resources.SimplePreparableReloadListener<Void>() {
          @Override
          protected Void prepare(net.minecraft.server.packs.resources.ResourceManager manager, net.minecraft.util.profiling.ProfilerFiller filler) {
             // fiel: onResourceManagerReload chamava load() na fase de leitura

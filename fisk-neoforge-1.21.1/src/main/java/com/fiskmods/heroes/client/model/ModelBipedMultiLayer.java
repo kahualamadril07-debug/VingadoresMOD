@@ -91,11 +91,6 @@ public class ModelBipedMultiLayer {
       };
    }
 
-   // NOTA (1.21.1): camada registrada via RegisterLayerDefinitionsEvent
-   // (ClientProxy) — bake tardio do HeroRenderer.bakeModel
-   public static final net.minecraft.client.model.geom.EntityModelLayer MODEL_LAYER =
-      new net.minecraft.client.model.geom.EntityModelLayer(ResourceLocation.fromNamespaceAndPath("fiskheroes", "hero"), "main");
-
    // fiel: construcao do ctor original (offsets de textura/escalas literais)
    public static LayerDefinition createBodyLayer() {
       float scale = 0.05F;
