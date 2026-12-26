@@ -50,7 +50,7 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
    }
 
    private static EntityModel<EntityCactus> emptyModel() {
-      return new EntityModel<EntityCactus>(new ModelPart(List.of(), Map.of())) {
+      return new EntityModel<EntityCactus>(RenderType::entityCutoutNoCull) {
          @Override
          public void setupAnim(EntityCactus entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
          }
@@ -171,6 +171,12 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
       @Override
       public VertexConsumer addVertex(float x, float y, float z) {
          this.delegate.addVertex(x, y, z);
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setColor(int red, int green, int blue, int alpha) {
+         this.delegate.setColor(red, green, blue, (int)(alpha * this.alpha));
          return this;
       }
 

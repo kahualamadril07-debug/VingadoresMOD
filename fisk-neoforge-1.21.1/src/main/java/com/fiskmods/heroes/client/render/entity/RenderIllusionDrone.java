@@ -51,7 +51,7 @@ public class RenderIllusionDrone extends LivingEntityRenderer<EntityIllusionDron
       pose.pushPose();
       float yBodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
       float ageInTicks = entity.tickCount + partialTicks;
-      this.setupRotations(entity, pose, ageInTicks, yBodyRot, partialTicks);
+      this.setupRotations(entity, pose, ageInTicks, yBodyRot, partialTicks, 1.0F);
       pose.scale(-1.0F, -1.0F, 1.0F);
       pose.translate(0.0F, -1.501F, 0.0F);
       float f6 = Math.min(

@@ -38,7 +38,7 @@ public class ModelIllusionDrone extends EntityModel<EntityIllusionDrone> {
    private final ModelPart[][] muzzleChains;
 
    public ModelIllusionDrone(ModelPart root) {
-      super(root);
+      super(net.minecraft.client.renderer.RenderType::entityCutoutNoCull);
       this.root = root;
       this.muzzleChains = new ModelPart[][] {
          {root.getChild("lHalf1"), root.getChild("lHalf1").getChild("lHalf62"), root.getChild("lHalf1").getChild("lHalf62").getChild("lHalf63"), root.getChild("lHalf1").getChild("lHalf62").getChild("lHalf63").getChild("lHalf64")},
