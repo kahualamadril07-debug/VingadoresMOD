@@ -148,7 +148,8 @@ public class ClientProxy extends CommonProxy {
    public void init() {
       super.init();
       // fiel: SHAchievements.ALL_SUITS/ALL_ARROWS com formatos de estatística — lote advancements (Fase 7)
-      // fiel: ArrowRendererManager.register()/EquipmentRenderer.register() — lotes render
+      // fiel: ArrowRendererManager.register() — lote render
+      com.fiskmods.heroes.client.render.equipment.EquipmentRenderer.register();
       SHResourceHandler.register();
       com.fiskmods.heroes.client.render.hero.property.RenderProps.register(); // fiel: ClientProxy original (L224)
       HeroTextureMap.register();
