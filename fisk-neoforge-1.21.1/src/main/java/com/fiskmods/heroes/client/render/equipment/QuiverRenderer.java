@@ -1,8 +1,6 @@
 // Port fiel do original 1.7.10 (Fase 6o) - aljava nas costas com flechas.
 // NOTA (1.21.1): clausula EntityDisplayStandBaseClient omitida (entidade nao
-// portada); TexturePair.from(renderer, player, effect.textureQuiver) e
-// LiveryRenderer.getLivery nao portados - textura NULL cai no orElse(TEXTURE)
-// fiel; field_78806_j/field_78807_k (showModel/isHidden) viram o visible
+// portada); field_78806_j/field_78807_k (showModel/isHidden) viram o visible
 // unico do ModelPart; o truque textureOffsetY -256 nao tem equivalente
 // (offsets baked); loop de flechas adiado - Quiver.get(slot) e
 // ArrowType.getDummyEntity ausentes no port (stub Quiver, lote quiver);
@@ -59,11 +57,11 @@ public enum QuiverRenderer implements EquipmentRenderer {
          if (renderer instanceof HeroRendererJson) {
             HeroEffectArchery effect = renderer.getEffect(HeroEffectArchery.class, player);
             if (effect != null) {
-               // NOTA: TexturePair.from(renderer, player, effect.textureQuiver) nao portado (lote livery)
+               texture = TexturePair.from(renderer, player, effect.textureQuiver);
             }
+         } else {
+            texture = com.fiskmods.heroes.client.render.item.weapon.LiveryRenderer.getLivery(player, renderer, "QUIVER");
          }
-
-         // NOTA: ramo LiveryRenderer.getLivery(player, renderer, "QUIVER") nao portado (lote livery)
       }
 
       // NOTA: glDisable(GL_RESCALE_NORMAL) sem equivalente no pipeline 1.21

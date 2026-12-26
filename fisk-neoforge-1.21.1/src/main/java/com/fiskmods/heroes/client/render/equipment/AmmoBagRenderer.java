@@ -2,8 +2,7 @@
 // NOTA (1.21.1): InventoryAmmoBag.hasEquipped nao portado (lote inventario) -
 // substituido por Vars.EQUIPPED_AMMO_BAG != -1 (precedente
 // RenderItemHighlighted); clausula EntityDisplayStandBaseClient omitida
-// (entidade nao portada); LiveryRenderer.getLivery (AMMO_BAG) nao portado
-// cai no orElse(TEXTURE) fiel; field_78115_e vira body; o truque
+// (entidade nao portada); field_78115_e vira body; o truque
 // textureOffsetY -256 nao tem equivalente ModelPart (offsets baked) e foi
 // omitido; o passe enchanted do TexturePair 1.7 nao existe no port.
 package com.fiskmods.heroes.client.render.equipment;
@@ -49,11 +48,11 @@ public enum AmmoBagRenderer implements EquipmentRenderer {
       TexturePair texture = TexturePair.of(TEXTURE);
       if (iter != null) {
          HeroRenderer renderer = HeroRenderer.get(iter, player);
-         if (renderer != null && !renderer.shouldRenderDefaultModel(player, iter, true)) {
+         if (!renderer.shouldRenderDefaultModel(player, iter, true)) {
             // NOTA: truque textureOffsetY -256 do original omitido (sem equivalente ModelPart)
          }
 
-         // NOTA: LiveryRenderer.getLivery(player, renderer, "AMMO_BAG") adiado (lote livery)
+         texture = com.fiskmods.heroes.client.render.item.weapon.LiveryRenderer.getLivery(player, renderer, "AMMO_BAG").orElse(texture);
       }
 
       // NOTA: glDisable(GL_RESCALE_NORMAL) sem equivalente no pipeline 1.21

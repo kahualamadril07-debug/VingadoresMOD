@@ -13,11 +13,10 @@ import java.util.function.BiConsumer;
  * Textura de livery (skin de arma do heroi) dos renderers de item.
  * Port de LiveryRenderer (client/render/item/weapon) do 1.7.10.
  *
- * <p>NOTA (lote hero): HeroRenderer real e RenderPropLivery ainda nao foram
- * portados (o stub atual retorna null em getProp), entao a livery nunca e
- * encontrada e o desenho usa sempre a textura padrao da arma — mesmo
- * comportamento observavel ate o lote hero. Os nomes de tipo da livery sao
- * mantidos como constantes fieis ao original.</p>
+ * <p>As constantes de tipo espelham LiveryRenderer (original em
+ * client/render/item/weapon); a resolucao da livery do heroi e feita pelo
+ * LiveryRenderer real desde a Fase 6p (HeroRenderer/RenderPropLivery ja
+ * portados), com o mesmo comportamento observavel do original.</p>
  */
 public final class LiveryItemRenderer {
 
@@ -54,7 +53,7 @@ public final class LiveryItemRenderer {
       Entity entity, ItemStack stack, String type, TexturePair defTexture,
       BiConsumer<VertexConsumer, Integer> draw
    ) {
-      defTexture.render(pose, buffers, packedLight, packedOverlay, draw);
+      com.fiskmods.heroes.client.render.item.weapon.LiveryRenderer.render(entity, stack, type, pose, buffers, packedLight, packedOverlay, draw, defTexture);
    }
 
    public static void render(

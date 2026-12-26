@@ -59,7 +59,7 @@ import net.minecraft.world.phys.Vec3;
  *   tracking e explicito por thread (setCurrentPass/clearCurrentPass,
  *   lote hero-render) e o detectPass le daqui (BASE sem passe setado).</p>
  */
-public class HeroRenderer {
+public class HeroRenderer implements com.fiskmods.heroes.client.pack.json.hero.ResourceMap.Provider {
    public static final Map<String, HeroRenderer> REGISTRY = new HashMap<>();
    public static final HeroRenderer DEFAULT = new HeroRenderer("fiskheroes");
    // NOTA (1.21.1): nao-final — no 1.7 o ctor criava o modelo na hora; aqui
