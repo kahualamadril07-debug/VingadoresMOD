@@ -886,3 +886,38 @@ integracao MC, asm adaptado).
   completo quando os `RenderProp*.Effect` existirem); lote props
   integral (20 `RenderProp*`); lote hero-render (passes/`detectPass`/
   bake); lote json/hero-renderer; engine JS (`JSScript` real).
+
+## F6e — JsonHeroRenderer + HeroRendererJson reais (CI 51919851927 SUCCESS, commit `ddffac5f`)
+
+- **`JsonHeroRenderer`** fiel integral (356l): `Adapter`
+  (resources/animations/vars/custom/texture/lights/showModel/
+  fixHatLayer/itemIcons), `inherit`, `init` (functions +
+  propertyEffects), `load` (recursos, animações BIPED c/ cast unchecked
+  p/ BodyAnimation — mesma NOTA do AnimationHolder, `getResource`/
+  `getResourceKeys`).
+- **`HeroRendererJson`** fiel completo (506l): texturas por variáveis
+  (`getTexture`/`getLightsTexture`/`evaluateVariables` c/ slot via
+  `EquipmentSlot`), `showModel`/`fixHatLayer`/`getItemIcons`,
+  `setupRenderLayers` (visible), `postRenderBody`/`postRenderArm`,
+  `onClientTick`, `getEffects`/`hasEffect`/`getEffectStream`/
+  `getPropStream` reais, `applyAngles`/`applyRotations`/
+  `applyFirstPerson` completos (timers de Vars, `AnimationEntry` da
+  cadeia, sword/aiming via `HeroEffectArmAnimation`).
+- **Novos fiéis**: `TextureGetter` (heldItem via `BuiltInRegistries`
+  c/ NOTA), `FloatDataArray` (51l), `HeroEffectAnimation`,
+  `HeroEffectArmAnimation`, `HeroEffectManager` (registro inicial c/
+  NOTA: cape/wingsuit/animation/arm_animation/invisibility).
+- **Base `HeroRenderer`** += `getEffectStream`/`getEffect`/
+  `getEffects(Class,*)` fiéis + `onClientTick` vazio fiel;
+  `PropAccess.getProp` fiel; `JsonHelper` += `readStringCollection`/
+  `List`/`Array` fiéis (via `iterateStrings`).
+- **Fix1**: a base ganhou os overloads `applyAnimation(...,
+  ModelBipedMultiLayer, ...)` que o `HeroRendererJson` usa (o
+  `ModelBiped` do 1.7 não existe); `BodyAnimation` ganhou o
+  `apply(ModelBipedMultiLayer,...)` espelhado com cast unchecked c/
+  NOTA — a unificação do tipo do campo (HumanoidModel F5b ×
+  MultiLayer F6a) fica p/ o lote hero-render; cast no `getPropStream`
+  (inferência Java 21).
+- Adiados: demais efeitos concretos (25) + registro completo no
+  `HeroEffectManager`; lote props integral; lote hero-render
+  (passes/`detectPass`/bake/unificação do BodyAnimation); engine JS.
