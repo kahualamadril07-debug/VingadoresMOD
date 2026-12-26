@@ -1462,3 +1462,27 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
   display; capa de disfarce + escala de specials (layer);
   renderers Martian Manhunter
+
+### Fase 6aa — Disguise suprime specials + canPlayerSeeMartianInvis (CI `52022510139` SUCCESS, `01f8f7b5`)
+
+- **Completado fiel**: shape-shifting (`Vars.DISGUISE != null`) suprime
+  os specials do traje real — guard no início de `HeroPlayerLayer`
+  (item 3ª pessoa + `EquipmentRenderer`, único caller) e de
+  `HeroArrowsLayer`, equivalente ao `event.setCanceled(true)` do
+  `Specials.Pre` original; modelo base e effects (capa etc.) seguem,
+  como no 1.7. **`SHHelper.canPlayerSeeMartianInvis`** real
+  (`Vars.PENETRATE_MARTIAN_INVIS`), destravando o ramo cinza de
+  `getInvisibility` e a visibilidade das flechas cravadas.
+- **Mapeamentos 1.21.1 apurados**: `RenderPlayerEvent` 1.21.1 só tem
+  Pre/Post (sem evento de nametag); `Specials.Pre/Post` inexistentes —
+  o port usa layers (F6q/F6w), então o cancel vive nas layers.
+- **NOTAs**: nametag custom do disguise (`SHReflection.renderNametag`
+  original — nome do disfarce + nome real cinza condicional) exige
+  mixin em `renderNameTag` — lote ASM junto com `RenderPlayerHand`;
+  escala GL global dos specials absorvida pela escala dos effects
+  (`Vars.SCALE.interpolate` por camada); ramo Martian de
+  `getInvisibility` (renderer proporcional ao movimento) segue adiado.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM, + nametag do
+  disguise); entidades display; capa de disfarce;
+  renderers Martian Manhunter
