@@ -89,7 +89,7 @@ public enum RewardGemRenderer implements EquipmentRenderer {
       if (RewardHelper.inPatreonClubClient(player)) {
          GlStateManager._depthFunc(514);
          RenderSystem.enableBlend();
-         RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+         org.lwjgl.opengl.GL11.glBlendFunc(770, 1); // NOTA: blendFuncSeparate(768,1,1,0) original - aditivo aproximado via GL11
          RenderSystem.setShaderTexture(0, TextureHelper.RES_ITEM_GLINT);
          float f7 = 0.76F;
          pose.pushPose();

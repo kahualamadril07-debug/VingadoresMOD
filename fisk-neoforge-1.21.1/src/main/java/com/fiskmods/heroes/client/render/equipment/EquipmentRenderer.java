@@ -37,7 +37,8 @@ public interface EquipmentRenderer extends BiPredicate<Player, HeroIteration> {
       if (renderer.test(player, iter)) {
          float[] offset = renderer.getOffset(player, iter, model, partialTicks);
          RenderEquipmentEvent event = new RenderEquipmentEvent(player, iter, renderer, offset);
-         if (!NeoForge.EVENT_BUS.post(event)) {
+         NeoForge.EVENT_BUS.post(event);
+         if (!event.isCanceled()) {
             pose.pushPose();
             renderer.render(player, iter, model, event, partialTicks, pose, buffers);
             pose.popPose();
