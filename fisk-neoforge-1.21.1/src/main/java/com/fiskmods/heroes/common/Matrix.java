@@ -17,7 +17,10 @@ import org.joml.Vector4d;
  * GLProxy (pose dummy ignorada; translate/rotate/scale sobrescritos operam
  * na propria pilha, como os metodos da interface original). Point3f vira
  * Vector3f; AxisAngle4d (getAngle) vira Vector4d (x,y,z,angulo). Angulos de
- * rotate seguem em graus, como no GLProxy original.
+ * rotate seguem em graus, como no GLProxy original. Os campos m00.. do
+ * Matrix4d do JOML embarcado nao sao publicos, entao leitura de elementos
+ * (transform/getTranslation/getScale/getRotation) passa por um Matrix4f
+ * temporario (precisao float nesses acessores).
  */
 public class Matrix extends GLProxy {
    public Stack<Matrix4d> matrixStack = new Stack<>();
@@ -58,7 +61,7 @@ public class Matrix extends GLProxy {
    @Override
    public void rotate(double angle, double x, double y, double z) {
       Matrix4d matrix = this.matrixStack.peek();
-      matrix.mul(new Matrix4d().rotateAxis(angle * (Math.PI / 180.0), x, y, z));
+      matrix.mul(new Matrix4d().rotate(new Quaterniond().rotateAxis(angle * (Math.PI / 180.0), x, y, z)));
    }
 
    public void rotate(Quaternionf quat) {
@@ -74,33 +77,38 @@ public class Matrix extends GLProxy {
       this.matrixStack.peek().mul(new Matrix4d().scale(x, y, z));
    }
 
+   private Matrix4f topf() {
+      return new Matrix4f(this.matrixStack.peek());
+   }
+
    public void transform(Vector3f point) {
-      Matrix4d m = this.matrixStack.peek();
-      double x = point.x;
-      double y = point.y;
-      double z = point.z;
-      double nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
-      double ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
-      double nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
-      double nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
-      if (nw != 0.0 && nw != 1.0) {
+      Matrix4f m = this.topf();
+      float x = point.x;
+      float y = point.y;
+      float z = point.z;
+      float nx = m.m00 * x + m.m10 * y + m.m20 * z + m.m30;
+      float ny = m.m01 * x + m.m11 * y + m.m21 * z + m.m31;
+      float nz = m.m02 * x + m.m12 * y + m.m22 * z + m.m32;
+      float nw = m.m03 * x + m.m13 * y + m.m23 * z + m.m33;
+      if (nw != 0.0F && nw != 1.0F) {
          nx /= nw;
          ny /= nw;
          nz /= nw;
       }
 
-      point.set((float)nx, (float)ny, (float)nz);
+      point.set(nx, ny, nz);
    }
 
    public Vector3f getTranslation() {
-      Matrix4d m = this.matrixStack.peek();
-      return new Vector3f((float)m.m30, (float)m.m31, (float)m.m32);
+      Matrix4f m = this.topf();
+      return new Vector3f(m.m30, m.m31, m.m32);
    }
 
    public Quaternionf getRotation() {
-      Matrix4d m = this.matrixStack.peek();
+      Matrix4f m = this.topf();
       // fiel: extracao do quat do vecmath Matrix4d.get(Quat4f) — normaliza as
-      // colunas (remove escala) e escolhe o ramo pelo maior termo
+      // colunas (remove escala) e escolhe o ramo pelo maior termo.
+      // JOML e column-major (m{col}{row}); linhas abaixo ja mapeadas p/ row-major.
       double sx = Math.sqrt(m.m00 * m.m00 + m.m01 * m.m01 + m.m02 * m.m02);
       double sy = Math.sqrt(m.m10 * m.m10 + m.m11 * m.m11 + m.m12 * m.m12);
       double sz = Math.sqrt(m.m20 * m.m20 + m.m21 * m.m21 + m.m22 * m.m22);
@@ -170,7 +178,7 @@ public class Matrix extends GLProxy {
    }
 
    public Vector3f getScale() {
-      Matrix4d matrix = this.matrixStack.peek();
+      Matrix4f matrix = this.topf();
       float x = (float)Math.sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02);
       float y = (float)Math.sqrt(matrix.m10 * matrix.m10 + matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12);
       float z = (float)Math.sqrt(matrix.m20 * matrix.m20 + matrix.m21 * matrix.m21 + matrix.m22 * matrix.m22);
