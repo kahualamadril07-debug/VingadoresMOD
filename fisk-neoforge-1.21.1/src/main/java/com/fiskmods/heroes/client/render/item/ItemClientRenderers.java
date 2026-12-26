@@ -79,7 +79,11 @@ public final class ItemClientRenderers {
       if (ModItems.heroArmor != null) {
          String[] pieces = new String[]{"helmet", "chestplate", "leggings", "boots"};
          for (int i = 0; i < ModItems.heroArmor.length; i++) {
-            reg(event, RenderItemCharged.ChargeType.TACHYON.wrap(RenderItemSuperheroArmor.INSTANCE.renderer()), ModItems.heroArmor[i], "superhero_" + pieces[i]);
+            Item item = resolve(ModItems.heroArmor[i], "superhero_" + pieces[i]);
+            if (item != null) {
+               // fiel (Fase 6r): mesmo renderer de item + hook de modelo de armadura (getArmorModel original)
+               event.registerItem(new HeroArmorExtension(RenderItemCharged.ChargeType.TACHYON.wrap(RenderItemSuperheroArmor.INSTANCE.renderer())), item);
+            }
          }
       }
       reg(event, RenderItemFlashRing.INSTANCE.renderer(), ModItems.flashRing, "flash_ring");

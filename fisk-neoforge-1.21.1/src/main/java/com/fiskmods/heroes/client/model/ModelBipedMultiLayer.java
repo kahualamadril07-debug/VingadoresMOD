@@ -36,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
  * - o overload de renderParts com AnchorHolder fica adiado para o lote
  *   pack/js/hero (AnchorHolder/HolderAccess/CubeOffset + mapper.Accessor).
  */
-public class ModelBipedMultiLayer {
+public class ModelBipedMultiLayer extends net.minecraft.client.model.HumanoidModel<LivingEntity> {
    // fiel: cor do passe 3 (lights) — lote hero-render usa de verdade
    public static Vec3 colorOverride;
    private final ModelPart[][] layer2;
@@ -68,6 +68,7 @@ public class ModelBipedMultiLayer {
    public final ModelPart root;
 
    public ModelBipedMultiLayer(ModelPart root) {
+      super(root);
       this.root = root;
       this.head = root.getChild("head");
       this.hatLayer = root.getChild("hatLayer");
@@ -91,16 +92,33 @@ public class ModelBipedMultiLayer {
       };
    }
 
-   private ModelBipedMultiLayer() {
-      this.root = null;
-      this.layer2 = new ModelPart[][]{
-         this.headL2, this.bodyL2, this.rightArmL2, this.leftArmL2, this.rightLegL2, this.leftLegL2
+   // equivalente (Fase 6q, refeito na 6r): embrulha as partes do modelo do jogador vanilla (PlayerModel)
+   // p/ os renderers de equipment/itens - instancia compartilhada sobre raiz vazia bakeada uma vez
+   // (o ctor exige todos os filhos; as partes reais sao atribuidas em wrap)
+   private static ModelBipedMultiLayer wrappedInstance;
+
+   private static ModelPart wrapRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      PartDefinition root = mesh.getRoot();
+      String[] names = new String[]{
+         "head", "hatLayer", "body", "rightArm", "leftArm", "rightLeg", "leftLeg",
+         "headL2_0", "headL2_1", "bodyL2_0", "bodyL2_1", "rightArmL2_0", "rightArmL2_1",
+         "leftArmL2_0", "leftArmL2_1", "rightLegL2_0", "rightLegL2_1", "leftLegL2_0", "leftLegL2_1"
       };
+
+      for (String name : names) {
+         root.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.ZERO);
+      }
+
+      return LayerDefinition.create(mesh, 16, 16).bakeRoot();
    }
 
-   // equivalente (Fase 6q): embrulha as partes do modelo do jogador vanilla (PlayerModel) p/ os renderers de equipment/itens
    public static ModelBipedMultiLayer wrap(ModelPart head, ModelPart hatLayer, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {
-      ModelBipedMultiLayer m = new ModelBipedMultiLayer();
+      if (wrappedInstance == null) {
+         wrappedInstance = new ModelBipedMultiLayer(wrapRoot());
+      }
+
+      ModelBipedMultiLayer m = wrappedInstance;
       m.head = head;
       m.hatLayer = hatLayer;
       m.body = body;
