@@ -1432,3 +1432,33 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
   display; capa de disfarce; renderers Martian
   Manhunter; `ClientSuitHandler`.
+
+### Fase 6z — ClientSuitHandler (CI `52019157246` SUCCESS, `1d87c474`)
+
+- **Completado fiel**: novo `common/event/hero/ClientSuitHandler`
+  (enum): `tick` integral — `HeroRenderer.onClientTick` (iter do traje
+  equipado ou por armadura `getHeroIterFromArmor(entity, 3-i)`, slots
+  HEAD→FEET do port = `func_71124_b(4-i)` 1.7), flag de trilha via
+  `RenderPropTrail`, trilha VELOCITY_9 (`TrailHandler` +
+  `SHResourceHandler.getV9Trail` + `Vars.SPEEDING`), manutenção do mapa
+  `Cape.CAPES` (remove stale no START) e `tickLightning`;
+  `onRenderEquipment` integral (offsets do `HeroEffectChest` nos
+  renderers Tachyon — slot 2 = peitoral nos dois lados).
+  Registro em `FiskHeroes` (ao lado do `ClientRenderHandler`, como no
+  `ClientProxy` original) e override `ClientProxy.tickSuitEntity`
+  (super + tick no lado cliente, fiel ao original).
+- **Mapeamentos 1.21.1 apurados**: `TickEvent.Phase` 1.7 →
+  `pack.js.hero.Phase` (mesmo do `CommonSuitHandler`) com conversão p/
+  `common.TickPhase` no `TrailHandler`; `EventPriority` em
+  `net.neoforged.bus.api` (não `fml.event`).
+- **NOTAs**: `HeroEffectPipeline.push/pop` + `initialize` (engine JS de
+  efeitos adiado — handlers `RenderLivingEvent.Pre/Post` registrados
+  vazios); `RenderLivingEvent.Specials.Pre/Post` inexistentes no
+  1.21.1 — escala GL dos specials + nametag/cancel do disguise adiados
+  p/ layer dedicada (padrão F6q/F6w); ramo `HeroRendererJS`/
+  `EffectAccess` de `onRenderEquipment` adiado (JS);
+  `fixHatLayer`/supressão de capa seguem adiados (mixin/layer própria).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
+  display; capa de disfarce + escala de specials (layer);
+  renderers Martian Manhunter
