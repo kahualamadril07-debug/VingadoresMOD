@@ -222,6 +222,11 @@ public class SHHelper {
    }
 
    // fiel: knockback sem notificar o cliente (original: knockbackWithoutNotify)
+   // fiel: deve sobrescrever a distancia de alcance? (original: shouldOverrideReachDistance)
+   public static boolean shouldOverrideReachDistance(net.minecraft.world.entity.player.Player player) {
+      return getReachDistance(player, 1.0) != 1.0F;
+   }
+
    // fiel: distancia de alcance (original: getReachDistance — escala + REACH_DISTANCE)
    public static float getReachDistance(net.minecraft.world.entity.player.Player player, double dist) {
       float scale = com.fiskmods.heroes.common.data.var.Vars.SCALE.get(player);
@@ -254,6 +259,12 @@ public class SHHelper {
          && hero.getKeyBindsMatching(-1)
             .stream()
             .anyMatch(key -> hero.isKeyBindEnabled(entity, key) && (!key.equals("AIM") || hero.getFuncBoolean(entity, "canAim", true)));
+   }
+
+   // fiel: knockback com notificacao ao cliente (original: knockback — MessageKnockback na fase 7)
+   public static void knockback(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.Entity attacker, float amount) {
+      // NOTA (Fase 7): MessageKnockback via rede nao portado
+      knockbackWithoutNotify(entity, attacker, amount);
    }
 
    public static void knockbackWithoutNotify(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.Entity attacker, float amount) {

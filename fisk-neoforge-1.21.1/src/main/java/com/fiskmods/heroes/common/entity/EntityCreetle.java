@@ -10,8 +10,30 @@ import net.minecraft.world.level.Level;
  * Chave de traducao original preservada: entity.fiskheroes.Creetle.name
  */
 public class EntityCreetle extends Monster {
+   private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> SIZE =
+      net.minecraft.network.syncher.SynchedEntityData.defineId(EntityCreetle.class, net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+
    public EntityCreetle(EntityType<? extends Monster> type, Level level) {
       super(type, level);
+   }
+
+   @Override
+   protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(SIZE, (byte)1);
+   }
+
+   // fiel: tamanho do creetle (datawatcher 13 no original)
+   public int getSize() {
+      return this.entityData.get(SIZE);
+   }
+
+   // fiel: define o tamanho (datawatcher + setSize 0.7x0.3 por unidade)
+   // NOTA (fase 3): atributos de vida/velocidade por tamanho adiados com o EntityCreetle integral
+   public void setSize(int size) {
+      this.entityData.set(SIZE, (byte)size);
+      com.fiskmods.heroes.util.SHReflection.setSize(this, 0.7F * size, 0.3F * size);
+      this.setPos(this.getX(), this.getY(), this.getZ());
    }
 
    @Override

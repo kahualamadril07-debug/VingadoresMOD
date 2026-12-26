@@ -87,4 +87,29 @@ public class StatusEffect implements Comparable<StatusEffect> {
          }
       }
    }
+
+   // fiel: limpa um efeito específico (lógica original — rede fase 7)
+   public static void clear(LivingEntity entity, StatEffect effect) {
+      if (!entity.level().isClientSide() && has(entity, effect)) {
+         java.util.List<StatusEffect> list = get(entity);
+         java.util.List<StatusEffect> removed = new java.util.ArrayList<>();
+         java.util.Iterator<StatusEffect> iter = list.iterator();
+
+         while (iter.hasNext()) {
+            StatusEffect status = iter.next();
+            if (status.effect == effect) {
+               iter.remove();
+               removed.add(status);
+               break;
+            }
+         }
+
+         if (!list.isEmpty()) {
+            java.util.Collections.sort(list);
+         }
+
+         // fiel: MessageUpdateEffects — rede na fase 7
+         removed.forEach(t -> t.effect.onRemoved(entity, t, false));
+      }
+   }
 }

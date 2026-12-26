@@ -117,7 +117,7 @@ public class ModItems {
       BlockWeaponCrate.register();
       // fiel: registerDispenserBehaviors (dispensers — Behaviors na fase 3/7)
       // fiel: MATERIAL_TUTRIDIUM.setRepairItem(new ItemStack(tutridiumGem)) — aplicado em SHToolMaterials
-      // fiel: InventoryItemFactory.register(InventoryQuiver.FACTORY/InventoryAmmoBag.FACTORY) — fase 3
+      // fiel: InventoryItemFactory.register(InventoryQuiver.FACTORY/InventoryAmmoBag.FACTORY) — no fim de registerItems
    }
 
    public static void registerItems() {
@@ -185,7 +185,7 @@ public class ModItems {
       grapplingGun = RegistryBuilder.item("grappling_gun").register(new ItemGrapplingGun());
       gameboii = RegistryBuilder.item("gameboii").register(new ItemGameboii());
       com.fiskmods.heroes.common.container.InventoryItemFactory.register(com.fiskmods.heroes.common.container.InventoryQuiver.FACTORY);
-      // NOTA: InventoryAmmoBag.FACTORY adiado (InventoryAmmoBag nao portado)
+      com.fiskmods.heroes.common.container.InventoryItemFactory.register(com.fiskmods.heroes.common.container.InventoryAmmoBag.FACTORY);
    }
 
    public static void registerEquipment() {

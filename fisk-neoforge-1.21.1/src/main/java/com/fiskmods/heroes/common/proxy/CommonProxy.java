@@ -26,8 +26,10 @@ public abstract class CommonProxy {
       com.fiskmods.heroes.common.hero.modifier.Modifier.register();
       com.fiskmods.heroes.common.data.effect.StatEffect.register();
       com.fiskmods.heroes.common.fabricator.FabricatorCriteria.register();
+      // fiel: registerEventHandler(CommonEntityHandler)
+      this.registerEventHandler(com.fiskmods.heroes.common.event.CommonEntityHandler.INSTANCE);
       // fiel: registerEventHandler(HeroPackEngine/TickrateHandler/DataEventHandler/CommonEventHandler/
-      // CommonEntityHandler/CommonSuitHandler) — handlers de eventos na fase 4, registro lá
+      // CommonSuitHandler) — handlers de eventos na fase 4, registro lá
       // fiel: NetworkRegistry.registerGuiHandler — menus na fase 4/7
       new Thread(com.fiskmods.heroes.util.RewardHelper::fetchStats).start();
    }
@@ -74,6 +76,10 @@ public abstract class CommonProxy {
 
    // Fiel: playSound original (corpo vazio no proxy comum; sobrescrito pelo cliente na fase 4)
    public void playSound(net.minecraft.world.entity.LivingEntity entity, String sound, float volume, float pitch, int... args) {
+   }
+
+   // NOTA (fase suit): CommonSuitHandler.tick + SuitMovementHandler nao portados — corpo adiado
+   public void tickSuitEntity(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.HeroIteration iter, com.fiskmods.heroes.client.pack.js.hero.Phase phase) {
    }
 
    // fiel: raycast do mouse (base retorna null; ClientProxy sobrescreve na fase de render)

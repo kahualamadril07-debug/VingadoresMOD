@@ -26,4 +26,28 @@ public class SHReflection {
    public static void creeperExplode(Creeper creeper) {
       creeper.ignite();
    }
+
+   private static final java.lang.reflect.Field DIMENSIONS_FIELD = findDimensionsField();
+
+   private static java.lang.reflect.Field findDimensionsField() {
+      try {
+         java.lang.reflect.Field field = net.minecraft.world.entity.Entity.class.getDeclaredField("dimensions");
+         field.setAccessible(true);
+         return field;
+      } catch (ReflectiveOperationException e) {
+         throw new RuntimeException(e);
+      }
+   }
+
+   // fiel: setSize original (reflection func_70105_a) — 1.21.1: dimensions + refreshDimensions
+   // NOTA: refreshDimensions em troca de pose pode recomputar as dimensoes vanilla
+   public static void setSize(net.minecraft.world.entity.Entity entity, float width, float height) {
+      try {
+         DIMENSIONS_FIELD.set(entity, net.minecraft.world.entity.EntityDimensions.scalable(width, height));
+      } catch (ReflectiveOperationException e) {
+         throw new RuntimeException(e);
+      }
+
+      entity.refreshDimensions();
+   }
 }
