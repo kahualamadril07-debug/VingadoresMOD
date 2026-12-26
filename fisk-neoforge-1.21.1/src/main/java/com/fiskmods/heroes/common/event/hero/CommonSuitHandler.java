@@ -42,6 +42,7 @@ import com.fiskmods.heroes.util.FiskServerUtils;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.WorldHelper;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -266,12 +267,14 @@ public enum CommonSuitHandler {
                   }
                }
 
-               // NOTA (1.21.1): hookedEntity/getShooter do stub de grapple ≈ getAttachment/getOwner (lote grapples confirma)
-               for (Entity entity : attacker.level().getAllEntities()) {
-                  if (entity instanceof EntityGrapplingHook hook && hook.getAttachment() == target && hook.getOwner() == attacker) {
-                     hooked = true;
-                     i += 4;
-                     break;
+               // NOTA (1.21.1): loadedEntityList (1.7) ≈ ServerLevel.getEntities().getAll(); hookedEntity/getShooter do stub ≈ getAttachment/getOwner (lote grapples confirma)
+               if (attacker.level() instanceof ServerLevel serverLevel) {
+                  for (Entity entity : serverLevel.getEntities().getAll()) {
+                     if (entity instanceof EntityGrapplingHook hook && hook.getAttachment() == target && hook.getOwner() == attacker) {
+                        hooked = true;
+                        i += 4;
+                        break;
+                     }
                   }
                }
 
