@@ -1,19 +1,66 @@
 package com.fiskmods.heroes.pack;
 
+import com.fiskmods.heroes.common.data.var.DataVar;
+import com.fiskmods.heroes.common.data.var.DataVarInterp;
+import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
+import com.fiskmods.heroes.pack.js.JSScript;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiFunction;
 import net.minecraft.world.entity.Entity;
 
-/** NOTA (Fase 6d): JSVarInterpreter completo (vars via DataVar/JSScript) entra
- * no lote da engine JS — stub apenas para tipar JsonHeroVar/ResourceVarTx
- * neste lote; apply devolve null ate la. */
+/** Port fiel de JSVarInterpreter (1.7.10): interpretador JS de variáveis — lógica original integral; engine JS na fase 5. */
 public class JSVarInterpreter {
-   public JSVarInterpreter() {
+   private static final List<JSVarInterpreter> INTERPRETERS = new ArrayList<>();
+   private final String key;
+   private final boolean interpolate;
+   private BiFunction<Entity, Object, ?> function;
+   private boolean needsUpdate;
+
+   private JSVarInterpreter(String key, boolean interpolate) {
+      this.key = key;
+      this.interpolate = interpolate;
+      this.function = this.createFunc(key, interpolate);
+      INTERPRETERS.add(this);
    }
 
-   public static JSVarInterpreter create(String key, boolean interpolate) {
-      return new JSVarInterpreter();
+   private BiFunction<Entity, Object, ?> createFunc(String key, boolean interpolate) {
+      if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
+         DataVar<?> data = DataVar.getDataFromName(key);
+         if (interpolate && data instanceof DataVarInterp) {
+            DataVarInterp<?> data1 = (DataVarInterp<?>)data;
+            return (e, ctx) -> data1.interpolate(e);
+         } else {
+            return data != null ? (e, ctx) -> data.get(e) : (e, ctx) -> null;
+         }
+      } else {
+         JSScript script = JSScript.compileSilently(key);
+         return script != null ? (e, ctx) -> script.bind("entity", JSEntity.wrap(e)).bind("context", ctx).evalSilently() : (e, ctx) -> null;
+      }
+   }
+
+   public Object apply(Entity entity, Object context) {
+      if (this.needsUpdate) {
+         this.function = this.createFunc(this.key, this.interpolate);
+         this.needsUpdate = false;
+      }
+
+      return this.function.apply(entity, context);
    }
 
    public Object apply(Entity entity) {
-      return null;
+      return this.apply(entity, null);
+   }
+
+   public static JSVarInterpreter create(String key, boolean interpolate) {
+      return new JSVarInterpreter(key, interpolate);
+   }
+
+   public static void clear() {
+      INTERPRETERS.clear();
+   }
+
+   public static void flush() {
+      INTERPRETERS.forEach(t -> t.needsUpdate = true);
    }
 }

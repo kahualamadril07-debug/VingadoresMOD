@@ -37,7 +37,9 @@ public class TexturePathModifier extends TexturePath {
       ResourceLocation out = ResourceLocation.parse(this.formatPath(args));
       if (this.pathIn != null && this.transforms != null) {
          ResourceLocation in = ResourceLocation.parse(this.pathIn.formatPath(args));
-         manager.register(out, new StitchedTexture(in, tx, this.transforms, args));
+         // NOTA (1.21.1): o StitchedTexture do port nao recebe o tx (o load
+         // das permutacoes sai do ResourceVarTx, nao da textura costurada)
+         manager.register(out, new StitchedTexture(in, this.transforms, args));
          tx.load(manager, in);
       }
 
