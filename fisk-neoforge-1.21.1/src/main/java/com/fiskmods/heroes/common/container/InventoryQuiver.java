@@ -67,7 +67,7 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
       }
    }
 
-   @Override
+   // sem @Override: Container 21.1.1 nao declara getName()
    public Component getName() {
       return Component.translatable("gui.quiver");
    }

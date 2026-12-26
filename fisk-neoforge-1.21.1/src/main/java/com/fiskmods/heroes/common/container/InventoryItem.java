@@ -123,7 +123,7 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
                return stack.getCount() < stackSize;
             }
          } catch (Throwable throwable) {
-            CrashReport crash = CrashReport.makeCrashReport(throwable, "Adding item to quiver");
+            CrashReport crash = new CrashReport("Adding item to quiver", throwable);
             CrashReportCategory category = crash.addCategory("Item being added");
             category.setDetail("Item ID", BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
             category.setDetail("Item data", stack.getDamageValue());
