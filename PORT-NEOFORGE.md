@@ -1229,3 +1229,38 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
   RenderPlayerHand; `Quiver` integral; entidades display.
+
+### Fase 6t — Família container/quiver integral + CI manual/pinado (CI `52001277274` SUCCESS, `8b25d362` fix7 de `30316b3a`)
+
+- **Novo fiel**: `common/container` integral — `InventoryItem`
+  (IInventory 1.7 → `Container` 1.21.1, persistência NBT "Slots" via
+  `SaveHelper`, crash-report ao adicionar item), `InventoryItemFactory`
+  (registro/locate), `InventoryQuiver` (5 slots, `getCurrentArrow`/
+  `consumeArrowItemStack` fiéis); `Quiver` integral (código binário de
+  64 bits meta+enchanted+5 slots, `ISerializableObject` via
+  `LongTag.valueOf`); `QuiverHelper` restaurado (`getQuiverInventory`,
+  `getArrowToFire`, `getArrowTypeToFire` fiéis — removido o stub via
+  `CURRENT_ARROW`); `ItemTrickArrow.getType` fiel (dano do stack);
+  `InventoryQuiver.FACTORY` registrado no `ModItems` (NOTA: factory do
+  AmmoBag adiada com `InventoryAmmoBag`).
+- **Infra CI**: workflow vira **manual-only** (`workflow_dispatch`;
+  push não dispara build — economia de minutos do Actions) e as versões
+  são **pinadas**: ModDevGradle resolve a última 2.0.x (o pin 2.0.28 do
+  repo não existe no portal) e o NeoForge fica em **21.1.1** (o bump
+  dinâmico anterior quebrava a API entre runs — `getCustomRenderer`).
+  A 21.1.1 estrita exigiu: `new CrashReport(...)` (sem `makeCrashReport`),
+  tags de item via `SaveHelper` (sem `getTag/setTag/hasTag`),
+  `Container.isEmpty()` abstrato e sem `getMaxStackSize`/`getName`
+  (declarados na base), e `SHEntityAttributes` no **mod bus**
+  (`EntityAttributeCreationEvent` é `IModBusEvent` — crash de load
+  corrigido). Sete tentativas até o verde (billing do Actions também
+  bloqueou jobs no meio do caminho; repo tornado público resolveu).
+- **NOTAs**: quem popula `Vars.EQUIPPED_QUIVER` é o `CommonEntityHandler`
+  (não portado — lote próprio; o renderer do quiver fica dormente até lá);
+  `createGui`/`createContainer`/`ContainerItem`/`openGui` adiados no lote
+  de menus/GUI; teto de stack da aljava ignora o encantamento `capacity`
+  (`SHEnchantments` não portado — fiel seria 16 + 16×nível).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  RenderPlayerHand; `CommonEntityHandler`; `InventoryAmmoBag`; entidades
+  display; loop de flechas do `QuiverRenderer`.
