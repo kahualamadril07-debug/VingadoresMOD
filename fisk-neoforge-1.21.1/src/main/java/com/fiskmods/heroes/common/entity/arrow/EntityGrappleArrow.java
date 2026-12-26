@@ -22,7 +22,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -88,7 +88,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
    }
 
    protected boolean canTargetEntity(Entity entity) {
-      return !(entity instanceof Enderman);
+      return !(entity instanceof EnderMan);
    }
 
    private void handlePostDamageEffects(LivingEntity entityHit) {
@@ -112,7 +112,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
             SHHelper.ignite(target, 100);
          }
 
-         if (target instanceof LivingEntity living && !(target instanceof Enderman)) {
+         if (target instanceof LivingEntity living && !(target instanceof EnderMan)) {
             this.handlePostDamageEffects(living);
             // NOTA (Fase 7): S2BPacketChangeGameState(6, 0) original — rede nao portada
          }

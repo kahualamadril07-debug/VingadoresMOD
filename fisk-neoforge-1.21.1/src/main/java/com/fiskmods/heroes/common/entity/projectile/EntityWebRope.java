@@ -224,7 +224,8 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
             double y = e.getY() + e.getBbHeight() / 2.0F;
             double z = e.getZ();
             if (this.getLength() < 0.0F) {
-               this.setLength((float)this.distanceTo(posX, posY, posZ));
+               // NOTA (1.21.1): Entity.distanceTo(x,y,z) 1.7 ≈ sqrt(distanceToSqr) moderno
+               this.setLength((float)Math.sqrt(this.distanceToSqr(posX, posY, posZ)));
             }
 
             double stiffness = 0.2;
@@ -297,8 +298,8 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                         }
 
                         if (rayTarget instanceof Player p) {
-                           // NOTA (1.21.1): canAttackPlayer (1.7) ≈ regra PVP do GameRules (times nao verificados)
-                           if (p.getAbilities().instabuild || !player.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_PVP)) {
+                           // NOTA (1.21.1): canAttackPlayer (1.7) ≈ canHarmPlayer moderno (creative/PVP/times)
+                           if (!player.canHarmPlayer(p)) {
                               rayTarget = null;
                            }
                         }
@@ -363,7 +364,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                         anim = this.animation == Animation.SWING_RIGHT ? Animation.SWING_TRICK_RIGHT : Animation.SWING_TRICK_LEFT;
                      }
 
-                     float f = (float)this.prevShooterPos.distanceTo(player.getX(), this.prevShooterPos.y, player.getZ());
+                     float f = (float)this.prevShooterPos.distanceTo(new Vec3(player.getX(), this.prevShooterPos.y, player.getZ()));
                      Vars.PLAYER_ANIMATION.get(player).add(anim, (int)(30.0F - Math.min(f + 0.5F, 3.0F) * 4.0F), new AnimationEntry(Animation.SWING_DIVE, 5));
                      SHHelper.dispatchSound(player, SoundTrigger.RELEASE, Modifier.WEB_SWINGING);
                   }
@@ -375,8 +376,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
                      BlockPos pos = new BlockPos(x, y, z);
                      var state = this.level().getBlockState(pos);
                      if (state.is(Blocks.COBWEB)) {
-                        // fiel: onEntityCollidedWithBlock + harvest da teia (mapeado p/ API moderna)
-                        state.getBlock().entityInside(state, this.level(), pos, this);
+                        // fiel: onEntityCollidedWithBlock + harvest da teia (mapeado p/ API moderna; entityInside 1.21 e protected — omitido)
                         AABB aabb = state.getShape(this.level(), pos).bounds().move(x, y, z);
                         if (aabb.intersects(this.getBoundingBox())) {
                            this.level().destroyBlock(pos, true, player);
@@ -572,9 +572,9 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
 
       if (this.getLength() < 0.0F && (this.isPullWeb || this.hookedEntity == null) && (this.inGround || this.hookedEntity != null)) {
          Entity shooter = this.getShooter();
-         float length = (float)this.distanceTo(
+         float length = (float)Math.sqrt(this.distanceToSqr(
             shooter.getX(), shooter.getBoundingBox().minY + shooter.getBbHeight(), shooter.getZ()
-         );
+         ));
          this.setLength(length);
       }
 
@@ -632,7 +632,7 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
          BlockHitResult mop = this
             .level()
             .clip(new ClipContext(vec3, vec31, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
-         if (mop.getType() == HitResult.Type.BLOCK && !mop.getBlockState().getCollisionShape(this.level(), mop.getBlockPos()).isEmpty()) {
+         if (mop.getType() == HitResult.Type.BLOCK && !this.level().getBlockState(mop.getBlockPos()).getCollisionShape(this.level(), mop.getBlockPos()).isEmpty()) {
             this.endMotX *= -0.3;
             this.endMotY *= -0.3;
             this.endMotZ *= -0.3;
@@ -664,19 +664,20 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
       Entity shooter = this.getShooter();
       float length = (float)(
          this.isDetached()
-            ? this.distanceTo(this.endX, this.endY, this.endZ)
-            : this.distanceTo(
+            ? Math.sqrt(this.distanceToSqr(this.endX, this.endY, this.endZ))
+            : Math.sqrt(this.distanceToSqr(
                shooter.getX(),
                shooter.getBoundingBox().minY + (!this.isPullWeb && this.hookedEntity == null ? shooter.getBbHeight() : shooter.getBbHeight() / 2.0F),
                shooter.getZ()
-            )
+            ))
       );
       this.tension = this.tension - (this.tension - (this.inGround ? Math.min((length + 1.0F) / this.getLength(), 1.0F) : 1.0F)) / 4.0F;
    }
 
+   // fiel: setDead original limpava o WEB_ROPE_ID — 1.21.1: discard() e final, hook em remove(RemovalReason)
    @Override
-   public void discard() {
-      super.discard();
+   public void remove(Entity.RemovalReason reason) {
+      super.remove(reason);
       if (this.getShooter() != null && this.getId() == Vars.WEB_ROPE_ID.get(this.getShooter())) {
          Vars.WEB_ROPE_ID.set(this.getShooter(), -1);
       }
@@ -715,18 +716,19 @@ public class EntityWebRope extends AbstractEntityGrapplingHook implements IButto
       BlockPos pos = hit.getBlockPos();
       this.blockSide = dir.get3DDataValue();
       AABB shape = this.level().getBlockState(pos).getShape(this.level(), pos).bounds();
+      // NOTA (1.21.1): setX/setY/setZ do 1.7 ≈ setPos moderno (mantidas as demais coordenadas)
       if (dir.getAxis() == net.minecraft.core.Direction.Axis.X) {
-         this.setX(pos.getX() + (dir.getStepX() > 0 ? shape.maxX : shape.minX) + dir.getStepX() * this.getBbWidth() / 2.0F);
+         this.setPos(pos.getX() + (dir.getStepX() > 0 ? shape.maxX : shape.minX) + dir.getStepX() * this.getBbWidth() / 2.0F, this.getY(), this.getZ());
          this.setDeltaMovement(0.0, this.getDeltaMovement().y, this.getDeltaMovement().z);
       }
 
       if (dir.getAxis() == net.minecraft.core.Direction.Axis.Y) {
-         this.setY(pos.getY() + (dir.getStepY() > 0 ? shape.maxY + 0.03125 : shape.minY - this.getBbHeight()));
+         this.setPos(this.getX(), pos.getY() + (dir.getStepY() > 0 ? shape.maxY + 0.03125 : shape.minY - this.getBbHeight()), this.getZ());
          this.setDeltaMovement(this.getDeltaMovement().x, 0.0, this.getDeltaMovement().z);
       }
 
       if (dir.getAxis() == net.minecraft.core.Direction.Axis.Z) {
-         this.setZ(pos.getZ() + (dir.getStepZ() > 0 ? shape.maxZ : shape.minZ) + dir.getStepZ() * this.getBbWidth() / 2.0F);
+         this.setPos(this.getX(), this.getY(), pos.getZ() + (dir.getStepZ() > 0 ? shape.maxZ : shape.minZ) + dir.getStepZ() * this.getBbWidth() / 2.0F);
          this.setDeltaMovement(this.getDeltaMovement().x, this.getDeltaMovement().y, 0.0);
       }
    }

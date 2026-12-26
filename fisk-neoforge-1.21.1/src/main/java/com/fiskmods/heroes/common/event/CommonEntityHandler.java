@@ -167,7 +167,9 @@ public enum CommonEntityHandler {
       // fiel: tick END do jogador — update da flecha gancho propria e dos hooks (original:
       // Lists.newArrayList(world.loadedEntityList); 1.21.1: ServerLevel.getEntities().getAll())
       if (player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-         for (Entity e : new ArrayList<>(serverLevel.getEntities().getAll())) {
+         List<Entity> loaded = new ArrayList<>();
+         serverLevel.getEntities().getAll().forEach(loaded::add);
+         for (Entity e : loaded) {
             if (e instanceof EntityGrappleArrow arrow && arrow.getShooter() == player) {
                arrow.update(player, hero, heldItem);
             } else if (e instanceof AbstractEntityGrapplingHook hook) {
