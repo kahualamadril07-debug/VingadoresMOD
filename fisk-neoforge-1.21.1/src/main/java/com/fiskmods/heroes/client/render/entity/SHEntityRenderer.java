@@ -66,9 +66,9 @@ public final class SHEntityRenderer {
          prevMouseY = my;
          mouseInit = true;
          WallCrawling crawling = Vars.WALL_CRAWLING.get(mc.player);
+         // NOTA: Display.isActive() do original (janela focada) — o mouse grab
+         // ja implica janela ativa no 1.21.1; a checagem foi omitida
          boolean flag = (Vars.WEB_RAPPEL_TIMER.get(mc.player) > 0.0F || (crawling != null && crawling.inverted))
-            && mc.getWindow() != null
-            && mc.getWindow().isActive()
             && mc.mouseHandler.isMouseGrabbed()
             && mc.options.getCameraType().isFirstPerson();
          if (flag) {
@@ -97,7 +97,7 @@ public final class SHEntityRenderer {
       Minecraft mc = Minecraft.getInstance();
       if (mc.getCameraEntity() != null && mc.level != null) {
          Player player = mc.player;
-         double dist = SHHelper.getReachDistance(player, mc.gameMode.getReachDistance());
+         double dist = SHHelper.getReachDistance(player, player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE));
          double d1 = dist;
          Vec3 eye = mc.getCameraEntity().getEyePosition(partialTicks);
          if (player.isSpectator()) {

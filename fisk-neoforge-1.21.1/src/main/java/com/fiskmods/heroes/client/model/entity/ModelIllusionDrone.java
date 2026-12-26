@@ -38,6 +38,7 @@ public class ModelIllusionDrone extends EntityModel<EntityIllusionDrone> {
    private final ModelPart[][] muzzleChains;
 
    public ModelIllusionDrone(ModelPart root) {
+      super(root);
       this.root = root;
       this.muzzleChains = new ModelPart[][] {
          {root.getChild("lHalf1"), root.getChild("lHalf1").getChild("lHalf62"), root.getChild("lHalf1").getChild("lHalf62").getChild("lHalf63"), root.getChild("lHalf1").getChild("lHalf62").getChild("lHalf63").getChild("lHalf64")},
@@ -206,8 +207,8 @@ public class ModelIllusionDrone extends EntityModel<EntityIllusionDrone> {
    }
 
    @Override
-   public ModelPart root() {
-      return this.root;
+   public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+      this.root.render(pose, buffer, packedLight, packedOverlay, color);
    }
 
    /**

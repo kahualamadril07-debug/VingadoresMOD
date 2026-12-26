@@ -46,19 +46,17 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
    private static final ResourceLocation TEXTURES = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/heroes/senor_cactus_sombrero.png");
 
    public RenderCactus(EntityRendererProvider.Context context) {
-      super(context, emptyModel());
-      this.shadowRadius = 0.0F;
+      super(context, emptyModel(), 0.0F);
    }
 
    private static EntityModel<EntityCactus> emptyModel() {
-      return new EntityModel<>() {
+      return new EntityModel<EntityCactus>(new ModelPart(List.of(), Map.of())) {
          @Override
          public void setupAnim(EntityCactus entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
          }
 
          @Override
-         public ModelPart root() {
-            return new ModelPart(List.of(), Map.of());
+         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
          }
       };
    }
@@ -88,7 +86,7 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
          pose.pushPose();
          pose.translate(0.0, 0.5, 0.0);
          float ageInTicks = entity.tickCount + partialTicks;
-         this.setupRotations(entity, pose, ageInTicks, f2, partialTicks);
+         this.setupRotations(entity, pose, ageInTicks, f2, partialTicks, 1.0F);
          this.rotateTilt(entity, pose, partialTicks);
          if (!entity.isInvisible()) {
             this.renderModel(entity, pose, buffers, packedLight);
@@ -161,7 +159,7 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
    }
 
    /** Consumidor que escala o alpha (equivalente ao glColor4f do passe fantasma). */
-   private static class AlphaConsumer extends VertexConsumer {
+   private static class AlphaConsumer implements VertexConsumer {
       private final VertexConsumer delegate;
       private final float alpha;
 
@@ -171,8 +169,9 @@ public class RenderCactus extends LivingEntityRenderer<EntityCactus, EntityModel
       }
 
       @Override
-      public void addVertex(float x, float y, float z) {
+      public VertexConsumer addVertex(float x, float y, float z) {
          this.delegate.addVertex(x, y, z);
+         return this;
       }
 
       @Override

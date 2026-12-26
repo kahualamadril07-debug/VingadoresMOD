@@ -34,13 +34,12 @@ public class RenderIllusionDrone extends LivingEntityRenderer<EntityIllusionDron
    private static final ResourceLocation TEXTURES_LIGHTS = ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/entity/illusion_drone_lights.png");
 
    public RenderIllusionDrone(EntityRendererProvider.Context context) {
-      super(context, new ModelIllusionDrone(ModelIllusionDrone.createBodyLayer().bakeRoot()));
-      this.shadowRadius = 1.0F;
+      super(context, new ModelIllusionDrone(ModelIllusionDrone.createBodyLayer().bakeRoot()), 1.0F);
    }
 
    @Override
-   protected void setupRotations(EntityIllusionDrone entity, PoseStack pose, float ageInTicks, float yBodyRot, float partialTicks) {
-      super.setupRotations(entity, pose, ageInTicks, yBodyRot, partialTicks);
+   protected void setupRotations(EntityIllusionDrone entity, PoseStack pose, float ageInTicks, float yBodyRot, float partialTicks, float scale) {
+      super.setupRotations(entity, pose, ageInTicks, yBodyRot, partialTicks, scale);
       // fiel: preRenderCallback — conjugado pelo scale(-1,-1,1) seguinte (sinal invertido)
       float pitch = SHRenderHelper.interpolate(entity.getXRot(), entity.xRotO);
       pose.mulPose(new Quaternionf().rotateX(-pitch * (float) (Math.PI / 180.0)));
