@@ -560,3 +560,49 @@ smoke 2×, entrega do jar).
   e clip planes GL (lote entity), overlay de rachadura da prensa (lote
   util/entity), nametag do creetle (lote entity), RenderItemCapsShield no
   forno e passes/tint de item (lote item), metadata 1.7 via FACING (lote block)
+
+### F4p (lote item) — 2026-12-21 — CI 51884410698 `56196128` SUCCESS (fix1 APIs 1.21.1: BufferUploader em blaze3d.vertex, ctor BEWLR(dispatcher, models), dispatcher.render 4 args, partialTick via ClientRenderHandler.renderTick, CubeDeformation nos models gerados; fix2 RenderSystem em blaze3d.systems)
+- client/render/item/: os 16 renderers fiéis como BuiltinItemRenderer
+  (extends BlockEntityWithoutLevelRenderer) via RegisterClientExtensionsEvent
+  no padrão ClientProxy.registerItemRenderers + listener no FiskHeroes:
+  Small (DRIVE/BULLET caixinha 3D + glint), Highlighted (QUIVER/AMMO_BAG),
+  Charged (barra de carga TACHYON/SUBATOMIC), FlashRing (raio + ícone do
+  herói contido), SuperheroArmor (cinza + cadeado em survival bloqueado),
+  TachyonDevice/Prototype, armas em weapon/: Sword KATANA/CHOKUTO duais,
+  Tonfa dual (TonfaState bits + swing espelhado), Beretta93R/DesertEagle
+  duais (GunAnim reload/recoil + MuzzleFlash fiel renderFire/renderMuzzleFlash),
+  Scimitar, CapsShield (overlay cooldown SHIELD_THROW), BoStaff (duas
+  metades), CompoundBow (drawback, cabos, flecha sacada via dummy de
+  SHEntities.ARROW_TYPES), ColdGun/HeatGun/RipHuntersGun/ChronosRifle/
+  GrapplingGun (TexturePair lights fullbright), RuptureScythe; itens de
+  bloco via tile dummy (BulletPress, SuitFabricator NORMAL/COSMIC,
+  Treadmill, DisplayStand x4 com setColor, DisplayHologram via
+  renderSingleBlock), Pizza/PizzaBox (monte + tampa por damage), Gameboii
+- base BuiltinItemRenderer: mapeamento de contextos 1.7->1.21.1,
+  compensateHalf (cancela translate(-0.5) do ItemRenderer), guiSetup
+  (conversão slot 16px -> espaço do modelo), blockGuiHelper (helper
+  EQUIPPED_BLOCK vanilla), espelho offhand IDualItemRenderer, quads
+  imediatos (POSITION_COLOR) e fallback de sprite
+- client/model/item/: 27 models (25 gerados dos originais via
+  LayerDefinition com wrapper por grupo de UVs — AmmoBag, BatarangBvS,
+  Chokuto, ChronosRifle, ColdGun, CompoundBow, FreezeGrenade, Gameboii,
+  GrapplingGun, Grenade, HeatGun, Katana, Quiver, RipHuntersGun,
+  RuptureScythe, Scimitar, SwordSheath, TachyonDevice, TachyonPrototype,
+  ThrowingStar, Tonfa, Beretta93R, DesertEagle, BoStaff, FlashRing;
+  manuais CapsShield/RetractableShield via ShapeRenderer)
+- fix F4o: caminhos getChild aninhados completos em ModelBulletPress,
+  ModelPizzaBox, ModelTreadmill
+- assets: 39 models/item/*.json com parent minecraft:item/builtin/entity
+  (condição do dispatch); helpers comuns: ItemFlashRing.getContainedHero,
+  ItemSubatomicBattery.getCharge, ItemCapsShield.isElectromagnetic,
+  TileEntityDisplayStand.setColor, QuiverHelper.getArrowTypeToFire,
+  IGun.getBulletType público, GameboiiButtons
+- Adiados com NOTA: livery real (HeroRenderer/RenderPropLivery, lote hero —
+  sempre textura default), MiniSuit (fakePlayer ausente, sem registro),
+  DisplayCase (ItemDisplayCase sem casing, sem registro), EQUIPPED_SUIT
+  (camada do jogador, lote hero), portador em 3ª pessoa (jogador local como
+  aproximação), energy static ColdGun/Scythe + cor das luzes RipsGun
+  (RenderPropEnergyBolt/ColdGun, lote hero), ColdGunMode granada, braços
+  fake do Gameboii FP + textos/botões/tela (lote gameboii), blend aditivo
+  do muzzle flash, rolagem do glint do Small, passada RenderBlocks do
+  DisplayStand, ItemTrickArrow.getType nulo (flecha do arco, lote arrowtype)
