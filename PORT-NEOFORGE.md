@@ -1146,3 +1146,25 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; hook de render do jogador (call site do
   `EquipmentRenderer.render` em ClientRenderHandler).
+
+### Fase 6q — Camada de specials do jogador (CI `51990507491` SUCCESS, `4140cb52` fix3 de `4c5f4c8c`)
+
+- **Novo fiel**: `HeroPlayerLayer` (RenderLayer registrada via AddLayers) =
+  `onRenderPlayerSpecialsPost` original: `SHRenderHooks.renderItemIn3rdPerson`
+  (item dual no braço esquerdo, transforms fiéis) + `EquipmentRenderer.render`.
+  `ModelBipedMultiLayer.wrap(...)` embrulha as partes do `PlayerModel` vanilla.
+- **Registro dist-safe**: `SHRenderHooks.addPlayerLayers` via method-ref no
+  `FiskHeroes` — lambda direta no ctor comum carregava `RenderLayer` no
+  servidor dedicado (crash de dist; corrigido no fix3).
+- **Erros CI aprendidos**: `AddLayers` usa `getRenderer(EntityType)`
+  (retorna `EntityRenderer<Player>` — cast via Object);
+  `RenderLayer.getModel()` não existe no 1.21.1 (modelo via
+  `renderer.getModel()`, RenderLayerParent).
+- **NOTAs**: ramo BLOCK_3D custom do 3rd-person sem detecção equivalente;
+  `isFull3D` aproximado por `isGui3d`; `EQUIPPED_OFFHAND` →
+  `THIRD_PERSON_LEFT_HAND`; multipass omitido. Pre/Post do jogador (esconder
+  modelo padrão, hat layer, poses dual, capa/trick arrows de Specials.Pre),
+  `ItemHeroArmor.getArmorModel` e `RenderPlayerHand` seguem adiados.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  `getArmorModel`; ItemColdGun/Quiver integrais; entidades display.
