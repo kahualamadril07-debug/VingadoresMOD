@@ -38,7 +38,6 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 public class TileEntityDisplayStand extends TileEntityDisplayStandBase implements IMultiTile {
    private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -211,18 +210,14 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
       return this.displayProfile != null && this.displayProfile.getName() != null;
    }
 
-   @Override
-   public AABB getRenderBoundingBox() {
-      return new AABB(this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), this.worldPosition.getX() + 1, this.worldPosition.getY() + 2, this.worldPosition.getZ() + 1)
-         .inflate(1.0, 1.0, 1.0);
-   }
+   // NOTA: getRenderBoundingBox (func_94041_b do original) removido do BlockEntity 1.21.1 — culling pelo shape do bloco
 
    @Override
    public int getSizeInventory() {
       return 7;
    }
 
-   @Override
+   // fiel: func_145825_b (getName) — sem @Override: Container 1.21.1 nao expoe getDisplayName
    public Component getDisplayName() {
       return Component.translatable("gui.display_stand");
    }

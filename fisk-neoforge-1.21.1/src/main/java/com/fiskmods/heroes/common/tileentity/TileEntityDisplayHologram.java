@@ -119,17 +119,14 @@ public class TileEntityDisplayHologram extends TileEntityDisplayStandBase {
       this.rotation = rotation;
    }
 
-   @Override
-   public AABB getRenderBoundingBox() {
-      return this.playerBounds != null ? this.playerBounds : new AABB(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-   }
+   // NOTA: getRenderBoundingBox (playerBounds) removido do BlockEntity 1.21.1 — culling pelo shape do bloco
 
    @Override
    public int getSizeInventory() {
       return 6;
    }
 
-   @Override
+   // fiel: func_145825_b (getName) — sem @Override: Container 1.21.1 nao expoe getDisplayName
    public Component getDisplayName() {
       return Component.translatable("gui.display_hologram");
    }
