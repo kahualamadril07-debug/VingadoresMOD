@@ -1168,3 +1168,26 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
   `getArmorModel`; ItemColdGun/Quiver integrais; entidades display.
+
+### Fase 6r — Hook de armadura do traje (CI `51992299998` SUCCESS, `6f28a95d` fix1 de `87388661`)
+
+- **Mudança estrutural**: `ModelBipedMultiLayer extends HumanoidModel<LivingEntity>`
+  (ctor com `super(root)`; campos próprios com mesmo nome escondem os da
+  superclasse apontando para as mesmas partes — `setupAnim`/`renderToBuffer`
+  vanilla agem sobre as super-campos, os métodos Fisk sobre os próprios).
+  `wrap()` refeito sem ctor no-arg (instância compartilhada sobre raiz
+  vazia bakeada; crash de dist evitado).
+- **Novo fiel**: `HeroArmorExtension` (`IClientItemExtensions`) com o
+  `getHumanoidArmorModel(entity, stack, slot, original)` do NeoForge 1.21.1
+  (= `getArmorModel` 1.7 com entidade!): `HeroRenderer.get(iter, entity)`,
+  `bakeModel`, `armorSlot` (HEAD→0…FEET→3, ordem do `SlotType` do port),
+  `setupRenderLayers` (vazio também no original) e os campos de
+  pose/dual fiéis do original (sneak/riding/child/itemRight/itemLeft/
+  aimedBow via `isUsingItem`+`UseAnim`); ramo Battlegear omitido (outro mod).
+  Os 4 `heroArmor` registram a extensão (mesmo renderer de item de antes).
+- **Erros CI aprendidos**: o hook 1.21.1 chama-se `getHumanoidArmorModel`
+  (não `getArmorModel`) e recebe a entidade — fonte consultada na API do
+  GitHub do NeoForge (branch 1.21.1).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  RenderPlayerHand; ItemColdGun/Quiver integrais; entidades display.
