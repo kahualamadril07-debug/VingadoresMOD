@@ -14,6 +14,6 @@ public interface IJsonObject<T extends IJsonObject<T>> {
    }
 
    // fiel: heranca de pack (pai copiado na leitura — fase 6a)
-   default void inherit(T other) {
+   default void inherit(T other) throws IOException {
    }
 }
