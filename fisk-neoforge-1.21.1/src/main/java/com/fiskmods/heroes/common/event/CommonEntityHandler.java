@@ -453,7 +453,7 @@ public enum CommonEntityHandler {
             i = attacker.level()
                .registryAccess()
                .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-               .getHolder(Enchantments.LOOTING)
+               .get(Enchantments.LOOTING)
                .map(looting -> EnchantmentHelper.getTagEnchantmentLevel(looting, attacker.getMainHandItem()))
                .orElse(0);
          }
