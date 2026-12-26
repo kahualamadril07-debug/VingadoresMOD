@@ -1191,3 +1191,41 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
   RenderPlayerHand; ItemColdGun/Quiver integrais; entidades display.
+
+### Fase 6s — ItemColdGun integral + modos de arma (CI `51994325334` SUCCESS de primeira, `94ba82aa`)
+
+- **Novo fiel**: `ItemColdGun` integral (204l originais): modo GRENADE
+  (spawn server-side de `EntityColdBall` com `DamageProfiles.COLD_BALL` +
+  som + `ICooldownWeapon.setRecoil(e, stack, hero)`) e modo BEAM
+  (`startUsingItem` + `MessageSHSound("cold_gun")` via `sendToDimension`);
+  `onUseTick`: intensidade `min((count-10)/5, 1)`, alcance
+  `Rule.RANGE_COLDGUN * intensity`, dano `ModDamageSources.FREEZE` +
+  `Rule.DMG_COLDGUN` e resfriamento do alvo (TemperatureHelper -0.1),
+  formação de `ModBlocks.iceLayer` (espessura via `TileEntityIceLayer`,
+  `GriefRules.COLDGUN`, `canEntityEdit`, retry de raytrace flags 3→0),
+  `EffectRenderHandler.addPersistent(player, EffectBeam.COLD_BEAM)` no
+  cliente, `HEAT_VISION_LENGTH` = distância olho→hit, teto de 610 ticks;
+  `releaseUsing` (recoil + som `BEAM_STOP` com herói),
+  `getUseDuration` 72000, `onEntitySwing` via `SHHelper.hasLeftClickKey`,
+  `getCooldownTime` (GRENADE→`Rule.COOLDOWN_COLDGUN`, senão 4), tooltip do
+  modo (AQUA + nome localizado), `onChangeMode` com pitch
+  `0.9 - ordinal*0.1`. Hooks adaptados 1.21.1
+  (`use`/`onUseTick`/`releaseUsing`/`getUseDuration(stack, entity)`/
+  `onEntitySwing`, confirmados na fonte do NeoForge 1.21.1).
+- **Novos fiéis**: `ICooldownWeapon` (setRecoil via `Vars.RECOIL`/
+  `PREV_WEAPON_COOLDOWN`), `ColdGunMode` (`ModeState.createGunMode` +
+  permissão `USE_COLD_GUN`), `IModeChangingItem` (scroll client-side +
+  `receive` server-side), `MessageItemTrigger` (id via registry +
+  `sendToServer` otimista local), `MessageSHSound` (id int + string
+  UTF-8 ushort-prefixada, `proxy.playSound` no cliente);
+  `SHNetworkManager.Wrapper.sendToDimension` no-op (NOTA Fase 7).
+  Base reconciliada: herda `ItemGun(1)` do port (durabilidade fiel 1)
+  em vez de `ItemUntextured` do original (idem outros itens de arma).
+- **NOTAs**: metadata do `BlockIceLayer` não existe no port (bloco sem
+  propriedades) — comparação `getBlockMetadata != side` omitida;
+  `hitInfo` do MOP vira distância olho→hit; SRGs
+  `field_150395_bd/150329_H/150330_I` assumidos como
+  TALL_GRASS/WATER/LAVA (líquidos já excluídos pelo `LiquidBlock`).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  RenderPlayerHand; `Quiver` integral; entidades display.
