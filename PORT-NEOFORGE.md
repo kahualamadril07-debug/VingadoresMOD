@@ -810,3 +810,41 @@ integracao MC, asm adaptado).
   lote pack/js/hero (`AnchorHolder`/`HolderAccess`/`ModelHolder`),
   `MultiTexture`/`ResourceMap`, `IAnimatedItem`,
   `EntityDisplayHologramClient`.
+
+## F6c — Lote pack/js/hero: holders JS de render (CI 51915658430 SUCCESS, commit `1cfd462f`)
+
+- **24 holders fiéis adaptados** (`client/pack/js/hero/`): `AnchorHolder`,
+  `CubeOffset` (campos tbl do port), `AnimationHolder`/`AnimationEventHolder`
+  (sorteio por peso via `level().random`), `ModelAnimationHolder`,
+  `ModelHolder` (MultiTexture + espelho tbl), `WingAnimationHolder`,
+  `BeamConstlnHolder`, `ShapeHolder` (parse JSON inline fiel),
+  `CapePhysicsHolder`, `MeshHolder`, `TrailHolder`, `IconHolder`
+  (`IIcon` -> `TextureAtlasSprite[]`), `DataLoader`, `ResourceType`,
+  `HolderAccess` (ponte package-private).
+- **Fundação**: `mapper.Accessor` integral (só anotações; motor
+  Mapper/MapperDefaults fica p/ lote da engine JS), `common.FloatArray`,
+  `client.pack.json.hero.MultiTexture` integral, `client.render.Cape`
+  (`AxisAngle4d` -> `Vector4d` do Matrix), pacote `client.pack.js.mesh`
+  (`IMesh`/`MeshVertex`/`MeshResolution`/`JsonMesh` fiéis; `Mesh` ramo JS
+  com NOTA até `JSObject`/`JSObjectReader`), enum `Phase` local com NOTA
+  (substituto do `TickEvent.Phase` do 1.7).
+- **Suportes**: `JsonHelper` += `readArray2f` + bloco `fromJS` fiéis;
+  `JSEntity.wrap` guarda a entidade crua (campo aditivo);
+  `CachedColor` ganha as anotações `Accessor`; `util.VecMath` completado
+  (Point3f com ctors/set + novo Point2f — `javax.vecmath` não existe no
+  1.21.1; os pontos dos holders usam o shim).
+- **Adaptações documentadas**: `ModelHolder.render`/`HolderAccess.render`
+  ganharam `PoseStack`/`VertexConsumer`/luzes (tbl do port emite por
+  buffer, não GL imediato); `AnimationHolder` usa cast unchecked
+  BIPED(`ModelBipedMultiLayer`, F6a) -> `BodyAnimation`(`HumanoidModel`,
+  F5b) até o lote hero-render unificar; `HolderAccess.unbind` recebe
+  `Consumer<InitializableResource>` (JSHeroRenderer é do lote JS).
+- **Stubs NOTA**: `JsonCloud`/`JsonBeam`/`JsonParticles`/`JsonShape`
+  (cada um no seu lote json próprio) — holders correspondentes com
+  `load()` devolvendo null até lá.
+- Fixes: fix1 (shim VecMath + render tbl + cast), fix2 (imports
+  PoseStack/VertexConsumer no HolderAccess).
+- Adiados: lotes json/cloud, json/beam, json/particles, json/shape;
+  engine JS (`JSObject`, `JSHeroRenderer`, `Mapper`); `AccessorType`
+  completo (lote accessor); lote hero-effect/props; lote hero-render
+  (bake + passes); `ResourceMap`/`ResourceVarTx`.
