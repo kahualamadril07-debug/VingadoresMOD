@@ -63,8 +63,8 @@ public class RenderItemCharged extends BuiltinItemRenderer {
       buffer.addVertex(matrix, x, y + height, z).setColor(color1);
       buffer.addVertex(matrix, x + width, y + height, z).setColor(color2);
       buffer.addVertex(matrix, x + width, y, z).setColor(color2);
-      net.minecraft.client.renderer.RenderSystem.enableBlend();
-      net.minecraft.client.renderer.RenderSystem.defaultBlendFunc();
+      com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+      com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
       BufferUploader.drawWithShader(buffer.build());
    }
 
