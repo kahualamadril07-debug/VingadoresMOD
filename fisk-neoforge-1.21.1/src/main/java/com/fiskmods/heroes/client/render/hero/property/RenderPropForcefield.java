@@ -63,11 +63,6 @@ public class RenderPropForcefield extends AbstractRenderPropColor {
       return this;
    }
 
-   // NOTA (lote render/hero): AbstractRenderProp.isActive (toggle da prop)
-   protected boolean isActive(Entity entity) {
-      return true;
-   }
-
    // fiel: registro do efeito persistente (hook de tick da prop no lote
    // render/hero; Phase.END do original = tick de cliente pos)
    public void onClientTick(LivingEntity entity, HeroIteration iter, int slot) {
