@@ -1326,3 +1326,31 @@ integracao MC, asm adaptado).
   RenderPlayerHand (ASM); entidades display; grapples (updates fase 3);
   `CommonSuitHandler`/`SuitMovementHandler` (tickSuitEntity vazio c/ NOTA);
   `MessagePlayerJoin`/`MessageKnockback` (rede F7).
+
+### Fase 6w — RenderPlayer Pre/Post + Specials.Pre (CI `52010704173` SUCCESS de primeira, `7a327bd6`)
+
+- **Completado fiel**: `onRenderPlayerPre` integral — invisibilidade
+  ponderada de verdade via novo `SHClientUtils.getInvisibility`
+  (ramo Martian Manhunter adiado c/ NOTA: renderers não portados) em
+  vez do predicado booleano provisório; esconder partes do modelo
+  padrão quando `!shouldRenderDefaultModel` (pivot y=256 nas 7 partes;
+  os 3 modelos 1.7.10 viram o modelo único); novo `onRenderPlayerPost`
+  (LOWEST) resetando os pivots. **Specials.Pre** via nova camada
+  `HeroArrowsLayer` (registrada antes da `HeroPlayerLayer` no
+  `SHRenderHooks.addPlayerLayers`): flechas cravadas com parte/ponto
+  aleatórios do modelo, orientação randômica fiel e render via
+  `EntityRenderDispatcher` (`85.0F + partialTicks` como no original);
+  cancelamento invisível/shadowform preservado.
+- **NOTAs**: troca do headwear (`fixHatLayer`/`ModelRendererHatLayer`)
+  sem equivalente — capacete do herói pelo `EquipmentRenderer`;
+  pose dual do Pre (`aimRight`/`aimBow`) sem equivalente — `setupAnim`
+  sobrescreve, pose vive na camada (`renderItemIn3rdPerson`);
+  supressão de capa (`renderCape`) e capa de disfarce adiadas (lote
+  capa/shape-shift); display stands não portados; ponto aleatório na
+  parte aproximado (`ModelPart` não expõe cubos).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
+  display; grapples (updates fase 3);
+  `CommonSuitHandler`/`SuitMovementHandler`; `MessagePlayerJoin`/
+  `MessageKnockback` (rede F7); capa de disfarce; renderers Martian
+  Manhunter.
