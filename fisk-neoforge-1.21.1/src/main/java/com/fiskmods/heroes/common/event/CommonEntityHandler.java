@@ -450,7 +450,12 @@ public enum CommonEntityHandler {
          && entity.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
          int i = 0;
          if (event.getSource().getEntity() instanceof Player attacker) {
-            i = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.LOOTING, attacker.getMainHandItem());
+            i = attacker.level()
+               .registryAccess()
+               .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+               .getHolder(Enchantments.LOOTING)
+               .map(looting -> EnchantmentHelper.getTagEnchantmentLevel(looting, attacker.getMainHandItem()))
+               .orElse(0);
          }
 
          // NOTA (1.21.1): captureDrops/func_145779_a do original -> event.getDrops() direto
