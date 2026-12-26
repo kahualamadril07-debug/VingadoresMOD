@@ -26,9 +26,13 @@ import net.neoforged.api.distmarker.OnlyIn;
  * o lote de assets (sons mudos ate la).
  */
 @OnlyIn(Dist.CLIENT)
-public class MovingSoundGameboii extends AbstractTickableSoundInstance implements ISoundInstance {
+public class MovingSoundGameboii extends AbstractTickableSoundInstance {
    public final LivingEntity entity;
    public final Sound.Category category;
+   // NOTA (1.21.1): o stop() do AbstractTickableSoundInstance e final —
+   // o ISoundInstance da engine vira wrapper no MCGameboiiSystem; o stop
+   // externo apenas sinaliza e o tick para (mesmo regime do original)
+   public boolean stopRequested;
    private final float defVolume;
    private final float defPitch;
 
@@ -40,13 +44,6 @@ public class MovingSoundGameboii extends AbstractTickableSoundInstance implement
       this.defVolume = this.volume = volume;
    }
 
-   // NOTA (1.21.1): o stop() protegido do AbstractTickableSoundInstance nao
-   // satisfaz o ISoundInstance (publico) — exposicao publica delegando
-   @Override
-   public void stop() {
-      super.stop();
-   }
-
    @Override
    public void setVolume(float volume) {
    }
@@ -54,7 +51,8 @@ public class MovingSoundGameboii extends AbstractTickableSoundInstance implement
    @Override
    public void tick() {
       Minecraft mc = Minecraft.getInstance();
-      if (!this.entity.isRemoved()
+      if (!this.stopRequested
+         && !this.entity.isRemoved()
          && this.entity.getMainHandItem().getItem() == ModItems.gameboii
          && (this.entity != mc.player || mc.screen instanceof GuiGameboii)) {
          this.x = this.entity.getX();

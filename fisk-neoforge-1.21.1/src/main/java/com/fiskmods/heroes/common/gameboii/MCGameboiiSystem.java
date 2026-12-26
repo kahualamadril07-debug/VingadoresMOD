@@ -58,7 +58,18 @@ public class MCGameboiiSystem extends GameboiiSystem {
       return (category, volume, pitch) -> {
          MovingSoundGameboii sound = new MovingSoundGameboii(location, this.mc.player, category, volume, pitch);
          this.mc.getSoundManager().play(sound);
-         return sound;
+         // NOTA (1.21.1): ISoundInstance via wrapper — o stop() do som e
+         // final na base; o wrapper sinaliza e o tick encerra o som
+         return new com.fiskmods.gameboii.sound.ISoundInstance() {
+            @Override
+            public void stop() {
+               sound.stopRequested = true;
+            }
+
+            @Override
+            public void setVolume(float volume) {
+            }
+         };
       };
    }
 
