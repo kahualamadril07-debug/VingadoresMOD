@@ -2,9 +2,9 @@
 // NOTA (1.21.1): registrados os efeitos ja portados (cape, wingsuit,
 // animation, arm_animation, overlay, glowerlay, arm_overlay, wings, ears,
 // antennae, flames, vibration, metal_heat, booster + os 21 prop-Effects
-// da fase 6g e o invisibility); os demais efeitos JSON (archery, chest,
-// sheaths, shield, opening_mask, spell, mantapack, chestplate, model,
-// beam) entram com os lotes seguintes.
+// da fase 6g, o invisibility e os 11 efeitos JSON da F6j — TODOS os efeitos
+// do original registrados (spell/beam com NOTA dos lotes json/shape e
+// json/beam).
 package com.fiskmods.heroes.client.render.hero.effect;
 
 import com.fiskmods.heroes.client.render.hero.property.RenderPropChargedBeam;
@@ -51,6 +51,17 @@ public class HeroEffectManager {
       register("metal_heat", HeroEffectMetalHeat.class);
       register("booster", HeroEffectBooster.class);
       register("wingsuit", HeroEffectWingsuit.class);
+      register("archery", HeroEffectArchery.class);
+      register("chest", HeroEffectChest.class);
+      register("chestplate", HeroEffectChestplate.class);
+      register("deadpool_sheath", HeroEffectDeadpoolSheath.class);
+      register("prometheus_sheath", HeroEffectPrometheusSheath.class);
+      register("mantapack", HeroEffectMantaJetpack.class);
+      register("opening_mask", HeroEffectOpeningMask.class);
+      register("shield", HeroEffectShield.class);
+      register("spell", HeroEffectSpell.class);
+      register("model", HeroEffectModel.class);
+      register("beam", HeroEffectBeam.class);
       register("charged_beam", RenderPropChargedBeam.Effect.class);
       register("cold_gun", RenderPropColdGun.Effect.class);
       register("energy_blast", RenderPropEnergyBlast.Effect.class);
