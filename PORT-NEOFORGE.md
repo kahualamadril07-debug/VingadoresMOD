@@ -606,3 +606,43 @@ smoke 2×, entrega do jar).
   fake do Gameboii FP + textos/botões/tela (lote gameboii), blend aditivo
   do muzzle flash, rolagem do glint do Small, passada RenderBlocks do
   DisplayStand, ItemTrickArrow.getType nulo (flecha do arco, lote arrowtype)
+
+### F4q (lote entity restante: cactus/drone/camera) — 2026-12-21 — CI 51894818741 `ac840c88` SUCCESS (fix1 assinaturas 1.21.1: ctor LivingEntityRenderer com shadowRadius, setupRotations com scale, EntityModel(Function) + renderToBuffer abstrato, VertexConsumer interface; fix2 setColor(int) abstrato)
+- client/render/entity/: RenderCactus fiel (pilha de blocos de cacto via
+  renderSingleBlock, yaw corpo/cabeca proprios com clamp de montaria,
+  tilt de caminhada do rotateCorpse, +0.5 de altura, fantasma alpha 0.15
+  via consumidor com alpha escalado sobre entityTranslucent, transladado
+  para cima quando invisivel ao jogador) com model dummy vazio;
+  RenderIllusionDrone fiel com render() proprio nos 3 passes (corpo com
+  fade de cloak targetless na cor ARGB, luzes fullbright em
+  entityTranslucent, muzzle flash via estatico quando atira) e
+  preRenderCallback conjugado em setupRotations (pitch + translate antes
+  do scale(-1,-1,1)); RenderCactusSpike (renderer que faltava: yaw/pitch
+  interpolados -90, -0.1, escala 0.4)
+- client/model/entity/ModelIllusionDrone gerado dos 148 EffectModelRenderer
+  originais (LayerDefinition 128x64, mirror/hierarquia fiéis, gerador
+  /tmp/gen_drone.py); o EffectModelRenderer vira dois modos: passe normal
+  (renderToBuffer) e renderMuzzleFlashes percorrendo as cadeias de
+  ancestrais das 4 partes de flash com translateAndRotate (tipos 0-3 fiéis,
+  SHRenderHooks.renderFire via MuzzleFlash.renderFire publico novo)
+- client/model/ModelSpike port fiel via ShapeRenderer (32 vertices conferidos
+  contra o original)
+- SHEntityRenderer como helper estatico (no original substituia o
+  EntityRenderer via ASM; sem mixin no 1.21.1): orientCamera LIGADO via
+  RenderFrameEvent.Pre (impulso de web-rappel por deltas de mouse de
+  mc.mouseHandler, primeira pessoa, invertYMouse), getMouseOver portado
+  fiel NAO ligado (alcance via SHHelper.getReachDistance + atributo
+  BLOCK_INTERACTION_RANGE, loop de entidades com clip de AABB)
+- comum: EntityIllusionDrone com cloakTimer + flags DW (targetless/shooting
+  com setters fiéis); registros CACTUS/CACTUS_SPIKE/ILLUSION_DRONE no
+  ClientProxy + listener SHEntityRenderer no FiskHeroes
+- APIs 1.21.1 confirmadas via CI: LivingEntityRenderer(Context, model,
+  shadowRadius); setupRotations(entity, pose, ageInTicks, yBodyRot,
+  partialTicks, scale); EntityModel(Function<ResourceLocation,RenderType>)
+  com renderToBuffer abstrato e SEM root(); VertexConsumer e interface
+  fluente (setColor(int,int,int,int) abstrato)
+- Adiados com NOTA: sombrero do cactus (SHResourceHandler/JsonModel, lote
+  shape), eyeHeight do PlayerPerspective (lote perspective), toggle
+  field_71415_G + Display.isActive (sem equivalentes), campo pointedEntity
+  do Minecraft 1.7, depthMask dos passes translucidos, blend aditivo do
+  flash, escala real (atributo) no setupRotations dos nossos renderers
