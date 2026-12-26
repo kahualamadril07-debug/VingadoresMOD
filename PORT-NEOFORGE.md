@@ -1486,3 +1486,31 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM, + nametag do
   disguise); entidades display; capa de disfarce;
   renderers Martian Manhunter
+
+### Fase 6ab — Renderers Martian Manhunter (JSON) (CI `52024130573` SUCCESS, `bda14870`)
+
+- **Completado fiel**: novos `HeroRendererMartianManhunterJson`
+  (`shouldRenderDefaultModel` sempre false; `preRenderArm` com a
+  decisão fiel de shape-shift — retorna false disfarçado, com/sem
+  transição) e `ModelMartianManhunter` (`renderBody` moderno:
+  opacidade via `getInvisibility`, `depthMask(false)` nos passes
+  não-2/3 conforme invisibilidade, fade de transição
+  `1-sin(t·π)`). Loader escolhe a variante para
+  `fiskheroes:martian_manhunter[_comics]` (como no original) e
+  **`SHClientUtils.getInvisibility`** ganha o ramo proporcional ao
+  movimento (`clamp(|motion|/20, 0, 0.1)`) quando o renderer é o
+  Martian Json.
+- **Mapeamentos 1.21.1 apurados**: bake tardio do modelo via
+  `HeroRenderer.bakeModel()` sobrescrito na subclasse (instancia o
+  `ModelMartianManhunter`); `glDepthMask` → `RenderSystem.depthMask`;
+  `instanceof` em `getInvisibility` seguro (só roda no cliente).
+- **NOTAs**: ramo DISGUISE do `renderBody` (desenhar o modelo player
+  com a skin do disfarce, poses sincronizadas e alpha por from/to)
+  adiado p/ lote de render próprio; desenho do braço disfarçado e
+  crossfade GL do `preRenderArm` no lote `RenderPlayerHand` (ASM);
+  variante JS (`HeroRendererMartianManhunter extends HeroRendererJS`)
+  adiada com a engine JS.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM, + nametag do
+  disguise e braço do Martian); entidades display; capa de disfarce;
+  renderNormal do modelo Martian disfarçado
