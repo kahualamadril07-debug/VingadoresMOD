@@ -525,13 +525,4 @@ public class SHHelper {
       }
    }
 
-   // fiel: incendeia a entidade (original: ignite — func_70015_d(seconds))
-   public static boolean ignite(Entity entity, int seconds) {
-      if (seconds <= 0 || !(entity instanceof LivingEntity) && !(entity instanceof com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow)) {
-         return false;
-      }
-
-      entity.setRemainingFireTicks(seconds * 20);
-      return true;
-   }
 }

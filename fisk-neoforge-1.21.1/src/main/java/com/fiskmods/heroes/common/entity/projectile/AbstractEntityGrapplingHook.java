@@ -116,6 +116,6 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile {
          pos = this.getShooter().blockPosition();
       }
 
-      return this.level().hasChunkAt(pos) ? this.level().getBrightness(pos) : 0.0F;
+      return this.level().hasChunkAt(pos) ? this.level().getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) / 15.0F : 0.0F;
    }
 }

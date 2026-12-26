@@ -109,7 +109,7 @@ public class EntityGrappleArrow extends EntityTrickArrow {
       Entity target = hit.getEntity();
       if (target != null && target != this.getShooter()) {
          if (this.isBurningInternal() && this.canTargetEntity(target)) {
-            SHHelper.ignite(target, 5);
+            SHHelper.ignite(target, 100);
          }
 
          if (target instanceof LivingEntity living && !(target instanceof Enderman)) {
