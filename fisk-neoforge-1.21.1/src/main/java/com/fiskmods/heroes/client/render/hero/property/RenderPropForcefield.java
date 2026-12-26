@@ -2,6 +2,10 @@ package com.fiskmods.heroes.client.render.hero.property;
 
 import com.fiskmods.heroes.client.model.ModelSphere;
 import com.fiskmods.heroes.client.pack.json.FloatData;
+import com.fiskmods.heroes.client.pack.json.JsonHelper;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import java.io.IOException;
 import com.fiskmods.heroes.client.render.effect.EffectForcefield;
 import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
@@ -20,10 +24,9 @@ import org.joml.Vector3f;
 
 /**
  * Port fiel de RenderPropForcefield (1.7.10): esfera de forca do heroi.
- * NOTA (1.21.1/lote render/hero): isActive (AbstractRenderProp), o hook
- * onClientTick e a leitura JSON da prop Effect (data/translation/rotation/
- * scale/shape) entram com o sistema de props; a cor vai ao DrawnShape e a
- * matriz de textura do GL vira Matrix3f de UV.
+ * NOTA (1.21.1): a cor vai ao DrawnShape e a matriz de textura do GL vira
+ * Matrix3f de UV; Effect.read fiel desde a fase 6h (set(float[],...) do
+ * Vector3f vira set(x,y,z); shape int[] via Integer[] generico).
  */
 public class RenderPropForcefield extends AbstractRenderPropColor {
    private static final Map<Integer, ModelSphere> MODELS = new HashMap<>();
@@ -130,5 +133,52 @@ public class RenderPropForcefield extends AbstractRenderPropColor {
 
    private static ModelSphere getModel(int equatorSegs, int domeSegs) {
       return MODELS.computeIfAbsent(Objects.hash(equatorSegs, domeSegs), k -> new ModelSphere(1.0F, equatorSegs, domeSegs));
+   }
+
+   public static class Effect extends AbstractRenderPropColor.Effect<RenderPropForcefield> {
+
+      public Effect() {
+      }
+
+      @Override
+      public HeroRenderProp create() {
+         return new RenderPropForcefield();
+      }
+
+      @Override
+      public void read(JsonReader in, String name, JsonToken next) throws IOException {
+         if (name.equals("data")) {
+            this.prop.data = FloatData.read(in);
+         } else if (next == JsonToken.BEGIN_ARRAY) {
+            float[] values;
+            switch (name) {
+               case "translation", "offset" -> {
+                  values = JsonHelper.readArray3f(in);
+                  this.prop.offset.set(values[0], values[1], values[2]);
+               }
+               case "rotation" -> {
+                  values = JsonHelper.readArray3f(in);
+                  this.prop.rotation.set(values[0], values[1], values[2]);
+               }
+               case "scale" -> {
+                  values = JsonHelper.readArray3f(in);
+                  this.prop.renderScale.set(values[0], values[1], values[2]);
+               }
+               case "shape" -> {
+                  Integer[] ints = JsonHelper.readArray(in, new Integer[0], d -> (int)Math.round(d));
+                  int[] shape = new int[ints.length];
+
+                  for (int i = 0; i < ints.length; i++) {
+                     shape[i] = ints[i];
+                  }
+
+                  this.prop.shape = shape;
+               }
+               default -> in.skipValue();
+            }
+         } else {
+            super.read(in, name, next);
+         }
+      }
    }
 }
