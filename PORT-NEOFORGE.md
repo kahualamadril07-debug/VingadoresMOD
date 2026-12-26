@@ -1514,3 +1514,32 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM, + nametag do
   disguise e braço do Martian); entidades display; capa de disfarce;
   renderNormal do modelo Martian disfarçado
+
+### Fase 6ac — Entidades display + tiles (CI `52026940915` SUCCESS, `84d44ef6`)
+
+- **Completado fiel**: entidades player de exibição (`DisplayEntity`,
+  `EntityDisplayStandServer` FakePlayer, `EntityDisplayStandBaseClient`,
+  `EntityDisplayStandClient`, `EntityDisplayHologramServer/Client`,
+  `EntityBookPlayer`, `EntityRenderItemPlayer`), `DataHolderProxy`
+  (syncer `NONE`), tiles integrais (`TileEntityContainer`,
+  `TileEntityDisplayStandBase`, `TileEntityDisplayStand`,
+  `TileEntityDisplayHologram` com transição/interferência e markers
+  de update), tickers nos blocos display e dispatch do `fakePlayer`
+  no `RenderDisplayStand`.
+- **Mapeamentos 1.21.1 apurados**: `BlockEntityTicker` em
+  `net.minecraft.world.level.block.entity`; NBT `saveAdditional(tag,
+  registries)`; `ItemStack.parseOptional(registries, tag)` (sem
+  Optional); `clearContent` (Clearable); `GameProfile.isComplete()`
+  inexistente → `getId() == null` + serialização NBT manual do
+  perfil (formato 1.7); `EntityRenderDispatcher.render` exige
+  `yaw` explícito; `getUpdatePacket` tipado
+  `ClientGamePacketListener`; `getRenderBoundingBox` e
+  `getDisplayName` removidos do contrato 1.21.1;
+  `User.getGameProfile()` inexistente.
+- **NOTAs**: `getCasing()` stub (parse `ItemDisplayCase` adiado);
+  migração multi-tile `BlockDisplayStand.migrate` adiada; rede
+  `receive` F7; `ASMHooks.onEntityRemoved` lote ASM;
+  `FabricatorDummy*` omitidos (sem uso externo no original);
+  pose do manequim com `fakePlayer` (model.render 1.7) lote render.
+- Adiados: HUD JS; engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian
