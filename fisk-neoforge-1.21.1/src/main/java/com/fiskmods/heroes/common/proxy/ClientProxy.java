@@ -18,7 +18,31 @@ import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
 import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
 import com.fiskmods.heroes.client.texture.IconTextureMap;
+import com.fiskmods.heroes.client.render.tile.RenderBulletPress;
+import com.fiskmods.heroes.client.render.tile.RenderCreetleJar;
+import com.fiskmods.heroes.client.render.tile.RenderDensityAnomaly;
+import com.fiskmods.heroes.client.render.tile.RenderDisplayHologram;
+import com.fiskmods.heroes.client.render.tile.RenderDisplayStand;
+import com.fiskmods.heroes.client.render.tile.RenderPizza;
+import com.fiskmods.heroes.client.render.tile.RenderPizzaBox;
+import com.fiskmods.heroes.client.render.tile.RenderPizzaOven;
+import com.fiskmods.heroes.client.render.tile.RenderSuitDatabase;
+import com.fiskmods.heroes.client.render.tile.RenderSuitFabricator;
+import com.fiskmods.heroes.client.render.tile.RenderTreadmill;
 import com.fiskmods.heroes.common.entity.SHEntities;
+import com.fiskmods.heroes.common.registry.RegistryBuilder;
+import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
+import com.fiskmods.heroes.common.tileentity.TileEntityCreetleJar;
+import com.fiskmods.heroes.common.tileentity.TileEntityDensityAnomaly;
+import com.fiskmods.heroes.common.tileentity.TileEntityDisplayHologram;
+import com.fiskmods.heroes.common.tileentity.TileEntityDisplayStand;
+import com.fiskmods.heroes.common.tileentity.TileEntityPizza;
+import com.fiskmods.heroes.common.tileentity.TileEntityPizzaBox;
+import com.fiskmods.heroes.common.tileentity.TileEntityPizzaOven;
+import com.fiskmods.heroes.common.tileentity.TileEntitySuitDatabase;
+import com.fiskmods.heroes.common.tileentity.TileEntitySuitFabricator;
+import com.fiskmods.heroes.common.tileentity.TileEntityTreadmill;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import com.fiskmods.heroes.common.entity.projectile.EntityRottenTomato;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -151,6 +175,22 @@ public class ClientProxy extends CommonProxy {
       // fiel: um renderer por tipo de flecha truque (RenderTrickArrow despacha por ArrowType)
       SHEntities.ARROW_TYPES.values().forEach(holder -> event.registerEntityRenderer((EntityType)holder.get(), RenderTrickArrow::new));
       event.registerEntityRenderer(SHEntities.ROTTEN_TOMATO.get(), ctx -> new ThrownItemRenderer<EntityRottenTomato>(ctx, 1.0F, false)); // 1.21.1: item via getDefaultItem()
+   }
+
+   // fiel: bindTileEntitySpecialRenderer do original (ClientProxy 1.7.10) —
+   // lote tile: os 11 renderers registrados pelos tipos do RegistryBuilder
+   public void registerBlockEntityRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityBulletPress>)RegistryBuilder.getTileType("TileEntityBulletPress"), RenderBulletPress::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityCreetleJar>)RegistryBuilder.getTileType("TileEntityCreetleJar"), RenderCreetleJar::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDensityAnomaly>)RegistryBuilder.getTileType("TileEntityDensityAnomaly"), RenderDensityAnomaly::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDisplayHologram>)RegistryBuilder.getTileType("TileEntityDisplayHologram"), RenderDisplayHologram::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDisplayStand>)RegistryBuilder.getTileType("TileEntityDisplayStand"), RenderDisplayStand::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizza>)RegistryBuilder.getTileType("TileEntityPizza"), RenderPizza::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizzaBox>)RegistryBuilder.getTileType("TileEntityPizzaBox"), RenderPizzaBox::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizzaOven>)RegistryBuilder.getTileType("TileEntityPizzaOven"), RenderPizzaOven::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntitySuitDatabase>)RegistryBuilder.getTileType("TileEntitySuitDatabase"), RenderSuitDatabase::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntitySuitFabricator>)RegistryBuilder.getTileType("TileEntitySuitFabricator"), RenderSuitFabricator::new);
+      event.registerBlockEntityRenderer((BlockEntityType<TileEntityTreadmill>)RegistryBuilder.getTileType("Treadmill"), RenderTreadmill::new);
    }
 
    @Override

@@ -35,4 +35,25 @@ public class BlockDensityAnomaly extends BaseEntityBlock {
    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
       return CODEC;
    }
+
+   // fiel: passe do renderizador TESR (RenderDensityAnomaly alterna 1/0)
+   public static int renderPass;
+
+   // fiel: tipo do núcleo por metadata (get() com fallback POSITIVE)
+   public enum CoreType {
+      POSITIVE(false),
+      NEGATIVE(true),
+      BLACK(false),
+      WHITE(true);
+
+      public final boolean isCollidable;
+
+      CoreType(boolean collidable) {
+         this.isCollidable = collidable;
+      }
+
+      public static CoreType get(int metadata) {
+         return metadata >= 0 && metadata < values().length ? values()[metadata] : POSITIVE;
+      }
+   }
 }

@@ -5,11 +5,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Port fiel de TileEntitySuitDatabase (1.7.10) para NeoForge 1.21.1.
- * Estrutura fiel; comportamento completo (NBT/tick/rede) portado na fase 3/7.
- */
+/** Port fiel de TileEntitySuitDatabase (1.7.10): campos do renderer fiéis; comportamento na fase entity. */
 public class TileEntitySuitDatabase extends BlockEntity {
+   public int playersUsing;
+   public float openTimer;
+   public float prevOpenTimer;
+
    public TileEntitySuitDatabase(BlockPos pos, BlockState state) {
       super(com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntitySuitDatabase"), pos, state);
    }

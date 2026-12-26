@@ -147,6 +147,8 @@ public class FiskHeroes {
          modEventBus.addListener(com.fiskmods.heroes.client.particle.SHParticlesClient::registerProviders);
          // fiel: registerEntityRenderers() no ClientProxy.init original
          modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerEntityRenderers(e));
+         // fiel: bindTileEntitySpecialRenderer no ClientProxy.init original (lote tile)
+         modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerBlockEntityRenderers(e));
          // fiel: registerEventHandler(guiOverlay) no ClientProxy original (HUD)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.proxy.ClientProxy.getGuiOverlay());
       }

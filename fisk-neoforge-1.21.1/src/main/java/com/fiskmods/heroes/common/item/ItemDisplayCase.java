@@ -19,6 +19,11 @@ public class ItemDisplayCase extends net.minecraft.world.item.Item {
       public void setCorners(com.fiskmods.heroes.common.BlockStack s) { this.corners = s; }
       public void setFront(com.fiskmods.heroes.common.BlockStack s) { this.front = s; }
       public void setWalls(com.fiskmods.heroes.common.BlockStack s) { this.walls = s; }
+
+      // fiel: bottom nao-nulo e nao-ar
+      public boolean hasBaseplate() {
+         return this.bottom != null && this.bottom.block != net.minecraft.world.level.block.Blocks.AIR;
+      }
    }
 
    // fiel: setCasing (NBT "Top"/"Bottom"/"Corners"/"Front"/"Walls" — lógica original; SaveHelper p/ NBT 1.21.1)

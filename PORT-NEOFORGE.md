@@ -541,3 +541,22 @@ smoke 2×, entrega do jar).
   comportamento das flechas (lote entity), splash do vial (lote item),
   identificação SRG de item em Excessive/Gross/GrapplingHook (lote item),
   RenderGrapplingPair (lote entity)
+
+### F4o (lote tile) — 2026-12-21 — CI pendente neste commit
+- client/render/tile/: os 11 renderizadores fiéis (BulletPress, CreetleJar,
+  DensityAnomaly, DisplayHologram, DisplayStand, Pizza, PizzaBox, PizzaOven,
+  SuitDatabase, SuitFabricator, Treadmill) como BlockEntityRenderer
+- client/model/tile/: 8 models (BulletPress/CreetleJar/PizzaBox/
+  SuitFabricator/Treadmill gerados dos originais via LayerDefinition com
+  wrapper por grupo de UVs; Mannequin/MiniPizza/Pizza manuais via
+  ShapeRenderer); ModelTreadmill com a animação das tracks fiel
+- common/tileentity: membros fiéis dos renderers nos 10 shells (timers,
+  inventários, getters); blocks com CoreType/renderPass (DensityAnomaly),
+  isFront/isVertical (SuitFabricator), isTop (DisplayStand);
+  ItemDisplayCase.DisplayCase.hasBaseplate
+- registro: ClientProxy.registerBlockEntityRenderers (tipos do
+  RegistryBuilder) + listener no FiskHeroes
+- Adiados com NOTA: fake players (hologram/fabricator/display stand vestido)
+  e clip planes GL (lote entity), overlay de rachadura da prensa (lote
+  util/entity), nametag do creetle (lote entity), RenderItemCapsShield no
+  forno e passes/tint de item (lote item), metadata 1.7 via FACING (lote block)

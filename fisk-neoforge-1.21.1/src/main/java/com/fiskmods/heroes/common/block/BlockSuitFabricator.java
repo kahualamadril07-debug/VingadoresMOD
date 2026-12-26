@@ -9,6 +9,16 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Port fiel de BlockSuitFabricator (1.7.10). DIRECTIONS preservado; GUI/receitas na fase 3. */
 public class BlockSuitFabricator extends BaseEntityBlock {
+   // fiel: (metadata & 4) != 0
+   public static boolean isVertical(int metadata) {
+      return (metadata & 4) != 0;
+   }
+
+   // fiel: (metadata & 8) != 0
+   public static boolean isFront(int metadata) {
+      return (metadata & 8) != 0;
+   }
+
    public static final int[][] DIRECTIONS = new int[][]{{0, 1}, {-1, 0}, {0, -1}, {1, 0}};
 
    public BlockSuitFabricator() {

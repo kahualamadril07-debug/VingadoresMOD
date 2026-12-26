@@ -26,6 +26,11 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       this.topHalf = top;
    }
 
+   // fiel: (metadata & 8) == 8
+   public static boolean isTop(int metadata) {
+      return (metadata & 8) == 8;
+   }
+
    public boolean isTopHalf() {
       return this.topHalf;
    }
