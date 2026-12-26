@@ -80,8 +80,8 @@ public class Matrix extends GLProxy {
    }
 
    public void transform(Vector3f point) {
-      Vector3f result = this.matrixStack.peek().transformPosition(point, new Vector3f());
-      point.set(result.x, result.y, result.z);
+      Vector3d result = this.matrixStack.peek().transformPosition(new Vector3d(point.x, point.y, point.z), new Vector3d());
+      point.set((float)result.x, (float)result.y, (float)result.z);
    }
 
    public Vector3f getTranslation() {
