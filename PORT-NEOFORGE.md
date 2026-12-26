@@ -848,3 +848,41 @@ integracao MC, asm adaptado).
   engine JS (`JSObject`, `JSHeroRenderer`, `Mapper`); `AccessorType`
   completo (lote accessor); lote hero-effect/props; lote hero-render
   (bake + passes); `ResourceMap`/`ResourceVarTx`.
+
+## F6d — Fundação hero-effect/props + cadeia de recursos (CI 51917746798 SUCCESS, commit `31cce5fc`)
+
+- **`HeroEffectJson`** fiel (registro `HashBiMap` por chave, `read` com
+  `applicable`/`effectId`/`conditionals`, `bindTexture` via
+  `RenderSystem.setShaderTexture` c/ NOTA, `push/popTexture` GL11 crus) e
+  **`AbstractHeroEffectProp`** fiel (instancia prop + liga `conditionals`
+  como predicado).
+- **`RenderPropOpacity`** integral (+ seu `Effect`) — e o `HeroRenderer`
+  fecha as NOTAs do F6b: `shouldRenderDefaultModel`/`preRender` fiéis
+  (depthMask via `RenderSystem`, alpha via `SHRenderHelper`);
+  `PropAccess.getOpacity` fiel.
+- **`HeroRenderProp`** evoluiu fiel: `extends InitializableResource
+  implements HeroRenderer.Pass`, `REGISTRY`/`register`/`get`/`getKey`/
+  `create`, `setCondition`, `load`/`onClientTick` vazios (o `getHex` do
+  stub F4 foi preservado c/ NOTA — lote props completo depois unifica).
+- **`HeroEffectCape`/`HeroEffectWingsuit`**: cálculos e geometria
+  literais, emissão `PoseStack`/`VertexConsumer` (Tessellator do 1.7 não
+  existe); ganchos `postRender*` aguardam pose/consumer do lote
+  hero-render (NOTA — `render(...)` completo pronto p/ ligar). Física da
+  capa: `chasingPos` (removido no 1.21.1) e SRGs `71107/71109` sem
+  mapeamento valem 0.0F c/ NOTA até o lote de perspectiva.
+- **Cadeia de recursos fiel**: `Conditionals`, `JsonHeroVar`,
+  `TexturePath`, `TexturePathModifier`, `IResourceVar`, `ResourceVar`,
+  `ResourceVarTx`, `ResourceMap` (índice de slot 1.7 -> `EquipmentSlot`);
+  `SHResourceHandler` += `listen`/`compute` fiéis (`IdentityHashMap`
+  p/ `ItemStack` — semântica de identidade do 1.7).
+- **Stubs NOTA**: `HeroRendererJson`/`JsonHeroRenderer` (lote
+  json/hero-renderer; só membros usados: `json`/`model`/`variables`/
+  `getResource`). O `JSVarInterpreter` do port já era fiel integral —
+  restaurado após sobrescrita acidental por stub no lote (fix1).
+- **ModelHelper**: wingsuit/cape via `hasEffect` real (base devolve
+  false até o `HeroRendererJson` real); `Vectors` += helpers `Point3f`
+  fiéis (avg/normalize/subtract/crossProduct/computeNormals/interpolate).
+- Adiados: demais 25 efeitos concretos + `HeroEffectManager` (registro
+  completo quando os `RenderProp*.Effect` existirem); lote props
+  integral (20 `RenderProp*`); lote hero-render (passes/`detectPass`/
+  bake); lote json/hero-renderer; engine JS (`JSScript` real).
