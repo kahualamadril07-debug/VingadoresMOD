@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
  * Port fiel-adaptado (integração NeoForge 1.21.1): atributos das entidades mob do mod
  * (1.7.10 registrava via EntityLiving.getSharedAttributes no ctor — 1.21.1 exige evento).
  */
-@EventBusSubscriber(modid = FiskHeroes.MODID)
+@EventBusSubscriber(modid = FiskHeroes.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class SHEntityAttributes {
    @SubscribeEvent
    public static void onAttributes(EntityAttributeCreationEvent event) {
