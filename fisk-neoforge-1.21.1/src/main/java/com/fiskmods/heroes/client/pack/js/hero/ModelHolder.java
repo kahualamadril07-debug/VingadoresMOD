@@ -9,6 +9,8 @@ import com.fiskmods.heroes.mapper.Accessor;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
@@ -116,12 +118,14 @@ public class ModelHolder extends ResourceHolder<ITblModel> {
       }
    }
 
-   void render(boolean mirrored, float scale) {
+   // NOTA (1.21.1): o render(scale) GL-imediato do 1.7 vira a emissao por
+   // VertexConsumer do TblModelBase do port (F6a)
+   void render(boolean mirrored, PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color, float scale) {
       if (this.generateMirror && mirrored) {
          this.cubeMirrorMap.transferStateMirrored();
-         this.modelMirror.render(scale);
+         this.modelMirror.render(pose, consumer, packedLight, packedOverlay, color, scale);
       } else {
-         this.model.render(scale);
+         this.model.render(pose, consumer, packedLight, packedOverlay, color, scale);
       }
    }
 

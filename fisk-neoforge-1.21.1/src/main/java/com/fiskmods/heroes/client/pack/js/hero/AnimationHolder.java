@@ -57,6 +57,10 @@ public class AnimationHolder extends ResourceHolder<BodyAnimation> {
 
    @Override
    protected void load(ResourceManager manager) throws IOException {
-      this.value = new BodyAnimation(FskAnimation.read(manager, ResourceLocation.parse(this.key), AnimationType.BIPED));
+      // NOTA (1.21.1): no port o AnimationType.BIPED le sobre
+      // ModelBipedMultiLayer (F6a) e o BodyAnimation (F5b) aplica sobre
+      // HumanoidModel — cast unchecked ate o lote hero-render unificar os
+      // dois tipos (nenhum chamador real antes do JSHeroRenderer)
+      this.value = new BodyAnimation((com.fiskmods.heroes.client.animation.fsk.IAnimation) FskAnimation.read(manager, ResourceLocation.parse(this.key), AnimationType.BIPED));
    }
 }

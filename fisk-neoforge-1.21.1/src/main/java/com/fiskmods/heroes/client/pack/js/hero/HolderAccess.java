@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import javax.vecmath.Point3f;
+import com.fiskmods.heroes.util.VecMath.Point3f;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
@@ -52,8 +52,12 @@ public class HolderAccess {
       return getModel(model, false);
    }
 
-   public static void render(ModelHolder model, boolean mirrored, float scale) {
-      model.render(mirrored, scale);
+   // NOTA (1.21.1): o render(tbl) do 1.7 era GL imediato (scale); o port
+   // emite via VertexConsumer — pose/buffers entram na assinatura
+   public static void render(
+      ModelHolder model, boolean mirrored, PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color, float scale
+   ) {
+      model.render(mirrored, pose, consumer, packedLight, packedOverlay, color, scale);
    }
 
    public static void prime(ModelHolder model, Entity entity, boolean mirrored) {
