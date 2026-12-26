@@ -42,7 +42,7 @@ public class DrawnShape {
    }
 
    public void draw(PoseStack poseStack, VertexConsumer consumer, float scale, float uvOffU, float uvOffV, float uvScaleU, float uvScaleV) {
-      this.draw(poseStack, consumer, scale, new Matrix3f().translate(uvOffU, uvOffV).scale(uvScaleU, uvScaleV, 1.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+      this.draw(poseStack, consumer, scale, new Matrix3f(new org.joml.Matrix4f().translate(uvOffU, uvOffV, 0.0F).scale(uvScaleU, uvScaleV, 1.0F)), 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
    // fiel: matriz de textura do GL 1.7 (escala/rotacao/translacao de UV) + cor do setGlColor

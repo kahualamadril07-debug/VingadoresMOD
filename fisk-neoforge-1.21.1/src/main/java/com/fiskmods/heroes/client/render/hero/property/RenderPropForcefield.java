@@ -128,7 +128,7 @@ public class RenderPropForcefield extends AbstractRenderPropColor {
          float f1 = ticks * (0.001F + i * 0.003F) * 20.0F;
          float f2 = 0.33333334F;
          // fiel: matriz de textura = escala(1/3) * rotZ(30 - i*60) * translacao(0, f1)
-         Matrix3f uvMatrix = new Matrix3f().scale(f2, f2, 1.0F).rotate((float)Math.toRadians(30 - i * 60)).translate(0.0F, f1);
+         Matrix3f uvMatrix = new Matrix3f(new org.joml.Matrix4f().scale(f2, f2, 1.0F).rotateZ((float)Math.toRadians(30 - i * 60)).translate(0.0F, f1, 0.0F));
          getModel(this.shape[0], this.shape[1]).render(poseStack, consumer, 1.0F, uvMatrix, rgb[0], rgb[1], rgb[2], this.opacity);
       }
    }
