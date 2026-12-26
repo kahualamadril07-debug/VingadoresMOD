@@ -2,9 +2,8 @@
 // NOTA (1.21.1): clausula EntityDisplayStandBaseClient omitida (entidade nao
 // portada); field_78806_j/field_78807_k (showModel/isHidden) viram o visible
 // unico do ModelPart; o truque textureOffsetY -256 nao tem equivalente
-// (offsets baked); loop de flechas adiado - Quiver.get(slot) e
-// ArrowType.getDummyEntity ausentes no port (stub Quiver, lote quiver);
-// passe enchanted do TexturePair 1.7 (quiver.isEnchanted) ausente no port.
+// (offsets baked); passe enchanted do TexturePair 1.7 (quiver.isEnchanted)
+// segue ausente no port.
 package com.fiskmods.heroes.client.render.equipment;
 
 import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
@@ -13,8 +12,12 @@ import com.fiskmods.heroes.client.render.TexturePair;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.HeroRendererJson;
 import com.fiskmods.heroes.client.render.hero.effect.HeroEffectArchery;
+import com.fiskmods.heroes.client.render.arrow.ArrowRenderer;
+import com.fiskmods.heroes.common.Pair;
+import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.item.ModItems;
+import java.util.Random;
 import com.fiskmods.heroes.common.quiver.Quiver;
 import com.fiskmods.heroes.common.quiver.QuiverHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -73,7 +76,39 @@ public enum QuiverRenderer implements EquipmentRenderer {
       MODEL.body.translateAndRotate(pose);
       MODEL.quiver.translateAndRotate(pose);
       pose.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(180.0F)));
-      // NOTA: loop das flechas dos 5 slots adiado - Quiver.get(slot)/isEnchanted e ArrowType.getDummyEntity ausentes no port (lote quiver); a variavel fiel acima fica sem uso ate la
+      // fiel: loop das flechas dos 5 slots (GL do original -> PoseStack)
+      Random rand = new Random();
+
+      for (int slot = 0; slot < 5; slot++) {
+         Pair<ArrowType, Integer> p = quiver.get(slot);
+         int amount = p.getValue();
+         if (amount > 0) {
+            ArrowType type = p.getKey();
+            ArrowRenderer r = ArrowRenderer.get(type);
+            pose.pushPose();
+            pose.translate(0.0075F, 0.0F, -0.022F);
+
+            for (int i = 0; i < amount; i++) {
+               pose.pushPose();
+
+               try {
+                  rand.setSeed((i + 1) * 1000000000);
+                  pose.translate((rand.nextFloat() - 0.5F) / 20.0F, rand.nextFloat() / 10.0F - 0.075F, (rand.nextFloat() - 0.5F) / 20.0F);
+                  rand.setSeed(slot * 100000000);
+                  pose.translate((rand.nextFloat() - 0.5F) / 10.0F, 0.0F, (rand.nextFloat() - 0.5F) / 10.0F);
+                  float scale = 0.7F;
+                  pose.scale(scale, scale, scale);
+                  r.render(type.getDummyEntity(player), pose, buffers, packedLight(player), partialTicks, true);
+               } catch (Exception e) {
+                  e.printStackTrace();
+               }
+
+               pose.popPose();
+            }
+
+            pose.popPose();
+         }
+      }
    }
 
    private static int packedLight(Player player) {

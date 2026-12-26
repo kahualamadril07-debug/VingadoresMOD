@@ -2,10 +2,16 @@ package com.fiskmods.heroes.common.arrowtype;
 
 import com.fiskmods.heroes.common.data.arrow.DefaultArrowData;
 import com.fiskmods.heroes.common.data.arrow.IArrowData;
+import com.fiskmods.heroes.common.entity.SHEntities;
 import com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow;
+import com.fiskmods.heroes.common.hero.HeroIteration;
+import com.fiskmods.heroes.common.hero.HeroTracker;
+import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
+import java.lang.reflect.Constructor;
 import java.util.function.BiFunction;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,6 +29,7 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
    private float damageMultiplier = 1.0F;
    private float velocityFactor = 1.0F;
    private float gravityFactor = 1.0F;
+   private T dummyEntity;
 
    public static void register(int id, String key, ArrowType value) {
       REGISTRY.putObject(key, value);
@@ -94,18 +101,60 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
       return this;
    }
 
+   // fiel-adaptado: reflexao no ctor (EntityType, Level) via SHEntities.ARROW_TYPES
+   // (o original refletia o ctor (World)/(World,double,double,double))
    public T newInstance(Level world) {
-      // fiel: nova instancia da entidade de flecha (construtor concreto na fase 3 lote arrow)
-      return null;
+      try {
+         var holder = SHEntities.ARROW_TYPES.get(this);
+         EntityType<?> entityType = holder != null ? holder.get() : null;
+         Constructor<T> ctor = this.entity.getDeclaredConstructor(EntityType.class, Level.class);
+         ctor.setAccessible(true);
+         return ctor.newInstance(entityType, world);
+      } catch (ReflectiveOperationException e) {
+         e.printStackTrace();
+         return null;
+      }
+   }
+
+   public T newInstance(Level world, double x, double y, double z) {
+      T instance = this.newInstance(world);
+      if (instance != null) {
+         instance.setPos(x, y, z);
+      }
+
+      return instance;
    }
 
    public ItemStack makeItem(int stackSize) {
-      // fiel: ModItems.trickArrow com metadado do id — item na fase 3 lote item
-      return ItemStack.EMPTY;
+      ItemStack stack = new ItemStack(ModItems.trickArrow, stackSize);
+      stack.setDamageValue(getIdFromArrow(this));
+      return stack;
    }
 
    public ItemStack makeItem() {
       return this.makeItem(1);
+   }
+
+   // fiel: getDummyEntity (1.7.10): entidade fantasma reusavel para renderizar a
+   // flecha (ex.: loop de flechas da aljava); NOTA 1.21.1: o worldObj do original
+   // nao e religado a cada chamada (a dummy nasce no level do primeiro atirador)
+   public T getDummyEntity(LivingEntity shooter) {
+      if (this.dummyEntity == null) {
+         this.dummyEntity = this.newInstance(shooter.level(), 0.0, 0.0, 0.0);
+         if (this.dummyEntity != null) {
+            this.dummyEntity.setArrowId(getIdFromArrow(this));
+            this.dummyEntity.setArrowItem(this.makeItem());
+         }
+      }
+
+      if (this.dummyEntity == null) {
+         return null;
+      }
+
+      HeroIteration iter = HeroTracker.iter(shooter);
+      this.dummyEntity.setHero(iter != null ? iter.getName() : null);
+      this.dummyEntity.tickCount = shooter.tickCount;
+      return this.dummyEntity;
    }
 
    // fiel: setDefaultDataFactory (fábrica de dados padrão de outro tipo)
