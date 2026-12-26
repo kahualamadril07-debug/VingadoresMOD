@@ -1285,3 +1285,44 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
   RenderPlayerHand (ASM); `CommonEntityHandler`; `InventoryAmmoBag`;
   entidades display.
+
+### Fase 6v — CommonEntityHandler + InventoryAmmoBag (CI `52008679101` SUCCESS, `60f23c46`)
+
+- **Novos fiéis**: `InventoryAmmoBag` integral (FACTORY registrada,
+  `getNextBullet`, `pack` com bit 128 de encantado, `gui.ammo_bag`);
+  `CommonEntityHandler` integral registrado no `CommonProxy.load`
+  (join/sync de jogadores, interact jar de creetle com `GLASS_BOTTLE`,
+  tick END: sync `EQUIPPED_QUIVER`/`EQUIPPED_AMMO_BAG`/`CURRENT_ARROW`,
+  landing Deadpool, `PlayerSize`, recoil, reload, `SplitShort`,
+  scoping e timers; tick START: `DataVar.onUpdate`, reach via atributo
+  `BLOCK_INTERACTION_RANGE`, `FabricatorCriteria.tick`; swing melee
+  raio 1.5; living update: sufocação QR + gravidade por mapa;
+  death HIGH: critérios + conquistas Deadpool/Creetle/Faceplant;
+  attack: stealth clear + bloqueio de escudo; hurt HIGHEST: critérios;
+  drops: tomate do zombie). Auxiliares completados fiéis:
+  `PlayerSize` (updateTick/apply/shouldOverrideScale/get + setSize por
+  reflection nas dimensions), `WorldHelper` (atmosfera/gravidade/
+  `canBreatheInSpace`), `EntityCreetle.getSize/setSize` (datawatcher),
+  `MessageOnGround`, `SHHelper.knockback/shouldOverrideReachDistance`,
+  `StatusEffect.clear(entity, effect)`, chaves de dimensão no
+  `ModDimensions`.
+- **NOTAs**: loop de grapple arrows/hooks adiado (stubs fase 3);
+  `MessagePlayerJoin` adiado (rede F7 — fila `playersToSync` mantida);
+  `MessageKnockback` adiado (F7); dimensão 31 do `LoadFromFile` sem
+  equivalente (datapack F7); olho do `PlayerSize.apply` governado pelas
+  dimensões; `MobType.UNDEAD` → tag `EntityTypeTags.UNDEAD`;
+  `causePlayerDamage` → `damageSources().mobAttack`;
+  `captureDrops` → `event.getDrops().add`.
+- **Mapeamentos 1.21.1 apurados no CI** (3 runs de fix):
+  `EventPriority` em `net.neoforged.bus.api`; `EntityJoinLevelEvent`
+  (ex-`EntityJoinWorldEvent`); `LivingAttack/Hurt` removidos →
+  `LivingIncomingDamageEvent` (hurt HIGHEST antes do attack, como no
+  original); `func_94541_c` (isExplosion) → `DamageTypeTags.IS_EXPLOSION`;
+  `field_110158_av` (swingProgressInt) renomeado `swingTime` (reflection);
+  `AABB.expand` removido → `inflate`; `fallDistance` é float;
+  `Enchantments.LOOTING` é `ResourceKey` (holder via `lookupOrThrow`).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  RenderPlayerHand (ASM); entidades display; grapples (updates fase 3);
+  `CommonSuitHandler`/`SuitMovementHandler` (tickSuitEntity vazio c/ NOTA);
+  `MessagePlayerJoin`/`MessageKnockback` (rede F7).
