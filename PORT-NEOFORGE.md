@@ -768,3 +768,45 @@ integracao MC, asm adaptado).
 - Adiados com NOTA: renderParts(AnchorHolder) do MultiLayer (lote
   pack/js/hero: AnchorHolder/HolderAccess/CubeOffset + mapper.Accessor);
   pose vanilla + cache do modelo (lote hero-render)
+
+## F6b — HeroRenderer fiel + ModelHelper completo (CI 51912338033 SUCCESS, commit `864f4628`)
+
+- **`HeroRenderer`** fiel completo (base 1.7): `REGISTRY`/`DEFAULT`,
+  `get(key)`/`get(iter,entity)` com lógica vanity (`isVanity` sem vanity
+  válida -> default do herói), `shouldRenderDefaultModel`/`preRender`
+  (caminho sem prop de opacidade — `RenderPropOpacity` adiado com NOTA),
+  streams de props/effects vazios (`getEffects`/`hasEffect` — lote
+  hero-effect), `applyAnimation*` delegando ao `BodyAnimation` (incl.
+  sorteio de animação via `player.getRandom()`), `getDefaultTexture`
+  fiel (pass 4->0, `isTexturePass` = 0/1), interface `Pass` com
+  constantes fiéis. NOTAS 1.21.1: ctor sem bake (null — lote hero-render,
+  `HeroRenderer` é tocado por código comum e não pode instanciar cliente
+  no `<clinit>`), `bind*Texture` adiado (sem bind imediato no Blaze3D),
+  `detectPass()` devolve BASE (sem estado GL do 1.7).
+- **`ModelHelper`** completo: cache `WeakHashMap<UUID,Supplier>`
+  (`renderBipedPre` fiel), `setRotationAnglesPre` (skipRender first-person,
+  escudo na mão zera `itemRight`, prioridades SWING/AIMING zeram campos),
+  `setRotationAngles` (pose de tracking, `isStatic`, holograma omitido
+  com NOTA, treadmill via Vars `TREADMILL_LIMB_*`, swing off-hand,
+  `applyAngles` pré/pós, `IAnimatedItem` omitido com NOTA, gliding
+  completo wingsuit/cape/shield, `LIGHTSOUT_TIMER`, cópia head->hatLayer),
+  `applySwingAnimations`/`applyOffHandSwingAnimation`/`applyAimedBowAnimation`
+  e o bloco Mocap/rotate do F6a.
+- **`ModelBipedMultiLayer`**: campos de estado do `ModelBiped` 1.7
+  (`onGround`, `aimedBow`, `isChild`, `isRiding`, `sneak`,
+  `itemLeft/Right`) + `root`; `render()` chama `renderBipedPre`;
+  `reset()` zera os flags.
+- Suportes fiéis: `SHRenderHooks.getSwingProgress` (`Vars.SWING_PROGRESS`
+  interp), `PropAccess.isActive` + predicado/`isActive` em
+  `HeroRenderProp`, `DisplayEntity.isStatic` (orElse(false) até o lote
+  entity), `RenderPropTrail extends HeroRenderProp`, removido o
+  `isActive` ilegal de `RenderPropForcefield` (final na base).
+- Fix1 do lote: 3 erros de compilação (`RenderPropTrail` sem extends,
+  override de método final) corrigidos de primeira.
+- Adiados com NOTA: lote hero-render (bake de modelos por
+  `EntityModelLayers`, `RenderType` por passe, tracking de passes/
+  `detectPass`), lote props (`RenderPropOpacity` + campo de opacidade
+  em `preRender`), lote hero-effect (`HeroEffectJson`, Cape/Wingsuit),
+  lote pack/js/hero (`AnchorHolder`/`HolderAccess`/`ModelHolder`),
+  `MultiTexture`/`ResourceMap`, `IAnimatedItem`,
+  `EntityDisplayHologramClient`.
