@@ -733,3 +733,38 @@ smoke 2×, entrega do jar).
 
 FASE 5 FECHADA (fsk, animation/fsk, bookapi, gameboii completo,
 integracao MC, asm adaptado).
+
+### F6a (fundacao hero-model) — 2026-12-21 — CI 51909558251 `d40820d1` SUCCESS (fix1-4: Matrix/JOML + inherit throws)
+- Readers de pack fieis: HPObjectReader + JsonObjectReader (heranca com
+  deteccao de loop), IJsonObject.inherit default (throws IOException),
+  JsonHelper.iterateStrings
+- animation/json fiel: AnimationInput (cache, concatena rawScript),
+  AnimationSequence (range->0..1 por indice), JsonAnimation (prime copia
+  data e filtra via sequence); FskAnimation.read ganha o ramo .anim.json;
+  AnimationType ganha constantes BIPED/TBL fieis
+- Matrix (JOML Matrix4d) estendendo o GLProxy do port + StackUnderflowError
+  fiel; leitura de elementos via transformPosition/Direction/getTranslation
+  (campos m00.. nao publicos no JOML do classpath); SHClientUtils +=
+  getMotion/getCurrMotion/getWebSwingTimer/updatePrevMotion
+- BodyPart sobre ModelBipedMultiLayer (ModelPart bakeado via
+  LayerDefinition, padrao ModelMannequin): sync/reset/renderParts
+  (tutridium) e render por passes com stubs NOTA no HeroRenderer shell
+  (Pass.detectPass/preRenderBody/postRenderBody/getLightsTexture/
+  applyRotations) — pose vanilla + render completo = lote hero-render
+- ModelHelper parcial fiel: rotateGliding/rotateWebSwing/applyRotations/
+  rotateCorpse/getLimbSwing* (cache MODEL/renderBipedPre/setRotationAnglesPre
+  adiados p/ hero-render, com NOTA)
+- Mocap adaptado: capture(ModelPart|AbstractTblModelRenderer), setup,
+  orient (Vector3f), getSize dos renderers tbl (AABB imutavel via doubles)
+- Arvore tbl (13 arq): dados Gson fieis (TblCube/TblModel/Tbl5Box/Part/
+  Model), JsonModel (.tbl zip -> model.json, projVersion), TblModelBase
+  com shapeMap/CubePairMap (transferencia de estado espelhada); ModelBox +
+  Tbl5ModelBox + Tbl5TexturedQuad fundem no TblModelCube (geometria/UV
+  literais, emissao VertexConsumer, flip=mirror)
+- ModelAnimation/ModelAnimationType fieis (BIPED via BodyPart, TBL via
+  TblModelBase.get; GETTERS/SETTERS -> getField/setField por subtipo)
+- SHRenderHelper: stubs NOTA de estado GL (setupRenderHero/finishRenderHero/
+  getAlpha/setAlpha) — passes reais por RenderType no lote hero-render
+- Adiados com NOTA: renderParts(AnchorHolder) do MultiLayer (lote
+  pack/js/hero: AnchorHolder/HolderAccess/CubeOffset + mapper.Accessor);
+  pose vanilla + cache do modelo (lote hero-render)
