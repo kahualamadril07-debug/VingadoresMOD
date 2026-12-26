@@ -40,8 +40,8 @@ public class RenderTrickArrow extends EntityRenderer<EntityTrickArrow> {
       }
 
       poseStack.pushPose();
-      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, arrow.yRotO, arrow.yRot) - 90.0F)));
-      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, arrow.xRotO, arrow.xRot))));
+      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, arrow.yRotO, arrow.getYRot()) - 90.0F)));
+      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, arrow.xRotO, arrow.getXRot()))));
       poseStack.mulPose(new Quaternionf().rotateZ((float)Math.PI / 2.0F));
       poseStack.mulPose(new Quaternionf().rotateY((float)Math.PI));
       poseStack.translate(0.0F, inEntity ? 0.1F : 0.5F, 0.0F);

@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.PotionContents;
+import net.minecraft.world.item.alchemy.PotionContents;
 import org.joml.Quaternionf;
 
 /**

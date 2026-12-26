@@ -52,8 +52,8 @@ public class RenderGrapplingHook extends EntityRenderer<AbstractEntityGrapplingH
       }
 
       poseStack.pushPose();
-      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, entity.yRotO, entity.yRot) - 90.0F)));
-      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, entity.xRotO, entity.xRot))));
+      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F)));
+      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()))));
       poseStack.mulPose(new Quaternionf().rotateZ((float)Math.PI / 2.0F));
       poseStack.mulPose(new Quaternionf().rotateY((float)Math.PI));
       poseStack.translate(0.0F, -0.3125F, 0.0F);

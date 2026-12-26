@@ -33,8 +33,8 @@ public class RenderFireBlast extends EntityRenderer<EntityFireBlast> {
    @Override
    public void render(EntityFireBlast entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
       poseStack.pushPose();
-      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, entity.yRotO, entity.yRot) - 90.0F)));
-      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, entity.xRotO, entity.xRot))));
+      poseStack.mulPose(new Quaternionf().rotateY((float)Math.toRadians(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F)));
+      poseStack.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()))));
       render(poseStack, bufferSource, 0.25F, entity.tickCount + partialTicks);
       poseStack.popPose();
 
@@ -42,9 +42,9 @@ public class RenderFireBlast extends EntityRenderer<EntityFireBlast> {
    }
 
    public static void render(PoseStack poseStack, MultiBufferSource bufferSource, float scale, float ticks) {
-      TextureAtlas atlas = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
-      TextureAtlasSprite layer0 = atlas.getSprite(ResourceLocation.fromNamespaceAndPath("minecraft", "block/fire_0"));
-      TextureAtlasSprite layer1 = atlas.getSprite(ResourceLocation.fromNamespaceAndPath("minecraft", "block/fire_1"));
+      java.util.function.Function<ResourceLocation, TextureAtlasSprite> sprites = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+      TextureAtlasSprite layer0 = sprites.apply(ResourceLocation.fromNamespaceAndPath("minecraft", "block/fire_0"));
+      TextureAtlasSprite layer1 = sprites.apply(ResourceLocation.fromNamespaceAndPath("minecraft", "block/fire_1"));
       VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS));
 
       for (int i = 0; i < 10; i++) {
