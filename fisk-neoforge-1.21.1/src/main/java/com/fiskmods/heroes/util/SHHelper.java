@@ -269,4 +269,21 @@ public class SHHelper {
          entity.setDeltaMovement(entity.getDeltaMovement().multiply(amount, 1.0, amount));
       }
    }
+
+   // fiel: invisibilidade p/ mobs (hooks de alvo — fase 5 asm)
+   public static boolean isInvisibleToMobs(Entity entity, double dist) {
+      return (com.fiskmods.heroes.common.data.var.Vars.INVISIBLE.get(entity)
+            || com.fiskmods.heroes.common.data.effect.StatEffect.has(entity, com.fiskmods.heroes.common.data.effect.StatEffect.STEALTH))
+         && (dist > 4.0 || com.fiskmods.heroes.common.data.var.Vars.INTANGIBLE.get(entity))
+         || com.fiskmods.heroes.common.data.var.Vars.SCALE.get(entity) <= 0.125F;
+   }
+
+   // fiel: bloqueio de quebra em criativo desabilitado — NOTA (1.21.1): o
+   // ramo IPunchWeapon original nao tem interface no port (lote damage)
+   public static boolean shouldDisableCreativeModeBlockBreaking(LivingEntity entity) {
+      return com.fiskmods.heroes.common.data.var.Vars.SHIELD.get(entity)
+         || com.fiskmods.heroes.common.data.var.Vars.BLADE.get(entity)
+         || com.fiskmods.heroes.common.data.var.Vars.WEB_SWINGING.get(entity) && com.fiskmods.heroes.common.data.var.Vars.WEB_ROPE_ID.get(entity) > -1
+         || hasLeftClickKey(entity, com.fiskmods.heroes.common.hero.HeroTracker.get(entity));
+   }
 }

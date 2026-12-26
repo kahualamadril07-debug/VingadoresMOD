@@ -134,6 +134,9 @@ public class FiskHeroes {
       modEventBus.addListener(this::preInit);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
 
+      // fiel: ASMHooks.onEntityRemoved original — EntityRemovedEvent via leave level (lote asm F5g)
+      NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> com.fiskmods.heroes.asm.ASMHooks.onEntityRemoved(e.getLevel(), e.getEntity()));
+
       // fiel: getSubItems() por cor/cartucho do original — variantes criativas do gameboii (1.21.1: evento de tabs)
       modEventBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
          if (e.getTabKey().equals(TAB_ITEMS.getKey())) {
