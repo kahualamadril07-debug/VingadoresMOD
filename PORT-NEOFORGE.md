@@ -1095,3 +1095,33 @@ integracao MC, asm adaptado).
   heat/energy); `ItemColdGun` segue stub (port integral adiado).
 - Adiados: engine JS real (incl. `effect/js/*`); equipment renderers (7);
   reload hook; assets Fase 6, GUI, fisktag, rede F7.
+
+### Fase 6o — Equipment renderers (CI `51985406068` SUCCESS, `a27fdd1b` fix2 de `116019fe`)
+
+- **Novos fiéis**: `EquipmentRenderer` integral (REGISTRY + `register()` com
+  os 7 + despachante `render` com `RenderEquipmentEvent` cancelável via
+  NeoForge bus/ICancellableEvent; assinatura ganha PoseStack/buffers e
+  ModelBipedMultiLayer), `RenderEquipmentEvent`, e os 7 concretos:
+  `EquippedItemRenderer` (props com offsets entre renderers, transforms
+  fiéis, `renderStatic` NONE), `AmmoBagRenderer`, `QuiverRenderer` (sync
+  dos membros + rotação 180, sem o loop de flechas), `TachyonDevice`/
+  `PrototypeRenderer` (item via BuiltinItemRenderer THIRD_PERSON + quad de
+  glow POSITION_TEX_COLOR), `ConquestBadgeRenderer` e `RewardGemRenderer`
+  (ícones IIcon → sprites do atlas de blocos, caixa de ícone reconstruída;
+  glint do patreon sem matriz de textura).
+- **Registro**: `EquipmentRenderer.register()` no `ClientProxy.init`.
+- **NOTAs**: LiveryRenderer/`TexturePair.from` (texturas de quiver/ammo bag
+  caem no `orElse(TEXTURE)`); `InventoryAmmoBag.hasEquipped` substituído
+  por `EQUIPPED_AMMO_BAG != -1`; entidades display (stand/holograma) não
+  portadas — cláusulas omitidas e `TachyonPrototypeRenderer.test()` false;
+  loop de flechas do quiver adiado (`Quiver` stub/`getDummyEntity` ausentes);
+  truque `textureOffsetY -256` sem equivalente ModelPart; `func_82238_cc`
+  assumido `isCreative` (SRG não resolvido).
+- **Erros CI aprendidos**: `RenderSystem` é `blaze3d.systems` no 1.21.1;
+  `NeoForge` é `neoforge.common`; `EVENT_BUS.post` retorna o evento
+  (`isCanceled()`); enums `SrcFactor/DstFactor` inexistentes (GL11 direto,
+  precedente BeamRendererLaser); `TextureAtlasSprite` sem
+  `getWidth/getHeight` → `contents().width()/height()`.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; hook de render do jogador (call site do
+  `EquipmentRenderer.render`); LiveryRenderer; ItemColdGun/Quiver integrais.
