@@ -19,6 +19,11 @@ import java.util.Map.Entry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
+// O hook de reload do cliente (onResourceManagerReload do 1.7 disparava
+// load+loadTextures) entra com o lote de reload: no NeoForge 1.21.1 o
+// RegisterClientReloadListenersEvent nao expoe addListener (confirmado no
+// CI F6f) — metodo real do evento a mapear antes de ligar. Ate la, load/
+// loadTextures ficam prontos p/ o chamador do lote de reload.
 public class HeroRendererLoader {
 
    public HeroRendererLoader() {

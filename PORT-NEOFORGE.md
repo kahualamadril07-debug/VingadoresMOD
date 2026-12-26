@@ -921,3 +921,33 @@ integracao MC, asm adaptado).
 - Adiados: demais efeitos concretos (25) + registro completo no
   `HeroEffectManager`; lote props integral; lote hero-render
   (passes/`detectPass`/bake/unificação do BodyAnimation); engine JS.
+
+### Fase 6f — lote hero-render (CI `51922521496` SUCCESS, `6795e05c`)
+
+- **Novo `client/HeroRendererLoader`** (fiel adaptado): limpa `REGISTRY`,
+  thread daemon por herói com `join(SHClientConfig.heroRendererTimeout)`
+  + fallback `HeroRenderer.DEFAULT`; `loadTextures` com fallback em
+  exceção. NOTAs: `ProgressManager` 1.7 → log debug; campos
+  `currentDomain`/`logWarnings` do handler 1.7 não existem no port;
+  caminho JS-primeiro adiado (engine JS não portada) — JSON real.
+- **Bake tardio**: `HeroRenderer.model` não-final + `bakeModel()`
+  idempotente via `createBodyLayer().bakeRoot()` (padrão do port p/ os
+  demais modelos; `EntityModelLayer`/`RegisterLayerDefinitionsEvent`
+  NÃO existem no NeoForge 1.21.1 — confirmado no CI fix1).
+- **`Pass` tracking real**: `ThreadLocal` + `setCurrentPass`/
+  `clearCurrentPass`; `detectPass()` lê da ThreadLocal (BASE default).
+- **`getRenderType(pass, texture)`** na base: ENCHANTMENT→glint,
+  GLOW→translucent, default→cutoutNoCull (fallback `MISSING_TEXTURE`).
+- **Unificação BodyAnimation**: campo/ctor `IAnimation<ModelBipedMultiLayer>`
+  (remove `HumanoidModel` F5b); removidos overloads `applyAnimation(HumanoidModel)`
+  da base; casts unchecked removidos (`AnimationHolder`, `JsonHeroRenderer`).
+- **`postRenderBody`/`postRenderArm` com PoseStack/VertexConsumer** em
+  `HeroRenderer`, `HeroRendererJson`, `HeroEffectJson`; `HeroEffectCape`
+  e `HeroEffectWingsuit` delegam p/ `render(...)` completo (fiel ao 1.7);
+  `ModelBipedMultiLayer.render` passa pose/consumer nos passes 0/1.
+- **Hook de reload adiado c/ NOTA**: `RegisterClientReloadListenersEvent`
+  existe no 1.21.1 mas sem `addListener` (CI fix2) — `load`/`loadTextures`
+  prontos p/ o lote de reload; passe de luzes (RenderType próprio) entra
+  com o hook de render do jogador.
+- Adiados: reload hook, engine JS (`JSHeroRenderer`/`HeroRendererJS`/
+  Martian), props integral, efeitos restantes, lotes json próprios.
