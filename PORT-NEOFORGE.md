@@ -1079,3 +1079,19 @@ integracao MC, asm adaptado).
   `setSize` protected → `EntitySHFX.setScale` c/ NOTA).
 - Adiados: `EffectBeam`; engine JS real (incl. `effect/js/*`); equipment
   renderers (7); reload hook; assets Fase 6, GUI, fisktag, rede F7.
+
+### Fase 6n — EffectBeam + CameraHandler (CI `51980952389` SUCCESS, `a41879b2` fix1 de `3b0763af`)
+
+- **Novos fiéis**: `CameraHandler` (48l integral: voo/arma/shake de câmera/
+  inversão wall-crawl/web-rappel), `EffectBeam` (driver dos beam props:
+  heat vision/energy projection/charged beam/cold gun — GL→PoseStack,
+  `CameraHandler.orient` via GLProxy na pose do efeito).
+- **`SHResourceHandler`**: campos/getters dos 6 beams padrão +
+  `loadBeam` fiel (fallback LASER embutido; gatilho de load segue o ciclo
+  de recursos adiado).
+- **`WallCrawling`**: `invertTimer/prevInvertTimer` + bloco de inversão do
+  `onUpdate` + `getInvertTimer` (timer/ceilTimer do movimento adiados).
+- **Fiação**: `addPersistent(EffectBeam.*)` nos 3 modifiers (charged/
+  heat/energy); `ItemColdGun` segue stub (port integral adiado).
+- Adiados: engine JS real (incl. `effect/js/*`); equipment renderers (7);
+  reload hook; assets Fase 6, GUI, fisktag, rede F7.
