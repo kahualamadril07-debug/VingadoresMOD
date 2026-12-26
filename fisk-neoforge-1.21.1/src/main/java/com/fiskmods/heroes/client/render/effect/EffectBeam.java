@@ -78,13 +78,13 @@ public enum EffectBeam implements Effect {
          float time = anchor.tickCount + partialTicks;
          double range = Vars.HEAT_VISION_LENGTH.interpolate(anchor);
          double yOffset = Vectors.getOffset(anchor);
-         float pitch = SHRenderHelper.interpolate(anchor.xRot, anchor.xRotO);
+         float pitch = SHRenderHelper.interpolate(anchor.getXRot(), anchor.xRotO);
          float scale = Vars.SCALE.interpolate(anchor);
          ModelBipedMultiLayer biped = null;
          Matrix m = null;
          if (isFirstPerson) {
             Player player = (Player)anchor;
-            pitch -= (pitch - SHRenderHelper.interpolate(player.xRotO, player.xRot)) * 0.1F;
+            pitch -= (pitch - SHRenderHelper.interpolate(player.xRotO, player.getXRot())) * 0.1F;
          } else {
             double srcX = SHRenderHelper.interpolate(anchor.getX(), anchor.xo);
             double srcY = SHRenderHelper.interpolate(anchor.getY(), anchor.yo) + (yOffset -= 0.21F * anchor.getBbHeight() / 1.8F);
