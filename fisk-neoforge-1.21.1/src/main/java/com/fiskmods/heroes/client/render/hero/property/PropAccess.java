@@ -15,4 +15,9 @@ public class PropAccess {
    public static float getOpacity(RenderPropOpacity prop, net.minecraft.world.entity.Entity entity, String renderLayer) {
       return prop.getOpacity(entity, renderLayer);
    }
+
+   // fiel: a prop interna do efeito (fase 6e)
+   public static HeroRenderProp getProp(AbstractHeroEffectProp effect) {
+      return effect.prop;
+   }
 }

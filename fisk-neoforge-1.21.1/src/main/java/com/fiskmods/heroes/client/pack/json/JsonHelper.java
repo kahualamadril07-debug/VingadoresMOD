@@ -280,4 +280,32 @@ public class JsonHelper {
          return element;
       }
    }
+
+   // fiel (fase 6e): colecoes de strings via iterateStrings
+   public static <T extends java.util.Collection<String>> T readStringCollection(JsonReader in, T collection) throws IOException {
+      iterateStrings(in, collection::add);
+      return collection;
+   }
+
+   public static java.util.List<String> readStringList(JsonReader in) throws IOException {
+      return readStringCollection(in, new ArrayList<>());
+   }
+
+   public static java.util.List<String> readStringList(JsonReader in, boolean includeSingletons) throws IOException {
+      if (includeSingletons) {
+         if (in.peek() == JsonToken.STRING) {
+            return java.util.Collections.singletonList(in.nextString());
+         }
+
+         if (in.peek() != JsonToken.BEGIN_ARRAY) {
+            return null;
+         }
+      }
+
+      return readStringCollection(in, new ArrayList<>());
+   }
+
+   public static String[] readStringArray(JsonReader in) throws IOException {
+      return readStringList(in).toArray(new String[0]);
+   }
 }

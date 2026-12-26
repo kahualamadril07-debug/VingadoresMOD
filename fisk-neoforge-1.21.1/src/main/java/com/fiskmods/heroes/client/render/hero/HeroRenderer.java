@@ -169,8 +169,10 @@ public class HeroRenderer {
    public void postRenderArm(Player player, ItemStack stack, HeroIteration iter, int slot, int pass, List<Runnable>[] renderQueue) {
    }
 
-   // NOTA: onClientTick omitido — o Phase do TickEvent 1.7 entra com o lote
-   // de tick/handlers do cliente
+   // fiel: tick de cliente (vazio na base — o HeroRendererJson encaminha
+   // aos efeitos); Phase e o enum local do lote js/hero (NOTA 1.21.1)
+   public void onClientTick(LivingEntity entity, com.fiskmods.heroes.common.hero.HeroIteration iter, int slot, com.fiskmods.heroes.client.pack.js.hero.Phase phase) {
+   }
 
    // fiel: base sem efeitos (HeroEffectJson — lote hero-effect); os metodos
    // getEffect* tipados entram nesse lote com a classe dos efeitos
@@ -187,6 +189,26 @@ public class HeroRenderer {
    @SuppressWarnings("rawtypes")
    public boolean hasEffect(Class type) {
       return false;
+   }
+
+   public <T extends com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson> Stream<T> getEffectStream(Class<T> type, Predicate<T> p) {
+      return Stream.empty();
+   }
+
+   public <T extends com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson> T getEffect(Class<T> type, Entity entity) {
+      return this.getEffect(type, t -> t.conditionals.evaluate(entity));
+   }
+
+   public <T extends com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson> List<T> getEffects(Class<T> type, Entity entity) {
+      return this.getEffects(type, t -> t.conditionals.evaluate(entity));
+   }
+
+   public <T extends com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson> T getEffect(Class<T> type, Predicate<T> p) {
+      return type.cast(this.getEffectStream(type, p).findFirst().orElse(null));
+   }
+
+   public <T extends com.fiskmods.heroes.client.render.hero.effect.HeroEffectJson> List<T> getEffects(Class<T> type, Predicate<T> p) {
+      return this.getEffectStream(type, p).map(type::cast).collect(Collectors.toList());
    }
 
    public <T extends HeroRenderProp> Stream<T> getPropStream(Class<T> type, Predicate<T> p) {
