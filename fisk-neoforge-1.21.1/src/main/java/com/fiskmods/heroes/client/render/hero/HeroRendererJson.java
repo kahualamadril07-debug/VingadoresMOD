@@ -164,7 +164,7 @@ public class HeroRendererJson extends HeroRenderer {
    @Override
    public <T extends HeroRenderProp> Stream<T> getPropStream(Class<T> type, Predicate<T> p) {
       if (this.json.propertyEffects != null) {
-         Stream<T> s = this.json.propertyEffects.values().stream().map(PropAccess::getProp).filter(type::isInstance);
+         Stream<T> s = (Stream<T>)this.json.propertyEffects.values().stream().map(PropAccess::getProp).filter(type::isInstance);
          return p != null ? s.filter(p) : s;
       } else {
          return Stream.empty();

@@ -339,6 +339,46 @@ public class HeroRenderer {
       );
    }
 
+   // fiel (Fase 6e): variantes sobre o ModelBipedMultiLayer (o tipo do
+   // applyAngles do HeroRendererJson — a base 1.7 usava ModelBiped)
+   public void applyAnimation(
+      Entity entity,
+      AnimationEntry entry,
+      ModelBipedMultiLayer model,
+      float data,
+      Vec3 motion,
+      Vec3 look,
+      float limbSwing,
+      float limbSwingAmount,
+      float ticks,
+      float renderYawOffset,
+      float rotationYaw,
+      float rotationPitch
+   ) {
+      this.applyAnimation(
+         entity, entry, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
+      );
+   }
+
+   public void applyAnimation(
+      Entity entity,
+      String key,
+      ModelBipedMultiLayer model,
+      float data,
+      Vec3 motion,
+      Vec3 look,
+      float limbSwing,
+      float limbSwingAmount,
+      float ticks,
+      float renderYawOffset,
+      float rotationYaw,
+      float rotationPitch
+   ) {
+      this.applyAnimation(
+         entity, key, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
+      );
+   }
+
    public void applyAnimationFP(Entity entity, AnimationEntry entry, float data, Vec3 motion, Vec3 look, float ticks) {
       this.applyAnimation(entity, entry, data, t -> t.applyFirstPerson(motion, look, ticks, data));
    }

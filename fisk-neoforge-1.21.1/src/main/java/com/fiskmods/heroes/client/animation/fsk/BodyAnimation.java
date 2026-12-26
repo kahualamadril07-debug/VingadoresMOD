@@ -2,6 +2,7 @@ package com.fiskmods.heroes.client.animation.fsk;
 
 import com.fiskmods.heroes.client.animation.GLProxy;
 import com.fiskmods.heroes.common.DoubleIterator;
+import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.phys.Vec3;
 
@@ -122,5 +123,27 @@ public class BodyAnimation {
       this.isFirstPerson = true;
       this.apply(motion, look, GLProxy.RENDER, 1.0F, 0.0F, 0.0F, ticks, 0.0F, 0.0F, 0.0F, data);
       this.isFirstPerson = false;
+   }
+
+   // NOTA (Fase 6e): overload sobre o ModelBipedMultiLayer (tipo do BIPED no
+   // port, F6a) — o campo segue tipado HumanoidModel (F5b); cast unchecked
+   // espelhando apply(HumanoidModel). O lote hero-render unifica o tipo.
+   @SuppressWarnings("unchecked")
+   public void apply(
+      ModelBipedMultiLayer model,
+      float limbSwing,
+      float limbSwingAmount,
+      float ticks,
+      float renderYawOffset,
+      float rotationYaw,
+      float rotationPitch,
+      Vec3 motion,
+      Vec3 look,
+      float... data
+   ) {
+      this.gl = null;
+      this.animation.prime(data);
+      this.acceptData(motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+      ((IAnimation<ModelBipedMultiLayer>) (IAnimation)this.animation).apply(model);
    }
 }
