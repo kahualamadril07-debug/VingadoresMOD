@@ -88,8 +88,8 @@ public class InventoryItemFactory<T extends InventoryItem<T>> {
 
    public void openGui(Player player) {
       ItemStack stack = player.getInventory().getSelected();
-      if (stack != null && !stack.isEmpty() && !stack.hasTag()) {
-         stack.setTag(new CompoundTag());
+      if (stack != null && !stack.isEmpty()) {
+         SaveHelper.getOrCreateTag(stack);
       }
 
       // NOTA (lote GUI): player.openGui do 1.7 nao tem equivalente ate os menus entrarem

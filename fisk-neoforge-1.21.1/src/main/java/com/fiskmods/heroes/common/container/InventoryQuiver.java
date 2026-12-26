@@ -75,7 +75,6 @@ public class InventoryQuiver extends InventoryItem<InventoryQuiver> {
       return 5;
    }
 
-   @Override
    public int getMaxStackSize() {
       return 16;
    }

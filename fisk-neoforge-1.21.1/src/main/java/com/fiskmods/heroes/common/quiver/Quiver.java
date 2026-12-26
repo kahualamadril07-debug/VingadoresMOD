@@ -159,7 +159,7 @@ public class Quiver implements SaveHelper.ISerializableObject<Quiver> {
 
    @Override
    public Tag writeToNBT() {
-      return new LongTag(this.getBinaryCode());
+      return LongTag.valueOf(this.getBinaryCode());
    }
 
    @Override

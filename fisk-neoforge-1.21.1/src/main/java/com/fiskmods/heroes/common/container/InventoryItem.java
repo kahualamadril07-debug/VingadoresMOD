@@ -234,6 +234,22 @@ public abstract class InventoryItem<T extends InventoryItem<T>> implements Conta
    }
 
    @Override
+   public boolean isEmpty() {
+      for (ItemStack stack : this.stacks) {
+         if (stack != null && !stack.isEmpty()) {
+            return false;
+         }
+      }
+
+      return true;
+   }
+
+   // concreto na base (Container 21.1.1 nao tem getMaxStackSize): teto padrao 99
+   public int getMaxStackSize() {
+      return 99;
+   }
+
+   @Override
    public ItemStack getItem(int slot) {
       ItemStack stack = this.stacks[slot];
       return stack != null ? stack : ItemStack.EMPTY;
