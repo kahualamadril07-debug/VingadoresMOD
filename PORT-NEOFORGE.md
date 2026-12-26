@@ -702,3 +702,34 @@ smoke 2×, entrega do jar).
 - Assets do dominio batfish (28 PNGs) + texturas do console/cartucho
   copiados; .ogg do batfish ausentes na analise (sons mudos ate o lote de
   assets); bracos FP do RenderPlayer seguem adiados (lote hero)
+
+### F5g (lote asm adaptado) — 2026-12-21 — CI 51906270056 `3244e222` SUCCESS (fix1 APIs: Sensitivity/getEntities/neighborChanged/SAPLING)
+- A maquina de coremod 1.7 (SHLoadingPlugin + SHClassTransformer/
+  SHClassVisitor + 46 CT*) NAO foi portada como classe: no 1.21.1 nao ha
+  carregamento de coremod equivalente; o efeito de cada CT entra pela
+  logica dos hooks ASMHooks/ASMHooksClient ligada nos pontos NeoForge
+- ASMHooks reescrito fiel (~40 metodos: colisoes tangiveis/intangivel com
+  starvation manual, placas/botoes, alvo invisivel, heal rate, gravidade
+  via SHMapData/WorldHelper, reach, passo sonoro do heroi, remap de
+  HeroType, lua skip/replace, tracking ranges); getStrengthScale real
+  (ModifierSizeManipulation ja chamava)
+- ASMHooksClient reescrito fiel (swing progress, invertMouseKeys via
+  FTHelper, brightnessY intangivel, shadow dome light, offsets de
+  inventario, FOV speedster); campo MC estatico removido (seguranca do
+  servidor dedicado — classe referenciada de codigo comum)
+- EntityRemovedEvent criado e ligado: EntityLeaveLevelEvent ->
+  ASMHooks.onEntityRemoved -> event bus (unico CT com wiring imediato)
+- SHHelper += isInvisibleToMobs + shouldDisableCreativeModeBlockBreaking
+  (ramo IPunchWeapon omitido — sem interface no port ate o lote damage)
+- Adiados com NOTA: attackEntityMelee (lote damage), tracking fisktag
+  (lote fisktag), nightVision prop + RenderPlayerHand + CameraHandler
+  (lotes hero-render/gui), scroll criativo de suites (lote gui),
+  ModifierWallCrawling.moveEntityWithHeading (lote movimento),
+  updatePlayerMovementInput/disableSprinting fisktag (lote fisktag),
+  onPickBlock display stand (lote tile/network), colisoes/block hooks sem
+  ponto de injecao no 1.21.1 (metodos disponiveis, nao ligados)
+- Restos da Fase 5 com NOTA em F5b: JsonAnimation (pack/json) e
+  TblModelBase/BodyPart/ModelAnimationType BIPED/TBL (lote hero-model)
+
+FASE 5 FECHADA (fsk, animation/fsk, bookapi, gameboii completo,
+integracao MC, asm adaptado).
