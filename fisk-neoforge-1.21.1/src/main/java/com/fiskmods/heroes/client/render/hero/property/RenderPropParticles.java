@@ -234,7 +234,11 @@ public class RenderPropParticles extends HeroRenderProp {
 
    public static void scale(Particle entity, float scale) {
       if (entity != null) {
-         entity.setSize(scale, scale);
+         // fiel: func_70541_f do original; no 1.21.1 Particle.setSize(w,h) e
+         // protected — EntitySHFX.setScale (quadSize) e o equivalente publico
+         if (entity instanceof com.fiskmods.heroes.client.particle.EntitySHFX fx) {
+            fx.setScale(scale);
+         }
       }
    }
 
