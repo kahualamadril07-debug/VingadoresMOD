@@ -1388,13 +1388,47 @@ integracao MC, asm adaptado).
   `MobEffects.WEAKNESS` (não DAMAGE_WEAKNESS); `onClimbable()`.
 - **NOTAs**: `MessagePlayAnimation` (rede F7 — add local fiel);
   `isFiskTagActive` via `isGameInProgress` (stub false preserva ramo);
-  grapple `hookedEntity`/`getShooter`/`isDetached` ≈
-  `getAttachment`/`getOwner`/`isDisconnected` dos stubs (lote grapples
-  confirma); retorno do QR por dimensão inteira adiado (fase 7);
+  retorno do QR por dimensão inteira adiado (fase 7);
   strip `fiskheroes.` dos nomes de dano adiado (datapack fase 7);
   `ClientSuitHandler` (lado cliente do `tickSuitEntity`) no lote de
   render hero.
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
-  display; grapples integrais; capa de disfarce; renderers Martian
+  display; capa de disfarce; renderers Martian
+
+### Fase 6y — Grapples integrais (CI `52016012353` SUCCESS, `5a3a216e` fix2 de `82dd0df3`)
+
+- **Completado fiel**: `AbstractEntityGrapplingHook` (hook com id
+  sincronizado, lifespan 6000, gravidade 0.02 compensada pós-tick
+  vanilla, brilho `LightLayer.SKY`), `EntityGrapplingHook`
+  (`updateAll` da pistola de grapple — permissões/`GLIDING`, puxão
+  0.9/0.35, dedupe por atirador, cola em entidade hookeada),
+  `EntityGrapplingPair` (lifespan 100, attachment = hookeada),
+  `EntityWebRope` integral (~826l — swing/pull-web/rappel, `restrictMotion`
+  com `WEB_RAPPEL_TIMER`, tensão, proxy de movimento, colisão pull-web
+  com dano `ArmorAttribute.IMPACT_DAMAGE` + `COLLISION`, quebra de teia
+  vanilla, animação `SWING_SHOOT_*`/release `SWING_TRICK_*`, flags
+  disconnected/cut + length sincronizados) e `EntityGrappleArrow`
+  (cabo cortável via `compoundBow`, fire spread, `inEntityUpdate` com
+  `EntityGrappleRope`, impacto com ignição 5s). Loop END do
+  `CommonEntityHandler` ativado (flecha do jogador +
+  `updateAll` dos hooks) e **`SHHelper.canBeHeld`** (incl. ramo
+  `SHReflection.getInGround` por reflection do `inGround` protegido).
+  `EntityTrickArrow.getShooter()` = `getOwner()`.
+- **Mapeamentos 1.21.1 apurados**: `distanceTo(x,y,z)` → `sqrt(distanceToSqr)`;
+  `discard()` final → hook em `remove(RemovalReason)` (limpa
+  `WEB_ROPE_ID`); `setX/setY/setZ` → `setPos`; `BlockHitResult.getBlockState`
+  removido → `level.getBlockState(pos)`; `entityInside` protected
+  (omitido); `RULE_PVP` inexistente → `Player.canHarmPlayer`;
+  `EnderMan` (capital M); `CollisionContext` em `phys.shapes`;
+  `ArrayList<>(Iterable)` não infere → cópia manual via `forEach(add)`.
+- **NOTAs**: `MessageHookEntity`/`S2BPacketChangeGameState` (rede F7 —
+  `hookWithNotify` local); gravidade de projétil (compensação pós-tick);
+  knockback/thorns/arthropod do `EntityProjectile` 1.7 (sem campo/hook
+  no port — `handlePostDamageEffects` parcial no `EntityGrappleArrow`);
+  `spawnEntityInWorld` de cabo a cada tick em `inEntityUpdate` (fiel,
+  pode gerar cabos repetidos como no original).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; RenderPlayerHand (ASM); entidades
+  display; capa de disfarce; renderers Martian
   Manhunter; `ClientSuitHandler`.
