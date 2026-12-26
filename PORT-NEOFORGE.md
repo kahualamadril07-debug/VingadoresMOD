@@ -646,3 +646,31 @@ smoke 2×, entrega do jar).
   field_71415_G + Display.isActive (sem equivalentes), campo pointedEntity
   do Minecraft 1.7, depthMask dos passes translucidos, blend aditivo do
   flash, escala real (atributo) no setupRotations dos nossos renderers
+
+### F5a+F5b (lote fsk) — 2026-12-21 — CI 51896801160 `f5e75c38` SUCCESS
+- com.fiskmods.fsk (14 arquivos copiados fiéis, Java puro): Compiler
+  (scanner de expressoes com interp/out, funcoes multi-arg, graus),
+  Reconstructor (precedencia/subtracao), Script (montagem em lambdas por
+  linha: assign, interp @->/-'>, out com canais), Var/NegVar, FskMath,
+  ScriptScanner e insn/ (Instruction com OP_ORDER + FUNCTIONS, nos)
+- client/animation/fsk: FskAnimation fiel (cache por tipo+location, vars
+  data/data_N, save/load via AnimationType; ResourceManager/Resource do
+  1.21.1; ramo .anim.json do JsonAnimation omitido — lote pack/json),
+  AnimationType so com WING, WingAnimationType fiel (left_/right_ de asa)
+- Adiados com NOTA: ModelAnimationType (BIPED/TBL) e ModelAnimation —
+  dependem de ModelBiped/BodyPart/TblModelBase (lote hero), JsonAnimation
+  (lote pack/json)
+
+### F5c (lote bookapi) — 2026-12-21 — CI 51899043345 `e20927db` SUCCESS (fix1 isPauseScreen + quad via Tesselator/POSITION_TEX + parseFormatting por mapa; fix2 UNDERLINE)
+- com.fiskmods.bookapi completo (18 arquivos): SAX (PageAggregator com
+  Data em pilha, XMLComponentContainer, Page), componentes (Paragraph,
+  Header, widgets) e textos (IText com quebra por largura/formato,
+  TextFormatted/TextLink/TextString)
+- GuiSHBook como Screen 1.21.1 (fill preto/vermelho, pose translate,
+  renderList de textos via GuiGraphics.drawString sem sombra; AlignedPosition
+  com registros de texto + offset de alinhamento numerico substituindo o
+  glTranslatef; caminho fixo do XML de teste fiel ao original)
+- Parse de formato/cor do TextFormatted por mapa de nomes (ChatFormatting
+  sem get/getColorValue confirmados no 1.21.1; reset omitido)
+- Adiados com NOTA: toggle de unicode do Font (Font 1.21.1 sempre unicode),
+  drawTexturedModalRect com bind explicito (original nao bindava)
