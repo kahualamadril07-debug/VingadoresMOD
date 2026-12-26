@@ -27,9 +27,7 @@ public class HeroArmorExtension implements IClientItemExtensions {
       this.renderer = renderer;
    }
 
-   // NOTA: sem @Override — o cache incremental do CI compilou contra um jar de
-   // artefatos sem este metodo no default da interface (F6t); a sobrescrita segue
-   // implicita onde o metodo existe (todas as versoes reais 21.1.x).
+   @Override
    public BlockEntityWithoutLevelRenderer getCustomRenderer() {
       return this.renderer;
    }

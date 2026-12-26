@@ -23,18 +23,13 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Descobrir versoes (ModDevGradle + NeoForge 21.1.x)
+      - name: Versoes pinadas (ModDevGradle + NeoForge do build.gradle)
         working-directory: fisk-neoforge-1.21.1
         run: |
           set -e
-          META=$(curl -s https://plugins.gradle.org/m2/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/maven-metadata.xml)
-          VER=$(echo "$META" | grep -o '<version>2\.0\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
-          echo "ModDevGradle: $VER"
-          sed -i "s/id 'net.neoforged.moddev' version '[^']*'/id 'net.neoforged.moddev' version '$VER'/" build.gradle
-          META2=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
-          NVER=$(echo "$META2" | grep -o '<version>21\.1\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
-          echo "NeoForge: $NVER"
-          sed -i "s/version = '21\.1\.[0-9]*'/version = '$NVER'/" build.gradle
+          # NOTA (F6t fix2): o bump dinamico para a versao mais nova quebrou a API
+          # entre runs (getCustomRenderer); versoes agora sao as pinadas no repo.
+          grep -E "moddev|version = '21" build.gradle
           sed -n '1,25p' build.gradle
 
       - name: Build (javac)
