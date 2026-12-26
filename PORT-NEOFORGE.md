@@ -482,7 +482,7 @@ smoke 2×, entrega do jar).
   (ModelHelper), RenderCactus/Creetle/IllusionDrone/VillagerSH (models),
   SHEntityRenderer (câmera/PlayerPerspective)
 
-### F4k (efeitos de render) — 2026-12-21 — CI pendente neste commit
+### F4k (efeitos de render) — 2026-12-21 — CI 51851341931 `e4cfb42b` SUCCESS
 - Effect + EffectRenderHandler (tick Post, leave-level, load, stage
   AFTER_ENTITIES) e EffectTrail (raios/aura/partículas) portados; stubs da
   F3 substituídos, handler registrado no ClientProxy.preInit
@@ -491,3 +491,20 @@ smoke 2×, entrega do jar).
 - EntitySpeedBlur completa com fatores/métodos fiéis da trilha
 - Adiados com NOTA: EffectBeam (lote render/hero beams), EffectForcefield
   (props), EffectTentacles (hero/model/JS)
+
+### F4l (models pequenos + ShadowDome + casing) — 2026-12-21 — CI pendente neste commit
+- client/model/shape/{DrawnShape,ShapeRenderer}: montador de malhas fiel
+  (display lists do GL viram emissão no VertexConsumer com UV offset/escala)
+- ModelSphere procedural (quads + fan, UV por fração) e ModelBulletCasing
+  (caixa 1x1x2 via LayerDefinition) portados
+- RenderShadowDome: cache por hash (fiel), textura do DW sincronizado da
+  entidade, matriz de textura como offset/escala de UV; registrado no
+  ClientProxy substituindo RenderInvisible
+- EntityShadowDome completada: DW2 castTimer, DW3 dissolving, DW4
+  casterUUID, DW TEXTURE, getCaster/getRadius fiéis (tick no lote entity;
+  dispatch DISSOLVE e brightness no lote power/ASMHooksClient real)
+- EntitySHBulletCasingFX sobre EntitySHTexturedFX (tick/rotação fiéis;
+  render 3D adiado p/ lote particles-3D, quad com rotações yaw/pitch) e
+  spawnCasing fiel no BulletProjectileRenderer (origem NOTA lote weapons)
+- Adiados com NOTA: prop RenderPropShadowDome/textura por hero (lote
+  render/hero), resto de client/model (56 arq., lote model/hero)

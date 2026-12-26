@@ -1,9 +1,11 @@
 package com.fiskmods.heroes.client.render.projectile;
 
 import com.fiskmods.heroes.common.bullet.Bullet;
+import com.fiskmods.heroes.common.bullet.BulletCasing;
 import com.fiskmods.heroes.common.bullet.BulletTip;
 import com.fiskmods.heroes.common.item.weapon.IGun;
 import com.fiskmods.heroes.common.projectile.ProjectileRenderType;
+import com.fiskmods.heroes.client.particle.EntitySHBulletCasingFX;
 import com.fiskmods.heroes.client.particle.EntitySHGunSmokeFX;
 import com.fiskmods.heroes.client.particle.SHParticlesClient;
 import com.fiskmods.heroes.common.projectile.TrackingProjectile;
@@ -27,7 +29,7 @@ import org.joml.Vector3f;
 /**
  * Port fiel de BulletProjectileRenderer (1.7.10): tracer cônico das balas.
  * O Tessellator imediato vira BufferBuilder POSITION_COLOR com a pose do estágio.
- * NOTA (lotes particle/prop/weapons): partículas de fumaça e casing, a orientação
+ * NOTA (lotes particle/prop/weapons): a orientação
  * de boca terceira-pessoa (RenderPropParticles) e o IProjectileWeapon (offset de
  * origem) entram nos seus lotes; aqui a origem é a posição do atirador.
  */
@@ -97,15 +99,18 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
       if (projectile.getRenderType() != ProjectileRenderType.BULLET_SUIT) {
          ItemStack stack = entity.getMainHandItem();
          if (!stack.isEmpty() && stack.getItem() instanceof IGun) {
+            BulletCasing casing = BulletCasing.IRON;
             BulletTip tip = BulletTip.IRON;
             Bullet bullet = IGun.getBulletType(stack);
             if (bullet != null) {
+               casing = bullet.getCasing();
                tip = bullet.getTip();
             }
 
-            // NOTA: origem refinada pelo IProjectileWeapon.getProjectileOffset (lote weapons)
-            // e casing (ModelBulletCasing no lote model); fumaça de arma fiel:
+            // NOTA: origem refinada pelo IProjectileWeapon.getProjectileOffset (lote weapons);
+            // o spawn do casing é fiel, a origem aqui é a posição do projétil:
             if (entity.level() instanceof ClientLevel clientLevel) {
+               this.spawnCasing(entity, casing, pos, scale);
                Vec3 look = entity.getViewVector(1.0F).scale(0.05F);
                EntitySHGunSmokeFX smoke = new EntitySHGunSmokeFX(clientLevel, pos.x, pos.y, pos.z, look.x, look.y, look.z, null);
                smoke.setScale(scale);
@@ -115,6 +120,21 @@ public enum BulletProjectileRenderer implements ProjectileRenderer {
             projectile.clientData = SHRenderHelper.hexToRGB(tip.getColor());
             projectile.ray.setClientOffset(pos);
          }
+      }
+   }
+
+   // fiel: spawnCasing do original (velocidade aleatória de ejeção da cápsula)
+   public void spawnCasing(LivingEntity entity, BulletCasing casing, Vec3 v, float scale) {
+      if (entity.level() instanceof ClientLevel clientLevel) {
+         net.minecraft.util.RandomSource r = clientLevel.random;
+         double mx = r.nextDouble() * 2.0 - 1.0;
+         double my = r.nextDouble();
+         double mz = r.nextDouble() * 2.0 - 1.0;
+         EntitySHBulletCasingFX particle = new EntitySHBulletCasingFX(
+            clientLevel, entity, casing.getTextureLocation(), v.x, v.y, v.z, mx, my, mz
+         );
+         particle.setScale(scale);
+         SHParticlesClient.spawnParticleClient(particle);
       }
    }
 

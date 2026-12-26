@@ -8,6 +8,7 @@ import com.fiskmods.heroes.client.render.entity.effect.RenderGravityWave;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpeedBlur;
 import com.fiskmods.heroes.client.render.entity.effect.RenderSpellDuplicate;
 import com.fiskmods.heroes.client.render.entity.effect.RenderInvisible;
+import com.fiskmods.heroes.client.render.entity.effect.RenderShadowDome;
 import com.fiskmods.heroes.client.render.projectile.ProjectileRenderHandler;
 import com.fiskmods.heroes.client.render.effect.EffectRenderHandler;
 import com.fiskmods.heroes.client.texture.HeroTextureMap;
@@ -130,7 +131,7 @@ public class ClientProxy extends CommonProxy {
    // os demais renderers do original entram com os lotes model/item/tile/hero
    public void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
       event.registerEntityRenderer(SHEntities.IRON_MAN.get(), RenderIronMan::new);
-      event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderInvisible::new);
+      event.registerEntityRenderer(SHEntities.SHADOW_DOME.get(), RenderShadowDome::new);
       // NOTA: EntityEarthquake ainda sem EntityType no port (registro no lote entities)
       event.registerEntityRenderer(SHEntities.TENTACLE.get(), RenderInvisible::new);
       // fiel: registros originais (ClientProxy 1.7.10) — lote F4j
