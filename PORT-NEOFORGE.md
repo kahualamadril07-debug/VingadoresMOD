@@ -1049,3 +1049,17 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*` — HeroEffectLines etc.);
   lotes json/cloud|beam|particles; equipment renderers (7); reload hook;
   assets Fase 6, GUI, fisktag, rede F7.
+
+### Fase 6l — lote json/beam (CI `51976316741` SUCCESS, `619972aa` fix1 de `e3c5c977`)
+
+- **Novos fiéis**: `JsonBeam` completo (Adapter + `READER`), `BeamAspect`,
+  `BeamRenderType`, `IBeamRenderer`, `Bloom`, `CoreRender`, `Pulse`,
+  `BeamRendererLine/Laser/Lightning` — leitura fiel; render adaptado da
+  matriz GL p/ PoseStack+BufferBuilder (padrão SHRenderHooks; `faceVec`
+  local por classe). NOTAs: `glLineWidth` e `setLighting/resetLighting`
+  sem equivalente no pipeline; flip -1 do Lightning omitido.
+- **`common/RandFunc`** portado (não existia no port; usado pelo Lightning).
+- **`HeroEffectBeam` ligado** ao `JsonBeam` real (remove a NOTA da F6j).
+- Adiados: `EffectBeam` (render/effect — driver dos beam props);
+  engine JS real; lotes json/cloud|particles; equipment renderers (7);
+  reload hook; assets Fase 6, GUI, fisktag, rede F7.
