@@ -99,7 +99,7 @@ public class BeamRendererLaser implements IBeamRenderer {
          double h = (height + size * bScale) * scale / 2.0;
          float minV = t * 2.0F;
          float maxV = (float)(length / Math.min(w, h) / 2.0) + minV;
-         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
+         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
          if (layer < layers && this.pulse != null) {
             float segments = Mth.floor(length / Math.max(this.pulse.getLength(), 0.5) * 2.0);
             Function<Integer, Double> func = seg -> this.get(seg, segments, scale, length, time) * FiskMath.lerp(scale0, scale1, seg.intValue() / segments);
