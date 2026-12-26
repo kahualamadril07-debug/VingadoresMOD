@@ -1125,3 +1125,24 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
   Fase 6, GUI, fisktag, rede F7; hook de render do jogador (call site do
   `EquipmentRenderer.render`); LiveryRenderer; ItemColdGun/Quiver integrais.
+
+### Fase 6p — Livery (CI `51987143347` SUCCESS de primeira, `976c7bfb`)
+
+- **Novos fiéis**: `TexturePair.from(Provider, Entity, [ItemStack,] MultiTexture)`
+  integral (NULL se não modificado, base/lights via `Provider`);
+  `HeroRenderer implements ResourceMap.Provider` (como o original — a base
+  já tinha o método `getResource`); `LiveryRenderer` novo em
+  `client/render/item/weapon` (18 constantes de tipo, `get`, `getLivery`×2)
+  com `render(...)` adaptado a PoseStack/buffers.
+- **Religado**: `LiveryItemRenderer.render` delega ao `LiveryRenderer`
+  (livery real resolvida — NOTA obsoleta do lote hero removida);
+  `AmmoBagRenderer` e `QuiverRenderer` com textura de livery/archery
+  (`TexturePair.from(renderer, player, effect.textureQuiver)` /
+  `LiveryRenderer.getLivery(..., "QUIVER")`), caindo no `orElse(TEXTURE)`
+  fiel quando ausente.
+- **NOTAs restantes**: passe enchanted do livery omitido (sem hook de
+  glint no `TexturePair.render` do port); loop de flechas do quiver,
+  `ItemColdGun` integral, entidades display.
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; hook de render do jogador (call site do
+  `EquipmentRenderer.render` em ClientRenderHandler).
