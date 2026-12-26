@@ -1012,3 +1012,25 @@ integracao MC, asm adaptado).
   opening_mask, spell, mantapack, chestplate, model, beam) — F6j.
 - Adiados: demais efeitos JSON; engine JS; lotes json próprios;
   equipment render; reload hook; assets/GUI/fisktag/rede.
+
+### Fase 6j — efeitos JSON finais (CI `51972405072` SUCCESS, `347885ab`)
+
+- **Novos fiéis**: `HeroEffectArchery` (texturas arco/aljava),
+  `HeroEffectChest` + `HeroEffectChestplate` (geometria ShapeRenderer no
+  `init` transcrita do original; overlay glint c/ escala 1.1),
+  `HeroEffectDeadpoolSheath`/`HeroEffectPrometheusSheath` (ModelSwordSheath
+  bakeado, escala 0.8 na PoseStack), `HeroEffectOpeningMask` (peça âncora
+  zerada + L2 sincronizada), `HeroEffectShield` (ModelRetractableShield,
+  mirror/lerps fieis, cull GL), `HeroEffectModel` (TBL arbitrário +
+  animações FSK), `HeroEffectMantaJetpack` + `ModelMantaJetpack` portado
+  (LayerDefinition transcrito do original, boosters shape9/12).
+- **Com NOTA de lote**: `HeroEffectSpell` (JsonShape entra no lote
+  json/shape — estrutura/transforms/estado GL fieis, desenho adiado) e
+  `HeroEffectBeam` (JsonBeam.aspects entra no lote json/beam — leitura de
+  componentBeams fiel, renderBeam guardado).
+- **`HeroEffectManager`** += archery/chest/chestplate/deadpool_sheath/
+  prometheus_sheath/mantapack/opening_mask/shield/spell/model/beam —
+  **todos os efeitos do original registrados**.
+- Adiados: engine JS real (`JSScript`); lotes json próprios
+  (cloud/beam/particles/shape); equipment renderers (7) + spawn/tick de
+  cloud/particles; reload hook do loader; assets Fase 6, GUI, fisktag, rede F7.
