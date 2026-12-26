@@ -2,8 +2,8 @@
 // NOTA (1.21.1): matrizes GL11/Tessellator viram PoseStack/VertexConsumer
 // (sequencia de vertices e calculos literais); o transform do cubo
 // (func_78794_c) usa a pose da ModelPart (x/y/z ja em unidades de bloco);
-// o gancho postRenderBody/Arm ganha pose/consumer no lote hero-render
-// (render(...) e o metodo completo a ligar). SRGs sem equivalente mapeado
+// o gancho postRenderBody/Arm ligado no lote hero-render (pose/consumer).
+// SRGs sem equivalente mapeado
 // no ramo de fisica (chasingPos removido no 1.21.1; timers 71107/71109)
 // valem 0.0F com NOTA inline ate o lote de perspectiva.
 package com.fiskmods.heroes.client.render.hero.effect;
@@ -50,14 +50,21 @@ public class HeroEffectCape extends HeroEffectJson {
    }
 
    @Override
-   public void postRenderBody(ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
-      // NOTA (lote hero-render): sem PoseStack/VertexConsumer na assinatura
-      // base — emissao quando o HeroRendererJson real passar o par
+   public void postRenderBody(
+      ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale,
+      PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
+      this.render(model, entity, model.getArmorStack(entity), pass, scale, pose, consumer, packedLight, packedOverlay, color);
    }
 
    @Override
-   public void postRenderArm(ModelBipedMultiLayer model, Player player, ItemStack stack, HeroIteration iter, int pass) {
-      // NOTA (lote hero-render): idem postRenderBody
+   public void postRenderArm(
+      ModelBipedMultiLayer model, Player player, ItemStack stack, HeroIteration iter, int pass,
+      PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
+      if (this.anchor == BodyPart.RIGHT_ARM) {
+         this.render(model, player, stack, pass, 0.0625F, pose, consumer, packedLight, packedOverlay, color);
+      }
    }
 
    protected void render(

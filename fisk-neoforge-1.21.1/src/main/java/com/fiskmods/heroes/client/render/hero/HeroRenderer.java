@@ -24,7 +24,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
@@ -54,16 +54,17 @@ import net.minecraft.world.phys.Vec3;
  * - bind*Texture: nao ha bind imediato de textura no pipeline atual
  *   (RenderType por passe no lote hero-render) — corpos adiados com NOTA;
  *   a logica de dados (getDefaultTexture/isPassTextured) e fiel.
- * - applyAnimation com modelo: o BodyAnimation do port e sobre
- *   HumanoidModel (adaptacao F5b) — assinatura usa HumanoidModel<?>.
- * - Pass.detectPass: isBoundTexture (TextureHelper) e o estado global
- *   GL_TEXTURE_2D nao existem no 1.21.1 — devolve BASE ate o tracking de
- *   passes do lote hero-render. Constantes e isTexturePass fieis.</p>
+ * - applyAnimation com modelo usa o ModelBipedMultiLayer (unificado na fase 6f).
+ * - Pass.detectPass: o original lia o estado GL global; no 1.21.1 o
+ *   tracking e explicito por thread (setCurrentPass/clearCurrentPass,
+ *   lote hero-render) e o detectPass le daqui (BASE sem passe setado).</p>
  */
 public class HeroRenderer {
    public static final Map<String, HeroRenderer> REGISTRY = new HashMap<>();
    public static final HeroRenderer DEFAULT = new HeroRenderer("fiskheroes");
-   public final ModelBipedMultiLayer model;
+   // NOTA (1.21.1): nao-final — no 1.7 o ctor criava o modelo na hora; aqui
+   // o bake (EntityModelLayers) so pode rodar no cliente (ver bakeModel)
+   public ModelBipedMultiLayer model;
    public final String domain;
    protected ResourceLocation[][] defaultTex = new ResourceLocation[4][2];
 
@@ -94,6 +95,42 @@ public class HeroRenderer {
 
    public HeroRenderer(String domain) {
       this(domain, null);
+   }
+
+   // NOTA (1.21.1): bake tardio do modelo via EntityModelLayers (o ctor do
+   // 1.7 executava `new ModelBipedMultiLayer()` inline) — chamado pelo
+   // HeroRendererLoader apenas no cliente; idempotente
+   public void bakeModel() {
+      if (this.model == null) {
+         ModelPart root;
+         try {
+            root = Minecraft.getInstance().getEntityModels().bakeLayer(ModelBipedMultiLayer.MODEL_LAYER);
+         } catch (Exception e) {
+            // camada nao registrada (ex.: loader fora do fluxo client) — bake direto
+            root = ModelBipedMultiLayer.createBodyLayer().bakeRoot();
+         }
+
+         this.model = new ModelBipedMultiLayer(root);
+         this.model.renderer = this;
+      }
+   }
+
+   // NOTA (1.21.1): RenderType por passe (o 1.7 trocava a textura bindada e
+   // re-renderizava) — consumido pelo hook de render do jogador
+   public net.minecraft.client.renderer.RenderType getRenderType(int pass, ResourceLocation texture) {
+      if (texture == null) {
+         texture = this.getDefaultTexture(pass);
+      }
+
+      if (texture == null) {
+         texture = com.fiskmods.heroes.client.texture.TextureHelper.MISSING_TEXTURE;
+      }
+
+      return switch (pass) {
+         case HeroRenderer.Pass.ENCHANTMENT -> net.minecraft.client.renderer.RenderType.entityGlintDirect();
+         case HeroRenderer.Pass.GLOW -> net.minecraft.client.renderer.RenderType.entityTranslucent(texture);
+         default -> net.minecraft.client.renderer.RenderType.entityCutoutNoCull(texture);
+      };
    }
 
    public void loadTextures(ResourceManager manager) throws java.io.IOException {
@@ -163,10 +200,17 @@ public class HeroRenderer {
    public void preRender(Entity entity, boolean hand) {
    }
 
-   public void postRenderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
+   // NOTA (1.21.1): PoseStack/VertexConsumer explicitos (o GL implicito do 1.7)
+   public void postRenderBody(
+      Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
    }
 
-   public void postRenderArm(Player player, ItemStack stack, HeroIteration iter, int slot, int pass, List<Runnable>[] renderQueue) {
+   public void postRenderArm(
+      Player player, ItemStack stack, HeroIteration iter, int slot, int pass, List<Runnable>[] renderQueue,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
    }
 
    // fiel: tick de cliente (vazio na base — o HeroRendererJson encaminha
@@ -300,24 +344,6 @@ public class HeroRenderer {
       }
    }
 
-   public void applyAnimation(
-      Entity entity,
-      AnimationEntry entry,
-      HumanoidModel<?> model,
-      float data,
-      Vec3 motion,
-      Vec3 look,
-      float limbSwing,
-      float limbSwingAmount,
-      float ticks,
-      float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
-   ) {
-      this.applyAnimation(
-         entity, entry, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
-      );
-   }
 
    public void applyAnimation(
       Entity entity,
@@ -392,24 +418,6 @@ public class HeroRenderer {
       }
    }
 
-   public void applyAnimation(
-      Entity entity,
-      String key,
-      HumanoidModel<?> model,
-      float data,
-      Vec3 motion,
-      Vec3 look,
-      float limbSwing,
-      float limbSwingAmount,
-      float ticks,
-      float renderYawOffset,
-      float rotationYaw,
-      float rotationPitch
-   ) {
-      this.applyAnimation(
-         entity, key, data, t -> t.apply(model, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch, motion, look, data)
-      );
-   }
 
    public void applyAnimation(
       Entity entity,
@@ -484,15 +492,28 @@ public class HeroRenderer {
       int HURT = 3;
       int OVERLAY = 4;
 
+      // NOTA (1.21.1): o original lia o estado GL global (textura glint
+      // bindada -> ENCHANTMENT; textura 2D desligada -> HURT). No pipeline
+      // Blaze3D quem chama decide o passe (RenderType) — o tracking e
+      // explicito por thread via setCurrentPass/clearCurrentPass e o
+      // detectPass le daqui (o hook de render do jogador seta por passe)
+      ThreadLocal<Integer> CURRENT = new ThreadLocal<>();
+
+      static void setCurrentPass(int pass) {
+         CURRENT.set(pass);
+      }
+
+      static void clearCurrentPass() {
+         CURRENT.remove();
+      }
+
       static boolean isTexturePass(int pass) {
          return pass == 0 || pass == 1;
       }
 
       static int detectPass() {
-         // NOTA (1.21.1): o original lia o estado GL (glint bound ->
-         // ENCHANTMENT; textura 2D desabilitada -> HURT) — sem equivalente
-         // no pipeline atual; o tracking de passes e do lote hero-render
-         return BASE;
+         Integer pass = CURRENT.get();
+         return pass != null ? pass : BASE;
       }
    }
 }

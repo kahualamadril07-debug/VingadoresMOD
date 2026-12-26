@@ -91,6 +91,11 @@ public class ModelBipedMultiLayer {
       };
    }
 
+   // NOTA (1.21.1): camada registrada via RegisterLayerDefinitionsEvent
+   // (ClientProxy) — bake tardio do HeroRenderer.bakeModel
+   public static final net.minecraft.client.model.geom.EntityModelLayer MODEL_LAYER =
+      new net.minecraft.client.model.geom.EntityModelLayer(ResourceLocation.fromNamespaceAndPath("fiskheroes", "hero"), "main");
+
    // fiel: construcao do ctor original (offsets de textura/escalas literais)
    public static LayerDefinition createBodyLayer() {
       float scale = 0.05F;
@@ -180,7 +185,7 @@ public class ModelBipedMultiLayer {
 
       if (this.renderer.preRenderBody(entity, pass, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale)) {
          this.renderBody(entity, pass, scale, pose, consumer, packedLight, packedOverlay, color);
-         this.renderer.postRenderBody(entity, pass, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+         this.renderer.postRenderBody(entity, pass, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, pose, consumer, packedLight, packedOverlay, color);
       }
 
       if (pass == 0) {
@@ -188,12 +193,14 @@ public class ModelBipedMultiLayer {
          if (this.renderer.preRenderBody(entity, 1, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale)) {
             ResourceLocation lights = this.renderer.getLightsTexture(entity, this.armorSlot);
             if (lights != null) {
-               // NOTA (lote hero-render): o original religava a textura de
-               // luzes (bindTexture) e re-renderizava o corpo no passe 1 —
-               // no pipeline atual isso e um RenderType proprio do lote.
+               // NOTA (1.21.1): no 1.7 religava a textura de luzes e
+               // re-renderizava o corpo no passe 1. Aqui o consumer ja foi
+               // aberto com o RenderType do passe BASE pelo hook externo;
+               // o passe 1 dispara os efeitos (postRenderBody abaixo) — o
+               // RenderType proprio de luzes entra com o hook de render.
             }
 
-            this.renderer.postRenderBody(entity, 1, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+            this.renderer.postRenderBody(entity, 1, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, pose, consumer, packedLight, packedOverlay, color);
          }
 
          SHRenderHelper.finishRenderHero(true);

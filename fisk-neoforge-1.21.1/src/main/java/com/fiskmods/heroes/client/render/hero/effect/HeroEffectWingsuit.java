@@ -1,9 +1,7 @@
 // Port fiel do original 1.7.10 (Fase 6d) - membrana do wingsuit entre bracos e corpo.
 // NOTA (1.21.1): a emissao Tessellator/GL do 1.7 vira VertexConsumer com
 // PoseStack (geometria/UV/normais literais); cull/depthMask/color via
-// RenderSystem; o gancho postRenderBody ganha pose/consumer quando o
-// HeroRendererJson real os passar (lote hero-render) — ate la, render()
-// e o metodo completo a ligar.
+// RenderSystem; o gancho postRenderBody ligado no lote hero-render.
 package com.fiskmods.heroes.client.render.hero.effect;
 
 import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
@@ -39,10 +37,11 @@ public class HeroEffectWingsuit extends HeroEffectJson {
    }
 
    @Override
-   public void postRenderBody(ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
-      // NOTA (lote hero-render): sem PoseStack/VertexConsumer na assinatura
-      // base — a emissao entra quando o HeroRendererJson real passar o par
-      // (ver render(...) completo abaixo)
+   public void postRenderBody(
+      ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale,
+      PoseStack pose, VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
+      this.render(model, entity, model.getArmorStack(entity), pass, scale, pose, consumer, packedLight, packedOverlay, color);
    }
 
    protected void render(

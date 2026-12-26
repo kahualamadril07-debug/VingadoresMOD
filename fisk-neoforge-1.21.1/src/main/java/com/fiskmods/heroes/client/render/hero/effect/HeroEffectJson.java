@@ -70,10 +70,17 @@ public abstract class HeroEffectJson implements HeroRenderer.Pass {
 
    public abstract boolean shouldRenderPass(ModelBipedMultiLayer var1, Entity var2, int var3);
 
-   public void postRenderBody(ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float f5) {
+   // NOTA (1.21.1): PoseStack/VertexConsumer explicitos (GL implicito do 1.7)
+   public void postRenderBody(
+      ModelBipedMultiLayer model, Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
    }
 
-   public void postRenderArm(ModelBipedMultiLayer model, Player player, ItemStack stack, HeroIteration iter, int pass) {
+   public void postRenderArm(
+      ModelBipedMultiLayer model, Player player, ItemStack stack, HeroIteration iter, int pass,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
    }
 
    public void onClientTick(LivingEntity entity, HeroIteration iter, int slot, Phase phase) {

@@ -112,14 +112,21 @@ public class HeroRendererJson extends HeroRenderer {
    }
 
    @Override
-   public void postRenderBody(Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale) {
+   public void postRenderBody(
+      Entity entity, int pass, float f, float f1, float f2, float f3, float f4, float scale,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
       this.getEffects(entity, SlotType.values()[this.model != null ? this.model.armorSlot : 0], pass)
-         .forEach(t -> t.postRenderBody(this.model, entity, pass, f, f1, f2, f3, f4, scale));
+         .forEach(t -> t.postRenderBody(this.model, entity, pass, f, f1, f2, f3, f4, scale, pose, consumer, packedLight, packedOverlay, color));
    }
 
    @Override
-   public void postRenderArm(Player player, ItemStack stack, HeroIteration iter, int slot, int pass, List<Runnable>[] renderQueue) {
-      this.getEffects(player, SlotType.values()[slot], pass).forEach(t -> t.postRenderArm(this.model, player, stack, iter, pass));
+   public void postRenderArm(
+      Player player, ItemStack stack, HeroIteration iter, int slot, int pass, List<Runnable>[] renderQueue,
+      com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer consumer, int packedLight, int packedOverlay, int color
+   ) {
+      this.getEffects(player, SlotType.values()[slot], pass)
+         .forEach(t -> t.postRenderArm(this.model, player, stack, iter, pass, pose, consumer, packedLight, packedOverlay, color));
    }
 
    @Override

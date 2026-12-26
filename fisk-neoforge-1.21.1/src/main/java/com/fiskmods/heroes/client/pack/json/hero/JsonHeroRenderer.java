@@ -1,10 +1,8 @@
 // Port fiel do original 1.7.10 (Fase 6e) - renderer de heroi definido por JSON (recursos, vars, efeitos, animacoes).
-// NOTA (1.21.1): o AnimationType.BIPED do port le sobre ModelBipedMultiLayer
-// (F6a) — cast unchecked p/ o BodyAnimation (HumanoidModel, F5b), mesma
-// NOTA do AnimationHolder ate o lote hero-render unificar.
 package com.fiskmods.heroes.client.pack.json.hero;
 
 import com.fiskmods.heroes.client.animation.fsk.AnimationType;
+import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
 import com.fiskmods.heroes.client.animation.fsk.BodyAnimation;
 import com.fiskmods.heroes.client.animation.fsk.FskAnimation;
 import com.fiskmods.heroes.client.animation.fsk.IAnimation;
@@ -151,7 +149,7 @@ public class JsonHeroRenderer implements IJsonObject<JsonHeroRenderer> {
                List<BodyAnimation> list = new ArrayList<>();
 
                for (String key : e.getValue()) {
-                  IAnimation animation = FskAnimation.read(manager, ResourceLocation.parse(key), AnimationType.BIPED);
+                  IAnimation<ModelBipedMultiLayer> animation = FskAnimation.read(manager, ResourceLocation.parse(key), AnimationType.BIPED);
                   if (animation != null) {
                      list.add(new BodyAnimation(animation));
                   }
