@@ -1,0 +1,152 @@
+package com.fiskmods.heroes.client.model.item;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+
+/** Port fiel de ModelTachyonPrototype (1.7.10): ModelRenderer vira ModelPart via LayerDefinition (64x32 fiel). */
+public class ModelTachyonPrototype {
+   public final ModelPart innerRing1;
+   public final ModelPart outerRing1;
+   public final ModelPart shape1;
+
+   public ModelTachyonPrototype(ModelPart root) {
+      this.innerRing1 = root.getChild("innerRing1");
+      this.outerRing1 = root.getChild("outerRing1");
+      this.shape1 = root.getChild("shape1");
+   }
+
+   public static LayerDefinition createBodyLayer() {
+      MeshDefinition mesh = new MeshDefinition();
+      PartDefinition meshRoot = mesh.getRoot();
+      var innerRing1 = meshRoot.addOrReplaceChild("innerRing1", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.3F, (float) (Math.PI / 2), 0.0F, 0.0F));
+         var innerRing2 = innerRing1.addOrReplaceChild("innerRing2", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4), 0.0F));
+         var innerRing8 = innerRing1.addOrReplaceChild("innerRing8", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4), 0.0F));
+         var innerRing4 = innerRing1.addOrReplaceChild("innerRing4", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI * 3.0 / 4.0), 0.0F));
+         var innerRing6 = innerRing1.addOrReplaceChild("innerRing6", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI * 3.0 / 4.0), 0.0F));
+         var innerRing3 = innerRing1.addOrReplaceChild("innerRing3", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 2), 0.0F));
+         var innerRing5 = innerRing1.addOrReplaceChild("innerRing5", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) Math.PI, 0.0F));
+         var innerRing7 = innerRing1.addOrReplaceChild("innerRing7", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -3.0F, 2.62F, 3, 3, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 2), 0.0F));
+      var outerRing1 = meshRoot.addOrReplaceChild("outerRing1", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.3F, (float) (Math.PI / 2), 0.0F, 0.0F));
+         var outerRing7 = outerRing1.addOrReplaceChild("outerRing7", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 2), 0.0F));
+         var outerRing5 = outerRing1.addOrReplaceChild("outerRing5", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) Math.PI, 0.0F));
+         var outerRing2 = outerRing1.addOrReplaceChild("outerRing2", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4), 0.0F));
+         var outerRing6 = outerRing1.addOrReplaceChild("outerRing6", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI * 3.0 / 4.0), 0.0F));
+         var outerRing8 = outerRing1.addOrReplaceChild("outerRing8", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4), 0.0F));
+         var outerRing4 = outerRing1.addOrReplaceChild("outerRing4", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI * 3.0 / 4.0), 0.0F));
+         var outerRing3 = outerRing1.addOrReplaceChild("outerRing3", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -2.0F, 2.62F, 3, 2, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 2), 0.0F));
+      var shape1 = meshRoot.addOrReplaceChild("shape1", CubeListBuilder.create().texOffs(6, 0).addBox(-2.0F, -9.5F, -1.5F, 4, 2, 3), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+         var shape69 = shape1.addOrReplaceChild("shape69", CubeListBuilder.create().texOffs(20, 0).addBox(-3.0F, -9.0F, -2.5F, 6, 1, 4), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+            var shape72 = shape69.addOrReplaceChild("shape72", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, -9.0F, -1.5F, -0.38397244F, 0.0F, 0.0F));
+               var shape73 = shape72.addOrReplaceChild("shape73", CubeListBuilder.create().mirror().texOffs(0, 0).addBox(1.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape77 = shape72.addOrReplaceChild("shape77", CubeListBuilder.create().texOffs(14, 8).addBox(0.0F, -1.5F, -0.5F, 2, 3, 1), PartPose.offsetAndRotation(-1.0F, -7.9F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape80 = shape72.addOrReplaceChild("shape80", CubeListBuilder.create().texOffs(4, 17).addBox(-0.5F, -4.5F, -0.5F, 3, 5, 1), PartPose.offsetAndRotation(-1.0F, -14.0F, 1.0F, -0.33161256F, 0.0F, 0.0F));
+                  var shape81 = shape80.addOrReplaceChild("shape81", CubeListBuilder.create().texOffs(4, 23).addBox(-1.0F, 0.0F, 0.0F, 2, 5, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.38397244F, 0.0F, 0.0F));
+                  var shape82 = shape80.addOrReplaceChild("shape82", CubeListBuilder.create().texOffs(25, 5).addBox(-1.0F, -3.0F, 0.0F, 2, 3, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.55850536F, 0.0F, 0.0F));
+               var shape78 = shape72.addOrReplaceChild("shape78", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -10.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+                  var shape79 = shape78.addOrReplaceChild("shape79", CubeListBuilder.create().texOffs(20, 7).addBox(-0.5F, -2.0F, -0.5F, 1, 2, 1), PartPose.offsetAndRotation(1.0F, -0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape75 = shape72.addOrReplaceChild("shape75", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -4.1F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape74 = shape72.addOrReplaceChild("shape74", CubeListBuilder.create().texOffs(6, 14).addBox(0.0F, -1.0F, -0.5F, 2, 2, 1), PartPose.offsetAndRotation(-1.0F, -2.0F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape76 = shape72.addOrReplaceChild("shape76", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -5.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+            var shape71 = shape69.addOrReplaceChild("shape71", CubeListBuilder.create().mirror().texOffs(11, 5).addBox(0.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape83 = shape69.addOrReplaceChild("shape83", CubeListBuilder.create().texOffs(17, 5).addBox(-1.5F, -1.0F, -0.5F, 3, 1, 1), PartPose.offsetAndRotation(0.0F, -9.0F, -1.7F, 0.0F, 0.0F, 0.0F));
+               var shape84 = shape83.addOrReplaceChild("shape84", CubeListBuilder.create().texOffs(0, 17).addBox(-0.5F, -14.0F, -0.5F, 1, 14, 1), PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, -0.38397244F, 0.0F, 0.0F));
+            var shape70 = shape69.addOrReplaceChild("shape70", CubeListBuilder.create().texOffs(11, 5).addBox(-2.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(-3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+         var shape85 = shape1.addOrReplaceChild("shape85", CubeListBuilder.create().texOffs(4, 30).addBox(-8.0F, -0.5F, -0.5F, 16, 1, 1), PartPose.offsetAndRotation(0.0F, 0.0F, -0.1F, 0.0F, 0.0F, 0.0F));
+            var shape86 = shape85.addOrReplaceChild("shape86", CubeListBuilder.create().texOffs(4, 30).addBox(-8.0F, -0.5F, -0.5F, 16, 1, 1), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 2)));
+         var shape21 = shape1.addOrReplaceChild("shape21", CubeListBuilder.create().texOffs(20, 0).addBox(-3.0F, -9.0F, -2.5F, 6, 1, 4), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape22 = shape21.addOrReplaceChild("shape22", CubeListBuilder.create().texOffs(11, 5).addBox(-2.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(-3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+            var shape35 = shape21.addOrReplaceChild("shape35", CubeListBuilder.create().texOffs(17, 5).addBox(-1.5F, -1.0F, -0.5F, 3, 1, 1), PartPose.offsetAndRotation(0.0F, -9.0F, -1.7F, 0.0F, 0.0F, 0.0F));
+               var shape36 = shape35.addOrReplaceChild("shape36", CubeListBuilder.create().texOffs(0, 17).addBox(-0.5F, -14.0F, -0.5F, 1, 14, 1), PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, -0.38397244F, 0.0F, 0.0F));
+            var shape23 = shape21.addOrReplaceChild("shape23", CubeListBuilder.create().mirror().texOffs(11, 5).addBox(0.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape24 = shape21.addOrReplaceChild("shape24", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, -9.0F, -1.5F, -0.38397244F, 0.0F, 0.0F));
+               var shape25 = shape24.addOrReplaceChild("shape25", CubeListBuilder.create().mirror().texOffs(0, 0).addBox(1.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape32 = shape24.addOrReplaceChild("shape32", CubeListBuilder.create().texOffs(4, 17).addBox(-0.5F, -4.5F, -0.5F, 3, 5, 1), PartPose.offsetAndRotation(-1.0F, -14.0F, 1.0F, -0.33161256F, 0.0F, 0.0F));
+                  var shape33 = shape32.addOrReplaceChild("shape33", CubeListBuilder.create().texOffs(4, 23).addBox(-1.0F, 0.0F, 0.0F, 2, 5, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.38397244F, 0.0F, 0.0F));
+                  var shape34 = shape32.addOrReplaceChild("shape34", CubeListBuilder.create().texOffs(25, 5).addBox(-1.0F, -3.0F, 0.0F, 2, 3, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.55850536F, 0.0F, 0.0F));
+               var shape30 = shape24.addOrReplaceChild("shape30", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -10.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+                  var shape31 = shape30.addOrReplaceChild("shape31", CubeListBuilder.create().texOffs(20, 7).addBox(-0.5F, -2.0F, -0.5F, 1, 2, 1), PartPose.offsetAndRotation(1.0F, -0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape29 = shape24.addOrReplaceChild("shape29", CubeListBuilder.create().texOffs(14, 8).addBox(0.0F, -1.5F, -0.5F, 2, 3, 1), PartPose.offsetAndRotation(-1.0F, -7.9F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape27 = shape24.addOrReplaceChild("shape27", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -4.1F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape28 = shape24.addOrReplaceChild("shape28", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -5.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape26 = shape24.addOrReplaceChild("shape26", CubeListBuilder.create().texOffs(6, 14).addBox(0.0F, -1.0F, -0.5F, 2, 2, 1), PartPose.offsetAndRotation(-1.0F, -2.0F, 1.0F, 0.0F, 0.0F, 0.0F));
+         var shape53 = shape1.addOrReplaceChild("shape53", CubeListBuilder.create().texOffs(20, 0).addBox(-3.0F, -9.0F, -2.5F, 6, 1, 4), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI * 3.0 / 4.0)));
+            var shape55 = shape53.addOrReplaceChild("shape55", CubeListBuilder.create().mirror().texOffs(11, 5).addBox(0.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape54 = shape53.addOrReplaceChild("shape54", CubeListBuilder.create().texOffs(11, 5).addBox(-2.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(-3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+            var shape67 = shape53.addOrReplaceChild("shape67", CubeListBuilder.create().texOffs(17, 5).addBox(-1.5F, -1.0F, -0.5F, 3, 1, 1), PartPose.offsetAndRotation(0.0F, -9.0F, -1.7F, 0.0F, 0.0F, 0.0F));
+               var shape68 = shape67.addOrReplaceChild("shape68", CubeListBuilder.create().texOffs(0, 17).addBox(-0.5F, -14.0F, -0.5F, 1, 14, 1), PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, -0.38397244F, 0.0F, 0.0F));
+            var shape56 = shape53.addOrReplaceChild("shape56", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, -9.0F, -1.5F, -0.38397244F, 0.0F, 0.0F));
+               var shape59 = shape56.addOrReplaceChild("shape59", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -4.1F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape60 = shape56.addOrReplaceChild("shape60", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -5.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape64 = shape56.addOrReplaceChild("shape64", CubeListBuilder.create().texOffs(4, 17).addBox(-0.5F, -4.5F, -0.5F, 3, 5, 1), PartPose.offsetAndRotation(-1.0F, -14.0F, 1.0F, -0.33161256F, 0.0F, 0.0F));
+                  var shape65 = shape64.addOrReplaceChild("shape65", CubeListBuilder.create().texOffs(4, 23).addBox(-1.0F, 0.0F, 0.0F, 2, 5, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.38397244F, 0.0F, 0.0F));
+                  var shape66 = shape64.addOrReplaceChild("shape66", CubeListBuilder.create().texOffs(25, 5).addBox(-1.0F, -3.0F, 0.0F, 2, 3, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.55850536F, 0.0F, 0.0F));
+               var shape61 = shape56.addOrReplaceChild("shape61", CubeListBuilder.create().texOffs(14, 8).addBox(0.0F, -1.5F, -0.5F, 2, 3, 1), PartPose.offsetAndRotation(-1.0F, -7.9F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape57 = shape56.addOrReplaceChild("shape57", CubeListBuilder.create().mirror().texOffs(0, 0).addBox(1.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape58 = shape56.addOrReplaceChild("shape58", CubeListBuilder.create().texOffs(6, 14).addBox(0.0F, -1.0F, -0.5F, 2, 2, 1), PartPose.offsetAndRotation(-1.0F, -2.0F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape62 = shape56.addOrReplaceChild("shape62", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -10.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+                  var shape63 = shape62.addOrReplaceChild("shape63", CubeListBuilder.create().texOffs(20, 7).addBox(-0.5F, -2.0F, -0.5F, 1, 2, 1), PartPose.offsetAndRotation(1.0F, -0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+         var shape16 = shape1.addOrReplaceChild("shape16", CubeListBuilder.create().texOffs(6, 0).addBox(-2.0F, -9.5F, -1.5F, 4, 2, 3), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 2)));
+            var shape19 = shape16.addOrReplaceChild("shape19", CubeListBuilder.create().mirror().texOffs(6, 5).addBox(0.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(-2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+               var shape20 = shape19.addOrReplaceChild("shape20", CubeListBuilder.create().texOffs(6, 10).addBox(-1.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(1.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.6632251F));
+            var shape17 = shape16.addOrReplaceChild("shape17", CubeListBuilder.create().texOffs(6, 5).addBox(-1.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+               var shape18 = shape17.addOrReplaceChild("shape18", CubeListBuilder.create().mirror().texOffs(6, 10).addBox(0.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(-1.0F, 2.0F, 0.0F, 0.0F, 0.0F, -0.6632251F));
+         var shape4 = shape1.addOrReplaceChild("shape4", CubeListBuilder.create().mirror().texOffs(6, 5).addBox(0.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(-2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape5 = shape4.addOrReplaceChild("shape5", CubeListBuilder.create().texOffs(6, 10).addBox(-1.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(1.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.6632251F));
+         var shape11 = shape1.addOrReplaceChild("shape11", CubeListBuilder.create().texOffs(6, 0).addBox(-2.0F, -9.5F, -1.5F, 4, 2, 3), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) Math.PI));
+            var shape12 = shape11.addOrReplaceChild("shape12", CubeListBuilder.create().texOffs(6, 5).addBox(-1.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+               var shape13 = shape12.addOrReplaceChild("shape13", CubeListBuilder.create().mirror().texOffs(6, 10).addBox(0.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(-1.0F, 2.0F, 0.0F, 0.0F, 0.0F, -0.6632251F));
+            var shape14 = shape11.addOrReplaceChild("shape14", CubeListBuilder.create().mirror().texOffs(6, 5).addBox(0.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(-2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+               var shape15 = shape14.addOrReplaceChild("shape15", CubeListBuilder.create().texOffs(6, 10).addBox(-1.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(1.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.6632251F));
+         var shape2 = shape1.addOrReplaceChild("shape2", CubeListBuilder.create().texOffs(6, 5).addBox(-1.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+            var shape3 = shape2.addOrReplaceChild("shape3", CubeListBuilder.create().mirror().texOffs(6, 10).addBox(0.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(-1.0F, 2.0F, 0.0F, 0.0F, 0.0F, -0.6632251F));
+         var shape6 = shape1.addOrReplaceChild("shape6", CubeListBuilder.create().texOffs(6, 0).addBox(-2.0F, -9.5F, -1.5F, 4, 2, 3), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 2)));
+            var shape7 = shape6.addOrReplaceChild("shape7", CubeListBuilder.create().texOffs(6, 5).addBox(-1.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+               var shape8 = shape7.addOrReplaceChild("shape8", CubeListBuilder.create().mirror().texOffs(6, 10).addBox(0.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(-1.0F, 2.0F, 0.0F, 0.0F, 0.0F, -0.6632251F));
+            var shape9 = shape6.addOrReplaceChild("shape9", CubeListBuilder.create().mirror().texOffs(6, 5).addBox(0.0F, 0.0F, -1.5F, 1, 2, 3), PartPose.offsetAndRotation(-2.0F, -9.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+               var shape10 = shape9.addOrReplaceChild("shape10", CubeListBuilder.create().texOffs(6, 10).addBox(-1.0F, -1.0F, -1.5F, 1, 1, 3), PartPose.offsetAndRotation(1.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.6632251F));
+         var shape37 = shape1.addOrReplaceChild("shape37", CubeListBuilder.create().texOffs(20, 0).addBox(-3.0F, -9.0F, -2.5F, 6, 1, 4), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float) (Math.PI * 3.0 / 4.0)));
+            var shape39 = shape37.addOrReplaceChild("shape39", CubeListBuilder.create().mirror().texOffs(11, 5).addBox(0.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (Math.PI / 4)));
+            var shape51 = shape37.addOrReplaceChild("shape51", CubeListBuilder.create().texOffs(17, 5).addBox(-1.5F, -1.0F, -0.5F, 3, 1, 1), PartPose.offsetAndRotation(0.0F, -9.0F, -1.7F, 0.0F, 0.0F, 0.0F));
+               var shape52 = shape51.addOrReplaceChild("shape52", CubeListBuilder.create().texOffs(0, 17).addBox(-0.5F, -14.0F, -0.5F, 1, 14, 1), PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, -0.38397244F, 0.0F, 0.0F));
+            var shape38 = shape37.addOrReplaceChild("shape38", CubeListBuilder.create().texOffs(11, 5).addBox(-2.0F, 0.0F, -1.0F, 2, 1, 2), PartPose.offsetAndRotation(-3.0F, -8.5F, 0.0F, 0.0F, 0.0F, (float) (-Math.PI / 4)));
+            var shape40 = shape37.addOrReplaceChild("shape40", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, -9.0F, -1.5F, -0.38397244F, 0.0F, 0.0F));
+               var shape44 = shape40.addOrReplaceChild("shape44", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -5.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape41 = shape40.addOrReplaceChild("shape41", CubeListBuilder.create().mirror().texOffs(0, 0).addBox(1.0F, -15.0F, 0.0F, 1, 15, 2), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape42 = shape40.addOrReplaceChild("shape42", CubeListBuilder.create().texOffs(6, 14).addBox(0.0F, -1.0F, -0.5F, 2, 2, 1), PartPose.offsetAndRotation(-1.0F, -2.0F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape43 = shape40.addOrReplaceChild("shape43", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -4.1F, 1.0F, 0.0F, 0.0F, 0.0F));
+               var shape48 = shape40.addOrReplaceChild("shape48", CubeListBuilder.create().texOffs(4, 17).addBox(-0.5F, -4.5F, -0.5F, 3, 5, 1), PartPose.offsetAndRotation(-1.0F, -14.0F, 1.0F, -0.33161256F, 0.0F, 0.0F));
+                  var shape50 = shape48.addOrReplaceChild("shape50", CubeListBuilder.create().texOffs(25, 5).addBox(-1.0F, -3.0F, 0.0F, 2, 3, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.55850536F, 0.0F, 0.0F));
+                  var shape49 = shape48.addOrReplaceChild("shape49", CubeListBuilder.create().texOffs(4, 23).addBox(-1.0F, 0.0F, 0.0F, 2, 5, 1), PartPose.offsetAndRotation(1.0F, -4.5F, -0.5F, -0.38397244F, 0.0F, 0.0F));
+               var shape46 = shape40.addOrReplaceChild("shape46", CubeListBuilder.create().texOffs(17, 0).addBox(0.0F, -0.5F, -0.5F, 2, 1, 1), PartPose.offsetAndRotation(-1.0F, -10.4F, 1.0F, 0.0F, 0.0F, 0.0F));
+                  var shape47 = shape46.addOrReplaceChild("shape47", CubeListBuilder.create().texOffs(20, 7).addBox(-0.5F, -2.0F, -0.5F, 1, 2, 1), PartPose.offsetAndRotation(1.0F, -0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+               var shape45 = shape40.addOrReplaceChild("shape45", CubeListBuilder.create().texOffs(14, 8).addBox(0.0F, -1.5F, -0.5F, 2, 3, 1), PartPose.offsetAndRotation(-1.0F, -7.9F, 1.0F, 0.0F, 0.0F, 0.0F));
+      return LayerDefinition.create(mesh, 64, 32);
+   }
+
+   public void render(PoseStack poseStack, VertexConsumer consumer, int packedLight, int packedOverlay, int color) {
+      poseStack.pushPose();
+      poseStack.translate(this.innerRing1.x / 16.0F, this.innerRing1.y / 16.0F, this.innerRing1.z / 16.0F);
+      poseStack.scale(0.25F, 0.25F, 0.25F);
+      poseStack.translate(-this.innerRing1.x / 16.0F, -this.innerRing1.y / 16.0F, -this.innerRing1.z / 16.0F);
+      this.innerRing1.render(poseStack, consumer, packedLight, packedOverlay, color);
+      poseStack.popPose();
+      poseStack.pushPose();
+      poseStack.translate(this.outerRing1.x / 16.0F, this.outerRing1.y / 16.0F, this.outerRing1.z / 16.0F);
+      poseStack.scale(0.45F, 0.45F, 0.45F);
+      poseStack.translate(-this.outerRing1.x / 16.0F, -this.outerRing1.y / 16.0F, -this.outerRing1.z / 16.0F);
+      this.outerRing1.render(poseStack, consumer, packedLight, packedOverlay, color);
+      poseStack.popPose();
+      poseStack.pushPose();
+      poseStack.translate(this.shape1.x / 16.0F, this.shape1.y / 16.0F, this.shape1.z / 16.0F);
+      poseStack.scale(0.25F, 0.25F, 0.25F);
+      poseStack.translate(-this.shape1.x / 16.0F, -this.shape1.y / 16.0F, -this.shape1.z / 16.0F);
+      this.shape1.render(poseStack, consumer, packedLight, packedOverlay, color);
+      poseStack.popPose();
+   }
+}

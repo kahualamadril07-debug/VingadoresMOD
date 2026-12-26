@@ -34,6 +34,21 @@ public class ItemFlashRing extends net.minecraft.world.item.Item {
       stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(root));
    }
 
+   // fiel: heroi contido no anel (Items sem Dispensed, ou tag Suit)
+   public static com.fiskmods.heroes.common.hero.HeroIteration getContainedHero(ItemStack stack) {
+      net.minecraft.world.item.component.CustomData customData = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY);
+      CompoundTag root = customData.copyTag();
+      if (root.contains("Items", 9) && !root.getBoolean("Dispensed")) {
+         return com.fiskmods.heroes.common.hero.HeroTracker.getHeroIterFromArmor(com.fiskmods.heroes.util.FiskServerUtils.nonNull(getArmorFromNBT(stack)));
+      }
+
+      if (root.contains("Suit", 8)) {
+         return com.fiskmods.heroes.common.hero.HeroIteration.lookup(root.getString("Suit"));
+      }
+
+      return null;
+   }
+
    // fiel: le as 4 pecas de armadura do item
    public static ItemStack[] getArmorFromNBT(ItemStack stack) {
       net.minecraft.world.item.component.CustomData customData = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY);

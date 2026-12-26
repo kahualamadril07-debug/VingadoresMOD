@@ -41,6 +41,12 @@ public class TileEntityDisplayStand extends BlockEntity {
       return this.displayColor;
    }
 
+   // fiel: define a cor do manequim
+   public boolean setColor(int color) {
+      this.displayColor = color;
+      return true;
+   }
+
    public GameProfile getUsername() {
       return this.displayProfile;
    }

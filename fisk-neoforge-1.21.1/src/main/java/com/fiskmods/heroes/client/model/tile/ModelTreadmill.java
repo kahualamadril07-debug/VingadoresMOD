@@ -18,10 +18,10 @@ public class ModelTreadmill {
    private final ModelPart base;
 
    public ModelTreadmill(ModelPart root) {
-      this.track1 = root.getChild("track1");
-      this.track21 = root.getChild("track21");
-      this.track25 = root.getChild("track25");
-      this.track46 = root.getChild("track46");
+      this.track1 = root.getChild("base").getChild("track1");
+      this.track21 = root.getChild("base").getChild("track1").getChild("track2").getChild("track3").getChild("track4").getChild("track5").getChild("track6").getChild("track6_1").getChild("track7").getChild("track8").getChild("track9").getChild("track10").getChild("track11").getChild("track12").getChild("track13").getChild("track14").getChild("track15").getChild("track16").getChild("track17").getChild("track18").getChild("track19").getChild("track20").getChild("track21");
+      this.track25 = root.getChild("base").getChild("track1").getChild("track2").getChild("track3").getChild("track4").getChild("track5").getChild("track6").getChild("track6_1").getChild("track7").getChild("track8").getChild("track9").getChild("track10").getChild("track11").getChild("track12").getChild("track13").getChild("track14").getChild("track15").getChild("track16").getChild("track17").getChild("track18").getChild("track19").getChild("track20").getChild("track21").getChild("track22").getChild("track23").getChild("track24").getChild("track25");
+      this.track46 = root.getChild("base").getChild("track1").getChild("track2").getChild("track3").getChild("track4").getChild("track5").getChild("track6").getChild("track6_1").getChild("track7").getChild("track8").getChild("track9").getChild("track10").getChild("track11").getChild("track12").getChild("track13").getChild("track14").getChild("track15").getChild("track16").getChild("track17").getChild("track18").getChild("track19").getChild("track20").getChild("track21").getChild("track22").getChild("track23").getChild("track24").getChild("track25").getChild("track26").getChild("track27").getChild("track28").getChild("track29").getChild("track30").getChild("track31").getChild("track32").getChild("track33").getChild("track34").getChild("track35").getChild("track36").getChild("track37").getChild("track38").getChild("track39").getChild("track40").getChild("track41").getChild("track42").getChild("track43").getChild("track44").getChild("track45").getChild("track46");
       this.base = root.getChild("base");
    }
 

@@ -7,4 +7,10 @@ public class ItemCapsShield extends Item {
    public ItemCapsShield() {
       super(new Item.Properties().durability(512).stacksTo(1));
    }
+
+   // fiel: NBT "Electromagnetic" (1.21.1: CustomData)
+   public static boolean isElectromagnetic(net.minecraft.world.item.ItemStack stack) {
+      net.minecraft.world.item.component.CustomData data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+      return data != null && data.copyTag().getBoolean("Electromagnetic");
+   }
 }

@@ -20,12 +20,12 @@ public class ModelPizzaBox {
    private final ModelPart shape1;
 
    public ModelPizzaBox(ModelPart root) {
-      this.shape3 = root.getChild("shape3");
-      this.shape4 = root.getChild("shape4");
-      this.shape5 = root.getChild("shape5");
-      this.shape6 = root.getChild("shape6");
-      this.shape8 = root.getChild("shape8");
-      this.shape10 = root.getChild("shape10");
+      this.shape3 = root.getChild("shape1").getChild("shape3");
+      this.shape4 = root.getChild("shape1").getChild("shape3").getChild("shape4");
+      this.shape5 = root.getChild("shape1").getChild("shape3").getChild("shape4").getChild("shape5");
+      this.shape6 = root.getChild("shape1").getChild("shape3").getChild("shape4").getChild("shape6");
+      this.shape8 = root.getChild("shape1").getChild("shape8");
+      this.shape10 = root.getChild("shape1").getChild("shape10");
       this.shape1 = root.getChild("shape1");
    }
 

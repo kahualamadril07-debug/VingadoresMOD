@@ -19,5 +19,13 @@ public class QuiverHelper {
       return FiskServerUtils.getStackInSlot(player, Vars.EQUIPPED_QUIVER_SLOT.get(player));
    }
 
-   // fiel: getArrowTypeToFire/getArrowToFire/getQuiverInventory chegam com InventoryQuiver (lote arrowtype)
+   // fiel: getArrowTypeToFire — original via Quiver.getType(quiver.getActiveSlot(player));
+   // NOTA: o objeto Quiver do port e um stub vazio e ItemTrickArrow.getType ainda
+   // retorna null (lote arrowtype); usa-se a flecha atual como fonte ate la.
+   public static com.fiskmods.heroes.common.arrowtype.ArrowType getArrowTypeToFire(Player player) {
+      ItemStack stack = Vars.CURRENT_ARROW.get(player);
+      return stack != null ? com.fiskmods.heroes.common.item.ItemTrickArrow.getType(stack) : null;
+   }
+
+   // fiel: getArrowToFire/getQuiverInventory chegam com InventoryQuiver (lote arrowtype)
 }

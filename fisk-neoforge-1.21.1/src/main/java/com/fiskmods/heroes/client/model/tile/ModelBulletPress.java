@@ -15,7 +15,7 @@ public class ModelBulletPress {
    private final ModelPart block;
 
    public ModelBulletPress(ModelPart root) {
-      this.top = root.getChild("top");
+      this.top = root.getChild("block").getChild("top");
       this.block = root.getChild("block");
    }
 

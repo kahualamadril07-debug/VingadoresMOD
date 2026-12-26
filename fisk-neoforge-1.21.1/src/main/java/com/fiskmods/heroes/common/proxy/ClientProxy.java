@@ -179,6 +179,12 @@ public class ClientProxy extends CommonProxy {
 
    // fiel: bindTileEntitySpecialRenderer do original (ClientProxy 1.7.10) —
    // lote tile: os 11 renderers registrados pelos tipos do RegistryBuilder
+   // fiel: registerItemRenderers() do original (ClientProxy 1.7.10) — lote F4p:
+   // no 1.21.1 o registro e via RegisterClientExtensionsEvent no mod bus
+   public void registerItemRenderers(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+      com.fiskmods.heroes.client.render.item.ItemClientRenderers.register(event);
+   }
+
    public void registerBlockEntityRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
       event.registerBlockEntityRenderer((BlockEntityType<TileEntityBulletPress>)RegistryBuilder.getTileType("TileEntityBulletPress"), RenderBulletPress::new);
       event.registerBlockEntityRenderer((BlockEntityType<TileEntityCreetleJar>)RegistryBuilder.getTileType("TileEntityCreetleJar"), RenderCreetleJar::new);

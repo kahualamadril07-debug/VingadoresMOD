@@ -46,7 +46,7 @@ public interface IGun extends IReloadableWeapon {
    }
 
    // fiel: tipo de bala do NBT "AmmoType" (short & 65535)
-   static Bullet getBulletType(ItemStack stack) {
+   public static Bullet getBulletType(ItemStack stack) {
       net.minecraft.nbt.CompoundTag tag = com.fiskmods.heroes.util.SaveHelper.getTagCopy(stack);
       return tag != null && tag.contains("AmmoType", 99) ? new Bullet(tag.getShort("AmmoType") & 65535) : null;
    }
