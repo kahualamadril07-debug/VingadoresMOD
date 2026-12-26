@@ -19,64 +19,158 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.36s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.31s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.34s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.36s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.53s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.87s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.94s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.66s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
  [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.48s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.54s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.91s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.24s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.27s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.64s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.39s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.39s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.93s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.87s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.42s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.18s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.31s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.55s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.70s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.95s
-Total runtime: 20.75s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.29s
+Total runtime: 25.18s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/container/InventoryItem.java:126: error: cannot find symbol
-            CrashReport crash = CrashReport.makeCrashReport(throwable, "Adding item to quiver");
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:14: error: cannot find symbol
+import net.minecraft.world.entity.MobType;
+                                 ^
+  symbol:   class MobType
+  location: package net.minecraft.world.entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:15: error: cannot find symbol
+import net.minecraft.world.entity.monster.AbstractGolem;
+                                         ^
+  symbol:   class AbstractGolem
+  location: package net.minecraft.world.entity.monster
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:71: error: cannot find symbol
+import net.neoforged.neoforge.event.EventPriority;
+                                   ^
+  symbol:   class EventPriority
+  location: package net.neoforged.neoforge.event
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:72: error: cannot find symbol
+import net.neoforged.neoforge.event.entity.EntityJoinWorldEvent;
+                                          ^
+  symbol:   class EntityJoinWorldEvent
+  location: package net.neoforged.neoforge.event.entity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:73: error: cannot find symbol
+import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
+                                                 ^
+  symbol:   class LivingAttackEvent
+  location: package net.neoforged.neoforge.event.entity.living
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:76: error: cannot find symbol
+import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+                                                 ^
+  symbol:   class LivingHurtEvent
+  location: package net.neoforged.neoforge.event.entity.living
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:104: error: cannot find symbol
+   public void onEntityJoinWorld(EntityJoinWorldEvent event) {
+                                 ^
+  symbol:   class EntityJoinWorldEvent
+  location: class CommonEntityHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:376: error: cannot find symbol
+   public void onLivingAttack(LivingAttackEvent event) {
+                              ^
+  symbol:   class LivingAttackEvent
+  location: class CommonEntityHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:424: error: cannot find symbol
+   public void onLivingHurt(LivingHurtEvent event) {
+                            ^
+  symbol:   class LivingHurtEvent
+  location: class CommonEntityHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:340: error: cannot find symbol
+   @SubscribeEvent(priority = EventPriority.HIGH)
+                              ^
+  symbol:   variable EventPriority
+  location: class CommonEntityHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:340: error: an enum annotation value must be an enum constant
+   @SubscribeEvent(priority = EventPriority.HIGH)
                                            ^
-  symbol:   method makeCrashReport(Throwable,String)
-  location: class CrashReport
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/container/InventoryQuiver.java:70: error: method does not override or implement a method from a supertype
-   @Override
-   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:423: error: cannot find symbol
+   @SubscribeEvent(priority = EventPriority.HIGHEST)
+                              ^
+  symbol:   variable EventPriority
+  location: class CommonEntityHandler
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:423: error: an enum annotation value must be an enum constant
+   @SubscribeEvent(priority = EventPriority.HIGHEST)
+                                           ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:58: error: cannot find symbol
+      return entity.getMobType() == MobType.UNDEAD
+                   ^
+  symbol:   method getMobType()
+  location: variable entity of type LivingEntity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:58: error: cannot find symbol
+      return entity.getMobType() == MobType.UNDEAD
+                                    ^
+  symbol:   variable MobType
+  location: class WorldHelper
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/WorldHelper.java:59: error: cannot find symbol
+         || entity instanceof AbstractGolem
+                              ^
+  symbol:   class AbstractGolem
+  location: class WorldHelper
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:289: error: cannot find symbol
+      if (player.swingProgressInt == 1 && player.swingProgressInt == Vars.SWING_PROGRESS_INT.get(player)) {
+                ^
+  symbol:   variable swingProgressInt
+  location: variable player of type Player
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:289: error: cannot find symbol
+      if (player.swingProgressInt == 1 && player.swingProgressInt == Vars.SWING_PROGRESS_INT.get(player)) {
+                                                ^
+  symbol:   variable swingProgressInt
+  location: variable player of type Player
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:291: error: cannot find symbol
+         AABB aabb = player.getBoundingBox().expand(radius, 0.0, radius);
+                                            ^
+  symbol:   method expand(double,double,double)
+  location: class AABB
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:331: error: incompatible types: possible lossy conversion from double to float
+            entity.fallDistance = 0.0;
+                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:333: error: incompatible types: possible lossy conversion from double to float
+            entity.fallDistance = 0.0;
+                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/CommonEntityHandler.java:447: error: cannot find symbol
+         int i = event.getLootingLevel();
+                      ^
+  symbol:   method getLootingLevel()
+  location: variable event of type LivingDropsEvent
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+22 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798315061684.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798318745331.json
 
 FAILURE: Build failed with an exception.
 
@@ -88,5 +182,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 52s
+BUILD FAILED in 1m 4s
 2 actionable tasks: 2 executed
