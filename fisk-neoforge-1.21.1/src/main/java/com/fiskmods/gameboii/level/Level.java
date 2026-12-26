@@ -1,0 +1,92 @@
+// Port fiel do original 1.7.10 (Fase 5d) - gameboii (engine puro, sem dependencias de Minecraft).
+package com.fiskmods.gameboii.level;
+
+import com.fiskmods.gameboii.engine.BoundingBox;
+import com.fiskmods.gameboii.engine.Point2f;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public abstract class Level {
+   public final List<LevelObject> objects = new ArrayList<>();
+   private final List<LevelObject> newObjects = new ArrayList<>();
+   public final Random rand;
+
+   public Level(Random random) {
+      this.rand = random;
+   }
+
+   public Level(long seed) {
+      this(new Random(seed));
+   }
+
+   public Level() {
+      this(new Random());
+   }
+
+   public Level reset() {
+      this.objects.forEach(LevelObject::destroy);
+      this.newObjects.clear();
+      return this;
+   }
+
+   public void addObject(LevelObject obj) {
+      obj.level = this;
+      this.newObjects.add(obj);
+   }
+
+   public void onUpdate() {
+      this.objects.removeIf(LevelObject::tick);
+      this.objects.addAll(this.newObjects);
+      this.newObjects.clear();
+   }
+
+   public List<BoundingBox> getCollidingBoundingBoxes(LevelObject obj, BoundingBox box) {
+      List<BoundingBox> list = new ArrayList<>();
+      this.objects.stream().filter(t -> LevelObject.canObjectsCollide(t, obj)).forEach(t -> t.addCollisionBoxes(list, box));
+      return list;
+   }
+
+   public List<LevelObject> getIntersectingObjects(LevelObject obj, BoundingBox box) {
+      List<LevelObject> list = new ArrayList<>();
+      List<BoundingBox> boxes = new ArrayList<>();
+
+      for (LevelObject other : this.objects) {
+         if (obj != other) {
+            boxes.clear();
+            other.addCollisionBoxes(boxes, box);
+            if (!boxes.isEmpty()) {
+               list.add(other);
+            }
+         }
+      }
+
+      return list;
+   }
+
+   public LevelObject raytrace(LevelObject exclude, BoundingBox box) {
+      LevelObject selected = null;
+      Point2f src = box.center();
+      float x = (box.minX + box.maxX) / 2.0F;
+      float y = (box.minY + box.maxY) / 2.0F;
+      float dist = Float.MAX_VALUE;
+
+      for (LevelObject obj : this.getIntersectingObjects(exclude, box)) {
+         if (obj.boundingBox.isPointInside(src)) {
+            selected = obj;
+            break;
+         }
+
+         Point2f p = obj.boundingBox.calculateIntercept(src, obj.boundingBox.center());
+         if (p != null) {
+            float f = src.squareDistanceTo(p);
+            if (f < dist) {
+               selected = obj;
+               dist = f;
+            }
+         }
+      }
+
+      return selected;
+   }
+}
