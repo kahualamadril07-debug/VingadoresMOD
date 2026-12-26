@@ -87,7 +87,10 @@ public class SHEntities {
       ArrowTypeManager.register();
 
       for (ArrowType type : ArrowType.REGISTRY) {
-         ARROW_TYPES.put(type, registerArrow("arrow_" + ArrowType.getNameForArrow(type), type));
+         // NOTA (1.21.1): o nome completo "fiskheroes:<nome>" do original vira
+         // "arrow_fiskheroes_<nome>" (o ':' nao e valido no path do DeferredRegister)
+         String name = "arrow_" + ArrowType.getNameForArrow(type).replace(':', '_');
+         ARROW_TYPES.put(type, registerArrow(name, type));
       }
       // fiel: registerSpawning() — spawns de Creetle nos biomas — fase 7 (datapacks)
    }
