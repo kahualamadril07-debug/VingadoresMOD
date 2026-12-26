@@ -1,8 +1,7 @@
-// Port fiel do original 1.7.10 (Fase 6j) - beams de energia a partir de uma parte do corpo.
-// NOTA (1.21.1): JsonBeam completo (aspects/renderers de beam) entra no lote
-// json/beam — o campo type fica null e renderBeam nao desenha (leitura de
-// componentBeams e transforms fieis); field_74320_O==0 (1a pessoa) vira
-// options.getCameraType().isFirstPerson(); javax.vecmath vira util.VecMath.
+// Port fiel do original 1.7.10 (Fases 6j/6l) - beams de energia a partir de uma parte do corpo.
+// NOTA (1.21.1): field_74320_O==0 (1a pessoa) vira
+// options.getCameraType().isFirstPerson(); javax.vecmath vira util.VecMath;
+// renderBeam recebe a PoseStack (era a matriz GL implicita dos renderers).
 package com.fiskmods.heroes.client.render.hero.effect;
 
 import com.fiskmods.heroes.FiskHeroes;
@@ -86,13 +85,13 @@ public class HeroEffectBeam extends HeroEffectJson {
                   pose.pushPose();
                   pose.translate(-this.offset[0] * scale, this.offset[1] * scale, this.offset[2] * scale);
                   this.rotateDegrees(pose, this.rotation[0], this.rotation[1], this.rotation[2]);
-                  this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks);
+                  this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks, pose);
                   pose.popPose();
                   pose.pushPose();
                   pose.translate(this.offset[0] * scale, this.offset[1] * scale, this.offset[2] * scale);
                   this.rotateDegrees(pose, 180.0F, 0.0F, 0.0F);
                   this.rotateDegrees(pose, this.rotation[0], -this.rotation[1], this.rotation[2]);
-                  this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks);
+                  this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks, pose);
                   pose.popPose();
                   pose.popPose();
                });
@@ -104,7 +103,7 @@ public class HeroEffectBeam extends HeroEffectJson {
                      this.translateToPart(pose, r);
                      pose.translate(-this.offset[0] * scale, this.offset[1] * scale, this.offset[2] * scale);
                      this.rotateDegrees(pose, this.rotation[0], this.rotation[1], this.rotation[2]);
-                     this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks);
+                     this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks, pose);
                      pose.popPose();
                   });
                }
@@ -116,7 +115,7 @@ public class HeroEffectBeam extends HeroEffectJson {
                      this.translateToPart(pose, r);
                      pose.translate(this.offset[0] * scale, this.offset[1] * scale, this.offset[2] * scale);
                      this.rotateDegrees(pose, this.rotation[0], this.rotation[1], this.rotation[2]);
-                     this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks);
+                     this.renderBeam(entity, range, time, scale, isClientPlayer, isFirstPerson, partialTicks, pose);
                      pose.popPose();
                   });
                }
@@ -131,13 +130,37 @@ public class HeroEffectBeam extends HeroEffectJson {
       }
    }
 
-   public void renderBeam(Entity entity, float length, float time, float scale, boolean isClientPlayer, boolean isFirstPerson, float partialTicks) {
-      if (this.type == null) {
-         return; // NOTA (1.21.1): lote json/beam — aspectos/renderers de beam
-      }
+   public void renderBeam(Entity entity, float length, float time, float scale, boolean isClientPlayer, boolean isFirstPerson, float partialTicks, com.mojang.blaze3d.vertex.PoseStack pose) {
+      for (com.fiskmods.heroes.client.pack.json.beam.BeamAspect aspect : this.type.aspects) {
+         aspect.renderer.preRender(true);
 
-      // NOTA (1.21.1): lote json/beam — loop fiel entra com JsonBeam.aspects
-      // (aspect.renderer.preRender/render/postRender por componente).
+         for (ComponentBeam c : this.componentBeams) {
+            Point3f pt = c.getOffset(isFirstPerson);
+            Vec3 src = new Vec3(pt.x * scale, pt.y * scale, pt.z * scale);
+            Vec3 dst = src.add(c.direction[0] * length, c.direction[1] * length, c.direction[2] * length);
+            aspect.renderer.render(
+               entity,
+               c.size,
+               aspect.scale,
+               null,
+               src,
+               dst,
+               this.color,
+               aspect.opacityStart,
+               aspect.opacityEnd,
+               1.0F,
+               1.0F,
+               time,
+               scale,
+               isClientPlayer,
+               isFirstPerson,
+               partialTicks,
+               pose
+            );
+         }
+
+         aspect.renderer.postRender(true);
+      }
    }
 
    private void translateToPart(com.mojang.blaze3d.vertex.PoseStack pose, ModelPart r) {
@@ -171,8 +194,7 @@ public class HeroEffectBeam extends HeroEffectJson {
 
          in.endArray();
       } else if (name.equals("renderer") && next == JsonToken.STRING) {
-         // NOTA (1.21.1): JsonBeam.READER entra no lote json/beam
-         in.skipValue();
+         this.type = JsonBeam.READER.read(this.mc.getResourceManager(), net.minecraft.resources.ResourceLocation.parse(in.nextString()));
       } else if (name.equals("length")) {
          this.length = FloatData.read(in);
       } else if (name.equals("mirror") && next == JsonToken.BOOLEAN) {
