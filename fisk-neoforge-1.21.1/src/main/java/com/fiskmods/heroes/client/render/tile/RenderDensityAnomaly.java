@@ -81,7 +81,8 @@ public class RenderDensityAnomaly implements BlockEntityRenderer<TileEntityDensi
    static void renderItemIcon(ItemStack stack, PoseStack poseStack, MultiBufferSource bufferSource) {
       net.minecraft.client.resources.model.BakedModel model = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(stack);
       TextureAtlasSprite sprite = model.getParticleIcon();
-      VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/atlas/items.png")) // NOTA (1.21.1): LOCATION_ITEMS so existe no 1.21.2+);
+      // NOTA (1.21.1): LOCATION_ITEMS so existe no 1.21.2+ — atlas de itens via RL explicito
+      VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/atlas/items.png"))););
       float u0 = sprite.getU0();
       float u1 = sprite.getU1();
       float v0 = sprite.getV0();
