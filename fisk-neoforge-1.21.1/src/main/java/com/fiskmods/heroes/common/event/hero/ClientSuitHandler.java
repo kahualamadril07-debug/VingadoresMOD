@@ -23,8 +23,8 @@ import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.event.EventPriority;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
 public enum ClientSuitHandler {
