@@ -107,7 +107,8 @@ public enum CommonSuitHandler {
             double w = entity.getBbWidth() / scale * defScale;
             double h = entity.getBbHeight() / scale * defScale;
             w = (w - entity.getBbWidth()) / 2.0;
-            AABB aabb = entity.getBoundingBox().copy().inflate(w, 0.0, w).move(0.0, Math.max(h - entity.getBbHeight(), 0.0), 0.0);
+            // NOTA (1.21.1): AABB imutavel — sem copy() (func_72329_c do 1.7)
+            AABB aabb = entity.getBoundingBox().inflate(w, 0.0, w).move(0.0, Math.max(h - entity.getBbHeight(), 0.0), 0.0);
             if (WorldHelper.getCollidingBoundingBoxes(entity, aabb).isEmpty()) {
                scale = defScale;
                Vars.SCALE.set(entity, defScale);
@@ -266,7 +267,7 @@ public enum CommonSuitHandler {
                }
 
                // NOTA (1.21.1): hookedEntity/getShooter do stub de grapple ≈ getAttachment/getOwner (lote grapples confirma)
-               for (Entity entity : attacker.level().entitiesForRendering()) {
+               for (Entity entity : attacker.level().getAllEntities()) {
                   if (entity instanceof EntityGrapplingHook hook && hook.getAttachment() == target && hook.getOwner() == attacker) {
                      hooked = true;
                      i += 4;
@@ -293,7 +294,7 @@ public enum CommonSuitHandler {
 
                if (attacker.fallDistance > 0.0F
                   && !attacker.onGround()
-                  && !attacker.isOnLadder()
+                  && !attacker.onClimbable()
                   && !attacker.isInWater()
                   && !attacker.hasEffect(MobEffects.BLINDNESS)
                   && attacker.getVehicle() == null) {

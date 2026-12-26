@@ -18,8 +18,11 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.world.ModDimensions;
-import java.util.Random;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -359,7 +362,7 @@ public class SHHelper {
    }
 
    // fiel: MathHelper.func_76136_a (getInt(Random, min, max)) do 1.7.10
-   private static int getInt(Random rand, int min, int max) {
+   private static int getInt(RandomSource rand, int min, int max) {
       return min >= max ? min : rand.nextInt(max - min + 1) + min;
    }
 
@@ -419,7 +422,7 @@ public class SHHelper {
 
    public static float calculateItemDamage(LivingEntity attacker, Hero hero, Entity target, ItemStack heldItem, float damage, boolean crit) {
       MobEffectInstance strength = attacker.getEffect(MobEffects.DAMAGE_BOOST);
-      MobEffectInstance weakness = attacker.getEffect(MobEffects.DAMAGE_WEAKNESS);
+      MobEffectInstance weakness = attacker.getEffect(MobEffects.WEAKNESS);
       if (strength != null) {
          damage /= 1.0F + 1.3F * (1 + strength.getAmplifier());
       }
@@ -429,8 +432,19 @@ public class SHHelper {
       }
 
       if (target instanceof LivingEntity) {
-         // NOTA (1.21.1): func_152377_a (getModifierForCreature) -> EnchantmentHelper.getDamageBonus(stack, EntityType)
-         damage += EnchantmentHelper.getDamageBonus(heldItem, target.getType()) / 2.0F;
+         // NOTA (1.21.1): func_152377_a (getModifierForCreature) removido na 1.21.1 — soma manual fiel 1.7.10
+         // (sharpness 1.25/nivel p/ todos; smite/bane 2.5/nivel vs UNDEAD/ARTHROPOD)
+         var enchantments = attacker.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+         float bonus = 1.25F * enchantments.get(Enchantments.SHARPNESS).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, heldItem)).orElse(0);
+         if (target.getType().is(EntityTypeTags.UNDEAD)) {
+            bonus += 2.5F * enchantments.get(Enchantments.SMITE).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, heldItem)).orElse(0);
+         }
+
+         if (target.getType().is(EntityTypeTags.ARTHROPOD)) {
+            bonus += 2.5F * enchantments.get(Enchantments.BANE_OF_ARTHROPODS).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, heldItem)).orElse(0);
+         }
+
+         damage += bonus / 2.0F;
       }
 
       if (hero != null) {
