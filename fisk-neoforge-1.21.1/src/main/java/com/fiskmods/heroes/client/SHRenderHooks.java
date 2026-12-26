@@ -6,7 +6,10 @@ import com.fiskmods.heroes.client.render.Lightning;
 import com.fiskmods.heroes.client.render.LightningData;
 import com.fiskmods.heroes.common.config.SHClientConfig;
 import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
+import com.fiskmods.heroes.common.entity.player.DisplayEntity;
 import com.fiskmods.heroes.common.hero.speedster.TrailHandler;
+import com.fiskmods.heroes.common.item.weapon.IDualItem;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -21,7 +24,15 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
@@ -313,5 +324,52 @@ public class SHRenderHooks {
    public static float getSwingProgress(LivingEntity entity, float partialTicks) {
       float f = Vars.SWING_PROGRESS.get(entity) - Vars.SWING_PROGRESS.getPrev(entity);
       return Vars.SWING_PROGRESS.getPrev(entity) + (f < 0.0F ? ++f : f) * partialTicks;
+   }
+
+   // fiel (Fase 6q): item dual em terceira pessoa no braco esquerdo (Specials.Post original, via camada)
+   // NOTA (1.21.1): o ramo do renderer customizado BLOCK_3D (getItemRenderer 1.7) nao tem
+   // deteccao equivalente no port - cai nos ramos bloco/item; isFull3D aproximado por
+   // isGui3d do modelo baked; EQUIPPED_OFFHAND vira THIRD_PERSON_LEFT_HAND do renderStatic;
+   // multipass/tint de item 1.7 sem equivalente - passe unico.
+   public static void renderItemIn3rdPerson(Player player, ModelBipedMultiLayer model, float partialTicks, PoseStack pose, MultiBufferSource buffers) {
+      ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
+      if (IDualItem.test(stack)) {
+         if (DisplayEntity.isInanimate(player)) {
+            model.leftArm.xRot = 2.0F;
+         }
+
+         pose.pushPose();
+         model.leftArm.translateAndRotate(pose);
+         pose.translate(0.0625F, 0.4375F, 0.0625F);
+         if (stack.getItem() instanceof BlockItem) {
+            float scale = 0.625F;
+            if (Minecraft.getInstance().getItemRenderer().getModel(stack, null, null, 0).isGui3d()) {
+               pose.mulPose(new Quaternionf().rotateZ((float)Math.PI));
+               pose.translate(0.0F, -0.125F, 0.0F);
+            }
+
+            pose.translate(0.0F, 0.1875F, 0.0F);
+            pose.scale(scale, -scale, scale);
+            pose.mulPose(new Quaternionf().rotateX((float)Math.toRadians(-100.0F)));
+            pose.mulPose(new Quaternionf().rotateY((float)Math.toRadians(-45.0F)));
+         } else {
+            float scale = 0.375F;
+            pose.translate(-0.25F, 0.1875F, -0.1875F);
+            pose.scale(scale, scale, scale);
+            pose.mulPose(new Quaternionf().rotateX((float)Math.toRadians(-60.0F)));
+            pose.mulPose(new Quaternionf().rotateY((float)Math.toRadians(-90.0F)));
+            pose.mulPose(new Quaternionf().rotateZ((float)Math.toRadians(-20.0F)));
+         }
+
+         Minecraft mc = Minecraft.getInstance();
+         mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, packedLight(player), OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, 0);
+         pose.popPose();
+      }
+   }
+
+   private static int packedLight(LivingEntity entity) {
+      int sky = entity.level().getBrightness(LightLayer.SKY, entity.blockPosition());
+      int block = entity.level().getBrightness(LightLayer.BLOCK, entity.blockPosition());
+      return sky << 20 | block << 4;
    }
 }

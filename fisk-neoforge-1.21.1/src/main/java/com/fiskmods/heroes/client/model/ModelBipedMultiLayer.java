@@ -91,6 +91,26 @@ public class ModelBipedMultiLayer {
       };
    }
 
+   private ModelBipedMultiLayer() {
+      this.root = null;
+      this.layer2 = new ModelPart[][]{
+         this.headL2, this.bodyL2, this.rightArmL2, this.leftArmL2, this.rightLegL2, this.leftLegL2
+      };
+   }
+
+   // equivalente (Fase 6q): embrulha as partes do modelo do jogador vanilla (PlayerModel) p/ os renderers de equipment/itens
+   public static ModelBipedMultiLayer wrap(ModelPart head, ModelPart hatLayer, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {
+      ModelBipedMultiLayer m = new ModelBipedMultiLayer();
+      m.head = head;
+      m.hatLayer = hatLayer;
+      m.body = body;
+      m.rightArm = rightArm;
+      m.leftArm = leftArm;
+      m.rightLeg = rightLeg;
+      m.leftLeg = leftLeg;
+      return m;
+   }
+
    // fiel: construcao do ctor original (offsets de textura/escalas literais)
    public static LayerDefinition createBodyLayer() {
       float scale = 0.05F;
