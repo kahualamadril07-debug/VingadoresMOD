@@ -1,11 +1,14 @@
 package com.fiskmods.heroes.client.pack.js.hero;
 
+import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.awt.Color;
 import java.util.Locale;
 import net.minecraft.world.phys.Vec3;
 
 /** Port fiel integral de CachedColor (1.7.10): cor em cache (hex/rgb, estado nulo). */
+@Accessor.HasDefaultValue
+@Accessor("JS Renderer Resources")
 public class CachedColor {
    private float[] rgb = new float[]{1.0F, 1.0F, 1.0F};
    private int hex = 16777215;
@@ -25,6 +28,9 @@ public class CachedColor {
       this.isNull = color.isNull;
    }
 
+   @Accessor.ParamNames("hex")
+   @Accessor.ParamDescs("Hex color code")
+   @Accessor.Desc("Sets this color to the color represented by the specified hexadecimal value.")
    public CachedColor set(int hex) {
       if (this.hex != hex) {
          this.hex = hex;
@@ -35,6 +41,11 @@ public class CachedColor {
       return this;
    }
 
+   @Accessor.ParamNames({"red", "green", "blue"})
+   @Accessor.ParamDescs({"The 'red' color component", "The 'green' color component", "The 'blue' color component"})
+   @Accessor.Desc(
+      "Sets this color to the color represented by the specified red, green, and blue values. These values may range from 0.0 to 1.0 to represent - as fractions - 0 to 255 in regular color space."
+   )
    public CachedColor setRGB(float r, float g, float b) {
       if (this.rgb[0] != r || this.rgb[1] != g || this.rgb[2] != b) {
          this.rgb[0] = r;
@@ -47,22 +58,29 @@ public class CachedColor {
       return this;
    }
 
+   @Accessor.ParamNames({"hue", "saturation", "brightness"})
+   @Accessor.ParamDescs({"The hue color component", "The saturation color component", "The brightness color component"})
+   @Accessor.Desc("Sets this color to the color represented by the specified hue, saturation, and brightness values. These values may range from 0.0 to 1.0.")
    public CachedColor setHSB(float h, float s, float b) {
       return this.set(Color.HSBtoRGB(h, s, b));
    }
 
+   @Accessor.Hide
    public int getHex() {
       return this.hex;
    }
 
+   @Accessor.Hide
    public float[] getRGB() {
       return this.rgb;
    }
 
+   @Accessor.Hide
    public Vec3 toVector() {
       return new Vec3(this.rgb[0], this.rgb[1], this.rgb[2]);
    }
 
+   @Accessor.Desc("Checks if this color has been set, or if a \"default\" one should be used instead.")
    public boolean isNull() {
       return this.isNull;
    }

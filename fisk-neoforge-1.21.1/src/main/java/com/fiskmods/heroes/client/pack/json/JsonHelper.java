@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.client.pack.json;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -181,6 +182,11 @@ public class JsonHelper {
    }
 
    // fiel: leitura de 3 floats — usado por Tentacles
+   // fiel: readArray2f (fase 6c — BeamConstlnHolder)
+   public static float[] readArray2f(JsonReader in) throws IOException {
+      return readArray(in, new float[2], f -> f);
+   }
+
    public static float[] readArray3f(JsonReader in) throws IOException {
       float[] a = new float[3];
       in.beginArray();
@@ -243,5 +249,35 @@ public class JsonHelper {
       }
 
       in.endArray();
+   }
+
+   // fiel (fase 6c): conversao de objetos JS (Nashorn/Graal) para string JSON
+   public static com.google.gson.JsonElement elementFromJS(Object obj) {
+      return convertFromJS(new Gson().toJsonTree(obj));
+   }
+
+   public static String fromJS(Object obj) {
+      return elementFromJS(obj).toString();
+   }
+
+   public static String fromJSSafe(Object obj) {
+      return obj == null ? null : (obj instanceof String ? String.valueOf(obj) : fromJS(obj));
+   }
+
+   private static com.google.gson.JsonElement convertFromJS(com.google.gson.JsonElement element) {
+      if (element instanceof JsonObject) {
+         JsonObject obj = (JsonObject)element;
+         if (obj.has("0")) {
+            JsonArray array = new JsonArray();
+            obj.entrySet().forEach(e -> array.add(convertFromJS((JsonElement)e.getValue())));
+            return array;
+         } else {
+            JsonObject newObj = new JsonObject();
+            obj.entrySet().forEach(e -> newObj.add((String)e.getKey(), convertFromJS((JsonElement)e.getValue())));
+            return newObj;
+         }
+      } else {
+         return element;
+      }
    }
 }
