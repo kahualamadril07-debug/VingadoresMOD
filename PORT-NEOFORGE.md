@@ -1034,3 +1034,18 @@ integracao MC, asm adaptado).
 - Adiados: engine JS real (`JSScript`); lotes json próprios
   (cloud/beam/particles/shape); equipment renderers (7) + spawn/tick de
   cloud/particles; reload hook do loader; assets Fase 6, GUI, fisktag, rede F7.
+
+### Fase 6k — lote json/shape (CI `51974223906` SUCCESS, `a4d274fa`)
+
+- **Novos fiéis**: `JsonShape` completo (Adapter + `READER` via
+  `JsonObjectReader`, inherit/init), `ShapeDataFormat`, `ShapeEntry`,
+  `IShapeFormat` (+`renderLines` integral), `ShapeFormatCircles/Lines/
+  Wireframe` — leitura fiel; `render` adaptado de Tessellator p/
+  BufferBuilder LINES (padrão `SHRenderHooks.drawLightningLine`, cor e
+  PoseStack explícitos). `OBJtoShapeConverter` c/ NOTA (ferramenta dev do
+  Forge 1.7, sem equivalente).
+- **`HeroEffectSpell` ligado** ao `JsonShape` real (remove a NOTA da F6j):
+  desenho via formato + cor do hex.
+- Adiados: engine JS real (incl. `effect/js/*` — HeroEffectLines etc.);
+  lotes json/cloud|beam|particles; equipment renderers (7); reload hook;
+  assets Fase 6, GUI, fisktag, rede F7.
