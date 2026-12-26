@@ -9,10 +9,10 @@ import com.fiskmods.heroes.common.potion.SHPotions;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.monster.AbstractGolem;
+import net.minecraft.world.entity.animal.AbstractGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -54,8 +54,9 @@ public class WorldHelper {
    }
 
    // fiel: respira no vacuo? (undead/golem/INonBreathing/pocao spaceBreathing/propriedade BREATHE_SPACE)
+   // NOTA (1.21.1): func_70662_br (MobType.UNDEAD) removido do vanilla -> tag EntityTypeTags.UNDEAD
    public static boolean canBreatheInSpace(LivingEntity entity, HeroIteration iter) {
-      return entity.getMobType() == MobType.UNDEAD
+      return entity.getType().is(EntityTypeTags.UNDEAD)
          || entity instanceof AbstractGolem
          || entity instanceof INonBreathing
          || entity.hasEffect(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SHPotions.spaceBreathing))

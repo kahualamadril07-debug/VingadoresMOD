@@ -62,18 +62,19 @@ import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.EventPriority;
-import net.neoforged.neoforge.event.entity.EntityJoinWorldEvent;
-import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -84,7 +85,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * NOTA (fase 3): loop de grapple arrows/hooks omitido — EntityGrappleArrow.update e
  * AbstractEntityGrapplingHook.updateAll nao existem nos stubs da fase 3.
  * NOTA (Fase 7): envio de MessagePlayerJoin adiado (rede nao portada).
- * NOTA (1.21.1): LivingUpdateEvent foi removido — onLivingUpdate usa EntityTickEvent.Post.
+ * NOTA (1.21.1): LivingUpdateEvent/LivingAttackEvent/LivingHurtEvent removidos —
+ * onLivingUpdate usa EntityTickEvent.Post; ataque/hurt usam LivingIncomingDamageEvent
+ * (hurt em HIGHEST roda antes do ataque, como no original).
  */
 public enum CommonEntityHandler {
    INSTANCE;
@@ -101,7 +104,7 @@ public enum CommonEntityHandler {
    }
 
    @SubscribeEvent
-   public void onEntityJoinWorld(EntityJoinWorldEvent event) {
+   public void onEntityJoinWorld(EntityJoinLevelEvent event) {
       Entity entity = event.getEntity();
       if (entity instanceof Player player && !entity.level().isClientSide()) {
          this.playersToSync.add(player);
@@ -286,9 +289,10 @@ public enum CommonEntityHandler {
       }
 
       Vars.SWING_PROGRESS.set(player, (float)Vars.SWING_PROGRESS_INT.get(player).byteValue() / i);
-      if (player.swingProgressInt == 1 && player.swingProgressInt == Vars.SWING_PROGRESS_INT.get(player)) {
+      int swingProgressInt = SHReflection.getSwingProgressInt(player);
+      if (swingProgressInt == 1 && swingProgressInt == Vars.SWING_PROGRESS_INT.get(player)) {
          double radius = 1.5;
-         AABB aabb = player.getBoundingBox().expand(radius, 0.0, radius);
+         AABB aabb = player.getBoundingBox().inflate(radius, 0.0, radius);
 
          for (Entity entity : player.level().getEntities(player, aabb)) {
             if (entity instanceof LivingEntity living && living != player && this.canEntityBeSeen(player, living)) {
@@ -328,9 +332,9 @@ public enum CommonEntityHandler {
          }
 
          if (SHMapData.get(entity.level()).getGravity(entity) < 0.0F && entity.getDeltaMovement().y() >= 0.0) {
-            entity.fallDistance = 0.0;
+            entity.fallDistance = 0.0F;
          } else if (entity.level().dimension().equals(ModDimensions.QUANTUM_REALM)) {
-            entity.fallDistance = 0.0;
+            entity.fallDistance = 0.0F;
          } else {
             entity.fallDistance = entity.fallDistance - WorldHelper.getExtraGravity(entity);
          }
@@ -373,7 +377,7 @@ public enum CommonEntityHandler {
    }
 
    @SubscribeEvent
-   public void onLivingAttack(LivingAttackEvent event) {
+   public void onLivingAttack(LivingIncomingDamageEvent event) {
       LivingEntity entity = event.getEntity();
       LivingEntity attacker = FiskServerUtils.getAttacker(event.getSource());
       if (attacker != null && StatusEffect.has(attacker, StatEffect.STEALTH)) {
@@ -421,7 +425,7 @@ public enum CommonEntityHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
-   public void onLivingHurt(LivingHurtEvent event) {
+   public void onLivingHurt(LivingIncomingDamageEvent event) {
       LivingEntity target = event.getEntity();
       if (!target.level().isClientSide()) {
          LivingEntity attacker = FiskServerUtils.getAttacker(event.getSource());
@@ -444,7 +448,11 @@ public enum CommonEntityHandler {
          && event.isRecentlyHit()
          && !zombie.isBaby()
          && entity.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-         int i = event.getLootingLevel();
+         int i = 0;
+         if (event.getSource().getEntity() instanceof Player attacker) {
+            i = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.LOOTING, attacker.getMainHandItem());
+         }
+
          // NOTA (1.21.1): captureDrops/func_145779_a do original -> event.getDrops() direto
          if (entity.getRandom().nextInt(200) - i < 5) {
             event.getDrops()

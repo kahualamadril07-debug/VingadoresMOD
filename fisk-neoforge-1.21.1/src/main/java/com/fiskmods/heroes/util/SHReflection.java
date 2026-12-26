@@ -50,4 +50,29 @@ public class SHReflection {
 
       entity.refreshDimensions();
    }
+
+   private static final java.lang.reflect.Field SWING_TIME_FIELD = findSwingTimeField();
+
+   private static java.lang.reflect.Field findSwingTimeField() {
+      try {
+         java.lang.reflect.Field field = net.minecraft.world.entity.LivingEntity.class.getDeclaredField("swingTime");
+         field.setAccessible(true);
+         return field;
+      } catch (ReflectiveOperationException e) {
+         return null;
+      }
+   }
+
+   // fiel: swingProgressInt original (field_110158_av) — 1.21.1: campo swingTime protegido, via reflection
+   public static int getSwingProgressInt(net.minecraft.world.entity.LivingEntity entity) {
+      if (SWING_TIME_FIELD == null) {
+         return 0;
+      }
+
+      try {
+         return SWING_TIME_FIELD.getInt(entity);
+      } catch (ReflectiveOperationException e) {
+         return 0;
+      }
+   }
 }
