@@ -45,10 +45,6 @@ public class MovingSoundGameboii extends AbstractTickableSoundInstance {
    }
 
    @Override
-   public void setVolume(float volume) {
-   }
-
-   @Override
    public void tick() {
       Minecraft mc = Minecraft.getInstance();
       if (!this.stopRequested
