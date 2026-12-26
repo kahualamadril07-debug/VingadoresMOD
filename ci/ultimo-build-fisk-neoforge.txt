@@ -19,55 +19,364 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.46s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.61s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.75s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.66s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.21s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.23s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.53s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 2.06s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.31s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.36s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.91s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.21s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 6.10s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 4.08s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.72s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.23s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 7.17s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.72s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 8.40s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 9.48s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.58s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.47s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.39s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.88s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.51s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.88s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.03s
-Total runtime: 34.86s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.76s
+Total runtime: 36.99s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:85: error: illegal start of expression
-      VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/atlas/items.png"))););
-                                                                                                                                                                      ^
-1 error
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:11: error: cannot find symbol
+import net.minecraft.client.renderer.BufferUploader;
+                                    ^
+  symbol:   class BufferUploader
+  location: package net.minecraft.client.renderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:47: error: cannot find symbol
+   abstract boolean handles(Ctx kind);
+                            ^
+  symbol:   class Ctx
+  location: class RenderItemSmall
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemCharged.java:11: error: cannot find symbol
+import net.minecraft.client.renderer.BufferUploader;
+                                    ^
+  symbol:   class BufferUploader
+  location: package net.minecraft.client.renderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCompoundBow.java:19: error: cannot find symbol
+import net.minecraft.client.renderer.BufferUploader;
+                                    ^
+  symbol:   class BufferUploader
+  location: package net.minecraft.client.renderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCapsShield.java:15: error: cannot find symbol
+import net.minecraft.world.item.component.ItemLoreCategories;
+                                         ^
+  symbol:   class ItemLoreCategories
+  location: package net.minecraft.world.item.component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelGrenade.java:25: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         bb_main.addOrReplaceChild("bb_main$g1", CubeListBuilder.create().texOffs(0, 4).addBox(-0.5039F, -1.8F, -0.5039F, 1, 2, 1, 0.1F), PartPose.ZERO);
+                                                                                       ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelGrenade.java:28: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         var cube_r3 = bb_main.addOrReplaceChild("cube_r3", CubeListBuilder.create().texOffs(0, 4).addBox(-0.5F, -0.8F, -0.5F, 1, 2, 1, 0.1F), PartPose.offsetAndRotation(0.0F, -2.0F, 0.0F, 0.0F, 0.0F, -3.1416F));
+                                                                                                  ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:30: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         body.addOrReplaceChild("body$g0", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, 0.06F), PartPose.ZERO);
+                                                                                   ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:31: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         body.addOrReplaceChild("body$g1", CubeListBuilder.create().texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, 0.56F), PartPose.ZERO);
+                                                                                   ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:34: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         rightArm.addOrReplaceChild("rightArm$g0", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, 0.035F), PartPose.ZERO);
+                                                                                           ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:35: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         rightArm.addOrReplaceChild("rightArm$g1", CubeListBuilder.create().texOffs(40, 32).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, 0.535F), PartPose.ZERO);
+                                                                                           ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:37: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         leftArm.addOrReplaceChild("leftArm$g0", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, 0.035F), PartPose.ZERO);
+                                                                                         ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/item/ModelQuiver.java:38: error: no suitable method found for addBox(float,float,float,int,int,int,float)
+         leftArm.addOrReplaceChild("leftArm$g1", CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, 0.535F), PartPose.ZERO);
+                                                                                         ^
+    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
+      (argument mismatch; float cannot be converted to Set<Direction>)
+    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
+      (argument mismatch; float cannot be converted to String)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
+      (argument mismatch; float cannot be converted to boolean)
+    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
+      (argument mismatch; float cannot be converted to CubeDeformation)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:46: error: constructor BlockEntityWithoutLevelRenderer in class BlockEntityWithoutLevelRenderer cannot be applied to given types;
+public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRenderer {
+                ^
+  required: BlockEntityRenderDispatcher,EntityModelSet
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:75: error: cannot find symbol
+      pose.mulPose(new Quaternionf().rotateAxisAngle((float)Math.toRadians(degrees), x / len, y / len, z / len));
+                                    ^
+  symbol:   method rotateAxisAngle(float,float,float,float)
+  location: class Quaternionf
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:130: error: method render in class BlockEntityRenderDispatcher cannot be applied to given types;
+      Minecraft.getInstance().getBlockEntityRenderDispatcher().render(tile, pose, buffers, light, overlay);
+                                                              ^
+  required: E,float,PoseStack,MultiBufferSource
+  found:    BlockEntity,PoseStack,MultiBufferSource,int,int
+  reason: cannot infer type-variable(s) E
+    (actual and formal argument lists differ in length)
+  where E is a type-variable:
+    E extends BlockEntity declared in method <E>render(E,float,PoseStack,MultiBufferSource)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:161: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x, y + h, z).setColor(r, g, b, a).setUv(u0, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:162: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x + w, y + h, z).setColor(r, g, b, a).setUv(u1, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:163: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x + w, y, z).setColor(r, g, b, a).setUv(u1, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:164: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x, y, z).setColor(r, g, b, a).setUv(u0, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:179: error: cannot find symbol
+      com.mojang.blaze3d.platform.GlStateManager.enableBlend();
+                                                ^
+  symbol:   method enableBlend()
+  location: class GlStateManager
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:180: error: cannot find symbol
+      com.mojang.blaze3d.platform.GlStateManager.defaultBlendFunc();
+                                                ^
+  symbol:   method defaultBlendFunc()
+  location: class GlStateManager
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/BuiltinItemRenderer.java:181: error: cannot find symbol
+      BufferUploader.drawWithShader(buffer.build());
+      ^
+  symbol:   variable BufferUploader
+  location: class BuiltinItemRenderer
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemFlashRing.java:46: error: cannot find symbol
+                  pose.mulPose(new Quaternionf().rotateAxisAngle((float)Math.toRadians(angle), -1.0F, 1.0F, 1.0F).normalize());
+                                                ^
+  symbol:   method rotateAxisAngle(float,float,float,float)
+  location: class Quaternionf
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:26: error: cannot find symbol
+      boolean handles(Ctx kind) {
+                      ^
+  symbol: class Ctx
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:27: error: cannot find symbol
+         return kind == Ctx.THIRD_PERSON;
+                        ^
+  symbol: variable Ctx
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:32: error: cannot find symbol
+      boolean handles(Ctx kind) {
+                      ^
+  symbol: class Ctx
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:33: error: cannot find symbol
+         return kind == Ctx.THIRD_PERSON || kind == Ctx.FIRST_PERSON;
+                        ^
+  symbol: variable Ctx
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:33: error: cannot find symbol
+         return kind == Ctx.THIRD_PERSON || kind == Ctx.FIRST_PERSON;
+                                                    ^
+  symbol: variable Ctx
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:89: error: cannot find symbol
+      drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, d / 2.0F, 1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      ^
+  symbol:   method drawTexturedQuad(PoseStack,VertexConsumer,int,int,float,float,float,float,float,float,float,float,float,float,float,float,float)
+  location: class RenderItemSmall
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:91: error: cannot find symbol
+      drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, -d / 2.0F, -1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      ^
+  symbol:   method drawTexturedQuad(PoseStack,VertexConsumer,int,int,float,float,float,float,float,float,float,float,float,float,float,float,float)
+  location: class RenderItemSmall
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:93: error: cannot find symbol
+      drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, -d / 2.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0625F, 1.0F, r, g, b, a);
+      ^
+  symbol:   method drawTexturedQuad(PoseStack,VertexConsumer,int,int,float,float,float,float,float,float,float,float,float,float,float,float,float)
+  location: class RenderItemSmall
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemSmall.java:94: error: cannot find symbol
+      drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, d / 2.0F, 0.0F, 1.0F, 0.9375F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      ^
+  symbol:   method drawTexturedQuad(PoseStack,VertexConsumer,int,int,float,float,float,float,float,float,float,float,float,float,float,float,float)
+  location: class RenderItemSmall
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemCharged.java:50: error: incompatible types: possible lossy conversion from float to int
+         renderQuad(pose, 2.0F, y, 1.0F, 13.0F, 2.0F, 0);
+                                                ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemCharged.java:66: error: cannot find symbol
+      com.mojang.blaze3d.platform.GlStateManager.enableBlend();
+                                                ^
+  symbol:   method enableBlend()
+  location: class GlStateManager
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemCharged.java:67: error: cannot find symbol
+      com.mojang.blaze3d.platform.GlStateManager.defaultBlendFunc();
+                                                ^
+  symbol:   method defaultBlendFunc()
+  location: class GlStateManager
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/RenderItemCharged.java:68: error: cannot find symbol
+      BufferUploader.drawWithShader(buffer.build());
+      ^
+  symbol:   variable BufferUploader
+  location: class RenderItemCharged
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/MuzzleFlash.java:126: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x1, y1, z1).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u1, v1).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/MuzzleFlash.java:127: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x2, y2, z2).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u2, v2).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/MuzzleFlash.java:128: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x3, y3, z3).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u3, v3).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/MuzzleFlash.java:129: error: no suitable method found for addVertex(PoseStack,float,float,float)
+      consumer.addVertex(pose, x4, y4, z4).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u4, v4).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+              ^
+    method VertexConsumer.addVertex(Pose,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Pose)
+    method VertexConsumer.addVertex(Matrix4f,float,float,float) is not applicable
+      (argument mismatch; PoseStack cannot be converted to Matrix4f)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCompoundBow.java:62: error: cannot find symbol
+                     float partial = Minecraft.getInstance().getFrameTime();
+                                                            ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCompoundBow.java:139: error: cannot find symbol
+                  ArrowRenderer.get(type).render(arrow, pose, buffers, light, mc.getFrameTime(), false);
+                                                                                ^
+  symbol:   method getFrameTime()
+  location: variable mc of type Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCompoundBow.java:160: error: cannot find symbol
+      BufferUploader.drawWithShader(buffer.build());
+      ^
+  symbol:   variable BufferUploader
+  location: class RenderItemCompoundBow
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemCapsShield.java:43: error: cannot find symbol
+                     float f = Mth.sin((float)(player.getAttackAnim(Minecraft.getInstance().getFrameTime()) * Math.PI));
+                                                                                           ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemBoStaff.java:38: error: cannot find symbol
+                     float swing = entity.getAttackAnim(Minecraft.getInstance().getFrameTime());
+                                                                               ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemBoStaff.java:53: error: cannot find symbol
+                     float swing = entity.getAttackAnim(Minecraft.getInstance().getFrameTime());
+                                                                               ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemChronosRifle.java:61: error: cannot find symbol
+                     float partial = Minecraft.getInstance().getFrameTime();
+                                                            ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/item/weapon/RenderItemTonfa.java:119: error: cannot find symbol
+            float partial = Minecraft.getInstance().getFrameTime();
+                                                   ^
+  symbol:   method getFrameTime()
+  location: class Minecraft
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+49 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798248770969.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798252060246.json
 
 FAILURE: Build failed with an exception.
 
@@ -79,5 +388,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 14s
+BUILD FAILED in 1m 18s
 2 actionable tasks: 2 executed
