@@ -1264,3 +1264,24 @@ integracao MC, asm adaptado).
   Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
   RenderPlayerHand; `CommonEntityHandler`; `InventoryAmmoBag`; entidades
   display; loop de flechas do `QuiverRenderer`.
+
+### Fase 6u — Loop de flechas da aljava (CI `52003169158` SUCCESS de primeira, `a6bac10c`)
+
+- **Novo fiel**: loop das flechas dos 5 slots no `QuiverRenderer`
+  (seeds fiéis `(i+1)*10^9` e `slot*10^8`, escala 0.7, translação
+  `0.0075/0/-0.022`, try/catch por flecha; GL → PoseStack);
+  `ArrowType.getDummyEntity` integral (cache `dummyEntity`, id/item do
+  tipo, `setHero` via `HeroTracker.iter`, sincronia de `tickCount` —
+  NOTA: o `worldObj` do original não é religado a cada chamada);
+  `newInstance` deixa de ser stub (reflexão `(EntityType, Level)` via
+  `SHEntities.ARROW_TYPES`, como já fazia o registro) e `makeItem`
+  fiel (`trickArrow` + dano = id do tipo; era `EMPTY`).
+- **NOTAs**: o loop fica dormente até o `CommonEntityHandler` popular
+  `Vars.EQUIPPED_QUIVER` (lote próprio); `RenderPlayerHand` adiado com
+  motivo registrado — o chamador original é `ASMHooksClient` (ASM) e o
+  port não tem infra ASM/mixin-config (decisão de lote próprio quando
+  entrar o sistema de hooks de renderização de primeira pessoa).
+- Adiados: engine JS real (incl. `effect/js/*`); reload hook; assets
+  Fase 6, GUI, fisktag, rede F7; Pre/Post/Specials.Pre do jogador;
+  RenderPlayerHand (ASM); `CommonEntityHandler`; `InventoryAmmoBag`;
+  entidades display.
