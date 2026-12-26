@@ -123,9 +123,9 @@ public final class MuzzleFlash {
                             float x3, float y3, float z3, float u3, float v3,
                             float x4, float y4, float z4, float u4, float v4) {
       var normal = pose.last();
-      consumer.addVertex(pose, x1, y1, z1).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u1, v1).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
-      consumer.addVertex(pose, x2, y2, z2).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u2, v2).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
-      consumer.addVertex(pose, x3, y3, z3).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u3, v3).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
-      consumer.addVertex(pose, x4, y4, z4).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u4, v4).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+      consumer.addVertex(pose.last(), x1, y1, z1).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u1, v1).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+      consumer.addVertex(pose.last(), x2, y2, z2).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u2, v2).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+      consumer.addVertex(pose.last(), x3, y3, z3).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u3, v3).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
+      consumer.addVertex(pose.last(), x4, y4, z4).setColor(1.0F, 1.0F, 1.0F, 0.7F).setUv(u4, v4).setNormal(normal, 0.0F, 1.0F, 0.0F).setLight(15728880).setOverlay(0);
    }
 }

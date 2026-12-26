@@ -35,7 +35,7 @@ public enum RenderItemBoStaff {
                   rotateDeg(pose, 70.0F, 0.0F, 1.0F, 0.0F);
                   var entity = holder();
                   if (entity != null) {
-                     float swing = entity.getAttackAnim(Minecraft.getInstance().getFrameTime());
+                     float swing = entity.getAttackAnim(partialTick());
                      float f1 = Mth.sin((float)(swing * Math.PI));
                      if (swing > 0.0F) {
                         rotateDeg(pose, -90.0F * f1, 0.0F, 0.0F, 1.0F);
@@ -50,7 +50,7 @@ public enum RenderItemBoStaff {
                   pose.translate(0.0F, -0.9F, 0.9F);
                   var entity = holder();
                   if (entity != null) {
-                     float swing = entity.getAttackAnim(Minecraft.getInstance().getFrameTime());
+                     float swing = entity.getAttackAnim(partialTick());
                      float f1 = Mth.sin((float)(swing * Math.PI));
                      if (swing > 0.0F) {
                         rotateDeg(pose, -20.0F * f1, 1.0F, 0.0F, 0.0F);

@@ -11,7 +11,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Quaternionf;
 
 /**
  * Port fiel de RenderItemFlashRing (1.7.10): o anel do Flash com o raio
@@ -43,7 +42,7 @@ public enum RenderItemFlashRing {
                   Minecraft mc = Minecraft.getInstance();
                   float pitch = mc.player != null ? mc.player.getXRot() : 0.0F;
                   float angle = 70.0F * Mth.sin(Math.max(pitch / 90.0F, 0.0F));
-                  pose.mulPose(new Quaternionf().rotateAxisAngle((float)Math.toRadians(angle), -1.0F, 1.0F, 1.0F).normalize());
+                  rotateDeg(pose, angle, -1.0F, 1.0F, 1.0F);
                   float s = 0.75F;
                   pose.scale(s, s, s);
                   MODEL.render(pose, consumer, light, overlay, -1);

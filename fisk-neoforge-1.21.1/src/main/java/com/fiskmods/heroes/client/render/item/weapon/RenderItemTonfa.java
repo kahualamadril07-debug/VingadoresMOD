@@ -116,7 +116,7 @@ public enum RenderItemTonfa {
 
          /** Fiel: calculo do rot de giro (swing + TonfaState) do original. */
          private float swingRotation(net.minecraft.world.entity.LivingEntity entity, boolean mirrored) {
-            float partial = Minecraft.getInstance().getFrameTime();
+            float partial = partialTick();
             float f = mirrored ? GunAnim.getSwingProgress(entity, partial) : entity.getAttackAnim(partial);
             if (f == 0.0F && (mirrored ? !Vars.IS_SWING_IN_PROGRESS.get(entity) : !entity.swinging)) {
                f = 1.0F;

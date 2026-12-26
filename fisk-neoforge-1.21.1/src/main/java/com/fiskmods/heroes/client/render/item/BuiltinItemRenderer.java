@@ -8,9 +8,10 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.BufferUploader;
+import com.mojang.blaze3d.vertex.BufferUploader;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,6 +46,10 @@ import org.joml.Quaternionf;
  */
 public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRenderer {
 
+   protected BuiltinItemRenderer() {
+      super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
+   }
+
    /** Contextos do 1.7.10 agrupados (EQUIPPED_SUIT nao existe no builtin). */
    public enum Ctx {
       GUI,
@@ -72,7 +77,10 @@ public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRendere
       if (len == 0.0F) {
          return;
       }
-      pose.mulPose(new Quaternionf().rotateAxisAngle((float)Math.toRadians(degrees), x / len, y / len, z / len));
+      float rad = (float)Math.toRadians(degrees);
+      float half = rad / 2.0F;
+      float s = (float)Math.sin(half);
+      pose.mulPose(new Quaternionf((x / len) * s, (y / len) * s, (z / len) * s, (float)Math.cos(half)));
    }
 
    /** Sequencia de espelhamento do offhand (IDualItemRenderer original, GL11). */
@@ -127,7 +135,7 @@ public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRendere
    protected static void renderTileDummy(net.minecraft.world.level.block.entity.BlockEntity tile, PoseStack pose, MultiBufferSource buffers, int light, int overlay, double x, double y, double z) {
       pose.pushPose();
       pose.translate((float)x, (float)y, (float)z);
-      Minecraft.getInstance().getBlockEntityRenderDispatcher().render(tile, pose, buffers, light, overlay);
+      Minecraft.getInstance().getBlockEntityRenderDispatcher().render(tile, 0.0F, pose, buffers);
       pose.popPose();
    }
 
@@ -158,10 +166,10 @@ public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRendere
       float r, float g, float b, float a
    ) {
       var normal = pose.last();
-      consumer.addVertex(pose, x, y + h, z).setColor(r, g, b, a).setUv(u0, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
-      consumer.addVertex(pose, x + w, y + h, z).setColor(r, g, b, a).setUv(u1, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
-      consumer.addVertex(pose, x + w, y, z).setColor(r, g, b, a).setUv(u1, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
-      consumer.addVertex(pose, x, y, z).setColor(r, g, b, a).setUv(u0, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+      consumer.addVertex(pose.last(), x, y + h, z).setColor(r, g, b, a).setUv(u0, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+      consumer.addVertex(pose.last(), x + w, y + h, z).setColor(r, g, b, a).setUv(u1, v1).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+      consumer.addVertex(pose.last(), x + w, y, z).setColor(r, g, b, a).setUv(u1, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
+      consumer.addVertex(pose.last(), x, y, z).setColor(r, g, b, a).setUv(u0, v0).setNormal(normal, 0.0F, 0.0F, 1.0F).setLight(light).setOverlay(overlay);
    }
 
    /**
@@ -176,9 +184,14 @@ public abstract class BuiltinItemRenderer extends BlockEntityWithoutLevelRendere
       buffer.addVertex(matrix, x, y + h, z).setColor(r, g, b, a);
       buffer.addVertex(matrix, x + w, y + h, z).setColor(r, g, b, a);
       buffer.addVertex(matrix, x + w, y, z).setColor(r, g, b, a);
-      com.mojang.blaze3d.platform.GlStateManager.enableBlend();
-      com.mojang.blaze3d.platform.GlStateManager.defaultBlendFunc();
+      net.minecraft.client.renderer.RenderSystem.enableBlend();
+      net.minecraft.client.renderer.RenderSystem.defaultBlendFunc();
       BufferUploader.drawWithShader(buffer.build());
+   }
+
+   /** Equivalente a ClientRenderHandler.renderTick do 1.7.10 (partial tick atual). */
+   public static float partialTick() {
+      return com.fiskmods.heroes.common.event.ClientRenderHandler.renderTick;
    }
 
    protected static VertexConsumer modelTexture(MultiBufferSource buffers, ResourceLocation texture) {

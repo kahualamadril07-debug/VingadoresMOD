@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.renderer.BufferUploader;
+import com.mojang.blaze3d.vertex.BufferUploader;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -47,15 +47,15 @@ public class RenderItemCharged extends BuiltinItemRenderer {
          }
          pose.pushPose();
          guiSetup(pose);
-         renderQuad(pose, 2.0F, y, 1.0F, 13.0F, 2.0F, 0);
-         renderQuad(pose, 2.0F, y, 1.0F, 12.0F, this.chargeType.colors[0]);
-         renderQuad(pose, 2.0F, y, 1.0F, filled * 13.0F, this.chargeType.colors[1], this.chargeType.colors[2]);
+         renderQuad(pose, 2.0F, y, 13.0F, 2.0F, 0);
+         renderQuad(pose, 2.0F, y, 12.0F, 1.0F, this.chargeType.colors[0]);
+         renderQuad(pose, 2.0F, y, filled * 13.0F, 1.0F, this.chargeType.colors[1], this.chargeType.colors[2]);
          pose.popPose();
       }
    }
 
    /** Fiel: renderQuad do original (gradiente horizontal cor1 -> cor2), z=1 a frente do sprite. */
-   private void renderQuad(PoseStack pose, float x, float y, float height, float width, int color1, int color2) {
+   private void renderQuad(PoseStack pose, float x, float y, float width, float height, int color1, int color2) {
       BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
       var matrix = pose.last().pose();
       float z = 1.0F;
@@ -63,13 +63,13 @@ public class RenderItemCharged extends BuiltinItemRenderer {
       buffer.addVertex(matrix, x, y + height, z).setColor(color1);
       buffer.addVertex(matrix, x + width, y + height, z).setColor(color2);
       buffer.addVertex(matrix, x + width, y, z).setColor(color2);
-      com.mojang.blaze3d.platform.GlStateManager.enableBlend();
-      com.mojang.blaze3d.platform.GlStateManager.defaultBlendFunc();
+      net.minecraft.client.renderer.RenderSystem.enableBlend();
+      net.minecraft.client.renderer.RenderSystem.defaultBlendFunc();
       BufferUploader.drawWithShader(buffer.build());
    }
 
-   private void renderQuad(PoseStack pose, float x, float y, float height, float width, int color) {
-      this.renderQuad(pose, x, y, height, width, color, color);
+   private void renderQuad(PoseStack pose, float x, float y, float width, float height, int color) {
+      this.renderQuad(pose, x, y, width, height, color, color);
    }
 
    public enum ChargeType {

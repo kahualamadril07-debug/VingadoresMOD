@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLoreCategories;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 /**
@@ -40,7 +39,7 @@ public enum RenderItemCapsShield {
                   rotateDeg(pose, -50.0F, 1.0F, 0.0F, 0.0F);
                   pose.translate(-0.1F, 0.5F, -0.1F);
                   if (player != null) {
-                     float f = Mth.sin((float)(player.getAttackAnim(Minecraft.getInstance().getFrameTime()) * Math.PI));
+                     float f = Mth.sin((float)(player.getAttackAnim(partialTick()) * Math.PI));
                      rotateDeg(pose, 10.0F * f, 0.0F, 0.0F, 1.0F);
                      pose.translate(0.2F * f, 0.2F * f, 0.6F * f);
                      rotateDeg(pose, -30.0F * f, 1.0F, 0.0F, 0.0F);

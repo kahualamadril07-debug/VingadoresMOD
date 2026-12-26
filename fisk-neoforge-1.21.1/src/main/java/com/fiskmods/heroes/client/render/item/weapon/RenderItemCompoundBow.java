@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BufferUploader;
+import com.mojang.blaze3d.vertex.BufferUploader;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -59,7 +59,7 @@ public enum RenderItemCompoundBow {
                   player = p;
                   if (p.isUsingItem()) {
                      int elapsed = p.getUseItemRemainingTicks();
-                     float partial = Minecraft.getInstance().getFrameTime();
+                     float partial = BuiltinItemRenderer.partialTick();
                      drawback = Math.min((elapsed + partial) / (float)ArmorAttribute.BOW_DRAWBACK.get(p, 30.0F), 1.0F);
                   }
                }
@@ -136,7 +136,7 @@ public enum RenderItemCompoundBow {
                   if (stack != null) {
                      arrow.setArrowItem(stack);
                   }
-                  ArrowRenderer.get(type).render(arrow, pose, buffers, light, mc.getFrameTime(), false);
+                  ArrowRenderer.get(type).render(arrow, pose, buffers, light, BuiltinItemRenderer.partialTick(), false);
                }
             }
          }

@@ -23,14 +23,14 @@ import net.minecraft.world.item.ItemStack;
 public enum RenderItemSmall {
    DRIVE(0.75F, -0.5F, 0.0F, 0.0F, false) {
       @Override
-      boolean handles(Ctx kind) {
-         return kind == Ctx.THIRD_PERSON;
+      boolean handles(BuiltinItemRenderer.Ctx kind) {
+         return kind == BuiltinItemRenderer.Ctx.THIRD_PERSON;
       }
    },
    BULLET(0.5F, -1.0F, 0.0F, 0.0F, true) {
       @Override
-      boolean handles(Ctx kind) {
-         return kind == Ctx.THIRD_PERSON || kind == Ctx.FIRST_PERSON;
+      boolean handles(BuiltinItemRenderer.Ctx kind) {
+         return kind == BuiltinItemRenderer.Ctx.THIRD_PERSON || kind == BuiltinItemRenderer.Ctx.FIRST_PERSON;
       }
    };
 
@@ -44,7 +44,7 @@ public enum RenderItemSmall {
       this.firstPersonRaised = raised;
    }
 
-   abstract boolean handles(Ctx kind);
+   abstract boolean handles(BuiltinItemRenderer.Ctx kind);
 
    /** Renderer builtin correspondente (registrado via RegisterClientExtensionsEvent). */
    public BuiltinItemRenderer renderer() {
@@ -86,11 +86,11 @@ public enum RenderItemSmall {
    private static void drawIconBox(PoseStack pose, VertexConsumer consumer, int light, int overlay, float r, float g, float b, float a) {
       float d = 0.0625F;
       // face frontal (+Z)
-      drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, d / 2.0F, 1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      BuiltinItemRenderer.drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, d / 2.0F, 1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
       // face traseira (-Z, UV espelhado)
-      drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, -d / 2.0F, -1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      BuiltinItemRenderer.drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, -d / 2.0F, -1.0F, 1.0F, 0.0F, 0.0F, 1.0F, 1.0F, r, g, b, a);
       // laterais finas amostrando as bordas da textura
-      drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, -d / 2.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0625F, 1.0F, r, g, b, a);
-      drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, d / 2.0F, 0.0F, 1.0F, 0.9375F, 0.0F, 1.0F, 1.0F, r, g, b, a);
+      BuiltinItemRenderer.drawTexturedQuad(pose, consumer, light, overlay, -0.5F, -0.5F, -d / 2.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0625F, 1.0F, r, g, b, a);
+      BuiltinItemRenderer.drawTexturedQuad(pose, consumer, light, overlay, 0.5F, -0.5F, d / 2.0F, 0.0F, 1.0F, 0.9375F, 0.0F, 1.0F, 1.0F, r, g, b, a);
    }
 }

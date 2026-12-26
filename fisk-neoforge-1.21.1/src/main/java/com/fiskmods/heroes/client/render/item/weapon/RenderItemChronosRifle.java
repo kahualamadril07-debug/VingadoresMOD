@@ -58,7 +58,7 @@ public enum RenderItemChronosRifle {
                   float f = entity != null ? FiskMath.curve(Vars.AIMING_TIMER.interpolate(entity)) : 0.0F;
                   float f1 = 0.0F;
                   if (entity != null) {
-                     float partial = Minecraft.getInstance().getFrameTime();
+                     float partial = partialTick();
                      f1 = f * Mth.lerp(partial, entity.xRotO, entity.getXRot()) / 90.0F;
                   }
                   pose.translate(0.35F, 0.2F, -0.2F);

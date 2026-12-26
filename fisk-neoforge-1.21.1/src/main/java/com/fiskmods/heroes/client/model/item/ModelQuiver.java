@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.client.model.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -27,15 +28,15 @@ public class ModelQuiver {
       MeshDefinition mesh = new MeshDefinition();
       PartDefinition meshRoot = mesh.getRoot();
       var body = meshRoot.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
-         body.addOrReplaceChild("body$g0", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, 0.06F), PartPose.ZERO);
-         body.addOrReplaceChild("body$g1", CubeListBuilder.create().texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, 0.56F), PartPose.ZERO);
+         body.addOrReplaceChild("body$g0", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, new CubeDeformation(0.06F)), PartPose.ZERO);
+         body.addOrReplaceChild("body$g1", CubeListBuilder.create().texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, new CubeDeformation(0.56F)), PartPose.ZERO);
          var quiver = body.addOrReplaceChild("quiver", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, 0.5F, -1.5F, 4, 11, 3), PartPose.offsetAndRotation(-3.75F, 0.0F, 3.51F, 0.0F, 0.0F, -0.523599F));
       var rightArm = meshRoot.addOrReplaceChild("rightArm", CubeListBuilder.create().texOffs(40, 16), PartPose.offsetAndRotation(-5.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.0F));
-         rightArm.addOrReplaceChild("rightArm$g0", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, 0.035F), PartPose.ZERO);
-         rightArm.addOrReplaceChild("rightArm$g1", CubeListBuilder.create().texOffs(40, 32).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, 0.535F), PartPose.ZERO);
+         rightArm.addOrReplaceChild("rightArm$g0", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.035F)), PartPose.ZERO);
+         rightArm.addOrReplaceChild("rightArm$g1", CubeListBuilder.create().texOffs(40, 32).addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.535F)), PartPose.ZERO);
       var leftArm = meshRoot.addOrReplaceChild("leftArm", CubeListBuilder.create().texOffs(32, 48), PartPose.offsetAndRotation(5.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.0F));
-         leftArm.addOrReplaceChild("leftArm$g0", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, 0.035F), PartPose.ZERO);
-         leftArm.addOrReplaceChild("leftArm$g1", CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, 0.535F), PartPose.ZERO);
+         leftArm.addOrReplaceChild("leftArm$g0", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.035F)), PartPose.ZERO);
+         leftArm.addOrReplaceChild("leftArm$g1", CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.535F)), PartPose.ZERO);
       return LayerDefinition.create(mesh, 64, 64);
    }
 
