@@ -1,11 +1,36 @@
 package com.fiskmods.heroes.util;
 
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
+import com.fiskmods.heroes.common.DimensionalCoords;
+import com.fiskmods.heroes.common.achievement.SHAchievements;
+import com.fiskmods.heroes.common.config.SHConfig;
+import com.fiskmods.heroes.common.damage.DamageProfile;
+import com.fiskmods.heroes.common.damage.DamageProfiles;
+import com.fiskmods.heroes.common.damage.DamageSourceSH;
+import com.fiskmods.heroes.common.damage.EntityDamageSourceSH;
 import com.fiskmods.heroes.common.data.var.DataVar;
+import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
+import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
+import com.fiskmods.heroes.common.hero.power.ModifierEntry;
+import com.fiskmods.heroes.common.hero.power.PowerProperty;
+import com.fiskmods.heroes.common.world.ModDimensions;
+import java.util.Random;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Port fiel de SHHelper (1.7.10) — assinaturas originais preservadas (hasMaskToggle, incr, dispatchSound).
@@ -296,5 +321,171 @@ public class SHHelper {
          || com.fiskmods.heroes.common.data.var.Vars.BLADE.get(entity)
          || com.fiskmods.heroes.common.data.var.Vars.WEB_SWINGING.get(entity) && com.fiskmods.heroes.common.data.var.Vars.WEB_ROPE_ID.get(entity) > -1
          || hasLeftClickKey(entity, com.fiskmods.heroes.common.hero.HeroTracker.get(entity));
+   }
+
+   // fiel: escala padrao com shape-shifting (original: getDefaultScale)
+   public static float getDefaultScale(LivingEntity entity, Hero hero) {
+      if (hero != null) {
+         float defScale = hero.getDefaultScale(entity);
+         if (hero.hasEnabledModifier(entity, Modifier.SHAPE_SHIFTING)) {
+            float f = Vars.SHAPE_SHIFT_TIMER.get(entity);
+            String disguise = Vars.DISGUISE.get(entity);
+            String from = Vars.SHAPE_SHIFTING_FROM.get(entity);
+            String to = Vars.SHAPE_SHIFTING_TO.get(entity);
+            if (isNullOrEmpty(from) && isNullOrEmpty(to) && isNullOrEmpty(disguise)) {
+               return defScale;
+            }
+
+            if (!isNullOrEmpty(from) && !isNullOrEmpty(to)) {
+               return 1.0F;
+            }
+
+            if (!isNullOrEmpty(from) && isNullOrEmpty(to)) {
+               f = 1.0F - f;
+            }
+
+            return FiskMath.lerp(1.0F, defScale, f);
+         } else {
+            return defScale;
+         }
+      } else {
+         return 1.0F;
+      }
+   }
+
+   // fiel: StringUtils.func_151246_b (isNullOrEmpty) do 1.7.10
+   private static boolean isNullOrEmpty(String s) {
+      return s == null || s.isEmpty();
+   }
+
+   // fiel: MathHelper.func_76136_a (getInt(Random, min, max)) do 1.7.10
+   private static int getInt(Random rand, int min, int max) {
+      return min >= max ? min : rand.nextInt(max - min + 1) + min;
+   }
+
+   // fiel: entrada/saida do Quantum Realm (original: setInQuantumRealm)
+   public static void setInQuantumRealm(Player player) {
+      if (player instanceof ServerPlayer playerMP && !player.level().isClientSide()) {
+         DimensionalCoords coords = Vars.QR_ORIGIN.get(player);
+         // NOTA (1.21.1): dimensao inteira (coords.dimension) legada do 1.7 — sem ResourceKey no port (datapack fase 7)
+         Vars.QR_ORIGIN
+            .set(
+               player,
+               new DimensionalCoords(
+                  (int)Math.floor(player.getX()),
+                  (int)Math.floor(player.getBoundingBox().minY),
+                  (int)Math.floor(player.getZ()),
+                  player.level().dimension() == ModDimensions.QUANTUM_REALM ? ModDimensions.QUANTUM_REALM_ID : -1
+               )
+            )
+            .sync();
+         if (player.level().dimension() != ModDimensions.QUANTUM_REALM) {
+            if (coords.isZero() || coords.dimension != ModDimensions.QUANTUM_REALM_ID) {
+               coords.x = getInt(player.getRandom(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
+               coords.y = getInt(player.getRandom(), 16, 240);
+               coords.z = getInt(player.getRandom(), -SHConfig.get().qrSpread, SHConfig.get().qrSpread);
+               coords.dimension = ModDimensions.QUANTUM_REALM_ID;
+            }
+
+            Vars.SCALE.set(player, getDefaultScale(player, HeroTracker.get(player))).sync();
+            Vars.QR_TIMER.set(player, 0.0F).sync();
+            float f = 16.0F;
+            Vec3 v = new Vec3(Math.random() * 2.0 - 1.0, -Math.random(), Math.random() * 2.0 - 1.0).normalize();
+            // NOTA (1.21.1): transferPlayerToDimension + TeleporterQR substituidos por teleportTo(ServerLevel);
+            // sem o nivel QR (datapack fase 7) o teleporte fica adiado — vars acima ja aplicadas
+            ServerLevel qrLevel = playerMP.level().getServer().getLevel(ModDimensions.QUANTUM_REALM);
+            if (qrLevel != null) {
+               playerMP.teleportTo(qrLevel, coords.x + v.x * f, coords.y + v.y * f, coords.z + v.z * f, player.getYRot(), player.getXRot());
+               SHAchievements.QUANTUM_REALM.award(playerMP);
+            }
+         } else {
+            // NOTA (1.21.1): retorno usa coords.dimension inteiro (1.7) — sem ResourceKey no port (fase 7); teleporte de volta adiado
+            Hero hero = HeroTracker.get(player);
+            ModifierEntry e;
+            if (hero != null && (e = hero.getEnabledModifier(player, Modifier.SIZE_MANIPULATION, PowerProperty.IS_INSTANT.isValue(true))) != null) {
+               Vars.SCALE.set(player, e.get(PowerProperty.MIN_SIZE)).sync();
+               Vars.SIZE_STATE.set(player, (byte)1).sync();
+            }
+         }
+      }
+   }
+
+   // fiel: dano calculado pela arma/punho (original: calculateItemDamage)
+   public static float calculateItemDamage(LivingEntity attacker, Hero hero, Entity target) {
+      return calculateItemDamage(
+         attacker, hero, target, attacker.getMainHandItem(), (float)attacker.getAttributeValue(Attributes.ATTACK_DAMAGE), false
+      );
+   }
+
+   public static float calculateItemDamage(LivingEntity attacker, Hero hero, Entity target, ItemStack heldItem, float damage, boolean crit) {
+      MobEffectInstance strength = attacker.getEffect(MobEffects.DAMAGE_BOOST);
+      MobEffectInstance weakness = attacker.getEffect(MobEffects.DAMAGE_WEAKNESS);
+      if (strength != null) {
+         damage /= 1.0F + 1.3F * (1 + strength.getAmplifier());
+      }
+
+      if (weakness != null) {
+         damage += 0.5F;
+      }
+
+      if (target instanceof LivingEntity) {
+         // NOTA (1.21.1): func_152377_a (getModifierForCreature) -> EnchantmentHelper.getDamageBonus(stack, EntityType)
+         damage += EnchantmentHelper.getDamageBonus(heldItem, target.getType()) / 2.0F;
+      }
+
+      if (hero != null) {
+         if (FiskServerUtils.isWeapon(heldItem)) {
+            float f = ArmorAttribute.WEAPON_DAMAGE.get(attacker, hero, damage) - damage;
+            boolean flag = heldItem != null && hero.getEquipmentStacks().stream().anyMatch(t -> t.getItem() == heldItem.getItem());
+            if (f > 0.0F && !flag || f < 0.0F && flag) {
+               f /= 2.0F;
+            }
+
+            damage += f;
+         } else {
+            damage = ArmorAttribute.PUNCH_DAMAGE.get(attacker, hero, damage);
+         }
+      }
+
+      if (weakness != null) {
+         damage -= 0.5F;
+      }
+
+      if (strength != null) {
+         damage *= 1.0F + 0.5F * (1 + strength.getAmplifier());
+      }
+
+      return damage;
+   }
+
+   // fiel: ataque melee via perfil de dano do heroi (original: attackEntityMelee)
+   public static boolean attackEntityMelee(DamageSource source, float amount, Entity target, LivingEntity attacker, Hero hero) {
+      DamageProfile profile;
+      if ((profile = hero.getMeleeDamageProfile(attacker)) == null) {
+         profile = DamageProfiles.DEFAULT;
+      }
+
+      DamageSource newSource;
+      // NOTA (1.21.1): sem nomes de tipo mutaveis (DamageType registry) — strip "fiskheroes." do original
+      // fica adiado (datapack fase 7); classes SH do port usam holder placeholder/tipo da fonte
+      if (source.getDirectEntity() != null && source.getDirectEntity() != source.getEntity()) {
+         // fiel: EntityDamageSourceIndirect — NOTA (1.21.1): sem classe IndirectSH no port; direta = atacante
+         EntityDamageSourceSH indirect = new EntityDamageSourceSH(source.typeHolder(), "", attacker);
+         indirect.inherit(source);
+         indirect.setMelee();
+         newSource = indirect;
+      } else if (source.getEntity() != null) {
+         EntityDamageSourceSH entitySource = new EntityDamageSourceSH(source.typeHolder(), "", attacker);
+         entitySource.inherit(source);
+         entitySource.setMelee();
+         newSource = entitySource;
+      } else {
+         DamageSourceSH plain = new DamageSourceSH("");
+         plain.inherit(source);
+         plain.setMelee();
+         newSource = plain;
+      }
+
+      return profile.apply(target, attacker, newSource, () -> amount, false);
    }
 }

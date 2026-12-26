@@ -28,8 +28,10 @@ public abstract class CommonProxy {
       com.fiskmods.heroes.common.fabricator.FabricatorCriteria.register();
       // fiel: registerEventHandler(CommonEntityHandler)
       this.registerEventHandler(com.fiskmods.heroes.common.event.CommonEntityHandler.INSTANCE);
-      // fiel: registerEventHandler(HeroPackEngine/TickrateHandler/DataEventHandler/CommonEventHandler/
-      // CommonSuitHandler) — handlers de eventos na fase 4, registro lá
+      // fiel: registerEventHandler(CommonSuitHandler)
+      this.registerEventHandler(com.fiskmods.heroes.common.event.hero.CommonSuitHandler.INSTANCE);
+      // fiel: registerEventHandler(HeroPackEngine/TickrateHandler/DataEventHandler/CommonEventHandler)
+      // — handlers de eventos restantes na fase 4, registro lá
       // fiel: NetworkRegistry.registerGuiHandler — menus na fase 4/7
       new Thread(com.fiskmods.heroes.util.RewardHelper::fetchStats).start();
    }
@@ -78,8 +80,24 @@ public abstract class CommonProxy {
    public void playSound(net.minecraft.world.entity.LivingEntity entity, String sound, float volume, float pitch, int... args) {
    }
 
-   // NOTA (fase suit): CommonSuitHandler.tick + SuitMovementHandler nao portados — corpo adiado
+   // fiel: handlers de movimento por lado (servidor/cliente)
+   private final com.fiskmods.heroes.common.event.hero.SuitMovementHandler[] movementHandler = new com.fiskmods.heroes.common.event.hero.SuitMovementHandler[2];
+
+   // fiel: tick do traje (CommonSuitHandler) + movimento no END (SuitMovementHandler)
    public void tickSuitEntity(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.HeroIteration iter, com.fiskmods.heroes.client.pack.js.hero.Phase phase) {
+      com.fiskmods.heroes.common.event.hero.CommonSuitHandler.tick(entity, iter, phase);
+      if (phase == com.fiskmods.heroes.client.pack.js.hero.Phase.END) {
+         this.getMovementHandler(entity.level().isClientSide()).tick(entity);
+      }
+   }
+
+   public com.fiskmods.heroes.common.event.hero.SuitMovementHandler getMovementHandler(boolean isRemote) {
+      int i = isRemote ? 1 : 0;
+      if (this.movementHandler[i] == null) {
+         this.movementHandler[i] = new com.fiskmods.heroes.common.event.hero.SuitMovementHandler();
+      }
+
+      return this.movementHandler[i];
    }
 
    // fiel: raycast do mouse (base retorna null; ClientProxy sobrescreve na fase de render)
