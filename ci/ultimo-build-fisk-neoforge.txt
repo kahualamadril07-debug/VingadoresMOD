@@ -19,265 +19,74 @@ Loaded 131 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.46s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.39s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.72s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.57s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.36s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.97s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.98s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.69s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.76s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 1.07s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 5.04s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.02s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.82s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.87s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 6.29s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.01s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 5.58s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.39s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 8.32s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.57s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.46s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.75s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.39s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.22s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.40s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.09s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.06s
-Total runtime: 34.97s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.62s
+Total runtime: 29.80s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizza.java:15: error: no interface expected here
-public class RenderPizza extends BlockEntityRenderer<TileEntityPizza> {
-                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDisplayStand.java:27: error: no interface expected here
-public class RenderDisplayStand extends BlockEntityRenderer<TileEntityDisplayStand> {
-                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDisplayHologram.java:21: error: no interface expected here
-public class RenderDisplayHologram extends BlockEntityRenderer<TileEntityDisplayHologram> {
-                                           ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderBulletPress.java:21: error: no interface expected here
-public class RenderBulletPress extends BlockEntityRenderer<TileEntityBulletPress> {
-                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderSuitDatabase.java:24: error: no interface expected here
-public class RenderSuitDatabase extends BlockEntityRenderer<TileEntitySuitDatabase> {
-                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderTreadmill.java:16: error: no interface expected here
-public class RenderTreadmill extends BlockEntityRenderer<TileEntityTreadmill> {
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderSuitFabricator.java:24: error: no interface expected here
-public class RenderSuitFabricator extends BlockEntityRenderer<TileEntitySuitFabricator> {
-                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderCreetleJar.java:24: error: no interface expected here
-public class RenderCreetleJar extends BlockEntityRenderer<TileEntityCreetleJar> {
-                                      ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizzaBox.java:17: error: no interface expected here
-public class RenderPizzaBox extends BlockEntityRenderer<TileEntityPizzaBox> {
-                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:31: error: no interface expected here
-public class RenderDensityAnomaly extends BlockEntityRenderer<TileEntityDensityAnomaly> {
-                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizzaOven.java:28: error: no interface expected here
-public class RenderPizzaOven extends BlockEntityRenderer<TileEntityPizzaOven> {
-                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDensityAnomaly.java:32: error: getType() in TileEntityDensityAnomaly cannot override getType() in BlockEntity
-   public BlockDensityAnomaly.CoreType getType() {
-                                       ^
-  return type CoreType is not compatible with BlockEntityType<?>
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:183: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityBulletPress>)RegistryBuilder.getTileType("TileEntityBulletPress"), RenderBulletPress::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityBulletPress>,RenderBull[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderBulletPress cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:184: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityCreetleJar>)RegistryBuilder.getTileType("TileEntityCreetleJar"), RenderCreetleJar::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityCreetleJar>,RenderCree[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderCreetleJar cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:185: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDensityAnomaly>)RegistryBuilder.getTileType("TileEntityDensityAnomaly"), RenderDensityAnomaly::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityDensityAnomaly>,RenderDens[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderDensityAnomaly cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:186: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDisplayHologram>)RegistryBuilder.getTileType("TileEntityDisplayHologram"), RenderDisplayHologram::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityDisplayHologram>,RenderDisp[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderDisplayHologram cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:187: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityDisplayStand>)RegistryBuilder.getTileType("TileEntityDisplayStand"), RenderDisplayStand::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityDisplayStand>,RenderDisp[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderDisplayStand cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:188: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizza>)RegistryBuilder.getTileType("TileEntityPizza"), RenderPizza::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityPizza>,RenderPizza::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderPizza cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:189: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizzaBox>)RegistryBuilder.getTileType("TileEntityPizzaBox"), RenderPizzaBox::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityPizzaBox>,RenderPizzaBox::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderPizzaBox cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:190: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityPizzaOven>)RegistryBuilder.getTileType("TileEntityPizzaOven"), RenderPizzaOven::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityPizzaOven>,RenderPizz[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderPizzaOven cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:191: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntitySuitDatabase>)RegistryBuilder.getTileType("TileEntitySuitDatabase"), RenderSuitDatabase::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntitySuitDatabase>,RenderSuit[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderSuitDatabase cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:192: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntitySuitFabricator>)RegistryBuilder.getTileType("TileEntitySuitFabricator"), RenderSuitFabricator::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntitySuitFabricator>,RenderSuit[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderSuitFabricator cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/proxy/ClientProxy.java:193: error: method registerBlockEntityRenderer in class RegisterRenderers cannot be applied to given types;
-      event.registerBlockEntityRenderer((BlockEntityType<TileEntityTreadmill>)RegistryBuilder.getTileType("Treadmill"), RenderTreadmill::new);
-           ^
-  required: BlockEntityType<? extends T>,BlockEntityRendererProvider<T>
-  found:    BlockEntityType<TileEntityTreadmill>,RenderTrea[...]::new
-  reason: cannot infer type-variable(s) T
-    (argument mismatch; bad return type in method reference
-      RenderTreadmill cannot be converted to BlockEntityRenderer<T>)
-  where T is a type-variable:
-    T extends BlockEntity declared in method <T>registerBlockEntityRenderer(BlockEntityType<? extends T>,BlockEntityRendererProvider<T>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/model/tile/ModelMannequin.java:45: error: no suitable method found for addBox(float,float,float,int,int,int,float)
-      root.addOrReplaceChild("headwear", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, headwearExpand), PartPose.ZERO);
-                                                                                ^
-    method CubeListBuilder.addBox(float,float,float,float,float,float,Set<Direction>) is not applicable
-      (argument mismatch; float cannot be converted to Set<Direction>)
-    method CubeListBuilder.addBox(String,float,float,float,float,float,float) is not applicable
-      (argument mismatch; float cannot be converted to String)
-    method CubeListBuilder.addBox(float,float,float,float,float,float,boolean) is not applicable
-      (argument mismatch; float cannot be converted to boolean)
-    method CubeListBuilder.addBox(float,float,float,float,float,float,CubeDeformation) is not applicable
-      (argument mismatch; float cannot be converted to CubeDeformation)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizza.java:23: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDisplayStand.java:60: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDisplayHologram.java:26: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderBulletPress.java:29: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderSuitDatabase.java:29: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderTreadmill.java:24: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderSuitFabricator.java:41: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderCreetleJar.java:32: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizzaBox.java:25: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:36: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:85: error: cannot find symbol
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:84: error: cannot find symbol
       VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_ITEMS));
                                                                                                  ^
   symbol:   variable LOCATION_ITEMS
   location: class TextureAtlas
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:90: error: incompatible types: Matrix3f cannot be converted to Pose
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:89: error: incompatible types: Matrix3f cannot be converted to Pose
       consumer.addVertex(poseStack.last().pose(), 0.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v1).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
                                                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:91: error: incompatible types: Matrix3f cannot be converted to Pose
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:90: error: incompatible types: Matrix3f cannot be converted to Pose
       consumer.addVertex(poseStack.last().pose(), 1.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v1).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
                                                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:92: error: incompatible types: Matrix3f cannot be converted to Pose
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:91: error: incompatible types: Matrix3f cannot be converted to Pose
       consumer.addVertex(poseStack.last().pose(), 1.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u1, v0).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
                                                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:93: error: incompatible types: Matrix3f cannot be converted to Pose
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderDensityAnomaly.java:92: error: incompatible types: Matrix3f cannot be converted to Pose
       consumer.addVertex(poseStack.last().pose(), 0.0F, 1.0F, 0.0F).setColor(255, 255, 255, 255).setUv(u0, v0).setNormal(poseStack.last().normal(), 0.0F, 0.0F, 1.0F);
                                                                                                                                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/render/tile/RenderPizzaOven.java:37: error: method does not override or implement a method from a supertype
-   @Override
-   ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-40 errors
+5 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798248366827.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798248505545.json
 
 FAILURE: Build failed with an exception.
 
@@ -289,5 +98,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 18s
+BUILD FAILED in 1m 8s
 2 actionable tasks: 2 executed
