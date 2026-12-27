@@ -18,12 +18,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
-import net.minecraft.world.item.ItemNameTag;
+import net.minecraft.world.item.NameTagItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -146,16 +146,16 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
    }
 
    // fiel: func_149727_a (onBlockActivated) original -> useItemOn
-   public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       BlockEntity base = SHTileHelper.getTileBase(level.getBlockEntity(pos));
       if (!(base instanceof TileEntityDisplayStand tile)) {
-         return InteractionResult.PASS;
+         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
       }
 
       ItemStack heldItem = player.getItemInHand(hand);
       BlockPos tilePos = tile.getBlockPos();
       if (!player.mayUseItemAt(tilePos, hit.getDirection(), heldItem)) {
-         return InteractionResult.PASS;
+         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
       }
 
       boolean server = !level.isClientSide;
@@ -195,7 +195,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
                }
             }
          }
-      } else if (heldItem.getItem() instanceof ItemNameTag && heldItem.has(DataComponents.CUSTOM_NAME)) {
+      } else if (heldItem.getItem() instanceof NameTagItem && heldItem.has(DataComponents.CUSTOM_NAME)) {
          if (server && tile.setUsername(heldItem.getHoverName().getString()) && !player.getAbilities().instabuild) {
             heldItem.shrink(1);
             if (heldItem.isEmpty()) {
@@ -208,7 +208,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
          tile.swapArmor(player);
       }
 
-      return InteractionResult.SUCCESS;
+      return ItemInteractionResult.SUCCESS;
    }
 
    // fiel: func_149699_a (onBlockHitByPlayer) original -> attack (sneak troca mão/back; não-dono recebe aviso)
@@ -288,7 +288,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       if (level.setBlock(pos, block.defaultBlockState(), 3)) {
          TileEntityDisplayStand tile = getTile(level, pos);
          if (tile != null) {
-            CompoundTag nbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CompoundTag::new);
+            CompoundTag nbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
             tile.setColor(nbt.contains("Color") ? nbt.getInt("Color") : stack.getDamageValue());
             GameProfile profile = null;
             if (nbt.contains("Username", 8) && !nbt.getString("Username").isEmpty()) {
@@ -334,9 +334,12 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));
    }
 
-   // fiel: removedByPlayer original — o stand quebrado vira item (com cor/username), delay de coleta 10
-   public boolean removedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest) {
-      if (!level.isClientSide && (player == null || !player.getAbilities().instabuild)) {
+   // fiel: removedByPlayer original (removido no 1.21.1) -> preDestroy — o stand quebrado vira item (com cor/username), delay de coleta 10
+   @Override
+   public void preDestroy(BlockState state, Player player, BlockHitResult hit) {
+      Level level = player.level();
+      BlockPos pos = hit.getBlockPos();
+      if (!level.isClientSide && !player.getAbilities().instabuild) {
          ItemStack stack = new ItemStack(this.getBaseHalf(), 1);
          TileEntityDisplayStand tile = getTile(level, pos);
          if (tile != null) {
@@ -353,30 +356,11 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
          level.addFreshEntity(entityitem);
       }
 
-      return super.removedByPlayer(state, level, pos, player, willHarvest);
-   }
-
-   // fiel: func_149670_a (onEntityCollidedWithBlock) original — repassa o stepping aos blocos do casing tocados
-   public void steppingOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-      for (Map.Entry<List<AABB>, BlockStack> e : getExtraBounds(level, pos).entrySet()) {
-         if (e.getValue() != null && e.getValue().block != null && !(e.getValue().block instanceof BlockDisplayStand)) {
-            BlockStack stack = e.getValue();
-            AABB entityBox = entity.getBoundingBox().move(-pos.getX(), -pos.getY(), -pos.getZ());
-
-            for (AABB aabb : e.getKey()) {
-               if (aabb.intersects(entityBox)) {
-                  stack.block.steppingOn(level, pos, stack.block.defaultBlockState(), entity);
-                  break;
-               }
-            }
-         }
-      }
-
-      super.steppingOn(level, pos, state, entity);
+      super.preDestroy(state, player, hit);
    }
 
    // fiel: func_149724_b (onLandedUpon) original — repassa a queda aos blocos do casing tocados (caixa achatada)
-   public void fallOn(Level level, BlockPos pos, BlockState state, Entity entity, float fallDistance) {
+   public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
       for (Map.Entry<List<AABB>, BlockStack> e : getExtraBounds(level, pos).entrySet()) {
          if (e.getValue() != null && e.getValue().block != null && !(e.getValue().block instanceof BlockDisplayStand)) {
             BlockStack stack = e.getValue();
@@ -385,14 +369,14 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
 
             for (AABB aabb : e.getKey()) {
                if (aabb.intersects(entityBox)) {
-                  stack.block.fallOn(level, pos, stack.block.defaultBlockState(), entity, fallDistance);
+                  stack.block.fallOn(level, stack.block.defaultBlockState(), pos, entity, fallDistance);
                   break;
                }
             }
          }
       }
 
-      super.fallOn(level, pos, state, entity, fallDistance);
+      super.fallOn(level, state, pos, entity, fallDistance);
    }
 
    public boolean isTopHalf() {

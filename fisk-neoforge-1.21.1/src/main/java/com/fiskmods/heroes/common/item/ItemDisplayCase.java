@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -50,7 +51,7 @@ public class ItemDisplayCase extends ItemUntextured {
       ItemDisplayCase.DisplayCase casing = new ItemDisplayCase.DisplayCase();
       if (stack != null) {
          if (isModified(stack)) {
-            CompoundTag nbttagcompound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CompoundTag::new).getCompound("Case");
+            CompoundTag nbttagcompound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("Case");
             casing.setTop(BlockStack.fromString(nbttagcompound.getString("Top")));
             casing.setBottom(BlockStack.fromString(nbttagcompound.getString("Bottom")));
             casing.setCorners(BlockStack.fromString(nbttagcompound.getString("Corners")));
@@ -60,8 +61,8 @@ public class ItemDisplayCase extends ItemUntextured {
             casing.setTop(new BlockStack(Blocks.STONE_SLAB));
             casing.setBottom(new BlockStack(Blocks.STONE_SLAB));
             casing.setCorners(new BlockStack(Blocks.STONE_SLAB));
-            casing.setFront(new BlockStack(Blocks.STAINED_GLASS));
-            casing.setWalls(new BlockStack(Blocks.STAINED_GLASS));
+            casing.setFront(new BlockStack(Blocks.WHITE_STAINED_GLASS));
+            casing.setWalls(new BlockStack(Blocks.WHITE_STAINED_GLASS));
          }
       }
 
@@ -69,7 +70,7 @@ public class ItemDisplayCase extends ItemUntextured {
    }
 
    public static void setCasing(ItemStack stack, ItemDisplayCase.DisplayCase casing) {
-      CompoundTag root = stack.getOrDefault(DataComponents.CUSTOM_DATA, CompoundTag::new);
+      CompoundTag root = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
       CompoundTag compound = new CompoundTag();
       compound.putString("Top", BlockStack.toStringSafe(casing.top));
       compound.putString("Bottom", BlockStack.toStringSafe(casing.bottom));
@@ -77,11 +78,11 @@ public class ItemDisplayCase extends ItemUntextured {
       compound.putString("Front", BlockStack.toStringSafe(casing.front));
       compound.putString("Walls", BlockStack.toStringSafe(casing.walls));
       root.put("Case", compound);
-      stack.set(DataComponents.CUSTOM_DATA, root);
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
    }
 
    public static boolean isModified(ItemStack stack) {
-      return stack.has(DataComponents.CUSTOM_DATA) && stack.get(DataComponents.CUSTOM_DATA).contains("Case", 10);
+      return stack.has(DataComponents.CUSTOM_DATA) && stack.get(DataComponents.CUSTOM_DATA).copyTag().contains("Case", 10);
    }
 
    // fiel: DisplayCase original — campos, copy/setters, hasBaseplate, getBounds (AABBs top/bottom/corners/front/walls por rotação) e equals
