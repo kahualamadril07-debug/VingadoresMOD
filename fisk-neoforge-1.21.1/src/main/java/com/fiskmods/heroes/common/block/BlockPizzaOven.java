@@ -41,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 // fiel: BlockPizzaOven original (1.7.10) integral — forno de alvenaria: colisão por rotação+prato, retirada com pá/queimadura, inserção de carvão/massa/ingredientes, facing padrão por vizinhos, troca lit/unlit preservando a tile, partículas de chaminé, sinal de comparador
 // NOTA (1.21.1): metadata (rotação 0-3 + conteúdo 0-2) vira FACING (HorizontalDirectionalBlock — mesma property lida pelo RenderPizzaOven) + CONTENTS; renderer ISBR (RenderBlockPizzaOven) sem equivalente — modelo cobre (assets no lote Fase 6).
-// NOTA (1.21.1): func_149730_j (isFullBlock) -> isFaceSturdy na face do vizinho; func_149662_c (isOpaqueCube) -> isFaceOpaque(DOWN); drops do bloco via loot datapack (F7, como os demais blocos do port).
+// NOTA (1.21.1): func_149730_j (isFullBlock) -> isFaceSturdy na face do vizinho; func_149662_c (isOpaqueCube) -> isCollisionShapeFullBlock; drops do bloco via loot datapack (F7, como os demais blocos do port).
 public class BlockPizzaOven extends BaseEntityBlock {
    private static final int[] ROTATION_MATRIX = new int[]{2, 5, 3, 4};
    private static boolean updatingState;
@@ -199,7 +199,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
          }
       }
 
-      return ItemInteractionResult.PASS;
+      return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
    }
 
    // fiel: func_149726_b (onBlockPlacedBy... na verdade onBlockAdded) + setDefaultFacing originais — frente oposta ao bloco cheio vizinho
@@ -299,7 +299,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
          }
 
          BlockPos topPos = new BlockPos(pos.getX(), y + 1, pos.getZ());
-         if (!level.getBlockState(topPos).isFaceOpaque(level, topPos, Direction.DOWN)
+         if (!level.getBlockState(topPos).isCollisionShapeFullBlock(level, topPos)
             && level.getBlockState(new BlockPos(pos.getX(), y, pos.getZ())).getBlock() != Blocks.BRICKS) {
             float f5 = (random.nextFloat() - 0.5F) * 0.4F;
             float f6 = (random.nextFloat() - 0.5F) * 0.4F;
@@ -313,7 +313,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
       if (level.getBlockState(pos.above()).getBlock() instanceof WallBlock) {
       }
 
-      if (!level.getBlockState(pos.above()).isFaceOpaque(level, pos.above(), Direction.DOWN)) {
+      if (!level.getBlockState(pos.above()).isCollisionShapeFullBlock(level, pos.above())) {
       }
 
       return null;
@@ -321,7 +321,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
 
    // fiel: func_149694_d (getPickBlock) original — sempre o forno apagado no creative
    @Override
-   public ItemStack getCloneItemStack(Level level, BlockPos pos, BlockState state) {
+   public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
       return new ItemStack(ModBlocks.pizzaOven.asItem());
    }
 
@@ -337,7 +337,7 @@ public class BlockPizzaOven extends BaseEntityBlock {
 
    // fiel: func_149740_M (hasComparatorInputOverride) original
    @Override
-   public boolean hasAnalogOutputPulse(BlockState state) {
+   public boolean hasAnalogOutputSignal(BlockState state) {
       return true;
    }
 
