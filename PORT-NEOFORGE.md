@@ -1696,3 +1696,44 @@ integracao MC, asm adaptado).
   fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
   entidades stub restantes (`EntityTentacle` maior stub);
   receitas/comandos (135 stubs <50%, 412 classes ausentes)
+
+### Fase 6ag — Tentáculo integral (CI `52040189402` SUCCESS, `4d0c20ef`)
+
+- **Completado fiel**: `common/entity/EntityTentacle` reescrito
+  integral (848 linhas originais → port sobre `Entity` 1.21.1):
+  constantes STATE/TYPE, jabbing SynchedData (dataWatcher id 2),
+  perfis `TENTACLE_JAB`/`TENTACLE_STRIKE` (multiplicador quadrático
+  da carga, speed 2.0 / 1.5+charge²·2, strike exige charge>0.3),
+  ctor completo com offset rotacionado por yaw (corrige bug do
+  stub que usava a posição crua do caster), `hook/unhook` com
+  Vars GRAB_ID/GRABBED_BY/GRAB_DISTANCE/SCALE + sons,
+  movimento manual estilo 1.7 (`onEntityUpdate` + lógica em
+  `tick()`, `noPhysics`), impacto com raytrace no LUNGE,
+  `onImpact` (quebra-vidro `GriefRules.TENTACLEJAB`, harvest via
+  player em grab, dano por perfil via `causeTentacleDamage`),
+  timers grab/strike/anchor, âncora de escalada
+  (`setAnchorPoint`/`findAnchorPoint`/`collect` com varredura
+  `rayTraceBlocks`), NBT completo (Index/Jabbing/ModifierEntry/
+  AnchorPoint/IsLifting/CasterName), dano redirecionado ao caster
+  durante o jabbing, `remove` limpa GRAB_ID.
+- **Reconciliação**: API pública do stub preservada (campos
+  públicos espelhados nos fiéis) — callers intactos
+  (`KeyPressTentacles` spawn, `ModifierTentacles`, keypress de
+  grab/jab/strike, `Grabbables`); `SHEntities.TENTACLE` com
+  novo overload `sized(w,h)` = 0.4×0.4 (setSize fiel do ctor).
+- **Mapeamentos 1.21.1 apurados (3 erros resolvidos)**:
+  `getEyeHeight()` é **final** (override 1.7 omitido, eye 0
+  explícito); `BlockState.onProjectileHit` exige `Projectile`
+  (tentáculo não é — chamada omitida, precedente F6ae);
+  `InteractionHand` em `net.minecraft.world`.
+- **NOTAs**: spawn-data/sync-data (IEntityAdditionalSpawnData)
+  e `MessageTentacle.Anchor`/`MessageHookEntity` → rede F7
+  (caster via SynchedData CASTER_ID + nome NBT; cliente resolve
+  entry/ângulos pelo NBT da entidade persistida); renderer
+  client (`RenderTentacle`) ainda ausente no port; `fireImmune`
+  omitido (hurt já nega dano fora do jabbing).
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  stubs restantes (`CommandHeroPacks`, `SHRecipes`,
+  `CommandFiskHeroes`, `BlockDisplayStand`, `EntityCreetle` —
+  121 stubs <50%, 597 classes ausentes); receitas/comandos.
