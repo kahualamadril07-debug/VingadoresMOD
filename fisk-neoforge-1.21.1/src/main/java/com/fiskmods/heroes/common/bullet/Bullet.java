@@ -26,9 +26,11 @@ public class Bullet {
       this.hash = hashCode;
    }
 
-   // fiel: ItemStack com damage = hash do bullet (1.21.1: via data damage — preservado pelo índice original)
+   // fiel: ItemStack com damage = hash do bullet (par de Bullet.get, que lê getDamageValue)
    public ItemStack create(int stackSize) {
-      return new ItemStack(ModItems.bullet, stackSize);
+      ItemStack stack = new ItemStack(ModItems.bullet, stackSize);
+      stack.setDamageValue(this.hash);
+      return stack;
    }
 
    public ItemStack create() {

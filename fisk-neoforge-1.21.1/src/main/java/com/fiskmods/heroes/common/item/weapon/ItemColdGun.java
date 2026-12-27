@@ -62,9 +62,9 @@ import net.neoforged.api.distmarker.OnlyIn;
  * os SRGs field_150395_bd/field_150329_H/field_150330_I foram assumidos como
  * TALL_GRASS/WATER/LAVA (os liquidos ja sao excluidos pelo instanceof LiquidBlock).
  */
-public class ItemColdGun extends ItemGun implements ICooldownWeapon, IModeChangingItem<ColdGunMode> {
+public class ItemColdGun extends com.fiskmods.heroes.common.item.ItemUntextured implements ICooldownWeapon, IModeChangingItem<ColdGunMode> {
    public ItemColdGun() {
-      super(1); // fiel: func_77625_d(1)
+      super(new Item.Properties().durability(1).stacksTo(1)); // fiel: func_77625_d(1)
    }
 
    @Override
