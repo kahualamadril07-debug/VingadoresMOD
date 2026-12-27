@@ -1,4 +1,4 @@
-package com.fiskmods.heroes.common.item/weapon;
+package com.fiskmods.heroes.common.item.weapon;
 
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.client.animation.DefaultAnimation;
