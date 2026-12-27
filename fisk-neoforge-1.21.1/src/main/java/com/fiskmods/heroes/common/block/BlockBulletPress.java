@@ -253,6 +253,11 @@ public class BlockBulletPress extends BaseEntityBlock {
             break;
       }
 
+      // guarda: caixa degenerada (dimensao <= 0 apos clamp/rotacao) nao colide — Shapes.box do 1.21.1 rejeita min>max (crash no initCache do registro)
+      if (bMaxX - bMinX <= 0.0 || bMaxY - bMinY <= 0.0 || bMaxZ - bMinZ <= 0.0) {
+         return;
+      }
+
       boxes.add(Shapes.box(bMinX, bMinY, bMinZ, bMaxX - bMinX, bMaxY - bMinY, bMaxZ - bMinZ));
    }
 
