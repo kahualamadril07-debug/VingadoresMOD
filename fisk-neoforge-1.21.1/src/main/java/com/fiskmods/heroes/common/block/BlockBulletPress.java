@@ -101,7 +101,7 @@ public class BlockBulletPress extends BaseEntityBlock {
    // fiel: func_149742_c (canPlaceBlockAt) — espaço para 2 blocos
    @Override
    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-      return pos.getY() < level.getMaxY() - 1 && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above());
+      return pos.getY() < level.getMaxBuildHeight() - 1 && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above());
    }
 
    // fiel: func_149695_a (neighborChanged) — metade órfã se remove
@@ -127,7 +127,7 @@ public class BlockBulletPress extends BaseEntityBlock {
 
    // fiel: func_149727_a (onBlockActivated) — abre a GUI id 11 (ContainerBulletPress/GuiBulletPress adiada à F7)
    @Override
-   public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   public net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       if (!level.isClientSide) {
          BlockPos base = state.getValue(VERTICAL) ? pos : pos.below();
          if (level.getBlockEntity(base) instanceof TileEntityBulletPress) {
@@ -135,12 +135,12 @@ public class BlockBulletPress extends BaseEntityBlock {
          }
       }
 
-      return InteractionResult.sidedSuccess(level.isClientSide);
+      return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
    }
 
    // fiel: func_149691_a delegava ao titaniumBlock — o clone moderno é o item do próprio bloco
    @Override
-   public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+   public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
       return new ItemStack(this);
    }
 
@@ -183,7 +183,12 @@ public class BlockBulletPress extends BaseEntityBlock {
       this.addBox(f, 2.0F - f * 5.0F - f1, f, 1.0F - f, 2.0, 1.0, dirMeta, bottom, boxes);
       this.addBox(f * 1.5F, 2.0F - f * 6.0F - f1, f * 2.0F, 1.0F - f * 1.5F, 2.0F - f * 5.0F - f1, f * 10.0F, dirMeta, bottom, boxes);
       this.addBox(f * 3.0F, 2.0F - f * 8.0F - f1, f * 2.5F, 1.0F - f * 3.0F, 2.0F - f * 6.0F - f1, f * 9.5F, dirMeta, bottom, boxes);
-      return boxes.isEmpty() ? Shapes.empty() : Shapes.or(boxes.toArray(new VoxelShape[0]));
+      VoxelShape merged = Shapes.empty();
+      for (VoxelShape box : boxes) {
+         merged = Shapes.or(merged, box);
+      }
+
+      return merged;
    }
 
    // fiel: addBox original — recorta pela metade (bottom/top) e rotaciona pela direção

@@ -38,7 +38,7 @@ public class TileEntityBulletPress extends TileEntitySH {
       if (this.pressing) {
          Level level = this.level;
          if (level != null) {
-            level.playSound(null, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5, SHSounds.BLOCK_BULLETPRESS_PRESS.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+            level.playSound(null, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5, SHSounds.BLOCK_BULLETPRESS_PRESS.getEvent(), net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
          }
 
          this.pressAmount = 1.0F;
