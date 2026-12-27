@@ -35,7 +35,52 @@ public class BlockStack {
    }
 
    public static BlockStack fromStringSafe(String s) {
-      return null; // fiel: parse completo (uso na vitrine/renderer — fase 4)
+      return fromString(s);
    }
 
+   // fiel: fromString original — "modid:nome[@metadata]" via registro de blocos
+   public static BlockStack fromString(String id) {
+      if (id != null) {
+         int metadata = 0;
+         if (id.contains("@")) {
+            metadata = Integer.valueOf(id.substring(id.lastIndexOf("@") + 1));
+            id = id.substring(0, id.lastIndexOf("@"));
+         }
+
+         Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.tryParse(id));
+         if (block != null) {
+            return new BlockStack(block, metadata);
+         }
+      }
+
+      return null;
+   }
+
+   public BlockStack copy() {
+      return new BlockStack(this.block, this.metadata);
+   }
+
+   @Override
+   public int hashCode() {
+      return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getId(this.block) | this.metadata << 28;
+   }
+
+   @Override
+   public String toString() {
+      return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this.block) + "@" + this.metadata;
+   }
+
+   @Override
+   public boolean equals(Object obj) {
+      if (obj == this) {
+         return true;
+      }
+
+      if (!(obj instanceof BlockStack)) {
+         return false;
+      }
+
+      BlockStack stack = (BlockStack)obj;
+      return stack.block == this.block && stack.metadata == this.metadata;
+   }
 }

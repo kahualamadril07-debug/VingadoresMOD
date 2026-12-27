@@ -18,7 +18,7 @@ public class BlockDisplayStandClay extends BlockDisplayStand {
 
    @Override
    public boolean isDyable() {
-      return false;
+      return true;
    }
 
 

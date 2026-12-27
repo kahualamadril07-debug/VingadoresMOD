@@ -1,6 +1,6 @@
 // Port fiel de TileEntityDisplayStand (1.7.10) — stand do fabricador (fake player vestido, casing, tachyon).
 // NOTA (1.21.1): migração de bloco multi-tile (BlockDisplayStand.migrate) adiada; getCasing
-// (parse do ItemDisplayCase) segue stub vazio; validateUsername usa o cache de perfis do servidor
+// (parse integral do ItemDisplayCase, F6ak); validateUsername usa o cache de perfis do servidor
 // sem o fillProfileProperties da authlib antiga.
 package com.fiskmods.heroes.common.tileentity;
 
@@ -147,9 +147,9 @@ public class TileEntityDisplayStand extends TileEntityDisplayStandBase implement
       }
    }
 
-   // fiel: casing do slot 5 — NOTA: parse do ItemDisplayCase adiado (devolve casing vazio)
+   // fiel: casing do slot 5 via ItemDisplayCase.getCasing (parse integral F6ak)
    public ItemDisplayCase.DisplayCase getCasing() {
-      return new ItemDisplayCase.DisplayCase();
+      return ItemDisplayCase.getCasing(this.getItem(5));
    }
 
    public boolean setColor(int color) {
