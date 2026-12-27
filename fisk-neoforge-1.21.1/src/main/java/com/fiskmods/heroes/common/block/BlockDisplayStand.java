@@ -334,15 +334,13 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));
    }
 
-   // fiel: removedByPlayer original (removido no 1.21.1) -> preDestroy — o stand quebrado vira item (com cor/username), delay de coleta 10
+   // fiel: removedByPlayer original (removido no 1.21.1) -> playerDestroy — o stand quebrado vira item (com cor/username), delay de coleta 10
+   // NOTA (1.21.1): playerDestroy só dispara no servidor quando a quebra é harvestable (ferramenta correta); o original disparava em qualquer quebra não-creative. O tile vem do parâmetro (já removido do nível).
    @Override
-   public void preDestroy(BlockState state, Player player, BlockHitResult hit) {
-      Level level = player.level();
-      BlockPos pos = hit.getBlockPos();
-      if (!level.isClientSide && !player.getAbilities().instabuild) {
+   public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack toolStack) {
+      if (!player.getAbilities().instabuild) {
          ItemStack stack = new ItemStack(this.getBaseHalf(), 1);
-         TileEntityDisplayStand tile = getTile(level, pos);
-         if (tile != null) {
+         if (blockEntity instanceof TileEntityDisplayStand tile) {
             this.writeToItemStack(tile, stack);
          }
 
@@ -356,7 +354,7 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
          level.addFreshEntity(entityitem);
       }
 
-      super.preDestroy(state, player, hit);
+      super.playerDestroy(level, player, pos, state, blockEntity, toolStack);
    }
 
    // fiel: func_149724_b (onLandedUpon) original — repassa a queda aos blocos do casing tocados (caixa achatada)
