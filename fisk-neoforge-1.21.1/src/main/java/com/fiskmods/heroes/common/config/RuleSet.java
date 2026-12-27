@@ -91,7 +91,7 @@ public class RuleSet {
    public boolean load(File file) {
       if (file.exists()) {
          try (FileInputStream in = new FileInputStream(file)) {
-            this.readFromNBT(NbtIo.readCompressed(in, new NbtAccounter(0L))); // NOTA: sem unbounded() no 1.21.1 (0 = ilimitado)
+            this.readFromNBT(NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
             return true;
          } catch (Exception e) {
             e.printStackTrace();
