@@ -18,6 +18,7 @@ import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.modifier.ModifierControlledFlight;
 import com.fiskmods.heroes.common.hero.modifier.ModifierGliding;
 import com.fiskmods.heroes.common.hero.modifier.ModifierSuperSpeed;
+import com.fiskmods.heroes.common.hero.modifier.ModifierWallCrawling;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.hero.speedster.SpeedsterPerms;
 import com.fiskmods.heroes.common.world.ModDimensions;
