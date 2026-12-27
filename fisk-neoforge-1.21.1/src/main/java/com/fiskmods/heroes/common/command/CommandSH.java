@@ -66,12 +66,13 @@ public abstract class CommandSH {
       return t;
    }
 
-   public static MutableComponent style(MutableComponent c, Consumer<Style> style) {
-      style.accept(c.getStyle());
+   // NOTA 1.21.1: Style imutavel — o Consumer original descartava o withColor; Function + setStyle aplica a cor (fiel ao setColor 1.7)
+   public static MutableComponent style(MutableComponent c, Function<Style, Style> style) {
+      c.setStyle(style.apply(c.getStyle()));
       return c;
    }
 
-   public static MutableComponent style(String text, Consumer<Style> style) {
+   public static MutableComponent style(String text, Function<Style, Style> style) {
       return style(Component.literal(text), style);
    }
 
@@ -96,7 +97,7 @@ public abstract class CommandSH {
       sender.sendSuccess(() -> Component.translatable(translationKey, arguments), true);
    }
 
-   public static void feedbackAll(CommandSourceStack sender, Consumer<Style> style, String translationKey, Object... arguments) {
+   public static void feedbackAll(CommandSourceStack sender, Function<Style, Style> style, String translationKey, Object... arguments) {
       sender.sendSuccess(() -> Component.translatable(translationKey, arguments), true);
       sender.sendSystemMessage(style(Component.translatable(translationKey, arguments), style));
    }

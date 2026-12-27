@@ -42,4 +42,14 @@ public class SHFormatHelper {
 
       return s.trim();
    }
+
+   // fiel: formatFileSize original (log10 em base 1024)
+   public static String formatFileSize(long size) {
+      if (size <= 0L) {
+         return "0";
+      }
+
+      int digitGroups = (int)(Math.log10(size) / Math.log10(1024.0));
+      return FILE_SIZE_FORMAT.format(size / Math.pow(1024.0, digitGroups)) + " " + FILE_SIZE_UNITS[digitGroups];
+   }
 }
