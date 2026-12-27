@@ -19,76 +19,62 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.29s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.38s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.42s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.55s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.68s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.73s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.92s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.70s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.58s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
  [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.70s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.68s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.59s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.82s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.98s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.41s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.52s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.38s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.45s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.80s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.50s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.16s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.33s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.61s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.68s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.98s
-Total runtime: 21.60s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.35s
+Total runtime: 19.15s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/command/CommandFiskHeroes.java:76: error: incompatible types: String[] cannot be converted to Iterable<String>
-               .suggests((ctx, builder) -> suggest(builder, ReloadArgument.NAMES))
-                                                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/command/CommandFiskHeroes.java:307: error: incompatible types: Vec3 cannot be converted to BlockPos
-      BlockPos pos = sender.getPosition();
-                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/command/CommandFiskHeroes.java:333: error: incompatible types: Vec3 cannot be converted to BlockPos
-      BlockPos pos = sender.getPosition();
-                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/RuleSet.java:94: error: cannot find symbol
-            this.readFromNBT(NbtIo.readCompressed(in, NbtAccounter.unbounded()));
-                                                                  ^
-  symbol:   method unbounded()
-  location: class NbtAccounter
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/world/structure/StructureGenerator.java:37: error: cannot find symbol
-      return new Random(x * 341873128712L + z * 132897987541L + world.getSeed() + 235785655L);
-                                                                     ^
-  symbol:   method getSeed()
-  location: variable world of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/config/RuleSet.java:94: error: constructor NbtAccounter in class NbtAccounter cannot be applied to given types;
+            this.readFromNBT(NbtIo.readCompressed(in, new NbtAccounter(0L))); // NOTA: sem unbounded() no 1.21.1 (0 = ilimitado)
+                                                      ^
+  required: long,int
+  found:    long
+  reason: actual and formal argument lists differ in length
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-5 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798339298707.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798339421147.json
 
 FAILURE: Build failed with an exception.
 
@@ -100,5 +86,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 56s
+BUILD FAILED in 49s
 2 actionable tasks: 2 executed
