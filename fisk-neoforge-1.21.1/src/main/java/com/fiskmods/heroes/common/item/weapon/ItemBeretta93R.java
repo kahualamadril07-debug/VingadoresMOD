@@ -107,10 +107,12 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
                if (r >= cooldown && (burst & 15) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(l, 0).shortValue());
                   tag.putByte(TAG_BURST, (byte)(burst & 240 | 6));
+                  stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
                   this.shoot(entity, iter, stack, SplitShort.RIGHT);
                } else if (dual && l >= cooldown && (burst & 240) == 0) {
                   Vars.TICKS_SINCE_GUNSHOT.set(entity, SplitShort.bake(0, r).shortValue());
                   tag.putByte(TAG_BURST, (byte)(burst & 15 | 96));
+                  stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
                   this.shoot(entity, iter, stack, SplitShort.LEFT);
                }
             }
@@ -137,9 +139,9 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
    // fiel: func_77663_a (onUpdate) — rajada contínua enquanto segura
    @Override
    public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, Entity entity, int slot, boolean held) {
-      if (stack.hasTag() && entity instanceof LivingEntity) {
+      if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA) && entity instanceof LivingEntity) {
          LivingEntity living = (LivingEntity)entity;
-         CompoundTag tag = stack.getTag();
+         CompoundTag tag = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
          int burst = tag.getByte(TAG_BURST);
          if (burst != 0) {
             HeroIteration iter;
@@ -151,6 +153,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
             }
 
             tag.putByte(TAG_BURST, (byte)burst);
+            stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
          }
       }
    }

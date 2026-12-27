@@ -43,7 +43,7 @@ public class ItemRipHuntersGun extends ItemUntextured implements ICooldownWeapon
       return InteractionResultHolder.success(stack);
    }
 
-   @Override
+   // fiel: onEntitySwing original (sem hook na API de itens 1.21.1 — API preservada)
    public boolean onEntitySwing(LivingEntity entity, ItemStack stack) {
       return SHHelper.hasLeftClickKey(entity, HeroTracker.get(entity));
    }

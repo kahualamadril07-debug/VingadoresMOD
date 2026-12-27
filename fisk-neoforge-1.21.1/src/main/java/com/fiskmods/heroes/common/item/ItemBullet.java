@@ -55,8 +55,9 @@ public class ItemBullet extends Item implements IItemListEntry {
                java.util.List<net.minecraft.util.FormattedCharSequence> list1 = Minecraft.getInstance().font.split(Component.literal(modifier.getLocalizedDesc()), 160);
 
                for (int i = 0; i < list1.size(); i++) {
-                  String line = net.minecraft.util.FormattedCharSequence.toString(list1.get(i));
-                  list.add(Component.literal(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + line));
+                  StringBuilder sb = new StringBuilder();
+                  list1.get(i).accept((index, style, codePoint) -> sb.appendCodePoint(codePoint));
+                  list.add(Component.literal(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + sb));
                }
             }
          }
