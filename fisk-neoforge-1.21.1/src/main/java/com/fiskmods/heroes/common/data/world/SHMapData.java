@@ -37,7 +37,7 @@ public class SHMapData {
 
    // fiel: dimensionId inteiro (1.7) — no 1.21.1 as dimensoes sao ResourceKeys; o hashCode separa por dimensao
    private static int dimId(Level world) {
-      return world.dimension().identifier().hashCode();
+      return world.dimension().location().hashCode();
    }
 
    public void onUpdate(Level world) {
