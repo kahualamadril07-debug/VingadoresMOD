@@ -510,6 +510,18 @@ public class SHHelper {
    }
 
    // fiel: pode ser segurado/preso por habilidades (original: canBeHeld)
+   // fiel: shouldIgnoreCollision original (bloco sem caixa de colisao -> ignora o impacto)
+   public static boolean shouldIgnoreCollision(net.minecraft.world.level.Level world, net.minecraft.world.phys.HitResult mop) {
+      if (mop instanceof net.minecraft.world.phys.BlockHitResult blockHit) {
+         net.minecraft.core.BlockPos pos = blockHit.getBlockPos();
+         if (world.getBlockState(pos).getCollisionShape(world, pos).isEmpty()) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
    public static boolean canBeHeld(Entity entity, boolean physically) {
       if (!physically || !SHPredicates.IS_INTANGIBLE.test(entity) && !Vars.SHADOWFORM.get(entity)) {
          if (entity instanceof AbstractArrow arrow) {
