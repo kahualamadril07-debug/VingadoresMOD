@@ -30,6 +30,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -209,6 +210,7 @@ public class FiskHeroes {
          calendar.setTime(new Date());
          isAprilFirst = calendar.get(2) == 3 && calendar.get(5) == 1;
          SHConfig.bake();
+         FiskHeroesCore.initSaveDir(FMLPaths.CONFIGDIR.get().toFile()); // fiel: saveDir = <config>/fiskutils + RuleHandler.load
          isBattlegearLoaded = ModList.get().isLoaded("battlegear2");
          SHPotions.register();
          proxy.preInit();

@@ -140,7 +140,9 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
    }
 
    public T get() {
-      return this.defaultValue; // fiel: RuleHandler.getGlobal().get(this) — regras globais/rede na fase 3/7
+      // fiel: RuleHandler.getGlobal().get(this) — guarda de nulo p/ regras registradas apos a criacao do RuleSet global
+      T value = RuleHandler.getGlobal().get(this);
+      return value != null ? value : this.defaultValue;
    }
 
    public T get(LivingEntity entity, Hero hero) {
@@ -196,6 +198,6 @@ public class Rule<T> extends FiskRegistryEntry<Rule<?>> implements BiFunction<En
 
    public static void init() {
       REGISTRY.registerAll(Rule.class, Rule.class);
-      // fiel: GriefRules.register() — regras de griefing na fase 3/7
+      GriefRules.register(); // fiel: registro das regras de griefing
    }
 }
