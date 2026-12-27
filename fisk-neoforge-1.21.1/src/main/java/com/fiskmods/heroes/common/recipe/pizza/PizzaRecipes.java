@@ -31,7 +31,7 @@ public enum PizzaRecipes implements FlavorAttributes {
    private static final PizzaEffect HASTE_II = new PizzaPotionEffect(MobEffects.DIG_SPEED, 100, 1);
    private static final PizzaEffect HUNGER_II = new PizzaPotionEffect(MobEffects.HUNGER, 100, 1);
    private static final PizzaEffect INVIS = new PizzaPotionEffect(MobEffects.INVISIBILITY, 100);
-   private static final PizzaEffect JUMP = new PizzaPotionEffect(MobEffects.JUMP_BOOST, 100);
+   private static final PizzaEffect JUMP = new PizzaPotionEffect(MobEffects.JUMP, 100);
    private static final PizzaEffect NAUSEA = new PizzaPotionEffect(MobEffects.CONFUSION, 140);
    private static final PizzaEffect NIGHTVIS = new PizzaPotionEffect(MobEffects.NIGHT_VISION, 100);
    private static final PizzaEffect POISON = new PizzaPotionEffect(MobEffects.POISON, 100);
@@ -112,7 +112,7 @@ public enum PizzaRecipes implements FlavorAttributes {
       this.addIngredient(Items.GLISTERING_MELON_SLICE, 8193, 0, 1024).add(8192, HEAL_1);
       this.addIngredient(Blocks.OBSIDIAN, 32768, 64, 0).add(32768, SLOWNESS);
       this.addIngredient(Items.BONE, 33280, 131072, 0);
-      this.addIngredient(Blocks.DEADBUSH, 512, 0, 0);
+      this.addIngredient(Blocks.DEAD_BUSH, 512, 0, 0);
       this.addIngredient(Items.GOLDEN_CARROT, 262176, 2, 4096).add(262144, SATUR_50).add(32, NIGHTVIS);
       this.addIngredient(Items.FERMENTED_SPIDER_EYE, 73728, 1, 0).add(65536, POISON).add(8192, INVIS);
       this.addIngredient(Items.INK_SAC, 131200, 1, 2).add(128, BLINDNESS);
