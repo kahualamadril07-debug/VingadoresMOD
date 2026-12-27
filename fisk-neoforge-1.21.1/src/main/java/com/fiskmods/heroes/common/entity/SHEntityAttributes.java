@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.common.entity;
 
 import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.common.entity.effect.EntitySpellDuplicate;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -20,5 +21,6 @@ public class SHEntityAttributes {
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.CREETLE.get(), EntityCreetle.createAttributes().build());
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.ILLUSION_DRONE.get(), EntityIllusionDrone.createAttributes().build());
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.IRON_MAN.get(), EntityIronMan.createAttributes().build());
+      event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.SPELL_DUPLICATE.get(), EntitySpellDuplicate.createAttributes().build());
    }
 }
