@@ -18,6 +18,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,11 +34,11 @@ public class EntitySonicWave extends ThrowableItemProjectile implements INonSoli
 
    public EntitySonicWave(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
+      this.setNoGravity(true);
    }
 
    public void initWave(LivingEntity entity, DamageProfile profile, float knockback, boolean breakGlass) {
       this.setOwner(entity);
-      this.setSize(0.25F, 0.25F);
       this.setPos(entity.getX(), entity.getY() + entity.getEyeHeight() - 0.2, entity.getZ());
       this.setYRot(entity.getYRot());
       this.setXRot(entity.getXRot());
@@ -53,12 +55,12 @@ public class EntitySonicWave extends ThrowableItemProjectile implements INonSoli
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return Items.AIR;
    }
 
-   @Override
-   protected float getGravity() {
+   // NOTA (1.21.1): Entity.getGravity() e final — gravidade manual no tick (padrao F6y)
+   protected float getGravityVelocity() {
       return 0.0F;
    }
 
@@ -85,6 +87,8 @@ public class EntitySonicWave extends ThrowableItemProjectile implements INonSoli
    @Override
    public void tick() {
       super.tick();
+      Vec3 gravityMotion = this.getDeltaMovement();
+      this.setDeltaMovement(gravityMotion.x, gravityMotion.y - this.getGravityVelocity(), gravityMotion.z);
       float radius = this.getRadius(0.0F);
       if (this.tickCount < this.getMaxTicksExisted() - 4) {
          AABB aabb = this.getBoundingBox().inflate(radius, radius, radius);
@@ -98,7 +102,7 @@ public class EntitySonicWave extends ThrowableItemProjectile implements INonSoli
                      for (int z = min.getZ(); z < max.getZ(); z++) {
                         BlockPos pos = new BlockPos(x, y, z);
                         BlockState block = this.level().getBlockState(pos);
-                        if (block.getBlock() instanceof net.minecraft.world.level.block.AbstractGlassBlock
+                        if ((block.getBlock() instanceof net.minecraft.world.level.block.TransparentBlock && !(block.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) && !(block.getBlock() instanceof net.minecraft.world.level.block.IceBlock))
                            && this.breakGlass
                            && (!(this.getOwner() instanceof Player player) || player.mayUseItemAt(pos, Direction.DOWN, ItemStack.EMPTY))
                            && GriefRules.CANARYCRY.get()
@@ -144,7 +148,7 @@ public class EntitySonicWave extends ThrowableItemProjectile implements INonSoli
 
                      if (flag) {
                         float mass = entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight();
-                        float f = this.knockback / Mth.cbrt(mass) * (1.0F - (float)this.tickCount / this.getMaxTicksExisted());
+                        float f = this.knockback / (float) Math.cbrt(mass) * (1.0F - (float)this.tickCount / this.getMaxTicksExisted());
                         Vec3 delta = this.position().subtract(this.xo, this.yo, this.zo);
                         entity.push(delta.x * f, delta.y * f, delta.z * f);
                      }

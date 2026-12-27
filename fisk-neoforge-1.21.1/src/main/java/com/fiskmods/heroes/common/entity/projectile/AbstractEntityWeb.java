@@ -41,7 +41,6 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
 
    public AbstractEntityWeb(EntityType<? extends AbstractArrow> type, Level level) {
       super(type, level);
-      this.setSize(0.3F, 0.3F);
    }
 
    @Override
@@ -179,7 +178,7 @@ public abstract class AbstractEntityWeb extends EntityProjectile implements IPie
       Block block = state.getBlock();
       this.blockSide = dir.get3DDataValue();
       AABB bounds = state.getCollisionShape(this.level(), pos).bounds();
-      if (bounds.equals(AABB.EMPTY)) {
+      if (state.getCollisionShape(this.level(), pos).isEmpty()) {
          bounds = new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
       }
 

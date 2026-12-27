@@ -29,6 +29,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -56,7 +58,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
 
    public EntityThrownShield(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
-      this.setSize(0.8F, 0.09375F);
+      this.setNoGravity(true);
    }
 
    public void initThrow(LivingEntity entity, HeroIteration iter, ItemStack stack, boolean griefing) {
@@ -98,12 +100,12 @@ public class EntityThrownShield extends ThrowableItemProjectile {
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return Items.AIR;
    }
 
-   @Override
-   protected float getGravity() {
+   // NOTA (1.21.1): Entity.getGravity() e final — gravidade manual no tick (padrao F6y)
+   protected float getGravityVelocity() {
       return 0.03F;
    }
 
@@ -145,7 +147,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
 
    public LivingEntity getThrower() {
       if (this.thrower == null && this.throwerName != null && !this.throwerName.isEmpty()) {
-         Entity found = this.level().getPlayerByName(this.throwerName);
+         Entity found = findPlayerByName(this.level(), this.throwerName);
          this.thrower = found instanceof LivingEntity living ? living : null;
       }
 
@@ -260,7 +262,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
       }
 
       Vec3 m = this.getDeltaMovement();
-      this.setDeltaMovement(m.x * f, m.y * f - this.getGravity(), m.z * f);
+      this.setDeltaMovement(m.x * f, m.y * f - this.getGravityVelocity(), m.z * f);
    }
 
    @Override
@@ -286,7 +288,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
          return;
       }
 
-      this.impactCommon(result.getEntity(), result);
+      this.impactCommon(null, result);
    }
 
    @Override
@@ -330,7 +332,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
                Direction dir = blockResult.getDirection();
                BlockState state = this.level().getBlockState(pos);
                if (!state.isCollisionShapeFullBlock(this.level(), pos)) {
-                  state.getBlock().onProjectileHit(this.level(), state, blockResult, this);
+                  state.onProjectileHit(this.level(), state, blockResult, this);
                }
 
                BlockPos next = pos.relative(dir);
@@ -368,7 +370,7 @@ public class EntityThrownShield extends ThrowableItemProjectile {
    private boolean isRockLike(BlockPos pos) {
       // fiel: Material.rock + hardness >= 0 (aproximado: solido destrutivel diferente de bedrock)
       BlockState state = this.level().getBlockState(pos);
-      return state.isSolidRender() && state.getDestroySpeed(this.level(), pos) >= 0.0F;
+      return state.isSolidRender(this.level(), pos) && state.getDestroySpeed(this.level(), pos) >= 0.0F;
    }
 
    private void griefRock(BlockPos pos, Direction dir) {
@@ -388,22 +390,29 @@ public class EntityThrownShield extends ThrowableItemProjectile {
       }
    }
 
-   private static int fireAspectLevel(ItemStack stack) {
+   private static Player findPlayerByName(Level level, String name) {
+      for (Player player : level.players()) {
+         if (player.getName().getString().equals(name)) {
+            return player;
+         }
+      }
+
+      return null;
+   }
+
+   private int fireAspectLevel(ItemStack stack) {
       if (stack == null || stack.isEmpty()) {
          return 0;
       }
 
-      return stack.getEnchantmentsWithCumulativeRarity()
-         .entrySet()
-         .stream()
-         .filter(e -> e.getKey().unwrapKey().map(k -> k.identifier().getPath().contains("fire_aspect")).orElse(false))
-         .mapToInt(java.util.Map.Entry::getValue)
-         .findFirst()
+      var enchantments = this.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+      return enchantments.get(net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT)
+         .map(h -> net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(h, stack))
          .orElse(0);
    }
 
    @Override
-   protected void remove(RemovalReason reason) {
+   public void remove(RemovalReason reason) {
       // fiel: func_70106_y devolve o escudo ao jogador próximo ou o dropa no mundo
       if (!this.level().isClientSide() && this.shieldItem != null && !this.shieldItem.isEmpty() && !this.isRemoved()) {
          LivingEntity thrower = this.getThrower();

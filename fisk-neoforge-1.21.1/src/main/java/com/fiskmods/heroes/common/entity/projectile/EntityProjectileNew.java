@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.ClipContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -46,7 +46,6 @@ public class EntityProjectileNew extends Projectile {
 
    public EntityProjectileNew(EntityType<? extends Projectile> type, Level level) {
       super(type, level);
-      this.setSize(0.2F, 0.2F);
       this.setNoGravity(false);
    }
 
@@ -101,9 +100,19 @@ public class EntityProjectileNew extends Projectile {
       this.ticksInGround = 0;
    }
 
+   private static Player findPlayerByName(Level level, String name) {
+      for (Player player : level.players()) {
+         if (player.getName().getString().equals(name)) {
+            return player;
+         }
+      }
+
+      return null;
+   }
+
    public Entity getShooter() {
       if (this.shootingEntity == null && this.shooterName != null) {
-         this.shootingEntity = this.level().getPlayerByName(this.shooterName);
+         this.shootingEntity = findPlayerByName(this.level(), this.shooterName);
       }
 
       if (this.shootingEntity == null && this.entityData.get(SHOOTER_ID) >= 0) {
@@ -115,7 +124,6 @@ public class EntityProjectileNew extends Projectile {
 
    @Override
    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-      super.defineSynchedData(builder);
       builder.define(SHOOTER_ID, -1);
    }
 
@@ -175,7 +183,7 @@ public class EntityProjectileNew extends Projectile {
          this.inGround = true;
          this.arrowShake = 7;
          if (!state.isAir()) {
-            state.getBlock().onProjectileHit(this.level(), state, blockHit, this);
+            state.onProjectileHit(this.level(), state, blockHit, this);
          }
       }
    }
@@ -251,7 +259,7 @@ public class EntityProjectileNew extends Projectile {
          for (Entity entity1 : list) {
             if (entity1.isPickable() && (entity1 != this.shootingEntity || this.ticksInAir >= 5)) {
                AABB aabb = entity1.getBoundingBox().inflate(0.3F, 0.3F, 0.3F);
-               HitResult mop1 = aabb.clip(vec31, vec3).map(EntityHitResult::new).orElse(null);
+               HitResult mop1 = aabb.clip(vec31, vec3).map(v -> new EntityHitResult(entity1, v)).orElse(null);
                if (mop1 != null) {
                   double d1 = vec31.distanceTo(mop1.getLocation());
                   if (d1 < d0 || d0 == 0.0) {
@@ -375,7 +383,7 @@ public class EntityProjectileNew extends Projectile {
    }
 
    @Override
-   protected boolean isPickable() {
+   public boolean isPickable() {
       return false;
    }
 

@@ -9,6 +9,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,8 +30,8 @@ public class EntityRottenTomato extends ThrowableItemProjectile {
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ModItems.rottenTomato != null ? new ItemStack(ModItems.rottenTomato) : ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return ModItems.rottenTomato != null ? ModItems.rottenTomato : Items.AIR;
    }
 
    @Override

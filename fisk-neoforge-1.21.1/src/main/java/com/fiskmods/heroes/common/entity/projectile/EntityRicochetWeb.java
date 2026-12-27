@@ -46,7 +46,7 @@ public class EntityRicochetWeb extends AbstractEntityWeb {
          BlockPos pos = result.getBlockPos();
          BlockState state = this.level().getBlockState(pos);
          if (!state.isAir()) {
-            state.getBlock().onProjectileHit(this.level(), state, result, this);
+            state.onProjectileHit(this.level(), state, result, this);
          }
 
          BlockPos next = pos.relative(dir);

@@ -90,7 +90,7 @@ public class FreezeExplosion {
                      BlockState block = this.worldObj.getBlockState(pos);
                      if (!block.isAir()
                         && !block.canBeReplaced()
-                        && block.isSolidRender()
+                        && block.isSolidRender(this.worldObj, pos)
                         && block.getBlock() != ModBlocks.iceLayer) {
                         f1 = 0.0F;
                      }
@@ -245,7 +245,7 @@ public class FreezeExplosion {
                         || !block1.is(ModBlocks.iceLayer)
                            && this.worldObj.isEmptyBlock(neighbor)
                            && !block.canBeReplaced()
-                           && block.isSolidRender()
+                           && block.isSolidRender(this.worldObj, pos)
                            && !block1.canBeReplaced()) {
                         map.putIfAbsent(pos, dir.ordinal());
                      }

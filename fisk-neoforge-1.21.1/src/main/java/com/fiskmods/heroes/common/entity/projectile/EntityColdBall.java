@@ -11,6 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -22,6 +25,7 @@ public class EntityColdBall extends ThrowableItemProjectile implements INonSolid
 
    public EntityColdBall(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
+      this.setNoGravity(true);
    }
 
    // compatibilidade (chamadores 1.21)
@@ -46,12 +50,12 @@ public class EntityColdBall extends ThrowableItemProjectile implements INonSolid
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return Items.AIR;
    }
 
-   @Override
-   protected float getGravity() {
+   // NOTA (1.21.1): Entity.getGravity() e final — gravidade manual no tick (padrao F6y)
+   protected float getGravityVelocity() {
       return 0.03F;
    }
 
@@ -76,6 +80,8 @@ public class EntityColdBall extends ThrowableItemProjectile implements INonSolid
    @Override
    public void tick() {
       super.tick();
+      Vec3 gravityMotion = this.getDeltaMovement();
+      this.setDeltaMovement(gravityMotion.x, gravityMotion.y - this.getGravityVelocity(), gravityMotion.z);
       if (this.tickCount > 1200) {
          this.discard();
       }

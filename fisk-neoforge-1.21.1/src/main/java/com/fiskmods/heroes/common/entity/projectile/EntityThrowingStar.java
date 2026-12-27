@@ -13,7 +13,6 @@ import net.minecraft.world.level.Level;
 public class EntityThrowingStar extends EntityBatarang {
    public EntityThrowingStar(EntityType<? extends AbstractArrow> type, Level level) {
       super(type, level);
-      this.setSize(0.15F, 0.15F);
       this.damageProfile = DamageProfiles.THROWING_STARS;
    }
 

@@ -35,6 +35,7 @@ public class EntityProjectile extends EntityTrickArrow {
    public boolean inGround;
    public Block inTile = Blocks.AIR;
    private int knockbackStrength;
+   private double damage;
    public String shooterName;
 
    public EntityProjectile(EntityType<? extends AbstractArrow> type, Level level) {
@@ -84,6 +85,15 @@ public class EntityProjectile extends EntityTrickArrow {
 
    public int getKnockbackStrength() {
       return this.knockbackStrength;
+   }
+
+   // fiel: getDamage/setDamage do EntityArrow 1.7 (sem equivalente no AbstractArrow 1.21.1)
+   public double getDamage() {
+      return this.damage;
+   }
+
+   public void setDamage(double damage) {
+      this.damage = damage;
    }
 
    protected DamageSource getDamageSource(Entity entity) {
@@ -184,7 +194,7 @@ public class EntityProjectile extends EntityTrickArrow {
       this.shake = 7;
       super.onHitBlock(result);
       // fiel: onEntityCollidedWithBlock do bloco cravado
-      this.inTile.onProjectileHit(this.level(), this.inTile.defaultBlockState(), result, this);
+      this.inTile.defaultBlockState().onProjectileHit(this.level(), this.inTile.defaultBlockState(), result, this);
    }
 
    @Override

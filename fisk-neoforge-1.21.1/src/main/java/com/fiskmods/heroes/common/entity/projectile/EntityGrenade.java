@@ -15,6 +15,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,7 +43,7 @@ public class EntityGrenade extends ThrowableItemProjectile {
 
    public EntityGrenade(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
-      this.setSize(0.2F, 0.2F);
+      this.setNoGravity(true);
    }
 
    public void initGrenade(LivingEntity entity, DamageProfile profile, boolean instant, boolean self, int fuse, float r) {
@@ -63,12 +65,12 @@ public class EntityGrenade extends ThrowableItemProjectile {
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return Items.AIR;
    }
 
-   @Override
-   protected float getGravity() {
+   // NOTA (1.21.1): Entity.getGravity() e final — gravidade manual no tick (padrao F6y)
+   protected float getGravityVelocity() {
       return 0.075F;
    }
 
@@ -110,6 +112,8 @@ public class EntityGrenade extends ThrowableItemProjectile {
    @Override
    public void tick() {
       super.tick();
+      Vec3 gravityMotion = this.getDeltaMovement();
+      this.setDeltaMovement(gravityMotion.x, gravityMotion.y - this.getGravityVelocity(), gravityMotion.z);
       if (this.level().isClientSide()) {
          this.prevSpinX = this.spinX;
          this.prevSpinY = this.spinY;
@@ -153,7 +157,7 @@ public class EntityGrenade extends ThrowableItemProjectile {
          if (velocity > 0.1F) {
             net.minecraft.world.level.block.state.BlockState state = this.level().getBlockState(blockHit.getBlockPos());
             if (!state.isAir()) {
-               state.getBlock().onProjectileHit(this.level(), state, blockHit, this);
+               state.onProjectileHit(this.level(), state, blockHit, this);
             }
 
             if (!state.getCollisionShape(this.level(), blockHit.getBlockPos()).isEmpty()) {
@@ -174,9 +178,19 @@ public class EntityGrenade extends ThrowableItemProjectile {
       }
    }
 
+   private static Player findPlayerByName(Level level, String name) {
+      for (Player player : level.players()) {
+         if (player.getName().getString().equals(name)) {
+            return player;
+         }
+      }
+
+      return null;
+   }
+
    public LivingEntity getThrower() {
       if (this.thrower == null && this.throwerName != null && !this.throwerName.isEmpty()) {
-         Entity found = this.level().getPlayerByName(this.throwerName);
+         Entity found = findPlayerByName(this.level(), this.throwerName);
          this.thrower = found instanceof LivingEntity living ? living : null;
       }
 

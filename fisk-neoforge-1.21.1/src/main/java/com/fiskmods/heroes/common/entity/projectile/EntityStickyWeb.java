@@ -21,7 +21,7 @@ public class EntityStickyWeb extends AbstractEntityWeb {
    private static final EntityDataAccessor<Integer> HIT_ENTITY_ID = SynchedEntityData.defineId(EntityStickyWeb.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> MAX_LIFESPAN = SynchedEntityData.defineId(EntityStickyWeb.class, EntityDataSerializers.INT);
 
-   public EntityLivingBase hitEntity;
+   public LivingEntity hitEntity;
    public Vec3 hitOffset;
    public float yawOffset;
 

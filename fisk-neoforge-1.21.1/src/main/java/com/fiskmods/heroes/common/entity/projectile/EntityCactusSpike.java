@@ -10,6 +10,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -20,7 +23,7 @@ public class EntityCactusSpike extends ThrowableItemProjectile implements IPierc
 
    public EntityCactusSpike(EntityType<? extends ThrowableItemProjectile> type, Level level) {
       super(type, level);
-      this.setSize(0.1F, 0.1F);
+      this.setNoGravity(true);
    }
 
    // compatibilidade (chamadores 1.21)
@@ -42,18 +45,20 @@ public class EntityCactusSpike extends ThrowableItemProjectile implements IPierc
    @Override
    public void tick() {
       super.tick();
+      Vec3 gravityMotion = this.getDeltaMovement();
+      this.setDeltaMovement(gravityMotion.x, gravityMotion.y - this.getGravityVelocity(), gravityMotion.z);
       if (this.tickCount > 200) {
          this.discard();
       }
    }
 
    @Override
-   protected ItemStack getDefaultItem() {
-      return ItemStack.EMPTY;
+   protected Item getDefaultItem() {
+      return Items.AIR;
    }
 
-   @Override
-   protected float getGravity() {
+   // NOTA (1.21.1): Entity.getGravity() e final — gravidade manual no tick (padrao F6y)
+   protected float getGravityVelocity() {
       return 0.0175F;
    }
 
