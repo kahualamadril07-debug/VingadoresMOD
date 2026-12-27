@@ -253,12 +253,13 @@ public class BlockBulletPress extends BaseEntityBlock {
             break;
       }
 
-      // guarda: caixa degenerada (dimensao <= 0 apos clamp/rotacao) nao colide — Shapes.box do 1.21.1 rejeita min>max (crash no initCache do registro)
-      if (bMaxX - bMinX <= 0.0 || bMaxY - bMinY <= 0.0 || bMaxZ - bMinZ <= 0.0) {
+      // guarda: caixa degenerada/NaN apos clamp/rotacao nao colide — AABB/Shapes do 1.21.1 rejeitam min>max (crash no initCache do registro)
+      if (Double.isNaN(bMinX) || Double.isNaN(bMinY) || Double.isNaN(bMinZ) || Double.isNaN(bMaxX) || Double.isNaN(bMaxY) || Double.isNaN(bMaxZ)
+         || bMaxX <= bMinX || bMaxY <= bMinY || bMaxZ <= bMinZ) {
          return;
       }
 
-      boxes.add(Shapes.box(bMinX, bMinY, bMinZ, bMaxX - bMinX, bMaxY - bMinY, bMaxZ - bMinZ));
+      boxes.add(Shapes.create(new net.minecraft.world.phys.AABB(bMinX, bMinY, bMinZ, bMaxX, bMaxY, bMaxZ)));
    }
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
