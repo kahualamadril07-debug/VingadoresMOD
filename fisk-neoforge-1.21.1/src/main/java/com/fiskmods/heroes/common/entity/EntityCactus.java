@@ -126,7 +126,7 @@ public class EntityCactus extends AbstractGolem implements INonBreathing {
                int y = Mth.floor(this.getY());
                int z = Mth.floor(this.getZ());
                BlockPos pos = new BlockPos(x, y, z);
-               if (Blocks.CACTUS.canSurvive(Blocks.CACTUS.defaultBlockState(), this.level(), pos)) {
+               if (Blocks.CACTUS.defaultBlockState().canSurvive(this.level(), pos)) {
                   for (int i = 0; i < this.getCactusSize(); i++) {
                      this.level().setBlock(new BlockPos(x, y + i, z), Blocks.CACTUS.defaultBlockState(), 3);
                   }
