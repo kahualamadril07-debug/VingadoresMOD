@@ -35,7 +35,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemAttributeModifiers;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
@@ -44,7 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // fiel: ItemCapsShield original (1.7.10) integral — escudo do Capitao America: bloqueia (cooldown/permissao), arremessa com a tecla SHIELD_THROW (swing→servidor spawna EntityThrownShield e limpa a mao), dano +6, reparo com vibranium, variante Electromagnetic (tooltip/aba criativa), animacao BLOCK_CAPS_SHIELD
-// NOTA (1.21.1): interfaces battlegear2 (IBattlegearSheathed/IOffhandWield) sem o mod — metodos preservados sem interface; onBlockStartBreak (gate criativo 1.7) sem hook moderno, omitido; permissao via hero.hasPermission (padrao das armas do port; SHHelper.hasPermission nao existe no port); hasSubtypes sem equivalente; getAttributeModifiers vira ItemAttributeModifiers no ctor.
+// NOTA (1.21.1): interfaces battlegear2 (IBattlegearSheathed/IOffhandWield) sem o mod — metodos preservados sem interface; onBlockStartBreak (gate criativo 1.7) sem hook moderno, omitido; permissao via hero.hasPermission (padrao das armas do port; SHHelper.hasPermission nao existe no port); hasSubtypes/isFull3D sem equivalente; getAttributeModifiers vira ItemAttributeModifiers (component) no ctor.
 public class ItemCapsShield extends ItemUntextured implements IPunchWeapon, MessageItemTrigger.IItemDataCallback, IAnimatedItem, ShieldInfoProvider {
    public static final String TAG_STEALTH = "Stealth";
    public static final String TAG_EM = "Electromagnetic";
@@ -173,11 +173,6 @@ public class ItemCapsShield extends ItemUntextured implements IPunchWeapon, Mess
             }
          }
       }
-   }
-
-   @Override
-   public boolean isFull3D() {
-      return true;
    }
 
    @Override
