@@ -1967,3 +1967,37 @@ integracao MC, asm adaptado).
   fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
   stubs restantes (`ModifierWallCrawling` 14695→2388 o maior
   viável — ~114 stubs <50%, ~585 classes ausentes).
+
+### Fase 6an — Wall crawling integral (CI `52054478767` SUCCESS, sufixo `be0085b3`)
+
+- `ModifierWallCrawling` integral (original 361l): ativação
+  no servidor (agachar + colisão horizontal + raytrace para
+  baixo → `setWallCrawling`), saída automática por timer;
+  `moveEntity` com colisão em 3 eixos contra a parede
+  (sem gravidade em Y, apoio de step lateral com restauração
+  da AABB) e `moveEntityWithHeading` (aceleração tangencial
+  pela câmera, gravidade 0.08 contra a parede normal-virada,
+  fricções pelo bloco sob os pés, animação de caminhada).
+  Hook ligado na cadeia do `ASMHooks.moveEntityWithHeading`
+  (Gliding → ControlledFlight → WallCrawling, como no
+  original). 1 ciclo de fix (APIs inventadas → reais).
+- **Mapeamentos 1.21.1 apurados**: `AABB.calculateX/Y/ZOffset`
+  removidos → helpers privados fiéis ao 1.7.10 +
+  `getCollisions` achatado; `Raytrace.rayTraceBlocks`
+  retorna `HitResult`; `getAIMoveSpeed` → atributo
+  `MOVEMENT_SPEED`; `jumpMovementFactor` removido → 0.02F;
+  `limbSwing*` → `walkAnimation.update(f, 0.4)`;
+  `eyeHeightOffset`/`yOffset`/`isAirBorne`/`isCollided`/
+  `distanceWalked*`/`nextStepDistance`/`canTriggerWalking`
+  removidos/encapsulados → omitidos com NOTA (posição
+  reconstruída do box via `setPos` pés-centro; cláusula
+  `yOffset<0.05` ≈ sempre verdade p/ jogadores).
+- **NOTAs**: rede (`MessageWallCrawl`) e saída pelo pulo
+  do cliente (proxy de input inexistente common-side)
+  adiadas à F7; profiler omitido; `position` do
+  walkAnimation avança ×0.4 (sem setter exposto).
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes);
+  fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
+  stubs restantes (`BlockPizzaOven` 12452→1477 e
+  `EntityIronMan` 13632→473 os próximos — ~113 stubs <50%,
+  ~585 classes ausentes).
