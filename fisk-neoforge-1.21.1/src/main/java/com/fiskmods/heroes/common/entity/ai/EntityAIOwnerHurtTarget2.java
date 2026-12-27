@@ -28,7 +28,7 @@ public class EntityAIOwnerHurtTarget2 extends TargetGoal {
 
       this.theTarget = owner.getLastHurtByMob();
       int i = owner.getLastHurtByMobTimestamp();
-      return i != this.attackTime && this.isSuitableTarget(this.theTarget);
+      return i != this.attackTime && this.theIronMan.canAttack(this.theTarget);
    }
 
    @Override

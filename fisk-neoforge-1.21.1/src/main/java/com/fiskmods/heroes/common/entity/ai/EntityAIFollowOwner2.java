@@ -61,7 +61,7 @@ public class EntityAIFollowOwner2 extends Goal {
    public void start() {
       this.field_75343_h = 0;
       if (this.petPathfinder instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
-         groundNavigation.setCanSwim(false);
+         groundNavigation.setCanFloat(false);
       }
    }
 
@@ -70,7 +70,7 @@ public class EntityAIFollowOwner2 extends Goal {
       this.theOwner = null;
       this.petPathfinder.stop();
       if (this.theIronMan.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
-         groundNavigation.setCanSwim(true);
+         groundNavigation.setCanFloat(true);
       }
    }
 

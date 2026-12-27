@@ -75,7 +75,7 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
    public EntityIronMan(EntityType<? extends PathfinderMob> type, Level level) {
       super(type, level);
       if (this.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
-         groundNavigation.setCanSwim(true);
+         groundNavigation.setCanFloat(true);
       }
    }
 
