@@ -35,6 +35,12 @@ public class EntityIcicle extends ThrowableItemProjectile implements IPiercingPr
       this.setNoGravity(true);
    }
 
+   // compatibilidade (chamadores 1.21)
+   public EntityIcicle(Level level, LivingEntity entity, DamageProfile profile) {
+      this(com.fiskmods.heroes.common.entity.SHEntities.ICICLE.get(), level);
+      this.initIcicle(entity, profile);
+   }
+
    public void initIcicle(LivingEntity entity, DamageProfile profile) {
       this.setOwner(entity);
       if (profile != null) {
