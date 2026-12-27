@@ -1811,3 +1811,46 @@ integracao MC, asm adaptado).
   stubs restantes (`CommandFiskHeroes`, `BlockDisplayStand`,
   `EntityCreetle` — ~119 stubs <50%, ~590 classes ausentes);
   comandos restantes.
+
+### Fase 6aj — Comando fiskheroes + sistema de regras (CI `52046173286` SUCCESS, `d96a74dc`)
+
+- **Completado fiel**: `common/command/CommandFiskHeroes`
+  reescrito integral (587 linhas originais → Brigadier
+  `/fiskheroes` perm 3): `reload [--resources|--sounds|
+  --debug|--flushSoundCache]` (thread daemon "Server HeroPack
+  reloader", avisos de marketplace faltante no dedicado),
+  `rules save|load|print|set|reset|toggle|add|mult|clamp`
+  (ValueType ALL/BOOLEAN/NUMERIC + executores originais c/
+  IRuleExecutor/IRuleOrAllExecutor), `structure locate|generate`
+  (locate integral via novo `StructureLocator`; generate após
+  checagens fiéis falha com a chave de erro original —
+  sistema de estruturas é lote próprio) e `fabricator
+  give|take <node|*> [player]` (unlock recursivo de pais /
+  remove recursivo de dependentes). Sugestões de tab-complete
+  fiéis (flags, regras por ValueType, true/false, rulesets,
+  tipos, nós).
+- **Sistema portado junto** (ausente no port):
+  `common/config/RuleSet` (dirty-tracking server-side; tick
+  sem envio — rede F7), `ImmutableRuleSet`, `RuleHandler`
+  (enum INSTANCE: load/save de `.dat` em
+  `<config>/fiskutils/rulesets`, getGlobal/getKeys) e
+  `FiskHeroesCore` mínimo (saveDir), fiado no `preInit`.
+  `Rule.get()` ligado ao global (guarda de nulo) e
+  `Rule.init()` agora chama `GriefRules.register()` —
+  regras de griefing estavam silenciosamente desligadas.
+  `HeroPackException.logError` restaurado (fiel).
+- **Mapeamentos 1.21.1 apurados (6 erros resolvidos)**:
+  `getPosition()` retorna `Vec3` (→ `BlockPos.containing`);
+  seed via `WorldGenLevel.getSeed()`; `NbtAccounter` sem
+  ctor de 1 arg/sem `unbounded()` → `unlimitedHeap()`;
+  `NbtIo.readCompressed/writeCompressed`; MissingInfo do
+  port expõe `installation.domain/removalReason`.
+- **NOTAs**: `MessageMarketplaceMissing` (rede F7);
+  `MessageSyncRules` (rede F7); checagem flat/surface de
+  locate aproximada via gerador/dimensão; `StructureType.init
+  (Configuration)` pendente (defaults aplicados).
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  sistema de estruturas (Structure/Nexus/Helper/SHMapData);
+  stubs restantes (`BlockDisplayStand`, `EntityCreetle` —
+  ~118 stubs <50%, ~585 classes ausentes).
