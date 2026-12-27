@@ -4,7 +4,7 @@ import com.fiskmods.heroes.common.bullet.Bullet;
 import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.data.type.SplitShort;
 import com.fiskmods.heroes.common.item.ModItems;
-import com.fiskmods.heroes.common.projectile.ProjectileBehavior;
+import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import com.fiskmods.heroes.common.projectile.ProjectileRay;
 import com.fiskmods.heroes.common.projectile.ProjectileRenderType;
 import com.fiskmods.heroes.common.projectile.ProjectileSimulator;
@@ -23,7 +23,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.DamageSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,7 +31,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -39,7 +38,7 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.PathNavigationGround;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -51,7 +50,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.EventHooks;
 
 // fiel: EntityCreetle original (1.7.10) integral — flags (voo/ira/bosnian), tamanho com atributos, despawn próprio, tiro de desert eagle, melee, voo com steering, drops e NBT
 // NOTA (1.21.1): sem EntityAITasks — goals modernas (Float/Melee/HurtBy/NearestPlayer) + lógica manual em customServerAiStep; o original não registrava tasks (ataque/target via hooks de EntityLivingBase).
@@ -70,9 +68,9 @@ public class EntityCreetle extends Monster {
 
    public EntityCreetle(EntityType<? extends Monster> type, Level level) {
       super(type, level);
-      this.renderDistanceWeight = 2.0;
+      // NOTA (1.21.1): renderDistanceWeight (clearance de tracking) sem campo acessível — default 1.0 do vanilla
       this.setSize(1);
-      if (this.getNavigation() instanceof PathNavigationGround groundNavigation) {
+      if (this.getNavigation() instanceof GroundPathNavigation groundNavigation) {
          groundNavigation.setCanFloat(true);
       }
    }
@@ -165,17 +163,17 @@ public class EntityCreetle extends Monster {
       this.entityData.set(FLAGS, (byte)(bosnian ? b | 4 : b & -5));
    }
 
-   // fiel: func_70692_ba (canDespawn) original
-   @Override
+   // fiel: func_70692_ba (canDespawn) original — NOTA (1.21.1): Mob não tem mais canDespawn(); método próprio do despawn manual
    protected boolean canDespawn() {
       return this.level().isDay() && !this.isFlying() && !this.isAngry();
    }
 
-   // fiel: func_70623_bb (despawnEntity) original (contador próprio; ALLOW do evento vira DEFAULT no 1.21.1)
+   // fiel: func_70623_bb (despawnEntity) original (contador próprio)
+   // NOTA (1.21.1): EventHooks.canEntityDespawn não existe no 1.21.1 — ramo DENY/ALLOW do evento tratado como DEFAULT (lógica de jogador sempre roda)
    private void updateDespawn() {
-      if (!this.noPersistenceRequired()) {
+      if (this.isPersistenceRequired()) {
          this.creetleDespawnCounter = 0;
-      } else if ((this.creetleDespawnCounter & 31) != 31 || EventHooks.canEntityDespawn(this)) {
+      } else {
          Player player = this.level().getNearestPlayer(this, -1.0);
          if (player != null) {
             double dx = player.getX() - this.getX();
@@ -190,7 +188,7 @@ public class EntityCreetle extends Monster {
 
             d = 32.0;
             if (this.creetleDespawnCounter > 600 && this.random.nextInt(80) == 0 && distSq > d * d && this.canDespawn()) {
-               this.level().levelEvent(2001, this.blockPosition(), Block.getId(Blocks.SOUL_SAND));
+               this.level().levelEvent(2001, this.blockPosition(), Block.getId(Blocks.SOUL_SAND.defaultBlockState()));
                this.level().levelEvent(2006, this.blockPosition().below(), 10);
                this.discard();
             } else if (distSq < d * d) {
@@ -202,14 +200,9 @@ public class EntityCreetle extends Monster {
       }
    }
 
-   @Override
-   protected void despawn() {
-      // fiel: o despawn vanilla é substituído por updateDespawn (customServerAiStep)
-   }
-
    // fiel: func_70627_aG (getTalkInterval) original
    @Override
-   protected int getAmbientSoundInterval() {
+   public int getAmbientSoundInterval() {
       return 160;
    }
 
@@ -230,7 +223,7 @@ public class EntityCreetle extends Monster {
 
    // fiel: func_70647_i (getSoundPitch) original — pitch cai com o tamanho
    @Override
-   protected float getVoicePitch() {
+   public float getVoicePitch() {
       return 1.0F - 0.3F * (this.getSize() - 1);
    }
 
@@ -426,7 +419,7 @@ public class EntityCreetle extends Monster {
                && !this.getNavigation().isDone()
                && this.hasLineOfSight(this.getTarget())
                && !this.hasGun()) {
-            if (this.isFlying() && !this.onGround) {
+            if (this.isFlying() && !this.onGround()) {
                shouldFly = true;
             }
          } else {
@@ -447,7 +440,7 @@ public class EntityCreetle extends Monster {
             } else {
                this.setDeltaMovement(motion.x, motion.y - d1, motion.z);
             }
-         } else if (!this.onGround) {
+         } else if (!this.onGround()) {
             Vec3 motion = this.getDeltaMovement();
             this.setDeltaMovement(motion.x, motion.y - 0.006, motion.z);
          }
@@ -480,15 +473,18 @@ public class EntityCreetle extends Monster {
    }
 
    // fiel: func_70071_h_ (onLivingUpdate, cliente) original — som de decolagem (proxy "creetle_fly" -> SHSounds fly/fly bosnia)
+   // NOTA (1.21.1): customClientAiStep não existe no 1.21.1 — lógica de cliente roda no fim do aiStep()
    @Override
-   protected void customClientAiStep() {
-      super.customClientAiStep();
-      if (!this.prevFlying && this.isFlying()) {
-         this.playSound(this.isBosnian() > 0 ? SHSounds.MOB_CREETLE_FLY_BOSNIA.getEvent() : SHSounds.MOB_CREETLE_FLY.getEvent(), 1.5F, 1.0F);
-         this.prevFlying = true;
-      }
+   public void aiStep() {
+      super.aiStep();
+      if (this.level().isClientSide()) {
+         if (!this.prevFlying && this.isFlying()) {
+            this.playSound(this.isBosnian() > 0 ? SHSounds.MOB_CREETLE_FLY_BOSNIA.getEvent() : SHSounds.MOB_CREETLE_FLY.getEvent(), 1.5F, 1.0F);
+            this.prevFlying = true;
+         }
 
-      this.updateFlightTimer();
+         this.updateFlightTimer();
+      }
    }
 
    // fiel: timer de voo do onLivingUpdate original (animação das asas via flightTimer/prevFlightTimer)
@@ -525,15 +521,15 @@ public class EntityCreetle extends Monster {
          this.setDeltaMovement(this.getDeltaMovement().scale(0.5));
       } else {
          float f = 0.91F;
-         if (this.onGround) {
-            f = this.level().getBlockState(this.blockPosition().below()).getBlock().friction * 0.91F;
+         if (this.onGround()) {
+            f = this.level().getBlockState(this.blockPosition().below()).getSlipperiness(this.level(), this.blockPosition().below()) * 0.91F;
          }
 
          float f1 = 0.16277136F / (f * f * f);
-         this.moveRelative(this.onGround ? 0.1F * f1 : 0.04F, new Vec3(strafe, 0.0, forward));
+         this.moveRelative(this.onGround() ? 0.1F * f1 : 0.04F, new Vec3(strafe, 0.0, forward));
          f = 0.91F;
-         if (this.onGround) {
-            f = this.level().getBlockState(this.blockPosition().below()).getBlock().friction * 0.91F;
+         if (this.onGround()) {
+            f = this.level().getBlockState(this.blockPosition().below()).getSlipperiness(this.level(), this.blockPosition().below()) * 0.91F;
          }
 
          this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
@@ -546,7 +542,7 @@ public class EntityCreetle extends Monster {
       if (!this.isFlying()) {
          super.travel(travelVector);
       } else {
-         float yawRad = this.yRot;
+         float yawRad = this.getYRot();
 
          // fiel: conversão do vetor de entrada para strafe/forward locais (inverso de moveRelative) -> func_70612_e
          double sin = Math.sin(Math.toRadians(yawRad));
@@ -557,11 +553,7 @@ public class EntityCreetle extends Monster {
       }
    }
 
-   // fiel: func_70668_bt (getCreatureAttribute) original
-   @Override
-   public MobType getMobType() {
-      return MobType.ARTHROPOD;
-   }
+   // NOTA (1.21.1): func_70668_bt (getCreatureAttribute=ARTHROPOD) — MobType removido do vanilla; tipo via tag EntityTypeTags.ARTHROPOD (dados, fase de assets)
 
    // fiel: func_70069_a (fall) original — sem dano de queda voando
    @Override
@@ -569,11 +561,7 @@ public class EntityCreetle extends Monster {
       return this.isFlying() ? false : super.causeFallDamage(fallDistance, multiplier, source);
    }
 
-   // fiel: func_70617_f_ (isOnLadder) original
-   @Override
-   public boolean isOnLadder() {
-      return !this.isFlying() && super.isOnLadder();
-   }
+   // NOTA (1.21.1): func_70617_f_ (isOnLadder) — método removido do LivingEntity 1.21.1 (climb via tag CLIMBABLE no travel); omitido
 
    @Override
    protected Component getTypeName() {
