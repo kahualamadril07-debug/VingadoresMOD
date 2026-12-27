@@ -5,6 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Port fiel de BlockSuitFabricator (1.7.10). DIRECTIONS preservado; GUI/receitas na fase 3. */
@@ -39,6 +42,13 @@ public class BlockSuitFabricator extends BaseEntityBlock {
       return new TileEntitySuitFabricator(pos, state);
    }
 
+
+   // fiel: update da tile 1.7 (func_145845_h) via ticker do bloco
+   @Override
+   @SuppressWarnings("unchecked")
+   public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+      return (lvl, pos, st, tile) -> ((TileEntitySuitFabricator)tile).tick();
+   }
 
    // fiel: codec obrigatorio do 1.21.1 (nao existia no 1.7.10 — construcao fiel do bloco)
    private static final com.mojang.serialization.MapCodec<BlockSuitFabricator> CODEC = net.minecraft.world.level.block.Block.simpleCodec(props -> new BlockSuitFabricator());
