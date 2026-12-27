@@ -1577,3 +1577,52 @@ integracao MC, asm adaptado).
   util/griefing); container-item 1.7 sem equivalente.
 - Adiados: engine JS real; reload hook; assets Fase 6; GUI;
   fisktag; rede F7; RenderPlayerHand (ASM); braço Martian
+
+### Fase 6ae — Lote projéteis (CI `52034749141` SUCCESS, `7319cb06`)
+
+- **Completado fiel**: pacote `common/entity/projectile` integral —
+  `EntityProjectile` (base flechas truque/webs/ganchos: dano por
+  velocidade+crit+multiplicador do ArrowType, `life`=tickCount,
+  `knockbackStrength`/`damage`/`shake` próprios, NBT fiel),
+  `EntityBatarang`/`EntityThrowingStar`, `AbstractEntityWeb`
+  (spawn data yaw/pitch/lado via SynchedEntityData, `initShoot`/
+  `initSticky`) + `EntityImpactWeb`/`EntityRapidWeb`/
+  `EntityRicochetWeb`/`EntityStickyWeb`, `EntityThrownShield`
+  (retorno manual com raytrace, griefing 3×3, dano via
+  `SHHelper.calculateItemDamage`, fire-aspect real, drop/devolve
+  em `remove`), `EntityFreezeGrenade`, `EntityGrenade` (fuse 50,
+  ricochete 0.3), `EntitySonicWave` (quebra-vidro, dano/empurrão
+  radial, apaga escudos/icicles), `EntitySpellWhip` (agarra+queima,
+  `EntityContainer` portado), `EntityFireBlast`,
+  `EntityEnergyBolt` (scoped ×1.6, explosivo sincronizado),
+  `EntityProjectileNew` (física legada própria, sem subclasses),
+  auditados `EntityColdBall`/`EntityCactusSpike`/`EntitySmokePellet`
+  (estavam parciais). `common/world/FreezeExplosion` reescrito como
+  classe utilitária integral (a versão stub estendida `Entity`);
+  `SHHelper.shouldIgnoreCollision` adicionado.
+- **Mapeamentos 1.21.1 apurados neste lote (100 erros resolvidos)**:
+  `ThrowableItemProjectile.getDefaultItem()` retorna `Item`;
+  `Entity.getGravity()` é **final** → gravidade manual no tick
+  (`setNoGravity(true)` + `getGravityVelocity()`, padrão F6y);
+  sem `Entity.setSize` (tamanho vem do `EntityType.Builder.sized`,
+  registro atual 0.25×0.25); `ClipContext` em
+  `net.minecraft.world.level`; `BlockBehaviour.onProjectileHit`
+  protegido → `BlockState.onProjectileHit` público;
+  `isSolidRender(BlockGetter, BlockPos)`;
+  `Level.getPlayerByName` inexistente → `findPlayerByName` local
+  via `level.players()`; `Entity.remove(RemovalReason)` é público;
+  `Projectile.defineSynchedData` não sobrescrita (sem `super` em
+  `EntityProjectileNew`); `Mth.cbrt` inexistente → `Math.cbrt`;
+  `ItemStack.getEnchantmentsWithCumulativeRarity` inexistente →
+  `EnchantmentHelper.getItemEnchantmentLevel` (padrão SHHelper).
+- **NOTAs**: thorns/arthropod sem hook → F7/ASM; rede F7 (spawn
+  data de projéteis migrado p/ SynchedEntityData como substituto);
+  ramo FiskTag da granada adiado (precedente stub
+  `FTHelper.isGameInProgress`); `MessageFreezeExplosion` adiado;
+  vidro da onda sônica via `TransparentBlock` menos
+  folhas/gelo (aproximação de `Material.glass`).
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  entidades stub restantes (receitas/comandos);
+  flechas truque (hooks `handlePostDamageEffects` das 10+ flechas);
+  `EntityTentacle` (maior stub restante)
