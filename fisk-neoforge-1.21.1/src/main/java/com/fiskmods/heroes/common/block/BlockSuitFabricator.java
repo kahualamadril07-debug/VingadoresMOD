@@ -214,7 +214,7 @@ public class BlockSuitFabricator extends BaseEntityBlock {
 
    // fiel: func_149681_a (onBlockHarvested) original — criativo: quebrar a frente remove a base
    @Override
-   public void playerDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+   public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack stack) {
       if (!level.isClientSide() && player.isCreative() && isFront(state)) {
          BlockPos basePos = getBasePos(pos, state);
          if (level.getBlockState(basePos).getBlock() == this) {
@@ -222,7 +222,7 @@ public class BlockSuitFabricator extends BaseEntityBlock {
          }
       }
 
-      super.playerDestroy(level, pos, state, player);
+      super.playerDestroy(level, player, pos, state, blockEntity, stack);
    }
 
    // fiel: func_149749_a (breakBlock) original — conteúdo dropado ao remover
