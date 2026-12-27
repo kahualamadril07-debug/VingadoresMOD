@@ -148,6 +148,9 @@ public class FiskHeroes {
             }
 
             com.fiskmods.gameboii.Cartridge.values().forEach(cartridge -> e.accept(com.fiskmods.heroes.common.item.ItemGameboiiCartridge.create(cartridge)));
+
+            // fiel: getSubItems() do ItemCapsShield — variante Electromagnetic na aba criativa
+            e.accept(com.fiskmods.heroes.common.item.weapon.ItemCapsShield.setElectromagnetic(new net.minecraft.world.item.ItemStack(ModItems.captainAmericasShield), true));
          }
       });
 
