@@ -31,6 +31,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -114,7 +115,10 @@ public class EntitySpellDuplicate extends LivingEntity implements IDataHolder, D
 
    @Override
    public SoundEvent getDeathSound() {
-      return SoundEvents.PLAYER_DIE;
+      // fiel: "game.player.die" original — 1.21.1 sem constante dedicada (via registro)
+      return net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(
+         net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft", "entity.player.die")
+      );
    }
 
    // fiel: func_70071_h_ (onLivingUpdate) original — espelha o dono girando em torno do alvo
@@ -273,7 +277,7 @@ public class EntitySpellDuplicate extends LivingEntity implements IDataHolder, D
    }
 
    @Override
-   protected Iterable<ItemStack> getArmorSlots() {
+   public Iterable<ItemStack> getArmorSlots() {
       return List.of(
          this.getItemBySlot(EquipmentSlot.FEET),
          this.getItemBySlot(EquipmentSlot.LEGS),
@@ -294,6 +298,13 @@ public class EntitySpellDuplicate extends LivingEntity implements IDataHolder, D
    public boolean isInvisible() {
       LivingEntity owner = this.getOwner();
       return owner != null ? owner.isInvisible() : super.isInvisible();
+   }
+
+   // abstrato exigido pelo LivingEntity 1.21.1 — braço principal do dono
+   @Override
+   public HumanoidArm getMainArm() {
+      LivingEntity owner = this.getOwner();
+      return owner != null ? owner.getMainArm() : HumanoidArm.RIGHT;
    }
 
    @Override
