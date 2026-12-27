@@ -1543,3 +1543,37 @@ integracao MC, asm adaptado).
   pose do manequim com `fakePlayer` (model.render 1.7) lote render.
 - Adiados: HUD JS; engine JS real; reload hook; assets Fase 6; GUI;
   fisktag; rede F7; RenderPlayerHand (ASM); braço Martian
+
+### HUD — auditoria (F6ac+)
+
+- **Concluído fiel**: `client/hud/*` (20 arquivos) + `HudLayout` +
+  `GuiOverlay` (18 elementos registrados) já estavam portados e
+  fiéis (assinaturas públicas idênticas ao original; `HudLayout`
+  adaptado p/ `RenderGuiLayerEvent` + `RenderGuiEvent.Post`, com a
+  sondagem de teclado no tick). O item "HUD JS" do backlog não
+  corresponde a nenhuma classe pendente: HUDs customizados via JS
+  não existem no original (sem `renderHUD` nos assets/JS).
+- **NOTA**: o desenho do `GuiEquipmentMenu` dentro do
+  `onRenderGuiPost` permanece adiado (lote GUI).
+
+### Fase 6ad — Armas de fogo (CI `52029140172` SUCCESS, `6b9343dc`)
+
+- **Completado fiel**: novos `ItemUntextured`, `IProjectileWeapon`,
+  `IPunchWeapon`, `IAnimatedItem`, `Beretta93RMode`; integrais
+  `ItemGun` (ammo/reload da mochila de munição, tooltip completo,
+  recoil/shake), `ItemDualOptGun`, `ItemDesertEagle`,
+  `ItemBeretta93R` (burst via CUSTOM_DATA), `ItemHeatGun`,
+  `ItemRipHuntersGun`, `ItemGrapplingGun`, `ItemChronosRifle`,
+  `ItemBullet` (damage=hash); `ItemColdGun` volta a estender
+  `ItemUntextured`; `Bullet.create` seta o damage do hash (par de
+  `Bullet.get`).
+- **Mapeamentos 1.21.1 apurados**: `TooltipContext` sem `player()`;
+  `ItemStack.getTag/hasTag` removidos (→ `SaveHelper`/CUSTOM_DATA);
+  `Item.getName` retorna `Component`; `onEntitySwing` sem hook na
+  API de itens; ModelPart offsets SRG (`78797_d→y`, `78798_e→z`,
+  `78800_c→x`); `func_76142_g` = wrapDegrees.
+- **NOTAs**: battlegear2 omitido (API simples); overload GL de
+  animação recriado por `GunAnim`; `Griefing.melt` stub (lote
+  util/griefing); container-item 1.7 sem equivalente.
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian
