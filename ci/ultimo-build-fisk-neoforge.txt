@@ -19,77 +19,154 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.31s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.26s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.42s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.32s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.75s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.54s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.93s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.72s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.58s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.80s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.83s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.22s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.52s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.48s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.60s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.73s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.24s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.96s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 3.99s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.39s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.79s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.31s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.13s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.75s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.38s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.33s
-Total runtime: 25.08s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.61s
+Total runtime: 18.89s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:202: error: cannot find symbol
-      return ItemInteractionResult.PASS;
-                                  ^
-  symbol:   variable PASS
-  location: class ItemInteractionResult
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:302: error: cannot find symbol
-         if (!level.getBlockState(topPos).isFaceOpaque(level, topPos, Direction.DOWN)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:47: error: cannot find symbol
+import net.minecraft.world.entity.ai.goal.HurtByTargetGoal;
                                          ^
-  symbol:   method isFaceOpaque(Level,BlockPos,Direction)
-  location: class BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:316: error: cannot find symbol
-      if (!level.getBlockState(pos.above()).isFaceOpaque(level, pos.above(), Direction.DOWN)) {
-                                           ^
-  symbol:   method isFaceOpaque(Level,BlockPos,Direction)
-  location: class BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:323: error: method does not override or implement a method from a supertype
+  symbol:   class HurtByTargetGoal
+  location: package net.minecraft.world.entity.ai.goal
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:65: error: EntityIronMan is not abstract and does not override abstract method performRangedAttack(LivingEntity,float) in RangedAttackMob
+public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTrackedEntity, INonBreathing, RangedAttackMob {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:77: error: cannot find symbol
+      this.getNavigation().setCanSwim(true);
+                          ^
+  symbol:   method setCanSwim(boolean)
+  location: class PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:88: error: cannot find symbol
+      this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+                                         ^
+  symbol:   class HurtByTargetGoal
+  location: class EntityIronMan
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:89: error: cannot infer type arguments for NearestAttackableTargetGoal<>
+      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Enemy.class, true));
+                                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:207: error: method distanceTo in class Entity cannot be applied to given types;
+            double d = 1.0 - Mth.clamp(2.0 - this.distanceTo(owner.getX(), owner.getBoundingBox().minY, owner.getZ()) * 0.75, 0.0, 1.0);
+                                                 ^
+  required: Entity
+  found:    double,double,double
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:227: error: incompatible types: EquipmentSlot is not a functional interface
+               stack.hurtAndBreak((int)Math.max(amount / 4.0F, 1.0F), this, item -> {});
+                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:251: error: interact(Player,InteractionHand) in EntityIronMan cannot override interact(Player,InteractionHand) in Mob
+   public InteractionResult interact(Player player, InteractionHand hand) {
+                            ^
+  overridden method is final
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:358: error: getTeam() in EntityIronMan cannot override getTeam() in Entity
+   public Team getTeam() {
+               ^
+  return type Team is not compatible with PlayerTeam
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:357: error: method does not override or implement a method from a supertype
    @Override
    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockPizzaOven.java:339: error: method does not override or implement a method from a supertype
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:364: error: method does not override or implement a method from a supertype
    @Override
    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:371: error: cannot find symbol
+      return owner != null ? owner.isOnSameTeam(entity) : super.isOnSameTeam(entity);
+                                  ^
+  symbol:   method isOnSameTeam(LivingEntity)
+  location: variable owner of type LivingEntity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:371: error: cannot find symbol
+      return owner != null ? owner.isOnSameTeam(entity) : super.isOnSameTeam(entity);
+                                                               ^
+  symbol: method isOnSameTeam(LivingEntity)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:375: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/EntityIronMan.java:378: error: height has private access in EntityDimensions
+      double d1 = target.getBoundingBox().minY + target.getDimensions(this.getPose()).height * 0.75F - (this.getY() + this.getEyeHeight() - 0.1);
+                                                                                     ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIOwnerHurtTarget2.java:31: error: cannot find symbol
+      return i != this.attackTime && this.isSuitableTarget(this.theTarget, false);
+                                         ^
+  symbol: method isSuitableTarget(LivingEntity,boolean)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIOwnerHurtByTarget2.java:29: error: cannot find symbol
+      this.theOwnerAttacker = owner.getTarget();
+                                   ^
+  symbol:   method getTarget()
+  location: variable owner of type LivingEntity
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIOwnerHurtByTarget2.java:31: error: cannot find symbol
+      return i != this.revenge && this.isSuitableTarget(this.theOwnerAttacker, false);
+                                      ^
+  symbol: method isSuitableTarget(LivingEntity,boolean)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:63: error: cannot find symbol
+      this.field_75344_i = this.petPathfinder.canSwim();
+                                             ^
+  symbol:   method canSwim()
+  location: variable petPathfinder of type PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:64: error: cannot find symbol
+      this.petPathfinder.setCanSwim(false);
+                        ^
+  symbol:   method setCanSwim(boolean)
+  location: variable petPathfinder of type PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:71: error: cannot find symbol
+      this.theIronMan.getNavigation().setCanSwim(this.field_75344_i);
+                                     ^
+  symbol:   method setCanSwim(boolean)
+  location: class PathNavigation
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:76: error: cannot find symbol
+      this.theIronMan.getLookControl().setLookAt(this.theOwner, 10.0F, this.theIronMan.getMaxHeadPitch());
+                                                                                      ^
+  symbol:   method getMaxHeadPitch()
+  location: variable theIronMan of type EntityIronMan
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/ai/EntityAIFollowOwner2.java:89: error: cannot find symbol
+                     this.theIronMan.snapTo(i + l + 0.5, k, j + i1 + 0.5, this.theIronMan.getYRot(), this.theIronMan.getXRot());
+                                    ^
+  symbol:   method snapTo(double,int,double,float,float)
+  location: variable theIronMan of type EntityIronMan
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-5 errors
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+23 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798346398663.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798348699524.json
 
 FAILURE: Build failed with an exception.
 
@@ -101,5 +178,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 9s
+BUILD FAILED in 55s
 2 actionable tasks: 2 executed
