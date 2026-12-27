@@ -63,20 +63,22 @@ public class RenderSuitFabricator implements BlockEntityRenderer<TileEntitySuitF
       }
    }
 
-   // NOTA (1.21.1): metadata 1.7 vira a propriedade FACING do bloco quando
-   // existe (0=down,1=up,2=north,3=south,4=west,5=east); blocos sem FACING
-   // no port ficam com metadata 0 (lote block completa as propriedades)
+   // fiel: metadata 1.7 reconstruída das properties (índice do fabricator | vertical 4 | front 8)
    private static int metadata(BlockEntity tile) {
       net.minecraft.world.level.block.state.BlockState state = tile.getBlockState();
-      if (state.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
-         return switch (state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
-            case DOWN -> 0;
-            case UP -> 1;
-            case NORTH -> 2;
-            case SOUTH -> 3;
-            case WEST -> 4;
-            case EAST -> 5;
-         };
+      if (state.hasProperty(BlockSuitFabricator.FRONT)
+         && state.hasProperty(BlockSuitFabricator.VERTICAL)
+         && state.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
+         int metadata = BlockSuitFabricator.indexOf(state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
+         if (state.getValue(BlockSuitFabricator.VERTICAL)) {
+            metadata |= 4;
+         }
+
+         if (state.getValue(BlockSuitFabricator.FRONT)) {
+            metadata |= 8;
+         }
+
+         return metadata;
       }
 
       return 0;

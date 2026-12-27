@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 // fiel: TileEntitySuitFabricator original (1.7.10) integral — 16 slots (0-9 materiais, 10 drive, 11 core, 12-15 saída); imprime o traje do drive em 1200 ticks consumindo a receita; sided inventory por face
-// NOTA (1.21.1): metadata virou 0 (sem properties no bloco ainda — ver BlockSuitFabricator), logo a estrutura multi-bloco usa offsets zero e o bloco de impressão usa DIRECTIONS[0]; receive (MessageTileTrigger) e o som de impressão no cliente (PositionedSoundFabricator ausente) adiados (rede F7 / lote cliente); getRenderBoundingBox sem equivalente (omitido).
+// NOTA (1.21.1): receive (MessageTileTrigger) e o som de impressão no cliente (PositionedSoundFabricator ausente) adiados (rede F7 / lote cliente); getRenderBoundingBox sem equivalente (omitido).
 public class TileEntitySuitFabricator extends TileEntityContainer implements IMultiTile, WorldlyContainer {
    public static final int SLOT_DRIVE = 10;
    public static final int SLOT_CORE = 11;
@@ -123,26 +123,14 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
                this.markBlockForUpdate();
             }
 
-            int x = this.worldPosition.getX();
-            int y = this.worldPosition.getY();
-            int z = this.worldPosition.getZ();
-            int metadata = 0;
-            if (BlockSuitFabricator.isVertical(metadata)) {
-               y++;
-            } else {
-               int dir = metadata & 3;
-               x += BlockSuitFabricator.DIRECTIONS[dir][0];
-               z += BlockSuitFabricator.DIRECTIONS[dir][1];
-            }
-
-            BlockPos pos = new BlockPos(x, y, z);
+            BlockPos pos = BlockSuitFabricator.getFrontPos(this.worldPosition, this.getBlockState());
             BlockState state = this.level.getBlockState(pos);
             this.level.sendBlockUpdated(pos, state, state, 3);
          }
       }
    }
 
-   private void markBlockForUpdate() {
+   public void markBlockForUpdate() {
       this.setChanged();
       if (this.level != null) {
          BlockState state = this.getBlockState();
@@ -293,16 +281,17 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
       return !this.isPrinting;
    }
 
-   // fiel: getBaseOffsets (IMultiTile) original — com metadata 0 retorna zeros (tile é a base)
+   // fiel: getBaseOffsets (IMultiTile) original — offsets da base a partir das properties do bloco (parâmetro metadata legado ignorado)
    @Override
    public int[] getBaseOffsets(int metadata) {
-      if (BlockSuitFabricator.isFront(metadata)) {
-         if (BlockSuitFabricator.isVertical(metadata)) {
+      BlockState state = this.getBlockState();
+      if (BlockSuitFabricator.isFront(state)) {
+         if (BlockSuitFabricator.isVertical(state)) {
             return new int[]{0, -1, 0};
          }
 
-         int[] offsets = BlockSuitFabricator.DIRECTIONS[metadata & 3];
-         return new int[]{-offsets[0], 0, -offsets[1]};
+         Direction facing = state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
+         return new int[]{-facing.getStepX(), 0, -facing.getStepZ()};
       }
 
       return new int[3];
