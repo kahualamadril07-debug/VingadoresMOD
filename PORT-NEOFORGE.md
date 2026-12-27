@@ -1774,3 +1774,40 @@ integracao MC, asm adaptado).
   stubs restantes (`SHRecipes`, `CommandFiskHeroes`,
   `BlockDisplayStand`, `EntityCreetle` — 120 stubs <50%,
   ~597 classes ausentes); receitas/comandos.
+
+### Fase 6ai — Receitas integrais (CI `52044132786` SUCCESS, `3640a328`)
+
+- **Completado fiel**: `common/recipe/SHRecipes` reescrito
+  integral (598 linhas originais): constantes OreDictionary
+  originais exatas (incl. bug `GOLD_BLOCK="blockIron"`),
+  `register()` completo na ordem original — especiais
+  (display_case/tachyon/gameboii), bases de armas, displays
+  (vidro/argila/madeira/cores), gameboii por cor, suitUpgrade,
+  fabricadores/bancos, nexus/quantum/lunar/moonshroom,
+  materiais (9x/3x3 + smelting + ligas), armas, flechas
+  (todas via `collect` fiel) e pizzas — coletados na
+  `NamedRecipe` existente (materialização datapack na F7);
+  novos helpers `addRecipe`/`addShapelessRecipe`/`addSmelting`
+  (categoria SMELTING + campo `experience`).
+- **Classes portadas junto**: `RecipesBowRepair`,
+  `RecipesDualItem` (cláusula de dano/meta omitida c/ NOTA;
+  bug do `type` nunca atribuído preservado) e
+  `RecipesChokutoKatana` (ausentes no port); estáticos
+  `ItemCompoundBow.setBroken/isBroken` via CUSTOM_DATA
+  (o resto do item segue stub — lote próprio).
+- **Mapeamentos**: 53 campos SRG resolvidos via fields.csv
+  (POTIONITEM→POTION, FISH meta 3→PUFFERFISH,
+  BRICK_BLOCK→BRICKS, HARDENED_CLAY→TERRACOTTA, FIREWORKS→
+  FIREWORK_ROCKET); metas 1.7 viram stacks simples (discos
+  coloridos, swordBlade 0/1, suitDrive corante, displays
+  16 cores — loops preservados com blocos 1.21.1: lãs e
+  terracotas na ordem de corante 1.7, 6 planks). Auditoria:
+  58 `ModItems` + 64 `ModBlocks` usados existem no port.
+- **NOTAs**: variantes por damage value / componentes →
+  decisão na fase 7 (datapacks); `ItemCompoundBow` integral
+  pendente de lote próprio.
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  stubs restantes (`CommandFiskHeroes`, `BlockDisplayStand`,
+  `EntityCreetle` — ~119 stubs <50%, ~590 classes ausentes);
+  comandos restantes.
