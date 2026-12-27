@@ -1854,3 +1854,44 @@ integracao MC, asm adaptado).
   sistema de estruturas (Structure/Nexus/Helper/SHMapData);
   stubs restantes (`BlockDisplayStand`, `EntityCreetle` —
   ~118 stubs <50%, ~585 classes ausentes).
+
+### Fase 6ak — Display stand integral (CI `52048550317` SUCCESS, sufixo `ac9ffde4`)
+
+- `common/block/BlockDisplayStand` integral (original 521l):
+  luz por `renderingBlock`/camadas do casing, cor do mapa idem;
+  colisão = corpo da vitrine (rotação 0) + bounds do casing;
+  `useItemOn` (casing no slot 5 com troca/devolução, dye se
+  dyable limpando username, name tag → username, sneak →
+  `swapArmor`; GUI id 2 adiada); `attack` sneak → `swapItem(4,6)`
+  com aviso a não-dono; `onRemove` dropa o conteúdo do tile;
+  `neighborChanged` valida o par base/topo (quebra do órfão) e
+  atualiza redstone; `canSurvive` exige as 2 metades;
+  `setPlacedBy` coloca base+topo; comparador = cor do stand;
+  quebra por jogador spawna o item com cor+username (delay 10);
+  `fallOn` repassa aos blocos do casing.
+- `common/item/ItemDisplayCase` integral: parse/gravação do
+  casing (NBT `Case`), tooltip e `DisplayCase.getBounds` com
+  AABBs top/bottom/corners/front/walls por rotação — o
+  `TileEntityDisplayStand.getCasing()` saiu do stub vazio.
+  `BlockStack` ganhou `fromString/copy/equals/hashCode/toString`
+  fiéis. `BlockDisplayStandClay.isDyable=true` (fiel; o stub
+  dizia false).
+- **Mapeamentos 1.21.1 apurados (3 ciclos de CI)**: `useItemOn`
+  retorna `ItemInteractionResult` (SKIP/SUCCESS); name tag é
+  `NameTagItem`; stained glass sem meta → `WHITE_STAINED_GLASS`;
+  `CUSTOM_DATA` via `CustomData.EMPTY.copyTag()` (getOrDefault
+  com CompoundTag não infere); `removedByPlayer`/`preDestroy`
+  não existem → `playerDestroy(Level,Player,BlockPos,BlockState,
+  BlockEntity,ItemStack)` (só harvestable, tile via parâmetro);
+  `fallOn(Level,BlockState,BlockPos,Entity,float)`;
+  `steppingOn` virou `entityInside` **protected** → repasse
+  omitido (precedente EntityWebRope).
+- **NOTAs**: rotação por metadata 0–7 sem propriedade no port
+  (leituras viram 0 base / 8 topo; corpo usa variante rotação 0);
+  migração pré-1.1 adiada; GUI do stand no lote de GUI;
+  username persiste como string (GameProfile composto removido
+  no 1.21.1); ícones/AO hooks obsoletos no modelo.
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes);
+  fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
+  stubs restantes (`EntityCreetle` o maior — ~117 stubs <50%,
+  ~585 classes ausentes).
