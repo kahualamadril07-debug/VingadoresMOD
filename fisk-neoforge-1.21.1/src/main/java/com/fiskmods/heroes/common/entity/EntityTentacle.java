@@ -210,11 +210,8 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
       return (this.getJabbing() & 12) != 8;
    }
 
-   // fiel: func_70053_R (getEyeHeight cliente) = 0
-   @Override
-   public final float getEyeHeight() {
-      return 0.0F;
-   }
+   // NOTA: func_70053_R (getEyeHeight cliente) = 0 omitido — Entity.getEyeHeight() e final no 1.21.1;
+   // o offset de spawn usa eyeHeight 0 explicito (getYawOffset local)
 
    // fiel: func_70027_ad (isOnFire) = false
    @Override
@@ -864,7 +861,7 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
    // fiel: Vectors.getYawOffset (partialTicks=1) — rotacao Y por -yaw + posicao + eye offset
    private static Vec3 getYawOffset(LivingEntity entity, double x, double y, double z) {
       Vec3 offset = rotateAroundY17(new Vec3(x, y, z), -(float)Math.toRadians(entity.getYRot()));
-      return new Vec3(entity.getX() + offset.x, entity.getY() + entity.getEyeHeight() + offset.y, entity.getZ() + offset.z);
+      return new Vec3(entity.getX() + offset.x, entity.getY() + 0.0 + offset.y, entity.getZ() + offset.z); // fiel: eyeHeight tentaculo = 0
    }
 
    // fiel: Vec3.rotateAroundX do 1.7 (o Vectors do port usa a convencao espelhada nesta formula)
