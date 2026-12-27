@@ -212,7 +212,7 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
 
    // fiel: func_70053_R (getEyeHeight cliente) = 0
    @Override
-   protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+   public final float getEyeHeight() {
       return 0.0F;
    }
 
@@ -552,11 +552,11 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
                   this.level().destroyBlock(pos, true);
                }
 
-               // NOTA: func_149746_a (acerto em bloco) -> onProjectileHit (sem o parametro de forca 4.0 do 1.7)
-               state.onProjectileHit(this.level(), state, blockHit, this);
+               // NOTA: func_149746_a (acerto em bloco 1.7) omitido — BlockState.onProjectileHit
+               // exige Projectile (1.21.1); tentaculo nao e projetil (precedente EntityProjectile igual)
             } else if (this.getCaster() instanceof ServerPlayer player) {
                // fiel: right-click do caster no bloco via tentaculo (item embutido null do 1.7 -> mao principal)
-               player.gameMode.useItemOn(player, this.level(), player.getMainHandItem(), net.minecraft.world.entity.InteractionHand.MAIN_HAND, blockHit);
+               player.gameMode.useItemOn(player, this.level(), player.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND, blockHit);
                this.setJabbing(0);
                flag = false;
             }
