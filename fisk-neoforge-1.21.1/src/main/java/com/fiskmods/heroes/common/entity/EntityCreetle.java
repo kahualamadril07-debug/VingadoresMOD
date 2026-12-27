@@ -44,6 +44,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -306,8 +307,10 @@ public class EntityCreetle extends Monster {
       return ModItems.creetleShell;
    }
 
+   // NOTA (1.21.1): dropCustomDeathLoot perdeu o parâmetro looting (boolean damageByPlayer); looting vem do atacante via EnchantmentHelper
    @Override
-   protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, int looting) {
+   protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean damageByPlayer) {
+      int looting = source.getEntity() instanceof LivingEntity attacker ? EnchantmentHelper.getLooting(attacker) : 0;
       Item item = this.getDropItem();
       if (item != null) {
          this.spawnAtLocation(new ItemStack(item), 0.5F);
@@ -316,7 +319,7 @@ public class EntityCreetle extends Monster {
          }
       }
 
-      super.dropCustomDeathLoot(level, source, looting);
+      super.dropCustomDeathLoot(level, source, damageByPlayer);
    }
 
    // fiel: func_110161_a (onInitialSpawn) + func_82164_bB (equipamento por dificuldade) originais -> finalizeSpawn
@@ -520,14 +523,14 @@ public class EntityCreetle extends Monster {
       } else {
          float f = 0.91F;
          if (this.onGround()) {
-            f = this.level().getBlockState(this.blockPosition().below()).getSlipperiness(this.level(), this.blockPosition().below()) * 0.91F;
+            f = this.level().getBlockState(this.blockPosition().below()).getFriction() * 0.91F;
          }
 
          float f1 = 0.16277136F / (f * f * f);
          this.moveRelative(this.onGround() ? 0.1F * f1 : 0.04F, new Vec3(strafe, 0.0, forward));
          f = 0.91F;
          if (this.onGround()) {
-            f = this.level().getBlockState(this.blockPosition().below()).getSlipperiness(this.level(), this.blockPosition().below()) * 0.91F;
+            f = this.level().getBlockState(this.blockPosition().below()).getFriction() * 0.91F;
          }
 
          this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
