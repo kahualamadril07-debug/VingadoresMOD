@@ -44,7 +44,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -312,7 +312,7 @@ public class EntityCreetle extends Monster {
    @Override
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean damageByPlayer) {
       int looting = source.getEntity() instanceof LivingEntity attacker
-         ? attacker.getMainHandItem().getEnchantments().getLevel(BuiltInRegistries.ENCHANTMENT.wrapAsHolder(Enchantments.LOOTING))
+         ? attacker.getMainHandItem().getEnchantments().getLevel(attacker.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING))
          : 0;
       Item item = this.getDropItem();
       if (item != null) {
