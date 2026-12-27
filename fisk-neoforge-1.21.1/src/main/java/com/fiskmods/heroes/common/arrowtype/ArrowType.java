@@ -185,8 +185,8 @@ public class ArrowType<T extends EntityTrickArrow> extends FiskRegistryEntry<Arr
                com.fiskmods.heroes.common.data.var.Vars.HORIZONTAL_BOW.get(shooter)
             );
          } else if (source != null) {
-            net.minecraft.world.phys.Vec3 pos = net.minecraft.world.level.block.DispenserBlock.getDispensePosition(source);
-            entity = this.newInstance(world, pos.x, pos.y, pos.z);
+            net.minecraft.core.Position pos = net.minecraft.world.level.block.DispenserBlock.getDispensePosition(source);
+            entity = this.newInstance(world, pos.x(), pos.y(), pos.z());
          }
 
          if (entity != null) {

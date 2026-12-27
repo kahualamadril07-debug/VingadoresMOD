@@ -75,7 +75,8 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
 
                // NOTA: EnderTeleportEvent removido no NeoForge 21.1 — base EntityTeleportEvent (dano fixo 5.0)
                EntityTeleportEvent event = new EntityTeleportEvent(player, x, y, z);
-               if (!net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event)) {
+               net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+               if (!event.isCanceled()) {
                   if (player.isPassenger()) {
                      player.stopRiding();
                   }
