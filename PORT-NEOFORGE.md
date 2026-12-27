@@ -1934,3 +1934,36 @@ integracao MC, asm adaptado).
   RenderPlayerHand (ASM); estruturas; stubs restantes
   (`JSEntity` 15305→591 o maior — ~116 stubs <50%,
   ~585 classes ausentes).
+
+### Fase 6am — Anomalia de densidade integral (CI `52052835339` SUCCESS, sufixo `815116bd`)
+
+- `BlockDensityAnomaly` + `TileEntityDensityAnomaly` integrais
+  (originais 167l+307l): metadata vira propriedade `CORE`
+  (enum StringRepresentable); colisão só em NEGATIVE/WHITE;
+  troca de bateria nas faces (só com draining estável, servidor);
+  BLACK mata quem toca (exceto itens, descartados) e POSITIVE
+  joga o jogador no Quantum Realm destruindo o bloco; tile com
+  transições WHITE (fizz+partículas) e BLACK (explosão, limpa
+  inventário, achievement `blackHole` a quem interagiu),
+  drenagem de baterias com gravidade crescente, singularidade
+  que ranca blocos como `FallingBlockEntity` (por distância³)
+  e atrai entidades; sided inventory (bateria só em núcleo
+  colidível; slots por face); NBT Range/Gravity/Draining/
+  LastInteraction + sync por pacote de update. Renderer lê a
+  propriedade `CORE`.
+- **Mapeamentos 1.21.1 apurados**: `Packet` é
+  `network.protocol.Packet`; `BlockEntity` sem playSound
+  (via level), sem `getRenderBoundingBox` (culling pelo shape)
+  e sem `getName` sobrescrevível; `entityInside` protected é o
+  hook de stepping; `FallingBlockEntity.fall()` factory +
+  campos `time`/`dropItem` públicos; partículas guardadas
+  client-side (classe client-only); `getDestroySpeed` como
+  leitura de dureza (func_149712_f).
+- **NOTAs**: luz/cor por renderPass e ícones sem equivalente
+  (modelo/TESR); tipos de núcleo via item/worldgen no lote de
+  itens/F7 (bloco sem item, como no original); distância de
+  render client-only omitida.
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes);
+  fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
+  stubs restantes (`ModifierWallCrawling` 14695→2388 o maior
+  viável — ~114 stubs <50%, ~585 classes ausentes).

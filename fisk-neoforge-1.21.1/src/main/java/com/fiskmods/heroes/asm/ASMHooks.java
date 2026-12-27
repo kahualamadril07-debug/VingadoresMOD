@@ -567,8 +567,9 @@ public class ASMHooks {
             return true;
          }
 
-         // NOTA (1.21.1): ModifierWallCrawling.moveEntityWithHeading pendente
-         // no lote movimento do port
+         if (ModifierWallCrawling.moveEntityWithHeading(entity, strafe, forward)) {
+            return true;
+         }
       }
 
       return false;
