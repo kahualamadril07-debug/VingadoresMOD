@@ -61,7 +61,7 @@ public class SHEntities {
    public static final DeferredHolder<EntityType<?>, EntityType<EntityEnergyBlast>> ENERGY_BLAST = register("EnergyBlast", EntityEnergyBlast::new, 160, 10, false);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityEnergyDischarge>> ENERGY_DISCHARGE = register("EnergyDischarge", EntityEnergyDischarge::new, 160, 10, false);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityColdBall>> COLD_BALL = register("ColdBall", EntityColdBall::new, 64, 10, true);
-   public static final DeferredHolder<EntityType<?>, EntityType<EntityTentacle>> TENTACLE = register("Tentacle", EntityTentacle::new, 64, 20, true);
+   public static final DeferredHolder<EntityType<?>, EntityType<EntityTentacle>> TENTACLE = register("Tentacle", EntityTentacle::new, 64, 20, true, 0.4F, 0.4F); // fiel: setSize(0.4, 0.4) do ctor original
    public static final DeferredHolder<EntityType<?>, EntityType<EntityRottenTomato>> ROTTEN_TOMATO = register("RottenTomato", EntityRottenTomato::new, 64, 10, true);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityGravityWave>> GRAVITY_WAVE = register("GravityWave", EntityGravityWave::new, 64, 10, false);
    public static final DeferredHolder<EntityType<?>, EntityType<EntityGrenade>> GRENADE = register("Grenade", EntityGrenade::new, 64, 20, true);
@@ -124,10 +124,15 @@ public class SHEntities {
    // fiel: registerEntity(Class, name, trackingRange, updateFrequency, sendVelocityUpdates)
    private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name,
       EntityType.EntityFactory<T> factory, int trackingRange, int updateFrequency, boolean sendVelocityUpdates) {
+      return register(name, factory, trackingRange, updateFrequency, sendVelocityUpdates, 0.25F, 0.25F);
+   }
+
+   private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name,
+      EntityType.EntityFactory<T> factory, int trackingRange, int updateFrequency, boolean sendVelocityUpdates, float width, float height) {
       String id = toSnakeCase(name);
       nextID++;
       return ENTITIES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MISC)
-         .sized(0.25F, 0.25F) // fiel: tamanhos reais definidos nos construtores originais (fase 3)
+         .sized(width, height) // fiel: tamanhos reais definidos nos construtores originais (fase 3)
          .clientTrackingRange(trackingRange)
          .updateInterval(updateFrequency)
          .setShouldReceiveVelocityUpdates(sendVelocityUpdates)
