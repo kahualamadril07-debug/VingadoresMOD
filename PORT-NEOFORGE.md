@@ -2001,3 +2001,35 @@ integracao MC, asm adaptado).
   stubs restantes (`BlockPizzaOven` 12452→1477 e
   `EntityIronMan` 13632→473 os próximos — ~113 stubs <50%,
   ~585 classes ausentes).
+
+### Fase 6ao — Forno de pizza integral (CI `52058146227` SUCCESS, sufixo `7e3850e3`)
+
+- `BlockPizzaOven` + `TileEntityPizzaOven` integrais
+  (originais 326l+264l): metadata vira `FACING`
+  (HorizontalDirectionalBlock — mesma property lida pelo
+  renderer, cuja rotação foi alinhada ao índice original) +
+  `CONTENTS` (0/1/2); colisão por rotação com laje do prato;
+  retirada (pá de madeira ou mão — queimadura `hotOven` se
+  aceso; achievement `badPizza` por sabor) e inserção
+  (carvão/massa/ingredientes); facing padrão oposto ao bloco
+  cheio vizinho; tile com queima (carvão 1600t), cozimento
+  400t → pizza, 600t → carvão, dano por contato com cabeça
+  do jogador; sided inventory por função; troca lit/unlit
+  preservando inventário; partículas de chaminé; sinal de
+  comparador. Registro BE unificado lit+unlit via
+  `registerTile` multi-bloco (padrão suit fabricator).
+  `ItemPizza.get/set` completados via CUSTOM_DATA (tag
+  `Pizza`; o set usava hook não-persistente). 1 ciclo de fix.
+- **Mapeamentos 1.21.1 apurados**:
+  `SKIP_DEFAULT_BLOCK_INTERACTION` (sem PASS);
+  `isFaceOpaque` inexistente → `isCollisionShapeFullBlock`;
+  `getCloneItemStack(LevelReader,...)`;
+  `hasAnalogOutputSignal` (não Pulse); `isFullBlock` →
+  `isFaceSturdy`; cabeça via CUSTOM_DATA SkullOwner.
+- **NOTAs**: modelos do bloco pendentes (assets Fase 6 —
+  `models/block` vazio no port); drops via loot datapack
+  (F7); renderer ISBR substituído pelo modelo.
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes);
+  fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
+  stubs restantes (`EntityIronMan` 13632→473 o próximo —
+  ~112 stubs <50%, ~585 classes ausentes).
