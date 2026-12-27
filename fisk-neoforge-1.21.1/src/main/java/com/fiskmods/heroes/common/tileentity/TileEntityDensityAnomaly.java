@@ -14,8 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Packet;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -174,7 +173,7 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
                if (this.draining == 1.0F && this.prevDraining < 1.0F && level.isClientSide()) {
                   level.playSound(null, center.x, center.y, center.z, SHSounds.ITEM_BATTERY_ABSORB.getEvent(), SoundSource.BLOCKS, 1.0F, 1.0F);
                } else if (this.draining > 0.0F && this.prevDraining == 0.0F && !level.isClientSide()) {
-                  this.playSound(SHSounds.ITEM_BATTERY_ON.getEvent(), 1.0F, 1.0F);
+                  level.playSound(null, pos, SHSounds.ITEM_BATTERY_ON.getEvent(), SoundSource.BLOCKS, 1.0F, 1.0F);
                }
 
                this.markBlockForUpdate();
@@ -299,17 +298,8 @@ public class TileEntityDensityAnomaly extends TileEntityContainer implements Wor
       }
    }
 
-   @Override
-   public AABB getRenderBoundingBox() {
-      float f = 1.0625F;
-      return new AABB(this.worldPosition).inflate(f, f, f);
-   }
-
-   @Override
-   public Component getName() {
-      // fiel: func_145825_b (getInventoryName) original
-      return Component.literal("Particle Core");
-   }
+   // NOTA (1.21.1): getRenderBoundingBox (getRenderBoundingBox original, inflate 1.0625) removido do BlockEntity — culling pelo shape do bloco (precedente TileEntityDisplayStand)
+   // NOTA (1.21.1): func_145825_b (getInventoryName "Particle Core") — Container/BlockEntity 1.21.1 não expõe getName() sobrescrevível; omitido
 
    // fiel: func_94128_d (getAccessibleSlotsSide) original
    @Override
