@@ -19,62 +19,133 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.33s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.24s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.37s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.34s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.64s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.60s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.85s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.92s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.71s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.52s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.86s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.94s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.73s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.92s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.80s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.31s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.97s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.40s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.74s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.46s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.53s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.41s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.31s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.32s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.69s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.63s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.99s
-Total runtime: 24.93s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.57s
+Total runtime: 19.07s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/interaction/InteractionIcicleShoot.java:46: error: constructor EntityIcicle in class EntityIcicle cannot be applied to given types;
-               EntityIcicle entity = new EntityIcicle(sender.level(), sender, profile);
-                                     ^
-  required: EntityType<? extends ThrowableItemProjectile>,Level
-  found:    Level,Player,DamageProfile
-  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:18: error: cannot find symbol
+import net.minecraft.world.level.material.SoundType;
+                                         ^
+  symbol:   class SoundType
+  location: package net.minecraft.world.level.material
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityEnderPearlArrow.java:15: error: cannot find symbol
+import net.neoforged.neoforge.event.entity.living.EnderTeleportEvent;
+                                                 ^
+  symbol:   class EnderTeleportEvent
+  location: package net.neoforged.neoforge.event.entity.living
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityVialArrow.java:14: error: cannot find symbol
+import net.minecraft.world.item.alchemy.PotionUtils;
+                                       ^
+  symbol:   class PotionUtils
+  location: package net.minecraft.world.item.alchemy
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/arrowtype/ArrowType.java:188: error: cannot find symbol
+            net.minecraft.core.dispenser.IPosition pos = net.minecraft.world.level.block.DispenserBlock.getDispensePosition(source);
+                                        ^
+  symbol:   class IPosition
+  location: package net.minecraft.core.dispenser
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:507: error: cannot find symbol
+      if (arrowItem != null && !arrowItem.isEmpty() && arrowItem.hasCustomHoverName()) {
+                                                                ^
+  symbol:   method hasCustomHoverName()
+  location: variable arrowItem of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTrickArrow.java:538: error: incompatible types: Tag cannot be converted to CompoundTag
+         arrowTag = this.arrowItem.save(this.registryAccess());
+                                       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityFireworkArrow.java:72: error: incompatible types: byte cannot be converted to Integer
+                  types.add(tag.getByte("Type"));
+                                       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:80: error: cannot find symbol
+            if ((hitState.getBlock() != Blocks.SNOW_LAYER || this.level().getBlockState(pos).getValue(BlockStateProperties.LAYERS) >= 1) && !replaceable) {
+                                              ^
+  symbol:   variable SNOW_LAYER
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:84: error: cannot find symbol
+                  || targetState.is(Blocks.SNOW_LAYER) && targetState.getValue(BlockStateProperties.LAYERS) < 1
+                                          ^
+  symbol:   variable SNOW_LAYER
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:95: error: cannot find symbol
+                  state = Blocks.LIT_PUMPKIN.defaultBlockState();
+                                ^
+  symbol:   variable LIT_PUMPKIN
+  location: class Blocks
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityTorchArrow.java:103: error: cannot find symbol
+               SoundType soundType = state.getBlock().getSoundType(state, this.level(), pos, this);
+               ^
+  symbol:   class SoundType
+  location: class EntityTorchArrow
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityEnderPearlArrow.java:76: error: cannot find symbol
+               EnderTeleportEvent event = new EnderTeleportEvent(player, x, y, z, 5.0F);
+               ^
+  symbol:   class EnderTeleportEvent
+  location: class EntityEnderPearlArrow
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityEnderPearlArrow.java:76: error: cannot find symbol
+               EnderTeleportEvent event = new EnderTeleportEvent(player, x, y, z, 5.0F);
+                                              ^
+  symbol:   class EnderTeleportEvent
+  location: class EntityEnderPearlArrow
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityVialArrow.java:34: error: cannot find symbol
+               List<MobEffectInstance> list = PotionUtils.getMobEffects(potionDamage);
+                                              ^
+  symbol:   variable PotionUtils
+  location: class EntityVialArrow
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityVialArrow.java:49: error: cannot find symbol
+                              if (mobEffect.isBadEffect()) {
+                                           ^
+  symbol:   method isBadEffect()
+  location: variable mobEffect of type MobEffect
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/arrow/EntityVialArrow.java:64: error: cannot find symbol
+               this.level().levelEvent(2002, this.blockPosition(), PotionUtils.getColor(potionDamage));
+                                                                   ^
+  symbol:   variable PotionUtils
+  location: class EntityVialArrow
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-1 error
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+16 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798332939480.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798334411088.json
 
 FAILURE: Build failed with an exception.
 
@@ -86,5 +157,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 1s
+BUILD FAILED in 47s
 2 actionable tasks: 2 executed
