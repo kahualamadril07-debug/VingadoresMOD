@@ -44,7 +44,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
@@ -57,7 +57,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.Team;
+import net.minecraft.world.scores.PlayerTeam;
 
 // fiel: EntityIronMan original (1.7.10) integral — suit vazia sentry: segue o dono, ataca à distância, abre (SUIT_OPEN) devolvendo a armadura ao dono e some; dano vai para as peças (quebra = morte)
 // NOTA (1.21.1): dono via SynchedData (índice 16 do DataWatcher 1.7); spawn data exitTimer adiada à F7 (pacote de spawn); atributos via SHEntityAttributes (ArmorAttribute.STEP_HEIGHT do original era atributo vanilla-side — aqui Attributes.STEP_HEIGHT).
@@ -74,7 +74,9 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
 
    public EntityIronMan(EntityType<? extends PathfinderMob> type, Level level) {
       super(type, level);
-      this.getNavigation().setCanSwim(true);
+      if (this.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
+         groundNavigation.setCanSwim(true);
+      }
    }
 
    @Override
@@ -86,7 +88,7 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
       this.targetSelector.addGoal(1, new EntityAIOwnerHurtByTarget2(this));
       this.targetSelector.addGoal(2, new EntityAIOwnerHurtTarget2(this));
       this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
-      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Enemy.class, true));
+      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, true, false, entity -> entity instanceof Enemy));
    }
 
    // fiel: func_110147_ax (applyEntityAttributes) original — via evento (SHEntityAttributes)
@@ -204,7 +206,7 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
          }
 
          if (owner != null && Vars.FLYING.get(this) && Vars.SUIT_OPEN.get(this)) {
-            double d = 1.0 - Mth.clamp(2.0 - this.distanceTo(owner.getX(), owner.getBoundingBox().minY, owner.getZ()) * 0.75, 0.0, 1.0);
+            double d = 1.0 - Mth.clamp(2.0 - Math.sqrt(this.distanceToSqr(owner.getX(), owner.getBoundingBox().minY, owner.getZ())) * 0.75, 0.0, 1.0);
             Vec3 dm = this.getDeltaMovement();
             this.setDeltaMovement(dm.x, dm.y * d, dm.z);
          }
@@ -224,7 +226,7 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
          for (int i = ARMOR_SLOTS.length - 1; i >= 0; i--) {
             ItemStack stack = this.getItemBySlot(ARMOR_SLOTS[i]);
             if (!stack.isEmpty()) {
-               stack.hurtAndBreak((int)Math.max(amount / 4.0F, 1.0F), this, item -> {});
+               stack.hurtAndBreak((int)Math.max(amount / 4.0F, 1.0F), this, ARMOR_SLOTS[i]);
                if (stack.isEmpty()) {
                   this.setItemSlot(ARMOR_SLOTS[i], ItemStack.EMPTY);
                   this.invulnerableTime = 0;
@@ -248,7 +250,7 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
 
    // fiel: func_70085_c (interactFirst) original — dono: agachar = voar, usar = abrir/fechar a suit
    @Override
-   public InteractionResult interact(Player player, InteractionHand hand) {
+   public InteractionResult mobInteract(Player player, InteractionHand hand) {
       if (this.isOwner(player)) {
          if (player.isShiftKeyDown()) {
             if (!Vars.FLYING.get(this) && this.onGround()) {
@@ -355,27 +357,27 @@ public class EntityIronMan extends PathfinderMob implements IDataHolder, IHeroTr
 
    // fiel: func_96124_cp (getTeam) original — time do dono
    @Override
-   public Team getTeam() {
+   public PlayerTeam getTeam() {
       LivingEntity owner = this.getOwner();
       return owner != null ? owner.getTeam() : super.getTeam();
    }
 
    // fiel: func_142014_c (isOnSameTeam) original — mesmo time do dono
    @Override
-   public boolean isOnSameTeam(LivingEntity entity) {
+   public boolean isAlliedTo(Entity entity) {
       if (entity == this.getOwner()) {
          return true;
       }
 
       LivingEntity owner = this.getOwner();
-      return owner != null ? owner.isOnSameTeam(entity) : super.isOnSameTeam(entity);
+      return owner != null ? owner.isAlliedTo(entity) : super.isAlliedTo(entity);
    }
 
    // fiel: func_82196_d (attackEntityWithRangedAttack) original — mira no alvo e dispara o repulsor
    @Override
-   public void attack(LivingEntity target, float distance) {
+   public void performRangedAttack(LivingEntity target, float distance) {
       double d0 = target.getX() - this.getX();
-      double d1 = target.getBoundingBox().minY + target.getDimensions(this.getPose()).height * 0.75F - (this.getY() + this.getEyeHeight() - 0.1);
+      double d1 = target.getBoundingBox().minY + target.getBbHeight() * 0.75F - (this.getY() + this.getEyeHeight() - 0.1);
       double d2 = target.getZ() - this.getZ();
       double d3 = Math.sqrt(d0 * d0 + d2 * d2);
       if (d3 >= 1.0E-7) {

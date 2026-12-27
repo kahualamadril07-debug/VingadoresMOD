@@ -60,20 +60,23 @@ public class EntityAIFollowOwner2 extends Goal {
    @Override
    public void start() {
       this.field_75343_h = 0;
-      this.field_75344_i = this.petPathfinder.canSwim();
-      this.petPathfinder.setCanSwim(false);
+      if (this.petPathfinder instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
+         groundNavigation.setCanSwim(false);
+      }
    }
 
    @Override
    public void stop() {
       this.theOwner = null;
       this.petPathfinder.stop();
-      this.theIronMan.getNavigation().setCanSwim(this.field_75344_i);
+      if (this.theIronMan.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation groundNavigation) {
+         groundNavigation.setCanSwim(true);
+      }
    }
 
    @Override
    public void tick() {
-      this.theIronMan.getLookControl().setLookAt(this.theOwner, 10.0F, this.theIronMan.getMaxHeadPitch());
+      this.theIronMan.getLookControl().setLookAt(this.theOwner, 10.0F, 40.0F);
       if (!Vars.SUIT_OPEN.get(this.theIronMan) && --this.field_75343_h <= 0) {
          this.field_75343_h = 10;
          if (!this.petPathfinder.moveTo(this.theOwner, this.field_75336_f)
@@ -86,7 +89,7 @@ public class EntityAIFollowOwner2 extends Goal {
             for (int l = 0; l <= 4; l++) {
                for (int i1 = 0; i1 <= 4; i1++) {
                   if ((l < 1 || i1 < 1 || l > 3 || i1 > 3) && isValidTeleportCell(i + l, k, j + i1)) {
-                     this.theIronMan.snapTo(i + l + 0.5, k, j + i1 + 0.5, this.theIronMan.getYRot(), this.theIronMan.getXRot());
+                     this.theIronMan.absMoveTo(i + l + 0.5, k, j + i1 + 0.5, this.theIronMan.getYRot(), this.theIronMan.getXRot());
                      this.petPathfinder.stop();
                      return;
                   }

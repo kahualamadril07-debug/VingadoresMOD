@@ -26,9 +26,9 @@ public class EntityAIOwnerHurtByTarget2 extends TargetGoal {
          return false;
       }
 
-      this.theOwnerAttacker = owner.getTarget();
+      this.theOwnerAttacker = owner instanceof net.minecraft.world.entity.Mob mob ? mob.getTarget() : null;
       int i = owner.getLastHurtByMobTimestamp();
-      return i != this.revenge && this.isSuitableTarget(this.theOwnerAttacker, false);
+      return i != this.revenge && this.isSuitableTarget(this.theOwnerAttacker);
    }
 
    @Override
