@@ -24,7 +24,6 @@ import com.fiskmods.heroes.pack.PackReference;
 import com.fiskmods.heroes.util.SHFormatHelper;
 import com.fiskmods.heroes.util.function.HandledConsumer;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandExceptionType;
@@ -47,16 +46,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 public class CommandHeroPacks extends CommandSH {
-   // NOTA 1.21.1: CommandSyntaxException exige CommandExceptionType (ctor de 3 args do Brigadier empacotado)
+   // NOTA 1.21.1: CommandExceptionType e marcador vazio; CommandSyntaxException(type, Message) de 2 args
    private static final CommandExceptionType ERROR_TYPE = new CommandExceptionType() {
-      @Override
-      public CommandSyntaxException create(Component message, StringReader context) {
-         return new CommandSyntaxException(this, message, context);
-      }
    };
 
-   private static CommandSyntaxException syntaxError(Component message, StringReader context) {
-      return ERROR_TYPE.create(message, context);
+   private static CommandSyntaxException syntaxError(Component message) {
+      return new CommandSyntaxException(ERROR_TYPE, message);
    }
 
    public CommandHeroPacks() {
@@ -125,7 +120,7 @@ public class CommandHeroPacks extends CommandSH {
    // fiel: HeroPackLoader.loaded() — durante reload lanca CommandException(commands.heropacks.reloading)
    private static void checkLoaded(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
       if (HeroPackLoader.loaded().get(() -> Boolean.TRUE).isEmpty()) {
-         throw syntaxError(Component.translatable("commands.heropacks.reloading"), ctx.getInput());
+         throw syntaxError(Component.translatable("commands.heropacks.reloading"));
       }
    }
 
@@ -262,7 +257,7 @@ public class CommandHeroPacks extends CommandSH {
 
    // fiel: branch "marketplace install <domain>"
    private static int install(CommandSourceStack sender, String domain) throws CommandSyntaxException {
-      File dir = setupMarketplaceDir(new StringReader(""));
+      File dir = setupMarketplaceDir();
       feedback(sender, "commands.heropacks.marketplace.query.domain.start");
       findMarketplacePack(
          domain,
@@ -295,7 +290,6 @@ public class CommandHeroPacks extends CommandSH {
       feedback(sender, "commands.heropacks.marketplace.uninstall.start", domain);
       initLocalMarketplace(
          sender,
-         new StringReader(""),
          marketplace -> {
             MarketplaceInstallation installation = marketplace.getInstallation(domain);
             if (installation == null) {
@@ -325,7 +319,6 @@ public class CommandHeroPacks extends CommandSH {
 
       initLocalMarketplace(
          sender,
-         new StringReader(""),
          marketplace -> {
             if (all) {
                List<MarketplacePack> packs = new ArrayList<>();
@@ -413,7 +406,7 @@ public class CommandHeroPacks extends CommandSH {
    // fiel: branch "marketplace update download <domain|*>"
    private static int updateDownload(CommandSourceStack sender, String domain) throws CommandSyntaxException {
       // fiel: original chamava setupMarketplaceDir() aqui (dir nao usado neste branch; initLocalMarketplace chama de novo)
-      setupMarketplaceDir(new StringReader(""));
+      setupMarketplaceDir();
       boolean all = "*".equals(domain);
       if (all) {
          feedback(sender, "commands.heropacks.marketplace.update.start.all");
@@ -423,7 +416,6 @@ public class CommandHeroPacks extends CommandSH {
 
       initLocalMarketplace(
          sender,
-         new StringReader(""),
          marketplace -> {
             if (all) {
                List<MarketplacePack> packs = new ArrayList<>();
@@ -539,18 +531,18 @@ public class CommandHeroPacks extends CommandSH {
             ((ServerMarketplaceHandler)FiskHeroes.proxy.getMarketplaceHandler()).respond("agree".equals(response));
          }
       } else {
-         throw syntaxError(Component.translatable("commands.heropacks.usage"), ctx.getInput());
+         throw syntaxError(Component.translatable("commands.heropacks.usage"));
       }
 
       return 1;
    }
 
    // fiel: setupMarketplaceDir (cria diretorio; lanca CommandException se impossivel)
-   private static File setupMarketplaceDir(StringReader input) throws CommandSyntaxException {
+   private static File setupMarketplaceDir() throws CommandSyntaxException {
       File packDir = HeroPackEngine.INSTANCE.getPackDir();
       File dir = LocalMarketplace.setupDirectory(packDir);
       if (dir == null) {
-         throw syntaxError(Component.translatable("commands.heropacks.marketplace.noDirectory"), input);
+         throw syntaxError(Component.translatable("commands.heropacks.marketplace.noDirectory"));
       } else {
          return dir;
       }
@@ -573,9 +565,9 @@ public class CommandHeroPacks extends CommandSH {
    }
 
    // fiel: initLocalMarketplace (carrega marketplace local; consumidor com try/catch de Exception)
-   private static void initLocalMarketplace(CommandSourceStack sender, StringReader input, HandledConsumer<LocalMarketplace, Exception> consumer)
+   private static void initLocalMarketplace(CommandSourceStack sender, HandledConsumer<LocalMarketplace, Exception> consumer)
       throws CommandSyntaxException {
-      LocalMarketplace.init(setupMarketplaceDir(input), marketplace -> {
+      LocalMarketplace.init(setupMarketplaceDir(), marketplace -> {
          try {
             consumer.accept(marketplace);
          } catch (Exception e) {
