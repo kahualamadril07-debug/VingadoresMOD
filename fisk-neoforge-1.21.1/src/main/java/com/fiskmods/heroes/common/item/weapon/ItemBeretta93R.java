@@ -91,7 +91,7 @@ public class ItemBeretta93R extends ItemDualOptGun implements IScopeWeapon, IMod
       if (Beretta93RMode.STATE.get(stack) == Beretta93RMode.SINGLE) {
          super.trigger(stack, entity, iter, cooldown, dual);
       } else {
-         CompoundTag tag = stack.getOrCreateTag();
+         CompoundTag tag = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
          int burst = tag.getByte(TAG_BURST) & 255;
          if ((burst & 15) == 0 || (burst & 240) == 0) {
             int ammo = IReloadableWeapon.getAmmo(stack);

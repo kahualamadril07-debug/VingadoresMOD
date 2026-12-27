@@ -33,8 +33,8 @@ public class ItemBullet extends Item implements IItemListEntry {
    }
 
    @Override
-   public String getName(ItemStack stack) {
-      return super.getName(stack) + "." + Bullet.get(stack).getTip().getName();
+   public Component getName(ItemStack stack) {
+      return Component.literal(super.getName(stack).getString() + "." + Bullet.get(stack).getTip().getName());
    }
 
    @OnlyIn(Dist.CLIENT)
@@ -56,7 +56,10 @@ public class ItemBullet extends Item implements IItemListEntry {
 
                for (int i = 0; i < list1.size(); i++) {
                   StringBuilder sb = new StringBuilder();
-                  list1.get(i).accept((index, style, codePoint) -> sb.appendCodePoint(codePoint));
+                  list1.get(i).accept((index, style, codePoint) -> {
+                     sb.appendCodePoint(codePoint);
+                     return true;
+                  });
                   list.add(Component.literal(ChatFormatting.ITALIC + (i == 0 ? "- " : "  ") + sb));
                }
             }
@@ -149,7 +152,8 @@ public class ItemBullet extends Item implements IItemListEntry {
    }
 
    @Override
-   public void getListItems(Item item, CreativeModeTab tab, List<ItemStack> list) {
+   @SuppressWarnings({"rawtypes", "unchecked"})
+   public void getListItems(Item item, CreativeModeTab tab, List list) {
       list.add(new ItemStack(item));
    }
 

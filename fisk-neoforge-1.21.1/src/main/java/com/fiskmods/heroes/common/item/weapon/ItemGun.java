@@ -164,7 +164,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
          )
       );
       list.add(Component.empty());
-      this.addTooltip(stack, context.player(), list, flag.isAdvanced());
+      this.addTooltip(stack, null, list, flag.isAdvanced());
       list.add(
          Component.translatable(
             "tooltip.gun.reload",
@@ -260,7 +260,7 @@ public abstract class ItemGun extends ItemUntextured implements ICooldownWeapon,
       int size = player.getInventory().items.size();
       int padding = 0;
       if (inventory != null) {
-         padding = inventory.getSizeInventory();
+         padding = inventory.getContainerSize();
          size = Math.max(padding, size);
       }
 
