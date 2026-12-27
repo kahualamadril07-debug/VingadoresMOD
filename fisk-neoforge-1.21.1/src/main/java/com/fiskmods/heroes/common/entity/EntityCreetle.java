@@ -195,8 +195,6 @@ public class EntityCreetle extends Monster {
                this.creetleDespawnCounter = 0;
             }
          }
-      } else {
-         this.creetleDespawnCounter = 0;
       }
    }
 
