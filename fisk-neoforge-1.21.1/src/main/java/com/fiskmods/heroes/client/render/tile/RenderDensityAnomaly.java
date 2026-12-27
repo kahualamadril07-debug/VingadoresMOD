@@ -98,6 +98,9 @@ public class RenderDensityAnomaly implements BlockEntityRenderer<TileEntityDensi
    // no port ficam com metadata 0 (lote block completa as propriedades)
    private static int metadata(BlockEntity tile) {
       net.minecraft.world.level.block.state.BlockState state = tile.getBlockState();
+      if (state.hasProperty(BlockDensityAnomaly.CORE)) {
+         return state.getValue(BlockDensityAnomaly.CORE).ordinal();
+      }
       if (state.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
          return switch (state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
             case DOWN -> 0;
