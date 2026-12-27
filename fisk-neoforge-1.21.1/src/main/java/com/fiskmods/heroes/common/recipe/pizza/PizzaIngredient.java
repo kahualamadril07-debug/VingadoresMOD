@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +29,19 @@ public class PizzaIngredient {
          if ((flavorProfile & e.getValue()) == e.getValue()) {
             int amplified = (amplifiers & e.getValue()) > 0 ? 1 : 0;
             e.getKey().execute(player, nutrition, amplified);
+         }
+      }
+   }
+
+   // fiel: addInformation original — descrições dos efeitos ativos (StringUtils.func_151246_b -> s != null && !s.isEmpty())
+   public void addInformation(int flavorProfile, int amplifiers, List<String> list) {
+      for (Entry<PizzaEffect, Integer> e : this.effects.entrySet()) {
+         if ((flavorProfile & e.getValue()) == e.getValue()) {
+            int amplified = (amplifiers & e.getValue()) > 0 ? 1 : 0;
+            String s = e.getKey().getDescription(amplified);
+            if (s != null && !s.isEmpty()) {
+               list.add(s);
+            }
          }
       }
    }
