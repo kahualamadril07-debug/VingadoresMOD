@@ -2,10 +2,14 @@ package com.fiskmods.heroes.common.entity.attribute;
 
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.augment.AugmentFunc;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 
 /**
  * Port fiel de ArmorAttribute (1.7.10) para NeoForge 1.21.1: ATRIBUTOS de traje com funcoes de aumento.
@@ -68,8 +72,29 @@ public enum ArmorAttribute {
       return this.isAdditive;
    }
 
-   public void reset(LivingEntity entity, Object instance, UUID uuid) {
-      // fiel: SHAttributes.removeModifier(instance, uuid) — atributos na fase 3
+   // fiel: clean() original — remove os UUIDs nao validados (modificadores orfos) do mapa global
+   public void clean(LivingEntity entity, AttributeInstance instance, List<UUID> validated) {
+      Map<AttributePair, UUID> map = this.getGlobalUUIDs(entity);
+      Map<AttributePair, UUID> map1 = new HashMap<>(map);
+      List<Map.Entry<AttributePair, UUID>> list = new ArrayList<>(map.entrySet());
+
+      for (Map.Entry<AttributePair, UUID> e : list) {
+         UUID uuid = e.getValue();
+         if (!validated.contains(uuid) && instance != null && instance.getModifier(ResourceLocation.fromNamespaceAndPath("fiskheroes", uuid.toString())) != null) {
+            this.reset(entity, instance, uuid);
+            map1.remove(e.getKey());
+         }
+      }
+
+      if (map1.size() < map.size()) {
+         map.clear();
+         map.putAll(map1);
+      }
+   }
+
+   public void reset(LivingEntity entity, AttributeInstance instance, UUID uuid) {
+      // fiel: SHAttributes.removeModifier(instance, uuid)
+      SHAttributes.removeModifier(instance, uuid);
    }
 
    public Map<AttributePair, UUID> getGlobalUUIDs(LivingEntity entity) {
@@ -85,19 +110,23 @@ public enum ArmorAttribute {
    }
 
    public double get(LivingEntity entity, double baseValue) {
-      return baseValue; // fiel: SHAttributes.getModifier(entity, this, baseValue) — fase 3
+      // fiel: SHAttributes.getModifier(entity, this, baseValue)
+      return SHAttributes.getModifier(entity, this, baseValue);
    }
 
    public float get(LivingEntity entity, float baseValue) {
-      return baseValue; // fiel: SHAttributes.getModifier(entity, this, baseValue) — fase 3
+      // fiel: SHAttributes.getModifier(entity, this, baseValue)
+      return SHAttributes.getModifier(entity, this, baseValue);
    }
 
    public double get(LivingEntity entity, Hero hero, double baseValue) {
-      return baseValue; // fiel: SHAttributes.getModifier(entity, hero, this, baseValue) — fase 3
+      // fiel: SHAttributes.getModifier(entity, hero, this, baseValue)
+      return SHAttributes.getModifier(entity, hero, this, baseValue);
    }
 
    public float get(LivingEntity entity, Hero hero, float baseValue) {
-      return baseValue; // fiel: SHAttributes.getModifier(entity, hero, this, baseValue) — fase 3
+      // fiel: SHAttributes.getModifier(entity, hero, this, baseValue)
+      return SHAttributes.getModifier(entity, hero, this, baseValue);
    }
 
    public static ArmorAttribute get(String key) {
