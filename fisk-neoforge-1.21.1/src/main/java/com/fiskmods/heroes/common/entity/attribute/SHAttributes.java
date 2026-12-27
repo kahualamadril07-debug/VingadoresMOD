@@ -81,8 +81,8 @@ public class SHAttributes {
             AttributeWrapper wrapper = getAttribute(entity, hero, attribute);
             if (wrapper != null) {
                for (AttributeWrapper.AttributePair mod : wrapper.getModifiers()) {
-                  // NOTA: o port tem dois AttributePair (top-level em ArmorAttribute, interno em AttributeWrapper); conversao por valor
-                  UUID uuid = attribute.createUUID(entity, new AttributePair(mod.amount, mod.operation));
+                  // NOTA: o port tem tres AttributePair (top-level morto, ArmorAttribute.AttributePair canonico, AttributeWrapper.AttributePair); conversao por valor para o canonico
+                  UUID uuid = attribute.createUUID(entity, new ArmorAttribute.AttributePair(mod.amount, mod.operation));
                   applyModifier(instances[i], uuid, mod.amount, mod.operation);
                   list.add(uuid);
                   if (attribute == ArmorAttribute.STEP_HEIGHT) {
