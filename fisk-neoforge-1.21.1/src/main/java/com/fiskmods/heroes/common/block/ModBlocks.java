@@ -203,7 +203,8 @@ public class ModBlocks {
       weaponCrate = RegistryBuilder.block("weapon_crate").register(new BlockWeaponCrate(4.0F, 200.0F));
       bulletPress = RegistryBuilder.block("bullet_press").tile(TileEntityBulletPress.class).register(new BlockBulletPress());
       pizzaOvenLit = RegistryBuilder.block("masonry_oven_lit").tab(null).register(new BlockPizzaOven(true, 0.875F));
-      pizzaOven = RegistryBuilder.block("masonry_oven").tile(TileEntityPizzaOven.class).register(new BlockPizzaOven(false, -1.0F));
+      pizzaOven = RegistryBuilder.block("masonry_oven").register(new BlockPizzaOven(false, -1.0F));
+      RegistryBuilder.registerTile("masonry_oven", TileEntityPizzaOven.class, pizzaOvenLit, pizzaOven);
       pizza = RegistryBuilder.block("pizza").tile(TileEntityPizza.class).item(t -> new ItemPizza(t, false)).register(new BlockPizza(0.5F));
       boxedPizza = RegistryBuilder.block("boxed_pizza").tile(TileEntityPizzaBox.class).item(t -> new ItemPizza(t, true)).register(new BlockPizzaBox());
       tomatoPlant = RegistryBuilder.block("tomato_plant").tab(null).register(new BlockTomatoPlant());

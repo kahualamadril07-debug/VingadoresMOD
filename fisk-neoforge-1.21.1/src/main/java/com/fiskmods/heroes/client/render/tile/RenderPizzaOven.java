@@ -134,19 +134,18 @@ public class RenderPizzaOven implements BlockEntityRenderer<TileEntityPizzaOven>
       return new float[]{(float)(x * d1 + z * d2), (float)(z * d1 - x * d2)};
    }
 
-   // NOTA (1.21.1): metadata 1.7 vira a propriedade FACING do bloco quando
-   // existe (0=down,1=up,2=north,3=south,4=west,5=east); blocos sem FACING
-   // no port ficam com metadata 0 (lote block completa as propriedades)
+   // NOTA (1.21.1): metadata 1.7 (& 3) vira o índice de rotação do FACING
+   // (norte=0, leste=1, sul=2, oeste=3 — frente = ROTATION_MATRIX do bloco);
+   // blocos sem FACING no port ficam com metadata 0
    private static int metadata(BlockEntity tile) {
       net.minecraft.world.level.block.state.BlockState state = tile.getBlockState();
       if (state.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
          return switch (state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
-            case DOWN -> 0;
-            case UP -> 1;
-            case NORTH -> 2;
-            case SOUTH -> 3;
-            case WEST -> 4;
-            case EAST -> 5;
+            case NORTH -> 0;
+            case EAST -> 1;
+            case SOUTH -> 2;
+            case WEST -> 3;
+            case DOWN, UP -> 0;
          };
       }
 
