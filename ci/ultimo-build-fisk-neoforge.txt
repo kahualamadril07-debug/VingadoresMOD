@@ -19,68 +19,115 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.44s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.45s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.41s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.64s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.68s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.00s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.91s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.77s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.46s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.34s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.79s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.63s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.75s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.52s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.36s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.88s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.63s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.10s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.39s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.16s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.51s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.79s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.35s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.20s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.71s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.08s
-Total runtime: 26.50s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.41s
+Total runtime: 19.26s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:122: error: method does not override or implement a method from a supertype
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemGun.java:167: error: cannot find symbol
+      this.addTooltip(stack, context.player(), list, flag.isAdvanced());
+                                    ^
+  symbol:   method player()
+  location: variable context of type TooltipContext
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemGun.java:263: error: cannot find symbol
+         padding = inventory.getSizeInventory();
+                            ^
+  symbol:   method getSizeInventory()
+  location: variable inventory of type InventoryAmmoBag
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemGun.java:385: error: method does not override or implement a method from a supertype
    @Override
    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayHologram.java:132: error: method does not override or implement a method from a supertype
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBeretta93R.java:94: error: cannot find symbol
+         CompoundTag tag = stack.getOrCreateTag();
+                                ^
+  symbol:   method getOrCreateTag()
+  location: variable stack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBeretta93R.java:140: error: cannot find symbol
+      if (stack.hasTag() && entity instanceof LivingEntity) {
+               ^
+  symbol:   method hasTag()
+  location: variable stack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBeretta93R.java:142: error: cannot find symbol
+         CompoundTag tag = stack.getTag();
+                                ^
+  symbol:   method getTag()
+  location: variable stack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemChronosRifle.java:113: error: method does not override or implement a method from a supertype
    @Override
    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:214: error: method does not override or implement a method from a supertype
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemRipHuntersGun.java:46: error: method does not override or implement a method from a supertype
    @Override
    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityDisplayStand.java:225: error: method does not override or implement a method from a supertype
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemHeatGun.java:121: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:25: error: ItemBullet is not abstract and does not override abstract method getListItems(Item,CreativeModeTab,List) in IItemListEntry
+public class ItemBullet extends Item implements IItemListEntry {
+       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:36: error: getName(ItemStack) in ItemBullet cannot override getName(ItemStack) in Item
+   public String getName(ItemStack stack) {
+                 ^
+  return type String is not compatible with Component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:35: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:58: error: method toString in class Object cannot be applied to given types;
+                  String line = net.minecraft.util.FormattedCharSequence.toString(list1.get(i));
+                                                                        ^
+  required: no arguments
+  found:    FormattedCharSequence
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:151: error: name clash: getListItems(Item,CreativeModeTab,List<ItemStack>) in ItemBullet and getListItems(Item,CreativeModeTab,List) in IItemListEntry have the same erasure, yet neither overrides the other
+   public void getListItems(Item item, CreativeModeTab tab, List<ItemStack> list) {
+               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemBullet.java:150: error: method does not override or implement a method from a supertype
    @Override
    ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-4 errors
+15 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798328631532.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798329696565.json
 
 FAILURE: Build failed with an exception.
 
@@ -92,5 +139,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 59s
+BUILD FAILED in 53s
 2 actionable tasks: 2 executed
