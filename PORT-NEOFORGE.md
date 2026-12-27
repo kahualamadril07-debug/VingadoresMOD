@@ -1737,3 +1737,40 @@ integracao MC, asm adaptado).
   stubs restantes (`CommandHeroPacks`, `SHRecipes`,
   `CommandFiskHeroes`, `BlockDisplayStand`, `EntityCreetle` —
   121 stubs <50%, 597 classes ausentes); receitas/comandos.
+
+### Fase 6ah — Comando heropacks integral (CI `52042282083` SUCCESS, `95a08f71`)
+
+- **Completado fiel**: `common/command/CommandHeroPacks`
+  reescrito integral (579 linhas originais → árvore Brigadier
+  `/heropacks` perm 3, só servidor dedicado — registro já
+  existente): `list` (packs ordenados marketplace/domain +
+  bloco de reload do tracker), `marketplace query [domain]`
+  (lista remota / detalhes CFMod+CFFile com autor/downloads/
+  atualizado/mais recente/tamanho), `install`, `uninstall`,
+  `update check|download <domain|*>` e `license <agree|deny>`
+  (só console) — todas as chaves `commands.heropacks.*`,
+  helpers `setupMarketplaceDir`/`findMarketplacePack`/
+  `initLocalMarketplace`/`getChecked`/`installationError` e
+  sugestões de tab-complete (func_71516_a) fiéis. Bug fiel
+  preservado: `return` dentro do for de update-download-all
+  (sai do Runnable após o 1º sucesso, como no original).
+- **Suporte corrigido**: `CommandSH.style` →
+  `Function<Style,Style>` + `setStyle` (o `Consumer` descartava
+  o `withColor` — `Style` 1.21.1 é imutável; nenhum caller
+  externo existia); `SHFormatHelper.formatFileSize` restaurado
+  (campos existiam, método ausente).
+- **Mapeamentos 1.21.1 apurados (3 erros resolvidos)**:
+  `CommandExceptionType` é marcador vazio e
+  `CommandSyntaxException(type, Message)` tem **2 args**
+  (fonte Mojang/brigadier); `CommandContext.getInput()`
+  retorna `String`. `WrongUsageException` → árvore Brigadier
+  (uso estrutural) + `syntaxError` nos guardas restantes.
+- **NOTAs**: license usa `getEntity()==null` p/ console (bloco
+  de comando também tem entidade nula — no original não
+  respondia); `EnumChatFormatting.RESET` do valor em query
+  domain sem equivalente (herda o cinza).
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  stubs restantes (`SHRecipes`, `CommandFiskHeroes`,
+  `BlockDisplayStand`, `EntityCreetle` — 120 stubs <50%,
+  ~597 classes ausentes); receitas/comandos.
