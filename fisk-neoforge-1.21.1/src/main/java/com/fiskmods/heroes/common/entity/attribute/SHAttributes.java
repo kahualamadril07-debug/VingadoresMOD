@@ -80,8 +80,9 @@ public class SHAttributes {
          if (attribute != ArmorAttribute.SPRINT_SPEED || entity.isSprinting()) {
             AttributeWrapper wrapper = getAttribute(entity, hero, attribute);
             if (wrapper != null) {
-               for (AttributePair mod : wrapper.getModifiers()) {
-                  UUID uuid = attribute.createUUID(entity, mod);
+               for (AttributeWrapper.AttributePair mod : wrapper.getModifiers()) {
+                  // NOTA: o port tem dois AttributePair (top-level em ArmorAttribute, interno em AttributeWrapper); conversao por valor
+                  UUID uuid = attribute.createUUID(entity, new AttributePair(mod.amount, mod.operation));
                   applyModifier(instances[i], uuid, mod.amount, mod.operation);
                   list.add(uuid);
                   if (attribute == ArmorAttribute.STEP_HEIGHT) {
@@ -185,7 +186,7 @@ public class SHAttributes {
    public static double getModifier(LivingEntity entity, Hero hero, ArmorAttribute attribute, double baseValue) {
       AttributeWrapper wrapper = getAttribute(entity, hero, attribute);
       if (wrapper != null) {
-         double result = wrapper.getValue(baseValue);
+         double result = wrapper.getValue((float)baseValue);
          return attribute.isAdditive() ? result : baseValue * 2.0 - result;
       }
 
