@@ -19,5 +19,6 @@ public class SHEntityAttributes {
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.CACTUS.get(), EntityCactus.createAttributes().build());
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.CREETLE.get(), EntityCreetle.createAttributes().build());
       event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.ILLUSION_DRONE.get(), EntityIllusionDrone.createAttributes().build());
+      event.put((EntityType<? extends LivingEntity>)(EntityType<?>)SHEntities.IRON_MAN.get(), EntityIronMan.createAttributes().build());
    }
 }
