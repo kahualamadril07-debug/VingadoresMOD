@@ -1895,3 +1895,42 @@ integracao MC, asm adaptado).
   fisktag; rede F7; RenderPlayerHand (ASM); estruturas;
   stubs restantes (`EntityCreetle` o maior — ~117 stubs <50%,
   ~585 classes ausentes).
+
+### Fase 6al — Creetle integral (CI `52051197922` SUCCESS, sufixo `800eadc0`)
+
+- `common/entity/EntityCreetle` integral (original 510l): flags
+  SynchedData voo/ira/bosnian + tamanho com vida/ataque/xp por
+  tamanho (atributos fiéis 16/2.0/2.0 + fórmula); despawn próprio
+  (contador, fumaça a >600t, some a >128); tiro de desert eagle
+  (Bullet/ProjectileRay/Simulator/SFX + cooldown por regra e
+  dificuldade) e melee via `doHurtTarget`; voo completo
+  (decolagem da água/queda, steering com yaw/pitch e predição de
+  alvo, hover que segue a altura do alvo, fricções por meio no
+  `travel`); pega desert eagle do chão; ira se espalha ao bando;
+  retalia quem bateu (exceto veículo/passageiros); drops de
+  shell com looting; 0,5% bosnian e chance de nascer armado;
+  NBT Flying/Bosnian/Size; sons do mod (inclusive hurt na morte
+  e fly/fly-bosnia ao decolar).
+- **Mapeamentos 1.21.1 apurados (5 ciclos)**: sem
+  `EntityAITasks` → goals modernas + `customServerAiStep`
+  (`customClientAiStep` não existe → `aiStep`); `MobType`
+  removido (ARTHROPOD via tag); sem `despawn()`/`canDespawn()`
+  vanilla no Mob (despawn manual substitui; sem
+  `EventHooks.canEntityDespawn` — ramo DENY tratado como
+  DEFAULT); `getAmbientSoundInterval`/`getVoicePitch` públicos;
+  `dropCustomDeathLoot(ServerLevel,DamageSource,boolean)`
+  (looting via `ItemEnchantments` + holder por registryAccess);
+  slipperiness via `IBlockStateExtension.getFriction
+  (LevelReader,BlockPos,Entity)` (campo protected);
+  `onGround` virou método; `isOnLadder` removido (climb por tag);
+  `isNotColliding` (proxy de lava) → `isInLava()`.
+- **NOTAs**: `RenderCreetle`/`ModelCreetle` ainda não portados
+  (lote client — entidade sem renderer registrado);
+  `renderDistanceWeight` sem campo acessível (default 1.0);
+  2º flag do navigator e `func_70064_a` sem equivalente
+  identificado; snap de yaw de render omitido.
+- Adiados: engine JS real; assets Fase 6 (incl. renderer do
+  Creetle); GUI (~70 classes); fisktag; rede F7;
+  RenderPlayerHand (ASM); estruturas; stubs restantes
+  (`JSEntity` 15305→591 o maior — ~116 stubs <50%,
+  ~585 classes ausentes).
