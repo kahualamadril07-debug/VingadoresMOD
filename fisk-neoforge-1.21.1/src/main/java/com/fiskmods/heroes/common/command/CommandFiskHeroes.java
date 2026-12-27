@@ -73,7 +73,7 @@ public class CommandFiskHeroes extends CommandSH {
          .then(Commands.literal("reload")
             .executes(ctx -> reload(ctx, ""))
             .then(Commands.argument("args", StringArgumentType.greedyString())
-               .suggests((ctx, builder) -> suggest(builder, ReloadArgument.NAMES))
+               .suggests((ctx, builder) -> suggest(builder, Arrays.asList(ReloadArgument.NAMES)))
                .executes(ctx -> reload(ctx, StringArgumentType.getString(ctx, "args")))))
          // fiel: /fiskheroes rules <save|load|print|set|reset|toggle|add|mult|clamp> ...
          .then(Commands.literal("rules")
@@ -304,7 +304,7 @@ public class CommandFiskHeroes extends CommandSH {
       }
 
       Level level = sender.getLevel();
-      BlockPos pos = sender.getPosition();
+      BlockPos pos = BlockPos.containing(sender.getPosition()); // NOTA: getPosition() retorna Vec3 no 1.21.1
       int x = pos.getX();
       int z = pos.getZ();
       // fiel: terrain != FLAT && isMapFeaturesEnabled && isSurfaceWorld — aproximacao 1.21.1 (gerador/dimensao)
@@ -330,7 +330,7 @@ public class CommandFiskHeroes extends CommandSH {
       }
 
       Level level = sender.getLevel();
-      BlockPos pos = sender.getPosition();
+      BlockPos pos = BlockPos.containing(sender.getPosition()); // NOTA: getPosition() retorna Vec3 no 1.21.1
       int x = pos.getX();
       int z = pos.getZ();
       if (xArg != null) {

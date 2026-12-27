@@ -5,6 +5,7 @@ package com.fiskmods.heroes.common.world.structure;
 
 import java.util.Random;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.WorldGenLevel;
 
 public class StructureGenerator {
    public StructureGenerator() {
@@ -32,8 +33,9 @@ public class StructureGenerator {
       return xOriginal == x2 && zOriginal == z2;
    }
 
-   // fiel: getRandomForCoords original (world.func_72905_C() = getSeed)
+   // fiel: getRandomForCoords original (world.func_72905_C() = getSeed — WorldGenLevel no 1.21.1)
    public static Random getRandomForCoords(Level world, int x, int z) {
-      return new Random(x * 341873128712L + z * 132897987541L + world.getSeed() + 235785655L);
+      long seed = world instanceof WorldGenLevel wg ? wg.getSeed() : 0L;
+      return new Random(x * 341873128712L + z * 132897987541L + seed + 235785655L);
    }
 }
