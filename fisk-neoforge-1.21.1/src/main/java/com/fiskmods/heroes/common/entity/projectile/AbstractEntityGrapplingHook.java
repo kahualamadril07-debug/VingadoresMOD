@@ -83,11 +83,7 @@ public abstract class AbstractEntityGrapplingHook extends EntityProjectile {
          return;
       }
 
-      // NOTA (1.21.1): gravidade vanilla do AbstractArrow (0.05) compensada p/ getGravityVelocity do 1.7
-      if (!this.inGround) {
-         Vec3 dm = this.getDeltaMovement();
-         this.setDeltaMovement(dm.x, dm.y + (0.05F - this.getGravityVelocity()), dm.z);
-      }
+      // NOTA (1.21.1): gravidade compensada na base EntityTrickArrow.tick (lote flechas truque F6af)
 
       this.prevGrappleTimer = this.grappleTimer;
       // NOTA (1.21.1): spawn data 1.7 (hookedEntity direto) ≈ id sincronizado resolvido no cliente

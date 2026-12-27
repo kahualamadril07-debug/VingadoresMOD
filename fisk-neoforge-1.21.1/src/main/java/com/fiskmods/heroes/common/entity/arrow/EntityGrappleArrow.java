@@ -83,7 +83,8 @@ public class EntityGrappleArrow extends EntityTrickArrow {
       }
    }
 
-   private boolean isBurningInternal() {
+   @Override
+   protected boolean isBurningInternal() {
       return this.fireSpread > 0.0F && !this.getIsCableCut() || this.isOnFire();
    }
 
@@ -91,7 +92,8 @@ public class EntityGrappleArrow extends EntityTrickArrow {
       return !(entity instanceof EnderMan);
    }
 
-   private void handlePostDamageEffects(LivingEntity entityHit) {
+   @Override
+   protected void handlePostDamageEffects(LivingEntity entityHit) {
       if (!this.level().isClientSide()) {
          @SuppressWarnings("unchecked")
          ArrowType<EntityTrickArrow> type = (ArrowType<EntityTrickArrow>)(Object)ArrowType.getArrowById(this.getArrowId());

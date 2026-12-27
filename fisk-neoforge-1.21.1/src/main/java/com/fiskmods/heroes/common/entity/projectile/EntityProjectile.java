@@ -193,8 +193,7 @@ public class EntityProjectile extends EntityTrickArrow {
       this.inGround = true;
       this.shake = 7;
       super.onHitBlock(result);
-      // fiel: onEntityCollidedWithBlock do bloco cravado
-      this.inTile.defaultBlockState().onProjectileHit(this.level(), this.inTile.defaultBlockState(), result, this);
+      // NOTA: onProjectileHit do bloco cravado ja e chamado pela base (EntityTrickArrow.onImpactBlock)
    }
 
    @Override

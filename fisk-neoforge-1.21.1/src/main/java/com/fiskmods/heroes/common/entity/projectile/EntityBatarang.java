@@ -54,11 +54,7 @@ public class EntityBatarang extends EntityProjectile {
          this.spinTime = this.spinTime + Mth.sqrt((float)(motion.x * motion.x + motion.y * motion.y + motion.z * motion.z));
       }
 
-      // fiel: gravidade custom do 1.7 compensada (vanilla 0.05 -> 0.03)
-      if (!this.inGround) {
-         Vec3 dm = this.getDeltaMovement();
-         this.setDeltaMovement(dm.x, dm.y + (0.05F - this.getGravityVelocity()), dm.z);
-      }
+      // NOTA (1.21.1): gravidade compensada na base EntityTrickArrow.tick (lote flechas truque F6af)
    }
 
    @Override
