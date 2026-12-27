@@ -27,6 +27,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandExceptionType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
@@ -46,6 +47,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 public class CommandHeroPacks extends CommandSH {
+   // NOTA 1.21.1: CommandSyntaxException exige CommandExceptionType (ctor de 3 args do Brigadier empacotado)
+   private static final CommandExceptionType ERROR_TYPE = new CommandExceptionType() {
+      @Override
+      public CommandSyntaxException create(Component message, StringReader context) {
+         return new CommandSyntaxException(this, message, context);
+      }
+   };
+
+   private static CommandSyntaxException syntaxError(Component message, StringReader context) {
+      return ERROR_TYPE.create(message, context);
+   }
+
    public CommandHeroPacks() {
       super("heropacks", 3);
    }
@@ -112,7 +125,7 @@ public class CommandHeroPacks extends CommandSH {
    // fiel: HeroPackLoader.loaded() — durante reload lanca CommandException(commands.heropacks.reloading)
    private static void checkLoaded(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
       if (HeroPackLoader.loaded().get(() -> Boolean.TRUE).isEmpty()) {
-         throw new CommandSyntaxException(Component.translatable("commands.heropacks.reloading"), ctx.getInput());
+         throw syntaxError(Component.translatable("commands.heropacks.reloading"), ctx.getInput());
       }
    }
 
@@ -526,7 +539,7 @@ public class CommandHeroPacks extends CommandSH {
             ((ServerMarketplaceHandler)FiskHeroes.proxy.getMarketplaceHandler()).respond("agree".equals(response));
          }
       } else {
-         throw new CommandSyntaxException(Component.translatable("commands.heropacks.usage"), ctx.getInput());
+         throw syntaxError(Component.translatable("commands.heropacks.usage"), ctx.getInput());
       }
 
       return 1;
@@ -537,7 +550,7 @@ public class CommandHeroPacks extends CommandSH {
       File packDir = HeroPackEngine.INSTANCE.getPackDir();
       File dir = LocalMarketplace.setupDirectory(packDir);
       if (dir == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.heropacks.marketplace.noDirectory"), input);
+         throw syntaxError(Component.translatable("commands.heropacks.marketplace.noDirectory"), input);
       } else {
          return dir;
       }
