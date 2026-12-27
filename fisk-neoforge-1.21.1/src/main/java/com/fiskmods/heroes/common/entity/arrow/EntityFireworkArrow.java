@@ -69,7 +69,7 @@ public class EntityFireworkArrow extends EntityTrickArrow {
                   CompoundTag tag = explosions.getCompound(i);
                   flicker |= tag.getBoolean("Flicker");
                   trail |= tag.getBoolean("Trail");
-                  types.add(tag.getByte("Type"));
+                  types.add((int)tag.getByte("Type"));
                }
             }
          }

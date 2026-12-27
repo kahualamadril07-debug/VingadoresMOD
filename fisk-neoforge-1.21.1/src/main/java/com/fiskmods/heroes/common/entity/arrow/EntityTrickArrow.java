@@ -504,7 +504,7 @@ public class EntityTrickArrow extends AbstractArrow {
    @Override
    public Component getName() {
       ItemStack arrowItem = this.getArrowItem();
-      if (arrowItem != null && !arrowItem.isEmpty() && arrowItem.hasCustomHoverName()) {
+      if (arrowItem != null && !arrowItem.isEmpty() && arrowItem.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME)) {
          return Component.literal(ChatFormatting.AQUA + arrowItem.getHoverName().getString() + ChatFormatting.RESET);
       }
 
@@ -533,7 +533,7 @@ public class EntityTrickArrow extends AbstractArrow {
 
       compound.putString("shooter", this.shooterName == null ? "" : this.shooterName);
       compound.putInt("arrowId", this.arrowId);
-      CompoundTag arrowTag = new CompoundTag();
+      net.minecraft.nbt.Tag arrowTag = new CompoundTag();
       if (this.arrowItem != null) {
          arrowTag = this.arrowItem.save(this.registryAccess());
       }

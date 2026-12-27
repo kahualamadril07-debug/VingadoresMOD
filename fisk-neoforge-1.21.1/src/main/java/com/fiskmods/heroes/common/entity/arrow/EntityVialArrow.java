@@ -3,6 +3,7 @@
 package com.fiskmods.heroes.common.entity.arrow;
 
 import com.fiskmods.heroes.common.item.ItemTrickArrow;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffect;
@@ -11,7 +12,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -30,8 +32,10 @@ public class EntityVialArrow extends EntityTrickArrow {
 
          if (!this.level().isClientSide()) {
             ItemStack potionDamage = ItemTrickArrow.getItem(this.getArrowItem());
-            if (potionDamage != null) {
-               List<MobEffectInstance> list = PotionUtils.getMobEffects(potionDamage);
+            PotionContents contents = potionDamage != null ? potionDamage.get(DataComponents.POTION_CONTENTS) : null;
+            if (contents != null) {
+               List<MobEffectInstance> list = new ArrayList<>();
+               contents.getAllEffects().forEach(list::add);
                if (list != null && !list.isEmpty()) {
                   AABB aabb = this.getBoundingBox().inflate(4.0, 2.0, 4.0);
                   List<LivingEntity> list1 = this.level().getEntitiesOfClass(LivingEntity.class, aabb);
@@ -46,7 +50,7 @@ public class EntityVialArrow extends EntityTrickArrow {
 
                            for (MobEffectInstance effect : list) {
                               MobEffect mobEffect = effect.getEffect().value();
-                              if (mobEffect.isBadEffect()) {
+                              if (mobEffect.getCategory() == MobEffectCategory.HARMFUL) {
                                  // NOTA: assinatura 1.21.1 tem 5 args (effectEntity, attacker, target, amplifier, proximity)
                                  mobEffect.applyInstantenousEffect(shooter, shooter, entity, effect.getAmplifier(), amount);
                               } else {
@@ -61,7 +65,7 @@ public class EntityVialArrow extends EntityTrickArrow {
                   }
                }
 
-               this.level().levelEvent(2002, this.blockPosition(), PotionUtils.getColor(potionDamage));
+               this.level().levelEvent(2002, this.blockPosition(), contents.getColor());
             }
          }
       }

@@ -12,7 +12,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.EnderTeleportEvent;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 
 public class EntityEnderPearlArrow extends EntityTrickArrow {
    public EntityEnderPearlArrow(EntityType<? extends AbstractArrow> type, Level level) {
@@ -73,7 +73,8 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
                   }
                }
 
-               EnderTeleportEvent event = new EnderTeleportEvent(player, x, y, z, 5.0F);
+               // NOTA: EnderTeleportEvent removido no NeoForge 21.1 — base EntityTeleportEvent (dano fixo 5.0)
+               EntityTeleportEvent event = new EntityTeleportEvent(player, x, y, z);
                if (!net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event)) {
                   if (player.isPassenger()) {
                      player.stopRiding();
@@ -81,7 +82,7 @@ public class EntityEnderPearlArrow extends EntityTrickArrow {
 
                   player.teleportTo(event.getTargetX(), event.getTargetY(), event.getTargetZ());
                   player.fallDistance = 0.0F;
-                  player.hurt(this.level().damageSources().fall(), event.getAttackDamage());
+                  player.hurt(this.level().damageSources().fall(), 5.0F);
                }
             }
          }

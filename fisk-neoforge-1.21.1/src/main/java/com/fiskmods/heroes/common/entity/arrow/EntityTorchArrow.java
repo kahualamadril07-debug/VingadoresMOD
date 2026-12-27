@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.SoundType;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
@@ -77,11 +77,11 @@ public class EntityTorchArrow extends EntityTrickArrow {
             flag1 = true;
          } else if (!hitState.isAir()) {
             boolean replaceable = hitState.canBeReplaced();
-            if ((hitState.getBlock() != Blocks.SNOW_LAYER || this.level().getBlockState(pos).getValue(BlockStateProperties.LAYERS) >= 1) && !replaceable) {
+            if ((hitState.getBlock() != Blocks.SNOW || this.level().getBlockState(pos).getValue(BlockStateProperties.LAYERS) >= 1) && !replaceable) {
                pos = pos.relative(mop.getDirection());
                BlockState targetState = this.level().getBlockState(pos);
                flag = targetState.isAir()
-                  || targetState.is(Blocks.SNOW_LAYER) && targetState.getValue(BlockStateProperties.LAYERS) < 1
+                  || targetState.is(Blocks.SNOW) && targetState.getValue(BlockStateProperties.LAYERS) < 1
                   || targetState.canBeReplaced();
             } else {
                flag = true;
@@ -92,7 +92,7 @@ public class EntityTorchArrow extends EntityTrickArrow {
             if (!this.level().isClientSide()) {
                BlockState state;
                if (flag1) {
-                  state = Blocks.LIT_PUMPKIN.defaultBlockState();
+                  state = Blocks.JACK_O_LANTERN.defaultBlockState();
                   if (hitState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                      state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, hitState.getValue(BlockStateProperties.HORIZONTAL_FACING));
                   }
