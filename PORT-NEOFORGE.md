@@ -1626,3 +1626,73 @@ integracao MC, asm adaptado).
   entidades stub restantes (receitas/comandos);
   flechas truque (hooks `handlePostDamageEffects` das 10+ flechas);
   `EntityTentacle` (maior stub restante)
+
+### Fase 6af — Flechas truque (CI `52037899465` SUCCESS, `738dbb47`)
+
+- **Completado fiel**: pacote `common/entity/arrow` integral —
+  base `EntityTrickArrow` reescrita sobre `AbstractArrow`
+  (init/shootFrom/shootArrow com stray gaussiano 0.0075, oficina de
+  `getShooter` preguiçosa por nome, `arrowItem` preguiçoso NORMAL,
+  `setArrowId` sincroniza damage-value, HERO SynchedData, pickup/
+  knockback/damage próprios, `calculateDamage` velocidade×damage
+  +crit+multiplicador do tipo, `handlePostDamageEffects` com
+  `DataManager.addArrowToEntity`, `onCaught` p/ mão principal,
+  `inEntityUpdate` 1200 ticks, compensação de gravidade pós-tick
+  `0.05 − getGravityVelocity×(horizontal?1.5:1)`, vida em solo 1200,
+  nome AQUA se custom, NBT completo) + 24 folhas integrais:
+  Blaze (calor `BLAZE_ARROW` + pierce `METAL_SKIN`), BoxingGlove
+  (knockback 2, ricochete −0.1 + yaw 180, vira NORMAL),
+  Cactus (explosão + 20–21 `EntityCactusSpike`), Carrot
+  (`causeCarrowDamage` + visão noturna 1200), Detonator (vida 6000,
+  explode se chunk descarregar), EnderPearl (teleporta atirador),
+  Excessive (`onCaught`=false), ExplPufferf (pavio 30 → explosão
+  1.5), Explosive (`RADIUS_EXPLOSIVEARROW`, `onCaught` dispara),
+  FireCharge (ignite 5, coloca fogo se `GriefRules`), Fireball
+  (AoE `RADIUS/DMG_FIREBALLARROW`), Firework (flashbang por tipo
+  do foguete, NBT Life/LifeTime/Strength/Radius), Glitch
+  (`INonSolid`, noPhysics), Gross (náusea 180), Phantom
+  (`PHASE_SUPPRESSANT`), Pufferfish (`causePufferfishDamage`,
+  veneno 80 @33%, bounce 0.5), Pulse (`SHMapData.power`), Slime
+  (lentidão 60 @75%, bounce 0.6), SmokeBomb (`SmokeExplosion`),
+  Torch (coloca tocha/lit pumpkin, lua → `ModBlocks.torchUnlit`),
+  Tutridium (`TUTRIDIUM_POISON` + pierce), Vial (efeitos da poção
+  em AoE 4.0 via `PotionContents`), Vibranium (pierce), Vine
+  (estende Grapple: modo snake DW20, cabo quebra aleatório,
+  `makeCable` cores 3558691/2702363).
+- **`ArrowType.shoot/onShoot` implementados**: shooter →
+  `initTrickArrow` com `f×Rule.VELMULT_ARROW` +
+  `Vars.HORIZONTAL_BOW`; dispenser → posição `getDispensePosition`
+  + velocidade `4.0×getVelocityFactor` na facing; `onShoot`:
+  item/id/herói, dano `ARROW_DAMAGE × Rule.DMGMULT_ARROW`
+  (creative → pickup 2; dispenser → dano×2, pickup 1), tag
+  `NoEntity`, crit `f==1`, Power/Punch/Flame do arco, spawn.
+  Defaults fiéis corrigidos no port: `velocityFactor=1.5`,
+  `gravityFactor=0.05` (estavam 1.0).
+- **Reconciliação**: gravidade compensada só na base (removidas
+  compensações próprias de `AbstractEntityGrapplingHook` e
+  `EntityBatarang`); `EntityProjectile` mantém campos próprios
+  (F6ae) sem duplicar NBT/gravidade; `EntityGrappleArrow`
+  `isBurningInternal`/`handlePostDamageEffects` private →
+  protected; crit via `isCritArrow/setCritArrow` delegados;
+  pickup int renomeado `TrickPickupStatus` (colisão com enum do
+  `AbstractArrow`).
+- **Mapeamentos 1.21.1 apurados (16+2 erros resolvidos)**:
+  `Blocks.SNOW` (camada), `Blocks.JACK_O_LANTERN` (abóbora acesa);
+  `SoundType` em `world.level.block`; `ItemStack.save()` retorna
+  `Tag`; `hasCustomHoverName` → componente `CUSTOM_NAME`;
+  `PotionUtils` inexistente → `PotionContents`
+  (`getAllEffects`/`getColor`); `MobEffect.isBadEffect` →
+  `getCategory()==HARMFUL`; `applyInstantenousEffect` 5 args;
+  `EnderTeleportEvent` removido → `EntityTeleportEvent` base
+  (dano fixo 5.0); `DispenserBlock.getDispensePosition` retorna
+  `core.Position` (`x()/y()/z()`); `EVENT_BUS.post` retorna o
+  evento (`isCanceled()`); `setSecondsOnFire` →
+  `igniteForSeconds`.
+- **NOTAs**: thorns/arthropod → F7/ASM; `S2BPacketChangeGameState`
+  → rede F7; `MessageGrappleArrowCut` → F7; explosão visual do
+  firework simplificada (burst DUST por cor do tag); caminho de
+  disparo do arco composto ainda sem caller (lote do item).
+- Adiados: engine JS real; reload hook; assets Fase 6; GUI;
+  fisktag; rede F7; RenderPlayerHand (ASM); braço Martian;
+  entidades stub restantes (`EntityTentacle` maior stub);
+  receitas/comandos (135 stubs <50%, 412 classes ausentes)
