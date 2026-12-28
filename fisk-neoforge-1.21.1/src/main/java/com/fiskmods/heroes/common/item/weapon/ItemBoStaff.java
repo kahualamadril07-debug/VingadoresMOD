@@ -5,16 +5,16 @@ import com.fiskmods.heroes.util.Vectors;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -65,7 +65,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
             if (!leftClickVetoed && entity.isAttackable() && !entity.isAlliedTo(attacker)) {
                double attackDamage = attacker.getAttribute(Attributes.ATTACK_DAMAGE) != null ? attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0.0;
                float livingModifier = getDamageBonus(stack, entity);
-               int knockback = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.KNOCKBACK, stack);
+               int knockback = enchLevel(attacker.level(), Enchantments.KNOCKBACK, stack);
                if (attacker.isSprinting()) {
                   knockback++;
                }
@@ -83,8 +83,8 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
 
                   attackDamage += livingModifier;
                   boolean onFire = false;
-                  int fire = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
-                  if (fire > 0 && !entity.isFireImmune()) {
+                  int fire = enchLevel(attacker.level(), Enchantments.FIRE_ASPECT, stack);
+                  if (fire > 0 && !entity.fireImmune()) {
                      onFire = true;
                      entity.igniteForSeconds(1.0F);
                   }
@@ -119,7 +119,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
 
                      if (attacker instanceof Player player) {
                         if (crit) {
-                           player.awardStat(Stats.CRITICAL_HIT);
+                           player.awardStat(ResourceLocation.withDefaultNamespace("crit"), 1);
                         }
 
                         entity.setLastHurtByMob(attacker);
@@ -127,7 +127,7 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
                            EnchantmentHelper.doPostAttackEffects(serverLevel, entity, source);
                         }
 
-                        player.awardStat(Stats.DAMAGE_DEALT, Math.round(attackDamage * 10.0));
+                        player.awardStat(Stats.DAMAGE_DEALT, (int)Math.round(attackDamage * 10.0));
                         if (fire > 0) {
                            entity.igniteForSeconds(fire * 4.0F);
                         }
@@ -146,14 +146,32 @@ public class ItemBoStaff extends ItemUntextured implements IPunchWeapon {
       return true;
    }
 
+   // NOTA 1.21.1: sem MobType — undead/arthropod por instanceof dos tipos vanilla comuns (os predicates de encantamento de datapack sao o fiel completo)
+   private static boolean isUndead(LivingEntity e) {
+      return e instanceof net.minecraft.world.entity.monster.Zombie
+         || e instanceof net.minecraft.world.entity.monster.AbstractSkeleton
+         || e instanceof net.minecraft.world.entity.monster.Phantom
+         || e instanceof net.minecraft.world.entity.monster.Zoglin
+         || e instanceof net.minecraft.world.entity.monster.Husk
+         || e instanceof net.minecraft.world.entity.boss.wither.WitherBoss;
+   }
+
+   private static boolean isArthropod(LivingEntity e) {
+      return e instanceof net.minecraft.world.entity.monster.Spider || e instanceof net.minecraft.world.entity.monster.Silverfish || e instanceof net.minecraft.world.entity.animal.Bee;
+   }
+
+   private static int enchLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
+      Holder<Enchantment> holder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
+      return EnchantmentHelper.getItemEnchantmentLevel(holder, stack);
+   }
+
    // fiel: getDamageBonus 1.7 moderno — SHARPNESS 1.25/nivel; SMITE/BANE_OF_ARTHROPODS 2.5/nivel por tipo
    private static float getDamageBonus(ItemStack stack, LivingEntity target) {
-      float bonus = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SHARPNESS, stack) * 1.25F;
-      MobType type = MobType.getMobType(target);
-      if (type == MobType.UNDEAD) {
-         bonus += EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SMITE, stack) * 2.5F;
-      } else if (type == MobType.ARTHROPOD) {
-         bonus += EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BANE_OF_ARTHROPODS, stack) * 2.5F;
+      float bonus = enchLevel(target.level(), Enchantments.SHARPNESS, stack) * 1.25F;
+      if (isUndead(target)) {
+         bonus += enchLevel(target.level(), Enchantments.SMITE, stack) * 2.5F;
+      } else if (isArthropod(target)) {
+         bonus += enchLevel(target.level(), Enchantments.BANE_OF_ARTHROPODS, stack) * 2.5F;
       }
 
       return bonus;
