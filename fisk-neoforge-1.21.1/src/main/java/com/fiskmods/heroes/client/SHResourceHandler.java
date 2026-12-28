@@ -33,7 +33,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 // fiel: SHResourceHandler original (1.7.10) integral — handler de recursos do cliente: reload recarrega trail V9/modelo sombrero/beams/hero renderers/texturas e dispara os consumidores de JsonSound escutados (listen(Pair)); cache de ResourceVarTx limpo por tick
-// NOTA (1.21.1): o original era enum + IResourceManagerReloadListener registrado no FML bus e no manager de reload; aqui classe com INSTANCE (forma do stub) implementando ResourceManagerReloadListener — o registro no evento de reload do cliente entra com o lote de reload (mesmo regime do HeroRendererLoader F6f); onClientTick vira ClientTickEvent.Post no EVENT_BUS. Fora por ausencia no port (NOTA inline): WeaponRendererLoader (fisktag), shaders Silhouette/Shield, reload dos atlas Icon/HeroTextureMap, bindTexture da loadQueue, JSHeroesResources.onFinishLoading, ItemMetahumanLog.clearCache, HeroPackListEntry.PACK_ICONS, ProgressManager do FML (padrao HeroRendererLoader), e a remocao do mapa interno do TextureManager em clearTextures (SHReflection sem o framework GenericField; texturas do manager recarregam sozinhas).
+// NOTA (1.21.1): o original era enum + IResourceManagerReloadListener registrado no FML bus e no manager de reload; aqui classe com INSTANCE (forma do stub) implementando ResourceManagerReloadListener, registrada no RegisterClientReloadListenersEvent em FiskHeroes (lote de reload F6bj); onClientTick vira ClientTickEvent.Post no EVENT_BUS. Fora por ausencia no port (NOTA inline): WeaponRendererLoader (fisktag), shaders Silhouette/Shield, reload dos atlas Icon/HeroTextureMap, bindTexture da loadQueue, JSHeroesResources.onFinishLoading, ItemMetahumanLog.clearCache, HeroPackListEntry.PACK_ICONS, ProgressManager do FML (padrao HeroRendererLoader), e a remocao do mapa interno do TextureManager em clearTextures (SHReflection sem o framework GenericField; texturas do manager recarregam sozinhas).
 public class SHResourceHandler implements ResourceManagerReloadListener {
    public static final SHResourceHandler INSTANCE = new SHResourceHandler();
    private static final String MISSING_TRAIL = "{\"fade\":10,\"lightning\":{\"color\":0xFF4D00,\"density\":6,\"differ\":0.435}}";
@@ -94,7 +94,7 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
       INSTANCE.soundEvents.put(HeroPackEngine.getCurrentDomain(), p);
    }
 
-   // fiel: register() original — bus de eventos + listener de reload; NOTA: o add no manager de reload entra com o lote de reload (NeoForge 1.21.1)
+   // fiel: register() original — bus de eventos (tick); o listener de reload e registrado em FiskHeroes via RegisterClientReloadListenersEvent (F6bj)
    public static void register() {
       NeoForge.EVENT_BUS.register(INSTANCE);
    }

@@ -177,6 +177,8 @@ public class FiskHeroes {
          modEventBus.addListener(com.fiskmods.heroes.client.SHRenderHooks::addPlayerLayers);
          // fiel: registerItemRenderers() no ClientProxy.init original — lote F4p (builtin renderers)
          modEventBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> ((com.fiskmods.heroes.common.proxy.ClientProxy) proxy).registerItemRenderers(e));
+         // fiel: SHResourceHandler.register() no ClientProxy original — no 1.21.1 o listener de reload entra via RegisterClientReloadListenersEvent (lote de reload F6bj; dirige tambem o HeroRendererLoader)
+         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) -> e.registerReloadListener(com.fiskmods.heroes.client.SHResourceHandler.INSTANCE));
          // fiel: registerEventHandler(guiOverlay) no ClientProxy original (HUD)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.proxy.ClientProxy.getGuiOverlay());
       }
