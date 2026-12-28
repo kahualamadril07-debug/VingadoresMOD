@@ -86,6 +86,8 @@ public class SHResourceHandler {
    // NOTA (1.21.1): o ItemStack do 1.7 era chave por identidade — aqui
    // IdentityHashMap preserva a semantica (o equals do 1.21 e por conteudo)
    private final java.util.Set<ResourceLocation> resources = new java.util.HashSet<>();
+   // fiel: multimapa de eventos de som escutados por dominio do pack (disparo dos consumidores no reload integral do handler — fase propria)
+   private final com.google.common.collect.Multimap<String, com.fiskmods.heroes.common.Pair<ResourceLocation, java.util.function.Consumer<JsonSound>>> soundEvents = com.google.common.collect.HashMultimap.create();
    private final java.util.Map<net.minecraft.world.entity.Entity, java.util.Map<net.minecraft.world.item.ItemStack, java.util.Map<com.fiskmods.heroes.client.pack.json.hero.ResourceVarTx, ResourceLocation>>> resourceValues = new java.util.HashMap<>();
 
    public static void listen(ResourceLocation location) {
