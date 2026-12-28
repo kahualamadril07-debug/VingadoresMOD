@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.client.pack.json.trail;
 
+import com.fiskmods.heroes.client.pack.json.JsonObjectReader;
 import com.google.gson.GsonBuilder;
 import com.google.gson.stream.JsonReader;
 import java.io.IOException;
@@ -14,6 +15,9 @@ import net.minecraft.server.packs.resources.ResourceManager;
 public class JsonTrail implements com.fiskmods.heroes.client.pack.json.IJsonObject<JsonTrail> {
    public static final String MODEL_DIR = "models/trails/";
    public static final JsonTrail DEFAULT = new JsonTrail();
+   // fiel: factory/reader do original (JsonObjectReader sobre models/trails/)
+   public static final GsonBuilder GSON_FACTORY = new GsonBuilder().registerTypeAdapter(JsonTrail.class, new JsonTrail.Adapter());
+   public static final JsonObjectReader<JsonTrail> READER = new JsonObjectReader<>(JsonTrail.class, "trail renderer", "models/trails/", GSON_FACTORY);
    public String parent;
    public Integer fade;
    public Map<String, Object> constants = new HashMap<>();

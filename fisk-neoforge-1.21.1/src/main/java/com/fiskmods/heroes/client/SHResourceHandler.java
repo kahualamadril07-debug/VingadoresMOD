@@ -105,9 +105,9 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
       this.resourceValues.values().forEach(Map::clear);
    }
 
-   // fiel: func_110549_a original — entrada do ResourceManagerReloadListener
+   // fiel: func_110549_a original — entrada do ResourceManagerReloadListener (metodo abstrato do 1.21.1)
    @Override
-   public void onResourceReload(ResourceManager manager) {
+   public void onResourceManagerReload(ResourceManager manager) {
       this.onResourceManagerReload(manager, false);
    }
 
