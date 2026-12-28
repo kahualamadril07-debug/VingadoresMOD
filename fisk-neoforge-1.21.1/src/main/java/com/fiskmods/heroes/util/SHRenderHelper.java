@@ -10,7 +10,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
-import org.joml.Vector4f;
 
 // fiel: SHRenderHelper original (1.7.10) integral — constantes de cor/FULLBRIGHT, conversoes hex/RGB, fade/blend/shadow/chat-color, alpha via cor corrente, scissor GUI, interpolacao de ticks, faceVec/applyRotation/applyScale (PoseStack), encurtar texto
 // NOTA (1.21.1): o estado GL imediato (glColor/glAlphaFunc/lightmap/blend por passe) vira RenderSystem onde ha equivalente de cor/scissor (setGlColor/setAlpha/getAlpha/startGlScissor); setLighting/storeLighting/resetLighting e os pares setup/finish (Lightning/ItemIntoGUI/Hero) ficam no-op documentados — fullbright/passes hoje sao por vertice/RenderType nos chamadores (lote hero-render). faceVec/applyRotation/applyScale ganham overloads PoseStack (o original girava a matriz GL); applyColorFromItemStack le do registro moderno de ItemColors. O campo estatico mc do original nao existe aqui (classe carregada tambem no servidor — Minecraft so e tocado dentro dos metodos de cliente).
@@ -73,7 +72,7 @@ public class SHRenderHelper {
    }
 
    // fiel: getChatColor original — decomposicao ordinal da cor de chat (primeiras 16 cores identicas no 1.21.1)
-   public static int getChatColor(EnumChatFormatting color, boolean shadow) {
+   public static int getChatColor(ChatFormatting color, boolean shadow) {
       int i = color.ordinal() + (shadow ? 16 : 0);
       int j = (i >> 3 & 1) * 85;
       int r = (i >> 2 & 1) * 170 + j;
@@ -93,12 +92,12 @@ public class SHRenderHelper {
    }
 
    // fiel: setChatColor original (glColor4f da decomposicao) — 1.21.1: RenderSystem.setShaderColor
-   public static void setChatColor(EnumChatFormatting color, boolean shadow, float alpha) {
+   public static void setChatColor(ChatFormatting color, boolean shadow, float alpha) {
       int c = getChatColor(color, shadow);
       RenderSystem.setShaderColor((c >> 16 & 0xFF) / 255.0F, (c >> 8 & 0xFF) / 255.0F, (c & 0xFF) / 255.0F, alpha);
    }
 
-   public static void setChatColor(EnumChatFormatting color, boolean shadow) {
+   public static void setChatColor(ChatFormatting color, boolean shadow) {
       setChatColor(color, shadow, 1.0F);
    }
 
@@ -143,12 +142,12 @@ public class SHRenderHelper {
 
    // fiel: setAlpha/getAlpha originais (leem a cor corrente GL e trocam so o alpha) — 1.21.1: RenderSystem.getShaderColor/setShaderColor
    public static void setAlpha(float alpha) {
-      Vector4f color = RenderSystem.getShaderColor();
-      RenderSystem.setShaderColor(color.x, color.y, color.z, alpha);
+      float[] color = RenderSystem.getShaderColor();
+      RenderSystem.setShaderColor(color[0], color[1], color[2], alpha);
    }
 
    public static float getAlpha() {
-      return RenderSystem.getShaderColor().w;
+      return RenderSystem.getShaderColor()[3];
    }
 
    // fiel: interpola duas cores (lógica original integral)
