@@ -56,15 +56,16 @@ public class SHReflection {
    // fiel: client() original — registros de campos de GUI/render traduzidos p/ o 1.21.1 (ver NOTA da classe p/ os que ficam null)
    @OnlyIn(Dist.CLIENT)
    public static void client() {
-      buttonListField = new SHReflection.GenericField<>(Screen.class, List.class, "children");
-      xSizeField = new SHReflection.GenericField<>(AbstractContainerScreen.class, int.class, "imageWidth");
-      guiLeftField = new SHReflection.GenericField<>(AbstractContainerScreen.class, int.class, "leftPos");
-      guiTopField = new SHReflection.GenericField<>(AbstractContainerScreen.class, int.class, "topPos");
-      mapTextureObjectsField = new SHReflection.GenericField<>(TextureManager.class, Map.class, "byPath");
-      mapRegisteredSpritesField = new SHReflection.GenericField<>(TextureAtlas.class, Map.class, "sprites");
+      // NOTA: type args explicitos + cast raw (o diamond do 1.7 nao infere no javac moderno p/ GenericField<Object, ...>)
+      buttonListField = new SHReflection.GenericField<Object, List>((Class)Screen.class, List.class, "children");
+      xSizeField = new SHReflection.GenericField<Object, Integer>((Class)AbstractContainerScreen.class, int.class, "imageWidth");
+      guiLeftField = new SHReflection.GenericField<Object, Integer>((Class)AbstractContainerScreen.class, int.class, "leftPos");
+      guiTopField = new SHReflection.GenericField<Object, Integer>((Class)AbstractContainerScreen.class, int.class, "topPos");
+      mapTextureObjectsField = new SHReflection.GenericField<Object, Map>((Class)TextureManager.class, Map.class, "byPath");
+      mapRegisteredSpritesField = new SHReflection.GenericField<Object, Map>((Class)TextureAtlas.class, Map.class, "sprites");
 
       try {
-         damagedBlocksField = new SHReflection.GenericField<>(LevelRenderer.class, Map.class, "damagedBlocks");
+         damagedBlocksField = new SHReflection.GenericField<Object, Map>((Class)LevelRenderer.class, Map.class, "damagedBlocks");
       } catch (IllegalArgumentException e) {
          // NOTA: nome/campo do overlay de quebra difere no 1.21.1 — handle fica null (sem chamadores no port)
          damagedBlocksField = null;
