@@ -2116,3 +2116,9 @@ integracao MC, asm adaptado).
 - **Mapeamentos 1.21.1**: `playerWillDestroy` retorna BlockState (quebra parcial); raytrace do jogador com reach manual 5.0/4.5 e slab-test local equivalente ao `subHit`; `RenderShape.INVISIBLE` (renderer custom ausente); `getDrops` static no 1.21.1 → drops de quebra manual adiados ao loot datapack F7 (quedas preservadas).
 - **NOTAs**: render custom (`RenderBlockRadiantOlivineSmear`) pendente nos assets F6.
 - Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~91 stubs <50% — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~580 classes ausentes).
+
+### Fase 6bc — BlockTomatoPlant integral (CI `52214899393` SUCCESS, sufixos `8d886174`+fix)
+- `BlockTomatoPlant` integral fiel (206l originais) sobre `BlockCropsSH`: plantação de 2 blocos (`AGE` herdado + `TOP`; base sobe ao estágio 3+ com bloco de cima), crescimento lento por fertilidade/luz no `randomTick` customizado (delay 50), bone meal 1–3 estágios roteado (`performBonemeal`), colheita ao clicar na base madura (1–3 tomates, 5% podre; base/topo voltam ao estágio 3), quebra destrói o par, suporte/decadência fiéis, formas por estágio pré-calculadas.
+- **Mapeamentos 1.21.1**: `getBaseCropItem` do CropBlock removido → método interno fiel; drops de quebra por loot table (datapack F7) — colheita manual spawna os itens do `getDrops` original.
+- **NOTAs**: ícones bottom/top por estágio pendentes nos assets F6.
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~90 stubs <50% — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~580 classes ausentes).
