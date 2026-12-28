@@ -72,9 +72,9 @@ public class SHReflection {
       }
    }
 
-   // fiel: common() original — registro do onHit de projetil arremessavel e do inGround (demais handles sem equivalente, ver NOTA da classe)
+   // fiel: common() original — registro do onHit de projetil (declarado em Projectile no 1.21.1, herdado pelo ThrowableProjectile) e do inGround (demais handles sem equivalente, ver NOTA da classe)
    public static void common() {
-      throwableImpactMethod = SHReflection.MethodBuilder.in(ThrowableProjectile.class, void.class).with(HitResult.class).find("onHit");
+      throwableImpactMethod = SHReflection.MethodBuilder.in(net.minecraft.world.entity.projectile.Projectile.class, void.class).with(HitResult.class).find("onHit");
       inGroundField = new SHReflection.GenericField<>(AbstractArrow.class, boolean.class, "inGround");
    }
 
