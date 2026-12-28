@@ -41,6 +41,9 @@ public class TileEntitySuitFabricator extends TileEntityContainer implements IMu
    public float prevWarmup;
    public int redstonePower;
    public boolean hasPlayedSound;
+   // fiel: o fakePlayer global do ClientRenderHandler original — aqui por tile, criado preguiçosamente pelo
+   // renderer (ver RenderSuitFabricator); tipo Player comum como em TileEntityDisplayStandBase (seguro de dist)
+   public net.minecraft.world.entity.player.Player fakePlayer;
 
    public TileEntitySuitFabricator(BlockPos pos, BlockState state) {
       super(com.fiskmods.heroes.common.registry.RegistryBuilder.getTileType("TileEntitySuitFabricator"), pos, state);
