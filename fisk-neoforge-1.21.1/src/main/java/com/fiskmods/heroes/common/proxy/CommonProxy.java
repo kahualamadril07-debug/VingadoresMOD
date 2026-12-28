@@ -166,8 +166,8 @@ public abstract class CommonProxy {
       };
    }
 
-   // fiel: cria dispatcher de som do herói — cliente na fase 4
+   // fiel: createSoundDispatcher original — new SoundDispatcher().load(map); NOTA: a subclasse cliente SoundDispatcherClient adiada (JsonSound/MovingSoundEvent pendentes)
    public com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher createSoundDispatcher(java.util.Map<String, java.util.Set<String>> triggers) {
-      return new com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher();
+      return new com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher().load(triggers);
    }
 }

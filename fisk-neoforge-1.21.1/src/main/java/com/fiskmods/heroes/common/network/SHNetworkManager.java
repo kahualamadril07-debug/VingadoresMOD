@@ -23,5 +23,10 @@ public class SHNetworkManager {
       public void sendToDimension(Object message, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
          // NOTA (Fase 7): envio real as dimensoes pendente
       }
+
+      // fiel: sendToAllAround com TargetPoint do FML (dimensao + posicao + raio) — transporte real na fase 7
+      public void sendToAllAround(Object message, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, double x, double y, double z, double range) {
+         // NOTA (Fase 7): envio real ao redor pendente
+      }
    }
 }
