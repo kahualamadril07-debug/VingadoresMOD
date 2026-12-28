@@ -178,14 +178,14 @@ public class RenderSuitFabricator implements BlockEntityRenderer<TileEntitySuitF
       RenderSystem.blendFunc(770, 32772);
       RenderSystem.depthMask(false);
       BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-      buffer.addVertex(minX, prog, maxZ).setColor(r, g, b, a3);
-      buffer.addVertex(0.0, prog, maxZ).setColor(r, g, b, a2);
-      buffer.addVertex(0.0, prog, minZ).setColor(r, g, b, a2);
-      buffer.addVertex(minX, prog, minZ).setColor(r, g, b, a3);
-      buffer.addVertex(0.0, prog, maxZ).setColor(r, g, b, a2);
-      buffer.addVertex(maxX, prog, maxZ).setColor(r, g, b, a3);
-      buffer.addVertex(maxX, prog, minZ).setColor(r, g, b, a3);
-      buffer.addVertex(0.0, prog, minZ).setColor(r, g, b, a2);
+      buffer.addVertex((float)minX, (float)prog, (float)maxZ).setColor(r, g, b, a3);
+      buffer.addVertex(0.0F, (float)prog, (float)maxZ).setColor(r, g, b, a2);
+      buffer.addVertex(0.0F, (float)prog, (float)minZ).setColor(r, g, b, a2);
+      buffer.addVertex((float)minX, (float)prog, (float)minZ).setColor(r, g, b, a3);
+      buffer.addVertex(0.0F, (float)prog, (float)maxZ).setColor(r, g, b, a2);
+      buffer.addVertex((float)maxX, (float)prog, (float)maxZ).setColor(r, g, b, a3);
+      buffer.addVertex((float)maxX, (float)prog, (float)minZ).setColor(r, g, b, a3);
+      buffer.addVertex(0.0F, (float)prog, (float)minZ).setColor(r, g, b, a2);
       BufferUploader.drawWithShader(buffer.build());
       if (t1 > 0.0F) {
          t1 = Math.min(t1 * 2.0F, 1.0F);
@@ -197,12 +197,12 @@ public class RenderSuitFabricator implements BlockEntityRenderer<TileEntitySuitF
          prog = FiskMath.lerp(maxY, prog, t1);
          maxY += 0.03125;
          BufferBuilder fan = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
-         fan.addVertex(srcX, maxY, srcZ).setColor(r, g, b, a0);
-         fan.addVertex(FiskMath.lerp(srcX, minX, t1), prog, dstY).setColor(r, g, b, a1);
-         fan.addVertex(FiskMath.lerp(srcX, maxX, t1), prog, dstY).setColor(r, g, b, a1);
-         fan.addVertex(srcX, maxY, srcZ).setColor(r, g, b, a0);
-         fan.addVertex(dstX, prog, FiskMath.lerp(srcX, minZ, t1)).setColor(r, g, b, a1);
-         fan.addVertex(dstX, prog, FiskMath.lerp(srcX, maxZ, t1)).setColor(r, g, b, a1);
+         fan.addVertex((float)srcX, (float)maxY, (float)srcZ).setColor(r, g, b, a0);
+         fan.addVertex((float)FiskMath.lerp(srcX, minX, t1), (float)prog, (float)dstY).setColor(r, g, b, a1);
+         fan.addVertex((float)FiskMath.lerp(srcX, maxX, t1), (float)prog, (float)dstY).setColor(r, g, b, a1);
+         fan.addVertex((float)srcX, (float)maxY, (float)srcZ).setColor(r, g, b, a0);
+         fan.addVertex((float)dstX, (float)prog, (float)FiskMath.lerp(srcX, minZ, t1)).setColor(r, g, b, a1);
+         fan.addVertex((float)dstX, (float)prog, (float)FiskMath.lerp(srcX, maxZ, t1)).setColor(r, g, b, a1);
          BufferUploader.drawWithShader(fan.build());
       }
 
