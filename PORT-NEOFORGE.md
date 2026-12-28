@@ -2122,3 +2122,9 @@ integracao MC, asm adaptado).
 - **Mapeamentos 1.21.1**: `getBaseCropItem` do CropBlock removido → método interno fiel; drops de quebra por loot table (datapack F7) — colheita manual spawna os itens do `getDrops` original.
 - **NOTAs**: ícones bottom/top por estágio pendentes nos assets F6.
 - Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~90 stubs <50% — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~580 classes ausentes).
+
+### Fase 6bd — ItemBoStaff integral (CI `52218404582` SUCCESS, sufixos `71af54ea`+fix)
+- `ItemBoStaff` integral fiel (163l originais): cajado de varredura — `hurtEnemy` replica a lógica de ataque 1.7 (dano do atributo, bônus de encantamentos, knockback com push quadrático fiel, crítico ×1.5, fogo, stats `crit`/`damage_dealt`, exaustão 0.3, thorns/arthropod via `doPostAttackEffects`) para todos os `LivingEntity` vivos/atacáveis/não-aliados na AABB larga; dano +5, durabilidade 800, reparo com graveto, enchantability 10, dano 2 ao minerar.
+- **Mapeamentos 1.21.1**: `Enchantments.*` são ResourceKeys → `lookupOrThrow(ENCHANTMENT)`; `fireImmune()`; Stats por ResourceLocation (`minecraft:crit`); sem `MobType` — undead/arthropod por instanceof dos tipos vanilla (NOTA).
+- **NOTAs**: `onEnchantmentCritical` e o advancement overkill (≥18) sem equivalente direto, omitidos; `isFull3D`/`onBlockStartBreak` sem hook moderno.
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~89 stubs <50% — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~580 classes ausentes).
