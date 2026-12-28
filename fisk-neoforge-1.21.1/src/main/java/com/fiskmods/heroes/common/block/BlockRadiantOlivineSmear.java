@@ -258,7 +258,8 @@ public class BlockRadiantOlivineSmear extends Block {
             continue;
          }
 
-         double t = rayBoxT(src, dst, boxes.stream().filter(b -> wallBitOf(b) == i).findFirst().orElse(null));
+         final int bit = i;
+         double t = rayBoxT(src, dst, boxes.stream().filter(b -> wallBitOf(b) == bit).findFirst().orElse(null));
          if (t >= 0.0 && t < bestT) {
             bestT = t;
             best = i;
