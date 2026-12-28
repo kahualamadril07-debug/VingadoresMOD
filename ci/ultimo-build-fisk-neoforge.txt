@@ -19,114 +19,105 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.28s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.42s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.30s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.83s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.44s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.19s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.72s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.66s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.52s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.83s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.50s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.69s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.48s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.66s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.40s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.81s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.36s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.16s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 3.89s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.38s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.51s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.79s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.09s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.20s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.42s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.17s
-Total runtime: 26.98s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.64s
+Total runtime: 18.78s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:17: error: cannot find symbol
-import net.minecraft.world.entity.MobType;
-                                 ^
-  symbol:   class MobType
-  location: package net.minecraft.world.entity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:68: error: incompatible types: ResourceKey<Enchantment> cannot be converted to Holder<Enchantment>
-               int knockback = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.KNOCKBACK, stack);
-                                                                                     ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:86: error: incompatible types: ResourceKey<Enchantment> cannot be converted to Holder<Enchantment>
-                  int fire = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
-                                                                                   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:87: error: cannot find symbol
-                  if (fire > 0 && !entity.isFireImmune()) {
-                                         ^
-  symbol:   method isFireImmune()
-  location: variable entity of type LivingEntity
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:122: error: cannot find symbol
-                           player.awardStat(Stats.CRITICAL_HIT);
-                                                 ^
-  symbol:   variable CRITICAL_HIT
-  location: class Stats
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:130: error: no suitable method found for awardStat(ResourceLocation,long)
-                        player.awardStat(Stats.DAMAGE_DEALT, Math.round(attackDamage * 10.0));
-                              ^
-    method Player.awardStat(ResourceLocation,int) is not applicable
-      (argument mismatch; possible lossy conversion from long to int)
-    method Player.awardStat(Stat<?>,int) is not applicable
-      (argument mismatch; ResourceLocation cannot be converted to Stat<?>)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:151: error: incompatible types: ResourceKey<Enchantment> cannot be converted to Holder<Enchantment>
-      float bonus = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SHARPNESS, stack) * 1.25F;
-                                                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:152: error: cannot find symbol
-      MobType type = MobType.getMobType(target);
-      ^
-  symbol:   class MobType
-  location: class ItemBoStaff
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:152: error: cannot find symbol
-      MobType type = MobType.getMobType(target);
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:36: error: speedOld has private access in WalkAnimationState
+         this.creetle.walkAnimation.speedOld = this.creetle.walkAnimation.speed;
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:36: error: speed has private access in WalkAnimationState
+         this.creetle.walkAnimation.speedOld = this.creetle.walkAnimation.speed;
+                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:38: error: speed has private access in WalkAnimationState
+         this.creetle.walkAnimation.speed = (float)(this.creetle.walkAnimation.speed + (d0 - this.creetle.walkAnimation.speed) * 0.4F);
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:38: error: speed has private access in WalkAnimationState
+         this.creetle.walkAnimation.speed = (float)(this.creetle.walkAnimation.speed + (d0 - this.creetle.walkAnimation.speed) * 0.4F);
+                                                                              ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:38: error: speed has private access in WalkAnimationState
+         this.creetle.walkAnimation.speed = (float)(this.creetle.walkAnimation.speed + (d0 - this.creetle.walkAnimation.speed) * 0.4F);
+                                                                                                                       ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:39: error: position has private access in WalkAnimationState
+         this.creetle.walkAnimation.position = this.creetle.walkAnimation.position + this.creetle.walkAnimation.speed;
+                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:39: error: position has private access in WalkAnimationState
+         this.creetle.walkAnimation.position = this.creetle.walkAnimation.position + this.creetle.walkAnimation.speed;
+                                                                         ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:39: error: speed has private access in WalkAnimationState
+         this.creetle.walkAnimation.position = this.creetle.walkAnimation.position + this.creetle.walkAnimation.speed;
+                                                                                                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:44: error: cannot find symbol
+            this.level.playSound(null, this.worldPosition, this.creetle.getStepSound(), net.minecraft.sounds.SoundSource.HOSTILE, 0.15F, 1.0F);
+                                                                       ^
+  symbol:   method getStepSound()
+  location: variable creetle of type EntityCreetle
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:68: error: method distanceTo in class Entity cannot be applied to given types;
+            double dist = player.distanceTo(this.worldPosition.getX() + 0.5F, this.worldPosition.getY() + 0.5F, this.worldPosition.getZ() + 0.5F) - 0.5;
+                                ^
+  required: Entity
+  found:    float,float,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:84: error: getAmbientSound() has protected access in EntityCreetle
+            if (this.creetle.getAmbientSound() != null) {
+                            ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:85: error: getAmbientSound() has protected access in EntityCreetle
+               this.creetle.playSound(this.creetle.getAmbientSound(), 1.0F, 1.0F);
+                                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/tileentity/TileEntityCreetleJar.java:91: error: onGround has private access in Entity
+         this.creetle.onGround = true;
                      ^
-  symbol:   variable MobType
-  location: class ItemBoStaff
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:153: error: cannot find symbol
-      if (type == MobType.UNDEAD) {
-                  ^
-  symbol:   variable MobType
-  location: class ItemBoStaff
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:154: error: incompatible types: ResourceKey<Enchantment> cannot be converted to Holder<Enchantment>
-         bonus += EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SMITE, stack) * 2.5F;
-                                                                        ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:155: error: cannot find symbol
-      } else if (type == MobType.ARTHROPOD) {
-                         ^
-  symbol:   variable MobType
-  location: class ItemBoStaff
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/weapon/ItemBoStaff.java:156: error: incompatible types: ResourceKey<Enchantment> cannot be converted to Holder<Enchantment>
-         bonus += EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BANE_OF_ARTHROPODS, stack) * 2.5F;
-                                                                        ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockCreetleJar.java:135: error: cannot find symbol
+      Component custom = stack.getCustomName();
+                              ^
+  symbol:   method getCustomName()
+  location: variable stack of type ItemStack
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-13 errors
+14 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798429048620.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798430750850.json
 
 FAILURE: Build failed with an exception.
 
@@ -138,5 +129,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 6s
+BUILD FAILED in 46s
 2 actionable tasks: 2 executed
