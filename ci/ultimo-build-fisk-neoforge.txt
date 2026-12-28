@@ -19,91 +19,59 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/467f556e32880aa59b8eb2d209e83d96202cf94a/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.40s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.34s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.44s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.50s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.75s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.76s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.26s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.53s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.98s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.78s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.65s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.82s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.79s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.60s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.09s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.23s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.30s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.49s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.62s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.47s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.38s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.33s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.76s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.62s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.15s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.35s
-Total runtime: 18.73s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.32s
+Total runtime: 26.15s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:179: error: cannot find symbol
-                  level.setBlock(pos, ModBlocks.radiantOlivineDust.defaultBlockState().setValues(stateOfMeta(metadata)), 3);
-                                                                                      ^
-  symbol:   method setValues(BlockState)
-  location: class BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:218: error: playerWillDestroy(Level,BlockPos,BlockState,Player) in BlockRadiantOlivineSmear cannot override playerWillDestroy(Level,BlockPos,BlockState,Player) in Block
-   public boolean playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-                  ^
-  return type boolean is not compatible with BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:217: error: method does not override or implement a method from a supertype
-   @Override
-   ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:219: error: cannot find symbol
-      double reach = player.getBlockReach();
-                           ^
-  symbol:   method getBlockReach()
-  location: variable player of type Player
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:228: error: cannot find symbol
-               level.setBlock(pos, ModBlocks.radiantOlivineDust.defaultBlockState().setValues(this.stateOfMeta(metadata)), 3);
-                                                                                   ^
-  symbol:   method setValues(BlockState)
-  location: class BlockState
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:232: error: incompatible types: BlockState cannot be converted to boolean
-            return super.playerWillDestroy(level, pos, state, player);
-                                          ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:244: error: incompatible types: BlockState cannot be converted to boolean
-      return super.playerWillDestroy(level, pos, state, player);
-                                    ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:331: error: getDrops(BlockState,ServerLevel,BlockPos,BlockEntity,Entity,ItemStack) in BlockRadiantOlivineSmear cannot override getDrops(BlockState,ServerLevel,BlockPos,BlockEntity,Entity,ItemStack) in Block
-   public List<ItemStack> getDrops(BlockState state, ServerLevel level, BlockPos pos, BlockEntity blockEntity, net.minecraft.world.entity.Entity entity, ItemStack tool) {
-                          ^
-  overridden method is static
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:330: error: method does not override or implement a method from a supertype
-   @Override
-   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockRadiantOlivineSmear.java:261: error: local variables referenced from a lambda expression must be final or effectively final
+         double t = rayBoxT(src, dst, boxes.stream().filter(b -> wallBitOf(b) == i).findFirst().orElse(null));
+                                                                                 ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-9 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798416124052.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798416280475.json
 
 FAILURE: Build failed with an exception.
 
@@ -115,5 +83,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 51s
+BUILD FAILED in 59s
 2 actionable tasks: 2 executed
