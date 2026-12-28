@@ -2149,3 +2149,12 @@ integracao MC, asm adaptado).
 - **Mapeamentos 1.21.1**: `TargetPoint` (FML) → `(dimension, x, y, z, range)` no wrapper; `EntityPlayerMP` → `ServerPlayer`; `Side` → boolean `isServer` em `isApplicable`; `MathHelper.clamp` → `Mth.clamp`.
 - **NOTAs**: `SoundDispatcherClient` adiada (toca de fato os sons; depende de `JsonSound`/`MovingSoundEvent`/`SHResourceHandler.listen(Pair)`); `DispatchContextType.CONTROL_POINT` com factory null (fisktag adiado F7); `receive()` dos pacotes no-op até o transporte F7.
 - Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~88 stubs <50% por nome de arquivo — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~550 classes ausentes).
+
+### Fase 6bh — Cliente de som integral (CI `52232488878` SUCCESS, sufixos `9967af20`+fix)
+- `SoundDispatcherClient` integral (118l originais): resolve os `JsonSound` do trigger com cache + `SHResourceHandler.listen(Pair)`, respeita condição/`SoundRange`/overrides por `soundProfile` e toca via `MovingSoundEvent` (com `playDelayed` quando `delay > 0`, em entidade ou posição). `ClientProxy.createSoundDispatcher` enfim sobrescrito p/ ele.
+- `MovingSoundEvent` integral (173l) sobre `AbstractTickableSoundInstance` (padrão `MovingSoundColdGun`): fade in/out, volume/pitch por `FloatData`, escala por `Vars.SCALE`, beam de heat vision posicionado em `Vectors.nearestPointOnLine` (helper adicionado ao `Vectors` do port), `donePlaying` via `stop()` com guarda.
+- `JsonSound` integral (197l): campos/adapter/herança fiéis; `SoundCondition` integral (93l, `BoolData`); `SoundOverrideFunction` só no shape (engine JS F7).
+- `SHResourceHandler.listen(Pair)` adicionado ao stub (multimapa por domínio do pack, fiel).
+- **Mapeamentos 1.21.1**: `MovingSound` → `AbstractTickableSoundInstance`; `SoundHandler` → `SoundManager`; `IResourceManager` → `ResourceManager`; `getLookVec`/`getPosition` via APIs modernas/`Vectors`.
+- **NOTAs**: gancho `ISoundManagerSH.setDistOrRoll` omitido (paulscode removido no 1.21.1); leitura do override JS adiada (F7); sons de pack via `createVariableRangeEvent` (registro de `SoundEvent`s de pack na F7); disparo dos consumidores `listen(Pair)` na integral do `SHResourceHandler` (fase própria).
+- Adiados: engine JS real; assets Fase 6; GUI (~70 classes); fisktag; rede F7; RenderPlayerHand (ASM); estruturas; stubs restantes (~88 stubs <50% por nome de arquivo — `JSEntity`/`ClientEventHandlerFT` bloqueados pelo pipeline JS (F7); ~545 classes ausentes).
