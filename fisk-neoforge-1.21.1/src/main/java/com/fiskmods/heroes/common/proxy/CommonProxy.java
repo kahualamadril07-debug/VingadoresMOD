@@ -18,7 +18,8 @@ public abstract class CommonProxy {
       com.fiskmods.gameboii.Cartridge.register(com.fiskmods.gameboii.games.batfish.BatfishCartridge.INSTANCE); // fiel: registro do cartucho (lote gameboii F5f)
       com.fiskmods.heroes.common.config.Rule.init();
       com.fiskmods.heroes.common.data.var.DataVar.init();
-      // fiel: SHReflection.common() — reflection interna 1.7.10, sem equivalente (hooks nos métodos)
+      // fiel: SHReflection.common() — registros de reflexao common do original (ThrowableProjectile.onHit/inGround no 1.21.1)
+      com.fiskmods.heroes.util.SHReflection.common();
       // fiel: SHNetworkManager.registerPackets() — rede na fase 7
       // fiel: SHPotions.register() — já chamado em FiskHeroes.preInit (DeferredRegister 1.21.1)
       // fiel: ArrowTypeManager.register() — tipos de flecha integrais no lote arrowtype (entidades Entity*Arrow)
