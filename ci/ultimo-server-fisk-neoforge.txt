@@ -59,33 +59,71 @@ Downloaded 3890 files with a total size of 790 MiB
 
 > Task :runServer
 WARN StatusConsoleListener Advanced terminal features are not available in this environment
-[21:24:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 21.1.1, --fml.fmlVersion, 4.0.24, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
-[21:24:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
-[21:24:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
-[21:24:26] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/run/config/fml.toml is not correct. Correcting
-[21:24:26] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
-[21:24:26] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
-[21:24:26] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
-[21:24:26] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
-[21:24:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.6 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.14.0+mixin.0.8.6/c265173c84346e9e5d42a2384b2b02bd39a4a899/sponge-mixin-0.14.0+mixin.0.8.6.jar%2387!/ Service=ModLauncher Env=SERVER
-[21:24:27] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
-[21:24:27] [main/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
-[21:24:28] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, .]
-[21:24:29] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.5).
-[21:24:35] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[21:24:35] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[21:24:35] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[21:24:35] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[21:24:35] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[21:24:35] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.1, for MC 1.21.1
-[21:24:36] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Registry initialization, 1 errors found
-[21:24:36] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 420d1b83-9662-4e6c-9d0c-3e4af1ac53fe
-[21:24:36] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-12-27_21.24.36-fml.txt
-[21:24:36] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 768af0a2-6ac2-40a8-a916-9be02ec22d3e
+[07:16:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 21.1.1, --fml.fmlVersion, 4.0.24, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
+[07:16:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[07:16:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[07:16:10] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/run/config/fml.toml is not correct. Correcting
+[07:16:10] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
+[07:16:10] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[07:16:10] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[07:16:10] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[07:16:10] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.6 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.14.0+mixin.0.8.6/c265173c84346e9e5d42a2384b2b02bd39a4a899/sponge-mixin-0.14.0+mixin.0.8.6.jar%2387!/ Service=ModLauncher Env=SERVER
+[07:16:10] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[07:16:10] [main/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
+[07:16:12] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, .]
+[07:16:13] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.5).
+[07:16:19] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:16:19] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:16:19] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:16:19] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:16:19] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:16:19] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.1, for MC 1.21.1
+[07:16:20] [modloading-sync-worker/ERROR] [ne.ne.fm.DeferredWorkQueue/]: Mod 'fiskheroes' encountered an error in a deferred task:
+java.lang.RuntimeException: Unable to locate method of type void in net.minecraft.world.entity.projectile.ThrowableProjectile: [onHit]
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection$MethodBuilder.find(SHReflection.java:268) ~[%23121!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection.common(SHReflection.java:77) ~[%23121!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.proxy.CommonProxy.preInit(CommonProxy.java:22) ~[%23121!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.lambda$preInit$28(FiskHeroes.java:221) ~[%23121!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$makeRunnable$2(DeferredWorkQueue.java:67) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.makeRunnable(DeferredWorkQueue.java:62) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$runTasks$0(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at java.base/java.util.concurrent.ConcurrentLinkedDeque.forEach(ConcurrentLinkedDeque.java:1650) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.runTasks(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[07:16:20] [modloading-sync-worker/FATAL] [ne.ne.fm.DeferredWorkQueue/LOADING]: Synchronous work queue completed exceptionally in 161.5 ms, see suppressed exceptions for details:
+java.lang.RuntimeException: null
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.runTasks(DeferredWorkQueue.java:45) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+	Suppressed: java.lang.RuntimeException: Unable to locate method of type void in net.minecraft.world.entity.projectile.ThrowableProjectile: [onHit]
+		at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection$MethodBuilder.find(SHReflection.java:268) ~[%23121!/:?] {re:classloading}
+		at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection.common(SHReflection.java:77) ~[%23121!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.proxy.CommonProxy.preInit(CommonProxy.java:22) ~[%23121!/:?] {re:classloading}
+		at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.lambda$preInit$28(FiskHeroes.java:221) ~[%23121!/:?] {re:classloading}
+		at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$makeRunnable$2(DeferredWorkQueue.java:67) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.makeRunnable(DeferredWorkQueue.java:62) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$runTasks$0(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at java.base/java.util.concurrent.ConcurrentLinkedDeque.forEach(ConcurrentLinkedDeque.java:1650) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.runTasks(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+		at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[07:16:20] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Common setup: Deferred Queue, 1 errors found
+[07:16:20] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 08458e75-17a1-47d6-a9fe-695eff8c24ba
+[07:16:20] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-12-28_07.16.20-fml.txt
+[07:16:20] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 58d61b46-04c5-43bf-bde8-8c6210e923c3
 ---- Minecraft Crash Report ----
-// Surprise! Haha. Well, this is awkward.
+// Quite honestly, I wouldn't worry myself about that.
 
-Time: 2026-12-27 21:24:36
+Time: 2026-12-28 07:16:20
 Description: Mod loading error has occurred
 
 java.lang.Exception: Mod Loading has failed
@@ -118,39 +156,26 @@ A detailed walkthrough of the error, its code path and all known details is as f
 -- Head --
 Thread: main
 Stacktrace:
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.phys.shapes.Shapes.box(Shapes.java:48) ~[neoforge-21.1.1.jar%23119!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection$MethodBuilder.find(SHReflection.java:268) ~[%23121!/:?] {re:classloading}
 -- NO MOD INFO AVAILABLE --
 Details:
 	Mod File: NO FILE INFO
 	Failure message: fml.modloadingissue.uncaughterror
-	Failure message arg 1: Registry initialization
+	Failure message arg 1: Common setup: Deferred Queue
 	Mod Version: NO MOD INFO AVAILABLE
 	Mod Issue URL: NOT PROVIDED
-	Exception message: java.lang.IllegalArgumentException: The min values need to be smaller or equals to the max values
+	Exception message: java.lang.RuntimeException: Unable to locate method of type void in net.minecraft.world.entity.projectile.ThrowableProjectile: [onHit]
 Stacktrace:
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.phys.shapes.Shapes.box(Shapes.java:48) ~[neoforge-21.1.1.jar%23119!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.block.BlockBulletPress.addBox(BlockBulletPress.java:261) ~[%23121!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.block.BlockBulletPress.getCollisionShape(BlockBulletPress.java:170) ~[%23121!/:?] {re:classloading}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase$Cache.<init>(BlockBehaviour.java:918) ~[neoforge-21.1.1.jar%23119!/:?] {re:classloading}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.initCache(BlockBehaviour.java:488) ~[neoforge-21.1.1.jar%23119!/:?] {re:classloading}
-	at MC-BOOTSTRAP/com.google.common@32.1.2-jre/com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-32.1.2-jre.jar%2366!/:?] {}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.registries.NeoForgeRegistryCallbacks$BlockCallbacks.onBake(NeoForgeRegistryCallbacks.java:55) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.lambda$freeze$7(MappedRegistry.java:370) ~[neoforge-21.1.1.jar%23119!/:?] {re:mixin,re:classloading,pl:mixin:A}
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?] {}
-	at TRANSFORMER/minecraft@1.21.1/net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:370) ~[neoforge-21.1.1.jar%23119!/:?] {re:mixin,re:classloading,pl:mixin:A}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.registries.GameData.lambda$freezeData$3(GameData.java:70) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[?:?] {}
-	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[?:?] {}
-	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
-	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[?:?] {}
-	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[?:?] {}
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[?:?] {}
-	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?] {}
-	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[?:?] {}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.registries.GameData.freezeData(GameData.java:70) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:55) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection$MethodBuilder.find(SHReflection.java:268) ~[%23121!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.util.SHReflection.common(SHReflection.java:77) ~[%23121!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.proxy.CommonProxy.preInit(CommonProxy.java:22) ~[%23121!/:?] {re:classloading}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.FiskHeroes.lambda$preInit$28(FiskHeroes.java:221) ~[%23121!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$makeRunnable$2(DeferredWorkQueue.java:67) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.makeRunnable(DeferredWorkQueue.java:62) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.lambda$runTasks$0(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at java.base/java.util.concurrent.ConcurrentLinkedDeque.forEach(ConcurrentLinkedDeque.java:1650) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.DeferredWorkQueue.runTasks(DeferredWorkQueue.java:47) ~[loader-4.0.24.jar%2395!/:4.0] {}
 	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
@@ -164,7 +189,7 @@ Details:
 	Operating System: Linux (amd64) version 7.0.0-1024-azure
 	Java Version: 21.0.13.1, Eclipse Adoptium
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
-	Memory: 254842696 bytes (243 MiB) / 455081984 bytes (434 MiB) up to 4190109696 bytes (3996 MiB)
+	Memory: 80718160 bytes (76 MiB) / 469762048 bytes (448 MiB) up to 4190109696 bytes (3996 MiB)
 	CPUs: 4
 	Processor Vendor: AuthenticAMD
 	Processor Name: AMD EPYC 7763 64-Core Processor
@@ -180,14 +205,14 @@ Details:
 	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
 	Virtual memory max (MiB): 11063.50
-	Virtual memory used (MiB): 2588.60
+	Virtual memory used (MiB): 2583.76
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 85807.02, total: 147813.48
-	Space in storage for workdir (MiB): available: 85807.02, total: 147813.48
+	Space in storage for java.io.tmpdir (MiB): available: 85811.30, total: 147813.48
+	Space in storage for workdir (MiB): available: 85811.30, total: 147813.48
 	JVM Flags: 0 total; 
 	ModLauncher: 11.0.4+main.d2e20e43
 	ModLauncher launch target: forgeserveruserdev
@@ -207,18 +232,19 @@ Details:
 		main                                              |Fisk's Superheroes            |fiskheroes                    |2.4.0               |Manifest: NOSIGNATURE
 		neoforge-21.1.1.jar                               |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
 		neoforge-21.1.1.jar                               |NeoForge                      |neoforge                      |21.1.1              |Manifest: NOSIGNATURE
-	Crash Report UUID: 768af0a2-6ac2-40a8-a916-9be02ec22d3e
+	Crash Report UUID: 58d61b46-04c5-43bf-bde8-8c6210e923c3
 	FML: 4.0.24
-	NeoForge: 21.1.1[21:24:36] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+	NeoForge: 21.1.1[07:16:20] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
 net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	- An uncaught parallel processing error has occurred.
-	  java.lang.IllegalArgumentException: The min values need to be smaller or equals to the max values
+	  java.lang.RuntimeException: Unable to locate method of type void in net.minecraft.world.entity.projectile.ThrowableProjectile: [onHit]
 
 	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.waitForFuture(ModLoader.java:281) ~[loader-4.0.24.jar%2395!/:4.0] {}
 	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.waitForTask(ModLoader.java:183) ~[loader-4.0.24.jar%2395!/:4.0] {}
 	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.runInitTask(ModLoader.java:163) ~[loader-4.0.24.jar%2395!/:4.0] {}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.internal.CommonModLoader.begin(CommonModLoader.java:51) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.server.loading.ServerModLoader.load(ServerModLoader.java:34) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.dispatchParallelEvent(ModLoader.java:174) ~[loader-4.0.24.jar%2395!/:4.0] {}
+	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.internal.CommonModLoader.load(CommonModLoader.java:72) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
+	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.server.loading.ServerModLoader.load(ServerModLoader.java:35) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:124) ~[neoforge-21.1.1.jar%23119!/:?] {re:classloading}
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
@@ -238,7 +264,7 @@ net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798406653479.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798442155000.json
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 30s
 7 actionable tasks: 4 executed, 3 up-to-date
