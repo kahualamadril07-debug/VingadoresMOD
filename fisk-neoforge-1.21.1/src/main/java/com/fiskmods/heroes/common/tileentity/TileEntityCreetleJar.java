@@ -95,14 +95,24 @@ public class TileEntityCreetleJar extends BlockEntity {
 
          if (this.level.random.nextInt(1000) < ++this.livingSoundTime) {
             this.livingSoundTime = -TALK_INTERVAL;
-            if (this.creetle.getAmbientSound() != null) {
-               this.creetle.playSound(this.creetle.getAmbientSound(), 1.0F, 1.0F);
+            // fiel: func_70642_aH (playLivingSound do creetle) — som ambiente protegido; leitura por reflexao localizada
+            net.minecraft.sounds.SoundEvent ambient = null;
+            try {
+               java.lang.reflect.Method m = this.creetle.getClass().getMethod("getAmbientSound");
+               m.setAccessible(true);
+               ambient = (net.minecraft.sounds.SoundEvent)m.invoke(this.creetle);
+            } catch (Exception ignored) {
+               ambient = null;
+            }
+
+            if (ambient != null) {
+               this.level.playSound(null, this.creetle.blockPosition(), ambient, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
             }
          }
 
          this.creetle.getLookControl().tick();
          this.creetle.yBodyRot = this.creetle.yHeadRot;
-         this.creetle.onGround = true;
+         this.creetle.setOnGround(true);
 
          while (this.creetle.getYRot() - this.creetle.yRotO < -180.0F) {
             this.creetle.yRotO -= 360.0F;
