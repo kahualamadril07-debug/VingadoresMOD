@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.client;
 
+import com.fiskmods.heroes.client.pack.json.sound.JsonSound;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.client.pack.json.trail.JsonTrail;
 import net.minecraft.resources.ResourceLocation;
@@ -93,6 +94,11 @@ public class SHResourceHandler {
 
    public static void listen(java.util.Collection<ResourceLocation> locations) {
       INSTANCE.resources.addAll(locations);
+   }
+
+   // fiel: listen(Pair) original — registra o consumidor de JsonSound sob o dominio corrente do pack
+   public static void listen(com.fiskmods.heroes.common.Pair<ResourceLocation, java.util.function.Consumer<JsonSound>> p) {
+      INSTANCE.soundEvents.put(com.fiskmods.heroes.pack.HeroPackEngine.getCurrentDomain(), p);
    }
 
    public static ResourceLocation compute(

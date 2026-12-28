@@ -59,7 +59,11 @@ import com.fiskmods.heroes.client.sound.MovingSoundSpodermen;
 import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.util.SHReflection;
+import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
+import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcherClient;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
@@ -219,6 +223,12 @@ public class ClientProxy extends CommonProxy {
    @Override
    public boolean isClientPlayer(Object entity) {
       return entity == this.getPlayer();
+   }
+
+   // fiel: createSoundDispatcher original (cliente) — SoundDispatcherClient carrega o mapa de triggers
+   @Override
+   public SoundDispatcher createSoundDispatcher(Map<String, Set<String>> map) {
+      return new SoundDispatcherClient().load(map);
    }
 
    @Override

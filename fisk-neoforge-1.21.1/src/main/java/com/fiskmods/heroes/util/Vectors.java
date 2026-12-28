@@ -169,4 +169,12 @@ public class Vectors {
    public static com.fiskmods.heroes.util.VecMath.Point3f interpolate(com.fiskmods.heroes.util.VecMath.Point3f a, com.fiskmods.heroes.util.VecMath.Point3f b, float f) {
       return new com.fiskmods.heroes.util.VecMath.Point3f(FiskMath.lerp(a.x, b.x, f), FiskMath.lerp(a.y, b.y, f), FiskMath.lerp(a.z, b.z, f));
    }
+
+   // fiel: nearestPointOnLine original — ponto mais proximo de p sobre a linha start->end (projecao clampada ao segmento)
+   public static Vec3 nearestPointOnLine(Vec3 start, Vec3 end, Vec3 p) {
+      Vec3 line = end.subtract(start);
+      double length = line.length();
+      line = line.normalize();
+      return add(start, multiply(line, net.minecraft.util.Mth.clamp(p.subtract(start).dot(line), 0.0, length)));
+   }
 }
