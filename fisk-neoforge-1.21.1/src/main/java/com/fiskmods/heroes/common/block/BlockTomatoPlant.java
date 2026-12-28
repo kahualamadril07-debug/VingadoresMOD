@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -244,7 +243,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
          int count = 1 + rand.nextInt(3);
 
          for (int i = 0; i < count; i++) {
-            ret.add(new ItemStack(rand.nextInt(20) == 0 ? ModItems.rottenTomato : this.getCropItem()));
+            ret.add(new ItemStack(rand.nextInt(20) == 0 ? ModItems.rottenTomato : this.getBaseCropItem()));
          }
       }
 
@@ -255,7 +254,7 @@ public class BlockTomatoPlant extends BlockCropsSH {
       return ModItems.tomatoSeeds;
    }
 
-   @Override
+   // NOTA: getBaseCropItem() nao existe mais no CropBlock 1.21.1 (drops por loot table) — metodo interno fiel ao original
    public Item getBaseCropItem() {
       return ModItems.tomato;
    }
