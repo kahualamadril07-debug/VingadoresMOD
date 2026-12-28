@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 // fiel: BlockRadiantOlivineSmear original (1.7.10) integral — mancha de poeira olivina radiante fina nas paredes (bits 0..3 = SUL/NORTE/LESTE/OESTE) e variante de chao (dust2); quebra por sub-caixa (so a parede acertada), suporte lateral solido (ar conta como solido, fiel ao isSideSolid(...,true) 1.7), poeira derrubada ao perder suporte (dropAmount mutavel), drops de radiantOlivineDust
-// NOTA (1.21.1): RenderBlockRadiantOlivineSmear ausente no port → RenderShape.INVISIBLE (assets F6); luz do func_149677_c (fullbright) via lightLevel do material helper (0.75 do stub); o dropAmount mutavel e honrado via getDrops + popResource nos caminhos de queda.
+// NOTA (1.21.1): RenderBlockRadiantOlivineSmear ausente no port → RenderShape.INVISIBLE (assets F6); luz do func_149677_c (fullbright) via lightLevel do material helper (0.75 do stub); playerWillDestroy retorna BlockState (semantica 1.21.1 de quebra parcial); reach manual 5.0/4.5 (getBlockReachDistance 1.7); drops de quebra manual via loot table (datapack F7) — o dropAmount mutavel e honrado via popResource nos caminhos de queda.
 public class BlockRadiantOlivineSmear extends Block {
    public static final BooleanProperty NORTH = BooleanProperty.create("north");
    public static final BooleanProperty SOUTH = BooleanProperty.create("south");
@@ -88,7 +88,10 @@ public class BlockRadiantOlivineSmear extends Block {
    }
 
    private BlockState stateOfMeta(int meta) {
-      BlockState state = this.defaultBlockState();
+      return applyMeta(this.defaultBlockState(), meta);
+   }
+
+   private static BlockState applyMeta(BlockState state, int meta) {
       for (int i = 0; i < 4; i++) {
          state = state.setValue(BITS[i], (meta & 1 << i) != 0);
       }
@@ -176,7 +179,7 @@ public class BlockRadiantOlivineSmear extends Block {
             this.dropItems(level, pos);
             if (flag) {
                if (metadata > 0) {
-                  level.setBlock(pos, ModBlocks.radiantOlivineDust.defaultBlockState().setValues(stateOfMeta(metadata)), 3);
+                  level.setBlock(pos, applyMeta(ModBlocks.radiantOlivineDust.defaultBlockState(), metadata), 3);
                } else {
                   level.destroyBlock(pos, false);
                }
@@ -213,10 +216,10 @@ public class BlockRadiantOlivineSmear extends Block {
       }
    }
 
-   // fiel: removedByPlayer original — raytrace do jogador, apaga so a parede acertada (subHit)
+   // fiel: removedByPlayer original — raytrace do jogador, apaga so a parede acertada (subHit); retorno BlockState = estado sobrevivente (1.21.1)
    @Override
-   public boolean playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-      double reach = player.getBlockReach();
+   public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+      double reach = player.getAbilities().instabuild ? 5.0 : 4.5;
       Vec3 src = Vectors.getPosition(player, 1.0F).add(0.0, Vectors.getOffset(player), 0.0);
       Vec3 dst = Vectors.add(src, Vectors.multiply(player.getViewVector(1.0F), reach));
       BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(src, dst, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
@@ -225,23 +228,21 @@ public class BlockRadiantOlivineSmear extends Block {
          int subHit = this.subHitOf(state, pos, src, dst);
          if (subHit == -1 && this.isDust2()) {
             if (metadata > 0) {
-               level.setBlock(pos, ModBlocks.radiantOlivineDust.defaultBlockState().setValues(this.stateOfMeta(metadata)), 3);
-               return false;
+               return applyMeta(ModBlocks.radiantOlivineDust.defaultBlockState(), metadata);
             }
 
-            return super.playerWillDestroy(level, pos, state, player);
+            return state;
          }
 
          if (subHit >= 0) {
             metadata &= 15 ^ 1 << subHit;
             if (metadata > 0 || this.isDust2()) {
-               level.setBlock(pos, this.stateOfMeta(metadata), 3);
-               return false;
+               return this.stateOfMeta(metadata);
             }
          }
       }
 
-      return super.playerWillDestroy(level, pos, state, player);
+      return state;
    }
 
    // teste de slab do raio contra as caixas das paredes (equivalente moderno do subHit 1.7); -1 = chao do dust2 / nada
@@ -327,11 +328,7 @@ public class BlockRadiantOlivineSmear extends Block {
       return tmin;
    }
 
-   @Override
-   public List<ItemStack> getDrops(BlockState state, ServerLevel level, BlockPos pos, BlockEntity blockEntity, net.minecraft.world.entity.Entity entity, ItemStack tool) {
-      // fiel: quantityDropped() original — dropAmount mutavel (fortuna ignorada)
-      return this.dropAmount > 0 ? List.of(new ItemStack(ModItems.radiantOlivineDust, this.dropAmount)) : List.of();
-   }
+   // fiel: quantityDropped() original via loot table na F7 (getDrops e static no 1.21.1; dropAmount==1 na quebra manual)
 
    @Override
    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
