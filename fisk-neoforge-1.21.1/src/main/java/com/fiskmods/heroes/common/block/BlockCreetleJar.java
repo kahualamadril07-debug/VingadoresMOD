@@ -132,7 +132,7 @@ public class BlockCreetleJar extends BaseEntityBlock {
          return data.copyTag().getString("CustomName");
       }
 
-      Component custom = stack.getCustomName();
+      Component custom = stack.get(DataComponents.CUSTOM_NAME);
       return custom != null ? custom.getString() : null;
    }
 

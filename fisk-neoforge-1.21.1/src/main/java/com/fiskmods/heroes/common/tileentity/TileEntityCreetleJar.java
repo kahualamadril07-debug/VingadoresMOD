@@ -30,18 +30,32 @@ public class TileEntityCreetleJar extends BlockEntity {
       super(RegistryBuilder.getTileType("TileEntityCreetleJar"), pos, state);
    }
 
+   // NOTA 1.21.1: WalkAnimationState sem setters expostos — reflection localizada nos campos do original (1.7 eram publicos)
+   private static void setWalkField(Object walkAnim, String field, float value) {
+      try {
+         java.lang.reflect.Field f = walkAnim.getClass().getDeclaredField(field);
+         f.setAccessible(true);
+         f.setFloat(walkAnim, value);
+      } catch (Exception ignored) {
+         // sem setter: a animacao simplesmente nao avanca neste tick
+      }
+   }
+
    // fiel: func_145845_h (updateEntity) original — animacao manual do creetle fantasma
    public void tick() {
       if (this.creetle != null && this.level != null) {
-         this.creetle.walkAnimation.speedOld = this.creetle.walkAnimation.speed;
+         Object walkAnim = this.creetle.walkAnimation;
+         float prevSpeed = this.creetle.walkAnimation.speed();
+         setWalkField(walkAnim, "speedOld", prevSpeed);
          double d0 = Math.min(Math.abs((this.creetle.yBodyRot - this.creetle.yBodyRotO) * 0.15), 0.7);
-         this.creetle.walkAnimation.speed = (float)(this.creetle.walkAnimation.speed + (d0 - this.creetle.walkAnimation.speed) * 0.4F);
-         this.creetle.walkAnimation.position = this.creetle.walkAnimation.position + this.creetle.walkAnimation.speed;
+         float newSpeed = (float)(prevSpeed + (d0 - prevSpeed) * 0.4F);
+         setWalkField(walkAnim, "speed", newSpeed);
+         setWalkField(walkAnim, "position", this.creetle.walkAnimation.position() + newSpeed);
          this.distanceWalked = this.distanceWalked + d0 * 0.1;
          if (this.distanceWalked > this.nextStepDistance) {
             this.nextStepDistance = (int)this.distanceWalked + 1;
-            // fiel: func_145780_a (playStepSound do creetle no bloco) — via som de passo publico (playStepSound e protected no 1.21.1)
-            this.level.playSound(null, this.worldPosition, this.creetle.getStepSound(), net.minecraft.sounds.SoundSource.HOSTILE, 0.15F, 1.0F);
+            // fiel: func_145780_a (playStepSound do creetle no bloco) — som do bloco (playStepSound e protected no 1.21.1)
+            this.level.playSound(null, this.worldPosition, this.getBlockState().getSoundType(this.level, this.worldPosition, this.creetle).getStepSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.15F, 1.0F);
          }
 
          this.creetle.yRotO = this.creetle.getYRot();
@@ -65,7 +79,7 @@ public class TileEntityCreetleJar extends BlockEntity {
          if (player != null) {
             this.creetle.getLookControl().setLookAt(player, 20.0F, 20.0F);
             this.creetle.setAngry(true);
-            double dist = player.distanceTo(this.worldPosition.getX() + 0.5F, this.worldPosition.getY() + 0.5F, this.worldPosition.getZ() + 0.5F) - 0.5;
+            double dist = Math.sqrt(player.distanceToSqr(this.worldPosition.getX() + 0.5F, this.worldPosition.getY() + 0.5F, this.worldPosition.getZ() + 0.5F)) - 0.5;
             int i = 16 - Mth.floor(dist / range * 15.0);
             if (this.power != i) {
                this.power = i;
