@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.common.recipe.pizza;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
@@ -63,7 +64,13 @@ public class Pizza {
             }
          }
       }
-      // fiel: formatação das linhas de efeito/ingredientes (tooltip) — cliente na fase 4
+      for (int i = 0; i < lists.length; i++) {
+         lists[i].sort(Comparator.naturalOrder());
+
+         for (Object line : lists[i]) {
+            list.add(Component.literal((String)line));
+         }
+      }
    }
 
    // fiel: NBT da pizza (ingredientes por nome de item — estrutura original;SaveHelper.saveItemStack p/ stacks)
