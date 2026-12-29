@@ -112,7 +112,7 @@ public class BlockPizzaBox extends BlockPizza {
    // embutida (se houver e metadata < 8), com espalhamento aleatório e delay de pickup padrão
    // NOTA (1.21.1): removedByPlayer(1.7) vira onDestroyedByPlayer; drop padrão substituído (sem loot table)
    @Override
-   public void onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+   public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
       if (!level.isClientSide() && !player.getAbilities().instabuild) {
          int metadata = state.getValue(METADATA);
          ItemStack stack = new ItemStack(this);
@@ -129,5 +129,6 @@ public class BlockPizzaBox extends BlockPizza {
          entityItem.setDefaultPickUpDelay();
          level.addFreshEntity(entityItem);
       }
+      return true;
    }
 }
