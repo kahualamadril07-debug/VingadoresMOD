@@ -119,8 +119,8 @@ public class BlockDisplayHologram extends BaseEntityBlock {
 
    // fiel: func_149695_a (onNeighborBlockChange) original
    @Override
-   public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos) {
-      super.neighborChanged(state, level, pos, neighbor, neighborPos);
+   public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+      super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
       this.onReceiveUpdate(level, pos);
    }
 
