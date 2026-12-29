@@ -101,7 +101,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
       Block clickedBlock = clickedState.getBlock();
       if (clickedBlock == Blocks.SNOW && clickedState.getValue(SnowLayerBlock.LAYERS) == 1) {
          side = Direction.UP;
-      } else if (clickedBlock != Blocks.VINE && clickedBlock != Blocks.SHORT_GRASS && clickedBlock != Blocks.DEADBUSH) {
+      } else if (clickedBlock != Blocks.VINE && clickedBlock != Blocks.SHORT_GRASS && clickedBlock != Blocks.DEAD_BUSH) {
          pos = pos.relative(side);
       }
 
@@ -125,7 +125,7 @@ public class ItemPizza extends BlockItem implements IAnimatedItem {
             }
 
             SoundType soundType = placedState.getSoundType(level, pos, player);
-            level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, soundType.getPlaceSound(), (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+            level.playSound(player, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
             stack.shrink(1);
          }
       }
