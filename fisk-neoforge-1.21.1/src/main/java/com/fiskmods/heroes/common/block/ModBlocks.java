@@ -198,7 +198,8 @@ public class ModBlocks {
       cosmicFabricator = RegistryBuilder.block("cosmic_suit_fabricator").item(ItemSuitFabricator.class).register(new BlockSuitFabricator(3.0F, 5.0F));
       suitIterator = RegistryBuilder.block("suit_iterator").register(new BlockSuitIterator(3.0F, 5.0F));
       alloySmelteryLit = RegistryBuilder.block("alloy_smeltery_lit").tab(null).register(new BlockAlloySmeltery(true, 0.5F));
-      alloySmeltery = RegistryBuilder.block("alloy_smeltery").tile(TileEntityAlloySmeltery.class).register(new BlockAlloySmeltery(false, -1.0F));
+      alloySmeltery = RegistryBuilder.block("alloy_smeltery").register(new BlockAlloySmeltery(false, -1.0F));
+      RegistryBuilder.registerTile("alloy_smeltery", TileEntityAlloySmeltery.class, alloySmelteryLit, alloySmeltery);
       suitAugmentor = RegistryBuilder.block("suit_augmentor").register(new BlockSuitAugmentor(3.0F, 5.0F));
       weaponCrate = RegistryBuilder.block("weapon_crate").register(new BlockWeaponCrate(4.0F, 200.0F));
       bulletPress = RegistryBuilder.block("bullet_press").tile(TileEntityBulletPress.class).register(new BlockBulletPress());

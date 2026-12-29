@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
@@ -67,6 +69,13 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
    @Override
    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
       return new TileEntityAlloySmeltery(pos, state);
+   }
+
+   // fiel: update da tile 1.7 (func_145845_h) via ticker do bloco
+   @Override
+   @SuppressWarnings("unchecked")
+   public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+      return (lvl, pos, st, tile) -> ((TileEntityAlloySmeltery)tile).tick();
    }
 
    // fiel: func_149727_a (onBlockActivated) — abre a GUI 7 (adiada) se editável e com a tile presente
@@ -126,7 +135,10 @@ public class BlockAlloySmeltery extends BaseEntityBlock {
       );
       updatingState = false;
       if (oldTile instanceof TileEntityAlloySmeltery oldSmeltery && level.getBlockEntity(pos) instanceof TileEntityAlloySmeltery newSmeltery && newSmeltery != oldSmeltery) {
-         // fiel: validate + re-add do original — a cópia de inventário/campos entra com o tile integral (F6bq)
+         // fiel: validate + re-add do original (cópia manual de inventário/campos, molde PizzaOven)
+         newSmeltery.setItemStacks(oldSmeltery.getItemStacks().clone());
+         newSmeltery.fuelAmount = oldSmeltery.fuelAmount;
+         newSmeltery.burnTime = oldSmeltery.burnTime;
          newSmeltery.setChanged();
       }
    }
