@@ -9,13 +9,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -105,18 +105,19 @@ public class BlockPizzaBox extends BlockPizza {
          return ItemInteractionResult.SUCCESS;
       }
 
-      return ItemInteractionResult.PASS;
+      return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
    }
 
    // fiel: removedByPlayer original — a caixa quebrada cai como item com dano = metadata e a pizza
    // embutida (se houver e metadata < 8), com espalhamento aleatório e delay de pickup padrão
+   // NOTA (1.21.1): removedByPlayer(1.7) vira onDestroyedByPlayer; drop padrão substituído (sem loot table)
    @Override
-   public void dropResources(BlockState state, Level level, BlockPos pos, BlockEntity blockEntity, Entity entity, ItemStack tool) {
-      if (!level.isClientSide() && entity instanceof Player player && !player.getAbilities().instabuild) {
+   public void onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+      if (!level.isClientSide() && !player.getAbilities().instabuild) {
          int metadata = state.getValue(METADATA);
          ItemStack stack = new ItemStack(this);
          stack.setDamageValue(metadata);
-         if (blockEntity instanceof TileEntityPizza tile && tile.pizza != null && metadata < 8) {
+         if (level.getBlockEntity(pos) instanceof TileEntityPizza tile && tile.pizza != null && metadata < 8) {
             ItemPizza.set(stack, tile.pizza);
          }
 
@@ -127,8 +128,6 @@ public class BlockPizzaBox extends BlockPizza {
          ItemEntity entityItem = new ItemEntity(level, pos.getX() + d0, pos.getY() + d1, pos.getZ() + d2, stack);
          entityItem.setDefaultPickUpDelay();
          level.addFreshEntity(entityItem);
-      } else {
-         super.dropResources(state, level, pos, blockEntity, entity, tool);
       }
    }
 }

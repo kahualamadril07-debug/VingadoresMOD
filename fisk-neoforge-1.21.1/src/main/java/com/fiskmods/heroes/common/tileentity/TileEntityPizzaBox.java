@@ -8,7 +8,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 // fiel: TileEntityPizzaBox original (1.7.10) integral — tampa animada (lidOpenTimer 0..1) com sons de
 // abrir/fechar, rotação de colocação e estado aberto persistidos; evento de bloco (1) sincroniza o aberto
@@ -43,12 +42,8 @@ public class TileEntityPizzaBox extends TileEntityPizza {
       }
    }
 
-   // fiel: getRenderBoundingBox original — caixa 1×1.5×1 expandida 0.5 p/ o renderer da tampa
-   @Override
-   public AABB getRenderBoundingBox() {
-      float r = 0.5F;
-      return new AABB(this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), this.worldPosition.getX() + 1, this.worldPosition.getY() + 1.5, this.worldPosition.getZ() + 1).inflate(r);
-   }
+   // NOTA: getRenderBoundingBox removido do BlockEntity 1.21.1 — culling pelo shape do bloco (a caixa
+   // renderizada original era 1x1.5x1 expandida 0.5 p/ o renderer da tampa; assets F6)
 
    @Override
    protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
