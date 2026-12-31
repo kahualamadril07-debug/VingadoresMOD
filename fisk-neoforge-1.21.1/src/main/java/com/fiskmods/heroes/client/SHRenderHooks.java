@@ -37,6 +37,10 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.EntityType;
+import com.fiskmods.heroes.common.RandFunc;
+import com.fiskmods.heroes.util.SHRenderHelper;
+import com.fiskmods.heroes.util.Vectors;
+import com.mojang.math.Axis;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Quaternionf;
@@ -44,6 +48,14 @@ import org.joml.Quaternionf;
 /**
  * Port fiel de SHRenderHooks (1.7.10) — métodos de raio usados nesta fase;
  * o restante (fire/itens/blocos em GL imediato) entra com os lotes render/item.
+ * Adjudicação dos helpers GL 1.7 sem equivalente direto 1.21.1: draws de GUI
+ * (drawTexturedModalRect/drawUntexturedRect/drawLoadingSquares/
+ * drawOutlinedIcon/drawOutlinedString/drawDropshadowIcon) — lote GUI via GuiGraphics;
+ * renderBlock/renderBlockAllFaces
+ * (RenderBlocks removido) — modelos/baked 1.21.1; renderItemAllPasses/
+ * renderItemInFirstPerson/renderItemIntoGUI (ItemRenderer removido) — pipeline
+ * de item do port (BuiltinItemRenderer); renderEnchanted — glint por RenderType
+ * nos chamadores; renderMuzzleFlash já portado em MuzzleFlash.
  * NOTA (1.21.1): os métodos ganham o PoseStack explícito (o original usava o
  * modelview global); o modo de linhas antigo (glLineWidth) desenha linhas de
  * 1px (sem equivalente de largura no pipeline).
@@ -233,6 +245,44 @@ public class SHRenderHooks {
       float pitch = (float)(-(Math.atan2(y, diff) * 180.0 / Math.PI));
       poseStack.mulPose(new Quaternionf().rotateY(-yaw * Mth.DEG_TO_RAD));
       poseStack.mulPose(new Quaternionf().rotateX(pitch * Mth.DEG_TO_RAD));
+   }
+
+   // fiel: renderEnergyStatic original — arco de energia entre src/dst (segmentos com jitter via RandFunc)
+   // NOTA (1.21.1): GL11 push/translate/rotate viram pushPose/translate/mulPose (Axis.XP 90°);
+   // faceVec(dst, src) do original = faceVec(pose, src, dst) do port (mesmo delta).
+   public static void renderEnergyStatic(
+      PoseStack poseStack, RandFunc rand, Vec3 src, Vec3 dst, float width, float innerWidth, double intensity, int segments, Vec3 color, float alpha, float bounds
+   ) {
+      bounds /= 16.0F;
+      poseStack.pushPose();
+      poseStack.translate(-src.x, -src.y, -src.z);
+      SHRenderHelper.faceVec(poseStack, src, dst);
+      poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+      double length = src.distanceTo(dst);
+      Vec3 prev = Vec3.ZERO;
+
+      for (int i = 0; i < segments; i++) {
+         float f = (float)i / segments;
+         Vec3 point = new Vec3(0.0, (i + 1) * length / segments, 0.0);
+         if (i < segments - 1) {
+            float angle = (float)Math.toRadians(90.0 * intensity) * (1.0F - f);
+            point = Vectors.rotateAroundX(point, rand.next() * angle);
+            point = Vectors.rotateAroundY(point, rand.next() * angle);
+            point = Vectors.rotateAroundZ(point, rand.next() * angle);
+         } else {
+            point = new Vec3(0.0, length, 0.0);
+         }
+
+         point = new Vec3(
+            Mth.clamp(point.x, -bounds, bounds),
+            Mth.clamp(point.y, 0.0, length),
+            Mth.clamp(point.z, -bounds, bounds)
+         );
+         drawLightningLine(poseStack, prev, point, width, innerWidth, color, 1.0F, alpha, alpha, true);
+         prev = point;
+      }
+
+      poseStack.popPose();
    }
 
    // fiel: SHRenderHooks.renderFire(scale, scaleY) do original — icones de
