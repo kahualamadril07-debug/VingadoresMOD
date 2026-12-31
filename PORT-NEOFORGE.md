@@ -2311,3 +2311,9 @@ Medição atualizada (convenção já aplicada): **~52 stubs <50%** e **~535 aus
 
 NOTAs: `func_77616_k` (isItemTool) sem equivalente moderno omitido; a guarda `ContainerItem.isInstance` (não repor com a GUI da aljava aberta) omitida (`ContainerItem` não portado — volta com a GUI F7); subitens criativos normal/auto adiados ao evento F7 (molde F6by); ícones por meta adiados aos modelos (assets F6).
 
+## F6cg — EquipmentRapidWebs integral (2026-12-21, CI 52943850099 success)
+
+`EquipmentRapidWebs` integral fiel (código 49622929, SUCCESS de primeira — primeiro equipment concreto do port, base `Equipment`/`IWebGadget` já integrais): ctor com `WebFunc` + `DamageProfile` (default `IMPACT_WEB`, quantidade 5), `init` guarda a regra `quantity`, `onUsed` carrega `SHPlayerData.rapidWebs = round(quantity * regra)` (o disparo a cada 2 ticks já existia no `SHPlayerData`), `doUseAnimation` força a mão direita (`SplitShort.bake(LEFT, 0)` + `WEB_SHOOT_RIGHT` por 4 ticks — o default de alternância da `IWebGadget` fica para outros gadgets), `shoot(LivingEntity)` = `super.onUsed` (fábrica de projétil `constructor.apply(level, t, damageProfile, 0)`) + `dispatchSoundAtEntity(SHOOT)` no cliente, `read` JSON (`damageProfile`/`quantity`) e `Type` interna com `registerRules` fiel. A assinatura do ctor do stub (type, set) foi substituída pela fiel de 4 args — nenhum chamador existia.
+
+Medição atualizada (convenção já aplicada): **~51 stubs <50%** e **~534 ausentes** — F6cg tirou 1 (de ~52 / ~535).
+
