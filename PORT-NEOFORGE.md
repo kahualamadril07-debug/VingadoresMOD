@@ -2341,3 +2341,9 @@ Medição atualizada (convenção já aplicada): **~48 stubs <50%** e **~531 aus
 
 NOTAs: `getBlockDestroyProgress` omitido — `DestroyBlockProgress` não existe na 1.21.1 nem em `client.renderer` (1.7) nem no pacote `blockdamage` posterior (overlay de quebra refeito; sem chamadores no port); campo estático `MC` do original vira `Minecraft.getInstance()` pontual (sem init estática precoce); `getInvisibility` cobre só a variante Json do HeroRenderer (a não-Json do original não existe no port).
 
+## F6ck — ClientEventHandler: NOTAs dos hooks + linha criativa no ItemHeroArmor (2026-12-21, CI 52958316258 success após 2 fixes)
+
+Checagem completa do `ClientEventHandler` (366l): o núcleo (shadow domes, fila de mensagens, scope, SHMapData, batfish) já era integral; neste lote os 8 hooks restantes foram todos adjudicados com NOTAs no corpo/javadoc — `onConfigChanged`/`onDisconnectFromServer` omitidos (a config NeoForge recarrega sozinha, sem o `SHConfig.load` manual 1.7), `onGuiOpen` omitido (`GuiScreenReloading` não portada), `onInitGuiPost`/`onDrawScreenPost` omitidos (botões custom = GUI F7; splash de aniversário sem campo na TitleScreen moderna), `onPlaySoundSource`/`onPlayStreamingSource` omitidos (sem o evento no NeoForge; `MovingSoundEvent.setUUID` existe p/ o lote de sons F7), `onTextureStitch` omitido (sprites = assets F6), e o `onItemTooltip`: o `RenderTooltipEvent` 1.21.1 não expõe a lista mutável de Components (nem `Gather` nem `getToolTip`) — a linha incondicional fiel (`tooltip.suit.creative` vermelha p/ traje não-survival) migrou para o fim do `appendHoverText` do `ItemHeroArmor`, e o ramo `cycleAlt` da aba criativa segue adiado à GUI F7 (telas refeitas, `slotField` null).
+
+Medição atualizada (convenção já aplicada): **~47 stubs <50%** e **~530 ausentes** — F6ck tirou 1 (de ~48 / ~531).
+
