@@ -4,13 +4,9 @@ import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
-import com.fiskmods.heroes.util.function.TriFunction;
 import java.util.Map;
 import java.util.WeakHashMap;
-import java.util.function.Function;
-import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.blockdamage.DestroyBlockProgress;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,8 +20,8 @@ import net.minecraft.world.phys.Vec3;
 // de cliente (evita init estatica precoce); reloadRenderers usa LevelRenderer.allChanged() — o
 // caminho 1.7 (AngelicaCompat ausente + WorldRenderer[] unico no 1.21.1) nao existe mais;
 // getInvisibility sem a variante HeroRendererMartianManhunter (nao-Json) do original — so a Json
-// existe no port (ver corpo); getDefaultEyeHeight/getVelocity/getBlockDestroyProgress sem
-// chamadores ate aqui no port (API preservada fiel).
+// existe no port (ver corpo); getDefaultEyeHeight/getVelocity sem chamadores ate aqui (API
+// preservada fiel); getBlockDestroyProgress omitido (ver nota no fim da classe).
 public class SHClientUtils {
    private static final Map<Player, Vec3> PREV_MOTION = new WeakHashMap<>();
 
@@ -135,27 +131,7 @@ public class SHClientUtils {
       return FiskMath.lerp(1.0F, invis, f);
    }
 
-   // fiel: getBlockDestroyProgress original — progresso de quebra nas coordenadas que o predicado aceitar
-   // NOTA (1.21.1): damagedBlocksField pode ser null (overlay sem o campo — ver SHReflection); sem
-   // chamadores no port ate aqui (API preservada).
-   public static int getBlockDestroyProgress(
-      Function<TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>>, Predicate<DestroyBlockProgress>> func
-   ) {
-      if (SHReflection.damagedBlocksField == null) {
-         return -1;
-      }
-
-      Map<?, DestroyBlockProgress> damagedBlocks = SHReflection.damagedBlocksField.get(Minecraft.getInstance().levelRenderer);
-      if (damagedBlocks != null && !damagedBlocks.isEmpty()) {
-         TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>> f = (x, y, z) -> t -> x == t.getX() && y == t.getY() && z == t.getZ();
-
-         for (DestroyBlockProgress progress : damagedBlocks.values()) {
-            if (func.apply(f).test(progress)) {
-               return progress.getProgress();
-            }
-         }
-      }
-
-      return -1;
-   }
+   // NOTA (1.21.1): getBlockDestroyProgress original omitido — DestroyBlockProgress nao existe na
+   // 1.21.1 nem em client.renderer (1.7) nem no pacote blockdamage (overlay de quebra refeito) e o
+   // metodo nao tem chamadores no port; volta se o overlay for portado.
 }
