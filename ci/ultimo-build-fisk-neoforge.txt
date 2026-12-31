@@ -19,58 +19,54 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.29s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.35s
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.38s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.40s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.51s
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.72s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.82s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.99s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.57s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.36s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.40s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.69s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.92s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.73s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.23s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.71s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.28s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.05s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.45s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.68s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.54s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.08s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.32s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.42s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.73s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.73s
-Total runtime: 19.59s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.44s
+Total runtime: 19.18s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:299: error: cannot find symbol
-         } else if (source.bypassesArmor()) {
-                          ^
-  symbol:   method bypassesArmor()
-  location: variable source of type DamageSource
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHHelper.java:712: error: cannot find symbol
-               if (c.getRange() > 0.0F && com.fiskmods.heroes.common.hero.modifier.ModifierTentacles.count(entity, Vars.TENTACLES.get(entity), com.fiskmods.heroes.common.entity.effect.EntityTentacle::isAnchored) >= c.minAnchors) {
-                                                                                                                                                                                       ^
-  symbol:   class EntityTentacle
-  location: package com.fiskmods.heroes.common.entity.effect
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/Vectors.java:184: error: yRot has private access in Entity
+         -(entity.yRot - (entity.yRot - entity.yRotO) * partialTicks) * (float)Math.PI / 180.0F
+                 ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/Vectors.java:184: error: yRot has private access in Entity
+         -(entity.yRot - (entity.yRot - entity.yRotO) * partialTicks) * (float)Math.PI / 180.0F
+                                ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
@@ -78,7 +74,7 @@ Note: Recompile with -Xlint:unchecked for details.
 2 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798723606847.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798728547901.json
 
 FAILURE: Build failed with an exception.
 
@@ -90,5 +86,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 59s
+BUILD FAILED in 51s
 2 actionable tasks: 2 executed
