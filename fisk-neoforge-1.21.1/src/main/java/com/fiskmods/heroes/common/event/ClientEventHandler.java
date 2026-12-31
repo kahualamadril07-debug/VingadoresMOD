@@ -6,12 +6,14 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.data.world.ShadowDome;
+import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -26,15 +28,18 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Port fiel de ClientEventHandler (1.7.10) — núcleo: shadow domes, fila de mensagens do chat,
- * sensibilidade do mouse no scope, tick do SHMapData.
- * Hooks de fase (corpos fiéis nas telas/sons): onGuiOpen/onInitGuiPost/onDrawScreenPost (GUI fase 4),
- * onPlaySoundSource (sons fase 4), onTextureStitch (ícones fase 4), onItemTooltip (GUI fase 4),
- * onConfigChanged/onDisconnect (config 1.21.1 via NeoForgeConfig).
+ * sensibilidade do mouse no scope, tick do SHMapData e tooltip do traje criativo.
+ * Hooks adiados (ver notas no corpo): onGuiOpen (GuiScreenReloading nao portada),
+ * onInitGuiPost/onDrawScreenPost (botoes de tela — GUI F7; splash sem campo na TitleScreen moderna),
+ * onPlaySoundSource/onPlayStreamingSource (sem evento NeoForge equivalente — lote de sons F7),
+ * onTextureStitch (sprites — assets F6), ramo criativo do onItemTooltip (telas refeitas F7),
+ * onConfigChanged/onDisconnectFromServer (config NeoForge recarrega sozinha).
  * Adaptacao 1.21.1: eventos ClientTickEvent (Pre/Post) e LevelEvent.Load do NeoForge.
  */
 @OnlyIn(Dist.CLIENT)
@@ -180,4 +185,27 @@ public enum ClientEventHandler {
          }
       }
    }
+   // fiel: onItemTooltip original (ItemTooltipEvent 1.7) — traje criativo ganha a linha vermelha;
+   // NOTA (1.21.1): o ramo da aba criativa (TAB_SUITS + slotField da GuiContainerCreative, linha
+   // "tooltip.suit.cycleAlt" com x/y da iteracao) omitido — telas refeitas (GUI F7) e slotField
+   // null no SHReflection; o evento vira RenderTooltipEvent.Gather do NeoForge.
+   @SubscribeEvent
+   public void onItemTooltip(RenderTooltipEvent.Gather event) {
+      if (event.getItemStack().getItem() instanceof ItemHeroArmor) {
+         if (!ItemHeroArmor.isSurvival(event.getItemStack())) {
+            event.getToolTip().add(Component.translatable("tooltip.suit.creative").withStyle(ChatFormatting.RED));
+         }
+      }
+   }
+
+   // fiel: onConfigChanged/onDisconnectFromServer originais omitidos — a config 1.21.1 (ModConfigSpec
+   // NeoForge) recarrega sozinha; o SHConfig.load/save manual 1.7 nao tem equivalente nem efeito.
+   // fiel: onGuiOpen original omitido — GuiScreenReloading nao portada (tela interna F7).
+   // fiel: onInitGuiPost/onDrawScreenPost originais omitidos — botoes custom em telas (GUI F7) e o
+   // splash de aniversario via SHReflection.splashTextField (TitleScreen moderna sem o campo).
+   // fiel: onPlaySoundSource/onPlayStreamingSource originais omitidos — sem o evento no NeoForge
+   // (MovingSoundEvent.setUUID existe p/ o lote de sons F7).
+   // fiel: onTextureStitch original omitido — registro de sprites (RewardHelper/IconTextureMap)
+   // e dos assets F6 (RegisterTextureAtlasSpriteEvent).
+
 }
