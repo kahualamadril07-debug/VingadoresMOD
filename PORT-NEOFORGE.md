@@ -2317,3 +2317,11 @@ NOTAs: `func_77616_k` (isItemTool) sem equivalente moderno omitido; a guarda `Co
 
 Medição atualizada (convenção já aplicada): **~51 stubs <50%** e **~534 ausentes** — F6cg tirou 1 (de ~52 / ~535).
 
+## F6ch — FiskHeroesCore integral portável (2026-12-21, CI 52947241687 success)
+
+`FiskHeroesCore` integral na parte portável (código 2daf6ec7, SUCCESS de primeira): constantes `MODID`/`NAME` do coremod, `initSaveDir`/`getSaveDir` mantidos (contrato de `FiskHeroes:218` e do comando `fiskheroes`) e a persistência por mundo fiel do `WorldAccessContainer` preservada como API — `getDataForWriting()` (tag com `LegacyHeroManager` + `TickrateHandler` + `RuleHandler`) e `readData(tag)` (3 leituras + log "Loading server data" + `RuleHandler.load(saveDir)`). O restante do original (DummyModContainer FML 1.7: metadata/version ranges/`registerBus`, `getSource` via `SHLoadingPlugin` ASM, resource packs e `SHGuiFactory`) não tem equivalente no NeoForge moderno e foi omitido com NOTA (o bootstrap vive em `FiskHeroes`).
+
+Medição atualizada (convenção já aplicada): **~50 stubs <50%** e **~533 ausentes** — F6ch tirou 1 (de ~51 / ~534).
+
+NOTAs: `saveDir` no port nasce do CONFIGDIR (o original usava o diretório do mundo no `readData`); `BookHandler.load` adiado (classe não portada); `getDataForWriting`/`readData` sem chamador até o lote de persistência por mundo definir o dono SavedData (F7).
+
