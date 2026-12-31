@@ -1,9 +1,24 @@
 package com.fiskmods.heroes.common.hero.modifier;
 
+import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.client.model.ModelBipedMultiLayer;
+import com.fiskmods.heroes.client.model.ModelHelper;
+import com.fiskmods.heroes.client.particle.EntitySHChainFX;
+import com.fiskmods.heroes.client.particle.EntitySHTelekinesisFX;
+import com.fiskmods.heroes.client.particle.SHParticlesClient;
+import com.fiskmods.heroes.client.pack.json.cloud.JsonCloud;
+import com.fiskmods.heroes.client.render.hero.HeroRenderer;
+import com.fiskmods.heroes.client.render.hero.property.PropAccess;
+import com.fiskmods.heroes.client.render.hero.property.RenderPropParticles;
+import com.fiskmods.heroes.client.render.hero.property.RenderPropTelekinesis;
+import com.fiskmods.heroes.client.render.hero.property.RenderPropTelekinesisChain;
+import com.fiskmods.heroes.common.Matrix;
 import com.fiskmods.heroes.common.TickPhase;
 import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.HeroIteration;
+import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.hero.power.prop.Grabbables;
@@ -12,7 +27,10 @@ import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import com.fiskmods.heroes.util.SHReflection;
 import com.fiskmods.heroes.util.Vectors;
+import java.util.List;
 import java.util.function.IntConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,7 +46,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Port fiel de ModifierTelekinesis (1.7.10): telecinese (Magneto) — lógica original integral (partículas/render na fase 4). */
+/** Port fiel de ModifierTelekinesis (1.7.10): telecinese (Magneto) integral — segurar/tiltar o
+ * agarrado (casos especiais throwables/creepers/chickens/melons/inanimates), mira por raytrace
+ * blocks + AABBs com regra de montaria (GRAB_DISTANCE/GRABBED_BY como no original), tecla
+ * TELEKINESIS via hero.isKeyPressed e doParticles (aura + corrente via props de render). */
 public class ModifierTelekinesis extends Modifier {
    public static final String KEY_TELEKINESIS = "TELEKINESIS";
 
@@ -111,10 +132,11 @@ public class ModifierTelekinesis extends Modifier {
 
                grabbed.fallDistance = 0.0F;
                if (entity.level().isClientSide()) {
-                  // fiel: doParticles(entity, grabbed) — partículas de cliente na fase 4
+                  this.doParticles(entity, grabbed);
                }
             } else if (!entity.level().isClientSide()) {
                float border = 0.2F;
+               int id = -1;
                Vec3 look = entity.getViewVector(1.0F);
                Vec3 src = Vectors.getPosition(entity, 1.0F).add(0.0, Vectors.getOffset(entity), 0.0);
                Vec3 dest = Vectors.add(src, Vectors.multiply(look, range));
@@ -122,6 +144,7 @@ public class ModifierTelekinesis extends Modifier {
                HitResult rt = entity.level().clip(new net.minecraft.world.level.ClipContext(src, dest,
                   net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, entity));
                Entity pointedEntity = null;
+               Vec3 hitVec = null;
                double length = rt != null ? rt.getLocation().distanceTo(src) : range;
                double newLength = length;
 
@@ -135,29 +158,123 @@ public class ModifierTelekinesis extends Modifier {
                      if (aabb.contains(src)) {
                         if (newLength >= 0.0) {
                            pointedEntity = target;
+                           hitVec = mopOpt.isPresent() ? mopOpt.get() : src;
                            newLength = 0.0;
                         }
                      } else if (mopOpt.isPresent()) {
-                        double d1 = src.distanceTo(mopOpt.get());
-                        if (d1 < newLength || newLength == 0.0) {
-                           pointedEntity = target;
-                           newLength = d1;
+                        double distance = src.distanceTo(mopOpt.get());
+                        if (distance < newLength || newLength == 0.0) {
+                           if (target != entity.getVehicle() || target.canRiderInteract()) {
+                              pointedEntity = target;
+                              hitVec = mopOpt.get();
+                              newLength = distance;
+                           } else if (newLength == 0.0) {
+                              pointedEntity = target;
+                              hitVec = mopOpt.get();
+                           }
                         }
                      }
                   }
                }
 
-               if (pointedEntity != null) {
-                  // fiel: agarra o alvo (GRAB_ID/GRABBED_BY) — lógica original de grab completa na fase 3 lote movimento
-                  Vars.GRAB_ID.set(entity, pointedEntity.getId()).sync();
-                  Vars.GRABBED_BY.set(pointedEntity, entity.getId()).sync();
+               if (pointedEntity != null && (newLength < length || rt == null)) {
+                  rt = new net.minecraft.world.phys.EntityHitResult(pointedEntity, hitVec);
+               }
+
+               if (rt instanceof net.minecraft.world.phys.EntityHitResult entityRt) {
+                  Entity hitEntity = entityRt.getEntity();
+                  id = hitEntity.getId();
+                  Vars.GRAB_DISTANCE.set(entity, Math.max(entity.distanceTo(hitEntity) - 2.0F, 0.0F) / range).sync();
+                  Vars.GRABBED_BY.set(hitEntity, entity.getId());
+               }
+
+               Vars.GRAB_ID.set(entity, id).sync();
+            }
+         }
+
+         if (entity.level().isClientSide() && FiskHeroes.proxy.isClientPlayer(entity)) {
+            Vars.TELEKINESIS.set(entity, hero.isKeyPressed(entity, KEY_TELEKINESIS)).sync();
+         }
+      }
+   }
+   // fiel: doParticles original (partículas de aura + corrente da telecinese)
+   // NOTA (1.21.1): sem o primeAndApply do anchor (campo refeito como AnchorHolder no port; o
+   // orient captura o membro sem o priming — ajuste fino no lote de props); os FX tomam
+   // ClientLevel (o metodo so roda no cliente, como o @SideOnly original); o yaw do orient e
+   // entity.yBodyRot (renderYawOffset 1.7) e o retorno do setup ajusta pos (molde interno do
+   // RenderPropParticles do port).
+   @net.neoforged.api.distmarker.OnlyIn(net.neoforged.api.distmarker.Dist.CLIENT)
+   private void doParticles(LivingEntity entity, Entity grabbed) {
+      HeroIteration iter = HeroTracker.iter(entity);
+      if (iter != null) {
+         HeroRenderer renderer = HeroRenderer.get(iter, entity);
+         List<RenderPropTelekinesis> aura = renderer.getProps(RenderPropTelekinesis.class, entity);
+         List<RenderPropTelekinesisChain> chain = renderer.getProps(RenderPropTelekinesisChain.class, entity);
+         if (!aura.isEmpty()) {
+            int i = Mth.floor(1.0 + Math.sqrt(grabbed.getBbWidth() * grabbed.getBbHeight()) * 10.0);
+            int index = 0;
+
+            for (RenderPropTelekinesis prop : aura) {
+               JsonCloud cloud = PropAccess.getCloud(prop);
+               if (cloud != null) {
+                  index++;
+                  java.util.Random rand = new java.util.Random(253151369061L + grabbed.tickCount / 6 * index * 7694536L);
+
+                  for (int j = 0; j < i; j++) {
+                     Vec3 vec3 = new Vec3(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
+                     Vec3 vec31 = new Vec3(rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0, rand.nextDouble() * 2.0 - 1.0).normalize();
+                     SHParticlesClient.spawnParticleClient(new EntitySHTelekinesisFX((ClientLevel)grabbed.level(), grabbed, cloud.color, vec3, vec31));
+                  }
                }
             }
          }
 
-         if (entity.level().isClientSide() && !entry.get(PowerProperty.IS_TOGGLE)) {
-            // fiel: tecla TELEKINESIS — cliente na fase 4
+         if (!chain.isEmpty()) {
+            Vec3 pos = entity.getPosition(1.0F).add(0.0, Vectors.getOffset(entity), 0.0);
+            Vec3 dest = Vectors.centerOf(grabbed);
+            float length = (float)pos.distanceTo(dest);
+            boolean isClientPlayer = FiskHeroes.proxy.isClientPlayer(entity);
+            boolean isFirstPerson = isClientPlayer && Minecraft.getInstance().options.getCameraType().isFirstPerson();
+            ModelBipedMultiLayer biped = null;
+            Matrix m = null;
+            if (!isClientPlayer) {
+               pos = new Vec3(pos.x, pos.y - 1.62F, pos.z);
+            }
+
+            float scale = Vars.SCALE.get(entity);
+            if (!isFirstPerson) {
+               biped = ModelHelper.getModel(entity);
+               pos = RenderPropParticles.setup(entity, m = new Matrix(), pos, scale);
+            }
+
+            for (RenderPropTelekinesisChain prop : chain) {
+               JsonCloud cloud = PropAccess.getCloud(prop);
+               if (cloud != null) {
+                  float[] offset = PropAccess.getOffset(prop, isFirstPerson);
+                  Vec3 offsets = Vectors.multiply(new Vec3(-offset[0], offset[1], offset[2]), scale / 16.0F);
+                  Vec3 v;
+                  if (isFirstPerson) {
+                     Player player = (Player)entity;
+                     float pitch = entity.getXRot();
+                     float yaw = entity.getYRot();
+                     pitch -= (pitch - player.xRotO) * 0.1F;
+                     yaw -= (yaw - player.yRotO) * 0.1F;
+                     v = Vectors.multiply(offsets, -1.0);
+                     v = v.xRot(-((float)Math.toRadians(pitch)));
+                     v = v.yRot(-((float)Math.toRadians(yaw)));
+                  } else {
+                     v = RenderPropParticles.orient(entity, biped, prop.anchor, offsets, m, false, entity.yBodyRot, scale, isClientPlayer);
+                  }
+
+                  v = Vectors.add(pos, v);
+
+                  for (float f = 0.0F; f <= length; f += 0.15F) {
+                     SHParticlesClient.spawnParticleClient(new EntitySHChainFX((ClientLevel)grabbed.level(), entity, grabbed, v, f / length, cloud.color));
+                  }
+               }
+            }
          }
       }
    }
+
 }
