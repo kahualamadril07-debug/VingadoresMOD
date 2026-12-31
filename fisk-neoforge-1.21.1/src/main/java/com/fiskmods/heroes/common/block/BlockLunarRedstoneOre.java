@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +28,7 @@ import org.joml.Vector3f;
 // randomTick como no redstone ore vanilla moderno (só a variante lit recebe randomTicks); o
 // setHarvestLevel("pickaxe", 1) 1.7 não tem correspondente (ferramenta correta via loot F7);
 // ícones viram modelo (assets F6). As partículas "reddust" usam DustParticleOptions (molde
-// EntityTrickArrow); isOpaqueCube (func_149662_c) vira isOcclusionShapeFullBlock.
+// EntityTrickArrow); isOpaqueCube (func_149662_c) vira canOcclude.
 public class BlockLunarRedstoneOre extends Block {
    private static final DustParticleOptions REDDUST = new DustParticleOptions(new Vector3f(1.0F, 0.0F, 0.0F), 1.0F);
 
@@ -109,27 +110,27 @@ public class BlockLunarRedstoneOre extends Block {
          double x1 = pos.getX() + level.random.nextFloat();
          double y1 = pos.getY() + level.random.nextFloat();
          double z1 = pos.getZ() + level.random.nextFloat();
-         if (l == 0 && !level.getBlockState(pos.above()).isOcclusionShapeFullBlock(level, pos.above())) {
+         if (l == 0 && !level.getBlockState(pos.above()).canOcclude()) {
             y1 = pos.getY() + 1 + d;
          }
 
-         if (l == 1 && !level.getBlockState(pos.below()).isOcclusionShapeFullBlock(level, pos.below())) {
+         if (l == 1 && !level.getBlockState(pos.below()).canOcclude()) {
             y1 = pos.getY() + 0 - d;
          }
 
-         if (l == 2 && !level.getBlockState(pos.south()).isOcclusionShapeFullBlock(level, pos.south())) {
+         if (l == 2 && !level.getBlockState(pos.south()).canOcclude()) {
             z1 = pos.getZ() + 1 + d;
          }
 
-         if (l == 3 && !level.getBlockState(pos.north()).isOcclusionShapeFullBlock(level, pos.north())) {
+         if (l == 3 && !level.getBlockState(pos.north()).canOcclude()) {
             z1 = pos.getZ() + 0 - d;
          }
 
-         if (l == 4 && !level.getBlockState(pos.east()).isOcclusionShapeFullBlock(level, pos.east())) {
+         if (l == 4 && !level.getBlockState(pos.east()).canOcclude()) {
             x1 = pos.getX() + 1 + d;
          }
 
-         if (l == 5 && !level.getBlockState(pos.west()).isOcclusionShapeFullBlock(level, pos.west())) {
+         if (l == 5 && !level.getBlockState(pos.west()).canOcclude()) {
             x1 = pos.getX() + 0 - d;
          }
 
@@ -145,9 +146,12 @@ public class BlockLunarRedstoneOre extends Block {
       return new ItemStack(ModBlocks.lunarRedstoneOre);
    }
 
-   // fiel: getExpDrop original — 1..5 de XP (o drop é redstone, nunca o próprio minério)
+   // fiel: getExpDrop original — 1..5 de XP (o drop é redstone, nunca o próprio minério;
+   // o gancho moderno é o spawnAfterBreak/tryDropExperience, molde BlockOreBase)
    @Override
-   public int getExpDrop(BlockState state, ServerLevel level, RandomSource random, BlockPos pos, int fortune) {
-      return Items.REDSTONE != this.asItem() ? 1 + random.nextInt(5) : 0;
+   public void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience) {
+      if (dropExperience && Items.REDSTONE != this.asItem()) {
+         this.tryDropExperience(level, pos, stack, UniformInt.of(1, 5));
+      }
    }
 }
