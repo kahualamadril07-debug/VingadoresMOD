@@ -2295,3 +2295,11 @@ Medição atualizada (convenção já aplicada): **~54 stubs <50%** e **~537 aus
 
 NOTAs: o array de equipamentos vem dos slots do tile (slot vazio = null, como no 1.7) porque `SHHelper.getEquipment(Container, int)` não existe no port (resultado idêntico via `getItemStack`); ícones por face/meta do iterator adiados aos modelos (assets F6); `getRenderBoundingBox` removido na 1.21.1 (culling pelo shape); NBT custom vazio nos dois lados como no original.
 
+## F6ce — TickrateHandler integral (2026-12-21, CI 52936489909 success)
+
+`TickrateHandler` integral fiel (código 5f7ffecb, SUCCESS de primeira): enum do tickrate dinâmico com `forceSlow` persistido em NBT (`ForceSlow`, contrato do comando forceslow), `onServerTick` (`ServerTickEvent.Post`, ex-Phase.END — força bruta ou `SpeedsterHelper.areAllPlayersSlowMotion` em todos os níveis via `getAllLevels()`) alimentando `mspt` de `updateServerTickrate`, `onClientTick` `@OnlyIn(CLIENT)` (pausado → 20 TPS; senão o mundo local via `tick(allSlow)`: `forceSlow>1` → `2+2*(2-f)`, `forceSlow!=0` → `4+16*(1-f)`, senão 4/20), `getForceSlow` e `getModifiedTickRate(long/int)` fiéis; registrado no `CommonProxy` (faltava — o stub nunca era registrado, `forceSlow` do comando não tinha efeito). Consumidores intocados (6 leituras de `clientTickrate` em sons/input).
+
+Medição atualizada (convenção já aplicada): **~53 stubs <50%** e **~536 ausentes** — F6ce tirou 1 (de ~54 / ~537).
+
+NOTA: o hack de reflection no `Timer` do cliente 1.7 (`field_74278_d`) sem equivalente na 1.21.1 — `updateClientTickrate` só publica o campo como no original (a manipulação do relógio do cliente é F7); no servidor o original também só escalava delays via `getModifiedTickRate`, então esse lado é integral sem ressalva.
+
