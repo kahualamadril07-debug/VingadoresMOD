@@ -6,7 +6,13 @@ import com.fiskmods.heroes.pack.exception.HeroPackMarketplaceException;
 
 import com.fiskmods.heroes.common.event.ClientEventHandler;
 import com.fiskmods.heroes.common.Navigator;
+import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.network.MessageHeroPacks;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
+import java.io.IOException;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.ChatFormatting;
 import com.mojang.logging.LogUtils;
 import io.netty.buffer.ByteBuf;
 import java.io.File;
@@ -22,8 +28,11 @@ import net.minecraft.world.entity.Entity;
 import org.slf4j.Logger;
 
 /**
- * Port fiel de HeroPackEngine (1.7.10): engine de heropacks (init/reload/sons/sync/avisos) — lógica original integral;
- * rede (MessageHeroPacks/eventos de tick) na fase 7; recursos do cliente (JSHeroesResources) na fase 4.
+ * Port fiel de HeroPackEngine (1.7.10): engine de heropacks (init/reload/sons/sync/avisos) — lógica original integral.
+ * Rede F7: onPlayerTick portado fiel (inertes ate os payloads alimentarem receive());
+ * onServerConnectionFromClient adiado (sem evento equivalente no 1.21.1; sync via payloads F7);
+ * onGuiOpen adiado (telas do marketplace ausentes, lote GUI); recursos do cliente
+ * (JSHeroesResources.doClientSync/syncResources) stubs da fase 4-cliente.
  */
 public enum HeroPackEngine {
    INSTANCE;
@@ -179,6 +188,74 @@ public enum HeroPackEngine {
    public void receive(ByteBuf slice, boolean done) {
       this.receivedSlices.add(slice);
       this.receivedAll = done;
+   }
+
+   // fiel: onPlayerTick original — aplica o sync de heropacks recebido (thread "Client HeroPack reloader")
+   // NOTA (1.21.1): PlayerTickEvent.Post (END) no lugar do evento 1.7 sem fase; a tela de reload
+   // (openReloadScreen) e o envio FinishSync sao stubs inertes ate GUI/F7 entrarem.
+   @SubscribeEvent
+   public void onPlayerTick(PlayerTickEvent.Post event) {
+      if (event.getEntity().level().isClientSide() && this.receivedAll) {
+         if (!this.receivedSlices.isEmpty()) {
+            ByteBuf buf = ByteBufSlicer.merge(this.receivedSlices);
+            int i = buf.readByte() & 255;
+            HeroPackEngine.ResourceReloadScope scope = i == 0 ? null : HeroPackEngine.ResourceReloadScope.values()[(i & 3) - 1];
+            boolean flushSoundCache = (i & 4) == 4;
+            boolean fromServer = buf.readBoolean();
+            if (scope != null || fromServer || JSHeroesResources.doClientSync()) {
+               if (fromServer) {
+                  HeroPackSerializer serializer = new HeroPackSerializer();
+                  Runnable runnable = FiskHeroes.proxy.openReloadScreen();
+
+                  try {
+                     serializer.fromBytes(buf.slice());
+                  } catch (IOException e) {
+                     e.printStackTrace();
+                  }
+
+                  INSTANCE.lastWorldIsServer = true;
+                  Thread t = new Thread(() -> {
+                     boolean flag = true;
+
+                     try {
+                        ClientEventHandler.INSTANCE.clearMessages();
+                        if (HeroPackLoader.INSTANCE.reloadFrom(serializer) > 0) {
+                           this.indexSounds(flushSoundCache);
+                           if (scope != null) {
+                              JSHeroesResources.syncResources(serializer, scope);
+                              flag = false;
+                           }
+                        }
+
+                        SHNetworkManager.wrapper.sendToServer(new MessageHeroPacks.FinishSync());
+                     } catch (Exception e) {
+                        Component message = Component.translatable("commands.fiskheroes.reload.error.client").withStyle(ChatFormatting.RED);
+                        ClientEventHandler.INSTANCE.addMessage(message);
+                        LOGGER.error("Client HeroPack reloading failed:");
+                        e.printStackTrace();
+                     } finally {
+                        if (flag) {
+                           runnable.run();
+                        }
+                     }
+                  }, "Client HeroPack reloader");
+                  t.setDaemon(true);
+                  t.start();
+               } else if (scope != null) {
+                  Thread t = new Thread(() -> {
+                     this.indexSounds(flushSoundCache);
+                     INSTANCE.reloadResources(scope);
+                  }, "Client HeroPack reloader");
+                  t.setDaemon(true);
+                  t.start();
+               }
+            }
+
+            this.receivedSlices.clear();
+         }
+
+         this.receivedAll = false;
+      }
    }
 
    public static HeroPackEngine.ReloadWarning warn(String message, Object... args) {
