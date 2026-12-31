@@ -31,7 +31,9 @@ public abstract class CommonProxy {
       this.registerEventHandler(com.fiskmods.heroes.common.event.CommonEntityHandler.INSTANCE);
       // fiel: registerEventHandler(CommonSuitHandler)
       this.registerEventHandler(com.fiskmods.heroes.common.event.hero.CommonSuitHandler.INSTANCE);
-      // fiel: registerEventHandler(HeroPackEngine/TickrateHandler/DataEventHandler/CommonEventHandler)
+      // fiel: registerEventHandler(TickrateHandler)
+      this.registerEventHandler(com.fiskmods.heroes.common.event.TickrateHandler.INSTANCE);
+      // fiel: registerEventHandler(HeroPackEngine/DataEventHandler/CommonEventHandler)
       // — handlers de eventos restantes na fase 4, registro lá
       // fiel: NetworkRegistry.registerGuiHandler — menus na fase 4/7
       new Thread(com.fiskmods.heroes.util.RewardHelper::fetchStats).start();
