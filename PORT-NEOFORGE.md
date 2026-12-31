@@ -2347,3 +2347,11 @@ Checagem completa do `ClientEventHandler` (366l): o núcleo (shadow domes, fila 
 
 Medição atualizada (convenção já aplicada): **~47 stubs <50%** e **~530 ausentes** — F6ck tirou 1 (de ~48 / ~531).
 
+## F6cl — ModifierTelekinesis integral (2026-12-21, CI 52961763240 success)
+
+`ModifierTelekinesis` integral fiel (código 50f004a4, SUCCESS de primeira): o núcleo (segurar o agarrado, casos especiais throwables/creepers/chickens/melons/inanimates) já era fiel; restaurados os 3 trechos simplificados do stub — (1) a mira: regra de montaria (`target != vehicle || canRiderInteract`, com o ramo `newLength == 0` do original), `hitVec`, promoção do ponto a entity-hit só se melhor que o bloco, `GRAB_DISTANCE = max(dist-2, 0)/range` com sync, `GRABBED_BY` SEM sync (como no original — o stub sincronizava) e `GRAB_ID` sempre setado (inclusive -1); (2) a tecla `TELEKINESIS` fiel (`hero.isKeyPressed` + `proxy.isClientPlayer`, removido o gate `IS_TOGGLE` inventado pelo stub); (3) `doParticles` implementado (aura determinística por seed `253151369061L + tick/6*index*7694536L` via `EntitySHTelekinesisFX` + corrente `EntitySHChainFX` com setup/orient de `RenderPropParticles`, `@OnlyIn(CLIENT)` como o `@SideOnly` original).
+
+Medição atualizada (convenção já aplicada): **~46 stubs <50%** e **~529 ausentes** — F6cl tirou 1 (de ~47 / ~530).
+
+NOTAs: sem o `primeAndApply` do anchor no `doParticles` (campo refeito como `AnchorHolder` no port; o `orient` captura o membro sem o priming — ajuste fino no lote de props); FX com `ClientLevel` (só roda no cliente); yaw do `orient` = `entity.yBodyRot` (renderYawOffset 1.7).
+
