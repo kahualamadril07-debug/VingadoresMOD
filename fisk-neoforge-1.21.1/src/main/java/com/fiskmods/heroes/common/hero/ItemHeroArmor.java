@@ -14,6 +14,7 @@ import com.fiskmods.heroes.common.hero.power.Power;
 import com.fiskmods.heroes.common.item.ITachyonCharged;
 import com.fiskmods.heroes.common.item.ItemTachyonDevice;
 import com.fiskmods.heroes.common.item.ModItems;
+import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.item.weapon.IDualItem;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.PackReference;
@@ -36,13 +37,20 @@ import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
 
 /**
  * Port fiel de ItemHeroArmor (1.7.10) — 604 linhas originais: armadura de super-herói (4 peças).
  * TODAS as constantes/tags NBT originais (HeroType/Temp/Upgrades/Equipment/NeedsUnlock) e comportamentos
  * (canPlayerWear/getArmorType/damageArmor/tooltip completo/create/get/set/Upgrades/Weapons/Survival).
  * Adaptacoes 1.21.1: NBT -> CustomData; ISpecialArmor/battlegear/render de modelo (cliente) nas fases 4/5.
+ * getArmorModel portado como HeroArmorExtension (IClientItemExtensions); func_150895_a (getSubItems)
+ * delegava ao getListItems ja portado (subitens criativos via evento F7); getIcon/icons adiados aos
+ * assets F6; isBookEnchantable omitido (tipos de encantamento 1.7 sem equivalente moderno).
  */
 public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemListEntry {
    public static final Map<String, Integer> CREATIVE_TAB_ALT = new HashMap<>();
@@ -260,6 +268,49 @@ public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemLi
       if (!isSurvival(stack)) {
          list.add(Component.translatable("tooltip.suit.creative").withStyle(ChatFormatting.RED));
       }
+   }
+
+   // fiel: func_77659_a (onItemRightClick) — so veste se pode usar (canPlayerWear)
+   @Override
+   public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+      return this.canPlayerWear(player, player.getItemInHand(hand)) ? super.use(level, player, hand) : InteractionResultHolder.pass(player.getItemInHand(hand));
+   }
+
+   // fiel: isValidArmor original — tipo confere e (jogador animado) canPlayerWear; sem chamador
+   // vanilla na 1.21.1 (equip e livre) — API preservada; o gate vale hoje no use() acima.
+   public boolean isValidArmor(ItemStack stack, int armorType, Entity entity) {
+      if (this.getType().ordinal() == armorType) {
+         return entity instanceof Player player && !DisplayEntity.isInanimate(entity) ? this.canPlayerWear(player, stack) : true;
+      } else {
+         return false;
+      }
+   }
+
+   // fiel: func_82789_a (getIsRepairable) — repara com gema de tutridium (molde ItemCapsShield)
+   @Override
+   public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
+      return repairCandidate.getItem() == ModItems.tutridiumGem || super.isValidRepairItem(stack, repairCandidate);
+   }
+
+   // fiel: getArmorDisplay original retornava 0 — hook de HUD de armadura 1.7 sem equivalente
+   // moderno (API preservada).
+   public int getArmorDisplay(Player player, ItemStack armor, int slot) {
+      return 0;
+   }
+
+   // fiel: getArmorTexture original — textura do HeroRenderer da iteracao (@OnlyIn: o renderer de
+   // modelo resolve a textura sozinho hoje; API preservada p/ o cliente).
+   @net.neoforged.api.distmarker.OnlyIn(net.neoforged.api.distmarker.Dist.CLIENT)
+   public String getArmorTexture(ItemStack stack, Entity entity, int slot, String type) {
+      HeroIteration iter = get(stack);
+      if (iter != null) {
+         ResourceLocation location = HeroRenderer.get(iter, entity).getTexture(stack, entity, slot);
+         if (location != null) {
+            return location.toString();
+         }
+      }
+
+      return null;
    }
 
    // fiel: itens da aba criativa (lógica original integral)
