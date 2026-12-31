@@ -2376,3 +2376,8 @@ Medição atualizada (convenção já aplicada): **~44 stubs <50%** e **~527 aus
 Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~521 ausentes** — F6co tirou 1 (de ~44 / ~527).
 
 NOTAs: som de queda `game.player.hurt.fall.big/small` → `PLAYER_HURT` (nomes big/small inexistentes); `getEnabledModifier` singular → stream `findFirst` do plural.
+## F6cp — ClientRenderHandler: fiação restante fiel (2026-12-21, CI 52975570516 success)
+
+Auditoria do `ClientRenderHandler` (480l orig × 272l port): os 4 "ausentes" adjudicados — `onClientTick` já dividido em Pre/Post fiéis (START: `FlightMouseManager`/`GunEffectManager` + agora o loop de `SHClientUtils.updatePrevMotion` por jogador, que existia sem chamador desde F6cj), `onRenderPlayerSpecialsPost` já integral como `HeroPlayerLayer` (F6q: `renderItemIn3rdPerson` + `EquipmentRenderer.render`), flechas do `Specials.Pre` já em `HeroArrowsLayer` (F6w). Fixes fiéis: o clamp de pausa lia `gamma` por decode errado — `field_151451_c` é `renderDistanceChunks` (gammaSetting é `field_74333_Y`), corrigido para `renderDistance > 16 → 16` + `field_74350_i` (limitFramerate) `0 → 120`, guardas OptiFine/Angelica sempre-verdadeiras no NeoForge 1.21.1 (NOTA). Upkeep do `fakePlayer` próprio (`EntityRenderItemPlayer`, campo restaurado) ligado; metade do livro (`GuiSuperheroesBook.fakePlayer`) omitida com NOTA (GUI ausente no port). Permanecem adiados documentados no javadoc: `onFogColors` (estado `nightVision`/RenderPropNightVision sem classe, lote asm/render), capa de disfarce/supressão de capa do Specials.Pre, `PlayerPerspective.tick` (classe ausente), bloco speedster do FOV.
+
+Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~519 ausentes** — F6cp tirou 2 (de ~43 / ~521).
