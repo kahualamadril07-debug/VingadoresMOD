@@ -2287,3 +2287,11 @@ Medição atualizada (convenção já aplicada): **~57 stubs <50%** e **~540 aus
 
 NOTAs: `getMaxDamage` dual sobrescrito como no original, mas o componente `MAX_DAMAGE` segue o base (quebra efetiva dual adiada) e os subitens criativos normal+dual (`getSubItems`) adiados p/ evento F7 (molde F6by); `ItemTacticalTonfa` segue stub (depende de `TonfaState`, ausente no port, p/ `onEntitySwing`/`onEntitySwingOffHand` via `Vars.TONFA_STATE` + reparo com `ModItems.handle`).
 
+## F6cd — Suit Iterator + Suit Database integrais (2026-12-21, CI 52933247222 success após fix de import)
+
+Três integrais fiéis (código 895b319a → fix `7866571a` import `net.minecraft.world.ItemInteractionResult`): `BlockSuitIterator` integral — `Material.iron` do ctor original (o stub usava ground), metadata 0/1 vira `POWERED`, clique com `mayUseItemAt` (GUI 6 adiada à F7, molde `BlockSuitFabricator`) e `neighborChanged` fiel: borda de subida (`hasNeighborSignal` aqui ou acima) agenda tick de 1 (tickRate 1.7; `updateTick` era no-op) e, no servidor, avança o traje do manequim acima para a próxima iteração não-vanity (loop fiel `getIteration(id+1)`/`isVanity`, `ItemHeroArmor.set(stack, iter, false)` nos 4 slots, `levelEvent(1000)`, `setChanged`); borda de descida só reagenda. `TileEntitySuitDatabase` integral: `tick()` fiel (`openTimer` +0.2 com uso / decaimento `(1-x*0.9)/2` sem uso, clamp 0..1) via ticker novo no `BlockSuitDatabase` (molde `BlockPizzaBox`), `receive(Player, FriendlyByteBuf)` fiel ±1 (rede F7 adiada, sem chamador — molde `TileEntityTreadmill`); `BlockSuitDatabase` ganha o ticker mantendo modelo/codec.
+
+Medição atualizada (convenção já aplicada): **~54 stubs <50%** e **~537 ausentes** — F6cd tirou 3 (de ~57 / ~540).
+
+NOTAs: o array de equipamentos vem dos slots do tile (slot vazio = null, como no 1.7) porque `SHHelper.getEquipment(Container, int)` não existe no port (resultado idêntico via `getItemStack`); ícones por face/meta do iterator adiados aos modelos (assets F6); `getRenderBoundingBox` removido na 1.21.1 (culling pelo shape); NBT custom vazio nos dois lados como no original.
+
