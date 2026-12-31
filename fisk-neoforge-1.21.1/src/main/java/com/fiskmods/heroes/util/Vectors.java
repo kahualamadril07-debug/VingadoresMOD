@@ -181,7 +181,7 @@ public class Vectors {
    public static Vec3 getYawOffset(Entity entity, double xOffset, double yOffset, double zOffset, float partialTicks) {
       Vec3 offset = rotateAroundY(
          new Vec3(xOffset, yOffset, zOffset),
-         -(entity.yRot - (entity.yRot - entity.yRotO) * partialTicks) * (float)Math.PI / 180.0F
+         -(entity.getYRot() - (entity.getYRot() - entity.yRotO) * partialTicks) * (float)Math.PI / 180.0F
       );
       return partialTicks == 1.0F
          ? new Vec3(entity.getX() + offset.x, entity.getY() + getOffset(entity) + offset.y, entity.getZ() + offset.z)
