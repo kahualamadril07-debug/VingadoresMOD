@@ -2303,3 +2303,11 @@ Medição atualizada (convenção já aplicada): **~53 stubs <50%** e **~536 aus
 
 NOTA: o hack de reflection no `Timer` do cliente 1.7 (`field_74278_d`) sem equivalente na 1.21.1 — `updateClientTickrate` só publica o campo como no original (a manipulação do relógio do cliente é F7); no servidor o original também só escalava delays via `getModifiedTickRate`, então esse lado é integral sem ressalva.
 
+## F6cf — ItemQuiver integral (2026-12-21, CI 52940276285 success após fix inventoryTick)
+
+`ItemQuiver` integral fiel (código 8350912d → fix `fd8829ae` `inventoryTick` é o nome 1.21.1 do `onInventoryTick` 1.7): modo auto (meta>0 no 1.7 → `CUSTOM_DATA` "Auto", molde `ItemCapsShield`; `isAuto`/`setAuto` estáticos) puxa 1 flecha do inventário principal a cada 8 ticks no servidor quando não segurado (`InventoryQuiver.FACTORY.create(player, slot)`, validação `isItemValid` = trickArrow, `addItemStackToInventory`, `shrink(1)`), clique chama `InventoryQuiver.FACTORY.openGui(player)` fiel (a fábrica no port só garante a tag — menus F7), nome com sufixo `.auto` quando auto, encantabilidade 10 e `canEquip` sempre true mantidos.
+
+Medição atualizada (convenção já aplicada): **~52 stubs <50%** e **~535 ausentes** — F6cf tirou 1 (de ~53 / ~536).
+
+NOTAs: `func_77616_k` (isItemTool) sem equivalente moderno omitido; a guarda `ContainerItem.isInstance` (não repor com a GUI da aljava aberta) omitida (`ContainerItem` não portado — volta com a GUI F7); subitens criativos normal/auto adiados ao evento F7 (molde F6by); ícones por meta adiados aos modelos (assets F6).
+
