@@ -57,6 +57,8 @@ import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.client.sound.MovingSoundColdGun;
 import com.fiskmods.heroes.client.sound.MovingSoundSpodermen;
 import com.fiskmods.heroes.client.sound.SHSounds;
+import com.fiskmods.heroes.client.pack.json.hero.TextureGetter;
+import com.fiskmods.heroes.client.render.hero.effect.HeroEffectManager;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.util.SHReflection;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
@@ -78,13 +80,14 @@ import net.minecraft.world.phys.Vec3;
  * Entram aqui apenas o que compila e roda no 1.21.1; o restante tem lote próprio:
  * - registros de keybind, ClientInputHandler, ClientEventHandler e do GuiOverlay:
  *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
- * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, TextureGetter,
- *   HeroEffectManager/HeroEffects, AngelicaCompat, handler
- *   Battlegear, ProjectileRenderHandler (F4g),
- *   EffectRenderHandler (F4k) e JSHeroesResources — lotes book/effects(JS)/render/packs;
- * - formatos de conquista ALL_SUITS/ALL_ARROWS e renderers de entidade/item/tile,
- *   texturas (HeroTextureMap/IconTextureMap), SHVillagers — lotes
- *   render/texture (Fase 4 resto/F7);
+ * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, HeroEffects,
+ *   AngelicaCompat, handler Battlegear e JSHeroesResources — lotes
+ *   book/effects(JS)/render/packs (TextureGetter/HeroEffectManager já
+ *   registrados no preInit, como no original);
+ * - formatos de conquista ALL_SUITS/ALL_ARROWS, renderers de item e block
+ *   handlers (ISimpleBlockRenderingHandler sem equivalente 1.21.1; tile e
+ *   entidade já via EntityRenderersEvent em FiskHeroes), texturas
+ *   (HeroTextureMap/IconTextureMap) e SHVillagers — lotes render/texture (F7);
  * - playSound: ramos spodermen/cold_gun implementados (MovingSoundSpodermen/
  *   ColdGun, lote sound F4i); absorb/creetle_fly com os lotes tile/entity;
  *   openReloadScreen (GuiScreenReloading): lote gui;
@@ -143,22 +146,25 @@ public class ClientProxy extends CommonProxy {
       this.registerEventHandler(ProjectileRenderHandler.INSTANCE);
       this.registerEventHandler(EffectRenderHandler.INSTANCE);
       ArrowRendererManager.register(); // fiel: ClientProxy original (preInit)
+      TextureGetter.registerFunctions(); // fiel: preInit original
+      HeroEffectManager.register(); // fiel: preInit original
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
-      // (ver javadoc da classe) entram com suas classes.
+      // (Book/PageParserSH, WidgetType, HeroEffects, AngelicaCompat, Battlegear,
+      // JSHeroesResources) entram com suas classes (ver javadoc da classe).
    }
 
    @Override
    public void init() {
       super.init();
       // fiel: SHAchievements.ALL_SUITS/ALL_ARROWS com formatos de estatística — lote advancements (Fase 7)
-      // fiel: ArrowRendererManager.register() — lote render
       com.fiskmods.heroes.client.render.equipment.EquipmentRenderer.register();
       SHResourceHandler.register();
       com.fiskmods.heroes.client.render.hero.property.RenderProps.register(); // fiel: ClientProxy original (L224)
       HeroTextureMap.register();
       IconTextureMap.register();
-      // fiel: SHVillagers.registerClient() — lote villager
-      // fiel: registerEntityRenderers()/registerItemRenderers()/registerTileRenderers() — lotes render (Fase 4 resto)
+      // fiel: registerEntityRenderers()/registerTileRenderers() originais via
+      // EntityRenderersEvent.RegisterRenderers (listeners em FiskHeroes);
+      // SHVillagers.registerClient() — lote villager (classe ausente no port).
       // fiel: Engine.init(MCGameboiiSystem, MCDisplayScreen) + reloadResources + triggers Batfish (lote gameboii F5f)
       Engine.init(new MCGameboiiSystem(), new MCDisplayScreen());
       Engine.reloadResources();
