@@ -2355,3 +2355,11 @@ Medição atualizada (convenção já aplicada): **~46 stubs <50%** e **~529 aus
 
 NOTAs: sem o `primeAndApply` do anchor no `doParticles` (campo refeito como `AnchorHolder` no port; o `orient` captura o membro sem o priming — ajuste fino no lote de props); FX com `ClientLevel` (só roda no cliente); yaw do `orient` = `entity.yBodyRot` (renderYawOffset 1.7).
 
+## F6cm — EntityShadowDome integral (2026-12-21, CI 52965526729 success após fix RemovalReason)
+
+`EntityShadowDome` integral fiel (código a2ad07dd → fix `35fc1356` `Entity.RemovalReason` nested): o stub só tinha acessoors; adicionados o `tick()` fiel (`castTimer` sobe/dissolve a `0.5/raio`, servidor dissolve ao expirar `duration`/caster morto/sem `Modifier.SHADOWDOME`, cliente alimenta o `ShadowDome` de luz via `ClientEventHandler.addShadow/removeShadow`), o cleanup de `setDead` via `remove(RemovalReason)` (`LIGHTSOUT_ID = -1` no servidor, `removeShadow` no cliente), o NBT fiel (`CastTimer`/`Dissolving`/`OwnerUUID`/`ModifierEntry` com refresh de raio/duração), o som `DISSOLVE` no `setDissolving` (via `modifierEntry.dispatchSoundAtEntity`, molde `ModifierArrowCatching`), `getDuration()` e os overrides `canBeCollidableWith=false`/`shouldRenderAtSqrDistance=true`. O `IEntityAdditionalSpawnData` 1.7 (caster/entry/raio/duração) virou DWs sincronizados `RADIUS`/`DURATION` (o `RenderShadowDome` lê o raio no cliente; o `modifierEntry` segue só-servidor via NBT).
+
+Medição atualizada (convenção já aplicada): **~45 stubs <50%** e **~528 ausentes** — F6cm tirou 1 (de ~46 / ~529).
+
+NOTAs: brightness com `ASMHooksClient.preserveLightValues` e eyeHeight 0 adiados ao lote render/ASM (o renderer usa o `ShadowDome` de luz); `func_70039_c` (só salva com caster jogador) sem equivalente moderno limpo, omitido.
+
