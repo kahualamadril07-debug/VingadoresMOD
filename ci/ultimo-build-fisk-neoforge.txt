@@ -19,84 +19,61 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.41s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.38s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.45s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.54s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.67s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.91s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.92s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.21s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.72s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.71s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.72s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.80s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.04s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.62s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.16s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.62s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.06s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.58s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.07s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.31s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.53s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.43s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.30s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.67s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.67s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.23s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.46s
-Total runtime: 25.42s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.80s
+Total runtime: 33.04s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:13: error: package net.minecraft.client.renderer.blockdamage does not exist
-import net.minecraft.client.renderer.blockdamage.DestroyBlockProgress;
-                                                ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:142: error: cannot find symbol
-      Function<TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>>, Predicate<DestroyBlockProgress>> func
-                                                                ^
-  symbol:   class DestroyBlockProgress
-  location: class SHClientUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:142: error: cannot find symbol
-      Function<TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>>, Predicate<DestroyBlockProgress>> func
-                                                                                                  ^
-  symbol:   class DestroyBlockProgress
-  location: class SHClientUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:148: error: cannot find symbol
-      Map<?, DestroyBlockProgress> damagedBlocks = SHReflection.damagedBlocksField.get(Minecraft.getInstance().levelRenderer);
-             ^
-  symbol:   class DestroyBlockProgress
-  location: class SHClientUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:150: error: cannot find symbol
-         TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>> f = (x, y, z) -> t -> x == t.getX() && y == t.getY() && z == t.getZ();
-                                                          ^
-  symbol:   class DestroyBlockProgress
-  location: class SHClientUtils
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/util/SHClientUtils.java:152: error: cannot find symbol
-         for (DestroyBlockProgress progress : damagedBlocks.values()) {
-              ^
-  symbol:   class DestroyBlockProgress
-  location: class SHClientUtils
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientEventHandler.java:193: error: cannot find symbol
+   public void onItemTooltip(RenderTooltipEvent.Gather event) {
+                                               ^
+  symbol:   class Gather
+  location: class RenderTooltipEvent
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-6 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798715542636.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798717150285.json
 
 FAILURE: Build failed with an exception.
 
@@ -108,5 +85,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m
+BUILD FAILED in 1m 7s
 2 actionable tasks: 2 executed
