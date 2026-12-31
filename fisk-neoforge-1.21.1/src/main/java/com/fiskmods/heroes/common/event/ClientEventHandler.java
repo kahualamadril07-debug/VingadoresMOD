@@ -6,14 +6,12 @@ import com.fiskmods.heroes.client.sound.SHSounds;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.data.world.SHMapData;
 import com.fiskmods.heroes.common.data.world.ShadowDome;
-import com.fiskmods.heroes.common.hero.ItemHeroArmor;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -28,13 +26,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Port fiel de ClientEventHandler (1.7.10) — núcleo: shadow domes, fila de mensagens do chat,
- * sensibilidade do mouse no scope, tick do SHMapData e tooltip do traje criativo.
+ * sensibilidade do mouse no scope e tick do SHMapData (a linha criativa do tooltip do traje
+ * mora no appendHoverText do ItemHeroArmor — RenderTooltipEvent 1.21.1 sem lista mutavel).
  * Hooks adiados (ver notas no corpo): onGuiOpen (GuiScreenReloading nao portada),
  * onInitGuiPost/onDrawScreenPost (botoes de tela — GUI F7; splash sem campo na TitleScreen moderna),
  * onPlaySoundSource/onPlayStreamingSource (sem evento NeoForge equivalente — lote de sons F7),
@@ -185,19 +183,9 @@ public enum ClientEventHandler {
          }
       }
    }
-   // fiel: onItemTooltip original (ItemTooltipEvent 1.7) — traje criativo ganha a linha vermelha;
-   // NOTA (1.21.1): o ramo da aba criativa (TAB_SUITS + slotField da GuiContainerCreative, linha
-   // "tooltip.suit.cycleAlt" com x/y da iteracao) omitido — telas refeitas (GUI F7) e slotField
-   // null no SHReflection; o evento vira RenderTooltipEvent do NeoForge.
-   @SubscribeEvent
-   public void onItemTooltip(RenderTooltipEvent event) {
-      if (event.getItemStack().getItem() instanceof ItemHeroArmor) {
-         if (!ItemHeroArmor.isSurvival(event.getItemStack())) {
-            event.getToolTip().add(Component.translatable("tooltip.suit.creative").withStyle(ChatFormatting.RED));
-         }
-      }
-   }
-
+   // fiel: onItemTooltip original omitido neste handler — o RenderTooltipEvent 1.21.1 nao expoe
+   // a lista mutavel de Components; a linha incondicional (tooltip.suit.creative) mora no
+   // appendHoverText do ItemHeroArmor e o ramo cycleAlt da aba criativa e F7 (telas refeitas).
    // fiel: onConfigChanged/onDisconnectFromServer originais omitidos — a config 1.21.1 (ModConfigSpec
    // NeoForge) recarrega sozinha; o SHConfig.load/save manual 1.7 nao tem equivalente nem efeito.
    // fiel: onGuiOpen original omitido — GuiScreenReloading nao portada (tela interna F7).

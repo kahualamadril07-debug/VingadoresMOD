@@ -253,6 +253,13 @@ public class ItemHeroArmor extends ArmorItem implements ITachyonCharged, IItemLi
          CompoundTag tag = getTag(stack);
          list.add(Component.literal(tag.contains(TAG_HERO) ? tag.getString(TAG_HERO) : "null").withStyle(ChatFormatting.DARK_GRAY));
       }
+
+      // fiel: onItemTooltip original (ClientEventHandler 1.7.10) — traje criativo ganha a linha
+      // vermelha no fim do tooltip (RenderTooltipEvent 1.21.1 nao expoe a lista mutavel; o ramo
+      // cycleAlt da aba criativa e F7 — ver a NOTA em ClientEventHandler)
+      if (!isSurvival(stack)) {
+         list.add(Component.translatable("tooltip.suit.creative").withStyle(ChatFormatting.RED));
+      }
    }
 
    // fiel: itens da aba criativa (lógica original integral)
