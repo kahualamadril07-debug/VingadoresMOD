@@ -9,6 +9,7 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+import com.fiskmods.heroes.common.entity.player.EntityRenderItemPlayer;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
@@ -44,22 +45,22 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * Port fiel de ClientRenderHandler (1.7.10): FOV, ticks de render, overlays e
  * cancelamento de render de jogadores invisíveis/stealth.
  * Adiados por lote (comportamento fiel preservado quando entrarem):
- * - fakePlayer de render (EntityRenderItemPlayer/EntityBookPlayer) e animações
- *   do Gameboii — lote gui/entity de cliente;
+ * - fakePlayer do livro (GuiSuperheroesBook.fakePlayer) — GUI ausente no port;
+ *   o fakePlayer proprio (EntityRenderItemPlayer) tem upkeep fiel no tick;
  * - PlayerPerspective (tick/renderTick) — lote perspective;
  * - troca do headwear (fixHatLayer), pose dual do Pre, supressão de capa e
  *   capa de disfarce (Specials.Pre) — sem equivalente direto 1.21.1, ver NOTAs
  *   nos handlers; flechas cravadas do Specials.Pre em HeroArrowsLayer (Fase 6w);
  * - fog de visão noturna (ASMHooksClient.nightVision) — lote asm/render;
  * - bloco do atributo speedster no FOV (SHAttributes ainda sem o atributo) e
- *   movimento interpolado (SHClientUtils.getCurrMotion) — lotes atributo/utils;
- * - updatePrevMotion por jogador — lote SHClientUtils.
+ *   movimento interpolado (SHClientUtils.getCurrMotion) — lotes atributo/utils.
  */
 public enum ClientRenderHandler {
    INSTANCE;
 
    public static float renderTick;
    public static float renderTickPartial;
+   public static EntityRenderItemPlayer fakePlayer; // fiel: campo original :75
    private float prevGamma = -1.0F;
 
    ClientRenderHandler() {
@@ -152,8 +153,16 @@ public enum ClientRenderHandler {
       }
 
       if (mc.level == null || mc.isPaused()) {
-         if (mc.options.gamma().get() > 16.0) {
-            mc.options.gamma().set(16.0);
+         // fiel: field_151451_c (renderDistanceChunks) > 16 sem OptiFine/Angelica → 16;
+         // NOTA (1.21.1): sem OptiFine/Angelica no NeoForge 1.21.1 — guarda sempre verdadeira.
+         // (o port anterior lia gamma por decode errado — gammaSetting e field_74333_Y.)
+         if (mc.options.renderDistance().get() > 16) {
+            mc.options.renderDistance().set(16);
+         }
+
+         // fiel: field_74350_i (limitFramerate) == 0 → 120
+         if (mc.options.framerateLimit().get() == 0) {
+            mc.options.framerateLimit().set(120);
          }
       }
 
@@ -162,7 +171,13 @@ public enum ClientRenderHandler {
          GameboiiButtons.update();
       }
 
-      // NOTA (lote gui/entity): upkeep dos fakePlayers (EntityRenderItemPlayer/EntityBookPlayer).
+      // fiel: upkeep dos fakePlayers originais — metade do livro (GuiSuperheroesBook.fakePlayer)
+      // omitida por a GUI nao existir no port; a propria (EntityRenderItemPlayer) mantem-se viva.
+      if (fakePlayer != null && fakePlayer.level() == mc.level) {
+         fakePlayer.tick();
+      } else if (mc.level != null) {
+         fakePlayer = new EntityRenderItemPlayer();
+      }
    }
 
    // fiel: onClientTick START — voo por mouse e efeitos de arma por tick
@@ -172,7 +187,9 @@ public enum ClientRenderHandler {
       if (mc.level != null && !mc.isPaused()) {
          FlightMouseManager.update();
          GunEffectManager.update();
-         // NOTA (lote SHClientUtils): updatePrevMotion de cada jogador do mundo.
+         for (Player other : mc.level.players()) {
+            SHClientUtils.updatePrevMotion(other);
+         }
       }
    }
 
