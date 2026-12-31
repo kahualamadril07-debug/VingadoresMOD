@@ -2401,3 +2401,8 @@ Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~516 aus
 `ItemVel9` (velocity_nine) integral fiel — o port era só o ctor: `finishUsingItem` (consome 1 fora do criativo, server-side: VELOCITY_9 com amplifier crescente/duração dividida, cura SPEED_SICKNESS concedendo `SHAchievements.SPEED_CURE.award`, devolve GLASS_BOTTLE), duração de uso 32, animação DRINK, `use` via `startUsingItem` (molde `ItemTrickArrow`) e `isFoil` do `hasEffect(stack, pass=0)`. Cor/overlay de textura e `isFull3D` ficam nos modelos JSON (lote de assets, NOTA no código).
 
 Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~515 ausentes** — F6ct tirou 1 stub (de ~43 / ~516).
+## F6cu — Vectors integral (2026-12-21, CI 52985025708 success após fix yRot)
+
+`Vectors` integral fiel (código d788d1ed → fix bc437e51 `getYRot()`): adicionados os 10 métodos restantes — `getYawOffset` ×2 (offset rotacionado por `rotateAroundY` de `-(yaw interpolado)` + posição/`getEyePosition` + `getOffset`, decodes `field_70177_z`=rotationYaw/`field_70126_B`=prevRotationYaw), `copyFrom` (Vec3 imutável: devolve cópia de `from`, NOTA), projeções `xz`/`yx`/`yz`, `bez` quadrático (Vec3 via projeções + Point2d via lerp duplo), `lerp(Point2d)`, `avg(Point2d)` e `fromPoint` — todos sobre o `VecMath.Point2d/Point3f` do port (shim de javax.vecmath já existente). `yRot` é privado no 1.21.1 (`yRotO` público) — acessor `getYRot()`.
+
+Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~505 ausentes** — F6cu tirou 10 (de ~42 / ~515).
