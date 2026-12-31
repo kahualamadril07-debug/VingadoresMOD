@@ -2279,3 +2279,11 @@ Medição atualizada (convenção já aplicada): **~61 stubs <50%** e **~544 aus
 
 NOTAs: a forma/colisão por espessura e direção (`BlockIceLayer`) adiadas ao lote do bloco integral — o item funciona sobre a forma cheia do stub atual.
 
+## F6cc — Armas base + par DualOpt integrais (2026-12-21, CI 52929545769 success)
+
+Quatro integrais fiéis (código ca200b6f, SUCCESS de primeira): `ItemSwordSH` reescrita sobre `ItemUntextured` (o original é `ItemSword(IRON)` com `getItemAttributeModifiers` substituído pelo modificador único `attackDamage` — molde `ItemCapsShield`: `ItemAttributeModifiers` no ctor, `fiskheroes:weapon_modifier`, MAINHAND, sem modifier de velocidade como no 1.7; `registerIcons` vazio omitido/assets F6); `ItemDualOptWeapon` integral sobre `ItemUntextured implements IDualOptionalItem, IPunchWeapon` (stacksTo 1, durabilidade, encantabilidade 10 via `getEnchantmentValue`, `getMaxDamage` dual ×1.5, `getName` sufixo `.dual` via `getDescriptionId`, `hurtEnemy`/`mineBlock` 1/2 com `getDestroySpeed != 0` molde CapsShield, métodos battlegear2 preservados sem interface — mod ausente, `onBlockStartBreak` omitido sem hook) e `ItemDualOptSword` sobre a nova `ItemSwordSH` com os mesmos métodos dual/battlegear (katana/chokuto 6.5F/800); `ItemRuptureScythe` corrigida (o stub estendia `ItemDualOptWeapon(7.0F, 1000)`; o original é `ItemSwordSH(5.0F, 800)` com `UseAnim.NONE`, duração de uso 0 e `use` pass).
+
+Medição atualizada (convenção já aplicada): **~57 stubs <50%** e **~540 ausentes** — F6cc tirou 4 (de ~61 / ~544).
+
+NOTAs: `getMaxDamage` dual sobrescrito como no original, mas o componente `MAX_DAMAGE` segue o base (quebra efetiva dual adiada) e os subitens criativos normal+dual (`getSubItems`) adiados p/ evento F7 (molde F6by); `ItemTacticalTonfa` segue stub (depende de `TonfaState`, ausente no port, p/ `onEntitySwing`/`onEntitySwingOffHand` via `Vars.TONFA_STATE` + reparo com `ModItems.handle`).
+
