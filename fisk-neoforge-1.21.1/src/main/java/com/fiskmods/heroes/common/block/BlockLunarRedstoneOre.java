@@ -27,7 +27,7 @@ import org.joml.Vector3f;
 // randomTick como no redstone ore vanilla moderno (só a variante lit recebe randomTicks); o
 // setHarvestLevel("pickaxe", 1) 1.7 não tem correspondente (ferramenta correta via loot F7);
 // ícones viram modelo (assets F6). As partículas "reddust" usam DustParticleOptions (molde
-// EntityTrickArrow); isOpaqueCube (func_149662_c) vira BlockState.isOpaque.
+// EntityTrickArrow); isOpaqueCube (func_149662_c) vira isOcclusionShapeFullBlock.
 public class BlockLunarRedstoneOre extends Block {
    private static final DustParticleOptions REDDUST = new DustParticleOptions(new Vector3f(1.0F, 0.0F, 0.0F), 1.0F);
 
@@ -109,27 +109,27 @@ public class BlockLunarRedstoneOre extends Block {
          double x1 = pos.getX() + level.random.nextFloat();
          double y1 = pos.getY() + level.random.nextFloat();
          double z1 = pos.getZ() + level.random.nextFloat();
-         if (l == 0 && !level.getBlockState(pos.above()).isOpaque()) {
+         if (l == 0 && !level.getBlockState(pos.above()).isOcclusionShapeFullBlock(level, pos.above())) {
             y1 = pos.getY() + 1 + d;
          }
 
-         if (l == 1 && !level.getBlockState(pos.below()).isOpaque()) {
+         if (l == 1 && !level.getBlockState(pos.below()).isOcclusionShapeFullBlock(level, pos.below())) {
             y1 = pos.getY() + 0 - d;
          }
 
-         if (l == 2 && !level.getBlockState(pos.south()).isOpaque()) {
+         if (l == 2 && !level.getBlockState(pos.south()).isOcclusionShapeFullBlock(level, pos.south())) {
             z1 = pos.getZ() + 1 + d;
          }
 
-         if (l == 3 && !level.getBlockState(pos.north()).isOpaque()) {
+         if (l == 3 && !level.getBlockState(pos.north()).isOcclusionShapeFullBlock(level, pos.north())) {
             z1 = pos.getZ() + 0 - d;
          }
 
-         if (l == 4 && !level.getBlockState(pos.east()).isOpaque()) {
+         if (l == 4 && !level.getBlockState(pos.east()).isOcclusionShapeFullBlock(level, pos.east())) {
             x1 = pos.getX() + 1 + d;
          }
 
-         if (l == 5 && !level.getBlockState(pos.west()).isOpaque()) {
+         if (l == 5 && !level.getBlockState(pos.west()).isOcclusionShapeFullBlock(level, pos.west())) {
             x1 = pos.getX() + 0 - d;
          }
 
@@ -147,7 +147,7 @@ public class BlockLunarRedstoneOre extends Block {
 
    // fiel: getExpDrop original — 1..5 de XP (o drop é redstone, nunca o próprio minério)
    @Override
-   public int getExpDrop(BlockState state, LevelReader level, RandomSource random, BlockPos pos, int fortune) {
+   public int getExpDrop(BlockState state, ServerLevel level, RandomSource random, BlockPos pos, int fortune) {
       return Items.REDSTONE != this.asItem() ? 1 + random.nextInt(5) : 0;
    }
 }
