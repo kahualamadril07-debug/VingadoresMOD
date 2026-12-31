@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.RemovalReason;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.level.Level;
 
 // fiel: EntityShadowDome original (1.7.10) integral — cupula de sombra do ModifierShadowDome:
