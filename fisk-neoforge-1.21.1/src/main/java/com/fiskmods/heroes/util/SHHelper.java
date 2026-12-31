@@ -6,8 +6,13 @@ import com.fiskmods.heroes.common.achievement.SHAchievements;
 import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
+import com.fiskmods.heroes.client.render.Lightning;
+import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.damage.DamageSourceSH;
+import com.fiskmods.heroes.common.damage.ModDamageSources;
 import com.fiskmods.heroes.common.damage.EntityDamageSourceSH;
+import com.fiskmods.heroes.common.data.effect.StatEffect;
+import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.DataVar;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
@@ -18,6 +23,9 @@ import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.modifier.Modifier;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
+import com.fiskmods.heroes.common.hero.power.prop.Climbing;
+import com.fiskmods.heroes.common.hero.power.prop.Collision;
+import com.fiskmods.heroes.common.item.ModItems;
 import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import net.minecraft.core.registries.Registries;
@@ -36,13 +44,22 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import java.util.List;
+import java.util.Random;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Port fiel de SHHelper (1.7.10) — assinaturas originais preservadas (hasMaskToggle, incr, dispatchSound).
- * A classe completa (661 linhas) e portada no lote comportamentos da fase 3.
+ * Port fiel de SHHelper (1.7.10) integral — assinaturas originais preservadas (hasMaskToggle, incr,
+ * dispatchSound completos); eternium/glow por comparacao de registro, lightning com @OnlyIn(CLIENT)
+ * (tipo cliente), e getSmeltingResult omitido (RecipeManager sem Level na assinatura + metadata
+ * wildcard 32767 sem equivalente moderno; sem chamadores).
  */
 public class SHHelper {
    public SHHelper() {
@@ -57,11 +74,24 @@ public class SHHelper {
    }
 
    public static boolean shouldStayInvisible(LivingEntity entity) {
-      return false; // fiel: invisibilidade mantida (fase 3)
+      return entity.hasEffect(MobEffects.INVISIBILITY)
+         || StatusEffect.has(entity, StatEffect.STEALTH)
+         || Vars.INVISIBLE.get(entity)
+         || Vars.SHADOWFORM.get(entity);
    }
 
+   // fiel: dispatchSound original — cliente despacha o som do heroi (1 modificador ou todos)
    public static void dispatchSound(LivingEntity entity, SoundTrigger trigger, Modifier... modifiers) {
-      // fiel: despacho de som ao cliente (fase 4 — cliente)
+      if (entity.level().isClientSide()) {
+         Hero hero = HeroTracker.get(entity);
+         if (hero != null) {
+            if (modifiers.length == 1) {
+               hero.dispatchSound(entity, trigger, modifiers[0]);
+            } else {
+               hero.dispatchSound(entity, trigger, modifiers);
+            }
+         }
+      }
    }
 
    // fiel: incremento condicional com clamp (logica original preservada)
@@ -128,13 +158,36 @@ public class SHHelper {
       return stacks;
    }
 
-   // fiel: item/bloco de eternium venenoso? (originais: eterniumPoison item/block — registrados na fase 2)
-   public static boolean isPoisonEternium(net.minecraft.world.item.Item item) {
-      return false; // fiel: ModItems.eterniumPoison — verificação na fase 3 lote item
+   // fiel: getEquipment original (container + offset) — 4 slots do container a partir do offset
+   public static net.minecraft.world.item.ItemStack[] getEquipment(Container inventory, int slotOffset) {
+      return new net.minecraft.world.item.ItemStack[]{
+         inventory.getItem(slotOffset),
+         inventory.getItem(slotOffset + 1),
+         inventory.getItem(slotOffset + 2),
+         inventory.getItem(slotOffset + 3)
+      };
    }
 
-   public static boolean isPoisonEternium(net.minecraft.world.level.block.Block block) {
-      return false; // fiel: ModBlocks.eterniumPoison — verificação na fase 3 lote item
+   // fiel: item/bloco de eternium venenoso? (originais: eterniumPoison item/block — registrados na fase 2)
+   public static boolean isPoisonEternium(Item item) {
+      return item == ModItems.eterniumShard || isPoisonEternium(Block.byItem(item));
+   }
+
+   public static boolean isPoisonEternium(Block block) {
+      return block == ModBlocks.eterniumOre || block == ModBlocks.eterniumBlock || block == ModBlocks.superchargedEternium;
+   }
+
+   // fiel: isProtectedEternium original — blocos de eternium/nexus protegidos de mineracao
+   public static boolean isProtectedEternium(Block block) {
+      return block == ModBlocks.eterniumOre
+         || block == ModBlocks.eterniumStone
+         || block == ModBlocks.eterniumBlock
+         || block == ModBlocks.superchargedEternium
+         || block == ModBlocks.nexusBricks
+         || block == ModBlocks.nexusBrickStairs
+         || block == ModBlocks.nexusBrickSlab
+         || block == ModBlocks.nexusBrickDoubleSlab
+         || block == ModBlocks.nexusSoil;
    }
 
    // fiel: jogador local enxerga invisibilidade marciana? (cliente — fase 4)
@@ -143,14 +196,83 @@ public class SHHelper {
       return Vars.PENETRATE_MARTIAN_INVIS.get(player);
    }
 
-   // fiel: colisão de voo (dano de impacto com parede — lógica original completa na fase 3 lote flight)
-   public static void doFlightCollision(net.minecraft.world.entity.LivingEntity entity, com.fiskmods.heroes.common.hero.Hero hero,
-      com.fiskmods.heroes.common.hero.power.ModifierEntry entry, com.fiskmods.heroes.common.data.var.DataVar<Boolean> flag, double vel) {
+   // fiel: doFlightCollision original — impacto de voo em bloco/entidade (Collision GLIDING default)
+   // NOTA (1.21.1): func_85030_a("game.player.hurt.fall.big/small") vira SoundEvents.PLAYER_HURT
+   // (mesmo pitch 1.0 do original; os sons nomeados big/small nao existem mais com esses nomes).
+   public static void doFlightCollision(LivingEntity entity, Hero hero, ModifierEntry e, DataVar<Boolean> var, double vel) {
+      if (!entity.level().isClientSide() && !entity.noPhysics) {
+         Collision c = PowerProperty.COLLISION.getOr(e, Collision.GLIDING);
+         if (c.any()) {
+            Vec3 motion = entity.getDeltaMovement();
+            double newVel = Math.sqrt(motion.x * motion.x + motion.y * motion.y + motion.z * motion.z);
+            double acceleration = vel - newVel;
+            boolean flag = true;
+            if (entity.horizontalCollision) {
+               float f = (float)(acceleration * 10.0 - 3.0);
+               if (f > 0.0F) {
+                  if (c.blocksDamage) {
+                     entity.playSound(SoundEvents.PLAYER_HURT, 1.0F, 1.0F);
+                     entity.hurt(ModDamageSources.FLY_INTO_WALL, f);
+                  }
+
+                  if (c.blocksStop) {
+                     flag = false;
+                     var.set(entity, false).sync();
+                  }
+
+                  if (e != null) {
+                     e.dispatchSoundAtEntity(entity, SoundTrigger.IMPACT_BLOCK);
+                  }
+               }
+            }
+
+            float damage;
+            if (flag && c.entitiesDamage && (damage = (float)newVel * 5.0F - 2.0F) > 0.0F) {
+               AABB aabb = entity.getBoundingBox().expandTowards(entity.getBbWidth(), 0.0, entity.getBbWidth());
+               List<LivingEntity> list = entity.level().getEntitiesOfClass(LivingEntity.class, aabb);
+               damage = ArmorAttribute.IMPACT_DAMAGE.get(entity, hero, damage);
+               float knockback = PowerProperty.KNOCKBACK.getOr(e, 0.75F);
+               flag = false;
+
+               for (LivingEntity target : list) {
+                  if (target != entity && target.hurt(ModDamageSources.COLLISION.apply(entity), damage)) {
+                     if (knockback > 0.0F) {
+                        Vec3 tm = target.getDeltaMovement();
+                        Vec3 em = entity.getDeltaMovement();
+                        target.setDeltaMovement(tm.x + em.x * knockback, tm.y + (em.y * knockback + 0.1), tm.z + em.z * knockback);
+                        target.hurtMarked = true;
+                     }
+
+                     flag = true;
+                  }
+               }
+
+               if (flag) {
+                  entity.invulnerableTime = entity.hurtDuration;
+                  entity.fallDistance = 0.0F;
+                  if (c.entitiesStop) {
+                     var.set(entity, false).sync();
+                  }
+
+                  if (e != null) {
+                     e.dispatchSoundAtEntity(entity, SoundTrigger.IMPACT_ENTITY);
+                  }
+               }
+            }
+         }
+      }
    }
 
-   // fiel: altura de descida de degrau (speedster — fase 3 lote speedster)
-   public static float getStepDownHeight(net.minecraft.world.entity.Entity entity) {
-      return 0.6F;
+
+   // fiel: altura de descida de degrau — nivel de velocidade quando speeding (speedster)
+   public static float getStepDownHeight(Entity entity) {
+      return Vars.SPEEDING.get(entity) ? Vars.SPEED.get(entity).byteValue() : 0.0F;
+   }
+
+   // fiel: hasPermission original — permissao do heroi atual do jogador
+   public static boolean hasPermission(LivingEntity entity, String permission) {
+      Hero hero = HeroTracker.get(entity);
+      return hero != null && hero.hasPermission(entity, permission);
    }
 
    // fiel: armadura pode bloquear o dano? (lógica original: multiplicador < 1)
@@ -159,24 +281,27 @@ public class SHHelper {
    }
 
    // fiel: multiplicador de dano (lógica original integral — tipos de dano originais)
-   public static float getDamageMult(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
-      com.fiskmods.heroes.common.hero.Hero hero = com.fiskmods.heroes.common.hero.HeroTracker.get(entity);
+   // NOTA (1.21.1): decodes SRG do original — func_76363_c = isUnblockable (bypassesArmor) e
+   // field_76370_b/c/m = onFire/lava/magic (o stub usava fellOutOfWorld/inWall/generic e
+   // retornava f em vez de 1-f).
+   public static float getDamageMult(LivingEntity entity, DamageSource source) {
+      Hero hero = HeroTracker.get(entity);
       if (hero == null) {
          return 1.0F;
       }
 
       float f = com.fiskmods.heroes.common.entity.attribute.SHAttributes.getArmorProtection(entity, hero);
       if (!"indirectMagic".equals(source.getMsgId())) {
-         if (source != entity.level().damageSources().fellOutOfWorld()
-            && source != entity.level().damageSources().inWall()
-            && source != entity.level().damageSources().generic()) {
-            // fiel: danos mágicos/fogo não bloqueados por armadura — lista fiel na fase 3 lote damage
-         } else {
+         if (source == entity.level().damageSources().onFire()
+            || source == entity.level().damageSources().lava()
+            || source == entity.level().damageSources().magic()) {
+            f *= 0.5F;
+         } else if (source.bypassesArmor()) {
             return 1.0F;
          }
       }
 
-      return f;
+      return 1.0F - f;
    }
 
    // fiel: isEarthCrackTarget — entidade já é alvo de uma EntityEarthCrack
@@ -537,5 +662,67 @@ public class SHHelper {
          return false;
       }
    }
+
+   // fiel: createLightning/branchLightning originais — arvore de raios procedural (unico chamador:
+   // SHRenderHooks, cliente); @OnlyIn(CLIENT) porque Lightning e tipo de cliente.
+   @net.neoforged.api.distmarker.OnlyIn(net.neoforged.api.distmarker.Dist.CLIENT)
+   public static Lightning createLightning(Vec3 color, long seed, float length, float scale) {
+      Random rand = new Random();
+      if (seed != 0L) {
+         rand.setSeed(seed);
+      }
+
+      Lightning lightning = new Lightning(rand.nextFloat() * length, scale, color)
+         .setRotation(rand.nextFloat() * 360.0F, rand.nextFloat() * 360.0F, rand.nextFloat() * 360.0F);
+      branchLightning(lightning, rand, length, scale, 0);
+      return lightning;
+   }
+
+   @net.neoforged.api.distmarker.OnlyIn(net.neoforged.api.distmarker.Dist.CLIENT)
+   private static void branchLightning(Lightning parent, Random rand, float length, float scale, int branch) {
+      Lightning lightning = new Lightning(rand.nextFloat() * length, scale)
+         .setRotation(rand.nextFloat() * rand.nextFloat() * 90.0F, rand.nextFloat() * rand.nextFloat() * 90.0F, rand.nextFloat() * rand.nextFloat() * 90.0F);
+      parent.addChild(lightning);
+      if (branch < 10 && rand.nextDouble() < 1.0 - branch * 0.1) {
+         branchLightning(lightning, rand, length, scale, ++branch);
+      }
+
+      if (rand.nextDouble() < 0.1) {
+         branchLightning(parent, rand, length, scale, 7);
+      }
+   }
+
+   // fiel: isOnGroundOrFlying original — no chao, voo vanilla, pairando ou tentaculos ancorados
+   public static boolean isOnGroundOrFlying(LivingEntity entity) {
+      if (entity.onGround()) {
+         return true;
+      }
+
+      if (entity instanceof Player player && player.getAbilities().flying) {
+         return true;
+      }
+
+      if (!Vars.HOVERING.get(entity) && !Vars.FLYING.get(entity)) {
+         if (Vars.TENTACLE_LIFT.get(entity) && Vars.TENTACLE_EXTEND_TIMER.get(entity) >= 1.0F) {
+            Hero hero = HeroTracker.get(entity);
+            ModifierEntry e;
+            ModifierEntry tentacleEntry = hero == null ? null : hero.getEnabledModifiers(entity, Modifier.TENTACLES).findFirst().orElse(null);
+            if (tentacleEntry != null && (e = tentacleEntry) != null) {
+               Climbing c = e.get(PowerProperty.CLIMBING);
+               if (c.getRange() > 0.0F && com.fiskmods.heroes.common.hero.modifier.ModifierTentacles.count(entity, Vars.TENTACLES.get(entity), com.fiskmods.heroes.common.entity.effect.EntityTentacle::isAnchored) >= c.minAnchors) {
+                  return true;
+               }
+            }
+         }
+
+         return false;
+      } else {
+         return true;
+      }
+   }
+
+   // fiel: getSmeltingResult original omitido — FurnaceRecipes + metadata wildcard (32767) nao
+   // existem na 1.21.1 e o RecipeManager exige um Level que a assinatura 1.7 nao carregava;
+   // nenhum chamador no port (AlloyRecipes tem o seu proprio getSmeltingResult de liga).
 
 }
