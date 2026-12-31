@@ -2333,3 +2333,11 @@ Medição atualizada (convenção já aplicada): **~49 stubs <50%** e **~532 aus
 
 NOTAs: GL imediato 1.7 vira os helpers da base `HudElement` (iluminação de rescale a cargo do `renderItem` moderno); a fonte custom por item (`getFontRenderer`) sem equivalente — `mc.font` como o fallback original; nulls 1.7 de slot/flecha vazios viram `ItemStack.EMPTY`.
 
+## F6cj — SHClientUtils integral (2026-12-21, CI 52954392592 success após 2 fixes)
+
+`SHClientUtils` integral fiel (código 204f7d7f → fixes DestroyBlockProgress/pacote → remoção c/ NOTA): métodos atuais preservados e os 4 faltantes implementados — `getVelocity` (jogador via movimento interpolado, demais por delta de posição), `getDefaultEyeHeight` (`1.62*(scale-1)`, +1 p/ jogadores remotos via `FiskHeroes.proxy.isClientPlayer`), sobrecarga `getMotion(Player)`, e `reloadRenderers()` REAL via `LevelRenderer.allChanged()` (estava vazio: os 2 chamadores de intangibilidade/shadow form não reconstruíam nada — o caminho 1.7 via `AngelicaCompat`/`WorldRenderer[]` não existe mais); `PREV_MOTION` promovido a `WeakHashMap<Player, Vec3>` fiel ao original.
+
+Medição atualizada (convenção já aplicada): **~48 stubs <50%** e **~531 ausentes** — F6cj tirou 1 (de ~49 / ~532).
+
+NOTAs: `getBlockDestroyProgress` omitido — `DestroyBlockProgress` não existe na 1.21.1 nem em `client.renderer` (1.7) nem no pacote `blockdamage` posterior (overlay de quebra refeito; sem chamadores no port); campo estático `MC` do original vira `Minecraft.getInstance()` pontual (sem init estática precoce); `getInvisibility` cobre só a variante Json do HeroRenderer (a não-Json do original não existe no port).
+
