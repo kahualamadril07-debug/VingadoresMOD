@@ -19,97 +19,89 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.46s
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.40s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.47s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.41s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.85s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.65s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.29s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.99s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.84s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.78s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.24s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.21s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 4.08s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.63s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.27s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.09s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.64s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.61s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.88s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.84s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.34s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.15s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.68s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.32s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.17s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.70s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.08s
-Total runtime: 30.14s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.68s
+Total runtime: 23.46s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/AbstractEntityCastEffect.java:52: error: no suitable method found for getEntities(EntityTypeTest<LivingEntity,LivingEntity>,(e)->e.get[...]== id)
-      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), e -> e.getId() == id)) {
-                                             ^
-    method EntityGetter.getEntities(Entity,AABB) is not applicable
-      (argument mismatch; no instance(s) of type variable(s) B,T#1 exist so that EntityTypeTest<B,T#1> conforms to Entity)
-    method Level.<T#2>getEntities(EntityTypeTest<Entity,T#2>,AABB,Predicate<? super T#2>) is not applicable
-      (cannot infer type-variable(s) T#2
-        (actual and formal argument lists differ in length))
-    method Level.<T#3>getEntities(EntityTypeTest<Entity,T#3>,AABB,Predicate<? super T#3>,List<? super T#3>) is not applicable
-      (cannot infer type-variable(s) T#3
-        (actual and formal argument lists differ in length))
-    method Level.<T#4>getEntities(EntityTypeTest<Entity,T#4>,AABB,Predicate<? super T#4>,List<? super T#4>,int) is not applicable
-      (cannot infer type-variable(s) T#4
-        (actual and formal argument lists differ in length))
-  where B,T#1,T#2,T#3,T#4 are type-variables:
-    B extends Object declared in method <B,T#1>forClass(Class<T#1>)
-    T#1 extends B declared in method <B,T#1>forClass(Class<T#1>)
-    T#2 extends Entity declared in method <T#2>getEntities(EntityTypeTest<Entity,T#2>,AABB,Predicate<? super T#2>)
-    T#3 extends Entity declared in method <T#3>getEntities(EntityTypeTest<Entity,T#3>,AABB,Predicate<? super T#3>,List<? super T#3>)
-    T#4 extends Entity declared in method <T#4>getEntities(EntityTypeTest<Entity,T#4>,AABB,Predicate<? super T#4>,List<? super T#4>,int)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/entity/effect/EntityEarthCrack.java:147: error: no suitable method found for getEntities(EntityTypeTest<LivingEntity,LivingEntity>,(e)->e.get[...]== id)
-      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), e -> e.getId() == id)) {
-                                             ^
-    method EntityGetter.getEntities(Entity,AABB) is not applicable
-      (argument mismatch; no instance(s) of type variable(s) B,T#1 exist so that EntityTypeTest<B,T#1> conforms to Entity)
-    method Level.<T#2>getEntities(EntityTypeTest<Entity,T#2>,AABB,Predicate<? super T#2>) is not applicable
-      (cannot infer type-variable(s) T#2
-        (actual and formal argument lists differ in length))
-    method Level.<T#3>getEntities(EntityTypeTest<Entity,T#3>,AABB,Predicate<? super T#3>,List<? super T#3>) is not applicable
-      (cannot infer type-variable(s) T#3
-        (actual and formal argument lists differ in length))
-    method Level.<T#4>getEntities(EntityTypeTest<Entity,T#4>,AABB,Predicate<? super T#4>,List<? super T#4>,int) is not applicable
-      (cannot infer type-variable(s) T#4
-        (actual and formal argument lists differ in length))
-  where B,T#1,T#2,T#3,T#4 are type-variables:
-    B extends Object declared in method <B,T#1>forClass(Class<T#1>)
-    T#1 extends B declared in method <B,T#1>forClass(Class<T#1>)
-    T#2 extends Entity declared in method <T#2>getEntities(EntityTypeTest<Entity,T#2>,AABB,Predicate<? super T#2>)
-    T#3 extends Entity declared in method <T#3>getEntities(EntityTypeTest<Entity,T#3>,AABB,Predicate<? super T#3>,List<? super T#3>)
-    T#4 extends Entity declared in method <T#4>getEntities(EntityTypeTest<Entity,T#4>,AABB,Predicate<? super T#4>,List<? super T#4>,int)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:112: error: cannot find symbol
+         if (l == 0 && !level.getBlockState(pos.above()).isOpaque()) {
+                                                        ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:116: error: cannot find symbol
+         if (l == 1 && !level.getBlockState(pos.below()).isOpaque()) {
+                                                        ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:120: error: cannot find symbol
+         if (l == 2 && !level.getBlockState(pos.south()).isOpaque()) {
+                                                        ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:124: error: cannot find symbol
+         if (l == 3 && !level.getBlockState(pos.north()).isOpaque()) {
+                                                        ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:128: error: cannot find symbol
+         if (l == 4 && !level.getBlockState(pos.east()).isOpaque()) {
+                                                       ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:132: error: cannot find symbol
+         if (l == 5 && !level.getBlockState(pos.west()).isOpaque()) {
+                                                       ^
+  symbol:   method isOpaque()
+  location: class BlockState
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/block/BlockLunarRedstoneOre.java:149: error: method does not override or implement a method from a supertype
+   @Override
+   ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-2 errors
+7 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798698856959.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798700572007.json
 
 FAILURE: Build failed with an exception.
 
@@ -121,5 +113,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 11s
+BUILD FAILED in 1m 8s
 2 actionable tasks: 2 executed
