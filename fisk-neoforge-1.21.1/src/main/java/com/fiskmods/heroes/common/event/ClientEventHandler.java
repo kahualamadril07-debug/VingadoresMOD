@@ -188,9 +188,9 @@ public enum ClientEventHandler {
    // fiel: onItemTooltip original (ItemTooltipEvent 1.7) — traje criativo ganha a linha vermelha;
    // NOTA (1.21.1): o ramo da aba criativa (TAB_SUITS + slotField da GuiContainerCreative, linha
    // "tooltip.suit.cycleAlt" com x/y da iteracao) omitido — telas refeitas (GUI F7) e slotField
-   // null no SHReflection; o evento vira RenderTooltipEvent.Gather do NeoForge.
+   // null no SHReflection; o evento vira RenderTooltipEvent do NeoForge.
    @SubscribeEvent
-   public void onItemTooltip(RenderTooltipEvent.Gather event) {
+   public void onItemTooltip(RenderTooltipEvent event) {
       if (event.getItemStack().getItem() instanceof ItemHeroArmor) {
          if (!ItemHeroArmor.isSurvival(event.getItemStack())) {
             event.getToolTip().add(Component.translatable("tooltip.suit.creative").withStyle(ChatFormatting.RED));
