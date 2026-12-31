@@ -177,4 +177,66 @@ public class Vectors {
       line = line.normalize();
       return add(start, multiply(line, net.minecraft.util.Mth.clamp(p.subtract(start).dot(line), 0.0, length)));
    }
+   // fiel: getYawOffset original — offset rotacionado pelo yaw interpolado (-yaw) + posição/olho + getOffset
+   public static Vec3 getYawOffset(Entity entity, double xOffset, double yOffset, double zOffset, float partialTicks) {
+      Vec3 offset = rotateAroundY(
+         new Vec3(xOffset, yOffset, zOffset),
+         -(entity.yRot - (entity.yRot - entity.yRotO) * partialTicks) * (float)Math.PI / 180.0F
+      );
+      return partialTicks == 1.0F
+         ? new Vec3(entity.getX() + offset.x, entity.getY() + getOffset(entity) + offset.y, entity.getZ() + offset.z)
+         : entity.getEyePosition(partialTicks).add(offset.x, offset.y + getOffset(entity), offset.z);
+   }
+
+   // fiel: getYawOffset (sem partialTicks) original — delega com 1.0F
+   public static Vec3 getYawOffset(Entity entity, double xOffset, double yOffset, double zOffset) {
+      return getYawOffset(entity, xOffset, yOffset, zOffset, 1.0F);
+   }
+
+   // fiel: copyFrom original — NOTA (1.21.1): Vec3 e imutavel; devolve copia de `from` (destino ignorado)
+   public static Vec3 copyFrom(Vec3 from, Vec3 to) {
+      return new Vec3(from.x, from.y, from.z);
+   }
+
+   // fiel: xz/yx/yz originais — projecoes 2D do Vec3 (VecMath.Point2d do port no lugar de javax.vecmath.Point2d)
+   public static VecMath.Point2d xz(Vec3 v) {
+      return new VecMath.Point2d(v.x, v.z);
+   }
+
+   public static VecMath.Point2d yx(Vec3 v) {
+      return new VecMath.Point2d(v.y, v.x);
+   }
+
+   public static VecMath.Point2d yz(Vec3 v) {
+      return new VecMath.Point2d(v.y, v.z);
+   }
+
+   // fiel: bez quadrático original (projeções xz/yx/yz + média das alturas)
+   public static Vec3 bez(Vec3 a, Vec3 b, Vec3 c, float t) {
+      VecMath.Point2d xz = bez(xz(a), xz(b), xz(c), t);
+      VecMath.Point2d yx = bez(yx(a), yx(b), yx(c), t);
+      VecMath.Point2d yz = bez(yz(a), yz(b), yz(c), t);
+      return new Vec3(xz.x, (yx.x + yz.x) / 2.0, xz.y);
+   }
+
+   public static VecMath.Point2d bez(VecMath.Point2d a, VecMath.Point2d b, VecMath.Point2d c, float t) {
+      VecMath.Point2d ab = lerp(a, b, t);
+      VecMath.Point2d bc = lerp(b, c, t);
+      return lerp(ab, bc, t);
+   }
+
+   // fiel: lerp/avg de Point2d originais
+   public static VecMath.Point2d lerp(VecMath.Point2d a, VecMath.Point2d b, float t) {
+      return new VecMath.Point2d(FiskMath.lerp(a.x, b.x, t), FiskMath.lerp(a.y, b.y, t));
+   }
+
+   public static VecMath.Point2d avg(VecMath.Point2d a, VecMath.Point2d b) {
+      return new VecMath.Point2d((a.x + b.x) / 2.0, (a.y + b.y) / 2.0);
+   }
+
+   // fiel: fromPoint original (VecMath.Point3f do port no lugar de javax.vecmath.Point3f)
+   public static Vec3 fromPoint(VecMath.Point3f p) {
+      return new Vec3(p.x, p.y, p.z);
+   }
+
 }
