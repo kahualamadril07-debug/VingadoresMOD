@@ -2369,3 +2369,10 @@ Inventário completo do `ItemHeroArmor` (604l): dos 15 métodos do original ause
 
 Medição atualizada (convenção já aplicada): **~44 stubs <50%** e **~527 ausentes** — F6cn tirou 1 (de ~45 / ~528).
 
+## F6co — SHHelper integral (2026-12-21, CI 52973098690 success após fixes)
+
+`SHHelper` integral fiel (código e7935871 → fix d9a63a7b `bypassesArmor` via `DamageTypeTags.BYPASSES_ARMOR` + `EntityTentacle` em `common/entity`): implementados os faltantes reais `createLightning`/`branchLightning` (árvore de raios procedural com `Lightning`, `@OnlyIn(CLIENT)`; único chamador `SHRenderHooks`), `isOnGroundOrFlying` (chão/vanilla-flying/HOVERING-FLYING/tentáculos ancorados via `Climbing`+`ModifierTentacles.count`), `hasPermission` (`HeroTracker.get` + `hero.hasPermission`), `isProtectedEternium` (eterniumOre/Stone/Block/supercharged + nexusBricks/Stairs/Slab/DoubleSlab/Soil por comparação de registro) e `getEquipment(Container,int)`. Stubs corrigidos fiéis: `shouldStayInvisible` (poção invisibilidade || `STEALTH` || `INVISIBLE` || `SHADOWFORM`), `getStepDownHeight` (`SPEEDING ? SPEED.byteValue() : 0`), `isPoisonEternium(Item/Block)` (shard + ore/block/supercharged), `dispatchSound` (cliente → `hero.dispatchSound` com 1 ou N modifiers) e `doFlightCollision` integral (blocos/entidades via `Collision` GLIDING, `ModDamageSources.FLY_INTO_WALL/COLLISION`, sons `IMPACT_BLOCK/ENTITY`). `getDamageMult` corrigido (o stub usava fellOutOfWorld/inWall/generic e retornava `f`; decodes SRG: `func_76363_c`=isUnblockable→tag, `field_76370_b/c/m`=onFire/lava/magic ×0.5, retorno `1-f`). `getSmeltingResult` omitido com NOTA (RecipeManager exige `Level`; wildcard 32767 sem equivalente; sem chamadores). Falsos ausentes do scan (já existiam): `filterDuplicate`, `getEquippedWeapons`, `getEquipment(LivingEntity)`.
+
+Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~521 ausentes** — F6co tirou 1 (de ~44 / ~527).
+
+NOTAs: som de queda `game.player.hurt.fall.big/small` → `PLAYER_HURT` (nomes big/small inexistentes); `getEnabledModifier` singular → stream `findFirst` do plural.
