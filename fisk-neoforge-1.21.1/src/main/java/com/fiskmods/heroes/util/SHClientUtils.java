@@ -1,17 +1,40 @@
 package com.fiskmods.heroes.util;
 
-/** Port fiel de SHClientUtils (1.7.10): utilitarios de cliente — reloadRenderers original; cliente na fase 4. */
+import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.client.render.hero.HeroRenderer;
+import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.common.hero.HeroIteration;
+import com.fiskmods.heroes.util.function.TriFunction;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.DestroyBlockProgress;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+
+// fiel: SHClientUtils original (1.7.10) integral — utilitarios de cliente: UUID disfarcado,
+// velocidade horizontal, reload de renderers (invisibilidade/shadowform), timer do web-swing,
+// altura de olho default, movimento interpolado (PREV_MOTION WeakHashMap) e progresso de quebra.
+// NOTA (1.21.1): o campo estatico MC do original vira Minecraft.getInstance() pontual nos metodos
+// de cliente (evita init estatica precoce); reloadRenderers usa LevelRenderer.allChanged() — o
+// caminho 1.7 (AngelicaCompat ausente + WorldRenderer[] unico no 1.21.1) nao existe mais;
+// getInvisibility sem a variante HeroRendererMartianManhunter (nao-Json) do original — so a Json
+// existe no port (ver corpo); getDefaultEyeHeight/getVelocity/getBlockDestroyProgress sem
+// chamadores ate aqui no port (API preservada fiel).
 public class SHClientUtils {
+   private static final Map<Player, Vec3> PREV_MOTION = new WeakHashMap<>();
+
    public SHClientUtils() {
    }
 
-   // fiel: recarrega renderizadores (cliente — fase 4)
-   public static void reloadRenderers() {
-   }
-
-   // fiel: getDisguisedUUID — UUID do disfarce (Vars.DISGUISE) ou do próprio jogador
-   public static String getDisguisedUUID(net.minecraft.world.entity.player.Player player) {
-      String disguise = com.fiskmods.heroes.common.data.var.Vars.DISGUISE.get(player);
+   // fiel: getDisguisedUUID — UUID do disfarce (Vars.DISGUISE) ou do proprio jogador
+   public static String getDisguisedUUID(Player player) {
+      String disguise = Vars.DISGUISE.get(player);
       if (disguise != null) {
          com.mojang.authlib.GameProfile profile = GameProfileHelper.getProfile(disguise);
          java.util.UUID uuid;
@@ -23,58 +46,116 @@ public class SHClientUtils {
       return player.getUUID().toString();
    }
 
-   // NOTA (1.21.1): PREV_MOTION era atualizado no tick do cliente original —
-   // ponto de update nao portado; ate la getMotion cai no movimento atual
-   private static final java.util.Map<net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3> PREV_MOTION = new java.util.HashMap<>();
-
-   // fiel: movimento por tick da entidade (animacoes de modelo — fase 6a)
-   public static net.minecraft.world.phys.Vec3 getCurrMotion(net.minecraft.world.entity.Entity entity) {
-      return new net.minecraft.world.phys.Vec3(
-         entity.getX() - entity.xo, entity.getY() - entity.yo, entity.getZ() - entity.zo
-      );
+   // fiel: getVelocity original — velocidade horizontal (jogador: pelo movimento interpolado)
+   public static double getVelocity(LivingEntity entity) {
+      if (entity instanceof Player player) {
+         Vec3 v = getMotion(player);
+         return Math.sqrt(v.x * v.x + v.z * v.z);
+      } else {
+         return Math.sqrt(
+            (entity.getX() - entity.xo) * (entity.getX() - entity.xo) + (entity.getZ() - entity.zo) * (entity.getZ() - entity.zo)
+         );
+      }
    }
 
-   public static net.minecraft.world.phys.Vec3 getMotion(net.minecraft.world.entity.Entity entity) {
-      net.minecraft.world.phys.Vec3 curr = getCurrMotion(entity);
-      if (entity instanceof net.minecraft.world.entity.player.Player) {
-         net.minecraft.world.phys.Vec3 prev = PREV_MOTION.getOrDefault(entity, curr);
-         return new net.minecraft.world.phys.Vec3(
-            SHRenderHelper.interpolate((float) curr.x, (float) prev.x),
-            SHRenderHelper.interpolate((float) curr.y, (float) prev.y),
-            SHRenderHelper.interpolate((float) curr.z, (float) prev.z)
+   // fiel: reloadRenderers original — reconstrucao dos chunks (invisibilidade pede o rebuild);
+   // NOTA (1.21.1): AngelicaCompat/WorldRenderer[] 1.7 sem equivalente — ver NOTA no cabecalho
+   public static void reloadRenderers() {
+      if (Minecraft.getInstance().levelRenderer != null) {
+         Minecraft.getInstance().levelRenderer.allChanged();
+      }
+   }
+
+   // fiel: timer efetivo do web swing (fase 6a — Mocap/ModelHelper)
+   public static float getWebSwingTimer(LivingEntity entity) {
+      return Vars.WEB_SWINGING_TIMER.interpolate(entity) * (1.0F - Vars.WEB_RAPPEL_TIMER.interpolate(entity));
+   }
+
+   // fiel: getDefaultEyeHeight original — 1.62 * (scale - 1) com +1 p/ jogadores remotos no cliente
+   public static double getDefaultEyeHeight(LivingEntity entity, float scale) {
+      if (entity instanceof Player && entity.level().isClientSide() && !FiskHeroes.proxy.isClientPlayer(entity)) {
+         scale++;
+      }
+
+      return 1.62F * (scale - 1.0F);
+   }
+
+   // fiel: registra o movimento do tick anterior (getMotion interpolado)
+   public static void updatePrevMotion(Player player) {
+      PREV_MOTION.put(player, new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo));
+   }
+
+   // fiel: movimento por tick da entidade (animacoes de modelo — fase 6a)
+   public static Vec3 getCurrMotion(Entity entity) {
+      return new Vec3(entity.getX() - entity.xo, entity.getY() - entity.yo, entity.getZ() - entity.zo);
+   }
+
+   // fiel: getMotion original (entidade generica — jogadores interpolam com o tick anterior)
+   public static Vec3 getMotion(Entity entity) {
+      Vec3 curr = getCurrMotion(entity);
+      if (entity instanceof Player player) {
+         Vec3 prev = PREV_MOTION.getOrDefault(player, curr);
+         return new Vec3(
+            SHRenderHelper.interpolate((float)curr.x, (float)prev.x),
+            SHRenderHelper.interpolate((float)curr.y, (float)prev.y),
+            SHRenderHelper.interpolate((float)curr.z, (float)prev.z)
          );
       } else {
          return curr;
       }
    }
 
-   // fiel: timer efetivo do web swing (fase 6a — Mocap/ModelHelper)
-   public static float getWebSwingTimer(net.minecraft.world.entity.LivingEntity entity) {
-      return com.fiskmods.heroes.common.data.var.Vars.WEB_SWINGING_TIMER.interpolate(entity)
-         * (1.0F - com.fiskmods.heroes.common.data.var.Vars.WEB_RAPPEL_TIMER.interpolate(entity));
-   }
-
-   // fiel: registra o movimento do tick anterior (getMotion interpolado)
-   public static void updatePrevMotion(net.minecraft.world.entity.player.Player player) {
-      PREV_MOTION.put(player, getCurrMotion(player));
+   // fiel: getMotion original (sobrecarga de jogador — mesmo calculo interpolado)
+   public static Vec3 getMotion(Player player) {
+      Vec3 curr = getCurrMotion(player);
+      Vec3 prev = PREV_MOTION.getOrDefault(player, curr);
+      return new Vec3(
+         SHRenderHelper.interpolate((float)curr.x, (float)prev.x),
+         SHRenderHelper.interpolate((float)curr.y, (float)prev.y),
+         SHRenderHelper.interpolate((float)curr.z, (float)prev.z)
+      );
    }
 
    // fiel: ponderacao de invisibilidade do jogador (render) — retorna 0..1 (1 = visivel)
    // fiel: opacidade de visibilidade — quem pode ver a invisibilidade marciana vê 0.4;
    // o Caçador de Marte fica proporcional ao movimento (variante JS adiada c/ a engine JS)
-   public static float getInvisibility(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.player.Player clientPlayer, com.fiskmods.heroes.common.hero.HeroIteration iter) {
-      float f = com.fiskmods.heroes.common.data.var.Vars.INVISIBILITY_TIMER.interpolate(entity);
+   public static float getInvisibility(LivingEntity entity, Player clientPlayer, HeroIteration iter) {
+      float f = Vars.INVISIBILITY_TIMER.interpolate(entity);
       float invis = 1.0F;
-      if (com.fiskmods.heroes.util.SHHelper.canPlayerSeeMartianInvis(clientPlayer)) {
+      if (SHHelper.canPlayerSeeMartianInvis(clientPlayer)) {
          invis = 0.4F;
       } else {
-         if (!(com.fiskmods.heroes.client.render.hero.HeroRenderer.get(iter, entity) instanceof com.fiskmods.heroes.client.render.hero.HeroRendererMartianManhunterJson)) {
+         if (!(HeroRenderer.get(iter, entity) instanceof com.fiskmods.heroes.client.render.hero.HeroRendererMartianManhunterJson)) {
             return f > 0.0F ? 0.0F : 1.0F;
          }
 
-         invis = net.minecraft.util.Mth.clamp((float)getMotion(entity).length() / 20.0F, 0.0F, 0.1F);
+         invis = Mth.clamp((float)getMotion(entity).length() / 20.0F, 0.0F, 0.1F);
       }
 
-      return com.fiskmods.heroes.util.FiskMath.lerp(1.0F, invis, f);
+      return FiskMath.lerp(1.0F, invis, f);
+   }
+
+   // fiel: getBlockDestroyProgress original — progresso de quebra nas coordenadas que o predicado aceitar
+   // NOTA (1.21.1): damagedBlocksField pode ser null (overlay sem o campo — ver SHReflection); sem
+   // chamadores no port ate aqui (API preservada).
+   public static int getBlockDestroyProgress(
+      Function<TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>>, Predicate<DestroyBlockProgress>> func
+   ) {
+      if (SHReflection.damagedBlocksField == null) {
+         return -1;
+      }
+
+      Map<?, DestroyBlockProgress> damagedBlocks = SHReflection.damagedBlocksField.get(Minecraft.getInstance().levelRenderer);
+      if (damagedBlocks != null && !damagedBlocks.isEmpty()) {
+         TriFunction<Integer, Integer, Integer, Predicate<DestroyBlockProgress>> f = (x, y, z) -> t -> x == t.getX() && y == t.getY() && z == t.getZ();
+
+         for (DestroyBlockProgress progress : damagedBlocks.values()) {
+            if (func.apply(f).test(progress)) {
+               return progress.getProgress();
+            }
+         }
+      }
+
+      return -1;
    }
 }
