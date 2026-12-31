@@ -30,6 +30,7 @@ import com.fiskmods.heroes.common.predicate.SHPredicates;
 import com.fiskmods.heroes.common.world.ModDimensions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -296,7 +297,7 @@ public class SHHelper {
             || source == entity.level().damageSources().lava()
             || source == entity.level().damageSources().magic()) {
             f *= 0.5F;
-         } else if (source.bypassesArmor()) {
+         } else if (source.is(DamageTypeTags.BYPASSES_ARMOR)) {
             return 1.0F;
          }
       }
@@ -709,7 +710,7 @@ public class SHHelper {
             ModifierEntry tentacleEntry = hero == null ? null : hero.getEnabledModifiers(entity, Modifier.TENTACLES).findFirst().orElse(null);
             if (tentacleEntry != null && (e = tentacleEntry) != null) {
                Climbing c = e.get(PowerProperty.CLIMBING);
-               if (c.getRange() > 0.0F && com.fiskmods.heroes.common.hero.modifier.ModifierTentacles.count(entity, Vars.TENTACLES.get(entity), com.fiskmods.heroes.common.entity.effect.EntityTentacle::isAnchored) >= c.minAnchors) {
+               if (c.getRange() > 0.0F && com.fiskmods.heroes.common.hero.modifier.ModifierTentacles.count(entity, Vars.TENTACLES.get(entity), com.fiskmods.heroes.common.entity.EntityTentacle::isAnchored) >= c.minAnchors) {
                   return true;
                }
             }
