@@ -2325,3 +2325,11 @@ Medição atualizada (convenção já aplicada): **~50 stubs <50%** e **~533 aus
 
 NOTAs: `saveDir` no port nasce do CONFIGDIR (o original usava o diretório do mundo no `readData`); `BookHandler.load` adiado (classe não portada); `getDataForWriting`/`readData` sem chamador até o lote de persistência por mundo definir o dono SavedData (F7).
 
+## F6ci — HudElementQuiver integral (2026-12-21, CI 52950575044 success)
+
+`HudElementQuiver` integral fiel (código 994e23d4, SUCCESS de primeira): a lógica adiada ao "lote arrowtype" finalmente ligada (as dependências já existem — `InventoryQuiver`/`QuiverHelper.getQuiverInventory`): `updateTick` busca o inventário da aljava equipada e mantém o destaque de 40 ticks da flecha atual comparando item + `isSameItemSameComponents` (ex-`areItemStackTagsEqual`) + (`isDamageableItem` || damage igual); `postRender` (BOSSHEALTH, arco composto em mão) desenha a coluna 22×102 de WIDGETS com a moldura no slot `Vars.SELECTED_ARROW`, os 5 itens via `GuiGraphics.renderItem` (molde `HudElementGunAmmo`) e o nome da flecha com opacidade `highlight*256/10` quando `advancedItemTooltips` está ligado. Alinhamento via `SHClientConfig.quiverHotbarAlign` (0 esquerda / `width-22` direita) fiel.
+
+Medição atualizada (convenção já aplicada): **~49 stubs <50%** e **~532 ausentes** — F6ci tirou 1 (de ~50 / ~533).
+
+NOTAs: GL imediato 1.7 vira os helpers da base `HudElement` (iluminação de rescale a cargo do `renderItem` moderno); a fonte custom por item (`getFontRenderer`) sem equivalente — `mc.font` como o fallback original; nulls 1.7 de slot/flecha vazios viram `ItemStack.EMPTY`.
+
