@@ -2363,3 +2363,9 @@ Medição atualizada (convenção já aplicada): **~45 stubs <50%** e **~528 aus
 
 NOTAs: brightness com `ASMHooksClient.preserveLightValues` e eyeHeight 0 adiados ao lote render/ASM (o renderer usa o `ShadowDome` de luz); `func_70039_c` (só salva com caster jogador) sem equivalente moderno limpo, omitido.
 
+## F6cn — ItemHeroArmor: métodos faltantes fiéis (2026-12-21, CI 52968998926 success)
+
+Inventário completo do `ItemHeroArmor` (604l): dos 15 métodos do original ausentes no port, 5 implementados fiéis — `use` (só veste com `canPlayerWear`, clique-direito do `func_77659_a`), `isValidArmor` preservado (tipo por ordinal + `canPlayerWear` p/ jogador animado via `DisplayEntity.isInanimate`; sem chamador vanilla na 1.21.1 — equip é livre, o gate vale hoje no `use`), `isValidRepairItem` com `ModItems.tutridiumGem` (molde `ItemCapsShield`), `getArmorDisplay` (retornava 0, API preservada) e `getArmorTexture` (`@OnlyIn(CLIENT)` via `HeroRenderer.getTexture`, como o uso de cliente original). Os demais adjudicados no javadoc: `getArmorModel` já integral como `HeroArmorExtension` (Fase 6r), `func_150895_a` delegava ao `getListItems` já portado, `getIcon`/icons adiados aos assets F6 e `isBookEnchantable` omitido (tipos de encantamento 1.7 sem equivalente; o campo `field_77347_r` não decodifica).
+
+Medição atualizada (convenção já aplicada): **~44 stubs <50%** e **~527 ausentes** — F6cn tirou 1 (de ~45 / ~528).
+
