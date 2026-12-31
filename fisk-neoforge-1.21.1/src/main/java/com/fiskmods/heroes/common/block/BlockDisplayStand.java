@@ -100,6 +100,12 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
       return RenderShape.MODEL;
    }
 
+   // fiel: setBounds + func_149633_g/func_149719_a originais — seleção/outline: base ocupa 2 de altura, topo desce 1
+   @Override
+   public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+      return this.topHalf ? Shapes.box(0.0, -1.0, 0.0, 1.0, 1.0, 1.0) : Shapes.box(0.0, 0.0, 0.0, 1.0, 2.0, 1.0);
+   }
+
    // fiel: func_149743_a (addCollisionBoxesToList) original — caixas do corpo (rotação 0, metade base) + bounds do casing; NOTA: variantes de rotação 2/4/6 aguardam a propriedade de rotação
    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
       VoxelShape shape = Shapes.empty();
@@ -358,6 +364,24 @@ public abstract class BlockDisplayStand extends BaseEntityBlock {
    }
 
    // fiel: func_149724_b (onLandedUpon) original — repassa a queda aos blocos do casing tocados (caixa achatada)
+   // fiel: func_149670_a (onEntityWalking) original — delega ao bloco do casing sob a entidade
+   @Override
+   public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+      for (Map.Entry<List<AABB>, BlockStack> e : getExtraBounds(level, pos).entrySet()) {
+         if (e.getValue() != null) {
+            BlockStack stack = e.getValue();
+            AABB entityBox = entity.getBoundingBox().move(-pos.getX(), -pos.getY(), -pos.getZ());
+
+            for (AABB aabb : e.getKey()) {
+               if (aabb.intersects(entityBox) && !(stack.block instanceof BlockDisplayStand)) {
+                  stack.block.stepOn(level, pos, stack.block.defaultBlockState(), entity);
+                  break;
+               }
+            }
+         }
+      }
+   }
+
    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
       for (Map.Entry<List<AABB>, BlockStack> e : getExtraBounds(level, pos).entrySet()) {
          if (e.getValue() != null && e.getValue().block != null && !(e.getValue().block instanceof BlockDisplayStand)) {
