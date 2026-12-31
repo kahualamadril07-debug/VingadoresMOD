@@ -2396,3 +2396,8 @@ Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~517 aus
 Auditoria semântica do `BlockDisplayStand` (521l orig × 404l port; os ~33 "ausentes" do scan são nomes SRG `func_149xxx` já mapeados): o port já tinha `fallOn` (func_149724_b) fiel, colisão detalhada do corpo+casing (`getCollisionShape`, molde func_149743_a), colocação das 2 metades, `useItemOn`, redstone/clone/drop. Faltavam: `stepOn` (func_149670_a/onEntityWalking — delega ao bloco do casing cuja AABB contém a entidade, exceto stands) — implementado fiel; e o `getShape` do `setBounds` original (func_149633_g/func_149719_a: metade base ocupa 2 de altura no outline, topo desce 1) — implementado via `this.topHalf`. Permanecem adiados documentados no cabeçalho: variantes de rotação 2/6 da colisão (sem propriedade de rotação no modelo atual — base = rotação 0, topo = metadata 8), migração de mundo pré-1.1 (`migrate`, como no tile), GUI do stand (lote GUI) e ícones por face (assets).
 
 Medição atualizada (convenção já aplicada): **~43 stubs <50%** e **~516 ausentes** — F6cs tirou 1 (de ~43 / ~517).
+## F6ct — ItemVel9 integral (2026-12-21, CI 52982997408 success)
+
+`ItemVel9` (velocity_nine) integral fiel — o port era só o ctor: `finishUsingItem` (consome 1 fora do criativo, server-side: VELOCITY_9 com amplifier crescente/duração dividida, cura SPEED_SICKNESS concedendo `SHAchievements.SPEED_CURE.award`, devolve GLASS_BOTTLE), duração de uso 32, animação DRINK, `use` via `startUsingItem` (molde `ItemTrickArrow`) e `isFoil` do `hasEffect(stack, pass=0)`. Cor/overlay de textura e `isFull3D` ficam nos modelos JSON (lote de assets, NOTA no código).
+
+Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~515 ausentes** — F6ct tirou 1 stub (de ~43 / ~516).
