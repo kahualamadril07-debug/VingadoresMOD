@@ -22,6 +22,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 // fiel: EntityEarthCrack original (1.7.10) integral — rachadura sob o alvo: zera o movimento XY,
@@ -144,7 +145,7 @@ public class EntityEarthCrack extends Entity {
          return null;
       }
 
-      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), e -> e.getId() == id)) {
+      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), new AABB(-3.0E7, -2048.0, -3.0E7, 3.0E7, 2048.0, 3.0E7), e -> e.getId() == id)) {
          return entity;
       }
 

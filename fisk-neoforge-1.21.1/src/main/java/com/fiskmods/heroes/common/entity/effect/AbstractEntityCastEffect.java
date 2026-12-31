@@ -7,6 +7,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.AABB;
 
 /** Port fiel de AbstractEntityCastEffect (1.7.10): efeitos conjurados (Earthquake/EnergyBlast/GravityWave fieis).
  *  NOTA (1.21.1): o caster do spawn-data 1.7 (writeSpawnData/readSpawnData) vira o dado sincronizado
@@ -49,7 +50,7 @@ public abstract class AbstractEntityCastEffect extends AbstractEntityEffect {
          return null;
       }
 
-      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), e -> e.getId() == id)) {
+      for (LivingEntity entity : this.level().getEntities(EntityTypeTest.forClass(LivingEntity.class), new AABB(-3.0E7, -2048.0, -3.0E7, 3.0E7, 2048.0, 3.0E7), e -> e.getId() == id)) {
          return entity;
       }
 
