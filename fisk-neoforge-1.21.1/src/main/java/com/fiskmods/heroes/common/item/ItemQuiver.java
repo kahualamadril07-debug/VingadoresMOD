@@ -46,7 +46,7 @@ public class ItemQuiver extends Item implements IEquipmentItem {
 
    // fiel: func_77663_a (onUpdate) adaptado — reposicao automatica a cada 8 ticks (servidor)
    @Override
-   public void onInventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+   public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
       if (entity instanceof Player player && !level.isClientSide() && !selected && isAuto(stack) && player.tickCount % 8 == 0) {
          InventoryQuiver quiver = InventoryQuiver.FACTORY.create(player, slot);
          Inventory inventory = player.getInventory();
