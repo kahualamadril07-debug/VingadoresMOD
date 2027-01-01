@@ -2451,3 +2451,8 @@ Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~500 aus
 Quatro mensagens portadas fiéis e registradas (todas S2C): `MessageUpdateEffects` (13 — lista de `StatusEffect` via `StatusEffect.fromBytes/toBytes`, recebe setando `SHEntityData.activeEffects` + sort), `MessageUpdateArrows` (15), `MessageUpdateVanity` (16) e `MessageUpdateWornSuit` (17) — UTF-8 via `SaveHelper` (equivalente do `ByteBufUtils` 1.7), ids via `ArrowType.getIdFromArrow/getArrowById`. Helpers `getPlayer(id)`/`getEntity(Class,id)` adicionados ao `AbstractMessage` (molde do `getPlayer()` existente). Envios fiados nos 7 call sites que estavam comentados: `StatEffect.add` ×2 e `StatusEffect` clear/remove ×2 (`sendToDimension` com a lista), `SHPlayerData` (sendToAll no wornSuit, sendTo nas arrows, sendToDimension no vanity).
 
 Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~496 ausentes** — F7c tirou 4 (de ~42 / ~500).
+## F7d — MessageUpdateArmor + MessageUpdateUnlockedSuits (2026-12-21, CI 53147136753 success após fix dedup)
+
+Duas mensagens fiéis registradas (12 e 18, S2C): `MessageUpdateArmor` — `armor[4]` via `SaveHelper.readItemStack/writeItemStack` (byte-prefix substitui o `ByteBufUtils` 1.7; ctor copia `Inventory.getArmor(0..3)`; receive grava `setItem(i+36)`), `MessageUpdateUnlockedSuits` — `short` count + UTF-8 via `SaveHelper`. Envios fiados: `FabricatorData.onUpdateUnsafe` (`sendTo` com `unlocked`; `setUnlocks` já existia no port — duplicata removida no fix) e os dois do `TileEntityDisplayStandBase` (swapArmor e receive creative+shift; NOTA do header atualizada).
+
+Medição atualizada: **~42 stubs <50%** e **~494 ausentes** — F7d tirou 2 (de ~42 / ~496).
