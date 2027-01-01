@@ -2426,3 +2426,8 @@ Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~503 aus
 `PlayerPerspective` criado fiel (common/data/type, 80l): estado `eyeHeight`/`camDist` (+prev/calc), `tick()` de suavização ligado no `ClientRenderHandler.onClientTickPost` (Phase.END, como o original) e `update()` fiel (GLIDING/FLIGHT_BOOST com `FiskMath.curve`, wall crawling ×0.65 via `WallCrawling.getCrawlSide`, SHADOWFORM ×0.111, WEB_RAPPEL ×0.222 sobre os `DataVarInterp` do `Vars`). O `renderTick` original — troca do EntityRenderer por `SHEntityRenderer` via ASM + campo `thirdPersonDistance` por reflexão — fica adiado com NOTA (GameRenderer não substituível no 1.21.1; `SHReflection.thirdPersonDistanceField` null); só o `update()` do método é portável. `shouldOverrideView`/`shouldOverrideCamDistance` fiéis.
 
 Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~502 ausentes** — F6cy tirou 1 (de ~42 / ~503).
+## F6cz — Bloco speedster fiel no FOV (2026-12-21, CI 53089218367 success)
+
+O `onFOVUpdate` do `ClientRenderHandler` ganhou o bloco speedster fiel: lê o `AttributeModifier` `SHAttributes.UUID_SPEEDSTER_MOD` de `MOVEMENT_SPEED`, remove-o, lê a velocidade base, re-adiciona (`addTransientModifier`) e aplica a fórmula original (`flying ? 1.1 : 1.0` — decode `field_75100_b`=isFlying — × `(speed/walkSpeed + 1)/2` + `0.5·min(vel/topSpeed, 1)`, com `vel` do `SHClientUtils.getCurrMotion` já existente no port e guarda de walkSpeed 0/NaN). Sem o modifier, o FOV segue a base do evento como no original. NOTA: no 1.7 o ramo do arco ficava dentro do `if`; no port bow/scope seguem fora sobre a base do evento (adjudicação anterior mantida).
+
+Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~502 ausentes**.
