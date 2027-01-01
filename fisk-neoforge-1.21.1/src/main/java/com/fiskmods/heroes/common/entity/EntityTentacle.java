@@ -689,7 +689,8 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
          this.anchorSide = side;
          this.anchorSet = vec3 != null;
          if (!this.level().isClientSide()) {
-            // NOTA: MessageTentacle.Anchor (rede F7) adiado — sendToDimension original omitido
+            com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+               new com.fiskmods.heroes.common.network.MessageTentacle.Anchor(this, vec3, side), this.level().dimension());
          } else if (this.modifierEntry != null && (vec3 == null || this.anchorCooldown == 0)) {
             this.modifierEntry.dispatchSoundAtEntity(this, vec3 == null ? SoundTrigger.UNANCHOR : SoundTrigger.ANCHOR);
          }
@@ -854,9 +855,29 @@ public class EntityTentacle extends Entity implements IPiercingProjectile {
       compound.putString("CasterName", this.casterName == null ? "" : this.casterName);
    }
 
-   // NOTA: writeSpawnData/readSpawnData/writeSyncData/readSyncData do original (rede F7) adiados —
-   // cliente resolve o caster pelo CASTER_ID sincronizado; entry/offset/ranges do cliente
-   // vem do NBT (entidade persistida) — sincronizacao por pacote entra com a rede.
+   // fiel: writeSyncData do original (MessageTentacle.Sync) — spawn data (writeSpawnData) nao portado:
+   // no 1.21.1 o cliente resolve o caster pelo CASTER_ID sincronizado e entry/offset/ranges vem do NBT
+   public void writeSyncData(io.netty.buffer.ByteBuf buf) {
+      buf.writeInt(this.hookedEntity != null ? this.hookedEntity.getId() : -1);
+      if (this.anchorPoint != null) {
+         buf.writeBoolean(true);
+         buf.writeFloat((float) this.anchorPoint.x);
+         buf.writeFloat((float) this.anchorPoint.y);
+         buf.writeFloat((float) this.anchorPoint.z);
+         buf.writeByte(this.anchorSide);
+      } else {
+         buf.writeBoolean(false);
+      }
+   }
+
+   public void readSyncData(io.netty.buffer.ByteBuf buf) {
+      this.hook(this.level().getEntity(buf.readInt()));
+      if (buf.readBoolean()) {
+         this.anchorPoint = new Vec3(buf.readFloat(), buf.readFloat(), buf.readFloat());
+         this.anchorSide = buf.readByte();
+         this.anchorSet = this.anchorPoint != null;
+      }
+   }
 
    // fiel: Vectors.getYawOffset (partialTicks=1) — rotacao Y por -yaw + posicao + eye offset
    private static Vec3 getYawOffset(LivingEntity entity, double x, double y, double z) {

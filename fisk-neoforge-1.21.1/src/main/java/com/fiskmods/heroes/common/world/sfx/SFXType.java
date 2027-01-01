@@ -29,17 +29,30 @@ public enum SFXType {
       this.handler = func;
    }
 
-   // fiel: envia o SFX a um jogador — rede MessageSFX na fase 7
+   // fiel: envia o SFX a um jogador (MessageSFX) — no cliente mantem o handler local dos call sites atuais
    public void execute(ServerPlayer player, Consumer<ByteBuf> c) {
       ByteBuf buf = Unpooled.buffer();
       c.accept(buf);
-      this.handler.accept(player.level(), buf);
+      if (player.level().isClientSide()) {
+         this.handler.accept(player.level(), buf);
+      } else {
+         byte[] data = new byte[buf.readableBytes()];
+         buf.readBytes(data);
+         com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendTo(new com.fiskmods.heroes.common.network.MessageSFX(this, data), player);
+      }
    }
 
-   // fiel: envia o SFX a todos no alcance — rede na fase 7 (range preservado)
+   // fiel: envia o SFX a todos no alcance (MessageSFX via sendToAllAround; cliente = handler local)
    public void execute(Level world, double x, double y, double z, double range, Consumer<ByteBuf> c) {
       ByteBuf buf = Unpooled.buffer();
       c.accept(buf);
-      this.handler.accept(world, buf);
+      if (world.isClientSide()) {
+         this.handler.accept(world, buf);
+      } else {
+         byte[] data = new byte[buf.readableBytes()];
+         buf.readBytes(data);
+         com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToAllAround(
+            new com.fiskmods.heroes.common.network.MessageSFX(this, data), world.dimension(), x, y, z, range);
+      }
    }
 }

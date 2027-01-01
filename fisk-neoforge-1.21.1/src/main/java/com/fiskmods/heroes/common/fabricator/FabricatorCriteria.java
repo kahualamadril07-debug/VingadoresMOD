@@ -112,7 +112,7 @@ public class FabricatorCriteria {
                      int var13;
                      e.criteria.put(c.key, var13 = Math.min(s + var12, c.minSuccessCount));
                      if (s < c.minSuccessCount && var13 >= c.minSuccessCount && !player.level().isClientSide()) {
-                        // fiel: SHNetworkManager.wrapper.sendTo(new MessageCompleteObjective(node, c), (EntityPlayerMP)player) — rede na fase 7
+                        com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendTo(new com.fiskmods.heroes.common.network.MessageCompleteObjective(node, c), (net.minecraft.server.level.ServerPlayer)player);
                      }
                   }
                }
