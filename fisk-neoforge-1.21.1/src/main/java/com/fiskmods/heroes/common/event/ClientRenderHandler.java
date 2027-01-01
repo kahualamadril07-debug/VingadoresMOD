@@ -10,6 +10,12 @@ import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
+import com.fiskmods.heroes.common.entity.attribute.SHAttributes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import com.fiskmods.heroes.common.entity.player.EntityRenderItemPlayer;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.hero.Hero;
@@ -55,8 +61,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * - fog de visão noturna (onFogColors): o state nightVision esta ligado no
  *   ASMHooksClient (F6cx), mas o ViewportEvent.RenderFog do NeoForge 21.1.1
  *   nao expoe a cor do fog — handler entra quando o evento ganhar acessores;
- * - bloco do atributo speedster no FOV (SHAttributes ainda sem o atributo) e
- *   movimento interpolado (SHClientUtils.getCurrMotion) — lotes atributo/utils.
+ * - (bloco speedster do FOV + getCurrMotion ligados no lote F6cz;)
  */
 public enum ClientRenderHandler {
    INSTANCE;
@@ -73,14 +78,26 @@ public enum ClientRenderHandler {
    public void onFOVUpdate(ComputeFovModifierEvent event) {
       Player player = event.getPlayer(); // 1.21.1: modificador de FOV (base vanilla já inclui sprint/voo)
       ItemStack heldItem = player.getMainHandItem();
-      // NOTA (lote atributo speedster): o original removia/re-adicionava o modifier
-      // UUID_SPEEDSTER_MOD para ler a velocidade efetiva; aqui o fator inicial é 1.0F.
       float newfov = event.getNewFovModifier();
-      double vel = player.getDeltaMovement().length(); // fiel: getCurrMotion (interpolado) — lote SHClientUtils
-      double topSpeed = Vars.SPEED.get(player) < 1 ? 1.0 : SpeedsterHelper.getPlayerTopSpeed(player) * 50.0F / 60.0F / 60.0F;
-      newfov = (float) (newfov + 0.5 * Math.min(vel / topSpeed, 1.0));
-      if (Float.isNaN(newfov) || Float.isInfinite(newfov)) {
-         newfov = 1.0F;
+      // fiel: bloco do speedster original — remove o modifier UUID_SPEEDSTER_MOD, le a
+      // velocidade base (sem ele), re-adiciona e escala o FOV; vel = getCurrMotion interpolado.
+      // NOTA (1.21.1): no original o ramo do arco (bow) ficava dentro deste if; no port os ramos
+      // de bow/scope abaixo seguem incondicionais sobre a base do evento ( adjudicado antes).
+      AttributeInstance attr = player.getAttribute(Attributes.MOVEMENT_SPEED);
+      ResourceLocation speedsterId = ResourceLocation.fromNamespaceAndPath("fiskheroes", SHAttributes.UUID_SPEEDSTER_MOD.toString());
+      AttributeModifier modifier = attr == null ? null : attr.getModifier(speedsterId);
+      if (modifier != null) {
+         attr.removeModifier(speedsterId);
+         double speed = attr.getValue();
+         attr.addTransientModifier(modifier);
+         newfov = player.getAbilities().flying ? 1.1F : 1.0F;
+         newfov = (float)(newfov * ((speed / player.getAbilities().getWalkingSpeed() + 1.0) / 2.0));
+         double vel = SHClientUtils.getCurrMotion(player).length();
+         double topSpeed = Vars.SPEED.get(player) < 1 ? 1.0 : SpeedsterHelper.getPlayerTopSpeed(player) * 50.0F / 60.0F / 60.0F;
+         newfov = (float)(newfov + 0.5 * Math.min(vel / topSpeed, 1.0));
+         if (player.getAbilities().getWalkingSpeed() == 0.0F || Float.isNaN(newfov) || Float.isInfinite(newfov)) {
+            newfov = 1.0F;
+         }
       }
 
       if (player.isUsingItem() && player.getUseItem().getItem() == Items.BOW) {
