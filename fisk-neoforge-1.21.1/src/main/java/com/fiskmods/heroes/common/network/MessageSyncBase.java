@@ -19,7 +19,7 @@ import java.util.Map.Entry;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de MessageSyncBase (1.7.10): snapshot completo do jogador no join (superclasse de MessagePlayerJoin). */
-public abstract class MessageSyncBase<REQ extends MessageSyncBase> extends AbstractMessage<REQ> {
+public abstract class MessageSyncBase<REQ extends MessageSyncBase<REQ>> extends AbstractMessage<REQ> {
    protected DataContainer dataContainer;
    protected Map<ArrowType, Integer> arrowCollection;
    protected Set<HeroIteration> vanityCollection;
