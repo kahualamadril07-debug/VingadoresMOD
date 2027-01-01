@@ -4,6 +4,8 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.sound.IDistantSound;
 import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.data.var.DataVar;
+import com.fiskmods.heroes.client.CameraHandler;
+import com.fiskmods.heroes.client.animation.GLProxy;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.client.render.hero.property.RenderPropNightVision;
 import com.fiskmods.heroes.common.data.var.Vars;
@@ -225,8 +227,14 @@ public class ASMHooksClient {
       return result * Vars.SCALE.get(entity).floatValue();
    }
 
-   // NOTA (1.21.1): CameraHandler sem port (lote gui) — orientacao vanilla
+   // fiel: orientCameraPre original — CameraHandler.orient no inicio da orientacao de camera
+   // NOTA (1.21.1): o hook ASM vira chamada explicita em SHEntityRenderer.onRenderFramePre;
+   // guarda de player nulo (o contexto ASM original garantia o jogador). A pose do GLProxy.RENDER
+   // e temporaria ate o hook de camera aplicar a matriz (lote hero-render).
    public static void orientCameraPre(Object entityRenderer, float partialTicks) {
+      if (Minecraft.getInstance().player != null) {
+         CameraHandler.orient(GLProxy.RENDER, partialTicks);
+      }
    }
 
    public static void orientCameraPost(Object entityRenderer, float partialTicks) {
