@@ -45,7 +45,7 @@ public abstract class AbstractMessage<T extends AbstractMessage<T>> {
 
    protected Level getWorld() {
       if (FMLEnvironment.dist.isClient()) {
-         return net.minecraft.client.Minecraft.getInstance().level;
+         return this.getClientWorld();
       }
 
       if (this.sender != null) {
@@ -54,6 +54,11 @@ public abstract class AbstractMessage<T extends AbstractMessage<T>> {
 
       var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
       return server != null ? server.overworld() : null;
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   protected Level getClientWorld() {
+      return net.minecraft.client.Minecraft.getInstance().level;
    }
 
    protected Level getWorld(int dimension) {
