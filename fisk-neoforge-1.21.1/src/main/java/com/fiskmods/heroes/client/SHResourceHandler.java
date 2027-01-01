@@ -13,6 +13,7 @@ import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.client.pack.json.trail.JsonTrail;
 import com.fiskmods.heroes.common.Pair;
+import com.fiskmods.heroes.pack.JSHeroesResources;
 import com.fiskmods.heroes.pack.HeroPackEngine;
 import com.fiskmods.heroes.pack.JSVarInterpreter;
 import com.google.common.collect.HashMultimap;
@@ -150,7 +151,7 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
             this.logWarnings = false;
             this.currentDomain = null;
             this.clearCaches();
-            // NOTA: JSHeroesResources.onFinishLoading ausente no port — metodo entra com o lote JS/packs
+            JSHeroesResources.onFinishLoading(); // fiel: fim do onResourceManagerReload original
          }
 
          // NOTA: ItemMetahumanLog.clearCache e HeroPackListEntry.PACK_ICONS.clear adiados (metodo ausente / GUI F7)
