@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -22,10 +23,11 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /**
  * Port de SHNetworkManager (1.7.10): canal de rede do mod.
  *
- * <p>NOTA (Fase 7 — lote rede 1): no 1.21.1 o canal FML vira um unico
- * CustomPacketPayload generico ("fiskheroes:main") carregando discriminador +
+ * <p>NOTA (Fase 7 — lote rede 1): no 1.21.1 o canal FML vira payloads genericos
+ * ("fiskheroes:main_client" / "fiskheroes:main_server") carregando discriminador +
  * bytes do AbstractMessage (fromBytes/toBytes preservados), espelhando o codec
- * indexado da 1.7.10. Os discriminadores seguem a ordem de registro original;
+ * indexado da 1.7.10 — dois tipos porque o registrar 21.1.1 nao aceita o mesmo
+ * tipo nas duas direcoes. Os discriminadores seguem a ordem de registro original;
  * mensagens ainda nao portadas ganham seus numeros quando entrarem. O handler
  * preenche AbstractMessage.sender a partir do contexto (como o ctx 1.7).</p>
  */
@@ -70,12 +72,20 @@ public class SHNetworkManager {
    // fiel: registerPackets() original — no 1.21.1 via RegisterPayloadHandlersEvent
    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
       PayloadRegistrar registrar = event.registrar("1");
-      registrar.playToClient(FiskPacket.TYPE, FiskPacket.STREAM_CODEC, SHNetworkManager::handleClient);
-      registrar.playToServer(FiskPacket.TYPE, FiskPacket.STREAM_CODEC, SHNetworkManager::handleServer);
+      registrar.playToClient(ClientPacket.TYPE, ClientPacket.STREAM_CODEC, SHNetworkManager::handleClient);
+      registrar.playToServer(ServerPacket.TYPE, ServerPacket.STREAM_CODEC, SHNetworkManager::handleServer);
    }
 
-   private static void handleClient(FiskPacket packet, IPayloadContext context) {
-      AbstractMessage<?> message = instantiate(CLIENT_MESSAGES, packet);
+   private static void handleClient(ClientPacket packet, IPayloadContext context) {
+      dispatch(CLIENT_MESSAGES, packet, context);
+   }
+
+   private static void handleServer(ServerPacket packet, IPayloadContext context) {
+      dispatch(SERVER_MESSAGES, packet, context);
+   }
+
+   private static void dispatch(Map<Integer, Supplier<? extends AbstractMessage<?>>> messages, FiskPayload packet, IPayloadContext context) {
+      AbstractMessage<?> message = instantiate(messages, packet);
       if (message != null) {
          context.enqueueWork(() -> {
             message.sender = context.player();
@@ -84,17 +94,7 @@ public class SHNetworkManager {
       }
    }
 
-   private static void handleServer(FiskPacket packet, IPayloadContext context) {
-      AbstractMessage<?> message = instantiate(SERVER_MESSAGES, packet);
-      if (message != null) {
-         context.enqueueWork(() -> {
-            message.sender = context.player();
-            message.receive();
-         });
-      }
-   }
-
-   private static AbstractMessage<?> instantiate(Map<Integer, Supplier<? extends AbstractMessage<?>>> messages, FiskPacket packet) {
+   private static AbstractMessage<?> instantiate(Map<Integer, Supplier<? extends AbstractMessage<?>>> messages, FiskPayload packet) {
       Supplier<? extends AbstractMessage<?>> supplier = messages.get(packet.discriminator());
       if (supplier == null) {
          return null;
@@ -105,29 +105,56 @@ public class SHNetworkManager {
       return message;
    }
 
-   private static FiskPacket toPacket(AbstractMessage<?> message) {
-      Integer discriminator = DISCRIMINATORS.get(message.getClass());
-      if (discriminator == null) {
-         throw new IllegalArgumentException("Mensagem sem registro de rede: " + message.getClass().getName());
-      }
-
+   private static byte[] toBytes(AbstractMessage<?> message) {
       ByteBuf buf = Unpooled.buffer();
       message.toBytes(buf);
       byte[] data = new byte[buf.readableBytes()];
       buf.readBytes(data);
       buf.release();
-      return new FiskPacket(discriminator, data);
+      return data;
    }
 
-   // payload generico do canal (discriminador + bytes da mensagem)
-   public record FiskPacket(int discriminator, byte[] data) implements CustomPacketPayload {
-      public static final CustomPacketPayload.Type<FiskPacket> TYPE =
-         new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("fiskheroes", "main"));
-      public static final StreamCodec<RegistryFriendlyByteBuf, FiskPacket> STREAM_CODEC = StreamCodec.composite(
-         ByteBufCodecs.VAR_INT, FiskPacket::discriminator,
-         ByteBufCodecs.byteArray(2097152), FiskPacket::data,
-         FiskPacket::new
+   private static int discriminatorOf(AbstractMessage<?> message) {
+      Integer discriminator = DISCRIMINATORS.get(message.getClass());
+      if (discriminator == null) {
+         throw new IllegalArgumentException("Mensagem sem registro de rede: " + message.getClass().getName());
+      }
+
+      return discriminator;
+   }
+
+   private static StreamCodec<RegistryFriendlyByteBuf, ?> payloadCodec(BiFunction<Integer, byte[], ? extends FiskPayload> factory) {
+      return StreamCodec.composite(
+         ByteBufCodecs.VAR_INT, FiskPayload::discriminator,
+         ByteBufCodecs.byteArray(2097152), FiskPayload::data,
+         factory
       );
+   }
+
+   // payload generico do canal (discriminador + bytes da mensagem), um tipo por direcao
+   public interface FiskPayload extends CustomPacketPayload {
+      int discriminator();
+
+      byte[] data();
+   }
+
+   public record ClientPacket(int discriminator, byte[] data) implements FiskPayload {
+      public static final CustomPacketPayload.Type<ClientPacket> TYPE =
+         new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("fiskheroes", "main_client"));
+      public static final StreamCodec<RegistryFriendlyByteBuf, ClientPacket> STREAM_CODEC =
+         (StreamCodec<RegistryFriendlyByteBuf, ClientPacket>)payloadCodec(ClientPacket::new);
+
+      @Override
+      public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+         return TYPE;
+      }
+   }
+
+   public record ServerPacket(int discriminator, byte[] data) implements FiskPayload {
+      public static final CustomPacketPayload.Type<ServerPacket> TYPE =
+         new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("fiskheroes", "main_server"));
+      public static final StreamCodec<RegistryFriendlyByteBuf, ServerPacket> STREAM_CODEC =
+         (StreamCodec<RegistryFriendlyByteBuf, ServerPacket>)payloadCodec(ServerPacket::new);
 
       @Override
       public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -138,13 +165,13 @@ public class SHNetworkManager {
    public static class Wrapper {
       public void sendToServer(Object message) {
          if (FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT && message instanceof AbstractMessage<?> msg) {
-            PacketDistributor.sendToServer(toPacket(msg));
+            PacketDistributor.sendToServer(new ServerPacket(discriminatorOf(msg), toBytes(msg)));
          }
       }
 
       public void sendTo(Object message, ServerPlayer player) {
          if (message instanceof AbstractMessage<?> msg) {
-            PacketDistributor.sendToPlayer(player, toPacket(msg));
+            PacketDistributor.sendToPlayer(player, new ClientPacket(discriminatorOf(msg), toBytes(msg)));
          }
       }
 
@@ -152,7 +179,7 @@ public class SHNetworkManager {
          if (message instanceof AbstractMessage<?> msg) {
             ServerLevel level = level(dimension);
             if (level != null) {
-               PacketDistributor.sendToPlayersInDimension(level, toPacket(msg));
+               PacketDistributor.sendToPlayersInDimension(level, new ClientPacket(discriminatorOf(msg), toBytes(msg)));
             }
          }
       }
@@ -162,14 +189,14 @@ public class SHNetworkManager {
          if (message instanceof AbstractMessage<?> msg) {
             ServerLevel level = level(dimension);
             if (level != null) {
-               PacketDistributor.sendToPlayersNear(level, null, x, y, z, range, toPacket(msg));
+               PacketDistributor.sendToPlayersNear(level, null, x, y, z, range, new ClientPacket(discriminatorOf(msg), toBytes(msg)));
             }
          }
       }
 
       public void sendToAll(Object message) {
          if (message instanceof AbstractMessage<?> msg) {
-            PacketDistributor.sendToAllPlayers(toPacket(msg));
+            PacketDistributor.sendToAllPlayers(new ClientPacket(discriminatorOf(msg), toBytes(msg)));
          }
       }
 
