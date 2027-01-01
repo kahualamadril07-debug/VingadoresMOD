@@ -19,66 +19,61 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.37s
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.38s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.36s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.46s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.66s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.78s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.96s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.21s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.83s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.51s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.21s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.02s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.64s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.21s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.75s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.56s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.59s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.65s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.50s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.04s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.33s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.30s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.76s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.66s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.17s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.66s
-Total runtime: 22.77s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.36s
+Total runtime: 27.57s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientRenderHandler.java:257: error: cannot find symbol
-         Vector4f color = event.getFogColor();
-                               ^
-  symbol:   method getFogColor()
-  location: variable event of type RenderFog
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/event/ClientRenderHandler.java:273: error: cannot find symbol
-         event.setFogColor(new Vector4f(red, green, blue, color.w));
-              ^
-  symbol:   method setFogColor(Vector4f)
-  location: variable event of type RenderFog
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/network/SHNetworkManager.java:177: error: cannot find symbol
+         MinecraftServer server = MinecraftServer.getServer();
+                                                 ^
+  symbol:   method getServer()
+  location: class MinecraftServer
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798776579660.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798808350980.json
 
 FAILURE: Build failed with an exception.
 
@@ -90,5 +85,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 53s
+BUILD FAILED in 1m 8s
 2 actionable tasks: 2 executed
