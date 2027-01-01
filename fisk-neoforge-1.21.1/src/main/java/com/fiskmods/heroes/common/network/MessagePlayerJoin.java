@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
+import com.fiskmods.heroes.common.book.BookHandler;
+import com.fiskmods.heroes.common.book.json.BookContainer;
 import com.fiskmods.heroes.common.config.Rule;
 import com.fiskmods.heroes.common.config.RuleHandler;
 import com.fiskmods.heroes.common.config.SHConfig;
@@ -21,9 +23,10 @@ import java.util.Map.Entry;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de MessagePlayerJoin (1.7.10): sincroniza todo o estado do jogador no login (servidor -> cliente).
- *  NOTA (1.21.1): livros (BookHandler/BookContainer) e FTJoinData (fisktag) nao existem no port ainda;
- *  os blocos sao omitidos nos dois lados (formato do payload de producao, nao o do original). */
+ *  NOTA (1.21.1): FTJoinData (fisktag) nao existe no port ainda — bloco omitido nos dois lados
+ *  (formato de producao difere do original nesse bloco); livros fieis via BookContainer/Gson. */
 public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
+   private final Map<String, BookContainer> books = new HashMap<>();
    private final Map<Rule<?>, Object> rules = new HashMap<>();
    protected Set<String> unlockedSuits;
    private SyncedConfig config;
@@ -55,6 +58,8 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
          }
       }
 
+      this.books.putAll(BookHandler.INSTANCE.books);
+
       this.forceSlow = TickrateHandler.INSTANCE.forceSlow;
    }
 
@@ -66,6 +71,13 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
 
       for (int j = 0; j < i; j++) {
          this.unlockedSuits.add(SaveHelper.readUTF8String(buf));
+      }
+
+      com.google.gson.Gson gson = new com.google.gson.Gson();
+      i = buf.readByte() & 255;
+
+      for (int j = 0; j < i; j++) {
+         this.books.put(SaveHelper.readUTF8String(buf), (BookContainer) gson.fromJson(SaveHelper.readUTF8String(buf), BookContainer.class));
       }
 
       i = buf.readShort() & 65535;
@@ -86,6 +98,14 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       super.toBytes(buf);
       buf.writeShort(this.unlockedSuits.size());
       this.unlockedSuits.forEach(t -> SaveHelper.writeUTF8String(buf, t));
+
+      com.google.gson.Gson gson = new com.google.gson.Gson();
+      buf.writeByte(this.books.size());
+
+      for (Entry<String, BookContainer> e : this.books.entrySet()) {
+         SaveHelper.writeUTF8String(buf, e.getKey());
+         SaveHelper.writeUTF8String(buf, gson.toJson(e.getValue()));
+      }
 
       buf.writeShort(this.rules.size());
 
@@ -112,7 +132,8 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
 
       SHEntityData.getData(player).activeEffects = this.activeEffects;
       TemperatureHelper.setTemperatureWithoutNotify(player, this.temperature);
-      // NOTA: livros (BookHandler) e fisktag (FTJoinData) adiados — ver javadoc da classe.
+      BookHandler.INSTANCE.books = this.books;
+      // NOTA: fisktag (FTJoinData.accept) adiado — ver javadoc da classe.
 
       for (Entry<Rule<?>, Object> e : this.rules.entrySet()) {
          this.putRule(e);

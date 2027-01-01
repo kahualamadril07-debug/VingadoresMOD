@@ -13,9 +13,8 @@ import net.minecraft.nbt.CompoundTag;
 // diretorio de salvamento (saveDir) e a persistencia por mundo dos tres singletons
 // (LegacyHeroManager + TickrateHandler + RuleHandler).
 // NOTA (1.21.1): saveDir nasce em initSaveDir(CONFIGDIR) chamado por FiskHeroes (o original usava
-// o diretorio do mundo via SaveHandler no readData); BookHandler.INSTANCE.load adiado (classe nao
-// portada); getDataForWriting/readData preservados como API (o dono SavedData por mundo e lote
-// proprio/F7 — hoje nenhum chamador persiste os tres no level.dat moderno).
+// o diretorio do mundo via SaveHandler no readData); getDataForWriting/readData preservados como API
+// (o dono SavedData por mundo e lote proprio — hoje nenhum chamador persiste os tres no level.dat moderno).
 public class FiskHeroesCore {
    public static final String MODID = "fiskheroescore";
    public static final String NAME = "Fisk's Superheroes Core";
@@ -24,11 +23,11 @@ public class FiskHeroesCore {
    public FiskHeroesCore() {
    }
 
-   // fiel: preInit original — saveDir = <config>/fiskutils + RuleHandler.INSTANCE.load(saveDir)
-   // (BookHandler.INSTANCE.load(saveDir) adiado — classe nao portada; ver NOTA no cabecalho)
+   // fiel: preInit original — saveDir = <config>/fiskutils + RuleHandler/BookHandler.load(saveDir)
    public static void initSaveDir(File configDir) {
       saveDir = new File(configDir, "fiskutils");
       RuleHandler.INSTANCE.load(saveDir);
+      com.fiskmods.heroes.common.book.BookHandler.INSTANCE.load(saveDir);
    }
 
    // fiel: getDataForWriting original (WorldAccessContainer) — tag dos tres singletons de mundo
