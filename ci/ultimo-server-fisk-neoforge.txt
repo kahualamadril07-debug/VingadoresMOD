@@ -59,35 +59,33 @@ Downloaded 3890 files with a total size of 790 MiB
 
 > Task :runServer
 WARN StatusConsoleListener Advanced terminal features are not available in this environment
-[13:04:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 21.1.1, --fml.fmlVersion, 4.0.24, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
-[13:04:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
-[13:04:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
-[13:04:03] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/run/config/fml.toml is not correct. Correcting
-[13:04:03] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
-[13:04:03] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
-[13:04:03] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
-[13:04:03] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
-[13:04:03] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.6 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.14.0+mixin.0.8.6/c265173c84346e9e5d42a2384b2b02bd39a4a899/sponge-mixin-0.14.0+mixin.0.8.6.jar%2387!/ Service=ModLauncher Env=SERVER
-[13:04:03] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
-[13:04:03] [main/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
-[13:04:04] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, .]
-[13:04:05] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.5).
-[13:04:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13:04:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13:04:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[13:04:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[13:04:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13:04:10] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.1, for MC 1.21.1
-[13:04:11] [modloading-sync-worker/INFO] [Fisk's Superheroes/]: Fisk's Superheroes 2.4.0 — registros fieis carregados (blocos, itens, pocoes, config).
-[13:04:11] [modloading-sync-worker/ERROR] [ne.ne.fm.ja.FMLModContainer/]: Exception caught during firing event: Cannot register payload fiskheroes:main as it is already registered.
+[14:20:21] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 21.1.1, --fml.fmlVersion, 4.0.24, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
+[14:20:21] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[14:20:21] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1021-aws
+[14:20:21] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/run/config/fml.toml is not correct. Correcting
+[14:20:21] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
+[14:20:21] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[14:20:21] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[14:20:21] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[14:20:21] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.6 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.14.0+mixin.0.8.6/c265173c84346e9e5d42a2384b2b02bd39a4a899/sponge-mixin-0.14.0+mixin.0.8.6.jar%2387!/ Service=ModLauncher Env=SERVER
+[14:20:21] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[14:20:22] [main/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
+[14:20:22] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, .]
+[14:20:23] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.5).
+[14:20:28] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[14:20:28] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[14:20:28] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[14:20:28] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[14:20:28] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[14:20:28] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.1, for MC 1.21.1
+[14:20:29] [modloading-sync-worker/INFO] [Fisk's Superheroes/]: Fisk's Superheroes 2.4.0 — registros fieis carregados (blocos, itens, pocoes, config).
+[14:20:29] [modloading-sync-worker/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+[14:20:29] [modloading-sync-worker/ERROR] [ne.ne.fm.ja.FMLModContainer/]: Exception caught during firing event: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
 	Index: 0
 	Listeners:
-		0: com.fiskmods.heroes.FiskHeroes$$Lambda/0x00007f7324d83210@3979cd89
-java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main as it is already registered.
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.NetworkRegistry.register(NetworkRegistry.java:170)
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.register(PayloadRegistrar.java:168)
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.playToServer(PayloadRegistrar.java:52)
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.registerPayloads(SHNetworkManager.java:74)
+		0: com.fiskmods.heroes.FiskHeroes$$Lambda/0x00007fea30d8ca10@2793060a
+java.lang.BootstrapMethodError: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.<clinit>(SHNetworkManager.java:43)
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:26)
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:350)
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:329)
@@ -101,13 +99,22 @@ java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchPluginHandler.offerClassNodeToPlugins(LaunchPluginHandler.java:94)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.ClassTransformer.transform(ClassTransformer.java:120)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:57)
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.readerToClass(ModuleClassLoader.java:190)
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.lambda$findClass$20(ModuleClassLoader.java:298)
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadFromModule(ModuleClassLoader.java:311)
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.findClass(ModuleClassLoader.java:298)
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:214)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 14 more
 
-[13:04:11] [modloading-sync-worker/ERROR] [ne.ne.fm.ModContainer/LOADING]: Caught exception during event net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent@13d28620 dispatch for modid fiskheroes
-java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main as it is already registered.
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.NetworkRegistry.register(NetworkRegistry.java:170) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.register(PayloadRegistrar.java:168) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.playToServer(PayloadRegistrar.java:52) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.registerPayloads(SHNetworkManager.java:74) ~[%23121!/:?] {re:classloading}
+[14:20:29] [modloading-sync-worker/ERROR] [ne.ne.fm.ModContainer/LOADING]: Caught exception during event net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent@52793280 dispatch for modid fiskheroes
+java.lang.BootstrapMethodError: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.<clinit>(SHNetworkManager.java:43) ~[?:?] {re:classloading}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:26) ~[bus-8.0.1.jar%2399!/:?] {}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.1.jar%2399!/:?] {}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:329) ~[bus-8.0.1.jar%2399!/:?] {}
@@ -121,14 +128,26 @@ java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
-[13:04:11] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Network registry lock, 1 errors found
-[13:04:11] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID f59dcd56-d475-4017-b17c-602a8e8093ff
-[13:04:11] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2027-01-01_13.04.11-fml.txt
-[13:04:11] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 83ec1575-8d65-418f-8605-fe8605feb512
+Caused by: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchPluginHandler.offerClassNodeToPlugins(LaunchPluginHandler.java:94) ~[modlauncher-11.0.4.jar:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.ClassTransformer.transform(ClassTransformer.java:120) ~[modlauncher-11.0.4.jar:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:57) ~[modlauncher-11.0.4.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.readerToClass(ModuleClassLoader.java:190) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.lambda$findClass$20(ModuleClassLoader.java:298) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadFromModule(ModuleClassLoader.java:311) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.findClass(ModuleClassLoader.java:298) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:214) ~[securejarhandler-3.0.8.jar:?] {}
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?] {}
+	... 14 more
+[14:20:29] [main/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Network registry lock, 1 errors found
+[14:20:29] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 837fcb82-f343-45fa-8c1d-e84aaa660bac
+[14:20:29] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2027-01-01_14.20.29-fml.txt
+[14:20:29] [main/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 641c207d-15a1-4f47-99cc-5997abe2a39d
 ---- Minecraft Crash Report ----
-// Daisy, daisy...
+// I just don't know what went wrong :(
 
-Time: 2027-01-01 13:04:11
+Time: 2027-01-01 14:20:29
 Description: Mod loading error has occurred
 
 java.lang.Exception: Mod Loading has failed
@@ -161,20 +180,43 @@ A detailed walkthrough of the error, its code path and all known details is as f
 -- Head --
 Thread: main
 Stacktrace:
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.NetworkRegistry.register(NetworkRegistry.java:170) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2395!/:4.0] {}
 -- MOD fiskheroes --
 Details:
+	Caused by 0: java.lang.BootstrapMethodError: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+		at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.<clinit>(SHNetworkManager.java:43) ~[?:?] {re:classloading}
+		at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:26) ~[bus-8.0.1.jar%2399!/:?] {}
+		at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.1.jar%2399!/:?] {}
+		at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:329) ~[bus-8.0.1.jar%2399!/:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:177) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.lambda$postEvent$13(ModLoader.java:358) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:164) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.postEvent(ModLoader.java:358) ~[loader-4.0.24.jar%2395!/:4.0] {}
+		at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.NetworkRegistry.setup(NetworkRegistry.java:123) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
+		at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+		at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?] {}
+
 	Mod File: /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/build/classes/java/main/
 	Failure message: fml.modloadingissue.errorduringevent
 	Failure message arg 1: net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 	Mod Version: 2.4.0
 	Mod Issue URL: NOT PROVIDED
-	Exception message: java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main as it is already registered.
+	Exception message: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
 Stacktrace:
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.NetworkRegistry.register(NetworkRegistry.java:170) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.register(PayloadRegistrar.java:168) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.network.registration.PayloadRegistrar.playToServer(PayloadRegistrar.java:52) ~[neoforge-21.1.1.jar%23120!/:?] {re:classloading}
-	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.registerPayloads(SHNetworkManager.java:74) ~[%23121!/:?] {re:classloading}
+	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchPluginHandler.offerClassNodeToPlugins(LaunchPluginHandler.java:94) ~[modlauncher-11.0.4.jar:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.ClassTransformer.transform(ClassTransformer.java:120) ~[modlauncher-11.0.4.jar:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:57) ~[modlauncher-11.0.4.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.readerToClass(ModuleClassLoader.java:190) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.lambda$findClass$20(ModuleClassLoader.java:298) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadFromModule(ModuleClassLoader.java:311) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.findClass(ModuleClassLoader.java:298) ~[securejarhandler-3.0.8.jar:?] {}
+	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:214) ~[securejarhandler-3.0.8.jar:?] {}
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?] {}
+	at TRANSFORMER/fiskheroes@2.4.0/com.fiskmods.heroes.common.network.SHNetworkManager.<clinit>(SHNetworkManager.java:43) ~[?:?] {re:classloading}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:26) ~[bus-8.0.1.jar%2399!/:?] {}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.1.jar%2399!/:?] {}
 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:329) ~[bus-8.0.1.jar%2399!/:?] {}
@@ -194,33 +236,38 @@ Stacktrace:
 Details:
 	Minecraft Version: 1.21.1
 	Minecraft Version ID: 1.21.1
-	Operating System: Linux (amd64) version 7.0.0-1024-azure
+	Operating System: Linux (amd64) version 7.0.0-1021-aws
 	Java Version: 21.0.13.1, Eclipse Adoptium
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
-	Memory: 161133512 bytes (153 MiB) / 436207616 bytes (416 MiB) up to 4190109696 bytes (3996 MiB)
+	Memory: 114288760 bytes (108 MiB) / 423624704 bytes (404 MiB) up to 4116709376 bytes (3926 MiB)
 	CPUs: 4
 	Processor Vendor: GenuineIntel
-	Processor Name: Intel(R) Xeon(R) 6973P-C
+	Processor Name: Intel(R) Xeon(R) 6975P-C
 	Identifier: Intel64 Family 6 Model 173 Stepping 1
 	Microarchitecture: unknown
 	Frequency (GHz): -0.00
 	Number of physical packages: 1
 	Number of physical CPUs: 2
 	Number of logical CPUs: 4
-	Graphics card #0 name: hyperv_drmdrmfb
-	Graphics card #0 vendor: unknown
+	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
+	Graphics card #0 vendor: Intel Corporation (0x8086)
 	Graphics card #0 VRAM (MiB): 0.00
-	Graphics card #0 deviceId: unknown
+	Graphics card #0 deviceId: 0x7113
 	Graphics card #0 versionInfo: unknown
-	Virtual memory max (MiB): 11063.00
-	Virtual memory used (MiB): 2273.64
+	Graphics card #1 name: Device
+	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
+	Graphics card #1 VRAM (MiB): 4.00
+	Graphics card #1 deviceId: 0x1111
+	Graphics card #1 versionInfo: unknown
+	Virtual memory max (MiB): 10922.34
+	Virtual memory used (MiB): 2543.05
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 85516.53, total: 147813.48
-	Space in storage for workdir (MiB): available: 85516.53, total: 147813.48
+	Space in storage for java.io.tmpdir (MiB): available: 89298.06, total: 147813.48
+	Space in storage for workdir (MiB): available: 89298.06, total: 147813.48
 	JVM Flags: 0 total; 
 	ModLauncher: 11.0.4+main.d2e20e43
 	ModLauncher launch target: forgeserveruserdev
@@ -240,12 +287,12 @@ Details:
 		main                                              |Fisk's Superheroes            |fiskheroes                    |2.4.0               |Manifest: NOSIGNATURE
 		neoforge-21.1.1.jar                               |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
 		neoforge-21.1.1.jar                               |NeoForge                      |neoforge                      |21.1.1              |Manifest: NOSIGNATURE
-	Crash Report UUID: 83ec1575-8d65-418f-8605-fe8605feb512
+	Crash Report UUID: 641c207d-15a1-4f47-99cc-5997abe2a39d
 	FML: 4.0.24
-	NeoForge: 21.1.1[13:04:11] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+	NeoForge: 21.1.1[14:20:29] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
 net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	- Fisk's Superheroes (fiskheroes) encountered an error while dispatching the net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event
-	  java.lang.UnsupportedOperationException: Cannot register payload fiskheroes:main as it is already registered.
+	  java.lang.BootstrapMethodError: java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
 
 	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.waitForFuture(ModLoader.java:281) ~[loader-4.0.24.jar%2395!/:4.0] {}
 	at MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.ModLoader.waitForTask(ModLoader.java:183) ~[loader-4.0.24.jar%2395!/:4.0] {}
@@ -271,7 +318,7 @@ net.neoforged.fml.ModLoadingException: Loading errors encountered:
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798808631625.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798813199769.json
 
-BUILD SUCCESSFUL in 23s
+BUILD SUCCESSFUL in 33s
 7 actionable tasks: 4 executed, 3 up-to-date
