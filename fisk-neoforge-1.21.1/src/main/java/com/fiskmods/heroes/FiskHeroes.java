@@ -133,6 +133,8 @@ public class FiskHeroes {
       modEventBus.addListener(this::construction);
       modEventBus.addListener(this::onRegisterEvent);
       modEventBus.addListener(this::preInit);
+         // fiel: SHNetworkManager.registerPackets() original — canal de rede via payloads (Fase 7)
+         modEventBus.addListener(com.fiskmods.heroes.common.network.SHNetworkManager::registerPayloads);
       NeoForge.EVENT_BUS.addListener(this::serverStart);
 
       // fiel: ASMHooks.onEntityRemoved original — EntityRemovedEvent via leave level (lote asm F5g)

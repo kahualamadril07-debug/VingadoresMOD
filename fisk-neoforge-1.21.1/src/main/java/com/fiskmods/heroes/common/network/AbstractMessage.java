@@ -8,9 +8,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 /**
  * Port de AbstractMessage (1.7.10): base das mensagens de rede do mod.
  *
- * <p>NOTA (Fase 7): o transporte real (canal FML) entra na fase de rede;
- * ate la as mensagens trafegam apenas em memoria e o remetente server-side
- * vem do campo sender, preenchido pelo transporte quando for ligado.
+ * <p>O transporte (Fase 7, lote rede 1) e a ponte generica do SHNetworkManager
+ * (payload unico com discriminador na ordem 1.7); o campo sender e preenchido
+ * pelo handler a partir do contexto da conexao.</p>
  */
 public abstract class AbstractMessage<T extends AbstractMessage<T>> {
    public Player sender;
