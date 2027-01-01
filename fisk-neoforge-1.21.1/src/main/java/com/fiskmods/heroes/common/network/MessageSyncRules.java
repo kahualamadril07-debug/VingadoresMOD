@@ -17,7 +17,7 @@ public class MessageSyncRules extends AbstractMessage<MessageSyncRules> {
 
    @SuppressWarnings("unchecked")
    public MessageSyncRules(Map<Rule, Object> map) {
-      this.rules.putAll(map);
+      this.rules.putAll((java.util.Map) map);
    }
 
    @SuppressWarnings("unchecked")
