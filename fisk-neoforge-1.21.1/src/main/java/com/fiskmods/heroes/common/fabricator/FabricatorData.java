@@ -43,11 +43,6 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
       }
    }
 
-   public void setUnlocks(Set<String> set) {
-      this.unlocked.clear();
-      this.unlocked.addAll(set);
-   }
-
    private void onUpdateUnsafe(Player player) {
       boolean flag = this.needsUpdate;
       if (this.needsUpdate) {
