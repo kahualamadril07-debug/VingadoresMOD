@@ -45,7 +45,9 @@ public abstract class AbstractMessage<T extends AbstractMessage<T>> {
 
    protected Level getWorld(int dimension) {
       if (FMLEnvironment.dist.isClient()) {
-         Level level = net.minecraft.client.Minecraft.getInstance().level;
+         // NOTA (1.21.1): sem referencias a classes cliente aqui (crash DIST) — no cliente o level
+         // acessivel e o do remetente (mesma dimensao do tile no fluxo original).
+         Level level = this.sender != null ? this.sender.level() : null;
          return level != null && level.dimension().hashCode() == dimension ? level : null;
       }
 

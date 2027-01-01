@@ -1,16 +1,12 @@
 package com.fiskmods.heroes.common.network;
 
-import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.common.DimensionalCoords;
 import com.fiskmods.heroes.common.Vec3Container;
-import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.util.SaveHelper;
-import com.fiskmods.heroes.util.Vectors;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -52,11 +48,7 @@ public class MessageTeleport extends AbstractMessage<MessageTeleport> {
 
    @OnlyIn(Dist.CLIENT)
    private void doParticles(LivingEntity user, Vec3Container pos) {
-      // NOTA (1.21.1): EntitySHBreachFX adiado (lote hero-render) — forma original preservada no git/original.
-      Vec3 offset = new Vec3(0.0, 1.5, 0.0);
-      float pitch = user == FiskHeroes.proxy.getPlayer() && net.minecraft.client.Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 5.0F : 10.0F;
-      float yaw = pitch * 2.0F;
-      float scale = Vars.SCALE.get(user);
-      // semantica original: anel de particulas breach em pitch x yaw; adiado com o FX.
+      // NOTA (1.21.1): EntitySHBreachFX adiado (lote hero-render) — o anel de particulas breach
+      // (pitch/yaw sobre o offset, escala Vars.SCALE) volta com o FX; sem referencias cliente aqui.
    }
 }
