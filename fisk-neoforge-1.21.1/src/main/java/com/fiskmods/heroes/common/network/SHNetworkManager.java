@@ -43,6 +43,7 @@ public class SHNetworkManager {
       both(0, MessageData.Sync.class, MessageData.Sync::new);
       both(6, MessageSoundDispatch.AtEntity.class, MessageSoundDispatch.AtEntity::new);
       both(7, MessageSoundDispatch.AtPos.class, MessageSoundDispatch.AtPos::new);
+      client(10, MessagePlayerJoin.class, MessagePlayerJoin::new);
       client(11, MessageData.Broadcast.class, MessageData.Broadcast::new);
       client(12, MessageUpdateArmor.class, MessageUpdateArmor::new);
       client(13, MessageUpdateEffects.class, MessageUpdateEffects::new);

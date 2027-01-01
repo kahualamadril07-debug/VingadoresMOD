@@ -67,4 +67,8 @@ public class SHConfig {
    public static SyncedConfig get() {
       return syncedConfig;
    }
+
+   public static void set(SyncedConfig config) {
+      syncedConfig.set(config);
+   }
 }

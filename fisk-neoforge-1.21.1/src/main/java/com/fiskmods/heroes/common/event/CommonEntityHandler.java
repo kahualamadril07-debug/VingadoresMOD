@@ -1,6 +1,8 @@
 package com.fiskmods.heroes.common.event;
 
 import com.fiskmods.fisktag.util.FTHelper;
+import com.fiskmods.heroes.common.network.MessagePlayerJoin;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.FiskHeroes;
 import com.fiskmods.heroes.client.pack.js.hero.Phase;
 import com.fiskmods.heroes.common.achievement.SHAchievements;
@@ -334,7 +336,7 @@ public enum CommonEntityHandler {
             && !HeroPackEngine.INSTANCE.isSyncing(player)
             && this.playersToSync.size() > 0
             && this.playersToSync.contains(player)) {
-            // NOTA (Fase 7): SHNetworkManager.sendTo(new MessagePlayerJoin(player), player) — rede nao portada
+            SHNetworkManager.wrapper.sendTo(new MessagePlayerJoin(player), (net.minecraft.server.level.ServerPlayer)player);
             this.playersToSync.remove(player);
          }
 

@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.common.config;
 
+import com.fiskmods.heroes.util.SaveHelper;
+import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -56,6 +58,27 @@ public class SyncedConfig {
    // fiel a canPhase(Block): lista original de blocos nao-fazeaveis
    public boolean canPhase(Block block) {
       return !this.unphasable.contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).toString());
+   }
+
+   public SyncedConfig fromBytes(ByteBuf buf) {
+      this.qrSpread = buf.readInt();
+      this.unphasable.clear();
+      int i = buf.readInt();
+
+      for (int j = 0; j < i; j++) {
+         this.unphasable.add(SaveHelper.readUTF8String(buf));
+      }
+
+      return this;
+   }
+
+   public void toBytes(ByteBuf buf) {
+      buf.writeInt(this.qrSpread);
+      buf.writeInt(this.unphasable.size());
+
+      for (String element : this.unphasable) {
+         SaveHelper.writeUTF8String(buf, element);
+      }
    }
 
    public SyncedConfig set(SyncedConfig config) {
