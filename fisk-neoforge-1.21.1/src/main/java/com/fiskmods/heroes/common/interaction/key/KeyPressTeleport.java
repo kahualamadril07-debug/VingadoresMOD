@@ -76,7 +76,7 @@ public class KeyPressTeleport extends KeyPressBase {
                if (flag) {
                   coords = null;
                } else {
-                  // fiel: SHNetworkManager.wrapper.sendToDimension(new MessageTeleport(sender, coords), dimension); (rede na fase 7)
+                  com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(new com.fiskmods.heroes.common.network.MessageTeleport(sender, coords), sender.level().dimension());
                }
 
                Vars.TELEPORT_DEST.set(sender, coords);
@@ -91,13 +91,13 @@ public class KeyPressTeleport extends KeyPressBase {
                      && pitch < -10.0F
                      && (range > 500.0F || Raytrace.rayTraceBlocks(sender, 500.0F, 2, 1.0F) == null)) {
                      DimensionalCoords coords = new DimensionalCoords(0, 0, 0, 0);
-                     // fiel: SHNetworkManager.wrapper.sendToDimension(new MessageTeleport(sender, null), dimension); (rede na fase 7)
+                     com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(new com.fiskmods.heroes.common.network.MessageTeleport(sender, null), sender.level().dimension());
                      Vars.TELEPORT_DEST.set(sender, coords);
                      e.dispatchSoundAtEntity(sender, SoundTrigger.TELEPORT);
                   }
                } else if (SHHelper.isLookingAtMoon(sender, 1.0F, true) && (range > 500.0F || Raytrace.rayTraceBlocks(sender, 500.0F, 2, 1.0F) == null)) {
                   DimensionalCoords coords = new DimensionalCoords(0, 0, 0, ModDimensions.MOON_ID);
-                  // fiel: SHNetworkManager.wrapper.sendToDimension(new MessageTeleport(sender, null), dimension); (rede na fase 7)
+                  com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(new com.fiskmods.heroes.common.network.MessageTeleport(sender, null), sender.level().dimension());
                   Vars.TELEPORT_DEST.set(sender, coords);
                   e.dispatchSoundAtEntity(sender, SoundTrigger.TELEPORT);
                }

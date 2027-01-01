@@ -36,7 +36,7 @@ public class RuleSet {
 
    public void tick() {
       if (!this.dirty.isEmpty()) {
-         // NOTA: SHNetworkManager.sendToAll(new MessageSyncRules(this.dirty)) adiado (rede F7)
+         com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToAll(new com.fiskmods.heroes.common.network.MessageSyncRules(this.dirty));
          this.dirty.clear();
       }
    }

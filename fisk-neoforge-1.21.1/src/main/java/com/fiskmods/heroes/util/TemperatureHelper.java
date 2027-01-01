@@ -96,7 +96,10 @@ public class TemperatureHelper {
 
    public static void setTemperature(LivingEntity entity, float temperature) {
       if (getTemperature(entity) != temperature) {
-         // fiel: envio de MessageSetTemperature quando servidor (fase de rede 7)
+         if (!entity.level().isClientSide()) {
+            com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+               new com.fiskmods.heroes.common.network.MessageSetTemperature(entity, temperature), entity.level().dimension());
+         }
          setTemperatureWithoutNotify(entity, temperature);
       }
    }

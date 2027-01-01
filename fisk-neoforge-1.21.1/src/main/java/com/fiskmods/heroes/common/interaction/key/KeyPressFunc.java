@@ -43,7 +43,7 @@ public class KeyPressFunc extends KeyPressBase {
          for (Entry<String, Predicate<Player>> e : hero.getKeyBindFuncs().entrySet()) {
             KeyMapping key;
             if ((key = hero.getKey(sender, e.getKey())) != null && key.isDown() && e.getValue().test(sender)) {
-               // fiel: SHNetworkManager.wrapper.sendToServer(new MessageKeyFuncPress(sender, e.getKey())); (rede na fase 7)
+               com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToServer(new com.fiskmods.heroes.common.network.MessageKeyFuncPress(sender, e.getKey()));
             }
          }
       }

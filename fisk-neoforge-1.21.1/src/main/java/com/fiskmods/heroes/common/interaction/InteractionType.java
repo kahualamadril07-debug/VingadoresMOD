@@ -39,7 +39,7 @@ public enum InteractionType {   KEY_PRESS,
          for (Interaction interaction : Interaction.REGISTRY) {
             if (interaction.tryListen(player, player, info, Side.CLIENT)) {
                if (interaction.syncWithServer()) {
-                  // fiel: SHNetworkManager.wrapper.sendToServer(new MessageInteraction(player, interaction, info)); (rede na fase 7)
+                  com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToServer(new com.fiskmods.heroes.common.network.MessageInteraction(player, interaction, info));
                }
 
                if (queued) {

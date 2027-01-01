@@ -423,7 +423,11 @@ public class SHHelper {
 
    // fiel: knockback com notificacao ao cliente (original: knockback — MessageKnockback na fase 7)
    public static void knockback(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.entity.Entity attacker, float amount) {
-      // NOTA (Fase 7): MessageKnockback via rede nao portado
+      if (!entity.level().isClientSide()) {
+         com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+            new com.fiskmods.heroes.common.network.MessageKnockback(entity, attacker, amount), entity.level().dimension());
+      }
+
       knockbackWithoutNotify(entity, attacker, amount);
    }
 

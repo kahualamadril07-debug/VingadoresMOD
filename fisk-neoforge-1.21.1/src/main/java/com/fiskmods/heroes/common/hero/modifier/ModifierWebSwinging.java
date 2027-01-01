@@ -28,7 +28,7 @@ public class ModifierWebSwinging extends Modifier {
    public void onScrollWheel(Player player, Hero hero, ModifierEntry entry, int scroll) {
       Entity e = player.level().getEntity(Vars.WEB_ROPE_ID.get(player));
       if (e instanceof EntityWebRope rope && rope.rappel(scroll)) {
-         // fiel: MessageWebRappel ao servidor — rede na fase 7
+         com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToServer(new com.fiskmods.heroes.common.network.MessageWebRappel(e.getId(), scroll));
       }
    }
 

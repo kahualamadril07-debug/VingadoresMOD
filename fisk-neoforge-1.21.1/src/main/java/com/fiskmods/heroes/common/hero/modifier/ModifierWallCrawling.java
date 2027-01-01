@@ -40,7 +40,9 @@ public class ModifierWallCrawling extends Modifier {
                HitResult mop = Raytrace.rayTraceBlocks(entity, 3.0, 0, 1.0F);
                if (mop instanceof BlockHitResult bhr && bhr.getType() == HitResult.Type.BLOCK && bhr.getDirection() == Direction.DOWN && entity.horizontalCollision && !entity.onGround()) {
                   crawling.setWallCrawling(entity, bhr.getDirection().get3DDataValue());
-                  // NOTA (1.21.1): rede (MessageWallCrawl) na F7; isAirBorne/isCollided do original omitidos (campos não expostos no 1.21.1)
+                  com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+                     new com.fiskmods.heroes.common.network.MessageWallCrawl(entity, bhr.getDirection().get3DDataValue(), true), entity.level().dimension());
+                  // NOTA (1.21.1): isAirBorne/isCollided do original omitidos (campos não expostos no 1.21.1)
                   entity.setDeltaMovement(0.0, 0.0, 0.0);
                   entity.horizontalCollision = true;
                }
@@ -48,7 +50,8 @@ public class ModifierWallCrawling extends Modifier {
          } else if (!entity.level().isClientSide()) {
             if (crawling.timer >= 1.0F && !entity.onGround()) {
                crawling.setWallCrawling(entity, 1);
-               // NOTA (1.21.1): rede (MessageWallCrawl) na F7
+               com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+                  new com.fiskmods.heroes.common.network.MessageWallCrawl(entity, 1, true), entity.level().dimension());
             }
          } else if (entity instanceof Player) {
             // NOTA (1.21.1): MovementInput (proxy client) não existe common-side no 1.21.1 — pulo->sair da parede + MessageWallCrawl ficam no lote de input/rede (F7)

@@ -8,6 +8,8 @@ import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PathJoiner;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
 import com.fiskmods.heroes.common.hero.power.prop.IPowerProperty;
+import com.fiskmods.heroes.common.network.MessageTriggerSpell;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.network.TargetPoint;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
@@ -113,15 +115,16 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
 
    public void trigger(Player player) {
       if (!player.level().isClientSide) {
-         // fiel: resolve o alvo de envio e dispara via rede — transporte MessageTriggerSpell na fase 7;
-         // server-side aplica diretamente a magia (mesma semântica do handler original)
          TargetPoint target = this.getTargetPoint(player);
-         if (target == null || target.range > 0.0) {
-            this.onTrigger(player);
+         if (target == null) {
+            SHNetworkManager.wrapper.sendToDimension(new MessageTriggerSpell(player, this), player.level().dimension());
+         } else if (target.range > 0.0) {
+            SHNetworkManager.wrapper.sendToAllAround(new MessageTriggerSpell(player, this), player.level().dimension(), target.x, target.y, target.z, target.range);
+         } else if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            SHNetworkManager.wrapper.sendTo(new MessageTriggerSpell(player, this), serverPlayer);
          }
       } else if (this.cooldown == 0) {
-         // fiel: cliente pede ao servidor — rede na fase 7
-         this.onTrigger(player);
+         SHNetworkManager.wrapper.sendToServer(new MessageTriggerSpell(player, this));
       }
    }
 
@@ -142,7 +145,7 @@ public class Spell implements IPowerProperty<Spell>, IDispatchTarget<Spell> {
    }
 
    public TargetPoint getTargetPoint(LivingEntity caster) {
-      return null; // fiel: Interaction.TARGET_ALL (rede na fase 7 — lote interaction)
+      return com.fiskmods.heroes.common.interaction.Interaction.TARGET_NONE;
    }
 
    public int id() {

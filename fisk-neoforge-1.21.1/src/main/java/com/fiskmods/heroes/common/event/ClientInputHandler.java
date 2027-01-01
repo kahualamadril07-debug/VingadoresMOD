@@ -248,7 +248,7 @@ public enum ClientInputHandler {
             } else if (!this.rightClickPressed) {
                if (this.mc.crosshairPickEntity == null) {
                   SHHelper.swingOffhandItem(this.mc.player);
-                  // fiel: SHNetworkManager.wrapper.sendToServer(new MessageSwingOffhand(player)) — rede na fase 7
+                  com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToServer(new com.fiskmods.heroes.common.network.MessageSwingOffhand(this.mc.player));
                   if (this.mc.hitResult instanceof EntityHitResult ehr && this.mc.gameMode != null) {
                      this.mc.gameMode.attack(this.mc.player, ehr.getEntity());
                   }

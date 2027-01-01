@@ -379,7 +379,17 @@ public enum CommonSuitHandler {
 
             DataVar.DataResult res = Vars.TICKS_SINCE_SWINGING.set(entity, (short)5);
             if (!entity.level().isClientSide()) {
-               // NOTA (Fase 7): MessagePlayAnimation (persist/geral) — rede nao portada; add local acima fiel
+               if (entry != null) {
+                  if (entry.anim.behavior.persist) {
+                     com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+                        new com.fiskmods.heroes.common.network.MessagePlayAnimation(entity, entry), entity.level().dimension());
+                  } else {
+                     com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToAllAround(
+                        new com.fiskmods.heroes.common.network.MessagePlayAnimation(entity, entry),
+                        entity.level().dimension(), entity.getX(), entity.getY(), entity.getZ(), 256.0);
+                  }
+               }
+
                res.sync();
             }
          }

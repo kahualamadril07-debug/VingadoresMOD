@@ -63,9 +63,9 @@ public class EntityVineArrow extends EntityGrappleArrow {
          super.inEntityUpdate(living);
          boolean prev = this.getIsCableCut();
          this.update();
-         // NOTA: MessageGrappleArrowCut (rede F7) adiado
          if (this.getIsCableCut() && !prev) {
-            // envio da mensagem de corte omitido (rede F7) — estado local idêntico
+            com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+               new com.fiskmods.heroes.common.network.MessageGrappleArrowCut(living, this), living.level().dimension());
          }
       } else {
          this.tickCount++;

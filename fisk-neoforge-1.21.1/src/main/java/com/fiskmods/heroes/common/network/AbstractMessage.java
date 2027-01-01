@@ -3,8 +3,10 @@ package com.fiskmods.heroes.common.network;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 /**
  * Port de AbstractMessage (1.7.10): base das mensagens de rede do mod.
@@ -27,6 +29,36 @@ public abstract class AbstractMessage<T extends AbstractMessage<T>> {
    @OnlyIn(Dist.CLIENT)
    protected Player getPlayer() {
       return net.minecraft.client.Minecraft.getInstance().player;
+   }
+
+   protected Player getSender(int id) {
+      if (this.sender != null && this.sender.getId() == id) {
+         return this.sender;
+      }
+
+      if (FMLEnvironment.dist.isClient()) {
+         return this.getPlayer(id);
+      }
+
+      return null;
+   }
+
+   protected Level getWorld(int dimension) {
+      if (FMLEnvironment.dist.isClient()) {
+         Level level = net.minecraft.client.Minecraft.getInstance().level;
+         return level != null && level.dimension().hashCode() == dimension ? level : null;
+      }
+
+      var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+      if (server != null) {
+         for (Level level : server.getAllLevels()) {
+            if (level.dimension().hashCode() == dimension) {
+               return level;
+            }
+         }
+      }
+
+      return null;
    }
 
    @OnlyIn(Dist.CLIENT)

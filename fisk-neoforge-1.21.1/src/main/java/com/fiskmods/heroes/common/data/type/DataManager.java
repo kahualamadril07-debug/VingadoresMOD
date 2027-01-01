@@ -45,7 +45,10 @@ public class DataManager {
       IArrowData data = type.getDataFactory().apply(type, arrow);
       if (data != null) {
          getArrowsInEntity(entity).add(data);
-         // fiel: envio de MessageAddArrowToEntity quando servidor (fase de rede 7)
+         if (!entity.level().isClientSide()) {
+            com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToDimension(
+               new com.fiskmods.heroes.common.network.MessageAddArrowToEntity(entity, arrow), arrow.level().dimension());
+         }
       }
    }
 

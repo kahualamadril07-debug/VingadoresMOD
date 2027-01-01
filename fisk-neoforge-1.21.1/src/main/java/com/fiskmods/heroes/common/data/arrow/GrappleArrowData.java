@@ -1,10 +1,15 @@
 package com.fiskmods.heroes.common.data.arrow;
 
-/** Port fiel de GrappleArrowData (1.7.10) — comportamento completo na fase 3. */
+import com.fiskmods.heroes.common.entity.arrow.EntityGrappleArrow;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
+
+/** Port fiel de GrappleArrowData (1.7.10): dados da flecha-gancho (cabo cortado). */
 public class GrappleArrowData implements IArrowData {
-   // fiel: tipo/entidade dos dados (ctor original de 2 args; sem args p/ shells legados)
    public com.fiskmods.heroes.common.arrowtype.ArrowType type;
    public com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow entity;
+   private boolean isCableCut;
 
    public GrappleArrowData() {
    }
@@ -12,35 +17,46 @@ public class GrappleArrowData implements IArrowData {
    public GrappleArrowData(com.fiskmods.heroes.common.arrowtype.ArrowType type, com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow entity) {
       this.type = type;
       this.entity = entity;
+      if (entity instanceof EntityGrappleArrow grapple) {
+         this.setIsCableCut(grapple.getIsCableCut());
+      }
    }
 
    @Override
-   public void fromBytes(io.netty.buffer.ByteBuf buf) {
-      // fiel: desserializacao de rede (fase 7)
+   public void fromBytes(ByteBuf buf) {
+      this.isCableCut = buf.readBoolean();
    }
 
    @Override
-   public void toBytes(io.netty.buffer.ByteBuf buf) {
-      // fiel: serializacao de rede (fase 7)
+   public void toBytes(ByteBuf buf) {
+      buf.writeBoolean(this.isCableCut);
    }
 
    @Override
-   public void readFromNBT(net.minecraft.nbt.CompoundTag nbt) {
-      // fiel: leitura NBT (fase 3 lote arrow)
+   public void readFromNBT(CompoundTag nbt) {
+      this.isCableCut = nbt.getBoolean("IsCableCut");
    }
 
    @Override
-   public void writeToNBT(net.minecraft.nbt.CompoundTag nbt) {
-      // fiel: escrita NBT (fase 3 lote arrow)
+   public void writeToNBT(CompoundTag nbt) {
+      nbt.putBoolean("IsCableCut", this.isCableCut);
    }
 
    @Override
-   public com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow getEntity(net.minecraft.world.level.Level level) {
-      return null; // fiel: entidade da flecha (fase 3 lote arrow)
+   public com.fiskmods.heroes.common.entity.arrow.EntityTrickArrow getEntity(Level level) {
+      return this.entity;
    }
 
    @Override
    public com.fiskmods.heroes.common.arrowtype.ArrowType getType() {
       return this.type != null ? this.type : com.fiskmods.heroes.common.arrowtype.ArrowType.getArrowFromName("grapple");
+   }
+
+   public boolean getIsCableCut() {
+      return this.isCableCut;
+   }
+
+   public void setIsCableCut(boolean isCableCut) {
+      this.isCableCut = isCableCut;
    }
 }

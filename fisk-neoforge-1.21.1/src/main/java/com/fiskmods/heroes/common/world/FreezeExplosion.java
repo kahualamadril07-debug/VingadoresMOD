@@ -310,7 +310,14 @@ public class FreezeExplosion {
          explosion.affectedBlockPositions.clear();
       }
 
-      // NOTA: MessageFreezeExplosion (rede F7) adiado — envio aos jogadores proximos omitido
+      if (!world.isClientSide()) {
+         for (net.minecraft.world.entity.player.Player player : world.players()) {
+            if (player.distanceToSqr(x, y, z) < 4096.0 && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+               com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendTo(
+                  new com.fiskmods.heroes.common.network.MessageFreezeExplosion(x, y, z, size, explosion.affectedBlockPositions, explosion.getMotion().get(player)), serverPlayer);
+            }
+         }
+      }
       return explosion;
    }
 }

@@ -29,7 +29,8 @@ public class CommandForceSlow extends CommandSH {
       float f = (float)amount;
       int i = Math.round(f * 100.0F);
       f = i * 0.01F;
-      // fiel: TickrateHandler.INSTANCE.forceSlow = amount + SHNetworkManager.wrapper.sendToAll(MessageForceSlow) — fase 7
+      com.fiskmods.heroes.common.event.TickrateHandler.INSTANCE.forceSlow = f;
+      com.fiskmods.heroes.common.network.SHNetworkManager.wrapper.sendToAll(new com.fiskmods.heroes.common.network.MessageForceSlow(f));
       MutableComponent component = Component.translatable("commands.forceslow.success." + (i > 0 ? "on" : "off"))
          .withStyle(i > 0 ? ChatFormatting.GREEN : ChatFormatting.RED);
       sender.getServer().getPlayerList().broadcastSystemMessage(

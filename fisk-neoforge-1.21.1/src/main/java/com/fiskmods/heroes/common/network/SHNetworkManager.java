@@ -41,6 +41,27 @@ public class SHNetworkManager {
    static {
       // ordem de registro do SHNetworkManager original (Side.CLIENT = playToClient, SERVER = playToServer)
       both(0, MessageData.Sync.class, MessageData.Sync::new);
+      both(1, MessageInteraction.class, MessageInteraction::new);
+      both(2, MessageTileTrigger.class, MessageTileTrigger::new);
+      both(3, MessageSwingOffhand.class, MessageSwingOffhand::new);
+      both(4, MessageTriggerSpell.class, MessageTriggerSpell::new);
+      both(5, MessageKeyFuncPress.class, MessageKeyFuncPress::new);
+      both(8, MessageWallCrawl.class, MessageWallCrawl::new);
+      client(14, MessageUpdateStepHeight.class, MessageUpdateStepHeight::new);
+      client(20, MessageSyncRules.class, MessageSyncRules::new);
+      client(21, MessageKnockback.class, MessageKnockback::new);
+      client(22, MessageAddArrowToEntity.class, MessageAddArrowToEntity::new);
+      client(23, MessageSetTemperature.class, MessageSetTemperature::new);
+      client(24, MessageGrappleArrowCut.class, MessageGrappleArrowCut::new);
+      client(25, MessageTeleport.class, MessageTeleport::new);
+      client(26, MessageApplyMotion.class, MessageApplyMotion::new);
+      client(27, MessageHookEntity.class, MessageHookEntity::new);
+      client(30, MessageForceSlow.class, MessageForceSlow::new);
+      client(33, MessageFreezeExplosion.class, MessageFreezeExplosion::new);
+      client(36, MessagePlayAnimation.class, MessagePlayAnimation::new);
+      server(46, MessageSuitIteration.class, MessageSuitIteration::new);
+      server(47, MessageSuitUpgrade.class, MessageSuitUpgrade::new);
+      server(52, MessageWebRappel.class, MessageWebRappel::new);
       both(6, MessageSoundDispatch.AtEntity.class, MessageSoundDispatch.AtEntity::new);
       both(7, MessageSoundDispatch.AtPos.class, MessageSoundDispatch.AtPos::new);
       client(10, MessagePlayerJoin.class, MessagePlayerJoin::new);
