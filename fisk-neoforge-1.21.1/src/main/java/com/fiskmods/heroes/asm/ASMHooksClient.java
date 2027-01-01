@@ -4,7 +4,11 @@ import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.client.sound.IDistantSound;
 import com.fiskmods.heroes.common.config.SHConfig;
 import com.fiskmods.heroes.common.data.var.DataVar;
+import com.fiskmods.heroes.client.render.hero.HeroRenderer;
+import com.fiskmods.heroes.client.render.hero.property.RenderPropNightVision;
 import com.fiskmods.heroes.common.data.var.Vars;
+import com.fiskmods.heroes.common.hero.HeroIteration;
+import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.data.world.ShadowDome;
 import com.fiskmods.heroes.common.event.ClientEventHandler;
 import com.fiskmods.heroes.common.event.ClientInputHandler;
@@ -54,8 +58,8 @@ public class ASMHooksClient {
    public static boolean preserveLightValues;
    public static boolean invertMouseKeys;
    private static int rightClickDelay;
-   // NOTA (1.21.1): campo nightVision (RenderPropNightVision) sem classe no
-   // port — entra com o lote hero-render
+   // fiel: campo nightVision original (state do RenderPropNightVision ativo, lote F6cx)
+   public static RenderPropNightVision nightVision;
    public static float creativeScrollOverride = -1.0F;
 
    public ASMHooksClient() {
@@ -95,8 +99,20 @@ public class ASMHooksClient {
          intangible = Vars.INTANGIBLE.get(mc.player);
          shadowform = Vars.SHADOWFORM.get(mc.player);
       }
-      // NOTA (1.21.1): nightVision (RenderPropNightVision) sem classe no
-      // port — entra com o lote hero-render
+      if (mc.player != null) {
+         HeroIteration iter = HeroTracker.iter(mc.player);
+         if (iter != null) {
+            HeroRenderer renderer = HeroRenderer.get(iter, mc.player);
+            nightVision = renderer.getProp(RenderPropNightVision.class, mc.player);
+            if (nightVision != null
+               && (nightVision.firstPersonOnly && !mc.options.getCameraType().isFirstPerson()
+                  || nightVision.underwaterOnly && !mc.player.isUnderWater())) {
+               nightVision = null;
+            }
+         } else {
+            nightVision = null;
+         }
+      }
    }
 
    public static int getBrightnessY(Entity entity) {
@@ -289,12 +305,13 @@ public class ASMHooksClient {
       return player.hasEffect(MobEffects.NIGHT_VISION);
    }
 
-   // NOTA (1.21.1): nightVision prop sem classe no port (lote hero-render)
+   // fiel: hasNightVisionOverride original
    public static boolean hasNightVisionOverride(boolean result) {
-      return result;
+      return result || nightVision != null && nightVision.factor > 0.0F;
    }
 
+   // fiel: getNightVisionAmount original
    public static float getNightVisionAmount(float original, Player player, float partialTicks) {
-      return original;
+      return nightVision != null ? Math.max(original, nightVision.factor) : original;
    }
 }
