@@ -2473,3 +2473,8 @@ Medição atualizada: **~42 stubs <50%** e **~471 ausentes** — F7f tirou 21 (d
 **FASE 7 (REDE) FECHADA:** os 56 discriminadores da tabela 1.7 registrados e fiéis.
 
 Medição atualizada: **~42 stubs <50%** e **~456 ausentes** — F7g tirou 15 (de ~42 / ~471).
+## F8a — Assets integrais + pacote book (2026-12-21, CI 53154846466 success)
+
+Assets originais copiados integralmente para `resources/assets/` (2926 arquivos, 19MB — texturas, dados JSON do mod, scripts .js, animações .fsk, shaders, lang .lang; único excluído: `Lang Sorter.jar`, ferramenta do autor). Os JSONs são formato próprio do mod (lidos pelo seu resource manager), sem conversão. Pacote `common/book` (dados) portado fiel: BookHandler, BookContainer, JsonBook/JsonChapter/JsonPage/JsonClickable, Widget+Adapter, WidgetAlignment, WidgetType (valores/base; initType ITEM/RECIPE e JsonPage.build adiados c/ NOTA — lote GUI do livro). `Book` mínimo (só BookParseException fiel). BookHandler.load fiado no FiskHeroesCore.initSaveDir e o bloco books do MessagePlayerJoin restaurado fiel (Gson). Resta adiado no join: FTJoinData (fisktag).
+
+Medição atualizada: **~42 stubs <50%** e **~446 ausentes** — F8a tirou 10 (de ~42 / ~456).
