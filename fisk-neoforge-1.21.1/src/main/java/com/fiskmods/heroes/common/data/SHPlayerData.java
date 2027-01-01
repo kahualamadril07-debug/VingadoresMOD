@@ -2,6 +2,10 @@ package com.fiskmods.heroes.common.data;
 
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
 import com.fiskmods.heroes.common.achievement.AchievementSH;
+import com.fiskmods.heroes.common.network.MessageUpdateArrows;
+import com.fiskmods.heroes.common.network.MessageUpdateVanity;
+import com.fiskmods.heroes.common.network.MessageUpdateWornSuit;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.arrowtype.ArrowType;
 import com.fiskmods.heroes.common.data.type.PlayerSize;
 import com.fiskmods.heroes.common.data.var.DataContainer;
@@ -67,7 +71,7 @@ public class SHPlayerData {
          }
 
          this.wornSuit = iter;
-         // fiel: SHNetworkManager.wrapper.sendToAll(new MessageUpdateWornSuit(player, iter)) — fase 7
+         SHNetworkManager.wrapper.sendToAll(new MessageUpdateWornSuit(this.player, this.wornSuit = iter));
       }
    }
 
@@ -83,7 +87,7 @@ public class SHPlayerData {
       if (!this.player.level().isClientSide()) {
          this.updateWornSuit();
          if (this.arrowsNeedUpdate) {
-            // fiel: SHNetworkManager.wrapper.sendTo(new MessageUpdateArrows(player), ...) — fase 7
+            SHNetworkManager.wrapper.sendTo(new MessageUpdateArrows(this.player), (net.minecraft.server.level.ServerPlayer)this.player);
             this.arrowsNeedUpdate = false;
          }
 
@@ -108,7 +112,7 @@ public class SHPlayerData {
             }
 
             if (flag) {
-               // fiel: SHNetworkManager.wrapper.sendToDimension(new MessageUpdateVanity(player), ...) — fase 7
+               SHNetworkManager.wrapper.sendToDimension(new MessageUpdateVanity(this.player), this.player.level().dimension());
             }
          }
 

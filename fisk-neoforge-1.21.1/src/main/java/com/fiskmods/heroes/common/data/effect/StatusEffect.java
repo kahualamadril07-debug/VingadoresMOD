@@ -1,5 +1,7 @@
 package com.fiskmods.heroes.common.data.effect;
 
+import com.fiskmods.heroes.common.network.MessageUpdateEffects;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
@@ -83,7 +85,7 @@ public class StatusEffect implements Comparable<StatusEffect> {
             java.util.List<StatusEffect> removed = new java.util.ArrayList<>(list);
             list.clear();
             removed.forEach(t -> t.effect.onRemoved(entity, t, false));
-            // fiel: MessageUpdateEffects — rede na fase 7
+            SHNetworkManager.wrapper.sendToDimension(new MessageUpdateEffects(entity, list), entity.level().dimension());
          }
       }
    }
@@ -108,7 +110,7 @@ public class StatusEffect implements Comparable<StatusEffect> {
             java.util.Collections.sort(list);
          }
 
-         // fiel: MessageUpdateEffects — rede na fase 7
+         SHNetworkManager.wrapper.sendToDimension(new MessageUpdateEffects(entity, list), entity.level().dimension());
          removed.forEach(t -> t.effect.onRemoved(entity, t, false));
       }
    }

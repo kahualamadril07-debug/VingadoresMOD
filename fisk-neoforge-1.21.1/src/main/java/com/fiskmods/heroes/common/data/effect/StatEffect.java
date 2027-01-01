@@ -71,7 +71,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
                status.amplifier = Math.max(status.amplifier, amplifier) & 0xFF;
                if (prevDuration != status.duration || prevAmplifier != status.amplifier) {
                   java.util.Collections.sort(list);
-                  // fiel: MessageUpdateEffects para a dimensão — rede na fase 7
+                  SHNetworkManager.wrapper.sendToDimension(new MessageUpdateEffects(entity, list), entity.level().dimension());
                }
 
                return;
@@ -97,7 +97,7 @@ public class StatEffect extends FiskRegistryEntry<StatEffect> {
          list.add(status);
          java.util.Collections.sort(list);
          status.effect.onApplied(entity, status);
-         // fiel: MessageUpdateEffects — rede na fase 7
+         SHNetworkManager.wrapper.sendToDimension(new MessageUpdateEffects(entity, list), entity.level().dimension());
       }
    }
 

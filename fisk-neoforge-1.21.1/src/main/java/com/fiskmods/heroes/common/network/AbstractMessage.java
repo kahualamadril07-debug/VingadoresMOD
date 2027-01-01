@@ -1,6 +1,7 @@
 package com.fiskmods.heroes.common.network;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -26,5 +27,17 @@ public abstract class AbstractMessage<T extends AbstractMessage<T>> {
    @OnlyIn(Dist.CLIENT)
    protected Player getPlayer() {
       return net.minecraft.client.Minecraft.getInstance().player;
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   protected Player getPlayer(int id) {
+      Entity entity = net.minecraft.client.Minecraft.getInstance().level.getEntity(id);
+      return entity instanceof Player player ? player : null;
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   protected <T extends Entity> T getEntity(Class<T> type, int id) {
+      Entity entity = net.minecraft.client.Minecraft.getInstance().level.getEntity(id);
+      return type.isInstance(entity) ? type.cast(entity) : null;
    }
 }
