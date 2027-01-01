@@ -5,6 +5,8 @@ import com.fiskmods.heroes.common.registry.FiskRegistryEntry;
 import com.fiskmods.heroes.common.registry.FiskRegistryNumerical;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import com.fiskmods.heroes.common.network.MessageUpdateEffects;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
