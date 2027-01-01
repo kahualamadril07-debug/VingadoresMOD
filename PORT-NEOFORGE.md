@@ -2456,3 +2456,8 @@ Medição atualizada (convenção já aplicada): **~42 stubs <50%** e **~496 aus
 Duas mensagens fiéis registradas (12 e 18, S2C): `MessageUpdateArmor` — `armor[4]` via `SaveHelper.readItemStack/writeItemStack` (byte-prefix substitui o `ByteBufUtils` 1.7; ctor copia `Inventory.getArmor(0..3)`; receive grava `setItem(i+36)`), `MessageUpdateUnlockedSuits` — `short` count + UTF-8 via `SaveHelper`. Envios fiados: `FabricatorData.onUpdateUnsafe` (`sendTo` com `unlocked`; `setUnlocks` já existia no port — duplicata removida no fix) e os dois do `TileEntityDisplayStandBase` (swapArmor e receive creative+shift; NOTA do header atualizada).
 
 Medição atualizada: **~42 stubs <50%** e **~494 ausentes** — F7d tirou 2 (de ~42 / ~496).
+## F7e — MessageSyncBase + MessagePlayerJoin (2026-12-21, CI 53148661752 success após fix de generics)
+
+`MessageSyncBase` portado fiel (snapshot: DataContainer PLAYER, wornSuit, arrows, vanity, temperature, effects — UTF-8 via `SaveHelper`) e `MessagePlayerJoin` (10, S2C) registrado e fiado no `CommonEntityHandler.onLivingUpdate` (envio quando o sync de packs termina). `SyncedConfig.fromBytes/toBytes` fieis + `SHConfig.set()` adicionados. ADIADOS com NOTA (classes inexistentes no port): livros (`BookHandler`/`BookContainer`, bloco Gson omitido nos dois lados) e `FTJoinData` (fisktag) — formato do payload difere do original nesses dois blocos; temperatura via `setTemperatureWithoutNotify` (molde do port; original usava `setTemperature` 1.7).
+
+Medição atualizada: **~42 stubs <50%** e **~492 ausentes** — F7e tirou 2 (de ~42 / ~494).
