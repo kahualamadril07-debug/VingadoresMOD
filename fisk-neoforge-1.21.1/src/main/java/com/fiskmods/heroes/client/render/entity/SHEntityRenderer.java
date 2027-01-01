@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.client.render.entity;
 
+import com.fiskmods.heroes.asm.ASMHooksClient;
 import com.fiskmods.heroes.common.data.type.WallCrawling;
 import com.fiskmods.heroes.common.data.var.Vars;
 import com.fiskmods.heroes.util.SHHelper;
@@ -51,7 +52,9 @@ public final class SHEntityRenderer {
 
    @SubscribeEvent
    public static void onRenderFramePre(RenderFrameEvent.Pre event) {
-      orientCamera(event.getPartialTick().getGameTimeDeltaPartialTick(false));
+      float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+      ASMHooksClient.orientCameraPre(null, partialTicks); // fiel: hook ASM no inicio de orientCamera
+      orientCamera(partialTicks);
    }
 
    /** Fiel: func_78480_b (renderWorldPass) — impulso de web-rappel, sem a chamada super. */
