@@ -40,8 +40,10 @@ public class SHNetworkManager {
 
    static {
       // ordem de registro do SHNetworkManager original (Side.CLIENT = playToClient, SERVER = playToServer)
+      both(0, MessageData.Sync.class, MessageData.Sync::new);
       both(6, MessageSoundDispatch.AtEntity.class, MessageSoundDispatch.AtEntity::new);
       both(7, MessageSoundDispatch.AtPos.class, MessageSoundDispatch.AtPos::new);
+      client(11, MessageData.Broadcast.class, MessageData.Broadcast::new);
       client(19, MessageHeroPacks.Sync.class, MessageHeroPacks.Sync::new);
       client(28, MessageGameboii.Open.class, MessageGameboii.Open::new);
       client(29, MessageGameboii.Load.class, MessageGameboii.Load::new);

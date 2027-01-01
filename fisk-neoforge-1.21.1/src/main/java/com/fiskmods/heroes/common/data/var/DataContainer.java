@@ -2,6 +2,8 @@ package com.fiskmods.heroes.common.data.var;
 
 import com.fiskmods.heroes.common.data.IDataHolder;
 import com.fiskmods.heroes.common.data.SHPlayerData;
+import com.fiskmods.heroes.common.network.MessageData;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.util.SaveHelper;
 import com.google.common.collect.ImmutableMap;
@@ -50,7 +52,11 @@ public class DataContainer implements Iterable<Entry<DataVar, Object>> {
          this.dirty.stream().filter(this.data::containsKey).filter(DataVar::isRegistered).forEach(t -> map.put(t, this.data.get(t)));
          this.dirty.clear();
          if (!map.isEmpty()) {
-            // fiel: envio de rede MessageData.Sync (cliente->servidor / dimensao) — fase 7
+            if (entity.level().isClientSide()) {
+               SHNetworkManager.wrapper.sendToServer(new MessageData.Sync(entity, map));
+            } else {
+               SHNetworkManager.wrapper.sendToDimension(new MessageData.Sync(entity, map), entity.level().dimension());
+            }
          }
       }
    }
