@@ -39,8 +39,6 @@ import com.fiskmods.heroes.common.gameboii.GameboiiButtons;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RenderBlockScreenEffectEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
-import org.joml.Vector4f;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
 /**
@@ -53,7 +51,9 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * - troca do headwear (fixHatLayer), pose dual do Pre, supressão de capa e
  *   capa de disfarce (Specials.Pre) — sem equivalente direto 1.21.1, ver NOTAs
  *   nos handlers; flechas cravadas do Specials.Pre em HeroArrowsLayer (Fase 6w);
- * - (fog de visão noturna ligado no lote F6cx via ViewportEvent.RenderFog;)
+ * - fog de visão noturna (onFogColors): o state nightVision esta ligado no
+ *   ASMHooksClient (F6cx), mas o ViewportEvent.RenderFog do NeoForge 21.1.1
+ *   nao expoe a cor do fog — handler entra quando o evento ganhar acessores;
  * - bloco do atributo speedster no FOV (SHAttributes ainda sem o atributo) e
  *   movimento interpolado (SHClientUtils.getCurrMotion) — lotes atributo/utils.
  */
@@ -246,32 +246,6 @@ public enum ClientRenderHandler {
       model.leftArm.y = 0.0F;
       model.rightLeg.y = 0.0F;
       model.leftLeg.y = 0.0F;
-   }
-
-   // fiel: onFogColors original — clareia a cor do fog pela visão noturna do herói (factor*fogStrength)
-   // NOTA (1.21.1): FogColors 1.7 vira ViewportEvent.RenderFog (cor em Vector4f x/y/z/w).
-   @SubscribeEvent
-   public void onFogColors(ViewportEvent.RenderFog event) {
-      float f;
-      if (ASMHooksClient.nightVision != null && (f = ASMHooksClient.nightVision.factor * ASMHooksClient.nightVision.fogStrength) > 0.0F) {
-         Vector4f color = event.getFogColor();
-         float red = color.x;
-         float green = color.y;
-         float blue = color.z;
-         float f1 = 1.0F / red;
-         if (f1 > 1.0F / green) {
-            f1 = 1.0F / green;
-         }
-
-         if (f1 > 1.0F / blue) {
-            f1 = 1.0F / blue;
-         }
-
-         red = red * (1.0F - f) + red * f1 * f;
-         green = green * (1.0F - f) + green * f1 * f;
-         blue = blue * (1.0F - f) + blue * f1 * f;
-         event.setFogColor(new Vector4f(red, green, blue, color.w));
-      }
    }
 
    // fiel: onRenderBlockOverlay — suprime overlay de bloco/fogo para poderes equivalentes
