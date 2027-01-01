@@ -5,6 +5,7 @@ import com.fiskmods.heroes.asm.ASMHooksClient;
 import com.fiskmods.heroes.client.FlightMouseManager;
 import com.fiskmods.heroes.client.GunEffectManager;
 import com.fiskmods.heroes.client.particle.SHParticleType;
+import com.fiskmods.heroes.common.data.type.PlayerPerspective;
 import com.fiskmods.heroes.common.data.effect.StatEffect;
 import com.fiskmods.heroes.common.data.effect.StatusEffect;
 import com.fiskmods.heroes.common.data.var.Vars;
@@ -47,7 +48,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * Adiados por lote (comportamento fiel preservado quando entrarem):
  * - fakePlayer do livro (GuiSuperheroesBook.fakePlayer) — GUI ausente no port;
  *   o fakePlayer proprio (EntityRenderItemPlayer) tem upkeep fiel no tick;
- * - PlayerPerspective (tick/renderTick) — lote perspective;
+ * - PlayerPerspective.renderTick (troca de renderer ASM) — lote render/ASM;
  * - troca do headwear (fixHatLayer), pose dual do Pre, supressão de capa e
  *   capa de disfarce (Specials.Pre) — sem equivalente direto 1.21.1, ver NOTAs
  *   nos handlers; flechas cravadas do Specials.Pre em HeroArrowsLayer (Fase 6w);
@@ -134,7 +135,7 @@ public enum ClientRenderHandler {
       LocalPlayer player = mc.player;
       if (player != null && !mc.isPaused()) {
          ASMHooksClient.onClientTick();
-         // NOTA (lote perspective): PlayerPerspective.tick() original entra com a classe.
+         PlayerPerspective.tick(); // fiel: tick original no Phase.END
          if (isQuantumRealm(player)) { // fiel: sem trava de câmera efetiva no original (terceira pessoa < 2)
             Random rand = new Random();
             double spread = 30.0;
