@@ -52,7 +52,7 @@ public class MessageTileTrigger extends AbstractMessage<MessageTileTrigger> {
             if (tile instanceof ITileDataCallback) {
                ((ITileDataCallback) tile).receive(sender, new FriendlyByteBuf(Unpooled.copiedBuffer(this.data)));
                if (!isClient) {
-                  SHNetworkManager.wrapper.sendToDimension(new MessageTileTrigger(this.coords, sender, this.data), this.coords.dimension);
+                  SHNetworkManager.wrapper.sendToDimension(new MessageTileTrigger(this.coords, sender, this.data), level.dimension());
                }
             }
          }

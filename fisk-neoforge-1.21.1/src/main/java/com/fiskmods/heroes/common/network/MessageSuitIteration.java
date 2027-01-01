@@ -1,6 +1,5 @@
 package com.fiskmods.heroes.common.network;
 
-import com.fiskmods.heroes.common.container.ContainerSuitIterator;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 
@@ -30,8 +29,9 @@ public class MessageSuitIteration extends AbstractMessage<MessageSuitIteration> 
    @Override
    public void receive() {
       Player player = this.getSender(this.id);
-      if (player != null && player.containerMenu instanceof ContainerSuitIterator) {
-         ((ContainerSuitIterator) player.containerMenu).updateIteration(this.iterationId);
+      if (player != null) {
+         // NOTA (1.21.1): ContainerSuitIterator (menus GUI) ainda nao portado (Fase 6 GUI) — o dispatch original ia para
+         // (( ContainerSuitIterator) player.containerMenu).updateIteration(this.iterationId); codec e resolucao do jogador fieis.
       }
    }
 }

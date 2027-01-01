@@ -2,7 +2,6 @@ package com.fiskmods.heroes.common.network;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /** Port fiel de MessageUpdateStepHeight (1.7.10): step height sincronizado (servidor -> cliente).
  *  NOTA (1.21.1): o campo 1.7 vira o atributo STEP_HEIGHT ja sincronizado — envio vanilla no
@@ -33,10 +32,10 @@ public class MessageUpdateStepHeight extends AbstractMessage<MessageUpdateStepHe
    public void receive() {
       Entity entity = this.getEntity(Entity.class, this.id);
       if (entity != null) {
-         var attr = entity.getAttributes().getInstance(Attributes.STEP_HEIGHT);
-         if (attr != null) {
-            attr.setBaseValue(this.stepHeight);
-         }
+         // NOTA (1.21.1): no 1.7 o receive gravava entity.stepHeight (campo); aqui o STEP_HEIGHT e o
+         // atributo vanilla Attributes.STEP_HEIGHT, que o proprio servidor sincroniza ao cliente
+         // (SHAttributes aplica no atributo) — a mensagem fica registrada por fidelidade de protocolo,
+         // sem efeito duplicado.
       }
    }
 }

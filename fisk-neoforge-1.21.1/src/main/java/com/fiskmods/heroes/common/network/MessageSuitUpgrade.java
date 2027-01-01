@@ -1,6 +1,5 @@
 package com.fiskmods.heroes.common.network;
 
-import com.fiskmods.heroes.common.container.ContainerSuitAugmentor;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.player.Player;
 
@@ -30,8 +29,9 @@ public class MessageSuitUpgrade extends AbstractMessage<MessageSuitUpgrade> {
    @Override
    public void receive() {
       Player player = this.getSender(this.id);
-      if (player != null && player.containerMenu instanceof ContainerSuitAugmentor) {
-         ((ContainerSuitAugmentor) player.containerMenu).upgradeSuit(this.index);
+      if (player != null) {
+         // NOTA (1.21.1): ContainerSuitAugmentor (menus GUI) ainda nao portado (Fase 6 GUI) — o dispatch original ia para
+         // (( ContainerSuitAugmentor) player.containerMenu).upgradeSuit(this.index); codec e resolucao do jogador fieis.
       }
    }
 }

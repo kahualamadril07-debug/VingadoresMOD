@@ -38,7 +38,9 @@ public class MessageWallCrawl extends AbstractMessage<MessageWallCrawl> {
       Entity entity = this.getEntity(Entity.class, this.id);
       if (entity != null) {
          if (FMLEnvironment.dist.isDedicatedServer() || this.includeClient || !FiskHeroes.proxy.isClientPlayer(entity)) {
-            Vars.WALL_CRAWLING.get(entity).setWallCrawling(entity, this.side);
+            if (entity instanceof net.minecraft.world.entity.LivingEntity living) {
+               Vars.WALL_CRAWLING.get(living).setWallCrawling(living, this.side);
+            }
          }
 
          if (FMLEnvironment.dist.isDedicatedServer()) {
