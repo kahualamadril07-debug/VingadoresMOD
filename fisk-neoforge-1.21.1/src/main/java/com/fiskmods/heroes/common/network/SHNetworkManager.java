@@ -44,10 +44,12 @@ public class SHNetworkManager {
       both(6, MessageSoundDispatch.AtEntity.class, MessageSoundDispatch.AtEntity::new);
       both(7, MessageSoundDispatch.AtPos.class, MessageSoundDispatch.AtPos::new);
       client(11, MessageData.Broadcast.class, MessageData.Broadcast::new);
+      client(12, MessageUpdateArmor.class, MessageUpdateArmor::new);
       client(13, MessageUpdateEffects.class, MessageUpdateEffects::new);
       client(15, MessageUpdateArrows.class, MessageUpdateArrows::new);
       client(16, MessageUpdateVanity.class, MessageUpdateVanity::new);
       client(17, MessageUpdateWornSuit.class, MessageUpdateWornSuit::new);
+      client(18, MessageUpdateUnlockedSuits.class, MessageUpdateUnlockedSuits::new);
       client(19, MessageHeroPacks.Sync.class, MessageHeroPacks.Sync::new);
       client(28, MessageGameboii.Open.class, MessageGameboii.Open::new);
       client(29, MessageGameboii.Load.class, MessageGameboii.Load::new);

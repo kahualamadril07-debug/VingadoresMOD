@@ -1,6 +1,8 @@
 package com.fiskmods.heroes.common.fabricator;
 
 import com.fiskmods.heroes.common.achievement.SHAchievements;
+import com.fiskmods.heroes.common.network.MessageUpdateUnlockedSuits;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.pack.HeroPackLoader;
@@ -41,10 +43,15 @@ public class FabricatorData implements Iterable<Entry<String, FabricatorData.Nod
       }
    }
 
+   public void setUnlocks(Set<String> set) {
+      this.unlocked.clear();
+      this.unlocked.addAll(set);
+   }
+
    private void onUpdateUnsafe(Player player) {
       boolean flag = this.needsUpdate;
       if (this.needsUpdate) {
-         // fiel: server: FiskHeroes.network.sendTo(MessageUpdateUnlockedSuits(this.unlocked), (EntityPlayerMP)player) — rede na fase 7
+         SHNetworkManager.wrapper.sendTo(new MessageUpdateUnlockedSuits(this.unlocked), (net.minecraft.server.level.ServerPlayer)player);
          this.needsUpdate = false;
       }
 

@@ -1,9 +1,12 @@
 // Port fiel de TileEntityDisplayStandBase (1.7.10) — base dos stands (fake player, redstone, dono, swap).
 // NOTA (1.21.1): tick via ticker do bloco (func_145845_h); ITileDataCallback/MessageUpdateArmor
 // (rede F7) adiados — receive/swapArmor mantem a logica local; ASMHooks.onEntityRemoved adiado (ASM).
+// F7d: MessageUpdateArmor ativo (swapArmor e o ramo creative+shift do receive).
 package com.fiskmods.heroes.common.tileentity;
 
 import com.fiskmods.heroes.common.DimensionalCoords;
+import com.fiskmods.heroes.common.network.MessageUpdateArmor;
+import com.fiskmods.heroes.common.network.SHNetworkManager;
 import com.fiskmods.heroes.common.fabricator.FabricatorData;
 import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
@@ -136,7 +139,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer {
          }
 
          if (dirty) {
-            // NOTA (Fase 7): MessageUpdateArmor via rede adiado
+            SHNetworkManager.wrapper.sendTo(new MessageUpdateArmor(player), (net.minecraft.server.level.ServerPlayer)player);
             this.setChanged();
          }
       }
@@ -219,7 +222,7 @@ public abstract class TileEntityDisplayStandBase extends TileEntityContainer {
             }
 
             if (flag) {
-               // NOTA (Fase 7): MessageUpdateArmor via rede adiado
+               SHNetworkManager.wrapper.sendTo(new MessageUpdateArmor(sender), (net.minecraft.server.level.ServerPlayer)sender);
             }
          }
       }
