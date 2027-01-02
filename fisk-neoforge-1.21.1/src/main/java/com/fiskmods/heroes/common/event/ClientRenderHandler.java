@@ -17,6 +17,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import com.fiskmods.heroes.common.entity.player.EntityRenderItemPlayer;
+import com.fiskmods.heroes.common.entity.player.EntityBookPlayer;
+import com.fiskmods.heroes.client.gui.GuiSuperheroesBook;
 import com.fiskmods.heroes.client.render.hero.HeroRenderer;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroIteration;
@@ -191,8 +193,13 @@ public enum ClientRenderHandler {
          GameboiiButtons.update();
       }
 
-      // fiel: upkeep dos fakePlayers originais — metade do livro (GuiSuperheroesBook.fakePlayer)
-      // omitida por a GUI nao existir no port; a propria (EntityRenderItemPlayer) mantem-se viva.
+      // fiel: upkeep dos fakePlayers originais (livro primeiro, depois o de item)
+      if (GuiSuperheroesBook.fakePlayer != null && GuiSuperheroesBook.fakePlayer.level() == mc.level) {
+         GuiSuperheroesBook.fakePlayer.tick();
+      } else if (mc.level != null) {
+         GuiSuperheroesBook.fakePlayer = new EntityBookPlayer();
+      }
+
       if (fakePlayer != null && fakePlayer.level() == mc.level) {
          fakePlayer.tick();
       } else if (mc.level != null) {

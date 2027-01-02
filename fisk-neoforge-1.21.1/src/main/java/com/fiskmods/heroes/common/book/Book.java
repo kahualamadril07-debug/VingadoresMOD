@@ -24,7 +24,8 @@ import net.minecraft.world.item.ItemStack;
  *  NOTA (1.21.1): FontRenderer->Font; idioma do cliente via options.languageCode (getSelected do LanguageManager retorna Language no moderno); toggle de unicode omitido (sem flag equivalente);
  *  recursos via getResourceManager().getResource; backgrounds por URL nao sao baixados
  *  (TextureHelper.getDownloadImage nao portado); parseItem sem metadata (id@meta ignorado);
- *  getBackground usa o RL padrao do GuiSuperheroesBook (tela ainda nao portada — lote GUI). */
+ *  getBackground usa o RL padrao do GuiSuperheroesBook (mesmo valor, sem referenciar a
+ *  classe cliente a partir do common). */
 public class Book {
    private final Font fontRendererObj;
    public final IBookParser bookParser;
@@ -262,7 +263,7 @@ public class Book {
    }
 
    public ResourceLocation getBackground() {
-      // NOTA (1.21.1): padrao do GuiSuperheroesBook (tela ainda nao portada — lote GUI do livro)
+      // fiel: padrao do GuiSuperheroesBook.BOOK_TEXTURES (valor identico; sem ref a classe cliente)
       return this.background == null
          ? ResourceLocation.fromNamespaceAndPath("fiskheroes", "textures/gui/metahuman_log.png")
          : this.background;
