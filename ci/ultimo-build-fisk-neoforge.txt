@@ -19,58 +19,140 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.32s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.44s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.32s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.50s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.53s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.74s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.72s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.26s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.83s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.35s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.47s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.35s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.80s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.05s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.56s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.23s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.32s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.30s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.41s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.69s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 6.19s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.20s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.70s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.53s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.18s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.04s
-Total runtime: 21.23s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.72s
+Total runtime: 31.17s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:43: error: illegal start of type
-   public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());/schematics
-                                                                                       ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/FTMapData.java:43: error: <identifier> expected
-   public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());/schematics
-                                                                                                  ^
-2 errors
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/setup/FTScoreObjective.java:7: error: cannot find symbol
+import net.minecraft.world.scores.ScoreBoard;
+                                 ^
+  symbol:   class ScoreBoard
+  location: package net.minecraft.world.scores
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/setup/FTScoreObjective.java:9: error: cannot find symbol
+import net.minecraft.world.scores.ScoreObjective;
+                                 ^
+  symbol:   class ScoreObjective
+  location: package net.minecraft.world.scores
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/setup/FTScoreObjective.java:38: error: cannot find symbol
+   public ScoreObjective get(Level world) {
+          ^
+  symbol:   class ScoreObjective
+  location: class FTScoreObjective
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:39: error: cannot find symbol
+   private Biome biome = BuiltInRegistries.BIOME.get(Biomes.PLAINS);
+                                          ^
+  symbol:   variable BIOME
+  location: class BuiltInRegistries
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:57: error: cannot find symbol
+      this.biome = BuiltInRegistries.BIOME.get(Biomes.PLAINS);
+                                    ^
+  symbol:   variable BIOME
+  location: class BuiltInRegistries
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/FTMap.java:215: error: cannot find symbol
+                  for (Map.Entry<ResourceLocation, Biome> entry : BuiltInRegistries.BIOME.entrySet()) {
+                                                                                   ^
+  symbol:   variable BIOME
+  location: class BuiltInRegistries
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/mode/Gamemode.java:75: error: cannot find symbol
+            return ScoreEvent.MELEE_KILL;
+                             ^
+  symbol:   variable MELEE_KILL
+  location: class ScoreEvent
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/FTScoreboard.java:93: error: cannot find symbol
+      return COMPARING_ELIMINATED.thenComparing(this.gamemode.winCondition.comparator().reversed())
+                                                                          ^
+  symbol:   method comparator()
+  location: variable winCondition of type WinCondition
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:50: error: no suitable method found for setBlock(BlockPos,BlockState)
+      this.world.setBlock(new BlockPos(this.x + x, this.y + y, this.z + z), block.defaultBlockState());
+                ^
+    method Level.setBlock(BlockPos,BlockState,int) is not applicable
+      (actual and formal argument lists differ in length)
+    method Level.setBlock(BlockPos,BlockState,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/schematic/SchematicAgent.java:70: error: method loadStatic in class BlockEntity cannot be applied to given types;
+      BlockEntity tile = BlockEntity.loadStatic(pos, this.world.getBlockState(pos), copy);
+                                    ^
+  required: BlockPos,BlockState,CompoundTag,Provider
+  found:    BlockPos,BlockState,CompoundTag
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/SpawnLocation.java:67: error: incompatible types: Level cannot be converted to ServerLevel
+      player.teleportTo(player.level(), x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
+                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/setup/FTScoreObjective.java:43: error: cannot find symbol
+      ScoreBoard scoreboard = world.getScoreboard();
+      ^
+  symbol:   class ScoreBoard
+  location: class FTScoreObjective
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/game/setup/FTScoreObjective.java:45: error: cannot find symbol
+         scoreboard.addObjective(this.key, this.criteria, Component.literal(this.displayName), net.minecraft.world.scores.ObjectiveRenderType.INTEGER);
+                                                                                                                         ^
+  symbol:   class ObjectiveRenderType
+  location: package net.minecraft.world.scores
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/schematic/format/SchematicaSchematicIDMap.java:15: error: incompatible types: short cannot be converted to Integer
+         idMap.put(tag.getShort(key), key);
+                               ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/FTShieldRenderer.java:110: error: incompatible types: LivingEntity cannot be converted to Player
+            && FTPlayerData.getData(player).shieldCooldown <= 0) {
+                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/ScoreboardHelper.java:20: error: method getPlayerTeams in class Scoreboard cannot be applied to given types;
+      for (PlayerTeam team : new ArrayList<>(world.getScoreboard().getPlayerTeams(name))) {
+                                                                  ^
+  required: no arguments
+  found:    String
+  reason: actual and formal argument lists differ in length
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/ScoreboardHelper.java:21: error: bad operand types for binary operator '|'
+         removed |= world.getScoreboard().removePlayerFromTeam(name, team);
+                 ^
+  first type:  boolean
+  second type: void
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+17 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798916534975.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798916634116.json
 
 FAILURE: Build failed with an exception.
 
@@ -82,5 +164,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 47s
+BUILD FAILED in 1m 12s
 2 actionable tasks: 2 executed
