@@ -40,7 +40,7 @@ import net.minecraft.world.level.Level;
  *  NOTA (1.21.1): markDirty (func_76185_a) omitido — o molde nao e SavedData; updateScoreboard
  *  (CommonEventHandlerFT, F9h) e o recalculo de tracking em setEnabled seguem adiados. */
 public class FTMapData {
-   public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());/schematics
+   public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());
    private String configKey;
    private final Map<String, Boolean> prevGameRules = new HashMap<>();
    private FiskTagSession session;
