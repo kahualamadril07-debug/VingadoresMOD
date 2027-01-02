@@ -270,6 +270,8 @@ public class FiskHeroes {
       CommandStatEffect.register(event.getDispatcher());
       CommandFiskHeroes.register(event.getDispatcher());
       CommandForceSlow.register(event.getDispatcher());
+      // fiel: serverStart FMLServerStartingEvent do FiskTag original (registerServerCommand CommandFiskTag) — lote F9j
+      com.fiskmods.fisktag.common.command.CommandFiskTag.register(event.getDispatcher());
       if (event.getCommandSelection().name().contains("DEDICATED")) {
          CommandHeroPacks.register(event.getDispatcher());
       }

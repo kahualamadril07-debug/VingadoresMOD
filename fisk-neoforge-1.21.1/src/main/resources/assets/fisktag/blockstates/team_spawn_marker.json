@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "fisktag:block/team_spawn_marker", "y": 0},
+    "facing=south": {"model": "fisktag:block/team_spawn_marker", "y": 180},
+    "facing=west": {"model": "fisktag:block/team_spawn_marker", "y": 270},
+    "facing=east": {"model": "fisktag:block/team_spawn_marker", "y": 90}
+  }
+}

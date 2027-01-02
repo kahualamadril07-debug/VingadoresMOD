@@ -33,7 +33,7 @@ import net.minecraft.world.level.Level;
  *  NOTA (1.21.1): sem o engine de partida (FiskTagSession/FTMap/schematics), os métodos
  *  de sessão reproduzem fielmente o comportamento sem sessão (mapa null, partida
  *  inexistente) e ficam marcados; o tipo da arma em damageEntity e o FiskTagWeapon real do lote F9a.
- *  - importMap: adiado (FTConfigManager, lote proprio);
+ *  - F9j: importMap religado fiel via FTConfigManager;
  *  - F9g: getMap/setPlayerOnMap/isGameInProgress/isTournamentInProgress/stopGame/stopTournament
  *    religados fieis via FiskTagSession (engine portada neste lote);
  *  - prepareRespawn: updateHeldItem (1.7) sem equivalente (inventário moderno sincroniza slots). */
