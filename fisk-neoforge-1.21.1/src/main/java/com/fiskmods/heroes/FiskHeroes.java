@@ -171,6 +171,8 @@ public class FiskHeroes {
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);
          // fiel: registerEventHandler(ClientRenderHandler) no ClientProxy original
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientRenderHandler.INSTANCE);
+         // fiel: registerEventHandler(ClientEventHandlerFT) no ClientProxyFT original (lote F9b)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.common.event.ClientEventHandlerFT.INSTANCE);
          // fiel: registerEventHandler(ClientSuitHandler) no ClientProxy original (Fase 6z)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.hero.ClientSuitHandler.INSTANCE);
          // fiel: HeroPackEngine.INSTANCE registrado no bus do cliente (original ClientProxy) — lote F6cr
