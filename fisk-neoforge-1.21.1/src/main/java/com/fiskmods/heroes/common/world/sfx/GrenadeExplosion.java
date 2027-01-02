@@ -116,9 +116,9 @@ public class GrenadeExplosion {
    public static class GrenadeInfo {
       public static final GrenadeExplosion.GrenadeInfo NONE = new GrenadeExplosion.GrenadeInfo(null, null);
       public final EntityGrenade grenade;
-      public final com.fiskmods.heroes.common.fisktag.FiskTagWeapon weapon;
+      public final com.fiskmods.fisktag.common.weapon.FiskTagWeapon weapon;
 
-      public GrenadeInfo(EntityGrenade grenade, com.fiskmods.heroes.common.fisktag.FiskTagWeapon weapon) {
+      public GrenadeInfo(EntityGrenade grenade, com.fiskmods.fisktag.common.weapon.FiskTagWeapon weapon) {
          this.grenade = grenade;
          // fiel: tempServerData da granada pode ser a arma fisktag (hook fase 7)
          this.weapon = weapon;

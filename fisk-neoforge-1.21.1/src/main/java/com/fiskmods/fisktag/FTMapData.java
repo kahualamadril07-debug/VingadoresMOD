@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
  *  NOTA (1.21.1): molde SHMapData do port — instância por Level em WeakHashMap (ambos
  *  os lados) em vez de WorldSavedData/MapStorage 1.7; persistência em disco (SavedData)
  *  adiada como no SHMapData. A chave de configuração fica em String até o lote de
- *  FiskTagConfig (configRef/RegistryReference).
+ *  FiskTagConfig resolvida pela chave via registry (configRef/RegistryReference adiado).
  *  ADIADOS com NOTA (lote engine de partida/schematics): campo maps (FTMap) e
  *  projectMap/getMap/getRandomMap/getRandomGamemode/removeMap, campo session
  *  (FiskTagSession: getSession/getActiveSession/setSession/update), envios
@@ -42,6 +42,13 @@ public class FTMapData {
       FTMapData instance = INSTANCES.computeIfAbsent(world, w -> new FTMapData());
       instance.world = world;
       return instance;
+   }
+
+   // fiel: config() original — resolucao pela chave (configRef adiado com a sessao)
+   public java.util.Optional<com.fiskmods.fisktag.common.configuration.FiskTagConfig> config() {
+      return this.configKey != null
+         ? java.util.Optional.ofNullable(com.fiskmods.fisktag.common.configuration.FiskTagConfigRegistry.get(this.configKey))
+         : java.util.Optional.empty();
    }
 
    public void update() {

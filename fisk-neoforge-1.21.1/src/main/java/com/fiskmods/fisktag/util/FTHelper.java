@@ -29,8 +29,7 @@ import net.minecraft.world.level.Level;
 /** Port fiel de FTHelper (fisktag 1.7.10): utilidades globais do fisktag.
  *  NOTA (1.21.1): sem o engine de partida (FiskTagSession/FTMap/schematics), os métodos
  *  de sessão reproduzem fielmente o comportamento sem sessão (mapa null, partida
- *  inexistente) e ficam marcados; o tipo da arma em damageEntity e o placeholder de
- *  heroes.common.fisktag ate o lote do sistema de armas.
+ *  inexistente) e ficam marcados; o tipo da arma em damageEntity e o FiskTagWeapon real do lote F9a.
  *  - getMap/importMap/setPlayerOnMap: adiados (FTMap/FTConfigManager ausentes);
  *  - isGameInProgress/isTournamentInProgress: false (sem FiskTagSession);
  *  - stopGame/stopTournament: no-op (sem sessão para parar);
@@ -130,7 +129,7 @@ public class FTHelper {
    }
 
    public static <T extends DamageSource & IExtendedDamage<T>> void damageEntity(
-      Entity target, Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.heroes.common.fisktag.FiskTagWeapon weapon, int damage, Function<Entity, T> source
+      Entity target, Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.fisktag.common.weapon.FiskTagWeapon weapon, int damage, Function<Entity, T> source
    ) {
       if (!isFiskTagActive(target.level()) || !hasDamageCooldown(target)) {
          if (target instanceof Player) {

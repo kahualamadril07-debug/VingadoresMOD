@@ -2,8 +2,8 @@ package com.fiskmods.heroes.pack;
 
 import com.fiskmods.heroes.common.fabricator.FabricatorNode;
 import com.fiskmods.heroes.common.fabricator.FabricatorRecipe;
-import com.fiskmods.heroes.common.fisktag.FiskTagConfig;
-import com.fiskmods.heroes.common.fisktag.FiskTagWeapon;
+import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
+import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.augment.AugmentSet;
 import com.fiskmods.heroes.common.hero.power.Power;

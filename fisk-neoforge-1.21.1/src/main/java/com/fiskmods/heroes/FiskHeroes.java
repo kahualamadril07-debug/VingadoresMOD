@@ -154,6 +154,12 @@ public class FiskHeroes {
             // fiel: getSubItems() do ItemCapsShield — variante Electromagnetic na aba criativa
             e.accept(com.fiskmods.heroes.common.item.weapon.ItemCapsShield.setElectromagnetic(new net.minecraft.world.item.ItemStack(ModItems.captainAmericasShield), true));
          }
+
+         if (e.getTabKey().equals(TAB_EQUIPMENT.getKey())) {
+            // fiel: func_150895_a (getSubItems) do ItemFTWeapon — cada arma visivel como stack proprio
+            com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry.weapons().stream().filter(w -> !w.isHidden).sorted()
+               .forEach(w -> e.accept(com.fiskmods.fisktag.common.item.ItemFTWeapon.set(new net.minecraft.world.item.ItemStack(com.fiskmods.fisktag.common.item.FTItems.weapon), w)));
+         }
       });
 
       // fiel: SHKeyBinds.register() no ClientProxy.preInit original — no 1.21.1 o registro
@@ -209,8 +215,10 @@ public class FiskHeroes {
       var key = event.getRegistryKey();
       if (key.equals(Registries.BLOCK)) {
          ModBlocks.register();
+         com.fiskmods.fisktag.common.block.FTBlocks.register(); // fiel: FTBlocks.register() do CommonProxyFT original
       } else if (key.equals(Registries.ITEM)) {
          ModItems.register();
+         com.fiskmods.fisktag.common.item.FTItems.register(); // fiel: FTItems.register() do CommonProxyFT original
       }
    }
 

@@ -31,8 +31,7 @@ import net.minecraft.world.level.Level;
 
 /** Port fiel de FTPlayerData (fisktag 1.7.10): dados fisktag do jogador (arma/classe/escudo/vida FT).
  *  NOTA (1.21.1): dados por jogador em mapa estatico (molde SHPlayerData) em vez do
- *  IExtendedEntityProperties 1.7; o tipo da arma e o placeholder de heroes.common.fisktag
- *  ate o lote do sistema de armas (original: fisktag.common.weapon.FiskTagWeapon).
+ *  IExtendedEntityProperties 1.7; o tipo da arma e o FiskTagWeapon real do lote F9a.
  *  ADIADOS com NOTA (lote engine de partida — FiskTagSession/FTNetworkManager ausentes):
  *  updateMatch, createWeapon/getSuitClass/getSuit (FTClass/FiskTagConfig), bloco de morte
  *  da sessao em damage() (sem sessao o original retorna antes — semantica preservada),
@@ -41,8 +40,8 @@ import net.minecraft.world.level.Level;
  *  (servidor usa ExperienceImpl) e o campo lastTeam (ScoreTeam). */
 public class FTPlayerData implements FiskTagHealthProvider {
    public static final String IDENTIFIER = "FiskTagPlayer";
-   public final RegistryReference<com.fiskmods.heroes.common.fisktag.FiskTagWeapon> weapon =
-      RegistryReference.of(com.fiskmods.heroes.common.fisktag.FiskTagWeaponRegistry::get);
+   public final RegistryReference<com.fiskmods.fisktag.common.weapon.FiskTagWeapon> weapon =
+      RegistryReference.of(com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry::get);
    public final FTClassData classData = new FTClassData();
    private FTPlayerData.PlayerState state = FTPlayerData.PlayerState.INACTIVE;
    private FTPlayerData.PlayerState nextState;
@@ -216,7 +215,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
       }
    }
 
-   public void damage(Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.heroes.common.fisktag.FiskTagWeapon weapon, int damage) {
+   public void damage(Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.fisktag.common.weapon.FiskTagWeapon weapon, int damage) {
       if (!this.player.level().isClientSide()) {
          if (this.player.getAbilities().instabuild) {
             return;
@@ -245,7 +244,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
       }
    }
 
-   public void damageWithAnimation(Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.heroes.common.fisktag.FiskTagWeapon weapon, int damage) {
+   public void damageWithAnimation(Entity attacker, FTPlayerData.FTDamageType damageType, com.fiskmods.fisktag.common.weapon.FiskTagWeapon weapon, int damage) {
       if (!this.player.getAbilities().instabuild) {
          if (damageType.isExplosive() && attacker == this.player
             || attacker != this.player && (!(attacker instanceof LivingEntity) || !((LivingEntity) attacker).isAlliedTo(this.player))) {

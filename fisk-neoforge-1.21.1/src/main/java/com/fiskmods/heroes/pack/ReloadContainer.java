@@ -32,8 +32,8 @@ public class ReloadContainer implements IHeroPack {
    public final Map<ResourceLocation, AugmentSet> augments = new LinkedHashMap<>();
    public final Map<ResourceLocation, FabricatorNode> fabricatorNodes = new HashMap<>();
    public final Map<ResourceLocation, FabricatorRecipe> fabricatorRecipes = new LinkedHashMap<>();
-   public final Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagWeapon> fisktagWeapons = new HashMap<>();
-   public final Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagConfig> fisktagConfigs = new HashMap<>();
+   public final Map<ResourceLocation, com.fiskmods.fisktag.common.weapon.FiskTagWeapon> fisktagWeapons = new HashMap<>();
+   public final Map<ResourceLocation, com.fiskmods.fisktag.common.configuration.FiskTagConfig> fisktagConfigs = new HashMap<>();
    public final Map<ResourceLocation, Map<String, HeroIteration.Candidate>> iterations = new HashMap<>();
    public final Map<String, DataVar> dataVars = new TreeMap<>();
    public final Map<String, PackSounds> sounds = new HashMap<>();
@@ -126,12 +126,12 @@ public class ReloadContainer implements IHeroPack {
    }
 
    @Override
-   public Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagWeapon> getFTWeapons() {
+   public Map<ResourceLocation, com.fiskmods.fisktag.common.weapon.FiskTagWeapon> getFTWeapons() {
       return this.fisktagWeapons;
    }
 
    @Override
-   public Map<ResourceLocation, com.fiskmods.heroes.common.fisktag.FiskTagConfig> getFTConfigs() {
+   public Map<ResourceLocation, com.fiskmods.fisktag.common.configuration.FiskTagConfig> getFTConfigs() {
       return this.fisktagConfigs;
    }
 

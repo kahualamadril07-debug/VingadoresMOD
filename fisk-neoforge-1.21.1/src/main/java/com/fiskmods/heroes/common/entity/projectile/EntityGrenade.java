@@ -4,6 +4,7 @@
 package com.fiskmods.heroes.common.entity.projectile;
 
 import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.common.block.FTBlocks;
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
@@ -153,7 +154,10 @@ public class EntityGrenade extends ThrowableItemProjectile {
             return;
          }
 
-         // NOTA (1.21.1): ramo do bloco FTBlocks.barrier adiado com o engine fisktag
+         if (result instanceof BlockHitResult blockHit
+            && this.level().getBlockState(blockHit.getBlockPos()).getBlock() == FTBlocks.barrier) {
+            return;
+         }
       }
       if (result.getLocation() != null && !(result instanceof EntityHitResult)) {
          this.setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
