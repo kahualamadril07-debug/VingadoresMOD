@@ -34,6 +34,12 @@ public class BlockTeamSpawnMarker extends DirectionalBlock implements IMarkerBlo
       this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
    }
 
+   // 1.21.1: DirectionalBlock nao registra o FACING — a subclasse define (padrao vanilla)
+   @Override
+   protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+      builder.add(FACING);
+   }
+
    @Override
    protected VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos, CollisionContext context) {
       return Shapes.empty();
