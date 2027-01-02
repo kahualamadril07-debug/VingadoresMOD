@@ -156,7 +156,8 @@ public enum CommonEventHandlerFT {
                   Vars.AIM_SPRINT_COOLDOWN.set(player, (byte)1);
                   if (!player.isCrouching() && player.level().isClientSide() && FiskHeroes.proxy.isClientPlayer(player)) {
                      // fiel: original disparava o right-click via ForgeEventFactory + playerController
-                     PlayerInteractEvent.RightClickEmpty interactEvent = new PlayerInteractEvent.RightClickEmpty(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                     // NOTA (1.21.1): o RIGHT_CLICK_AIR cancelavel do 1.7 vira RightClickItem (o RightClickEmpty nao é cancelavel)
+                     PlayerInteractEvent.RightClickItem interactEvent = new PlayerInteractEvent.RightClickItem(player, net.minecraft.world.InteractionHand.MAIN_HAND);
                      NeoForge.EVENT_BUS.post(interactEvent);
                      boolean result = !interactEvent.isCanceled();
                      if (result && net.minecraft.client.Minecraft.getInstance().gameMode != null) {
