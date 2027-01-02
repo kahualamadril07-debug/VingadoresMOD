@@ -14,6 +14,7 @@ import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import com.fiskmods.fisktag.common.network.FTNetworkManager;
 import com.fiskmods.fisktag.common.network.MessageFTScoreboard;
+import com.fiskmods.fisktag.common.network.MessageFTSession;
 import com.fiskmods.fisktag.common.network.MessageOverlayMessage;
 import com.fiskmods.fisktag.common.network.MessageReloadChunks;
 import com.fiskmods.fisktag.common.network.MessageSyncBiomes;
@@ -216,7 +217,8 @@ public class ServerFiskTagMatch extends FiskTagMatch {
    private void start(Level world) {
       FTMapData data = FTMapData.get(world);
       Schematic s = this.map.getSchematic();
-      world.setDayTime(this.map.getTime());
+      // NOTA (1.21.1): func_72877_b (setDayTime do Level 1.7) vive no ServerLevelData neste port
+      ((net.minecraft.world.level.storage.ServerLevelData)world.getLevelData()).setDayTime(this.map.getTime());
       data.projectMap(null);
       ThrottledSchematicExecutor.create(
             agent -> {
@@ -274,7 +276,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
          onFinished.accept(agent);
          FTNetworkManager.wrapper.sendToDimension(new MessageReloadChunks(), world.dimension());
       }).execute(this.map.getSchematic().agent(world, data.mapCoords).centered(), SchematicOperation.CLEAR);
-      world.setDayTime(6000L);
+      ((net.minecraft.world.level.storage.ServerLevelData)world.getLevelData()).setDayTime(6000L);
       world.getScoreboard().setDisplayObjective(DisplaySlot.values()[0], null);
       FTNetworkManager.wrapper.sendToDimension(new MessageFTSession.StopGame(), world.dimension());
    }
@@ -407,7 +409,7 @@ public class ServerFiskTagMatch extends FiskTagMatch {
       Vars.WEAPON_ANIMATION_SPIN_TIMER.set(player, 0.0F);
       player.getInventory().setItem(0, equipment.getValue());
       player.getInventory().selected = 0;
-      player.getInventory().markDirty();
+      player.getInventory().setChanged();
       if (equipment.getKey() != null) {
          for (int i = 0; i < 4; i++) {
             player.getInventory().setItem(39 - i, equipment.getKey().createArmor(i));

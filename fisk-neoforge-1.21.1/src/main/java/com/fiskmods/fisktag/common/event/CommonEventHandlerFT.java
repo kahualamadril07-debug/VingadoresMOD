@@ -38,19 +38,20 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
-import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.event.world.BlockEvent;
-import net.neoforged.neoforge.event.world.LevelEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /** Port fiel de CommonEventHandlerFT (fisktag 1.7.10): eventos comuns do modo fisktag.
  *  NOTA (1.21.1): as fases END/START do TickEvent 1.7 viram PlayerTickEvent.Pre (≠END) e
- *  LevelTickEvent.Post (≠START); dimension id 0 vira Level.OVERWORLD; o bloco de sono
+ *  LevelTickEvent.Post (≠START); LivingAttack/Hurt colapsam no LivingIncomingDamageEvent
+ *  (molde do port: hurt em HIGHEST, attack em prioridade normal); o func_85032_ar do hurt
+ *  vira isOnFire; dimension id 0 vira Level.OVERWORLD; o bloco de sono
  *  (SleepTimer 1.7) e omitido por nao haver equivalente confirmado no 1.21.1; o func_85032_ar
  *  do LivingHurt é mapeado como isBurning (fogo nao é convertido em dano fisktag). */
 public enum CommonEventHandlerFT {
@@ -104,12 +105,12 @@ public enum CommonEventHandlerFT {
          FiskTagSession session = FTMapData.get(event.getEntity().level()).getSession();
          FiskTagMatch match;
          if (session != null && (match = session.getMatch()) != null) {
-            if (event.getFrom().dimension() == Level.OVERWORLD) {
+            if (event.getFrom().equals(Level.OVERWORLD)) {
                match.getGamemode().onPlayerLoggedOut(session, match, event.getEntity());
                FTNetworkManager.wrapper.sendTo(new MessageFTSession.StopGame(), (ServerPlayer)event.getEntity());
             }
 
-            if (event.getTo().dimension() == Level.OVERWORLD) {
+            if (event.getTo().equals(Level.OVERWORLD)) {
                match.getGamemode().onPlayerLoggedIn(session, match, event.getEntity());
             }
          }
@@ -155,10 +156,10 @@ public enum CommonEventHandlerFT {
                   if (!player.isCrouching() && player.level().isClientSide() && FiskHeroes.proxy.isClientPlayer(player)) {
                      // fiel: original disparava o right-click via ForgeEventFactory + playerController
                      boolean result = !NeoForge.EVENT_BUS
-                        .post(new PlayerInteractEvent.RightClickEmpty(player, player.level(), net.minecraft.world.InteractionHand.MAIN_HAND))
+                        .post(new PlayerInteractEvent.RightClickEmpty(player, net.minecraft.world.InteractionHand.MAIN_HAND))
                         .isCanceled();
                      if (result && net.minecraft.client.Minecraft.getInstance().gameMode != null) {
-                        net.minecraft.client.Minecraft.getInstance().gameMode.useItem(player, player.level(), stack);
+                        net.minecraft.client.Minecraft.getInstance().gameMode.useItem(player, net.minecraft.world.InteractionHand.MAIN_HAND);
                      }
                   }
                } else {
@@ -223,8 +224,8 @@ public enum CommonEventHandlerFT {
             }
          }
 
-         if (world instanceof ServerLevel serverLevel && serverLevel.getGameRules().getBoolean(GameRules.RULE_DO_DAYLIGHT_CYCLE)) {
-            serverLevel.getGameRules().getRule(GameRules.RULE_DO_DAYLIGHT_CYCLE).set(false, serverLevel.getServer());
+         if (world instanceof ServerLevel serverLevel && serverLevel.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
+            serverLevel.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, serverLevel.getServer());
          }
 
          FTMapData.get(world).update();
@@ -277,11 +278,11 @@ public enum CommonEventHandlerFT {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
-   public void onLivingHurt(LivingHurtEvent event) {
+   public void onLivingHurt(LivingIncomingDamageEvent event) {
       if (FTHelper.isFiskTagActive(event.getEntity().level())) {
          if (event.getEntity() instanceof Player) {
             Player player = (Player)event.getEntity();
-            if (player.isBurning() || event.getSource().is(DamageTypes.FALL) || FTHelper.hasDamageCooldown(player)) {
+            if (player.isOnFire() || event.getSource().is(DamageTypes.FALL) || FTHelper.hasDamageCooldown(player)) {
                return;
             }
 
@@ -303,7 +304,7 @@ public enum CommonEventHandlerFT {
    }
 
    @SubscribeEvent
-   public void onLivingAttack(LivingAttackEvent event) {
+   public void onLivingAttack(LivingIncomingDamageEvent event) {
       if (event.getAmount() > 0.0F && !event.getSource().is(DamageTypes.FALL) && FTHelper.isFiskTagActive(event.getEntity().level())) {
          event.getEntity().extinguishFire();
          if (event.getEntity() instanceof Player && !FTPlayerData.PlayerState.get((Player)event.getEntity()).isPlaying()) {

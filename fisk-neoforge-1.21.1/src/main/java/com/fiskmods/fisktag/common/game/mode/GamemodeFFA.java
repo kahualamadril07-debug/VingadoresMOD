@@ -40,7 +40,7 @@ public class GamemodeFFA extends Gamemode {
       }
 
       return (SpawnLocation)FiskMath.getWeighted(
-            player.getRandom(),
+            new java.util.Random(),
             spawns.stream()
                .map(spawn -> Pair.of(spawn, enemies.stream().collect(Collectors.averagingDouble(spawn::distanceToSq))))
                .collect(Collectors.toList()),

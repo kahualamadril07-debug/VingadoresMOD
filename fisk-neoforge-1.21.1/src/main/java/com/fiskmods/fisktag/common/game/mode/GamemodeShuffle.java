@@ -75,7 +75,8 @@ public class GamemodeShuffle extends Gamemode {
 
       public void teleport() {
          ((ServerPlayer)this.target).teleportTo(this.x, this.y, this.z);
-         this.target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 22, 0, true));
+         // NOTA (1.21.1): o ambient=true do 1.7 nao tem ctor equivalente no molde do port (3-args)
+         this.target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 22, 0));
       }
    }
 }

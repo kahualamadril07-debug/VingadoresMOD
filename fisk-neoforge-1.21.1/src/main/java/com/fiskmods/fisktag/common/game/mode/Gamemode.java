@@ -96,7 +96,7 @@ public class Gamemode {
    }
 
    public SpawnLocation selectSpawnLocation(ServerFiskTagMatch match, Player player, ScoreTeam team, FiskTagMatch.MatchState state) {
-      return match.getMap().getRandomSpawn(team, player.getRandom());
+      return match.getMap().getRandomSpawn(team, new java.util.Random());
    }
 
    public Pair<HeroIteration, ItemStack> getEquipment(ServerFiskTagMatch match, Player player, ScoreTeam team, FTPlayerData data) {

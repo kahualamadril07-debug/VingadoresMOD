@@ -21,11 +21,9 @@ import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -91,7 +89,7 @@ public class FiskTagExplosion {
                      );
                   }
 
-                  if (world.clip(new ClipContext(src, dst, Block.OUTLINE, Fluid.NONE, null)).getType() == HitResult.Type.MISS) {
+                  if (world.clip(new ClipContext(src, dst, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS) {
                      result++;
                   }
                }

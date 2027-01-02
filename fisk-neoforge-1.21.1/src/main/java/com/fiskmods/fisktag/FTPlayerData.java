@@ -328,7 +328,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
          this.player.closeContainer();
          if (attacker instanceof LivingEntity) {
             LivingEntity living = (LivingEntity)attacker;
-            if (living != this.player && !living.isOnSameTeam(this.player)) {
+            if (living != this.player && !living.isAlliedTo(this.player)) {
                // NOTA (1.21.1): living.func_70084_c(this.player, this.player.func_71037_bA()) do 1.7 sem
                // equivalente confirmado nas fontes do repo — o bonus ao matador fica adiado
                if (!match.controlPoints.isEmpty()) {

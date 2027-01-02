@@ -54,7 +54,7 @@ public class GamemodeResurgence extends Gamemode {
    public void onPlayerDeath(
       FiskTagSession session, FiskTagMatch match, Player player, LivingEntity attacker, FTPlayerData.FTDamageType damageType, FiskTagWeapon weapon
    ) {
-      if (attacker != null && !attacker.isOnSameTeam(player)) {
+      if (attacker != null && !attacker.isAlliedTo(player)) {
          FTPlayerData.getData(player).lastTeam = ScoreTeam.get(player);
          match.getEliminations().put(attacker, player);
       }

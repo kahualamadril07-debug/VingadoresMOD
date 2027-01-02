@@ -30,7 +30,7 @@ public class GamemodeJohnWick extends Gamemode {
       if (state == FiskTagMatch.MatchState.UNKNOWN && team.getSize(player.level(), match) <= 1) {
          List<Player> enemies = team.swap().getMembers(player.level());
          return (SpawnLocation)FiskMath.getWeighted(
-               player.getRandom(),
+               new java.util.Random(),
                Stream.of(SpawnTeam.TEAMS)
                   .flatMap(t -> match.getMap().getSpawns(t).stream())
                   .map(spawn -> Pair.of(spawn, enemies.stream().collect(Collectors.averagingDouble(spawn::distanceToSq))))

@@ -66,7 +66,8 @@ public class MessageSyncBiomes extends AbstractMessage<MessageSyncBiomes> {
             LevelChunk c = world.getChunk(i, j);
             if (c != null) {
                for (LevelChunkSection section : c.getSections()) {
-                  section.getBiomes().fill(holder);
+                  // NOTA (1.21.1): getBiomes() expoe a visao RO — a classe concreta PalettedContainer tem fill
+                  ((net.minecraft.world.level.chunk.PalettedContainer<Holder<Biome>>)section.getBiomes()).fill(holder);
                }
 
                c.setUnsaved(true);

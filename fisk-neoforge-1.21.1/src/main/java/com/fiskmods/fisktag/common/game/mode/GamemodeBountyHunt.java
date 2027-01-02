@@ -29,7 +29,7 @@ public class GamemodeBountyHunt extends Gamemode {
             if (target == null
                || target == player
                || !FTPlayerData.PlayerState.get(target).isPlaying()
-               || target instanceof LivingEntity && ((LivingEntity)target).isOnSameTeam(player)) {
+               || target instanceof LivingEntity && ((LivingEntity)target).isAlliedTo(player)) {
                this.rerollBountyTarget(player, data);
             }
          }
