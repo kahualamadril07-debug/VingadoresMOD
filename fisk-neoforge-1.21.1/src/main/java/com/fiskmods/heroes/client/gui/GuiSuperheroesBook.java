@@ -38,7 +38,7 @@ import java.util.TreeSet;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.InputConstants;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -46,7 +46,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.component.CustomData;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -68,6 +68,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -82,7 +83,7 @@ import org.lwjgl.glfw.GLFW;
  * alphaFunc, zLevel, scissor manual) vira o pipeline do GuiGraphics (blit/fill/
  * scissor); os glColor4f do original viram setColor com resets explicitos (o estado
  * de cor vaza entre chamadas no pipeline moderno). O preview 3D de RenderManager
- * vira InventoryScreen.renderEntityInInventoryFancy com scissor. O
+ * vira InventoryScreen.renderEntityInInventory (sem o scissor do Fancy de 1.7). O
  * SHRenderHooks.renderItemIntoGUI nao existe no port: GuiGraphics.renderItem (que,
  * diferentemente do de 1.7, nao tolera stack nulo — guardas onde o original podia
  * passar null). listFormattedStringToWidth e reimplementado (greedy, ciente de
@@ -130,7 +131,7 @@ public class GuiSuperheroesBook extends Screen {
       );
       this.buttonNextPage = this.addRenderableWidget(new GuiButtonNextPage(x + 278 - 46, y + 153, true, this));
       this.buttonPreviousPage = this.addRenderableWidget(new GuiButtonNextPage(x + 22, y + 153, false, this));
-      if (this.bookStack.contains(DataComponents.CUSTOM_DATA) && !this.hasInit) {
+      if (this.bookStack.has(DataComponents.CUSTOM_DATA) && !this.hasInit) {
          this.readFromNBT(this.bookStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
          this.hasInit = true;
       }
@@ -175,7 +176,7 @@ public class GuiSuperheroesBook extends Screen {
 
    // fiel: original nao desenhava fundo (a textura do livro cobre o centro da tela)
    @Override
-   protected void renderBackground(GuiGraphics guiGraphics) {
+   public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
    }
 
    @Override
@@ -342,11 +343,19 @@ public class GuiSuperheroesBook extends Screen {
                               .rotateZ((float)Math.PI)
                               .rotateX(10.0F * ((float)Math.PI / 180.0F))
                               .rotateY(spin);
-                           guiGraphics.enableScissor(rect.x, rect.y, rect.x + rect.width, rect.y + rect.height);
-                           InventoryScreen.renderEntityInInventoryFancy(
-                              guiGraphics, rect.x + rect.width / 2, rect.y + rect.height, (int)(50.0F * fakePlayer.getBbHeight()), quaternion, null, fakePlayer
+                           // NOTA (1.21.1): renderEntityInInventoryFancy (1.7) nao existe; renderEntityInInventory
+                           // desenha a entidade sem scissor — o gesto/spin sao os mesmos do original
+                           // (Z invertido, X 10 graus, Y girando com o tick).
+                           InventoryScreen.renderEntityInInventory(
+                              guiGraphics,
+                              (float)(rect.x + rect.width / 2),
+                              (float)(rect.y + rect.height),
+                              50.0F * fakePlayer.getBbHeight(),
+                              new Vector3f(0.0F, fakePlayer.getBbHeight() / 2.0F, 0.0F),
+                              quaternion,
+                              null,
+                              fakePlayer
                            );
-                           guiGraphics.disableScissor();
                         }
                      } else {
                         List<String> list = new ArrayList<>();
@@ -791,10 +800,12 @@ public class GuiSuperheroesBook extends Screen {
       guiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
       super.render(guiGraphics, mouseX, mouseY, partialTicks);
       if (hoverText != null && !hoverText.isEmpty()) {
-         guiGraphics.renderTooltip(this.font, hoverText.stream().map(GuiSuperheroesBook::legacyToComponent).toList(), mouseX, mouseY);
+         guiGraphics.renderTooltip(
+            this.font, hoverText.stream().map(t -> GuiSuperheroesBook.legacyToComponent(t).getVisualOrderText()).toList(), mouseX, mouseY
+         );
       } else if (hoverItem != null) {
          guiGraphics.renderItem(hoverItem, mouseX, mouseY);
-         guiGraphics.renderTooltip(this.font, hoverItem.getTooltipLines(Item.TooltipFlag.of(this.minecraft.player)), mouseX, mouseY);
+         guiGraphics.renderTooltip(this.font, hoverItem, mouseX, mouseY);
       }
 
       if (mousePressed) {
@@ -876,7 +887,7 @@ public class GuiSuperheroesBook extends Screen {
       text = text.replace("\\n", "\n");
       text = text.replaceAll("&([a-f0-9rklmnor])", "§$1");
       if (text.contains("<") && text.contains(">")) {
-         for (KeyMapping keyBind : this.minecraft.options.keyBinds) {
+         for (KeyMapping keyBind : KeyMapping.ALL) {
             String s = String.format("<%s>", keyBind.getName());
             if (text.contains(s)) {
                text = text.replace(s, keyBind.getKey().getDisplayName().getString());
@@ -1165,7 +1176,18 @@ public class GuiSuperheroesBook extends Screen {
             } else {
                ChatFormatting format = ChatFormatting.getByCode(code);
                if (format != null) {
-                  style = style.applyFormatting(format);
+                  if (format.isColor()) {
+                     style = style.withColor(format);
+                  } else {
+                     style = switch (format) {
+                        case BOLD -> style.withBold(true);
+                        case ITALIC -> style.withItalic(true);
+                        case UNDERLINED -> style.withUnderlined(true);
+                        case STRIKETHROUGH -> style.withStrikethrough(true);
+                        case OBFUSCATED -> style.withObfuscated(true);
+                        default -> style;
+                     };
+                  }
                }
             }
             continue;
