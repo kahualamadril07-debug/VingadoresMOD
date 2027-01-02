@@ -19,61 +19,198 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.41s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.49s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.56s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.94s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.92s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.33s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.32s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.69s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.87s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.26s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.57s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.22s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.04s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.91s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.19s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.50s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.86s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.94s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.10s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.71s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.47s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.67s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.71s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.13s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.21s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 7.28s
-Total runtime: 32.06s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.80s
+Total runtime: 32.32s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/event/CommonEventHandlerFT.java:161: error: cannot find symbol
-                     boolean result = !interactEvent.isCanceled();
-                                                    ^
-  symbol:   method isCanceled()
-  location: variable interactEvent of type RightClickEmpty
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/FiskTagSounds.java:8: error: cannot find symbol
+import net.neoforged.neoforge.registries.Registries;
+                                        ^
+  symbol:   class Registries
+  location: package net.neoforged.neoforge.registries
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/ControlPointRenderer.java:22: error: package net.minecraft.client.shader does not exist
+import net.minecraft.client.shader.ShaderInstance;
+                                  ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/event/ClientEventHandlerFT.java:250: error: no suitable method found for setAngleAxis(float,Vector3f)
+            pose.mulPose(new Quaternionf().setAngleAxis((float)Math.PI, new Vector3f(0.0F, 1.0F, 0.0F)));
+                                          ^
+    method Quaternionf.setAngleAxis(float,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method Quaternionf.setAngleAxis(double,double,double,double) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/event/ClientEventHandlerFT.java:262: error: cannot find symbol
+            RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+                                                             ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/HudElementDeathMessages.java:165: error: no suitable method found for setAngleAxis(float,Vector3f)
+               HudElementDeathMessages.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)(-Math.PI / 2.0), new org.joml.Vector3f(0.0F, 1.0F, 0.0F)));
+                                                                                              ^
+    method Quaternionf.setAngleAxis(float,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method Quaternionf.setAngleAxis(double,double,double,double) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/HudElementAlerts.java:141: error: no suitable method found for setAngleAxis(float,Vector3f)
+         HudElementAlerts.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.atan2(h, w * 2.0), new org.joml.Vector3f(0.0F, 0.0F, 1.0F)));
+                                                                                 ^
+    method Quaternionf.setAngleAxis(float,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method Quaternionf.setAngleAxis(double,double,double,double) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/HudElementExperienceBar.java:105: error: cannot find symbol
+         SoundManager manager = this.mc.getSoundManager();
+         ^
+  symbol:   class SoundManager
+  location: class HudElementExperienceBar
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/FiskTagSounds.java:22: error: cannot find symbol
+   public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, "fisktag");
+                                                                                           ^
+  symbol:   variable Registries
+  location: class FiskTagSounds
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/ExperienceBarRenderer.java:92: error: incompatible types: possible lossy conversion from float to int
+         drawOutlinedString(graphics, String.valueOf(level), left - 12 - 10.0F * (1.0F - progress) + 6, top + 2 + 6, 16777215 | a, a);
+                                                                                                   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/ExperienceBarRenderer.java:150: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/HudElementMatchInfo.java:119: error: no suitable method found for playSound(Reference<SoundEvent>,SoundSource,float,float)
+                  this.mc.player.playSound(SoundEvents.NOTE_BLOCK_HAT, SoundSource.PLAYERS, 1.0F, 0.5F + (float)Math.pow((200 - timer) / 200.0F, 1.5) * 0.4F);
+                                ^
+    method Entity.playSound(SoundEvent) is not applicable
+      (actual and formal argument lists differ in length)
+    method LocalPlayer.playSound(SoundEvent,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/HudElementMatchInfo.java:122: error: no suitable method found for playSound(Reference<SoundEvent>,SoundSource,float,float)
+               this.mc.player.playSound(SoundEvents.NOTE_BLOCK_SNARE, SoundSource.PLAYERS, 1.0F, 1.0F);
+                             ^
+    method Entity.playSound(SoundEvent) is not applicable
+      (actual and formal argument lists differ in length)
+    method LocalPlayer.playSound(SoundEvent,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/GuiSelectWeapon.java:218: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+            this.playUiSound(SoundEvents.UI_BUTTON_CLICK, 1.3F);
+                                        ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/GuiSelectWeapon.java:266: error: no suitable method found for renderTooltip(Font,List<MutableComponent>,int,int)
+                  graphics.renderTooltip(
+                          ^
+    method GuiGraphics.renderTooltip(Font,ItemStack,int,int) is not applicable
+      (argument mismatch; List<MutableComponent> cannot be converted to ItemStack)
+    method GuiGraphics.renderTooltip(Font,Component,int,int) is not applicable
+      (argument mismatch; List<MutableComponent> cannot be converted to Component)
+    method GuiGraphics.renderTooltip(Font,List<? extends FormattedCharSequence>,int,int) is not applicable
+      (argument mismatch; List<MutableComponent> cannot be converted to List<? extends FormattedCharSequence>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/ControlPointRenderer.java:174: error: cannot find symbol
+         com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+                                                                                     ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/ControlPointRenderer.java:208: error: cannot find symbol
+      com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                                                  ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/ControlPointRenderer.java:267: error: cannot find symbol
+      com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                                                  ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/LaserImpactRenderer.java:60: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/LaserImpactRenderer.java:71: error: no suitable method found for setAngleAxis(float,Vector3f)
+         pose.mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.PI / 2.0F, new org.joml.Vector3f(1.0F, 0.0F, 0.0F)));
+                                                ^
+    method Quaternionf.setAngleAxis(float,float,float,float) is not applicable
+      (actual and formal argument lists differ in length)
+    method Quaternionf.setAngleAxis(double,double,double,double) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/BountyTagRenderer.java:139: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:119: error: cannot find symbol
+                        String s = net.minecraft.client.resources.I18n.get("fisktag.ingame.gamemode.resurgence.mvp");
+                                                                 ^
+  symbol:   class I18n
+  location: package net.minecraft.client.resources
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:191: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:204: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:217: error: cannot find symbol
+      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+                                                       ^
+  symbol:   class GameRenderer
+  location: package com.mojang.blaze3d.shaders
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:240: error: cannot find symbol
+         for (Entity entity : world.entitiesForRendering()) {
+                                   ^
+  symbol:   method entitiesForRendering()
+  location: variable world of type Level
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/FTShieldRenderer.java:174: error: method render in class HealthBarRenderer cannot be applied to given types;
+      shield.getRenderer().render(0.0F, -h / 2, 0.0F, h, color, opacity);
+                          ^
+  required: GuiGraphics,float,float,float,int,int,float
+  found:    float,int,float,int,int,float
+  reason: actual and formal argument lists differ in length
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-1 error
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+26 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798918615527.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798920179608.json
 
 FAILURE: Build failed with an exception.
 
@@ -85,5 +222,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 11s
+BUILD FAILED in 1m 12s
 2 actionable tasks: 2 executed
