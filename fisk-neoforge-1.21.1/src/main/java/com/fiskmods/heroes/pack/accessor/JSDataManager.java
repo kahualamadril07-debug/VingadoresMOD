@@ -35,7 +35,7 @@ public enum JSDataManager {
 
    private int[] parseIntArray(Object value) {
       Collection c = ((Map) this.gson.fromJson(this.gson.toJson(value), Map.class)).values();
-      return c.stream().filter(Number.class::isInstance).mapToInt(Number::intValue).toArray();
+      return c.stream().filter(Number.class::isInstance).mapToInt(n -> ((Number) n).intValue()).toArray();
    }
 
    private DataVar.DataResult setDataInternal(Entity entity, String key, Object value, boolean interpolated) {
@@ -175,7 +175,7 @@ public enum JSDataManager {
    @Accessor.ParamNames({"nbt", "key", "value"})
    public void setByteArray(JSNBT nbt, String key, Object value) {
       Collection c = ((Map) this.gson.fromJson(this.gson.toJson(value), Map.class)).values();
-      Number[] in = c.stream().filter(Number.class::isInstance).toArray(Number[]::new);
+      Number[] in = c.stream().filter(Number.class::isInstance).map(n -> (Number) n).toArray(Number[]::new);
       byte[] array = new byte[in.length];
 
       for (int i = 0; i < array.length; i++) {
