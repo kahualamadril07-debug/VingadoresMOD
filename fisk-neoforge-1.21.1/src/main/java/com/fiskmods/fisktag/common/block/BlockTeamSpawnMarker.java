@@ -23,15 +23,19 @@ public class BlockTeamSpawnMarker extends DirectionalBlock implements IMarkerBlo
       return CODEC;
    }
 
+   public BlockTeamSpawnMarker(Properties props) {
+      super(props);
+      this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+   }
+
    public BlockTeamSpawnMarker() {
-      super(
+      this(
          Block.Properties.of()
             .mapColor(MapColor.NONE)
             .strength(-1.0F, 6000000.0F)
             .noOcclusion()
             .noLootTable()
       );
-      this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
    }
 
    @Override
