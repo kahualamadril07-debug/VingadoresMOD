@@ -19,64 +19,147 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.47s
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.49s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.51s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.16s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.76s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.37s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.08s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.71s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.80s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.68s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.98s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.08s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.61s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.66s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.58s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.08s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.37s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.35s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.88s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.63s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.51s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
  [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.66s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.17s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.14s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 7.26s
-Total runtime: 33.23s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.76s
+Total runtime: 31.03s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/event/ClientEventHandlerFT.java:34: error: cannot find symbol
-import net.neoforged.neoforge.client.event.RenderTickEvent;
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:41: error: cannot find symbol
+import net.minecraft.client.InputConstants;
+                           ^
+  symbol:   class InputConstants
+  location: package net.minecraft.client
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:49: error: cannot find symbol
+import net.minecraft.core.component.CustomData;
+                                   ^
+  symbol:   class CustomData
+  location: package net.minecraft.core.component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiButtonNextPage.java:6: error: package net.minecraft.client.gui.components.narration does not exist
+import net.minecraft.client.gui.components.narration.NarrationElementOutput;
+                                                    ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiButtonNextPage.java:54: error: cannot find symbol
+   protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
+                                        ^
+  symbol:   class NarrationElementOutput
+  location: class GuiButtonNextPage
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemMetahumanLog.java:25: error: cannot find symbol
+import net.minecraft.core.component.CustomData;
+                                   ^
+  symbol:   class CustomData
+  location: package net.minecraft.core.component
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:133: error: cannot find symbol
+      if (this.bookStack.contains(DataComponents.CUSTOM_DATA) && !this.hasInit) {
+                        ^
+  symbol:   method contains(DataComponentType<CustomData>)
+  location: variable bookStack of type ItemStack
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:134: error: cannot find symbol
+         this.readFromNBT(this.bookStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
+                                                                                  ^
+  symbol:   variable CustomData
+  location: class GuiSuperheroesBook
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:177: error: method does not override or implement a method from a supertype
+   @Override
+   ^
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:185: error: cannot find symbol
+         CompoundTag tag = this.bookStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+                                                                                   ^
+  symbol:   variable CustomData
+  location: class GuiSuperheroesBook
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:187: error: cannot find symbol
+         this.bookStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                                                        ^
+  symbol:   variable CustomData
+  location: class GuiSuperheroesBook
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:346: error: cannot find symbol
+                           InventoryScreen.renderEntityInInventoryFancy(
                                           ^
-  symbol:   class RenderTickEvent
-  location: package net.neoforged.neoforge.client.event
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/event/ClientEventHandlerFT.java:76: error: package RenderTickEvent does not exist
-   public void onRenderTick(RenderTickEvent.Post event) {
-                                           ^
+  symbol:   method renderEntityInInventoryFancy(GuiGraphics,int,int,int,Quaternionf,<null>,EntityBookPlayer)
+  location: class InventoryScreen
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:794: error: no suitable method found for renderTooltip(Font,List<Component>,int,int)
+         guiGraphics.renderTooltip(this.font, hoverText.stream().map(GuiSuperheroesBook::legacyToComponent).toList(), mouseX, mouseY);
+                    ^
+    method GuiGraphics.renderTooltip(Font,ItemStack,int,int) is not applicable
+      (argument mismatch; List<Component> cannot be converted to ItemStack)
+    method GuiGraphics.renderTooltip(Font,Component,int,int) is not applicable
+      (argument mismatch; List<Component> cannot be converted to Component)
+    method GuiGraphics.renderTooltip(Font,List<? extends FormattedCharSequence>,int,int) is not applicable
+      (argument mismatch; List<Component> cannot be converted to List<? extends FormattedCharSequence>)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:797: error: cannot find symbol
+         guiGraphics.renderTooltip(this.font, hoverItem.getTooltipLines(Item.TooltipFlag.of(this.minecraft.player)), mouseX, mouseY);
+                                                                            ^
+  symbol:   variable TooltipFlag
+  location: class Item
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:879: error: cannot find symbol
+         for (KeyMapping keyBind : this.minecraft.options.keyBinds) {
+                                                         ^
+  symbol:   variable keyBinds
+  location: variable options of type Options
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:1077: error: cannot find symbol
+      return InputConstants.isKeyDown(this.minecraft.getWindow().getWindow(), button);
+             ^
+  symbol:   variable InputConstants
+  location: class GuiSuperheroesBook
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/client/gui/GuiSuperheroesBook.java:1168: error: cannot find symbol
+                  style = style.applyFormatting(format);
+                               ^
+  symbol:   method applyFormatting(ChatFormatting)
+  location: variable style of type Style
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemMetahumanLog.java:46: error: cannot find symbol
+         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                                               ^
+  symbol:   variable CustomData
+  location: class ItemMetahumanLog
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/heroes/common/item/ItemMetahumanLog.java:68: error: cannot find symbol
+      CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+                                                                       ^
+  symbol:   variable CustomData
+  location: class ItemMetahumanLog
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+18 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798895358229.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798897362400.json
 
 FAILURE: Build failed with an exception.
 
@@ -88,5 +171,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 18s
+BUILD FAILED in 1m 3s
 2 actionable tasks: 2 executed
