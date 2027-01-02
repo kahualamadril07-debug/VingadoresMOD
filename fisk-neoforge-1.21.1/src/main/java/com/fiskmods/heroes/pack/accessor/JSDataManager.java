@@ -175,7 +175,15 @@ public enum JSDataManager {
    @Accessor.ParamNames({"nbt", "key", "value"})
    public void setByteArray(JSNBT nbt, String key, Object value) {
       Collection c = ((Map) this.gson.fromJson(this.gson.toJson(value), Map.class)).values();
-      Number[] in = c.stream().filter(Number.class::isInstance).map(n -> (Number) n).toArray(Number[]::new);
+      // NOTA (1.21.1): stream cru nao tipa no Java 21 — coleta manual equivalente
+      java.util.List<Number> numbers = new java.util.ArrayList<>();
+      for (Object o : c) {
+         if (o instanceof Number n) {
+            numbers.add(n);
+         }
+      }
+
+      Number[] in = numbers.toArray(Number[]::new);
       byte[] array = new byte[in.length];
 
       for (int i = 0; i < array.length; i++) {
