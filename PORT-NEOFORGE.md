@@ -2527,10 +2527,18 @@ Adaptações 1.21.1 (molde `GuiGameboii`): `renderBackground(GuiGraphics,int,int
 
 Medição: **401 ausentes** (F9c tirou 3: `GuiSuperheroesBook`, `GuiButtonNextPage`, `PageCharacter`).
 
-## F9d — ShieldBarrier + HealthBarRenderer + rede FT mínima (2026-12-21, CI 53308599559 success de primeira)
+## F9d — ShieldBarrier + HealthBarRenderer + rede FT mínima (2026-12-21, verde junto da F9e no CI 53310708717 — a atribuição inicial ao run 53308599559 estava errada: era o run do commit de docs bbab6720, não o da F9d, cuja primeira compilação falhou por `Tessellator`/`BufferUploader`/`Entity.dimension()`)
 
 `ShieldBarrier` portado fiel (312l): posição/direção/equipe, NBT e wire format fiéis, `tick` com timers de abertura (1/18)/fechamento (1/6), `calculateBounds` com clamp de largura contra caixas de colisão (formas dos blocos — molde moderno de `getCollisionBoxes`) e recentragem, `damage`/`updateHealth`, como `CollisionObject` (bloqueia projéteis) e `FiskTagHealthProvider`. `ForgeDirection`→`Direction` (mesmos ordinais; UNKNOWN(6) sem equivalente — fallback DOWN c/ NOTA); `Vec3`/AABB imutáveis viram reconstrução (pos sem final c/ NOTA).
 
 Rede fisktag mínima fiel: `FTNetworkManager` espelha o `SHNetworkManager` do port (payloads `fisktag:main_client/main_server`, molde sem `FiskNetworkWrapper`) registrando **só** as 3 mensagens de escudo nos discriminadores originais (26 Create, 27 Destroy, 28 SyncHealth — gaps e lista completa das outras 28 no Javadoc c/ NOTA). `MessageShieldBarrier`/`MessageShieldCreate` com wire format fiel; `receive()`s adiados c/ NOTA (`FiskTagSession`/getMatch = engine de partida, lote próprio) — efeitos `destroy()`/`updateHealth()` já fiéis nas subclasses. `HealthBarRenderer` fiel (`update()` integral; `render()` via BufferBuilder POSITION_COLOR + drawWithShader, molde `CachedImage`, glShadeModel/texture toggles omitidos c/ NOTA). Registro do canal no `FiskHeroes` ao lado do SH.
 
 Medição: **396 ausentes** (F9d tirou 5).
+
+## F9e — Render de arma do fisktag (2026-12-21, CI 53310708717 success após 2 fixes de API)
+
+Pacote `client/render/weapon` portado: `WeaponRenderer` (registry + `setupRender` via script JS + beams/overlays/crosshair), `JSWeaponRenderer`, `WeaponBeamRenderProp`, `WeaponOverlay`, `WeaponCrosshair` (cutouts JSON), `WeaponLineEffect` (linhas via `JsonShape`/`BeamAspect`) e `WeaponRendererLoader` (threads com timeout, molde dos loaders do port — `ProgressManager` omitido c/ NOTA), religado no `SHResourceHandler` (load/loadTextures). Pré-requisitos portados junto: `JSRendererClass` (heroes, ausente até aqui) e `PrioritizedExecutor`. `ItemFTWeapon.applyItemAnimations` religado (manipulação dos braços DOUBLE + `WeaponRenderer.applyAngles`; campos ModelBiped→ModelPart, `isSneak`→`entity.isCrouching()` c/ NOTA).
+
+Adaptações 1.21.1 (todas c/ NOTA no código): `ItemRenderType`→`String` (só o `name()` alimentava o JS) + contexto moderno (`PoseStack`/`MultiBufferSource`/luzes) na assinatura de `render()` (chamador `RenderItemFTWeapon` é lote futuro); `TexturePair.render` por passes base/lights (prime uma vez antes; glint sem equivalente, omitido); `GLProxy.RENDER_MIRROR_X` inexistente → sempre `RENDER`; matriz GL imediata do `WeaponLineEffect` → `PoseStack` + `applyRotation/applyScale` (cull via `RenderSystem`, sem consulta de estado); `javax.vecmath` → `VecMath` do port; `Tessellator` imediato → `BufferBuilder`+`BufferUploader.drawWithShader`. `renderSilhouette` adiado c/ NOTA (`ShaderProgram`/`SilhouetteShader` ainda não portados). Fixes de CI: nesta classpath o nome é `Tesselator` e `BufferUploader` fica em `blaze3d.vertex` (molde `CachedImage`); `Entity.dimension()`→`level().dimension()`; `LocalPlayer.sendMessage`→`displayClientMessage`; lambda effectively-final no `aiming`.
+
+Medição: **387 ausentes** (F9e tirou 9).
