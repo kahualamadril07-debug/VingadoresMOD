@@ -124,7 +124,7 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public boolean isChild() {
-      return this.entity instanceof net.minecraft.world.entity.Ageable ageable && ageable.isBaby();
+      return this.entity instanceof net.minecraft.world.entity.AgeableMob ageable && ageable.isBaby();
    }
 
    @Override
@@ -358,12 +358,8 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public double getPunchTimer() {
-      float f1 = this.entity.swingTime - this.entity.swingTimeO;
-      if (f1 < 0.0F) {
-         f1++;
-      }
-
-      return this.entity.swingTimeO + f1;
+      // NOTA (1.21.1): swingTimeO nao existe no LivingEntity moderno; retorna swingTime (ticks desde o inicio do swing)
+      return this.entity.swingTime;
    }
 
    @Override

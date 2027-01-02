@@ -10,6 +10,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
@@ -111,11 +112,22 @@ public class JSItem {
    @Accessor.ParamNames("id")
    @Accessor.ParamDescs("The id of the enchantment")
    @Accessor.Desc("Gets the level of the specified enchantment on this item, or 0 if the enchantment is not present.")
+   @SuppressWarnings("unchecked")
    public int getEnchantmentLevel(int id) {
-      // NOTA (1.21.1): id numerico 1.7 resolvido via registro (byId); invalido retorna 0
-      return BuiltInRegistries.ENCHANTMENT.getHolder(id)
-         .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, this.stack))
-         .orElse(0);
+      // NOTA (1.21.1): id numerico 1.7 resolvido via registro de encantamentos (byId);
+      // registro data-driven acessado via BuiltInRegistries.REGISTRY (sem campo ENCHANTMENT);
+      // invalido retorna 0
+      var registry = (net.minecraft.core.Registry<net.minecraft.world.item.enchantment.Enchantment>) BuiltInRegistries.REGISTRY
+         .get(Registries.ENCHANTMENT)
+         .orElse(null);
+      if (registry == null) {
+         return 0;
+      }
+
+      var enchantment = registry.byId(id);
+      return enchantment != null
+         ? registry.getHolder(enchantment).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, this.stack)).orElse(0)
+         : 0;
    }
 
    @Accessor.ParamNames("id")

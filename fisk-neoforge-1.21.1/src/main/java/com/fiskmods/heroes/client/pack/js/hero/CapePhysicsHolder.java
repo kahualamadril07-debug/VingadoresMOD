@@ -49,17 +49,17 @@ public class CapePhysicsHolder extends TickableResource {
 
    @Accessor.ParamNames("entity")
    public float getCurve(JSEntity entity) {
-      return Cape.get(entity.entity).getCurve();
+      return Cape.get(AccessorType.getEntity(entity)).getCurve();
    }
 
    @Accessor.ParamNames("entity")
    public float getFlare(JSEntity entity) {
-      return Cape.get(entity.entity).getFlare();
+      return Cape.get(AccessorType.getEntity(entity)).getFlare();
    }
 
    @Accessor.ParamNames("entity")
    public float getFlutter(JSEntity entity) {
-      return Cape.get(entity.entity).getFlutter();
+      return Cape.get(AccessorType.getEntity(entity)).getFlutter();
    }
 
    @Override

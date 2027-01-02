@@ -3,21 +3,20 @@ package com.fiskmods.heroes.pack.accessor;
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.scores.PlayerTeam;
-import net.minecraft.world.scores.ScorePlayerTeam;
 import net.minecraft.world.scores.Team;
 
 /** Port fiel de JSTeam (1.7.10): accessor JS de time (scoreboard). */
 @Accessor
 public class JSTeam {
    public static final JSTeam NULL = new JSTeam.Null();
-   private final ScorePlayerTeam team;
+   private final PlayerTeam team;
 
-   private JSTeam(ScorePlayerTeam team) {
+   private JSTeam(PlayerTeam team) {
       this.team = team;
    }
 
    public static JSTeam wrap(Team team) {
-      return team instanceof ScorePlayerTeam ? new JSTeam((ScorePlayerTeam) team) : NULL;
+      return team instanceof PlayerTeam ? new JSTeam((PlayerTeam) team) : NULL;
    }
 
    @Accessor.ParamNames("team")

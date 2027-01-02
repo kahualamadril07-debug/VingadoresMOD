@@ -86,7 +86,9 @@ public class JSBlock {
    @Accessor.Desc("Gets the item that this block will drop when mined.")
    public JSItem itemDropped() {
       if (this.world instanceof ServerLevel serverLevel) {
-         var drops = Block.getDrops(this.state(), serverLevel, null, ItemStack.EMPTY);
+         // NOTA (1.21.1): BlockState.getDrops (level, pos, blockEntity, entity, tool) — assinatura
+         // moderna; Block.getDrops estatico mudou de assinatura no NeoForge 21.1.1
+         var drops = this.state().getDrops(serverLevel, new BlockPos(this.x, this.y, this.z), null, null, ItemStack.EMPTY);
          return drops.isEmpty() ? JSItem.EMPTY : JSItem.wrap(drops.get(0));
       }
 

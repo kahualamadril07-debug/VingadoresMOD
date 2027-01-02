@@ -2,7 +2,7 @@ package com.fiskmods.heroes.pack.accessor.entity;
 
 import com.fiskmods.heroes.mapper.Accessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.TamableAnimal;
+import net.minecraft.world.entity.TamableAnimal;
 
 /** Port fiel de JSTameable (1.7.10): accessor JS de animal domavel. */
 @Accessor

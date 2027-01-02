@@ -150,7 +150,7 @@ public class JSWorld {
          new Vec3(to.x(), to.y(), to.z()),
          net.minecraft.world.level.ClipContext.Block.COLLIDER,
          net.minecraft.world.level.ClipContext.Fluid.NONE,
-         null
+         (net.minecraft.world.entity.Entity) null
       )).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
    }
 
