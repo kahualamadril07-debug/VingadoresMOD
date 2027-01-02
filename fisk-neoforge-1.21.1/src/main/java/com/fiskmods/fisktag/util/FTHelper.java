@@ -124,9 +124,8 @@ public class FTHelper {
             // NOTA (1.21.1): updateHeldItem (1.7) sem equivalente — inventário moderno sincroniza os slots alterados
          }
 
-         if (serverPlayer.gameMode.getGameMode() != GameType.ADVENTURE) {
-            serverPlayer.gameMode.setGameMode(GameType.ADVENTURE);
-         }
+         // fiel: original so chamava quando != ADVENTURE; setGameMode nao faz nada se ja for o modo
+         serverPlayer.setGameMode(GameType.ADVENTURE);
       }
    }
 
