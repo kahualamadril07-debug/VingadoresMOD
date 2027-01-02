@@ -11,8 +11,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 /** Port fiel de FiskTagExplosion (fisktag 1.7.10): explosão fisktag (servidor -> cliente via MessageSFX FISKTAG_EXPLODE).
  *  NOTA (1.21.1): execute() (servidor) adiado com o lote do sistema de armas — seus únicos
  *  chamadores são os projéteis FT; aqui só o lado cliente do SFX (movimento do jogador local
- *  fiel; partícula "largeexplode" vira EXPLOSION_EMITTER moderno e o FTExplosionRenderer
- *  (renderização da onda) fica adiado com o lote de render do fisktag). */
+ *  fiel; partícula "largeexplode" vira EXPLOSION_EMITTER moderno e a onda do FTExplosionRenderer
+ *  (renderização da explosão) foi restaurada no lote F9f). */
 public class FiskTagExplosion {
    public FiskTagExplosion() {
    }
@@ -24,7 +24,8 @@ public class FiskTagExplosion {
       float z = buf.readFloat();
       float radius = buf.readFloat();
       world.addParticle(ParticleTypes.EXPLOSION_EMITTER, x, y, z, 0.0, 0.0, 0.0);
-      // NOTA (1.21.1): FTExplosionRenderer.addExplosion(x, y, z, radius, world.getEntity(id)) adiado com o render do fisktag
+      // fiel: onda visual da explosao (FTExplosionRenderer restaurado no lote F9f)
+      com.fiskmods.fisktag.client.render.world.FTExplosionRenderer.addExplosion(x, y, z, radius, world.getEntity(id));
       if (buf.isReadable()) {
          applyClientMotion(buf);
       }

@@ -14,6 +14,8 @@ import com.fiskmods.heroes.client.render.item.weapon.RenderItemRuptureScythe;
 import com.fiskmods.heroes.client.render.item.weapon.RenderItemScimitar;
 import com.fiskmods.heroes.client.render.item.weapon.RenderItemSword;
 import com.fiskmods.heroes.client.render.item.weapon.RenderItemTonfa;
+import com.fiskmods.fisktag.client.render.item.RenderItemFTWeapon;
+import com.fiskmods.fisktag.common.item.FTItems;
 import com.fiskmods.heroes.common.block.ModBlocks;
 import com.fiskmods.heroes.common.item.ModItems;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -92,6 +94,7 @@ public final class ItemClientRenderers {
       reg(event, RenderItemCapsShield.INSTANCE.renderer(), ModItems.captainAmericasShield, "captain_americas_shield");
       reg(event, RenderItemSword.KATANA.renderer(), ModItems.katana, "katana");
       reg(event, RenderItemSword.CHOKUTO.renderer(), ModItems.chokuto, "chokuto");
+      reg(event, RenderItemFTWeapon.INSTANCE.renderer(), FTItems.weapon, "weapon");
       reg(event, RenderItemScimitar.INSTANCE.renderer(), ModItems.scimitar, "scimitar");
       reg(event, RenderItemTonfa.INSTANCE.renderer(), ModItems.tacticalTonfa, "tactical_tonfa");
       reg(event, RenderItemBoStaff.INSTANCE.renderer(), ModItems.boStaff, "bo_staff");
