@@ -354,6 +354,13 @@ public class SaveHelper {
       }
    }
 
+   /** fiel: listFromJson — le ListTag de string JSON de NBT (truque {l:...} do original). */
+   public static net.minecraft.nbt.ListTag listFromJson(String s) {
+      CompoundTag nbt = fromJson("{l:" + s + "}");
+      net.minecraft.nbt.Tag tag = nbt.get("l");
+      return tag instanceof net.minecraft.nbt.ListTag ? (net.minecraft.nbt.ListTag) tag : new net.minecraft.nbt.ListTag();
+   }
+
    // fiel: ByteBufUtils do Forge 1.7.10 — helpers UTF8/ItemStack adaptados ao 1.21.1
    public static void writeUTF8String(ByteBuf buf, String s) {
       byte[] abyte = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);

@@ -4,12 +4,9 @@ import java.io.IOException;
 import java.io.Reader;
 import javax.script.Bindings;
 import javax.script.CompiledScript;
+import javax.script.Invocable;
 import javax.script.ScriptException;
 
-/**
- * Port fiel de JSScript (1.7.10): script JS compilado (Nashorn/javax.script) — estrutura fiel;
- * engine JavaScript não existe mais no Java 21 (Nashorn removido) — engine próprio na fase 5.
- */
 public class JSScript {
    protected final CompiledScript script;
    public final Bindings bindings;
@@ -26,15 +23,12 @@ public class JSScript {
    }
 
    public JSScript bind(String key, Object value) {
-      if (this.bindings != null) {
-         this.bindings.put(key, value);
-      }
-
+      this.bindings.put(key, value);
       return this;
    }
 
    public Object eval() throws ScriptException {
-      return this.script != null ? this.script.eval(this.bindings) : null;
+      return this.script.eval(this.bindings);
    }
 
    public Object evalSilently() {
@@ -46,20 +40,63 @@ public class JSScript {
       }
    }
 
-   // fiel: compila script (engine JS na fase 5 — retorna null por ora)
-   public static JSScript compile(String s) throws ScriptException {
-      return new JSScript(null, null);
+   public Object invoke(String name, Object... args) throws NoSuchMethodException, ScriptException {
+      if (this.requireBindings) {
+         this.script.getEngine().setBindings(this.bindings, 100);
+      }
+
+      return ((Invocable)this.script.getEngine()).invokeFunction(name, args);
    }
 
-   public static JSScript compileSilently(String s) {
-      return compileSafe();
+   public Object invokeSilently(String name, Object... args) {
+      try {
+         this.invoke(name, args);
+      } catch (NoSuchMethodException | ScriptException e) {
+         e.printStackTrace();
+      }
+
+      return null;
    }
 
-   public static JSScript compile(Reader reader) throws IOException, ScriptException {
-      return new JSScript(null, null);
+   public <T> T getInterface(Class<T> c) {
+      if (this.requireBindings) {
+         this.script.getEngine().setBindings(this.bindings, 100);
+      }
+
+      return ((Invocable)this.script.getEngine()).getInterface(c);
    }
 
-   private static JSScript compileSafe() {
-      return new JSScript(null, null);
+   public static JSScript compile(String script, Bindings bindings) throws ScriptException {
+      return new JSScript(JSExecutor.compile(script), bindings);
+   }
+
+   public static JSScript compile(String script) throws ScriptException {
+      return compile(script, JSExecutor.createBindings());
+   }
+
+   public static JSScript compileSilently(String script) {
+      try {
+         return compile(script);
+      } catch (ScriptException e) {
+         e.printStackTrace();
+         return null;
+      }
+   }
+
+   public static JSScript compile(Reader script, Bindings bindings) throws ScriptException, IOException {
+      return new JSScript(JSExecutor.compile(script), bindings);
+   }
+
+   public static JSScript compile(Reader script) throws ScriptException, IOException {
+      return compile(script, JSExecutor.createBindings());
+   }
+
+   public static JSScript compileSilently(Reader script) {
+      try {
+         return compile(script);
+      } catch (ScriptException | IOException e) {
+         e.printStackTrace();
+         return null;
+      }
    }
 }

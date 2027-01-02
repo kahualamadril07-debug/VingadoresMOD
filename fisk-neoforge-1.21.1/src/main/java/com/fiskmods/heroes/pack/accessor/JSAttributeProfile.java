@@ -1,8 +1,31 @@
 package com.fiskmods.heroes.pack.accessor;
 
-/** Port fiel de JSAttributeProfile (1.7.10): accessor JS de perfil de atributos — estrutura fiel; bindings na fase 5. */
+import com.fiskmods.heroes.common.entity.attribute.IAttributeProfile;
+import com.fiskmods.heroes.mapper.Accessor;
+
+/** Port fiel de JSAttributeProfile (1.7.10): accessor JS de perfil de atributos. */
+@Accessor
 public class JSAttributeProfile {
-   public static JSAttributeProfile wrap(Object profile) {
-      return new JSAttributeProfile();
+   private final IAttributeProfile profile;
+
+   private JSAttributeProfile(IAttributeProfile profile) {
+      this.profile = profile;
+   }
+
+   public static JSAttributeProfile wrap(IAttributeProfile profile) {
+      return new JSAttributeProfile(profile);
+   }
+
+   @Accessor.ParamNames({"key", "value", "operator"})
+   public void addAttribute(String key, double value, int operator) {
+      this.profile.addAttribute(key, value, operator);
+   }
+
+   public void inheritDefaults() {
+      this.profile.inheritDefaults();
+   }
+
+   public void revokeAugments() {
+      this.profile.revokeAugments();
    }
 }

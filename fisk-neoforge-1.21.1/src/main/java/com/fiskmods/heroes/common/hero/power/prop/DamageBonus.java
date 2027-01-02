@@ -2,6 +2,8 @@ package com.fiskmods.heroes.common.hero.power.prop;
 
 import com.fiskmods.heroes.common.data.DataRequest;
 import com.fiskmods.heroes.common.data.var.DataVar;
+import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
+import com.fiskmods.heroes.pack.js.JSScript;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
@@ -34,8 +36,8 @@ public class DamageBonus {
                   if (key.matches("^\\w+?:\\w+$|^\\w+?:dyn\\/\\w+$")) {
                      data = new DamageBonus.FractionData(DataVar.REGISTRY.request(key, Float.class));
                   } else {
-                     // fiel: JSScript.compileSilently(key) — script JS na fase 5; fallback fiel do original (e -> 0.0F)
-                     data = e -> 0.0F;
+                     JSScript script = JSScript.compileSilently(key);
+                     data = script != null ? e -> cast(script.bind("entity", JSEntityLiving.wrap(e)).evalSilently()) : e -> 0.0F;
                   }
                   continue;
                }
