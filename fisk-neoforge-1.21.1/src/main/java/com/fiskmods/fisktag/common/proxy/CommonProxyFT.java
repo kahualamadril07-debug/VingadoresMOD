@@ -22,7 +22,7 @@ public class CommonProxyFT {
 
    public void preInit() {
       FTModifiers.register();
-      FTNetworkManager.registerPackets();
+      // NOTA (1.21.1): FTNetworkManager.registerPackets() nao existe no port — os payloads FT sao registrados via RegisterPayloadHandlersEvent no FiskHeroes
       this.registerEventHandler(CommonEventHandlerFT.INSTANCE);
    }
 
