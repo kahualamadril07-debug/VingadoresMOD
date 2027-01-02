@@ -31,7 +31,6 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
-import net.neoforged.neoforge.client.event.RenderTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
@@ -71,10 +70,8 @@ public enum ClientEventHandlerFT {
       }
    }
 
-   // NOTA (1.21.1): SpectatorHandler (isSpectating/applyTransformation) adiado com o espectador FT
-   @SubscribeEvent
-   public void onRenderTick(RenderTickEvent.Post event) {
-   }
+   // NOTA (1.21.1): onRenderTick (SpectatorHandler.isSpectating/applyTransformation) adiado com
+   // o espectador FT — RenderTickEvent nao existe no 1.21.1 (RenderFrameEvent) e o corpo era integralmente de sessao.
 
    @SubscribeEvent
    public void onClientTick(ClientTickEvent.Post event) {
