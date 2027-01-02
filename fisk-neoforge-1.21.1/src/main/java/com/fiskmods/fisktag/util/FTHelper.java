@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
-import net.minecraft.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -124,8 +124,8 @@ public class FTHelper {
             // NOTA (1.21.1): updateHeldItem (1.7) sem equivalente — inventário moderno sincroniza os slots alterados
          }
 
-         if (serverPlayer.getGameMode() != GameType.ADVENTURE) {
-            serverPlayer.setGameMode(GameType.ADVENTURE);
+         if (serverPlayer.gameMode.getGameMode() != GameType.ADVENTURE) {
+            serverPlayer.gameMode.setGameMode(GameType.ADVENTURE);
          }
       }
    }

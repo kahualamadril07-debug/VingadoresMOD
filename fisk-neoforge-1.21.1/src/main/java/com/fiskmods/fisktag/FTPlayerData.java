@@ -279,7 +279,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
 
             this.damage(attacker, damageType, weapon, damage);
             if (damage > 0) {
-               this.player.hurtTime = this.player.maxHurtTime;
+               this.player.hurtTime = this.player.hurtDuration;
                this.player.level().broadcastEntityEvent(this.player, (byte) 2);
                Vars.TIME_SINCE_DAMAGED.set(this.player, (short) 0).sync();
                if (Vars.LIGHTSOUT.get(this.player)) {
