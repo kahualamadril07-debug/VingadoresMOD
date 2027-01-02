@@ -10,12 +10,14 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -24,8 +26,9 @@ import net.minecraft.world.phys.AABB;
 /**
  * Port fiel de FTMap (fisktag 1.7.10): mapa do fisktag (schematic, spawns, objetivos, config).
  *
- * <p>NOTA (1.21.1): o bioma do 1.7 (id inteiro + nome legado) vira o Biome de registro
- * (default plains; o byte legado do NBT é ignorado e o nome do JSON casa pelo path do registro).
+ * <p>NOTA (1.21.1): o bioma do 1.7 (id inteiro + nome legado) vira a chave do registro
+ * (ResourceKey<Biome>, default plains; byte legado do NBT ignorado; nome do JSON vira path
+ * minusculo — resolver o Biome exige um Level, no uso, F9h).
  * O scanned de marcadores em loadSchematic depende de metadata de bloco (inexistente no 1.21.1)
  * e fica adiado com os executors de schematic (F9h) — o schematic é apenas armazenado.</p>
  */
@@ -36,7 +39,7 @@ public class FTMap {
    private Schematic schematic;
    private String name = "Unknown";
    private String author = "Unknown";
-   private Biome biome = BuiltInRegistries.BIOME.get(Biomes.PLAINS);
+   private ResourceKey<Biome> biomeKey = Biomes.PLAINS;
    private int time = 6000;
    private float roundLength = 1.0F;
    private boolean deadlyWater;
@@ -53,8 +56,7 @@ public class FTMap {
       this.schematic = new Schematic(nbt.getCompound("Schematic"));
       this.name = nbt.getString("Name");
       this.author = nbt.getString("Author");
-      // NOTA (1.21.1): byte de bioma legado (ordem de registro do 1.7) sem equivalente — default plains
-      this.biome = BuiltInRegistries.BIOME.get(Biomes.PLAINS);
+      // NOTA (1.21.1): byte de bioma legado (ordem de registro do 1.7) sem equivalente — chave default plains
       this.time = nbt.getInt("Time");
       this.roundLength = nbt.getFloat("RoundLength");
       this.deadlyWater = nbt.getBoolean("DeadlyWater");
@@ -160,8 +162,8 @@ public class FTMap {
       return this.controlPoints.getOrDefault(type, ControlPointInfo.EMPTY);
    }
 
-   public Biome getBiome() {
-      return this.biome;
+   public ResourceKey<Biome> getBiomeKey() {
+      return this.biomeKey;
    }
 
    public int getTime() {
@@ -209,16 +211,10 @@ public class FTMap {
                }
 
                if (name.equals("biome") && in.peek() == JsonToken.STRING) {
-                  // NOTA (1.21.1): nome legado do 1.7 casa pelo path do registro moderno
+                  // NOTA (1.21.1): nome legado do 1.7 vira chave pelo path minusculo do registro moderno
                   String s = in.nextString();
-
-                  for (Map.Entry<ResourceLocation, Biome> entry : BuiltInRegistries.BIOME.entrySet()) {
-                     Biome biome = entry.getValue();
-                     if (biome != null && s.equals(entry.getKey().getPath())) {
-                        map.biome = biome;
-                        continue label194;
-                     }
-                  }
+                  map.biomeKey =
+                     ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft", s.toLowerCase(Locale.ROOT).replace(' ', '_')));
                   continue;
                }
 

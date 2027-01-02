@@ -72,7 +72,7 @@ public class Gamemode {
          case KILL:
             return ScoreEvent.KILL;
          case MELEE:
-            return ScoreEvent.MELEE_KILL;
+            return ScoreEvent.MELEE;
          case FRIENDLY_FIRE:
             return ScoreEvent.FRIENDLY_FIRE;
          case VICTORY:

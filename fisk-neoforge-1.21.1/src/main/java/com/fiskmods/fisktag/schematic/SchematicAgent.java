@@ -47,7 +47,7 @@ public class SchematicAgent {
    }
 
    public void setBlock(int x, int y, int z, Block block) {
-      this.world.setBlock(new BlockPos(this.x + x, this.y + y, this.z + z), block.defaultBlockState());
+      this.world.setBlock(new BlockPos(this.x + x, this.y + y, this.z + z), block.defaultBlockState(), 3);
    }
 
    public void setBlockMetadataWithNotify(int x, int y, int z, int metadata, int flags) {
@@ -67,7 +67,7 @@ public class SchematicAgent {
       copy.putInt("y", copy.getInt("y") + this.y);
       copy.putInt("z", copy.getInt("z") + this.z);
       BlockPos pos = new BlockPos(copy.getInt("x"), copy.getInt("y"), copy.getInt("z"));
-      BlockEntity tile = BlockEntity.loadStatic(pos, this.world.getBlockState(pos), copy);
+      BlockEntity tile = BlockEntity.loadStatic(pos, this.world.getBlockState(pos), copy, this.world.registryAccess());
       if (tile != null) {
          this.world.setBlockEntity(tile);
       }

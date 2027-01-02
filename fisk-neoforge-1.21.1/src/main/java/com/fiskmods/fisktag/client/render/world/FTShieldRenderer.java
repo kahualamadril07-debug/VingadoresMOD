@@ -107,7 +107,7 @@ public enum FTShieldRenderer {
 
          if (player != null
             && player.getMainHandItem().isEmpty()
-            && FTPlayerData.getData(player).shieldCooldown <= 0) {
+            && FTPlayerData.getData((net.minecraft.world.entity.player.Player)player).shieldCooldown <= 0) {
             HitResult mop = this.mc.hitResult;
             Hero hero = HeroTracker.get(player);
             ModifierEntry e;

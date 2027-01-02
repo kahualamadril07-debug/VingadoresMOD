@@ -4,6 +4,7 @@ import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.fisktag.schematic.Schematic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -64,6 +65,6 @@ public class SpawnLocation {
       int x = this.spawnpoint.getX() + data.mapCoords.getX() - s.width / 2;
       int y = this.spawnpoint.getY() + data.mapCoords.getY();
       int z = this.spawnpoint.getZ() + data.mapCoords.getZ() - s.length / 2;
-      player.teleportTo(player.level(), x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
+      player.teleportTo((ServerLevel)player.level(), x + 0.5, y, z + 0.5, this.getYaw(), 0.0F);
    }
 }

@@ -3,10 +3,11 @@ package com.fiskmods.fisktag.common.game.setup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.scores.DisplaySlot;
+import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ScoreAccess;
-import net.minecraft.world.scores.ScoreBoard;
 import net.minecraft.world.scores.ScoreHolder;
-import net.minecraft.world.scores.ScoreObjective;
+import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 /**
@@ -14,7 +15,9 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
  *
  * <p>NOTA (1.21.1): os criteria internos do 1.7 (kills/deaths/dummy) viram DUMMY — os valores
  * destes objetivos são escritos pelo código do modo de jogo, não pela contagem vanilla;
- * Score vira ScoreAccess (getOrCreatePlayerScore, como o getScore do 1.7 que criava a entrada).</p>
+ * Score vira ScoreAccess (getOrCreatePlayerScore, como o getScore do 1.7 que criava a entrada);
+ * o refactor de scoreboard do 1.21 renomeia ScoreObjective para Objective, move RenderType para
+ * ObjectiveCriteria.RenderType e o slot int vira DisplaySlot (values()[slot] = ids 0/1/2).</p>
  */
 public enum FTScoreObjective {
    KILLS("Kills", ObjectiveCriteria.DUMMY),
@@ -35,19 +38,19 @@ public enum FTScoreObjective {
       this(displayName, ObjectiveCriteria.DUMMY);
    }
 
-   public ScoreObjective get(Level world) {
+   public Objective get(Level world) {
       return world.getScoreboard().getObjective(this.key);
    }
 
    public void create(Level world) {
-      ScoreBoard scoreboard = world.getScoreboard();
+      Scoreboard scoreboard = world.getScoreboard();
       if (this.get(world) == null) {
-         scoreboard.addObjective(this.key, this.criteria, Component.literal(this.displayName), net.minecraft.world.scores.ObjectiveRenderType.INTEGER);
+         scoreboard.addObjective(this.key, this.criteria, Component.literal(this.displayName), ObjectiveCriteria.RenderType.INTEGER);
       }
    }
 
    public void setDisplay(Level world, int slot) {
-      world.getScoreboard().setDisplayObjective(slot, this.get(world));
+      world.getScoreboard().setDisplayObjective(DisplaySlot.values()[slot], this.get(world));
    }
 
    public ScoreAccess getScore(Level world, String name) {

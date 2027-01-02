@@ -1,12 +1,12 @@
 package com.fiskmods.fisktag.util;
 
-import java.util.ArrayList;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.PlayerTeam;
 
 /** Port fiel de ScoreboardHelper (fisktag 1.7.10): helpers de times do scoreboard vanilla.
- *  NOTA (1.21.1): ScorePlayerTeam vira PlayerTeam; a remoção de todos os times itera a lista. */
+ *  NOTA (1.21.1): ScorePlayerTeam vira PlayerTeam; removePlayerFromTeam moderno e void (o boolean
+ *  espelha o retorno do func_96524_g do 1.7 via getPlayerTeam). */
 public class ScoreboardHelper {
    public ScoreboardHelper() {
    }
@@ -16,12 +16,13 @@ public class ScoreboardHelper {
    }
 
    public static boolean removeFromTeams(Level world, String name) {
-      boolean removed = false;
-      for (PlayerTeam team : new ArrayList<>(world.getScoreboard().getPlayerTeams(name))) {
-         removed |= world.getScoreboard().removePlayerFromTeam(name, team);
+      PlayerTeam team = world.getScoreboard().getPlayerTeam(name);
+      if (team != null) {
+         world.getScoreboard().removePlayerFromTeam(name, team);
+         return true;
       }
 
-      return removed;
+      return false;
    }
 
    public static boolean removeFromTeams(LivingEntity entity) {
