@@ -138,7 +138,7 @@ public class HudElementAlerts extends HudElement {
          // aprox.: chevron do original como barra inclinada (NOTA no javadoc da classe)
          HudElementAlerts.this.graphics.pose().pushPose();
          HudElementAlerts.this.graphics.pose().translate(x, y, 0.0F);
-         HudElementAlerts.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.atan2(h, w * 2.0), new org.joml.Vector3f(0.0F, 0.0F, 1.0F)));
+         HudElementAlerts.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.atan2(h, w * 2.0), 0.0F, 0.0F, 1.0F));
          HudElementAlerts.this.graphics.fill((int)-w, -2, (int)w, 2, argb(c1, a2));
          HudElementAlerts.this.graphics.pose().popPose();
          HudElementAlerts.this.graphics.fill((int)(x - w + offset), (int)(y - 2), (int)(x + w + offset), (int)(y + 2), argb(this.color, a0));

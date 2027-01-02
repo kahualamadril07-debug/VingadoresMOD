@@ -19,7 +19,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.shader.ShaderInstance;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -171,7 +170,7 @@ public enum ControlPointRenderer {
          }
 
          buffer.addVertex(matrix, (float)x, (float)y1, (float)z).setColor(fr, fg, fb, 0.0F);
-         com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+         com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
          BufferUploader.drawWithShader(buffer.build());
       }
 
@@ -205,7 +204,7 @@ public enum ControlPointRenderer {
             .setColor(cr, cg, cb, 0.0F).setUv(u0 * (float)r + tx, 0.0F * (float)r + ty);
       }
 
-      com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, TextureHelper.RES_ITEM_GLINT);
       BufferUploader.drawWithShader(buffer.build());
    }
@@ -264,7 +263,7 @@ public enum ControlPointRenderer {
          u += 0.125F;
       }
 
-      com.mojang.blaze3d.systems.RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, TextureHelper.RES_ITEM_GLINT);
       BufferUploader.drawWithShader(buffer.build());
    }

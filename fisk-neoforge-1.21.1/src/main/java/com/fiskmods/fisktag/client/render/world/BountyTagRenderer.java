@@ -136,7 +136,7 @@ public enum BountyTagRenderer {
       buffer.addVertex(matrix, size, size, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(1.0F, 1.0F);
       buffer.addVertex(matrix, size, -size, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(1.0F, 0.0F);
       buffer.addVertex(matrix, -size, -size, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(0.6666667F, 0.0F);
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       BufferUploader.drawWithShader(buffer.build());
    }
 

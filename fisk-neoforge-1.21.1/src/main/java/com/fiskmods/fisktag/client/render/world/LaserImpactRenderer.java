@@ -57,7 +57,7 @@ public enum LaserImpactRenderer {
       }
 
       PoseStack pose = event.getPoseStack();
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.disableCull();
@@ -68,7 +68,7 @@ public enum LaserImpactRenderer {
          pose.pushPose();
          pose.translate(impact.pos.x, impact.pos.y, impact.pos.z);
          SHRenderHelper.faceVec(pose, impact.dir);
-         pose.mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.PI / 2.0F, new org.joml.Vector3f(1.0F, 0.0F, 0.0F)));
+         pose.mulPose(new org.joml.Quaternionf().setAngleAxis((float)Math.PI / 2.0F, 1.0F, 0.0F, 0.0F));
          this.drawCircle(impact.color(), (float)(Math.PI * (1.0 - Math.pow(1.0F - f, 2.0))), scale, pose.last().pose());
          pose.popPose();
       }

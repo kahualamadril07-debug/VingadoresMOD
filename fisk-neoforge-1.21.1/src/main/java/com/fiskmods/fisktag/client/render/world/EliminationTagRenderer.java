@@ -69,7 +69,7 @@ public enum EliminationTagRenderer {
          FiskTagMatch match = FiskTagSession.get(world).map(FiskTagSession::getMatch).orElse(null);
          if (match != null && match.getGamemode() == Gamemode.RESURGENCE) {
             Optional<FiskTagConfig> config = FTMapData.get(world).config();
-            List<EliminationTagRenderer.PlayerEntry> list = EliminationTagRenderer.PlayerEntry.list(world, match);
+            List<EliminationTagRenderer.PlayerEntry> list = EliminationTagRenderer.PlayerEntry.list((net.minecraft.client.ClientLevel)world, match);
             if (!list.isEmpty()) {
                int maxRed = list.stream().filter(t -> ScoreTeam.RED.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
                int maxBlue = list.stream().filter(t -> ScoreTeam.BLUE.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
@@ -116,7 +116,7 @@ public enum EliminationTagRenderer {
                      Font font = this.mc.font;
                      MultiBufferSource buffers = this.mc.renderBuffers().bufferSource();
                      if (mvp) {
-                        String s = net.minecraft.client.resources.I18n.get("fisktag.ingame.gamemode.resurgence.mvp");
+                        String s = net.minecraft.client.resources.language.I18n.get("fisktag.ingame.gamemode.resurgence.mvp");
                         int j = font.width(s);
                         int textY = -4 - (int)head - font.lineHeight;
                         RenderSystem.enableDepthTest();
@@ -188,7 +188,7 @@ public enum EliminationTagRenderer {
       buffer.addVertex(matrix, w, h, 0.1F).setColor(cr, cg, cb, 0.0F);
       buffer.addVertex(matrix, w, -h, 0.1F).setColor(cr, cg, cb, 0.0F);
       buffer.addVertex(matrix, 0.0F, -h, 0.1F).setColor(cr, cg, cb, 80 / 255.0F);
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
       BufferUploader.drawWithShader(buffer.build());
    }
 
@@ -201,7 +201,7 @@ public enum EliminationTagRenderer {
       buffer.addVertex(matrix, head, head, 0.0F).setColor(cr, cg, cb, alpha / 255.0F).setUv(16.0F * texW, 16.0F * texH);
       buffer.addVertex(matrix, head, -head, 0.0F).setColor(cr, cg, cb, alpha / 255.0F).setUv(16.0F * texW, 8.0F * texH);
       buffer.addVertex(matrix, -head, -head, 0.0F).setColor(cr, cg, cb, alpha / 255.0F).setUv(8.0F * texW, 8.0F * texH);
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       BufferUploader.drawWithShader(buffer.build());
    }
 
@@ -214,7 +214,7 @@ public enum EliminationTagRenderer {
       buffer.addVertex(matrix, head, head, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(48.0F * texW, 16.0F * texH);
       buffer.addVertex(matrix, head, -head, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(48.0F * texW, 8.0F * texH);
       buffer.addVertex(matrix, -head, -head, -0.1F).setColor(cr, cg, cb, alpha / 255.0F).setUv(40.0F * texW, 8.0F * texH);
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       BufferUploader.drawWithShader(buffer.build());
    }
 
@@ -234,7 +234,7 @@ public enum EliminationTagRenderer {
          this.eliminations = eliminations;
       }
 
-      public static List<EliminationTagRenderer.PlayerEntry> list(Level world, FiskTagMatch match) {
+      public static List<EliminationTagRenderer.PlayerEntry> list(net.minecraft.client.ClientLevel world, FiskTagMatch match) {
          List<EliminationTagRenderer.PlayerEntry> list = new ArrayList<>();
 
          for (Entity entity : world.entitiesForRendering()) {

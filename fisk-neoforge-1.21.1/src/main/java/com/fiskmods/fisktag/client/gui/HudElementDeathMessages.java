@@ -162,7 +162,7 @@ public class HudElementDeathMessages extends HudElement {
                HudElementDeathMessages.this.graphics.pose().pushPose();
                HudElementDeathMessages.this.graphics.pose().translate(x1, y1, 0.0F);
                HudElementDeathMessages.this.graphics.pose().scale(scale, scale, scale);
-               HudElementDeathMessages.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)(-Math.PI / 2.0), new org.joml.Vector3f(0.0F, 1.0F, 0.0F)));
+               HudElementDeathMessages.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)(-Math.PI / 2.0), 0.0F, 1.0F, 0.0F));
                renderer.renderSilhouette(HudElementDeathMessages.this.mc.player, this.weapon.create(), 10066329, f);
                HudElementDeathMessages.this.graphics.pose().popPose();
             } else {

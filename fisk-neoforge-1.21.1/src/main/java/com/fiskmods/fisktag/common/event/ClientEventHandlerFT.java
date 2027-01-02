@@ -247,7 +247,7 @@ public enum ClientEventHandlerFT {
             pose.pushPose();
             pose.translate(0.0, player.getBbHeight() + 0.5F, 0.0);
             pose.mulPose(this.mc.gameRenderer.getMainCamera().rotation());
-            pose.mulPose(new Quaternionf().setAngleAxis((float)Math.PI, new Vector3f(0.0F, 1.0F, 0.0F)));
+            pose.mulPose(new Quaternionf().setAngleAxis((float)Math.PI, 0.0F, 1.0F, 0.0F));
             pose.scale(-scale, -scale, scale);
             int level = FTPlayerData.getData(player).getExperience().getLevel();
             float minX = -textWidth - 1 - 10;
@@ -259,7 +259,7 @@ public enum ClientEventHandlerFT {
             }
 
             // NOTA (1.21.1): fundo via Tesselator POSITION_COLOR (o par GL imediato do 1.7)
-            RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionColorShader);
+            RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             com.mojang.blaze3d.vertex.BufferBuilder bgBuffer = com.mojang.blaze3d.vertex.Tesselator.getInstance()

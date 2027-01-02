@@ -215,7 +215,7 @@ public class GuiSelectWeapon extends Screen {
             }
 
             classSlot.updateAltIndex(i);
-            this.playUiSound(SoundEvents.UI_BUTTON_CLICK, 1.3F);
+            this.playUiSound(SoundEvents.UI_BUTTON_CLICK.value(), 1.3F);
             FTPlayerData data = FTPlayerData.getData(this.minecraft.player);
             data.classData.set(classSlot.index, classSlot.altIndex);
             FTNetworkManager.wrapper.sendToServer(new MessageSelectClass(data.classData));
@@ -263,9 +263,8 @@ public class GuiSelectWeapon extends Screen {
                if (desc != null) {
                   Rectangle b = this.hovered.bounds;
                   // NOTA (1.21.1): renderTooltip moderno nao aceita String crua — linhas viram Component.literal
-                  graphics.renderTooltip(
-                     this.font,
-                     Arrays.stream(desc.split("\\\\n")).map(Component::literal).toList(),
+                  this.renderTooltip(graphics,
+                     Arrays.stream(desc.split("\\\\n")).map(s -> Component.literal(s).getVisualOrderText()).toList(),
                      b.x + b.width * 3 / 4,
                      b.y + b.height / 3
                   );

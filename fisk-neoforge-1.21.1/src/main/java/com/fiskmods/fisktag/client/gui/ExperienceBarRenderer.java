@@ -89,7 +89,7 @@ public class ExperienceBarRenderer {
       drawIcon(graphics, -8, -8, rank, material, tier, 0.5F, opacity);
       graphics.pose().popPose();
       if (alpha > 4) {
-         drawOutlinedString(graphics, String.valueOf(level), left - 12 - 10.0F * (1.0F - progress) + 6, top + 2 + 6, 16777215 | a, a);
+         drawOutlinedString(graphics, String.valueOf(level), (int)(left - 12 - 10.0F * (1.0F - progress)) + 6, top + 2 + 6, 16777215 | a, a);
       }
    }
 
@@ -147,7 +147,7 @@ public class ExperienceBarRenderer {
       buffer.addVertex(matrix, (float)(x + 16), (float)y, 0.0F).setUv((u + 16) * f, v * f).setColor(r, g, b, alpha);
       buffer.addVertex(matrix, (float)x, (float)y, 0.0F).setUv(u * f, v * f).setColor(r, g, b, alpha);
       RenderSystem.setShaderTexture(0, ICONS);
-      RenderSystem.setShader(com.mojang.blaze3d.shaders.GameRenderer::getPositionTexColorShader);
+      RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       BufferUploader.drawWithShader(buffer.build());
