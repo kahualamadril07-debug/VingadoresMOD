@@ -6,6 +6,9 @@ import io.netty.buffer.ByteBuf;
 import java.nio.charset.StandardCharsets;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 public class MessageSHSound extends AbstractMessage<MessageSHSound> {
    private int id;
@@ -35,6 +38,15 @@ public class MessageSHSound extends AbstractMessage<MessageSHSound> {
 
    @Override
    public void receive() {
+      // NOTA (1.21.1): ramo cliente isolado em @OnlyIn (refs cliente em metodo comum quebram
+      // a verificacao da classe no servidor — crash DIST)
+      if (FMLEnvironment.dist.isClient()) {
+         this.receiveClient();
+      }
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   private void receiveClient() {
       Entity entity = net.minecraft.client.Minecraft.getInstance().level.getEntity(this.id);
       if (entity instanceof LivingEntity) {
          FiskHeroes.proxy.playSound((LivingEntity) entity, this.sound, 1.0F, 1.0F);

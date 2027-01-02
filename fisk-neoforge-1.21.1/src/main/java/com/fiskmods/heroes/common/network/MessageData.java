@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Port fiel de MessageData (1.7.10): sync de DataVars sujas (Sync, cliente<->servidor
@@ -63,15 +64,21 @@ public abstract class MessageData<T extends MessageData<T>> extends AbstractMess
 
    protected abstract void receive(Entity entity);
 
+
+   // NOTA (1.21.1): ramo cliente isolado em @OnlyIn (referencia direta a Minecraft em metodo
+   // comum = BootstrapMethodError de verificacao no servidor — molde AbstractMessage.getClientWorld)
+   @OnlyIn(Dist.CLIENT)
+   private static Entity findEntityClient(int id) {
+      var level = net.minecraft.client.Minecraft.getInstance().level;
+      return level != null ? level.getEntity(id) : null;
+   }
+
    // equivalente moderno do getEntity(Class, id) do AbstractMessage 1.7
    private static Entity findEntity(int id) {
       if (FMLEnvironment.dist == Dist.CLIENT) {
-         var level = net.minecraft.client.Minecraft.getInstance().level;
-         if (level != null) {
-            Entity entity = level.getEntity(id);
-            if (entity != null) {
-               return entity;
-            }
+         Entity entity = findEntityClient(id);
+         if (entity != null) {
+            return entity;
          }
       }
 
