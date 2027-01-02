@@ -16,26 +16,22 @@ public class BlockTeamSpawnMarker extends DirectionalBlock implements IMarkerBlo
    private static final int[] ROTATION_MATRIX = new int[]{2, 5, 3, 4};
 
    // fiel: codec obrigatorio do 1.21.1 (DirectionalBlock abstrato — molde BlockDensityAnomaly)
-   private static final com.mojang.serialization.MapCodec<BlockTeamSpawnMarker> CODEC = Block.simpleCodec(BlockTeamSpawnMarker::new);
+   private static final com.mojang.serialization.MapCodec<BlockTeamSpawnMarker> CODEC = Block.simpleCodec(props -> new BlockTeamSpawnMarker());
 
    @Override
    public com.mojang.serialization.MapCodec<BlockTeamSpawnMarker> codec() {
       return CODEC;
    }
 
-   public BlockTeamSpawnMarker(Properties props) {
-      super(props);
-      this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-   }
-
    public BlockTeamSpawnMarker() {
-      this(
+      super(
          Block.Properties.of()
             .mapColor(MapColor.NONE)
             .strength(-1.0F, 6000000.0F)
             .noOcclusion()
             .noLootTable()
       );
+      this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
    }
 
    @Override
