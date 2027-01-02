@@ -111,7 +111,7 @@ public class ImpactArc extends ImpactNormal {
 
          for (int i = 0; i < list.size(); i++) {
             LivingEntity entity = list.get(i);
-            if (!(entity instanceof Player ep && shooter != null && ep.canHarmPlayer(shooter)) && data.canTarget(entity)) {
+            if (!(entity instanceof Player ep && shooter instanceof Player sp && ep.canHarmPlayer(sp)) && data.canTarget(entity)) {
                double dist = target.distanceTo(Vectors.centerOf(entity));
                if (d < 0.0 || dist < d) {
                   closest = entity;

@@ -15,6 +15,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BlockTeamSpawnMarker extends DirectionalBlock implements IMarkerBlock {
    private static final int[] ROTATION_MATRIX = new int[]{2, 5, 3, 4};
 
+   // fiel: codec obrigatorio do 1.21.1 (DirectionalBlock abstrato — molde BlockDensityAnomaly)
+   private static final com.mojang.serialization.MapCodec<BlockTeamSpawnMarker> CODEC = Block.simpleCodec(BlockTeamSpawnMarker::new);
+
+   @Override
+   public com.mojang.serialization.MapCodec<BlockTeamSpawnMarker> codec() {
+      return CODEC;
+   }
+
    public BlockTeamSpawnMarker() {
       super(
          Block.Properties.of()

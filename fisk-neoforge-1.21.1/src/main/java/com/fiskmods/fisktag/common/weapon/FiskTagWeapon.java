@@ -30,7 +30,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -185,13 +187,12 @@ public class FiskTagWeapon implements IDispatchTarget<FiskTagWeapon>, Comparable
       this.projectiles.forEach(t -> t.shoot(entity, this, src, charge));
       SplitShort side = SplitShort.RIGHT;
       if (this.holdingPose == HoldingPose.DUAL) {
-         boolean flag = stack.getTag() != null && stack.getTag().getBoolean("ShootLeft");
+         // fiel: NBT "ShootLeft" original — 1.21.1 via CUSTOM_DATA (molde BlockDisplayStand)
+         CompoundTag shootTag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+         boolean flag = shootTag.getBoolean("ShootLeft");
          if (!entity.level().isClientSide) {
-            if (stack.getTag() == null) {
-               stack.setTag(new CompoundTag());
-            }
-
-            stack.getTag().putBoolean("ShootLeft", !flag);
+            shootTag.putBoolean("ShootLeft", !flag);
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(shootTag));
          }
 
          if (flag) {

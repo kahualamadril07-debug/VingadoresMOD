@@ -9,7 +9,6 @@ import com.fiskmods.heroes.common.projectile.ProjectileTarget;
 import com.fiskmods.heroes.common.projectile.SimulatedProjectile;
 import com.fiskmods.heroes.common.projectile.behavior.ProjectileBehavior;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -61,7 +60,7 @@ public class ProjectileBehaviorFT implements ProjectileBehavior {
          && FTHelper.isGameInProgress(entity.level())
          && hitVec.y > entity.getY() + entity.getEyeHeight()
          && shooter instanceof Player player) {
-         if (!(entity instanceof LivingEntity) || !player.canHarmPlayer((LivingEntity)entity)) {
+         if (!(entity instanceof Player targetPlayer) || !player.canHarmPlayer(targetPlayer)) {
             // NOTA (1.21.1): ScoreEvent.HEADSHOT.add(player, 15) adiado com a sessao de partida
             this.headshot = true;
          }

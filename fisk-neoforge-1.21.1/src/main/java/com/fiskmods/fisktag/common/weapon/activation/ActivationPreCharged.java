@@ -7,7 +7,9 @@ import com.fiskmods.heroes.common.item.weapon.ICooldownWeapon;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,10 +27,10 @@ public class ActivationPreCharged extends ActivationSlowed {
    @Override
    public void onItemRightClick(LivingEntity entity, ItemStack stack, FiskTagWeapon weapon) {
       if (Vars.RECOIL.get(entity) == 0.0F && this.canUse(entity, stack, weapon)) {
-         if (stack.getTag() != null && stack.getTag().getBoolean("Charged")) {
+         if (charged(stack)) {
             weapon.shoot(entity, stack, 1.0F);
             ICooldownWeapon.setRecoil(entity, stack);
-            stack.getTag().putBoolean("Charged", false);
+            setCharged(stack, false);
          } else if (entity instanceof Player player) {
             player.startUsingItem(InteractionHand.MAIN_HAND);
          }
@@ -53,11 +55,7 @@ public class ActivationPreCharged extends ActivationSlowed {
    public void onPlayerStoppedUsing(Player player, ItemStack stack, FiskTagWeapon weapon, int count) {
       count = this.getMaxItemUseDuration(stack, weapon) - count;
       if (count > this.chargeTime && this.canUse(player, stack, weapon)) {
-         if (stack.getTag() == null) {
-            stack.setTag(new CompoundTag());
-         }
-
-         stack.getTag().putBoolean("Charged", true);
+         setCharged(stack, true);
       } else if (!player.level().isClientSide) {
          weapon.dispatchSoundAtEntity(player, SoundTrigger.STOP);
       }
@@ -66,7 +64,7 @@ public class ActivationPreCharged extends ActivationSlowed {
    @Override
    public void onUpdate(Entity entity, ItemStack stack, FiskTagWeapon weapon, boolean isHeld) {
       if (isHeld && entity instanceof Player player) {
-         if (stack.getTag() != null && stack.getTag().getBoolean("Charged")) {
+         if (charged(stack)) {
             Vars.WEAPON_ANIMATION_TIMER.set(entity, 1.0F);
          } else {
             float f = Vars.WEAPON_ANIMATION_TIMER.get(entity);
@@ -80,8 +78,8 @@ public class ActivationPreCharged extends ActivationSlowed {
                Vars.WEAPON_ANIMATION_TIMER.set(entity, f);
             }
          }
-      } else if (stack.getTag() != null && stack.getTag().getBoolean("Charged")) {
-         stack.getTag().putBoolean("Charged", false);
+      } else if (charged(stack)) {
+         setCharged(stack, false);
       }
    }
 
@@ -93,6 +91,17 @@ public class ActivationPreCharged extends ActivationSlowed {
    @Override
    public boolean hasAnimation() {
       return true;
+   }
+
+   // fiel: NBT "Charged" original — 1.21.1 via CUSTOM_DATA (molde BlockDisplayStand)
+   private static boolean charged(ItemStack stack) {
+      return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean("Charged");
+   }
+
+   private static void setCharged(ItemStack stack, boolean value) {
+      CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+      tag.putBoolean("Charged", value);
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
    }
 
    @Override

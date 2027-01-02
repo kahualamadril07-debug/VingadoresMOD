@@ -57,8 +57,7 @@ public enum ScoreTeam {
    public void create(Level world) {
       if (this.get(world) == null) {
          Scoreboard board = world.getScoreboard();
-         PlayerTeam team = new PlayerTeam(board, this.key);
-         board.addPlayerTeam(team);
+         PlayerTeam team = board.addPlayerTeam(this.key);
          team.setDisplayName(Component.literal(this.name().toLowerCase(Locale.ROOT)));
          team.setAllowFriendlyFire(false);
          team.setPlayerPrefix(Component.literal(this.formatting.toString()));

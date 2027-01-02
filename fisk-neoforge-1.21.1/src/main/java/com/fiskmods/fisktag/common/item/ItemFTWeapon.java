@@ -16,7 +16,9 @@ import com.fiskmods.heroes.common.shield.ShieldInfo;
 import com.fiskmods.heroes.common.shield.ShieldInfoProvider;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -78,7 +80,8 @@ public class ItemFTWeapon
 
    @Override
    public Component getName(ItemStack stack) {
-      return FiskTagWeapon.get(stack).map(t -> Component.translatable(t.getUnlocalizedName())).orElseGet(() -> super.getName(stack));
+      java.util.Optional<FiskTagWeapon> weapon = FiskTagWeapon.get(stack);
+      return weapon.isPresent() ? Component.translatable(weapon.get().getUnlocalizedName()) : super.getName(stack);
    }
 
    @Override
@@ -224,18 +227,16 @@ public class ItemFTWeapon
          .build();
    }
 
+   // fiel: NBT "WeaponType" original — 1.21.1 via CUSTOM_DATA (molde BlockDisplayStand)
    public static FiskTagWeapon get(ItemStack stack) {
-      return stack.getTag() != null && stack.getTag().contains("WeaponType", 8)
-         ? FiskTagWeaponRegistry.get(stack.getTag().getString("WeaponType"))
-         : null;
+      CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+      return tag.contains("WeaponType", 8) ? FiskTagWeaponRegistry.get(tag.getString("WeaponType")) : null;
    }
 
    public static ItemStack set(ItemStack stack, FiskTagWeapon weapon) {
-      if (stack.getTag() == null) {
-         stack.setTag(new CompoundTag());
-      }
-
-      stack.getTag().putString("WeaponType", weapon.getName());
+      CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+      tag.putString("WeaponType", weapon.getName());
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
       return stack;
    }
 }
