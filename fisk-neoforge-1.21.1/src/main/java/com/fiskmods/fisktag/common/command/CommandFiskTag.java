@@ -19,6 +19,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandExceptionType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -46,6 +47,8 @@ import net.minecraft.world.level.Level;
  * mínimos do parse de tempo (1s / 1min em `func_110664_a`) viram erro de uso.
  */
 public class CommandFiskTag extends CommandSH {
+   private static final CommandExceptionType ERROR_TYPE = new CommandExceptionType() {
+   };
    public CommandFiskTag() {
       super("fisktag", 3);
    }
@@ -208,19 +211,19 @@ public class CommandFiskTag extends CommandSH {
 
    private static void checkDimension(Level world) throws CommandSyntaxException {
       if (world.dimension() != Level.OVERWORLD) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.wrongDimension", 0));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.failure.wrongDimension", 0));
       }
    }
 
    private static void requireEnabled(Level world) throws CommandSyntaxException {
       if (!FTMapData.get(world).isEnabled()) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.setup.status.usage"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.setup.status.usage"));
       }
    }
 
    private static void checkNotMidGame(Level world) throws CommandSyntaxException {
       if (FTHelper.isGameInProgress(world) || FTHelper.isTournamentInProgress(world)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.midGame"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.failure.midGame"));
       }
    }
 
@@ -256,7 +259,7 @@ public class CommandFiskTag extends CommandSH {
       if (coords == null) {
          ServerPlayer player = sender.getPlayer();
          if (player == null) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.setup.location.usage"));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.setup.location.usage"));
          }
 
          coords = player.blockPosition();
@@ -275,7 +278,7 @@ public class CommandFiskTag extends CommandSH {
       checkNotMidGame(world);
       FiskTagConfig config = FiskTagConfigRegistry.get(key);
       if (config == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.unknownConfig"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.failure.unknownConfig"));
       }
 
       feedback(sender, "commands.fisktag.setup.configuration.start", config.getName());
@@ -304,27 +307,27 @@ public class CommandFiskTag extends CommandSH {
       requireEnabled(world);
       FTMapData data = FTMapData.get(world);
       if (FTHelper.isTournamentInProgress(world)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.alreadyStarted.tournament"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.alreadyStarted.tournament"));
       }
 
       if (FTHelper.isGameInProgress(world)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.alreadyStarted"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.alreadyStarted"));
       }
 
       String configKey = StringArgumentType.getString(ctx, "configuration");
       String mapKey = StringArgumentType.getString(ctx, "map");
       FiskTagConfig config = FiskTagConfigRegistry.get(configKey);
       if (config == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownConfig", configKey));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.unknownConfig", configKey));
       }
 
       if (!config.isImported(data)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notImported", configKey));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.notImported", configKey));
       }
 
       FTMap map = data.getMap(config, mapKey);
       if (map == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownMap", mapKey, configKey));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.unknownMap", mapKey, configKey));
       }
 
       Gamemode gamemode = Gamemode.DEATHMATCH;
@@ -343,13 +346,13 @@ public class CommandFiskTag extends CommandSH {
             }
          }
       } catch (NumberFormatException e) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.usage"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.usage"));
       }
 
       try {
          String gamemodeArg = StringArgumentType.getString(ctx, "gamemode");
          if ((gamemode = Gamemode.REGISTRY.get(gamemodeArg)) == null) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownGameType", gamemodeArg));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.unknownGameType", gamemodeArg));
          }
       } catch (IllegalArgumentException e) {
          // nó "gamemode" ausente (execução sem o argumento opcional) — deathmatch fiel
@@ -359,20 +362,20 @@ public class CommandFiskTag extends CommandSH {
       if (gamemode.isTeamBased()) {
          for (ScoreTeam team : ScoreTeam.values()) {
             if (dedicated && team.isEmpty(world)) {
-               throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
+               throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
             }
 
             if (map.getSpawns(team).isEmpty()) {
-               throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
+               throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
             }
          }
       } else {
          if (dedicated && world.players().size() < 2) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
          }
 
          if (map.getSpawns(SpawnTeam.NEUTRAL).isEmpty()) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
          }
       }
 
@@ -390,7 +393,7 @@ public class CommandFiskTag extends CommandSH {
          return 1;
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.stop.failure"));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.stop.failure"));
    }
 
    private static int tournamentStart(CommandContext<CommandSourceStack> ctx, String roundsArg) throws CommandSyntaxException {
@@ -400,23 +403,23 @@ public class CommandFiskTag extends CommandSH {
       requireEnabled(world);
       FTMapData data = FTMapData.get(world);
       if (FTHelper.isTournamentInProgress(world)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.alreadyStarted"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.failure.alreadyStarted"));
       }
 
       String configKey = StringArgumentType.getString(ctx, "configuration");
       FiskTagConfig config = FiskTagConfigRegistry.get(configKey);
       if (config == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.unknownConfig", configKey));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.failure.unknownConfig", configKey));
       }
 
       if (!config.isImported(data)) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notImported", configKey));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.failure.notImported", configKey));
       }
 
       for (FTMap map : config.getMaps(data)) {
          for (ScoreTeam team : ScoreTeam.values()) {
             if (map.getSpawns(team).isEmpty()) {
-               throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notEnoughSpawns", map.identifier));
+               throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.failure.notEnoughSpawns", map.identifier));
             }
          }
       }
@@ -429,7 +432,7 @@ public class CommandFiskTag extends CommandSH {
       }
 
       if (sender.getServer().isDedicatedServer() && world.players().size() < 2) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notEnoughPlayers"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.failure.notEnoughPlayers"));
       }
 
       int rounds;
@@ -439,7 +442,7 @@ public class CommandFiskTag extends CommandSH {
             throw new NumberFormatException();
          }
       } catch (NumberFormatException e) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.usage"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.start.usage"));
       }
 
       data.setConfig(config);
@@ -457,7 +460,7 @@ public class CommandFiskTag extends CommandSH {
          return 1;
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.stop.failure"));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.tournament.stop.failure"));
    }
 
    private static int join(CommandContext<CommandSourceStack> ctx, ServerPlayer playerArg, String teamArg) throws CommandSyntaxException {
@@ -467,17 +470,17 @@ public class CommandFiskTag extends CommandSH {
       requireEnabled(world);
       FiskTagSession session = FTMapData.get(world).getActiveSession();
       if (session == null || session.getMatch() == null) {
-         throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure"));
+         throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.join.failure"));
       }
 
       ServerPlayer player = playerArg != null ? playerArg : sender.getPlayerOrException();
       if (teamArg != null) {
          if (!session.getMatch().getGamemode().isTeamBased()) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure.noTeams"));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.join.failure.noTeams"));
          }
 
          if (!teamArg.equals("red") && !teamArg.equals("blue")) {
-            throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure.unknownTeam", teamArg));
+            throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.join.failure.unknownTeam", teamArg));
          }
 
          (teamArg.equals("red") ? ScoreTeam.RED : ScoreTeam.BLUE).join(player);
@@ -507,7 +510,7 @@ public class CommandFiskTag extends CommandSH {
          return 1;
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.import.failure", path));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.maps.import.failure", path));
    }
 
    private static int mapsRemove(CommandContext<CommandSourceStack> ctx, String name) throws CommandSyntaxException {
@@ -520,7 +523,7 @@ public class CommandFiskTag extends CommandSH {
          return 1;
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.unknownMap", name));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.maps.unknownMap", name));
    }
 
    private static int mapsPreview(CommandContext<CommandSourceStack> ctx, String name) throws CommandSyntaxException {
@@ -534,7 +537,7 @@ public class CommandFiskTag extends CommandSH {
          return 1;
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.unknownMap", name));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.maps.unknownMap", name));
    }
 
    private static int mapsList(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -556,6 +559,6 @@ public class CommandFiskTag extends CommandSH {
          }
       }
 
-      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.list.empty"));
+      throw new CommandSyntaxException(ERROR_TYPE, Component.translatable("commands.fisktag.maps.list.empty"));
    }
 }
