@@ -45,7 +45,7 @@ public enum FTScoreObjective {
    public void create(Level world) {
       Scoreboard scoreboard = world.getScoreboard();
       if (this.get(world) == null) {
-         scoreboard.addObjective(this.key, this.criteria, Component.literal(this.displayName), ObjectiveCriteria.RenderType.INTEGER);
+         scoreboard.addObjective(this.key, this.criteria, Component.literal(this.displayName), ObjectiveCriteria.RenderType.INTEGER, true, null);
       }
    }
 
