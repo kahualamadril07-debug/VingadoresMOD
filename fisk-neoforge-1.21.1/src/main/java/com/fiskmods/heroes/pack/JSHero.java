@@ -171,7 +171,7 @@ public class JSHero {
 
    public void addPrimaryEquipment(String key, boolean included, Function<JSItem, Boolean> pred) {
       this.addEquipment(key);
-      this.primaryEquipment.add(new WeaponList.Candidate(FiskServerUtils.getStackFrom(key), included, t -> pred.apply(JSItem.wrap(t, null))));
+      this.primaryEquipment.add(new WeaponList.Candidate(FiskServerUtils.getStackFrom(key), included, t -> pred.apply(JSItem.wrap(t))));
    }
 
    public void addPrimaryEquipment(String key, boolean included) {

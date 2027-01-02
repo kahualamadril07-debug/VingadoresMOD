@@ -41,3 +41,8 @@ neoForge {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+dependencies {
+    // Nashorn standalone (saiu do JDK no Java 21) — engine JS dos heropacks (JSExecutor)
+    implementation 'org.openjdk.nashorn:nashorn-core:15.4'
+}

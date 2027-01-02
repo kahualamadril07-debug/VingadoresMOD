@@ -19,7 +19,7 @@ public class ExternalFile {
       }
 
       JSScript script = JSScript.compile(this.raw).requireBindings();
-      script.bind("PackLoader", com.fiskmods.heroes.pack.accessor.JSPackLoader.INSTANCE);
+      script.bind("PackLoader", com.fiskmods.heroes.pack.accessor.PackLoader.INSTANCE);
       script.eval();
       return this.bindings = script.bindings;
    }

@@ -72,7 +72,7 @@ public class HeroPackHeroLoader implements IHeroPackObjectLoader {
       AtomicBoolean hasEval = new AtomicBoolean();
       if (script != null) {
          script.requireBindings();
-         script.bind("PackLoader", com.fiskmods.heroes.pack.accessor.JSPackLoader.INSTANCE);
+         script.bind("PackLoader", com.fiskmods.heroes.pack.accessor.PackLoader.INSTANCE);
          script.bind("implement", (Function<String, Bindings>)s -> this.implement(s, reload, hasEval));
          script.eval();
          hasEval.set(true);

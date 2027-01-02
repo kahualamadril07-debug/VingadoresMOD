@@ -15,7 +15,7 @@ public interface DisplayEntity {
       return entity instanceof DisplayEntity;
    }
 
-   static boolean isStatic(Entity entity) {
+   public static boolean isStatic(Entity entity) {
       return get(entity).map(DisplayEntity.Type::isStatic).orElse(false);
    }
 
