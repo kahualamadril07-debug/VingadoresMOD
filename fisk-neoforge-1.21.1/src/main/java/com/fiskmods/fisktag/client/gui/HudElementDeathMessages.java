@@ -20,8 +20,8 @@ import net.minecraft.world.phys.AABB;
 
 /**
  * Port fiel de HudElementDeathMessages (fisktag 1.7.10): feed de mortes da partida.
- * NOTA (1.21.1): a silhueta da arma usa o renderSilhouette do port (stub — shader de
- * silhueta ainda não portado, ver WeaponRenderer); o ícone de tipo de dano usa blits
+ * NOTA (1.21.1): a silhueta da arma usa o renderSilhouette do port (SilhouetteShader via
+ * RegisterShadersEvent, lote F9k) recebendo a pose da GUI; o ícone de tipo de dano usa blits
  * do GuiGraphics com tint via shader color (no 1.7 eram quads com outline).
  */
 public class HudElementDeathMessages extends HudElement {
@@ -163,7 +163,7 @@ public class HudElementDeathMessages extends HudElement {
                HudElementDeathMessages.this.graphics.pose().translate(x1, y1, 0.0F);
                HudElementDeathMessages.this.graphics.pose().scale(scale, scale, scale);
                HudElementDeathMessages.this.graphics.pose().mulPose(new org.joml.Quaternionf().setAngleAxis((float)(-Math.PI / 2.0), 0.0F, 1.0F, 0.0F));
-               renderer.renderSilhouette(HudElementDeathMessages.this.mc.player, this.weapon.create(), 10066329, f);
+               renderer.renderSilhouette(HudElementDeathMessages.this.mc.player, this.weapon.create(), 10066329, f, HudElementDeathMessages.this.graphics.pose());
                HudElementDeathMessages.this.graphics.pose().popPose();
             } else {
                iconGap = gap;

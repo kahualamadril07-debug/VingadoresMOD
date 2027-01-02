@@ -8,6 +8,8 @@ import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.fisktag.common.hero.modifier.FTModifiers;
 import com.fiskmods.fisktag.common.interaction.InteractionPlaceShield;
+import com.fiskmods.fisktag.client.render.shader.ShieldShader;
+import com.fiskmods.heroes.client.SHResourceHandler;
 import com.fiskmods.heroes.common.hero.Hero;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
@@ -43,8 +45,9 @@ import org.joml.Matrix4f;
  *
  * <p>NOTA (1.21.1): RenderWorldLastEvent vira RenderLevelStageEvent (AFTER_ENTITIES); o translate
  * (-view) do GL imediato vira translate(pos-view) na PoseStack. O ShieldShader (ShaderProgram)
- * ainda não foi portado — o caminho sem shader é o fiel quando getShieldShader() devolvia null
- * (setAR/setSize omitidos). Os quads viram BufferBuilder com matriz explícita + drawWithShader
+ * portado no lote F9k (ShaderInstance core via RegisterShadersEvent): start/setTime antes do
+ * loop, setAR/setSize em drawShield e stop ao fim, como no original. Os quads viram
+ * BufferBuilder com matriz explícita + drawWithShader
  * (molde CachedImage); RenderHelper/setupRenderLightning e os toggles de cull/depth do GL imediato
  * são omitidos (pipeline). O subHit do MovingObjectPosition do 1.7 não existe no hit moderno.
  * renderHealth: o HealthBarRenderer do port desenha sem matriz de pose — billboard/escala via
@@ -76,16 +79,24 @@ public enum FTShieldRenderer {
       if (match != null) {
          LivingEntity player = this.mc.player;
          if (!match.shields.isEmpty()) {
-            // NOTA (1.21.1): ShieldShader/ShaderProgram nao portados — desenho sem o shader (ver javadoc)
+            ShieldShader shader = SHResourceHandler.getShieldShader();
+            if (shader != null) {
+               shader.start();
+               shader.setTime(((player != null ? player.tickCount : 0) + partialTicks) / 20.0F);
+            }
             for (ShieldBarrier shield : match.shields) {
                if (frustum.isVisible(shield.getRenderBounds())) {
                   float h = shield.getHeight() / 2.0F;
                   pose.pushPose();
                   pose.translate((float)(shield.pos.x - view.x), (float)(shield.pos.y - view.y) + h, (float)(shield.pos.z - view.z));
                   pose.mulPose(Axis.YP.rotationDegrees(90 * ROT_MATRIX[shield.facing.ordinal()]));
-                  this.drawShield(shield, shield.getColor(world), partialTicks, pose);
+                  this.drawShield(shield, shield.getColor(world), shader, partialTicks, pose);
                   pose.popPose();
                }
+            }
+
+            if (shader != null) {
+               shader.stop();
             }
 
             if (player != null && !this.mc.options.getCameraType().isFirstPerson()) {
@@ -174,7 +185,7 @@ public enum FTShieldRenderer {
       shield.getRenderer().render(0.0F, -h / 2, 0.0F, h, color, opacity);
    }
 
-   private void drawShield(ShieldBarrier shield, int color, float partialTicks, PoseStack pose) {
+   private void drawShield(ShieldBarrier shield, int color, ShieldShader shader, float partialTicks, PoseStack pose) {
       float w = shield.getWidth() / 2.0F;
       float h = shield.getHeight() / 2.0F;
       float t = SHRenderHelper.interpolate(shield.timer, shield.prevTimer);
@@ -205,7 +216,10 @@ public enum FTShieldRenderer {
       float uy = ybendLength / totV;
       bx++;
       by++;
-      // NOTA (1.21.1): shader.setAR/setSize omitidos (ShieldShader/ShaderProgram nao portados)
+      if (shader != null) {
+         shader.setAR(w / h * totU / totV);
+         shader.setSize(5.0F * h);
+      }
 
       int a = Math.round(255.0F * opacity);
       int r = (color >> 16) & 255;

@@ -170,6 +170,34 @@ public class FiskHeroes {
       // de teclas acontece via RegisterKeyMappingsEvent (mod bus, somente cliente)
       if (FMLEnvironment.dist == Dist.CLIENT) {
          modEventBus.addListener(com.fiskmods.heroes.client.keybinds.SHKeyBinds::register);
+         // fiel: new SilhouetteShader()/new ShieldShader() no reload do SHResourceHandler original —
+         // no 1.21.1 os shaders core registram via RegisterShadersEvent e a instancia chega no callback (lote F9k)
+         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterShadersEvent e) -> {
+            try {
+               e.registerShader(
+                  new net.minecraft.client.renderer.ShaderInstance(
+                     e.getResourceProvider(),
+                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("fisktag", "core/fm_silhouette"),
+                     com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX_COLOR
+                  ),
+                  shader -> com.fiskmods.heroes.client.SHResourceHandler.INSTANCE.setSilhouetteShader(
+                     new com.fiskmods.fisktag.client.render.shader.SilhouetteShader(shader)
+                  )
+               );
+               e.registerShader(
+                  new net.minecraft.client.renderer.ShaderInstance(
+                     e.getResourceProvider(),
+                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("fisktag", "core/fm_shield"),
+                     com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX_COLOR
+                  ),
+                  shader -> com.fiskmods.heroes.client.SHResourceHandler.INSTANCE.setShieldShader(
+                     new com.fiskmods.fisktag.client.render.shader.ShieldShader(shader)
+                  )
+               );
+            } catch (java.io.IOException ex) {
+               throw new RuntimeException("Error creating fisktag shaders", ex);
+            }
+         });
          // fiel: handlers de cliente registrados no ClientProxy original (fase 4)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientInputHandler.INSTANCE);
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.ClientEventHandler.INSTANCE);

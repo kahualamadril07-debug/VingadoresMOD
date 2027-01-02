@@ -56,6 +56,10 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
    private JsonBeam beamEnergyManip;
    private JsonBeam beamLightning;
    private JsonBeam beamRepulsor;
+   private SilhouetteShader silhouetteShader;
+   private ShieldShader shieldShader;
+   private SilhouetteShader silhouetteShader;
+   private ShieldShader shieldShader;
    public boolean freezeLoading = true;
    public boolean initialized;
    boolean logWarnings;
@@ -138,7 +142,7 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
             this.loadBeam(manager, "lightning_cast", t -> this.beamLightning = t);
             this.loadBeam(manager, "repulsor_blast", t -> this.beamRepulsor = t);
 
-            // NOTA: IconTextureMap/HeroTextureMap reload + ShaderProgram/SilhouetteShader/ShieldShader adiados — lote pack/atlas e fisktag F7
+            // NOTA: IconTextureMap/HeroTextureMap reload adiados — lote pack/atlas; ShaderProgram/SilhouetteShader/ShieldShader registram via RegisterShadersEvent (lote F9k, ver FiskHeroes)
 
             HeroRendererLoader.loadTextures(manager);
             com.fiskmods.fisktag.client.WeaponRendererLoader.loadTextures(manager);
@@ -265,6 +269,24 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
 
    public static TblModelBase getSombreroModel() {
       return INSTANCE.modelSombrero;
+   }
+
+   // fiel: getters estaticos do original (SHResourceHandler.getSilhouetteShader/getShieldShader);
+   // as instancias chegam pelo callback do RegisterShadersEvent (lote F9k, ver FiskHeroes)
+   public static SilhouetteShader getSilhouetteShader() {
+      return INSTANCE.silhouetteShader;
+   }
+
+   public static ShieldShader getShieldShader() {
+      return INSTANCE.shieldShader;
+   }
+
+   public void setSilhouetteShader(SilhouetteShader silhouetteShader) {
+      this.silhouetteShader = silhouetteShader;
+   }
+
+   public void setShieldShader(ShieldShader shieldShader) {
+      this.shieldShader = shieldShader;
    }
 
    public static JsonBeam getHeatVisionBeam() {

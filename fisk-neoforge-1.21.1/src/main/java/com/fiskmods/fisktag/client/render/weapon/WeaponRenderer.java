@@ -16,7 +16,15 @@ import com.fiskmods.heroes.common.PrioritizedExecutor;
 import com.fiskmods.heroes.common.Triple;
 import com.fiskmods.heroes.pack.HeroPackLoader;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntityLiving;
+import com.fiskmods.fisktag.client.render.shader.SilhouetteShader;
+import com.fiskmods.heroes.client.SHResourceHandler;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -43,8 +51,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
  *  Runnable por passe; o passe glint de stack.hasEffect nao tem equivalente no
  *  TexturePair moderno); GLProxy.RENDER_MIRROR_X nao existe no GLProxy do port
  *  (aqui sempre RENDER — espelhamento fica a cargo de HolderAccess no desenho);
- *  renderSilhouette adiado: ShaderProgram/SilhouetteShader ainda nao portados
- *  (SHResourceHandler.getSilhouetteShader inexistente no port). */
+ *  renderSilhouette: SilhouetteShader registrado via RegisterShadersEvent (lote F9k);
+ *  o desenho imediato vira BufferBuilder+drawWithShader sob o shader (ver o metodo). */
 public class WeaponRenderer implements ResourceMap.Provider {
    public static final Map<String, WeaponRenderer> REGISTRY = new HashMap<>();
    protected static final PrioritizedExecutor ANIMATIONS = new PrioritizedExecutor();
@@ -123,9 +131,33 @@ public class WeaponRenderer implements ResourceMap.Provider {
       }
    }
 
-   public void renderSilhouette(LivingEntity entity, ItemStack stack, int outlineColor, float alpha) {
-      // NOTA (1.21.1): SilhouetteShader/ShaderProgram nao portados (infra de shaders pendente);
-      // o original desenhava o outline inflado do modelo com o shader de silhueta.
+   // NOTA (1.21.1): a assinatura ganha o PoseStack (o original desenhava no modelview GL
+   // corrente, montado pelo chamador na HUD); o chamador unico (HudElementDeathMessages)
+   // passa graphics.pose() apos push/translate/scale/rotacao, como no original.
+   public void renderSilhouette(LivingEntity entity, ItemStack stack, int outlineColor, float alpha, PoseStack pose) {
+      SilhouetteShader shader = SHResourceHandler.getSilhouetteShader();
+      TblModelBase model;
+      if (shader != null && this.js.modelHolder != null && (model = HolderAccess.getModel(this.js.modelHolder)) != null) {
+         this.mc.getTextureManager().bindTexture(this.getResource(entity, stack, this.js.modelHolder.texture.get(0)));
+         TblModelBase outline = this.modelOutlines.computeIfAbsent(this.js.modelHolder, k -> HolderAccess.get(this.js.modelHolder).inflated(1.0F).create());
+         // fiel: shader.start() + glDepthMask(false) no passe do outline, cor (outlineColor, alpha^4);
+         // NOTA (1.21.1): outline.render(0.0625F) imediato vira BufferBuilder + drawWithShader
+         // sob o SilhouetteShader, com a textura da arma ligada na unidade 0 (Sampler0 do JSON)
+         shader.start();
+         RenderSystem.depthMask(false);
+         int outlineTint = (Math.round(255.0F * alpha * alpha * alpha * alpha) << 24) | (outlineColor & 0xFFFFFF);
+         BufferBuilder outlineBuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+         outline.render(pose, outlineBuffer, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, outlineTint, 0.0625F);
+         BufferUploader.drawWithShader(outlineBuffer.build());
+         RenderSystem.depthMask(true);
+         // fiel: glColor4f(0,0,0,alpha) + model.resetDefaults() + model.render(0.0625F)
+         model.resetDefaults();
+         int blackTint = Math.round(255.0F * alpha) << 24;
+         BufferBuilder modelBuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+         model.render(pose, modelBuffer, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, blackTint, 0.0625F);
+         BufferUploader.drawWithShader(modelBuffer.build());
+         shader.stop();
+      }
    }
 
    public TblModelBase getModel() {
