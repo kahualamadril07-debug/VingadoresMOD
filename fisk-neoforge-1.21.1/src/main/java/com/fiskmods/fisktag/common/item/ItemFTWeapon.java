@@ -1,7 +1,9 @@
 package com.fiskmods.fisktag.common.item;
 
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
+import com.fiskmods.fisktag.client.render.weapon.WeaponRenderer;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry;
+import com.fiskmods.fisktag.common.weapon.HoldingPose;
 import com.fiskmods.heroes.client.animation.DefaultAnimation;
 import com.fiskmods.heroes.client.model.IAnimatedItem;
 import com.fiskmods.heroes.common.hero.Hero;
@@ -14,6 +16,7 @@ import com.fiskmods.heroes.common.item.weapon.IReloadableWeapon;
 import com.fiskmods.heroes.common.item.weapon.IScopeWeapon;
 import com.fiskmods.heroes.common.shield.ShieldInfo;
 import com.fiskmods.heroes.common.shield.ShieldInfoProvider;
+import com.fiskmods.heroes.util.FiskMath;
 import com.fiskmods.heroes.util.SHHelper;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.component.DataComponents;
@@ -37,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Port fiel de ItemFTWeapon (1.7.10).
  * NOTA (1.21.1): battlegear2 (IOffhandWield/IAllowItem) nao existe — metodos preservados sem
- * interface; applyItemAnimations adiado com o WeaponRenderer (lote de cliente FT);
+ * interface; applyItemAnimations religado ao WeaponRenderer (NOTA inline);
  * getSubItems vira BuildCreativeModeTabContentsEvent em FiskHeroes; onBlockStartBreak sem
  * hook moderno (padrao ItemCompoundBow).
  */
@@ -55,7 +58,10 @@ public class ItemFTWeapon
       return DefaultAnimation.CUSTOM_WEAPON;
    }
 
-   // NOTA (1.21.1): WeaponRenderer.applyAngles adiado com o render de arma FT (lote de cliente)
+   // NOTA (1.21.1): campos do ModelBiped de 1.7 viram ModelPart moderno (rightArm/leftArm,
+   // xRot/yRot/zRot, pivôs x/y/z); isSneak do modelo vira entity.isCrouching(). Este metodo
+   // so eh invocado no cliente pelo infra de render (molde ItemGun) — a referencia a
+   // WeaponRenderer resolve lazily (nunca carregada no servidor).
    @Override
    public void applyItemAnimations(
       HumanoidModel<?> model,
@@ -71,6 +77,48 @@ public class ItemFTWeapon
       float rotationPitch,
       float aiming
    ) {
+      FiskTagWeapon.get(stack).ifPresent(weapon -> {
+         WeaponRenderer renderer = WeaponRenderer.get(weapon);
+         if (renderer != null) {
+            if (weapon.holdingPose == HoldingPose.DOUBLE) {
+               float f = 0.25F;
+               model.rightArm.xRot *= f;
+               model.rightArm.yRot *= f;
+               model.rightArm.zRot *= f;
+               model.leftArm.xRot *= f / 2.0F;
+               model.leftArm.yRot *= f;
+               model.leftArm.zRot *= f;
+               model.rightArm.y -= 0.5F;
+               model.rightArm.x++;
+               model.rightArm.xRot -= 0.8F;
+               model.rightArm.yRot -= 0.7F;
+               model.rightArm.zRot += 0.1F;
+               model.leftArm.xRot = model.leftArm.xRot - (entity.isCrouching() ? 0.9F : 0.7F);
+               model.leftArm.yRot += 0.4F;
+               model.leftArm.zRot -= 0.2F;
+               if (aiming > 0.0F) {
+                  float headX = Math.min(Math.abs(rotationPitch) / (180.0F / (float)Math.PI), 0.6F);
+                  float headY = Math.abs(rotationYaw) / (180.0F / (float)Math.PI);
+                  float deg = Math.abs(headY) / (float)(Math.PI / 2);
+                  aiming = FiskMath.curve(aiming);
+                  model.rightArm.y += aiming * 1.0F;
+                  model.rightArm.xRot += aiming * (0.1F + headX);
+                  model.rightArm.yRot += aiming * (0.4F + headY - headX * 0.25F);
+                  model.rightArm.x = model.rightArm.x
+                     + aiming * (1.5F + Math.min(headY * 4.0F, 0.0F) * (1.0F - deg) - deg * 2.0F);
+                  model.leftArm.y = model.leftArm.y - aiming * (1.5F + Math.max(headY, -0.5F));
+                  model.leftArm.x = model.leftArm.x - aiming * (0.5F + Math.max(headY, -0.5F));
+                  model.leftArm.z = 2.0F + aiming;
+                  model.leftArm.xRot = model.leftArm.xRot - aiming * (0.5F - headX * 1.3F + Math.min(headX + 1.0F, 0.0F));
+                  model.leftArm.yRot = model.leftArm.yRot
+                     + aiming * (0.4F + Math.min(headY, 0.5F) * 1.25F - headX * 0.25F + 0.4F * Math.min(headX, 0.0F));
+                  model.leftArm.zRot = model.leftArm.zRot + aiming * (0.2F + Math.max(headX, 0.0F) + Math.min(headX, 0.0F) * 0.7F);
+               }
+            }
+
+            renderer.applyAngles(entity, motion, look, limbSwing, limbSwingAmount, ticks, renderYawOffset, rotationYaw, rotationPitch);
+         }
+      });
    }
 
    @Override

@@ -129,7 +129,7 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
             this.loadV9Trail(manager);
             this.loadSombreroModel(manager);
             HeroRendererLoader.load(manager);
-            // NOTA: WeaponRendererLoader.load (fisktag client) adiado — pacote fisktag F7
+            com.fiskmods.fisktag.client.WeaponRendererLoader.load(manager);
             this.currentDomain = "fiskheroes";
             this.loadBeam(manager, "heat_vision", t -> this.beamHeatVision = t);
             this.loadBeam(manager, "energy_projection", t -> this.beamEnergyProj = t);
@@ -141,7 +141,7 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
             // NOTA: IconTextureMap/HeroTextureMap reload + ShaderProgram/SilhouetteShader/ShieldShader adiados — lote pack/atlas e fisktag F7
 
             HeroRendererLoader.loadTextures(manager);
-            // NOTA: WeaponRendererLoader.loadTextures (fisktag) adiado
+            com.fiskmods.fisktag.client.WeaponRendererLoader.loadTextures(manager);
 
             this.currentDomain = "fiskheroes";
             this.loadV9Sounds(manager);

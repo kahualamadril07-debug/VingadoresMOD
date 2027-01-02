@@ -64,7 +64,7 @@ public interface TexturePair {
    }
 
    // fiel (Fase 6p): resolucao base+lights via ResourceMap.Provider (HeroRenderer)
-   static TexturePair from(ResourceMap.Provider provider, Entity entity, ItemStack stack, MultiTexture tex) {
+   public static TexturePair from(ResourceMap.Provider provider, Entity entity, ItemStack stack, MultiTexture tex) {
       if (!tex.isModified()) {
          return NULL;
       }
@@ -82,7 +82,7 @@ public interface TexturePair {
       return new TexturePair.Impl(base, provider.getResource(entity, stack, tex.get(1)));
    }
 
-   static TexturePair from(ResourceMap.Provider provider, Entity entity, MultiTexture tex) {
+   public static TexturePair from(ResourceMap.Provider provider, Entity entity, MultiTexture tex) {
       return from(provider, entity, null, tex);
    }
 
