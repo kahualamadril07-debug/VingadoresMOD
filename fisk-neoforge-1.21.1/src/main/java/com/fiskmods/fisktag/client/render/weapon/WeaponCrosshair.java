@@ -10,13 +10,13 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tessellator;
+import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.renderer.BufferUploader;
+import com.mojang.blaze3d.vertex.BufferUploader;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /** Port fiel de WeaponCrosshair (fisktag 1.7.10): mira customizavel do renderer de arma.
@@ -95,7 +95,7 @@ public class WeaponCrosshair extends InitializableResource {
 
    void draw(int x, int y, float zLevel, float offset) {
       if (this.cutouts == null) {
-         BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
          double minX = x - this.width / 2;
          double minY = y - this.height / 2;
          double maxX = minX + this.width;
@@ -164,7 +164,7 @@ public class WeaponCrosshair extends InitializableResource {
 
       public void draw(int x, int y, float zLevel, float u, float v, float offset) {
          if (!(this.size.x <= 0.0F) && !(this.size.y <= 0.0F)) {
-            BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+            BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             double minX = x - WeaponCrosshair.this.width / 2 + this.pos.x + this.axis.x * offset;
             double minY = y - WeaponCrosshair.this.height / 2 + this.pos.y + this.axis.y * offset;
             double maxX = minX + this.size.x;

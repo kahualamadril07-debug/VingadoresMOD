@@ -337,7 +337,7 @@ public class ShieldBarrier implements CollisionObject, FiskTagHealthProvider {
          int i = Mth.clamp(Math.min(this.health, this.maxHealth) - damage, 0, this.maxHealth);
          if (this.health != i) {
             this.health = i;
-            FTNetworkManager.wrapper.sendToDimension(new MessageShieldBarrier.SyncHealth(this.index, this.health), attacker.dimension());
+            FTNetworkManager.wrapper.sendToDimension(new MessageShieldBarrier.SyncHealth(this.index, this.health), attacker.level().dimension());
          }
       }
    }

@@ -90,8 +90,8 @@ public class WeaponRenderer implements ResourceMap.Provider {
          if (this.warnTimer == 20) {
             Component text1 = Component.literal("Exception caught while executing FiskTag Weapon Renderer:").withStyle(ChatFormatting.RED);
             Component text2 = Component.literal(this.caughtException.getLocalizedMessage()).withStyle(ChatFormatting.RED);
-            this.mc.player.sendMessage(text1);
-            this.mc.player.sendMessage(text2);
+            this.mc.player.displayClientMessage(text1, false);
+            this.mc.player.displayClientMessage(text2, false);
             this.caughtException.printStackTrace();
             this.warnTimer = 0;
          }
