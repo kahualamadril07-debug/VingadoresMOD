@@ -59,7 +59,7 @@ public class Book {
 
       try {
          String filePath = String.format("%s:books/%s/%s.json", modid, "%s", name);
-         String lang = Minecraft.getInstance().options.languageCode.get();
+         String lang = Minecraft.getInstance().options.languageCode;
          JsonBook jsonBook = null;
          var manager = Minecraft.getInstance().getResourceManager();
 
