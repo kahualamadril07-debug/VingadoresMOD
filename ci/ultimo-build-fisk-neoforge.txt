@@ -19,176 +19,55 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.43s
-[1m*** Started working on [4mdownloadServer[23;0m[23;0m
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.31s
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.52s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.39s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.82s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.74s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.02s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.93s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.77s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.74s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.17s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.94s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.77s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.77s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.02s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.86s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.52s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.70s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.31s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.76s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.36s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.23s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.66s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.29s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.18s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.72s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 7.20s
-Total runtime: 31.61s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.92s
+Total runtime: 24.42s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/projectile/FTLaserProjectileRenderer.java:33: error: cannot find symbol
-import net.minecraft.core.component.CustomData;
-                                   ^
-  symbol:   class CustomData
-  location: package net.minecraft.core.component
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:81: error: cannot find symbol
-      compensateHalf(pose);
-      ^
-  symbol:   method compensateHalf(PoseStack)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:84: error: cannot find symbol
-         rotateDeg(pose, -10.0F + aiming * (5.0F + scope * 6.0F), 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:85: error: cannot find symbol
-         rotateDeg(pose, 200.0F + aiming * (5.0F - scope * 10.0F), 0.0F, 0.0F, 1.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:86: error: cannot find symbol
-         rotateDeg(pose, 50.0F + aiming * (50.0F - scope * 5.0F), 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:90: error: cannot find symbol
-         rotateDeg(pose, m * 190.0F, 0.0F, 0.0F, 1.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:91: error: cannot find symbol
-         rotateDeg(pose, m * (110.0F - aiming * 15.0F + scope * 0.5F), 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:92: error: cannot find symbol
-         rotateDeg(pose, -10.0F - aiming * 5.0F, 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:94: error: cannot find symbol
-            rotateDeg(pose, m * -scope * 1.5F, 0.0F, 0.0F, 1.0F);
-            ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:106: error: cannot find symbol
-      compensateHalf(pose);
-      ^
-  symbol:   method compensateHalf(PoseStack)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:117: error: cannot find symbol
-         rotateDeg(pose, flag ? 12.0F : 40.0F * (1.0F - aiming), 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:118: error: cannot find symbol
-         rotateDeg(pose, 15.0F, 0.0F, 0.0F, 1.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:119: error: cannot find symbol
-         rotateDeg(pose, flag ? -190.0F : -195.0F - aiming * 15.0F + Math.max(f - 0.4F, 0.0F) * 60.0F, 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:121: error: cannot find symbol
-         rotateDeg(pose, m * 195.0F, 0.0F, 0.0F, 1.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:122: error: cannot find symbol
-         rotateDeg(pose, m * 168.0F, 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:123: error: cannot find symbol
-         rotateDeg(pose, 15.0F - (mirrored ? 10.0F * aiming : 0.0F), 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:134: error: cannot find symbol
-      guiSetup(pose);
-      ^
-  symbol:   method guiSetup(PoseStack)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:138: error: cannot find symbol
-         rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:139: error: cannot find symbol
-         rotateDeg(pose, 90.0F, 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:143: error: cannot find symbol
-         rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:151: error: cannot find symbol
-         rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:160: error: cannot find symbol
-      compensateHalf(pose);
-      ^
-  symbol:   method compensateHalf(PoseStack)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/item/RenderItemFTWeapon.java:163: error: cannot find symbol
-         rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
-         ^
-  symbol:   method rotateDeg(PoseStack,float,float,float,float)
-  location: class RenderItemFTWeapon
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/projectile/FTLaserProjectileRenderer.java:149: error: cannot find symbol
-         boolean left = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(FiskTagWeapon.SIDE_TAG);
-                                                                       ^
-  symbol:   variable CustomData
-  location: class FTLaserProjectileRenderer
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-24 errors
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/projectile/FTLaserProjectileRenderer.java:33: error: ';' expected
+import net.minecraft.world.item.component.CustomData
+                                                    ^
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798915043377.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798915166811.json
 
 FAILURE: Build failed with an exception.
 
@@ -200,5 +79,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 13s
+BUILD FAILED in 52s
 2 actionable tasks: 2 executed
