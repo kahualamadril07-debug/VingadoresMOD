@@ -19,70 +19,278 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.33s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.29s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.36s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.35s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.53s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.66s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.86s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.82s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.61s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.76s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.80s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.13s
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.10s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.79s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.54s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.60s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.67s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.20s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.66s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.07s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.13s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.71s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.31s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.16s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.74s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.52s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.79s
-Total runtime: 23.10s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.91s
+Total runtime: 19.83s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:237: error: cannot find symbol
-      public static List<EliminationTagRenderer.PlayerEntry> list(net.minecraft.client.ClientLevel world, FiskTagMatch match) {
-                                                                                      ^
-  symbol:   class ClientLevel
-  location: package net.minecraft.client
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/gui/GuiSelectWeapon.java:266: error: cannot find symbol
-                  this.renderTooltip(graphics,
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:211: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.wrongDimension", 0));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:217: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.setup.status.usage"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:223: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.midGame"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:259: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.setup.location.usage"));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:278: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.failure.unknownConfig"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:307: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.alreadyStarted.tournament"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:311: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.alreadyStarted"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:318: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownConfig", configKey));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:322: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notImported", configKey));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:327: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownMap", mapKey, configKey));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:346: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.usage"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:352: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.unknownGameType", gamemodeArg));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:362: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+               throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
+                     ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:366: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+               throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
+                     ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:371: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughPlayers"));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:375: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.start.failure.notEnoughSpawns"));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:393: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.stop.failure"));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:403: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.alreadyStarted"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:409: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.unknownConfig", configKey));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:413: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notImported", configKey));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:419: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+               throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notEnoughSpawns", map.identifier));
+                     ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:432: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.failure.notEnoughPlayers"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:442: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.start.usage"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:460: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.tournament.stop.failure"));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:470: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+         throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure"));
+               ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:476: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure.noTeams"));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:480: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+            throw new CommandSyntaxException(Component.translatable("commands.fisktag.join.failure.unknownTeam", teamArg));
+                  ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:510: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.import.failure", path));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:523: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.unknownMap", name));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:537: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.unknownMap", name));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/command/CommandFiskTag.java:559: error: no suitable constructor found for CommandSyntaxException(MutableComponent)
+      throw new CommandSyntaxException(Component.translatable("commands.fisktag.maps.list.empty"));
+            ^
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor CommandSyntaxException.CommandSyntaxException(CommandExceptionType,Message,String,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/common/proxy/CommonProxyFT.java:25: error: cannot find symbol
+      FTNetworkManager.registerPackets();
                       ^
-  symbol: method renderTooltip(GuiGraphics,List<FormattedCharSequence>,int,int)
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/client/render/world/EliminationTagRenderer.java:72: error: cannot find symbol
-            List<EliminationTagRenderer.PlayerEntry> list = EliminationTagRenderer.PlayerEntry.list((net.minecraft.client.ClientLevel)world, match);
-                                                                                                                         ^
-  symbol:   class ClientLevel
-  location: package net.minecraft.client
+  symbol:   method registerPackets()
+  location: class FTNetworkManager
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-3 errors
+32 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798920388777.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798921782208.json
 
 FAILURE: Build failed with an exception.
 
@@ -94,5 +302,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m
+BUILD FAILED in 55s
 2 actionable tasks: 2 executed
