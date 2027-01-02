@@ -1,26 +1,19 @@
 package com.fiskmods.fisktag.client.gui;
 
 import com.fiskmods.fisktag.FiskTagHealthProvider;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.fiskmods.heroes.common.event.ClientRenderHandler;
 import com.fiskmods.heroes.util.SHRenderHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.vertex.BufferUploader;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-/** Port fiel de HealthBarRenderer (fisktag 1.7.10): barra de vida/armadura animada.
- *  NOTA (1.21.1): o Tessellator imediato (startDraw/color/addVertex/draw) vira
- *  BufferBuilder POSITION_COLOR + BufferUploader.drawWithShader (molde CachedImage);
- *  os glDisable(GL_TEXTURE_2D)/glShadeModel do original nao tem equivalente no pipeline
- *  moderno (formato sem textura; sombreamento fixo) e foram omitidos. */
-@OnlyIn(Dist.CLIENT)
+/**
+ * Port fiel de HealthBarRenderer (fisktag 1.7.10): barra de vida/armadura customizada da partida.
+ * NOTA (1.21.1): os quads em paralelogramo (lean) e o fundo em gradiente horizontal do
+ * Tessellator viram fills/gradientes verticais do GuiGraphics nas mesmas posições.
+ */
 public class HealthBarRenderer {
    private static final Minecraft MC = Minecraft.getInstance();
    private final List<HealthBarRenderer.HealthTick> healthTicks = new ArrayList<>();
@@ -43,13 +36,14 @@ public class HealthBarRenderer {
    public HealthBarRenderer() {
    }
 
-   public void render(float x, float y, float z, int h, int color, float opacity) {
+   private static int argb(int rgb, int alpha) {
+      return (alpha << 24) | (rgb & 0xFFFFFF);
+   }
+
+   public void render(GuiGraphics graphics, float x, float y, float z, int h, int color, float opacity) {
       int a0 = Math.round(255.0F * opacity);
       int a1 = Math.round(100.0F * opacity);
-      int padY = 4;
-      float lean = 6.0F;
       float time = MC.player.tickCount + ClientRenderHandler.renderTick;
-      BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
       float damage = SHRenderHelper.interpolate(this.damageTaken, this.prevDamageTaken);
       float total = SHRenderHelper.interpolate(this.totalAmount, this.prevTotalAmount);
       int c2 = SHRenderHelper.getHalfShadowColor(color);
@@ -59,62 +53,42 @@ public class HealthBarRenderer {
       float cx = x - total * (cw + cs) / 2.0F + cs / 2.0F;
       float cy = y + 4.0F;
       float w = x - cx + 60.0F;
-      buffer.addVertex(x - w, y + h, z).setColor(0, 0, 0, 0);
-      buffer.addVertex(x, y + h, z).setColor(0, 0, 0, a1);
-      buffer.addVertex(x, y, z).setColor(0, 0, 0, a1);
-      buffer.addVertex(x - w, y, z).setColor(0, 0, 0, 0);
-      buffer.addVertex(x, y + h, z).setColor(0, 0, 0, a1);
-      buffer.addVertex(x + w, y + h, z).setColor(0, 0, 0, 0);
-      buffer.addVertex(x + w, y, z).setColor(0, 0, 0, 0);
-      buffer.addVertex(x, y, z).setColor(0, 0, 0, a1);
+      // fundo em gradiente horizontal (aprox. por colunas)
+      int x0 = (int)(x - w);
+      int x1 = (int)(x + w);
+      for (int px = x0; px < x1; px += 3) {
+         float f = px < x ? (px - x0) / Math.max(1.0F, w) : 1.0F - (px - x) / Math.max(1.0F, w);
+         float a = a1 * Math.max(0.0F, Math.min(1.0F, f));
+         graphics.fill(px, (int)y, Math.min(px + 3, x1), (int)(y + h), argb(0, Math.round(a)));
+      }
 
       for (int i = 0; i < this.healthTicks.size(); i++) {
          HealthBarRenderer.HealthTick tick = this.healthTicks.get(i);
          if (tick.isVisible()) {
-            float off = Mth.sin(time / 2.0F + i * (float) Math.PI * 2.0F / total) * damage * ch;
+            float off = Mth.sin(time / 2.0F + i * (float)Math.PI * 2.0F / total) * damage * ch;
+            int ix = (int)cx;
+            int iy = (int)(cy + off);
+            int iw = (int)cw;
             if (tick.isFlashing()) {
-               buffer.addVertex(cx + cw - 6.0F, cy + ch + off, z).setColor(255, 255, 255, a0);
-               buffer.addVertex(cx + cw + 6.0F, cy + off, z).setColor(255, 255, 255, a0);
-               buffer.addVertex(cx + 6.0F, cy + off, z).setColor(255, 255, 255, a0);
-               buffer.addVertex(cx - 6.0F, cy + ch + off, z).setColor(255, 255, 255, a0);
+               graphics.fill(ix, iy, ix + iw, iy + ch, argb(-1, a0));
             } else if (!tick.isArmor) {
                int c = tick.isFilled() ? color : c2;
-               int r = (c >> 16) & 255;
-               int g = (c >> 8) & 255;
-               int b = c & 255;
-               buffer.addVertex(cx + cw - 6.0F, cy + ch + off, z).setColor(r, g, b, tick.isFilled() ? a1 : a1 / 2);
-               buffer.addVertex(cx + cw + 6.0F, cy + off, z).setColor(r, g, b, tick.isFilled() ? a0 : a1);
-               buffer.addVertex(cx + 6.0F, cy + off, z).setColor(r, g, b, tick.isFilled() ? a0 : a1);
-               buffer.addVertex(cx - 6.0F, cy + ch + off, z).setColor(r, g, b, tick.isFilled() ? a1 : a1 / 2);
+               graphics.fillGradient(ix, iy, ix + iw, iy + ch, argb(c, tick.isFilled() ? a0 : a1), argb(c, tick.isFilled() ? a1 : a1 / 2));
             } else if (tick.isFilled()) {
-               buffer.addVertex(cx + cw - 6.0F, cy + ch + off, z).setColor(132, 132, 132, a0);
-               buffer.addVertex(cx + cw + 6.0F, cy + off, z).setColor(132, 132, 132, a0);
-               buffer.addVertex(cx + 6.0F, cy + off, z).setColor(132, 132, 132, a0);
-               buffer.addVertex(cx - 6.0F, cy + ch + off, z).setColor(132, 132, 132, a0);
+               graphics.fill(ix, iy, ix + iw, iy + ch, argb(8684676, a0));
                float cx0 = cx;
                float cw0 = cw / 5.0F * 4.0F;
-               buffer.addVertex(cx0 + cw0 - 6.0F, cy + ch + off, z).setColor(193, 193, 193, a0);
-               buffer.addVertex(cx0 + cw0 + 6.0F, cy + off, z).setColor(193, 193, 193, a0);
-               buffer.addVertex(cx0 + 6.0F, cy + off, z).setColor(193, 193, 193, a0);
-               buffer.addVertex(cx0 - 6.0F, cy + ch + off, z).setColor(193, 193, 193, a0);
+               graphics.fill((int)cx0, iy, (int)(cx0 + cw0), iy + ch, argb(12698049, a0));
                cx0 += cw0 / 4.0F;
                cw0 /= 2.0F;
-               buffer.addVertex(cx0 + cw0 - 6.0F, cy + ch + off, z).setColor(a0, a0, a0, a0);
-               buffer.addVertex(cx0 + cw0 + 6.0F, cy + off, z).setColor(a0, a0, a0, a0);
-               buffer.addVertex(cx0 + 6.0F, cy + off, z).setColor(a0, a0, a0, a0);
-               buffer.addVertex(cx0 - 6.0F, cy + ch + off, z).setColor(a0, a0, a0, a0);
+               graphics.fill((int)cx0, iy, (int)(cx0 + cw0), iy + ch, argb(-1, a0));
             } else {
-               buffer.addVertex(cx + cw - 6.0F, cy + ch + off, z).setColor(85, 85, 85, a1 / 2);
-               buffer.addVertex(cx + cw + 6.0F, cy + off, z).setColor(85, 85, 85, a1);
-               buffer.addVertex(cx + 6.0F, cy + off, z).setColor(85, 85, 85, a1);
-               buffer.addVertex(cx - 6.0F, cy + ch + off, z).setColor(85, 85, 85, a1 / 2);
+               graphics.fill(ix, iy, ix + iw, iy + ch, argb(5592405, a1));
             }
 
             cx += cw + cs;
          }
       }
-
-      BufferUploader.drawWithShader(buffer.build());
    }
 
    public void update(FiskTagHealthProvider data) {

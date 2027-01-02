@@ -1,5 +1,6 @@
 package com.fiskmods.fisktag.common.network;
 
+import com.fiskmods.fisktag.client.gui.GuiSelectWeapon;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.util.SaveHelper;
 import io.netty.buffer.ByteBuf;
@@ -33,6 +34,7 @@ public class MessageLoadoutOverride extends AbstractMessage<MessageLoadoutOverri
 
    @Override
    public void receive() {
-      // NOTA (1.21.1): GuiSelectWeapon.INSTANCE.weaponOverride/classOverride adiado com a GUI fisktag (lote próprio)
+      GuiSelectWeapon.INSTANCE.weaponOverride.set(this.weaponKey);
+      GuiSelectWeapon.INSTANCE.classOverride = this.classIndex;
    }
 }

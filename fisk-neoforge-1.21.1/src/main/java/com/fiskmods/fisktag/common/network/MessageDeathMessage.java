@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.client.gui.HudElementDeathMessages;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry;
 import com.fiskmods.heroes.common.network.AbstractMessage;
@@ -50,7 +51,7 @@ public class MessageDeathMessage extends AbstractMessage<MessageDeathMessage> {
       LivingEntity attacker = this.getEntity(LivingEntity.class, this.attackerId);
       LivingEntity target = this.getEntity(LivingEntity.class, this.targetId);
       if (attacker != null && target != null) {
-         // NOTA (1.21.1): HudElementDeathMessages.addMessage adiado com o HUD fisktag (lote próprio)
+         HudElementDeathMessages.addMessage(attacker, target, this.damageType, this.weapon);
       }
    }
 }

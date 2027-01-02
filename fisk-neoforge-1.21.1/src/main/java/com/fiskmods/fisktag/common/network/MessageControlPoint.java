@@ -1,5 +1,6 @@
 package com.fiskmods.fisktag.common.network;
 
+import com.fiskmods.fisktag.client.gui.HudElementAlerts;
 import com.fiskmods.fisktag.common.configuration.FTTeam;
 import com.fiskmods.fisktag.common.game.CaptureState;
 import com.fiskmods.fisktag.common.game.ControlPoint;
@@ -68,9 +69,7 @@ public abstract class MessageControlPoint<T extends MessageControlPoint<T>> exte
          ScoreTeam prev = point.getState().getCaptureTeam();
          point.getState().capture(world, this.team);
          int color = (prev == null ? this.team : prev.swap()).getTeam(world).map(FTTeam::getUIColor).orElse(-1);
-         // NOTA (1.21.1): HudElementAlerts.addAlert(color, point.getLocalizedName(),
-         // Component.translatable("gui.ingame.controlPoint." + (prev == null ? "captured" : "contested")).getString())
-         // adiado com o HUD do fisktag
+         HudElementAlerts.addAlert(color, point.getLocalizedName(), Component.translatable("gui.ingame.controlPoint." + (prev == null ? "captured" : "contested")).getString());
       }
    }
 

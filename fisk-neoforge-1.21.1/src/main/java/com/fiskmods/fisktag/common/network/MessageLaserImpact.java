@@ -1,5 +1,6 @@
 package com.fiskmods.fisktag.common.network;
 
+import com.fiskmods.fisktag.client.render.world.LaserImpactRenderer;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -60,7 +61,11 @@ public class MessageLaserImpact extends AbstractMessage<MessageLaserImpact> {
    public void receive() {
       Entity entity = this.getEntity(Entity.class, this.id);
       if (entity != null) {
-         // NOTA (1.21.1): LaserImpactRenderer.addImpact adiado com o render fisktag (lote próprio)
+         if (this.dir == null) {
+            LaserImpactRenderer.addImpact(this.pos, this.side, this.size, entity);
+         } else {
+            LaserImpactRenderer.addImpact(this.pos, this.dir, this.size, entity);
+         }
       }
    }
 }

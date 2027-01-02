@@ -1,5 +1,6 @@
 package com.fiskmods.fisktag.common.network;
 
+import com.fiskmods.fisktag.common.proxy.ClientProxyFT;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.util.SaveHelper;
 import io.netty.buffer.ByteBuf;
@@ -46,6 +47,6 @@ public class MessageOverlayMessage extends AbstractMessage<MessageOverlayMessage
 
    @OnlyIn(Dist.CLIENT)
    public void addMessage() {
-      // NOTA (1.21.1): ClientProxyFT.GUI_OVERLAY.addMessage adiado com o HUD do fisktag
+      ClientProxyFT.GUI_OVERLAY.addMessage(this.slot, this.message.getString(), this.ticks);
    }
 }

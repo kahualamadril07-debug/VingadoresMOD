@@ -4,6 +4,7 @@ import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
 import com.fiskmods.fisktag.common.game.FTMap;
 import com.fiskmods.fisktag.common.game.mode.Gamemode;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
+import com.fiskmods.fisktag.client.gui.HudElementRoundAnnouncement;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.util.SaveHelper;
 import io.netty.buffer.ByteBuf;
@@ -41,7 +42,7 @@ public class MessageRoundStart extends AbstractMessage<MessageRoundStart> {
 
    @Override
    public void receive() {
-      // NOTA (1.21.1): HudElementRoundAnnouncement.startAnnouncement adiado com o HUD do fisktag
+      HudElementRoundAnnouncement.startAnnouncement(this.mapName, this.authorName, this.gamemode);
       FiskTagConfig.dispatchSound(this.getPlayer(), SoundTrigger.MATCH_START);
    }
 }

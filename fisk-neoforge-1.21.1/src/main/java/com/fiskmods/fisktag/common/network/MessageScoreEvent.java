@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.common.game.setup.ScoreEvent;
+import com.fiskmods.fisktag.client.gui.HudElementScoreEvent;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 
@@ -29,6 +30,6 @@ public class MessageScoreEvent extends AbstractMessage<MessageScoreEvent> {
 
    @Override
    public void receive() {
-      // NOTA (1.21.1): HudElementScoreEvent.addAlert adiado com o HUD do fisktag
+      HudElementScoreEvent.addAlert(this.scoreEvent);
    }
 }

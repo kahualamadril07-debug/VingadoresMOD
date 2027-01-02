@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.client.SpectatorHandler;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import com.fiskmods.heroes.util.FiskServerUtils;
 import io.netty.buffer.ByteBuf;
@@ -35,7 +36,9 @@ public class MessageSyncPlayerState extends AbstractMessage<MessageSyncPlayerSta
       Player player = this.getSender(this.id);
       if (player != null) {
          FTPlayerData.getData(player).setState(this.state);
-         // NOTA (1.21.1): SpectatorHandler.reset() adiado com o espectador (lote próprio)
+         if (player == net.minecraft.client.Minecraft.getInstance().player) {
+            SpectatorHandler.reset();
+         }
       }
    }
 }

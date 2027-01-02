@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.world;
 
 import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.FiskTagSounds;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.damage.DamageProfile;
@@ -31,8 +32,7 @@ import net.neoforged.api.distmarker.OnlyIn;
  *  F9h: execute() (servidor) religado fiel (amostragem de visibilidade, dano FT/perfil,
  *  empurrão e SFX FISKTAG_EXPLODE). NOTA (1.21.1): a densidade de explosão (func_72842_a) e a
  *  redução de blast protection (EnchantmentProtection) do 1.7 nao tem equivalente direto — usa-se
- *  a razao da amostragem e o impulso sem redução; o som FiskTagSounds.EXPLODE ainda nao existe no
- *  port (lote de sons fisktag) e usa GENERIC_EXPLODE. Lado cliente do SFX fiel (movimento do jogador
+ *  a razao da amostragem e o impulso sem redução; o som e o FiskTagSounds.EXPLODE do port (lote F9i). Lado cliente do SFX fiel (movimento do jogador
  *  local; partícula "largeexplode" vira EXPLOSION_EMITTER moderno e a onda do FTExplosionRenderer
  *  foi restaurada no lote F9f). */
 public class FiskTagExplosion {
@@ -116,7 +116,7 @@ public class FiskTagExplosion {
       }
 
       world.playSound(
-         null, x, y, z, SoundEvents.GENERIC_EXPLODE, SoundSource.MASTER, 4.0F,
+         null, x, y, z, FiskTagSounds.EXPLODE.getEvent(), SoundSource.MASTER, 4.0F,
          (1.0F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.2F) * 0.7F
       );
       float range = 256.0F;

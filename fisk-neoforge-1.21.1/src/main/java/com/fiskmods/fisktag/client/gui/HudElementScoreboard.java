@@ -1,0 +1,245 @@
+package com.fiskmods.fisktag.client.gui;
+
+import com.fiskmods.fisktag.FTMapData;
+import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.common.configuration.FTTeam;
+import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
+import com.fiskmods.fisktag.common.game.FTScoreboard;
+import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
+import com.fiskmods.fisktag.common.proxy.ClientProxyFT;
+import com.fiskmods.heroes.client.hud.HudElement;
+import com.fiskmods.heroes.util.SHRenderHelper;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+
+/**
+ * Port fiel de HudElementScoreboard (fisktag 1.7.10): placar completo (Tab) da partida.
+ * NOTA (1.21.1): o postRender CHAT do 1.7 vira ALL; o cancelamento da player list vanilla
+ * (preRender PLAYER_LIST) mora no GuiOverlayFT; os GL translates viram pose do GuiGraphics.
+ */
+public class HudElementScoreboard extends HudElement {
+   private static final int ROW_SPACING = 3;
+   private static final int COL_SPACING = 1;
+   private static final int ROW_H = 13;
+   private static final int HEADER_COLOR = -2136956768;
+   private static final String[] METRICS = new String[]{"num", "player", "score", "kills", "deaths"};
+   private static final int[] METRIC_W = new int[]{16, 110, 36, 22, 22};
+   private static final int METRIC_BORDER = 3;
+   private FTScoreboard scoreboard = new FTScoreboard();
+   private float open;
+   private float prevOpen;
+
+   public HudElementScoreboard(Minecraft mc) {
+      super(mc);
+   }
+
+   @Override
+   public void postRender(ElementType type, int width, int height, int mouseX, int mouseY, float partialTicks) {
+      if (type == ElementType.ALL && this.scoreboard != null && FTMapData.get(this.mc.level).getActiveSession() != null) {
+         float f = this.getOpenTimer();
+         if (!(f <= 0.0F)) {
+            float offset = height * (1.0F - f);
+            int border = 6;
+            int headerW = -1;
+            int maxRows = Math.max(height / 2 / 16, 6);
+
+            for (int w : METRIC_W) {
+               headerW += w + 1;
+            }
+
+            this.setupAlpha();
+            this.graphics.fillGradient(0, 0, width, height, (int)(32.0F * f) << 24, (int)(190.0F * f) << 24);
+            this.graphics.pose().pushPose();
+            if (this.scoreboard.getGamemode().isTeamBased()) {
+               Optional<FiskTagConfig> opt = FTMapData.get(this.mc.level).config();
+               List<FTScoreboard.Entry>[] teamEntries = new List[]{new ArrayList(), new ArrayList()};
+
+               for (int teamIndex = 0; teamIndex < teamEntries.length; teamIndex++) {
+                  ScoreTeam team = ScoreTeam.values()[teamIndex];
+                  teamEntries[teamIndex] = this.scoreboard
+                     .getEntries()
+                     .stream()
+                     .filter(t -> t.getTeam() == team)
+                     .sorted(this.scoreboard.comparator())
+                     .collect(Collectors.toList());
+               }
+
+               String redTeam = opt.map(ScoreTeam.RED::fromConfig).map(FTTeam::getLocalizedName).orElse("Red");
+               String blueTeam = opt.map(ScoreTeam.BLUE::fromConfig).map(FTTeam::getLocalizedName).orElse("Blue");
+               String vs = I18n.get("fisktag.ingame.scoreboard.vs");
+               int headerGap = this.stringWidth(vs) / 2 - 1;
+               int teamSpacing = 10;
+               int minRows = Math.min(4, maxRows);
+               int rows = Math.max(Math.max(teamEntries[0].size(), teamEntries[1].size()), minRows - 1);
+               maxRows = Math.min(maxRows, rows);
+               int sizeX = (headerW + 6) * 2 + 10;
+               int sizeY = 38 + 16 * (maxRows + 1);
+               this.graphics.pose().translate((width - sizeX) / 2, (height - sizeY) / 2.5F + offset, 0.0F);
+               this.graphics.fillGradient(0, 0, sizeX, sizeY, 1342177280, 0);
+               this.graphics.pose().translate(6.0F, 6.0F, 0.0F);
+               this.drawCentered(vs, headerW + 5, (20 - this.fontHeight()) / 2 + 2, -1);
+               float headerBorder = (20.0F - (this.fontHeight() - 1) * 1.5F) / 2.0F;
+               this.graphics.pose().pushPose();
+               this.graphics.pose().translate((headerW - headerGap) / 2.0F, headerBorder, 0.0F);
+               this.graphics.pose().scale(1.5F, 1.5F, 1.0F);
+               this.drawStringShadow(redTeam, -this.stringWidth(redTeam) / 2, 0, -1862270977);
+               this.graphics.pose().popPose();
+               this.graphics.pose().pushPose();
+               this.graphics.pose().translate(sizeX - 12 - (headerW - headerGap) / 2.0F, headerBorder, 0.0F);
+               this.graphics.pose().scale(1.5F, 1.5F, 1.0F);
+               this.drawStringShadow(blueTeam, -this.stringWidth(blueTeam) / 2, 0, -1862270977);
+               this.graphics.pose().popPose();
+               METRIC_W[1] = 100;
+
+               for (int teamIndex = 0; teamIndex < teamEntries.length; teamIndex++) {
+                  ScoreTeam team = ScoreTeam.values()[teamIndex];
+                  int c = opt.map(team::fromConfig).map(FTTeam::getUIColor).orElse(-1);
+                  int i = teamIndex * 2 - 1;
+                  this.graphics.fillGradient(headerGap * Math.max(i, 0), 0, headerW + headerGap * Math.min(i, 0), 20, -2147483648 | c, 268435456 | c);
+                  this.graphics.fillGradient(headerGap * Math.max(i, 0) + 1, 1, headerW + headerGap * Math.min(i, 0) - 1, 19, -939524096 | c, 0);
+                  this.drawScoreboard(teamEntries[teamIndex], rows, minRows, maxRows, 29, partialTicks);
+                  this.graphics.pose().translate(headerW + 10, 0.0F, 0.0F);
+               }
+            } else {
+               List<FTScoreboard.Entry> entries = this.scoreboard.getEntries().stream().sorted(this.scoreboard.comparator()).collect(Collectors.toList());
+               int minRows = Math.min(8, maxRows);
+               int rows = Math.max(entries.size(), minRows - 1);
+               maxRows = Math.min(maxRows, rows);
+               String text = I18n.get("fisktag.ingame.scoreboard");
+               int sizeX = headerW + 12;
+               int sizeY = 32 + 16 * (maxRows + 1);
+               this.graphics.pose().translate((width - sizeX) / 2, (height - sizeY) / 2.5F + offset, 0.0F);
+               this.graphics.fillGradient(0, 0, sizeX, sizeY, 1342177280, 0);
+               this.graphics.pose().translate(6.0F, 6.0F, 0.0F);
+               float headerBorder = (14.0F - (this.fontHeight() - 1) * 1.5F) / 2.0F;
+               this.graphics.pose().pushPose();
+               this.graphics.pose().translate(headerW / 2.0F, headerBorder, 0.0F);
+               this.graphics.pose().scale(1.5F, 1.5F, 1.0F);
+               this.drawStringShadow(text, -this.stringWidth(text) / 2, 0, -1862270977);
+               this.graphics.pose().popPose();
+               METRIC_W[1] = 140;
+               this.drawScoreboard(entries, rows, minRows, maxRows, 23, partialTicks);
+            }
+
+            this.graphics.pose().popPose();
+            this.finishAlpha();
+         }
+      }
+   }
+
+   private void drawScoreboard(List<FTScoreboard.Entry> entries, int rows, int minRows, int maxRows, int top, float partialTicks) {
+      float scale = 0.6F;
+      this.graphics.pose().pushPose();
+      this.graphics.pose().translate(0.0F, top - 1, 0.0F);
+      this.graphics.pose().scale(scale, scale, 1.0F);
+
+      for (int i = 0; i < METRICS.length; i++) {
+         String s = I18n.get("fisktag.ingame.scoreboard." + METRICS[i]);
+         if (i == 1) {
+            this.graphics.pose().translate(3.0F / scale, 0.0F, 0.0F);
+            this.drawStringShadow(s, 0, -this.fontHeight(), HEADER_COLOR);
+            this.graphics.pose().translate((METRIC_W[i] + 1 - 3) / scale, 0.0F, 0.0F);
+         } else {
+            this.graphics.pose().translate(METRIC_W[i] / 2.0F / scale, 0.0F, 0.0F);
+            this.drawStringShadow(s, -this.stringWidth(METRICS[i]) / 2, -this.fontHeight(), HEADER_COLOR);
+            this.graphics.pose().translate((METRIC_W[i] / 2.0F + 1.0F) / scale, 0.0F, 0.0F);
+         }
+      }
+
+      this.graphics.pose().popPose();
+      int min = 0;
+      int max = maxRows;
+      if (rows > maxRows) {
+         int playerRow = -1;
+         boolean focusOnPlayer = true;
+
+         for (int row = 0; row < entries.size(); row++) {
+            if (entries.get(row).name.equals(this.mc.player.getGameProfile().getName())) {
+               focusOnPlayer = !entries.get(row).isEliminated();
+               playerRow = row;
+               break;
+            }
+         }
+
+         if (focusOnPlayer && playerRow >= max) {
+            min = playerRow - max + 1;
+            max = min + maxRows;
+         }
+      }
+
+      for (int row = min; row <= max; row++) {
+         int left = 0;
+         FTScoreboard.Entry e = row < entries.size() && row < max ? entries.get(row) : null;
+         boolean highlight = e != null && e.name.equals(this.mc.player.getGameProfile().getName());
+
+         for (int col = 0; col < METRICS.length; col++) {
+            int w = METRIC_W[col];
+            this.graphics.fillGradient(left, top, left + w, top + 13, 553648127, 150994943);
+            if (highlight) {
+               int hlColor = 16774182;
+               float f1 = 1.0F + 0.25F * (float)Math.sin((this.mc.player.tickCount + partialTicks) / 14.0F * Math.PI);
+               if (e.isEliminated()) {
+                  f1 *= 0.3F;
+               }
+
+               this.graphics.fillGradient(left, top, left + w, top + 13, Math.round(f1 * 128.0F) << 24 | hlColor, Math.round(f1 * 32.0F) << 24 | hlColor);
+            }
+
+            if (e != null || row == max && col == 1 && row < entries.size()) {
+               String s = e != null ? String.valueOf(col == 0 ? row + 1 : e.format(col - 1)) : "...";
+               int color = e != null ? (e.isEliminated() ? -11513776 : (col == 0 ? (highlight ? -13619152 : HEADER_COLOR) : -2039584)) : HEADER_COLOR;
+               int x = left + (col == 1 ? 3 : -(this.stringWidth(s) - w) / 2);
+               int y = top + 3;
+               if (e != null && col == 1) {
+                  this.graphics.pose().pushPose();
+                  this.graphics.pose().translate(x, y + 3.5F, 0.0F);
+                  this.graphics.pose().scale(0.6666667F, 0.6666667F, 1.0F);
+                  ExperienceBarRenderer.drawIcon(this.graphics, 0, -8, e.getLevel(), 1.0F, 1.0F);
+                  this.graphics.pose().popPose();
+                  x += 14;
+               }
+
+               this.drawStringShadow(s, x, y, color);
+            }
+
+            left += w + 1;
+         }
+
+         top += 16;
+      }
+   }
+
+   public float getOpenTimer() {
+      return SHRenderHelper.interpolate(this.open, this.prevOpen);
+   }
+
+   @Override
+   public void updateTick() {
+      if (!this.mc.isPaused()) {
+         if (FTMapData.get(this.mc.level).getActiveSession() == null) {
+            FTPlayerData.getData(this.mc.player).setViewingScoreboard(false);
+         } else {
+            boolean flag = this.mc.options.keyPlayerList.isDown() && !(this.mc.screen instanceof GuiSelectWeapon);
+            this.prevOpen = this.open;
+            this.open = this.open + (flag ? (1.0F - this.open) / 2.0F : -this.open / 3.0F);
+            if (Math.abs(this.open - Math.round(this.open)) < 0.001) {
+               this.open = Math.round(this.open);
+            }
+
+            FTPlayerData.getData(this.mc.player).setViewingScoreboard(flag);
+         }
+      }
+   }
+
+   public void set(FTScoreboard scoreboard) {
+      this.scoreboard = scoreboard;
+   }
+
+   public static void setScoreboard(FTScoreboard scoreboard) {
+      ClientProxyFT.GUI_OVERLAY.hudScoreboard.set(scoreboard);
+   }
+}

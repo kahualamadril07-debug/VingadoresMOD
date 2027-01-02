@@ -2,6 +2,7 @@ package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.fisktag.common.game.FTScoreboard;
+import com.fiskmods.fisktag.client.gui.HudElementScoreboard;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 
@@ -32,7 +33,7 @@ public class MessageFTScoreboard {
 
       @Override
       public void receive() {
-         // NOTA (1.21.1): HudElementScoreboard.setScoreboard adiado com o HUD fisktag (lote próprio)
+         HudElementScoreboard.setScoreboard(this.scoreboard);
       }
    }
 

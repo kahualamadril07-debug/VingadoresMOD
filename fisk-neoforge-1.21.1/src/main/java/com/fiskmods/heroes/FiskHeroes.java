@@ -126,6 +126,8 @@ public class FiskHeroes {
       TABS.register(modEventBus);
       SHPotions.EFFECTS.register(modEventBus);
       SHSounds.SOUND_EVENTS.register(modEventBus);
+      // fiel: registro dos sons do fisktag (FiskTagSounds) — lote F9i, mesmo molde SHSounds
+      com.fiskmods.fisktag.FiskTagSounds.SOUND_EVENTS.register(modEventBus);
       SHEntities.ENTITIES.register(modEventBus);
       // tipos de partícula (providers no cliente abaixo)
       com.fiskmods.heroes.client.particle.SHParticleType.initTypes().register(modEventBus);
@@ -177,6 +179,18 @@ public class FiskHeroes {
          NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.common.event.ClientEventHandlerFT.INSTANCE);
          // fiel: registerEventHandler(FTExplosionRenderer) no ClientProxyFT original (lote F9f)
          NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.FTExplosionRenderer.INSTANCE);
+         // fiel: registerEventHandler(GUI_OVERLAY) no ClientProxyFT original (lote F9i)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.common.proxy.ClientProxyFT.GUI_OVERLAY);
+         // fiel: registerEventHandler(LaserImpactRenderer) no ClientProxyFT original (lote F9i)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.LaserImpactRenderer.INSTANCE);
+         // fiel: registerEventHandler(FTShieldRenderer) no ClientProxyFT original (lote F9i; classe do lote F9g)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.FTShieldRenderer.INSTANCE);
+         // fiel: registerEventHandler(ControlPointRenderer) no ClientProxyFT original (lote F9i)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.ControlPointRenderer.INSTANCE);
+         // fiel: registerEventHandler(EliminationTagRenderer) no ClientProxyFT original (lote F9i)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.EliminationTagRenderer.INSTANCE);
+         // fiel: registerEventHandler(BountyTagRenderer) no ClientProxyFT original (lote F9i)
+         NeoForge.EVENT_BUS.register(com.fiskmods.fisktag.client.render.world.BountyTagRenderer.INSTANCE);
          // fiel: registerEventHandler(ClientSuitHandler) no ClientProxy original (Fase 6z)
          NeoForge.EVENT_BUS.register(com.fiskmods.heroes.common.event.hero.ClientSuitHandler.INSTANCE);
          // fiel: HeroPackEngine.INSTANCE registrado no bus do cliente (original ClientProxy) — lote F6cr
