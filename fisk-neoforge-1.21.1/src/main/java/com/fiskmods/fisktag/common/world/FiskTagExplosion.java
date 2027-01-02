@@ -89,7 +89,7 @@ public class FiskTagExplosion {
                      );
                   }
 
-                  if (world.clip(new ClipContext(src, dst, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS) {
+                  if (world.clip(new ClipContext(src, dst, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, (Entity)null)).getType() == HitResult.Type.MISS) {
                      result++;
                   }
                }

@@ -65,14 +65,15 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onWorldLoad(LevelEvent.Load event) {
-      if (!event.getLevel().isClientSide() && FTHelper.isFiskTagActive(event.getLevel())) {
-         updateScoreboard(event.getLevel());
+      Level world = (Level)event.getLevel();
+      if (!world.isClientSide() && FTHelper.isFiskTagActive(world)) {
+         updateScoreboard(world);
       }
    }
 
    @SubscribeEvent
    public void onWorldUnload(LevelEvent.Unload event) {
-      FTMapData.get(event.getLevel()).onUnload();
+      FTMapData.get((Level)event.getLevel()).onUnload();
    }
 
    @SubscribeEvent
@@ -155,9 +156,9 @@ public enum CommonEventHandlerFT {
                   Vars.AIM_SPRINT_COOLDOWN.set(player, (byte)1);
                   if (!player.isCrouching() && player.level().isClientSide() && FiskHeroes.proxy.isClientPlayer(player)) {
                      // fiel: original disparava o right-click via ForgeEventFactory + playerController
-                     boolean result = !NeoForge.EVENT_BUS
-                        .post(new PlayerInteractEvent.RightClickEmpty(player, net.minecraft.world.InteractionHand.MAIN_HAND))
-                        .isCanceled();
+                     PlayerInteractEvent.RightClickEmpty interactEvent = new PlayerInteractEvent.RightClickEmpty(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                     NeoForge.EVENT_BUS.post(interactEvent);
+                     boolean result = !interactEvent.isCanceled();
                      if (result && net.minecraft.client.Minecraft.getInstance().gameMode != null) {
                         net.minecraft.client.Minecraft.getInstance().gameMode.useItem(player, net.minecraft.world.InteractionHand.MAIN_HAND);
                      }
@@ -234,14 +235,14 @@ public enum CommonEventHandlerFT {
 
    @SubscribeEvent
    public void onBlockBreak(BlockEvent.BreakEvent event) {
-      if (FTHelper.isFiskTagActive(event.getLevel())) {
+      if (FTHelper.isFiskTagActive((Level)event.getLevel())) {
          event.setCanceled(true);
       }
    }
 
    @SubscribeEvent
    public void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
-      if (FTHelper.isFiskTagActive(event.getLevel())) {
+      if (FTHelper.isFiskTagActive((Level)event.getLevel())) {
          event.setCanceled(true);
       }
    }
