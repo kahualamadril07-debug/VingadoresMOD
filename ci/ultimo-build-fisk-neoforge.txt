@@ -19,74 +19,66 @@ Loaded 128 artifacts from /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neo
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.27s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.34s
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
 [1m*** Started working on [4mdownloadClient[23;0m[23;0m
-[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.35s
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.38s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.54s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.60s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.91s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.92s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.72s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.63s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.54s
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.84s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.55s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.09s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.96s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.95s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.38s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.64s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.32s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.62s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
  ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.76s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.22s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.12s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.30s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.47s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.69s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.87s
-Total runtime: 21.10s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 3.52s
+Total runtime: 22.62s
 
 
 > Task :compileJava
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:17: error: package net.minecraft.damagesource does not exist
-import net.minecraft.damagesource.DamageSource;
-                                 ^
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:133: error: cannot find symbol
-   public static <T extends DamageSource & IExtendedDamage<T>> void damageEntity(
-                            ^
-  symbol:   class DamageSource
-  location: class FTHelper
-/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/FTPlayerData.java:282: error: cannot find symbol
-               this.player.hurtTime = this.player.maxHurtTime;
-                                                 ^
-  symbol:   variable maxHurtTime
-  location: variable player of type Player
 /home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:127: error: cannot find symbol
-         if (serverPlayer.getGameMode() != GameType.ADVENTURE) {
-                         ^
+         if (serverPlayer.gameMode.getGameMode() != GameType.ADVENTURE) {
+                                  ^
   symbol:   method getGameMode()
-  location: variable serverPlayer of type ServerPlayer
+  location: variable gameMode of type ServerPlayerGameMode
+/home/runner/work/VingadoresMOD/VingadoresMOD/fisk-neoforge-1.21.1/src/main/java/com/fiskmods/fisktag/util/FTHelper.java:128: error: cannot find symbol
+            serverPlayer.gameMode.setGameMode(GameType.ADVENTURE);
+                                 ^
+  symbol:   method setGameMode(GameType)
+  location: variable gameMode of type ServerPlayerGameMode
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-4 errors
+2 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798884467265.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798885150485.json
 
 FAILURE: Build failed with an exception.
 
@@ -98,5 +90,5 @@ Execution failed for task ':compileJava'.
 > Run with --info option to get more log output.
 > Run with --scan to get full insights.
 
-BUILD FAILED in 52s
+BUILD FAILED in 56s
 2 actionable tasks: 2 executed
