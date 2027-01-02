@@ -37,7 +37,8 @@ public class JSTeam {
 
    @Accessor.Desc("Gets the display name of this team.")
    public String displayName() {
-      return this.team.getFormattedName().getString();
+      // NOTA (1.21.1): getFormattedName(Component) decora o componente com prefixo/sufixo do time
+      return this.team.getFormattedName(Component.literal(this.team.getName())).getString();
    }
 
    @Accessor.Desc("Checks whether entities on this same team can damage each other.")
@@ -53,7 +54,7 @@ public class JSTeam {
    @Accessor.ParamNames("text")
    @Accessor.Desc("Formats the given text with this team's color and formatting, if any.")
    public String formatText(String s) {
-      return PlayerTeam.formatName(this.team.getFormattedName(), Component.literal(s)).getString();
+      return this.team.getFormattedName(Component.literal(s)).getString();
    }
 
    private static class Null extends JSTeam {

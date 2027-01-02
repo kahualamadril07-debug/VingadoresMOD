@@ -117,17 +117,14 @@ public class JSItem {
       // NOTA (1.21.1): id numerico 1.7 resolvido via registro de encantamentos (byId);
       // registro data-driven acessado via BuiltInRegistries.REGISTRY (sem campo ENCHANTMENT);
       // invalido retorna 0
-      var registry = (net.minecraft.core.Registry<net.minecraft.world.item.enchantment.Enchantment>) BuiltInRegistries.REGISTRY
-         .get(Registries.ENCHANTMENT)
-         .orElse(null);
-      if (registry == null) {
+      var registryHolder = BuiltInRegistries.REGISTRY.getHolder(Registries.ENCHANTMENT).orElse(null);
+      if (registryHolder == null) {
          return 0;
       }
 
-      var enchantment = registry.byId(id);
-      return enchantment != null
-         ? registry.getHolder(enchantment).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, this.stack)).orElse(0)
-         : 0;
+      @SuppressWarnings("unchecked")
+      var registry = (net.minecraft.core.Registry<net.minecraft.world.item.enchantment.Enchantment>) registryHolder.value();
+      return registry.getHolder(id).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, this.stack)).orElse(0);
    }
 
    @Accessor.ParamNames("id")

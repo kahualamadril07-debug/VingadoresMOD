@@ -10,6 +10,7 @@ import com.fiskmods.heroes.mapper.Accessor;
 import com.fiskmods.heroes.pack.accessor.entity.JSEntity;
 import java.util.function.Function;
 import net.minecraft.world.entity.LivingEntity;
+import com.fiskmods.heroes.pack.accessor.entity.AccessorType;
 
 @Accessor("JS Renderer Resources")
 public class CapePhysicsHolder extends TickableResource {

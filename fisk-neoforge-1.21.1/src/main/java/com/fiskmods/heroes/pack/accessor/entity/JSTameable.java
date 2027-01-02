@@ -35,7 +35,8 @@ public class JSTameable extends JSOwnable {
    }
 
    public boolean isTamed() {
-      return this.entity.isTamed();
+      // NOTA (1.21.1): metodo moderno isTame() (sem 'd')
+      return this.entity.isTame();
    }
 
    public boolean isSitting() {
