@@ -25,6 +25,7 @@ public abstract class CommonProxy {
       // fiel: ArrowTypeManager.register() — tipos de flecha integrais no lote arrowtype (entidades Entity*Arrow)
       // fiel: ModDimensions.register() — dimensões via datapack na fase 7
       com.fiskmods.heroes.common.hero.modifier.Modifier.register();
+      com.fiskmods.fisktag.common.hero.modifier.FTModifiers.register(); // fiel: FTModifiers.register() do CommonProxyFT original
       com.fiskmods.heroes.common.data.effect.StatEffect.register();
       com.fiskmods.heroes.common.fabricator.FabricatorCriteria.register();
       // fiel: registerEventHandler(CommonEntityHandler)

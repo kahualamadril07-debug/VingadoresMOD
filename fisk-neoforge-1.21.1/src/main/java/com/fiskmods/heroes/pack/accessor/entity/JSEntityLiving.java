@@ -33,7 +33,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLEnvironment;
 
 /** Port fiel de JSEntityLiving (1.7.10): accessor JS de entidade viva.
- *  NOTA (1.21.1): isInvulnerable sem o ramo FTHelper (fisktag nao portado); slots de equipamento
+ *  NOTA (1.21.1): slots de equipamento
  *  0=mao, 1-4=pesco/perna/peito/cabeca (ordem 1.7) mapeados p/ EquipmentSlot. */
 public class JSEntityLiving extends JSEntity {
    protected final LivingEntity entity;
@@ -154,8 +154,9 @@ public class JSEntityLiving extends JSEntity {
 
    @Override
    public boolean isInvulnerable() {
-      // NOTA (1.21.1): ramo FTHelper (fisktag) adiado — so o vanilla, como no original sem fisktag ativo
-      return this.entity.isInvulnerable();
+      return this.entity.isInvulnerable()
+         || com.fiskmods.fisktag.util.FTHelper.isFiskTagActive(this.entity.level())
+            && com.fiskmods.fisktag.util.FTHelper.hasDamageCooldown(this.entity);
    }
 
    @Override

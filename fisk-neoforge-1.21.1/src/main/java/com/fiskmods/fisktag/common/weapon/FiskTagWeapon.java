@@ -33,4 +33,9 @@ public class FiskTagWeapon implements IDispatchTarget<FiskTagWeapon> {
    public boolean usesAmmo() {
       return false;
    }
+
+   // fiel: componente melee da arma (null = sem melee; stub ate o lote do sistema de armas)
+   public Melee getMelee() {
+      return null;
+   }
 }

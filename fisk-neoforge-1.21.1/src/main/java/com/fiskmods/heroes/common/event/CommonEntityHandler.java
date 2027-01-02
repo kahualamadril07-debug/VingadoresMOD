@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.event;
 
+import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.network.MessagePlayerJoin;
 import com.fiskmods.heroes.common.network.SHNetworkManager;
@@ -207,6 +208,7 @@ public enum CommonEntityHandler {
 
       FiskHeroes.proxy.tickSuitEntity(player, iter, Phase.END);
       SHPlayerData.getData(player).onUpdate();
+      FTPlayerData.getData(player).onUpdate(); // fiel: tick fisktag do jogador (timers/vida FT)
       float recoil = Vars.RECOIL.get(player);
       if (recoil > 0.0F) {
          int time = Vars.PREV_WEAPON_COOLDOWN.get(player);

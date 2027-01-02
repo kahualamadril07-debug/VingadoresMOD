@@ -1,8 +1,10 @@
 // Port fiel de EntityGrenade (1.7.10): granada com pavio (fuse) e ricochete amortecido.
-// NOTA (1.21.1): FTHelper/FTPlayerData/FTBlocks (fisktag) nao portados — ramo adiado;
+// NOTA (1.21.1): ramo FTBlocks.barrier (bloco fisktag) adiado com o engine fisktag;
 // spawn data (thrower) via SynchedEntityData.
 package com.fiskmods.heroes.common.entity.projectile;
 
+import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.util.FTHelper;
 import com.fiskmods.heroes.common.damage.DamageProfile;
 import com.fiskmods.heroes.common.damage.DamageProfiles;
 import net.minecraft.nbt.CompoundTag;
@@ -144,7 +146,15 @@ public class EntityGrenade extends ThrowableItemProjectile {
 
    @Override
    protected void onHit(HitResult result) {
-      // NOTA: ramo FTHelper.isFiskTagActive (fisktag nao portado) omitido
+      if (FTHelper.isFiskTagActive(this.level())) {
+         if (result instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof Player hitPlayer
+            && (!FTPlayerData.PlayerState.get(hitPlayer).isPlaying()
+               || this.getOwner() != null && hitPlayer.isAlliedTo(this.getOwner()))) {
+            return;
+         }
+
+         // NOTA (1.21.1): ramo do bloco FTBlocks.barrier adiado com o engine fisktag
+      }
       if (result.getLocation() != null && !(result instanceof EntityHitResult)) {
          this.setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
       }

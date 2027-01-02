@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.network;
 
+import com.fiskmods.fisktag.FTBroadcastData;
 import com.fiskmods.heroes.common.data.SHEntityData;
 import com.fiskmods.heroes.common.data.SHPlayerData;
 import com.fiskmods.heroes.common.data.type.PlayerSize;
@@ -9,10 +10,10 @@ import java.util.Collections;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de MessageBroadcastState (1.7.10): estado completo de outro jogador (servidor -> cliente).
- *  NOTA (1.21.1): FTBroadcastData (fisktag) nao existe no port — bloco omitido nos dois lados
- *  (formato de producao difere do original nesse bloco, como em MessagePlayerJoin). */
+ */
 public class MessageBroadcastState extends MessageSyncBase<MessageBroadcastState> {
    private int id;
+   private FTBroadcastData fisktagData;
 
    public MessageBroadcastState() {
    }
@@ -20,17 +21,20 @@ public class MessageBroadcastState extends MessageSyncBase<MessageBroadcastState
    public MessageBroadcastState(Player player) {
       super(player);
       this.id = player.getId();
+      this.fisktagData = new FTBroadcastData(player);
    }
 
    @Override
    public void fromBytes(ByteBuf buf) {
       this.id = buf.readInt();
+      this.fisktagData = new FTBroadcastData(buf);
       super.fromBytes(buf);
    }
 
    @Override
    public void toBytes(ByteBuf buf) {
       buf.writeInt(this.id);
+      this.fisktagData.toBytes(buf);
       super.toBytes(buf);
    }
 
@@ -50,7 +54,7 @@ public class MessageBroadcastState extends MessageSyncBase<MessageBroadcastState
 
          SHEntityData.getData(player).activeEffects = this.activeEffects;
          TemperatureHelper.setTemperatureWithoutNotify(player, this.temperature);
-         // NOTA: fisktag (FTBroadcastData.accept) adiado — ver javadoc da classe.
+         this.fisktagData.accept(player);
       }
    }
 }

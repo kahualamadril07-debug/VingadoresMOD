@@ -1,22 +1,47 @@
 package com.fiskmods.fisktag.common.world;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
-/**
- * Port fiel de FiskTagExplosion (1.7.10, fisktag): explosão FiskTag — declaração;
- * comportamento completo na fase 5 (engine fisktag).
- */
+/** Port fiel de FiskTagExplosion (fisktag 1.7.10): explosão fisktag (servidor -> cliente via MessageSFX FISKTAG_EXPLODE).
+ *  NOTA (1.21.1): execute() (servidor) adiado com o lote do sistema de armas — seus únicos
+ *  chamadores são os projéteis FT; aqui só o lado cliente do SFX (movimento do jogador local
+ *  fiel; partícula "largeexplode" vira EXPLOSION_EMITTER moderno e o FTExplosionRenderer
+ *  (renderização da onda) fica adiado com o lote de render do fisktag). */
 public class FiskTagExplosion {
    public FiskTagExplosion() {
    }
 
-   public static void execute(Level world, Entity exploder, double x, double y, double z, float size) {
-      // fiel: explosão fisktag — fase 5 (engine)
+   public static void executeClient(Level world, ByteBuf buf) {
+      int id = buf.readInt();
+      float x = buf.readFloat();
+      float y = buf.readFloat();
+      float z = buf.readFloat();
+      float radius = buf.readFloat();
+      world.addParticle(ParticleTypes.EXPLOSION_EMITTER, x, y, z, 0.0, 0.0, 0.0);
+      // NOTA (1.21.1): FTExplosionRenderer.addExplosion(x, y, z, radius, world.getEntity(id)) adiado com o render do fisktag
+      if (buf.isReadable()) {
+         applyClientMotion(buf);
+      }
    }
 
-   public static void executeClient(Level world, ByteBuf buf) {
-      // fiel: partículas do cliente — fase 5/4
+   @OnlyIn(Dist.CLIENT)
+   private static void applyClientMotion(ByteBuf buf) {
+      Player player = Minecraft.getInstance().player;
+      if (player != null) {
+         // fiel: ordem do buffer no servidor = (dx, dz, dy)
+         double dx = buf.readFloat();
+         double dz = buf.readFloat();
+         double dy = buf.readFloat();
+         player.setDeltaMovement(player.getDeltaMovement().add(dx, dy, dz));
+         if (player.getDeltaMovement().y >= -0.5) {
+            player.resetFallDistance();
+         }
+      }
    }
 }

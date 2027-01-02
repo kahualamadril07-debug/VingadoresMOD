@@ -1,5 +1,6 @@
 package com.fiskmods.heroes.common.network;
 
+import com.fiskmods.fisktag.FTJoinData;
 import com.fiskmods.heroes.common.book.BookHandler;
 import com.fiskmods.heroes.common.book.json.BookContainer;
 import com.fiskmods.heroes.common.config.Rule;
@@ -23,13 +24,13 @@ import java.util.Map.Entry;
 import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de MessagePlayerJoin (1.7.10): sincroniza todo o estado do jogador no login (servidor -> cliente).
- *  NOTA (1.21.1): FTJoinData (fisktag) nao existe no port ainda — bloco omitido nos dois lados
- *  (formato de producao difere do original nesse bloco); livros fieis via BookContainer/Gson. */
+ *  NOTA (1.21.1): bloco fisktag (FTJoinData) fiel ao original (lote F8e); livros via BookContainer/Gson. */
 public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
    private final Map<String, BookContainer> books = new HashMap<>();
    private final Map<Rule<?>, Object> rules = new HashMap<>();
    protected Set<String> unlockedSuits;
    private SyncedConfig config;
+   private FTJoinData fisktagData;
    private int serverArrows;
    private float forceSlow;
 
@@ -61,6 +62,7 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       this.books.putAll(BookHandler.INSTANCE.books);
 
       this.forceSlow = TickrateHandler.INSTANCE.forceSlow;
+      this.fisktagData = new FTJoinData(player);
    }
 
    @Override
@@ -91,6 +93,7 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       this.config = new SyncedConfig().fromBytes(buf);
       this.serverArrows = buf.readShort();
       this.forceSlow = buf.readFloat();
+      this.fisktagData = new FTJoinData(buf);
    }
 
    @Override
@@ -117,6 +120,7 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       SHConfig.get().toBytes(buf);
       buf.writeShort(this.serverArrows);
       buf.writeFloat(this.forceSlow);
+      this.fisktagData.toBytes(buf);
    }
 
    @Override
@@ -133,7 +137,6 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       SHEntityData.getData(player).activeEffects = this.activeEffects;
       TemperatureHelper.setTemperatureWithoutNotify(player, this.temperature);
       BookHandler.INSTANCE.books = this.books;
-      // NOTA: fisktag (FTJoinData.accept) adiado — ver javadoc da classe.
 
       for (Entry<Rule<?>, Object> e : this.rules.entrySet()) {
          this.putRule(e);
@@ -144,6 +147,7 @@ public class MessagePlayerJoin extends MessageSyncBase<MessagePlayerJoin> {
       data.wornSuit = this.wornSuit;
       data.fabricator.setUnlocks(this.unlockedSuits);
       TickrateHandler.INSTANCE.forceSlow = this.forceSlow;
+      this.fisktagData.accept(player);
    }
 
    @SuppressWarnings("unchecked")
