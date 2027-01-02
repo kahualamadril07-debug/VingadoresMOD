@@ -48,11 +48,11 @@ public abstract class ShaderProgram {
    // consultado pelo drawWithShader; o anterior e restaurado no stop()
    public void start() {
       this.previousShader = RenderSystem.getShader();
-      RenderSystem.setShader(this.shader);
+      RenderSystem.setShader(() -> this.shader);
    }
 
    public void stop() {
-      RenderSystem.setShader(this.previousShader);
+      RenderSystem.setShader(() -> this.previousShader);
    }
 
    private Uniform getUniform(String name) {

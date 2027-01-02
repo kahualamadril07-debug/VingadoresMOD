@@ -8,6 +8,8 @@ import com.fiskmods.heroes.client.pack.json.hero.JsonHeroRenderer;
 import com.fiskmods.heroes.client.pack.json.hero.ResourceVarTx;
 import com.fiskmods.heroes.client.pack.json.model.JsonModel;
 import com.fiskmods.heroes.client.pack.json.model.TblModelBase;
+import com.fiskmods.fisktag.client.render.shader.ShieldShader;
+import com.fiskmods.fisktag.client.render.shader.SilhouetteShader;
 import com.fiskmods.heroes.client.pack.json.sound.JsonSound;
 import com.fiskmods.heroes.client.pack.json.sound.SoundDispatcher;
 import com.fiskmods.heroes.client.pack.json.sound.SoundTrigger;
@@ -56,8 +58,6 @@ public class SHResourceHandler implements ResourceManagerReloadListener {
    private JsonBeam beamEnergyManip;
    private JsonBeam beamLightning;
    private JsonBeam beamRepulsor;
-   private SilhouetteShader silhouetteShader;
-   private ShieldShader shieldShader;
    private SilhouetteShader silhouetteShader;
    private ShieldShader shieldShader;
    public boolean freezeLoading = true;

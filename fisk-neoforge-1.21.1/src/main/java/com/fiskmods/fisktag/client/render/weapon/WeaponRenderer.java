@@ -138,7 +138,7 @@ public class WeaponRenderer implements ResourceMap.Provider {
       SilhouetteShader shader = SHResourceHandler.getSilhouetteShader();
       TblModelBase model;
       if (shader != null && this.js.modelHolder != null && (model = HolderAccess.getModel(this.js.modelHolder)) != null) {
-         this.mc.getTextureManager().bindTexture(this.getResource(entity, stack, this.js.modelHolder.texture.get(0)));
+         RenderSystem.setShaderTexture(0, this.getResource(entity, stack, this.js.modelHolder.texture.get(0)));
          TblModelBase outline = this.modelOutlines.computeIfAbsent(this.js.modelHolder, k -> HolderAccess.get(this.js.modelHolder).inflated(1.0F).create());
          // fiel: shader.start() + glDepthMask(false) no passe do outline, cor (outlineColor, alpha^4);
          // NOTA (1.21.1): outline.render(0.0625F) imediato vira BufferBuilder + drawWithShader
