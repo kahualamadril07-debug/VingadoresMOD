@@ -2,6 +2,9 @@ package com.fiskmods.fisktag.common.game.setup;
 
 import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.fisktag.common.configuration.FTTeam;
+import com.fiskmods.fisktag.common.game.CaptureState;
+import com.fiskmods.fisktag.common.game.ControlPoint;
+import com.fiskmods.fisktag.common.game.match.ServerFiskTagMatch;
 import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
 import com.google.common.collect.Lists;
 import java.util.Collection;
@@ -10,6 +13,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.ToIntBiFunction;
 import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
@@ -21,14 +25,18 @@ import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 
 /** Port fiel de ScoreTeam (1.7.10): ScorePlayerTeam vira PlayerTeam.
- *  NOTA (1.21.1): as estaticas KILLS/DEATHS/POINTS (FTScoreObjective/ServerFiskTagMatch) e
- *  getPointsControlled/getControlTime/getLivesLeft ficam adiadas com o engine de partida. */
+ *  F9h: estaticas KILLS/DEATHS/POINTS e getSize/getLivesLeft/getPointsControlled/getControlTime
+ *  religados fieis com o ServerFiskTagMatch. */
 public enum ScoreTeam {
    RED(ChatFormatting.RED),
    BLUE(ChatFormatting.BLUE);
 
    public final ChatFormatting formatting;
    public final String key = "fisktag_" + this.name();
+
+   public static final ToIntFunction<Player> KILLS = FTScoreObjective.KILLS::points;
+   public static final ToIntFunction<Player> DEATHS = FTScoreObjective.DEATHS::points;
+   public static final ToIntBiFunction<Player, ServerFiskTagMatch> POINTS = (t, u) -> u.getScore().get(t);
 
    ScoreTeam(ChatFormatting formatting) {
       this.formatting = formatting;
@@ -122,7 +130,21 @@ public enum ScoreTeam {
       return (int)this.getMembers2(world).count();
    }
 
-   // NOTA (1.21.1): getLivesLeft/getPointsControlled/getControlTime adiados com o engine de partida (ServerFiskTagMatch)
+   public int getSize(Level world, ServerFiskTagMatch match) {
+      return (int)this.getMembers2(world).count();
+   }
+
+   public int getLivesLeft(Level world, ServerFiskTagMatch match) {
+      return 10 - this.sum(world, DEATHS);
+   }
+
+   public int getPointsControlled(Level world, ServerFiskTagMatch match) {
+      return (int)match.controlPoints.stream().map(ControlPoint::getState).map(CaptureState::getCaptureTeam).filter(this::equals).count();
+   }
+
+   public int getControlTime(Level world, ServerFiskTagMatch match) {
+      return match.getControlTime(this);
+   }
 
    public ScoreTeam swap() {
       return this == RED ? BLUE : RED;

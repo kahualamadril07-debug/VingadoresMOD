@@ -1,8 +1,7 @@
 package com.fiskmods.fisktag.schematic;
 
 import com.fiskmods.fisktag.common.block.IMarkerBlock;
-import java.util.ArrayDeque;
-import java.util.Queue;
+import com.fiskmods.fisktag.common.event.CommonEventHandlerFT;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
@@ -11,13 +10,11 @@ import net.minecraft.world.level.block.Blocks;
 /**
  * Port fiel de ThrottledSchematicExecutor (fisktag 1.7.10): aplica o schematic em fatias por tick.
  *
- * <p>NOTA (1.21.1): no original a fila SCHEMATIC_WORKERS vive no CommonEventHandlerFT e e drenada
- * no tick do mundo (dimensao 0); o handler ainda nao existe no port (lote F9h), entao a fila fica
- * aqui como seam documentado e nada a drena ate la. O teste de luz do 1.7 (func_149750_m == 0)
+ * <p>F9h: a fila SCHEMATIC_WORKERS vive no CommonEventHandlerFT (fiel ao original) e é drenada
+ * no tick do mundo (dimensao 0) pelo handler. O teste de luz do 1.7 (func_149750_m == 0)
  * vira getLightEmission no BlockState moderno; metadata ignorada (molde SchematicAgent).</p>
  */
 public class ThrottledSchematicExecutor implements SchematicExecutor {
-   public static final Queue<ThrottledSchematicExecutor.Worker> SCHEMATIC_WORKERS = new ArrayDeque<>();
    private final Consumer<SchematicAgent> onFinished;
 
    private ThrottledSchematicExecutor(Consumer<SchematicAgent> onFinished) {
@@ -34,7 +31,7 @@ public class ThrottledSchematicExecutor implements SchematicExecutor {
 
    @Override
    public void execute(SchematicAgent agent, SchematicOperation op) {
-      SCHEMATIC_WORKERS.add(new ThrottledSchematicExecutor.Worker(agent, op));
+      CommonEventHandlerFT.SCHEMATIC_WORKERS.add(new ThrottledSchematicExecutor.Worker(agent, op));
    }
 
    public class Worker {

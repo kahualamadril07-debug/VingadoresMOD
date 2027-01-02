@@ -33,10 +33,11 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * 8 SetConfiguration, 10 ScoreEvent, 11 RoundStart, 18-20 FTSession.{Enable,SyncGame,StopGame},
  * 21-25 ControlPoint.{StartWatching,StopWatching,SyncBalance,SyncProgress,Capture} e os de escudo
  * (26 ShieldCreate, 27/28 ShieldBarrier.{Destroy,SyncHealth}, da F9d).
- * NOTA (1.21.1): pendentes com seus numeros: 0 ReloadChunks, 1 SyncBiomes, 2 SyncHealth,
- * 4 SyncMatchInfo, 6 SyncPlayerState, 9 DeathMessage, 12 LaserImpact, 13 ShuffleAlert,
- * 14 LoadoutOverride, 15 Bounty (CLIENT); 16 SelectClass (SERVER); 17 SelectWeapon (ambos);
- * 29 MessageFTScoreboard.View (SERVER); 30 MessageFTScoreboard.Sync (CLIENT) — lotes proprios.</p>
+ * F9h: registrados os demais discriminadores do ctor original — 0 ReloadChunks, 1 SyncBiomes,
+ * 2 SyncHealth, 4 SyncMatchInfo, 6 SyncPlayerState, 9 DeathMessage, 12 LaserImpact,
+ * 13 ShuffleAlert, 14 LoadoutOverride, 15 Bounty (CLIENT); 16 SelectClass (SERVER);
+ * 17 SelectWeapon (ambos os lados); 29 MessageFTScoreboard.View (SERVER);
+ * 30 MessageFTScoreboard.Sync (CLIENT).</p>
  */
 public class FTNetworkManager {
    public static final Wrapper wrapper = new Wrapper();
@@ -46,13 +47,26 @@ public class FTNetworkManager {
    private static final Map<Class<?>, Integer> DISCRIMINATORS = new HashMap<>();
 
    static {
-      // numeros do ctor original do FTNetworkManager (1.7.10); demais pendentes (ver NOTA da classe)
+      // numeros do ctor original do FTNetworkManager (1.7.10)
+      client(0, MessageReloadChunks.class, MessageReloadChunks::new);
+      client(1, MessageSyncBiomes.class, MessageSyncBiomes::new);
+      client(2, MessageSyncHealth.class, MessageSyncHealth::new);
       client(3, MessageOverlayMessage.class, MessageOverlayMessage::new);
+      client(4, MessageSyncMatchInfo.class, MessageSyncMatchInfo::new);
       client(5, MessageSyncEliminations.class, MessageSyncEliminations::new);
+      client(6, MessageSyncPlayerState.class, MessageSyncPlayerState::new);
       client(7, MessageSyncExperience.class, MessageSyncExperience::new);
       client(8, MessageSetConfiguration.class, MessageSetConfiguration::new);
+      client(9, MessageDeathMessage.class, MessageDeathMessage::new);
       client(10, MessageScoreEvent.class, MessageScoreEvent::new);
       client(11, MessageRoundStart.class, MessageRoundStart::new);
+      client(12, MessageLaserImpact.class, MessageLaserImpact::new);
+      client(13, MessageShuffleAlert.class, MessageShuffleAlert::new);
+      client(14, MessageLoadoutOverride.class, MessageLoadoutOverride::new);
+      client(15, MessageBounty.class, MessageBounty::new);
+      server(16, MessageSelectClass.class, MessageSelectClass::new);
+      client(17, MessageSelectWeapon.class, MessageSelectWeapon::new);
+      server(17, MessageSelectWeapon.class, MessageSelectWeapon::new);
       client(18, MessageFTSession.Enable.class, MessageFTSession.Enable::new);
       client(19, MessageFTSession.SyncGame.class, MessageFTSession.SyncGame::new);
       client(20, MessageFTSession.StopGame.class, MessageFTSession.StopGame::new);
@@ -64,6 +78,8 @@ public class FTNetworkManager {
       client(26, MessageShieldCreate.class, MessageShieldCreate::new);
       client(27, MessageShieldBarrier.Destroy.class, MessageShieldBarrier.Destroy::new);
       client(28, MessageShieldBarrier.SyncHealth.class, MessageShieldBarrier.SyncHealth::new);
+      server(29, MessageFTScoreboard.View.class, MessageFTScoreboard.View::new);
+      client(30, MessageFTScoreboard.Sync.class, MessageFTScoreboard.Sync::new);
    }
 
    private static void client(int discriminator, Class<?> type, Supplier<? extends AbstractMessage<?>> supplier) {
@@ -182,6 +198,12 @@ public class FTNetworkManager {
       public void sendToAll(Object message) {
          if (message instanceof AbstractMessage<?> msg) {
             PacketDistributor.sendToAllPlayers(new FtClientPacket(discriminatorOf(msg), toBytes(msg)));
+         }
+      }
+
+      public void sendToServer(Object message) {
+         if (message instanceof AbstractMessage<?> msg) {
+            PacketDistributor.sendToServer(new FtServerPacket(discriminatorOf(msg), toBytes(msg)));
          }
       }
 

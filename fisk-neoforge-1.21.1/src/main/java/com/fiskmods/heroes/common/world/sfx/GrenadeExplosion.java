@@ -38,6 +38,8 @@ public class GrenadeExplosion {
       Level world, Entity exploder, GrenadeExplosion.GrenadeInfo info, double x, double y, double z, float size, DamageProfile profile, boolean affectsUser
    ) {
       GrenadeExplodeEvent event = new GrenadeExplodeEvent(world, exploder, info.grenade, profile, affectsUser, size, x, y, z);
+      // fiel: o original postava o evento cancelável neste ponto (MinecraftForge.EVENT_BUS.post)
+      NeoForge.EVENT_BUS.post(event);
       if (!event.wasCanceled()) {
          x = event.x;
          y = event.y;

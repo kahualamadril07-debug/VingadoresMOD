@@ -16,8 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Port fiel de ImpactNormal (1.7.10).
- *  NOTA (1.21.1): o ramo ShieldBarrier (dano a barreira de escudo) adiado com o engine
- *  de partida — ShieldBarrier nao portado ainda. */
+ *  F9h: o ramo ShieldBarrier (dano a barreira de escudo) é religado fiel. */
 public class ImpactNormal implements Impact {
    public ImpactNormal() {
    }
@@ -55,7 +54,11 @@ public class ImpactNormal implements Impact {
       Vec3 direction,
       int sideHit
    ) {
-      // NOTA (1.21.1): dano a ShieldBarrier adiado com o engine de partida
+      if (weapon.damage > 0 && obj instanceof com.fiskmods.fisktag.common.game.ShieldBarrier) {
+         net.minecraft.world.entity.Entity shooter = projectile.ray.getShooter();
+         ((com.fiskmods.fisktag.common.game.ShieldBarrier)obj).damage(shooter, FTPlayerData.FTDamageType.WEAPON, weapon, weapon.calculateDamage(behavior));
+      }
+
       return true;
    }
 

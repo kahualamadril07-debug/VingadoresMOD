@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag;
 
 import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
+import com.fiskmods.fisktag.common.event.CommonEventHandlerFT;
 import com.fiskmods.fisktag.common.game.FTMap;
 import com.fiskmods.fisktag.common.game.SpawnTeam;
 import com.fiskmods.fisktag.common.game.match.FiskTagSession;
@@ -37,8 +38,8 @@ import net.minecraft.world.level.Level;
  *  setSession/update), envios MessageFTSession.Enable/MessageSetConfiguration,
  *  getMap/getRandomMap/getRandomGamemode, projectMap/removeMap e os blocos
  *  Maps/ProjectedMap/Session do NBT (Enabled/Configuration/MapCoords/PrevGameRules ja fieis).
- *  NOTA (1.21.1): markDirty (func_76185_a) omitido — o molde nao e SavedData; updateScoreboard
- *  (CommonEventHandlerFT, F9h) e o recalculo de tracking em setEnabled seguem adiados. */
+ *  NOTA (1.21.1): markDirty (func_76185_a) omitido — o molde nao e SavedData; o recalculo de
+ *  tracking em setEnabled segue adiado. F9h: updateScoreboard (CommonEventHandlerFT) religado. */
 public class FTMapData {
    public final Map<String, FTMap> maps = Collections.synchronizedMap(new HashMap<>());
    private String configKey;
@@ -197,7 +198,7 @@ public class FTMapData {
          }
 
          if (flag) {
-            // NOTA (1.21.1): CommonEventHandlerFT.updateScoreboard adiado com o engine de partida
+            CommonEventHandlerFT.updateScoreboard(this.world);
          }
       }
 

@@ -1,5 +1,7 @@
 package com.fiskmods.fisktag.common.weapon.projectile.impact;
 
+import com.fiskmods.fisktag.FTPlayerData;
+
 import com.fiskmods.fisktag.common.projectile.behavior.ProjectileBehaviorFT;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.weapon.ProjectileEntry;
@@ -17,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Port fiel de ImpactExplosion (1.7.10).
- *  NOTA (1.21.1): o ramo ShieldBarrier em handleOtherCollision adiado com o engine de partida. */
+ *  F9h: o ramo ShieldBarrier em handleOtherCollision é religado fiel. */
 public class ImpactExplosion implements Impact {
    private float radius = 5.0F;
    private boolean affectsUser;
@@ -52,7 +54,11 @@ public class ImpactExplosion implements Impact {
       Vec3 direction,
       int sideHit
    ) {
-      // NOTA (1.21.1): dano a ShieldBarrier adiado com o engine de partida
+      if (weapon.damage > 0 && obj instanceof com.fiskmods.fisktag.common.game.ShieldBarrier) {
+         net.minecraft.world.entity.Entity shooter = projectile.ray.getShooter();
+         ((com.fiskmods.fisktag.common.game.ShieldBarrier)obj).damage(shooter, FTPlayerData.FTDamageType.EXPLOSIVE_WEAPON, weapon, weapon.calculateDamage(behavior));
+      }
+
       this.handle(projectile, world, hitVec, weapon, behavior);
       return true;
    }

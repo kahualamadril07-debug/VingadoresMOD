@@ -24,10 +24,8 @@ import net.minecraft.world.level.Level;
 /**
  * Port fiel de FiskTagSession (fisktag 1.7.10): sessão de partida/torneio do mundo.
  *
- * <p>NOTA (1.21.1): a criação/leitura da partida de servidor (ServerFiskTagMatch.start/readFromNBT)
- * fica adiada para o lote do servidor (F9h) — startGame apenas limpa a referência e o bloco
- * "Match" do NBT é ignorado na leitura. markDirty (func_76185_a) não existe no molde do FTMapData
- * do port (WeakHashMap) e é omitido.</p>
+ * <p>F9h: startGame e o bloco "Match" do NBT religados com o ServerFiskTagMatch.
+ * markDirty (func_76185_a) não existe no molde do FTMapData do port (WeakHashMap) e é omitido.</p>
  */
 public class FiskTagSession {
    private Tournament tournament;
@@ -42,7 +40,9 @@ public class FiskTagSession {
          this.tournament = new Tournament(this, nbt.getCompound("Tournament"));
       }
 
-      // NOTA (1.21.1): bloco "Match" (ServerFiskTagMatch.readFromNBT) adiado com o lote do servidor (F9h)
+      if (nbt.contains("Match", Tag.TAG_COMPOUND)) {
+         this.match = ServerFiskTagMatch.readFromNBT(this, data, nbt.getCompound("Match"));
+      }
    }
 
    public CompoundTag writeToNBT(CompoundTag nbt) {
@@ -134,8 +134,7 @@ public class FiskTagSession {
          this.tournament.decrementRounds();
       }
 
-      // NOTA (1.21.1): ServerFiskTagMatch.start adiado com o lote do servidor (F9h) — ver javadoc da classe
-      this.setMatchInfo(null);
+      this.setMatchInfo(ServerFiskTagMatch.start(this, world, map, gamemode, time));
    }
 
    public void stopGame(Level world) {

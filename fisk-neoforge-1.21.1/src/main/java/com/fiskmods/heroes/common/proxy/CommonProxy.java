@@ -30,6 +30,8 @@ public abstract class CommonProxy {
       com.fiskmods.heroes.common.fabricator.FabricatorCriteria.register();
       // fiel: registerEventHandler(CommonEntityHandler)
       this.registerEventHandler(com.fiskmods.heroes.common.event.CommonEntityHandler.INSTANCE);
+      // fiel: registerEventHandler(CommonEventHandlerFT) do CommonProxyFT original (F9h)
+      this.registerEventHandler(com.fiskmods.fisktag.common.event.CommonEventHandlerFT.INSTANCE);
       // fiel: registerEventHandler(CommonSuitHandler)
       this.registerEventHandler(com.fiskmods.heroes.common.event.hero.CommonSuitHandler.INSTANCE);
       // fiel: registerEventHandler(TickrateHandler)

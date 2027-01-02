@@ -1,6 +1,22 @@
 package com.fiskmods.fisktag;
 
+import com.fiskmods.fisktag.common.configuration.FTClass;
 import com.fiskmods.fisktag.common.configuration.FTClassData;
+import com.fiskmods.fisktag.common.game.experience.ScoreboardExperience;
+import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
+import com.fiskmods.fisktag.common.game.match.FiskTagSession;
+import com.fiskmods.fisktag.common.game.match.ServerFiskTagMatch;
+import com.fiskmods.fisktag.common.game.mode.Gamemode;
+import com.fiskmods.fisktag.common.game.setup.ScoreEvent;
+import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
+import com.fiskmods.fisktag.common.network.FTNetworkManager;
+import com.fiskmods.fisktag.common.network.MessageBounty;
+import com.fiskmods.fisktag.common.network.MessageDeathMessage;
+import com.fiskmods.fisktag.common.network.MessageFTScoreboard;
+import com.fiskmods.fisktag.common.network.MessageSelectWeapon;
+import com.fiskmods.fisktag.common.network.MessageSyncExperience;
+import com.fiskmods.fisktag.common.network.MessageSyncHealth;
+import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.game.experience.Experience;
 import com.fiskmods.fisktag.common.game.experience.ExperienceImpl;
 import com.fiskmods.fisktag.common.hero.modifier.FTModifiers;
@@ -9,6 +25,7 @@ import com.fiskmods.heroes.common.entity.attribute.ArmorAttribute;
 import com.fiskmods.heroes.common.entity.attribute.AttributeWrapper;
 import com.fiskmods.heroes.common.entity.attribute.SHAttributes;
 import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.HeroIteration;
 import com.fiskmods.heroes.common.hero.HeroTracker;
 import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.hero.power.PowerProperty;
@@ -19,6 +36,7 @@ import com.fiskmods.heroes.util.SHHelper;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -26,18 +44,22 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.world.level.Level;
 
 /** Port fiel de FTPlayerData (fisktag 1.7.10): dados fisktag do jogador (arma/classe/escudo/vida FT).
  *  NOTA (1.21.1): dados por jogador em mapa estatico (molde SHPlayerData) em vez do
  *  IExtendedEntityProperties 1.7; o tipo da arma e o FiskTagWeapon real do lote F9a.
- *  ADIADOS com NOTA (lote engine de partida — FiskTagSession/FTNetworkManager ausentes):
- *  updateMatch, createWeapon/getSuitClass/getSuit (FTClass/FiskTagConfig), bloco de morte
- *  da sessao em damage() (sem sessao o original retorna antes — semantica preservada),
- *  reset de scoreboard/stat em updateHealthAndArmor, envios de rede em
- *  setState/setBountyTarget/setViewingScoreboard (campos fiéis), ScoreboardExperience
- *  (servidor usa ExperienceImpl) e o campo lastTeam (ScoreTeam). */
+ *  F9h: updateMatch/createWeapon/getSuitClass/getSuit, bloco de morte em damage(),
+ *  reset de scoreboard/stat em updateHealthAndArmor, envios de rede (SyncHealth/Bounty/View/
+ *  SelectWeapon) e ScoreboardExperience/lastTeam religados fiéis com o engine de partida.
+ *  NOTA (1.21.1): o func_70084_c(atacante, vitima) do bloco de morte e a penalidade de
+ *  criteria/stat de friendly-fire do 1.7 ficam adiados (sem equivalente confirmado nas fontes). */
 public class FTPlayerData implements FiskTagHealthProvider {
    public static final String IDENTIFIER = "FiskTagPlayer";
    public final RegistryReference<com.fiskmods.fisktag.common.weapon.FiskTagWeapon> weapon =
@@ -45,7 +67,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
    public final FTClassData classData = new FTClassData();
    private FTPlayerData.PlayerState state = FTPlayerData.PlayerState.INACTIVE;
    private FTPlayerData.PlayerState nextState;
-   // NOTA (1.21.1): campo lastTeam (ScoreTeam) adiado com o engine de partida
+   public ScoreTeam lastTeam;
    public int ammoUsed;
    public int shieldCooldown;
    public int maxShieldCooldown;
@@ -87,9 +109,33 @@ public class FTPlayerData implements FiskTagHealthProvider {
       }
 
       if (!this.player.level().isClientSide()) {
-         // NOTA (1.21.1): bloco de arma permitida (FTClass/FTConfig) e sessao/gameplay adiados com o engine de partida
+         FTClass clazz = this.getSuitClass();
+         if (this.weapon.get() != null && !clazz.isWeaponAllowed(this.weapon.get())) {
+            String key = clazz.getFirstAllowedWeapon(this.player.level()).map(FiskTagWeapon::getName).orElse(null);
+            this.weapon.set(key);
+            FTNetworkManager.wrapper.sendTo(new MessageSelectWeapon(key), (ServerPlayer)this.player);
+         }
+
          this.updateHealthAndArmor();
-         this.setState(FTPlayerData.PlayerState.INACTIVE);
+         FTMapData data = FTMapData.get(this.player.level());
+         FiskTagSession session;
+         if ((session = data.getActiveSession()) == null) {
+            this.setState(FTPlayerData.PlayerState.INACTIVE);
+         } else {
+            this.updateMatch(data, session);
+            if (!this.viewingScoreboard) {
+               this.viewScoreboardTimer = 0;
+            } else if (session.getScoreboard() != null && --this.viewScoreboardTimer < 0) {
+               FTNetworkManager.wrapper.sendTo(new MessageFTScoreboard.Sync(session.getScoreboard()), (ServerPlayer)this.player);
+               this.viewScoreboardTimer = 20;
+            }
+
+            ((ScoreboardExperience)this.experience).update();
+            if (this.experience.isDirty()) {
+               FTNetworkManager.wrapper.sendToDimension(new MessageSyncExperience(this.player, this.experience), this.player.level().dimension());
+               this.experience.markDirty(false);
+            }
+         }
       }
    }
 
@@ -122,12 +168,21 @@ public class FTPlayerData implements FiskTagHealthProvider {
 
          if (this.health > 0) {
             if (this.maxHealth != prevMaxHealth || this.health != this.prevHealth || this.maxArmor != prevMaxArmor || this.armor != this.prevArmor) {
-               // NOTA (1.21.1): envio de MessageSyncHealth (rede FT) adiado com o engine de partida
+               FTNetworkManager.wrapper.sendTo(new MessageSyncHealth(this.maxHealth, this.health, this.maxArmor, this.armor), (ServerPlayer)this.player);
             }
          } else {
             this.health = this.maxHealth = 0;
             this.player.setHealth(0.0F);
-            // NOTA (1.21.1): reset dos scores e stat de morte (scoreboard da sessao) adiado com o engine de partida
+
+            // fiel: zera os scores do jogador nos objetivos dummy (sessao) e incrementa o stat de morte
+            // NOTA (1.21.1): StatList.field_75960_y mapeado como Stats.DEATHS (presumido)
+            for (Objective objective : this.player.level().getScoreboard().getObjectives()) {
+               if (objective.getCriteria() == ObjectiveCriteria.DUMMY) {
+                  this.player.level().getScoreboard().getOrCreatePlayerScore(ScoreHolder.forNameOnly(this.player.getName().getString()), objective).set(0);
+               }
+            }
+
+            this.player.awardStat(Stats.DEATHS, 1);
          }
 
          this.prevHealth = this.health;
@@ -135,6 +190,31 @@ public class FTPlayerData implements FiskTagHealthProvider {
       } else {
          this.health = -1;
          this.armor = -1;
+      }
+   }
+
+   private void updateMatch(FTMapData data, FiskTagSession session) {
+      FiskTagMatch match = session.getMatch();
+      if (match == null) {
+         this.setState(FTPlayerData.PlayerState.INACTIVE);
+      } else if (this.state == FTPlayerData.PlayerState.SPECTATING) {
+         // fiel: bounds do mapa deslocados ao mapCoords com o topo estendido a 256
+         net.minecraft.world.phys.AABB bounds = match.getMap().getBounds().move(data.mapCoords.getX(), data.mapCoords.getY(), data.mapCoords.getZ());
+         net.minecraft.world.phys.AABB aabb = new net.minecraft.world.phys.AABB(bounds.minX, bounds.minY, bounds.minZ, bounds.maxX, 256.0, bounds.maxZ);
+         if (!aabb.intersects(this.player.getBoundingBox())) {
+            session.respawn(this.player, FiskTagMatch.MatchState.UNKNOWN);
+         }
+      } else if (this.state == FTPlayerData.PlayerState.PLAYING) {
+         if (match.getGamemode().isTeamBased() && ScoreTeam.get(this.player) == null) {
+            session.respawn(this.player, FiskTagMatch.MatchState.UNKNOWN);
+         } else {
+            match.getGamemode().onUpdatePlayer((ServerFiskTagMatch)match, this.player, this);
+         }
+      }
+
+      if (this.nextState != null) {
+         this.setState(this.nextState);
+         this.nextState = null;
       }
    }
 
@@ -164,8 +244,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
          this.player = (Player) entity;
       }
 
-      // NOTA (1.21.1): servidor usava ScoreboardExperience (scoreboard da sessao) — adiado com o engine de partida
-      this.experience = new ExperienceImpl();
+      this.experience = world.isClientSide() ? new ExperienceImpl() : new ScoreboardExperience(entity);
    }
 
    public void scrub() {
@@ -175,7 +254,7 @@ public class FTPlayerData implements FiskTagHealthProvider {
    public void copy(FTPlayerData other) {
       this.weapon.copy(other.weapon);
       this.classData.copyFrom(other.classData);
-      // NOTA (1.21.1): lastTeam (ScoreTeam) adiado com o engine de partida
+      this.lastTeam = other.lastTeam;
       this.randomSeed = other.randomSeed;
       this.nextState = other.state;
       this.shieldCooldown = other.shieldCooldown;
@@ -239,8 +318,48 @@ public class FTPlayerData implements FiskTagHealthProvider {
             return;
          }
 
-         // NOTA (1.21.1): morte na sessao (gamemode/score/reward) adiado com o engine de partida;
-         // sem sessao o original tambem retorna neste ponto
+         FiskTagSession session = FTMapData.get(this.player.level()).getActiveSession();
+         FiskTagMatch match;
+         if (session == null || (match = session.getMatch()) == null) {
+            return;
+         }
+
+         Gamemode gamemode = match.getGamemode();
+         this.player.closeContainer();
+         if (attacker instanceof LivingEntity) {
+            LivingEntity living = (LivingEntity)attacker;
+            if (living != this.player && !living.isOnSameTeam(this.player)) {
+               // NOTA (1.21.1): living.func_70084_c(this.player, this.player.func_71037_bA()) do 1.7 sem
+               // equivalente confirmado nas fontes do repo — o bonus ao matador fica adiado
+               if (!match.controlPoints.isEmpty()) {
+                  match.controlPoints.stream().filter(t -> t.contains(this.player)).findFirst().ifPresent(t -> {
+                     ScoreEvent scoreEvent = ScoreTeam.get(living) == t.getState().getCaptureTeam() ? ScoreEvent.DEFENSIVE : ScoreEvent.OFFENSIVE;
+                     scoreEvent.add(living, 20);
+                  });
+               }
+
+               if (damageType == FTPlayerData.FTDamageType.MELEE) {
+                  ScoreEvent.ScoreReason.MELEE.get(gamemode).add(living, 20);
+               }
+
+               gamemode.getKillScoreReason(session, match, this.player, living, damageType, weapon).get(gamemode).add(living, 30);
+               if (damageType.isWeapon() && living instanceof Player) {
+                  FTPlayerData data = getData((Player)living);
+                  if (data.health > 0) {
+                     data.heal();
+                  }
+               }
+            } else {
+               // NOTA (1.21.1): penalidade de objectives/stat de friendly-fire do 1.7 (criteria
+               // field_96640_e/field_96639_d e StatList.field_75932_A) sem equivalente confirmado
+               ScoreEvent.ScoreReason.FRIENDLY_FIRE.get(gamemode).add(living, 30);
+            }
+
+            gamemode.onPlayerDeath(session, match, this.player, living, damageType, weapon);
+            FTNetworkManager.wrapper.sendToDimension(new MessageDeathMessage(living, this.player, damageType, weapon), this.player.level().dimension());
+         } else {
+            gamemode.onPlayerDeath(session, match, this.player, null, damageType, weapon);
+         }
       }
    }
 
@@ -303,7 +422,10 @@ public class FTPlayerData implements FiskTagHealthProvider {
 
    public void setState(FTPlayerData.PlayerState state) {
       if (this.state != state) {
-         // NOTA (1.21.1): envio de MessageSyncPlayerState (rede FT) adiado com o engine de partida
+         if (!this.player.level().isClientSide()) {
+            FTNetworkManager.wrapper.sendToDimension(new com.fiskmods.fisktag.common.network.MessageSyncPlayerState(this.player, state), this.player.level().dimension());
+         }
+
          this.state = state;
       }
    }
@@ -326,7 +448,9 @@ public class FTPlayerData implements FiskTagHealthProvider {
 
    public void setBountyTarget(String bountyTarget) {
       if (this.bountyTarget != bountyTarget) {
-         // NOTA (1.21.1): envio de MessageBounty (rede FT) adiado com o engine de partida
+         if (!this.player.level().isClientSide()) {
+            FTNetworkManager.wrapper.sendTo(new MessageBounty(this.player, bountyTarget), (ServerPlayer)this.player);
+         }
          this.bountyTarget = bountyTarget;
       }
    }
@@ -337,7 +461,9 @@ public class FTPlayerData implements FiskTagHealthProvider {
 
    public void setViewingScoreboard(boolean viewing) {
       if (this.viewingScoreboard != viewing) {
-         // NOTA (1.21.1): envio de MessageFTScoreboard.View (rede FT) adiado com o engine de partida
+         if (this.player.level().isClientSide()) {
+            FTNetworkManager.wrapper.sendToServer(new MessageFTScoreboard.View(viewing));
+         }
          this.viewingScoreboard = viewing;
       }
    }
@@ -410,5 +536,20 @@ public class FTPlayerData implements FiskTagHealthProvider {
       }
    }
 
-   // NOTA (1.21.1): createWeapon/getSuitClass/getSuit (FTClass/FiskTagConfig) e updateMatch adiados com o lote de configuracao/sessao
+   public ItemStack createWeapon() {
+      return this.weapon
+         .optional()
+         .map(Optional::of)
+         .orElseGet(() -> this.getSuitClass().getFirstAllowedWeapon(this.player.level()))
+         .map(FiskTagWeapon::create)
+         .orElse(null);
+   }
+
+   public FTClass getSuitClass() {
+      return FTMapData.get(this.player.level()).config().map(t -> t.getClass(this.classData.index())).orElse(FTClass.UNKNOWN);
+   }
+
+   public HeroIteration getSuit(ScoreTeam team) {
+      return this.getSuitClass().getSuit(team, this.classData.altIndex());
+   }
 }
