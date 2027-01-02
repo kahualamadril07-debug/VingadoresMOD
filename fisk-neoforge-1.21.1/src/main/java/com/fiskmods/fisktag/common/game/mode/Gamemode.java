@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.game.mode;
 
 import com.fiskmods.fisktag.common.configuration.FiskTagConfig;
+import com.fiskmods.fisktag.common.game.setup.ScoreEvent;
 import com.fiskmods.fisktag.common.game.setup.WinCondition;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,6 +65,21 @@ public class Gamemode {
 
    public int getCaptureTime(FiskTagConfig config) {
       return config.captureTicks.controller;
+   }
+
+   public ScoreEvent getScoreEvent(ScoreEvent.ScoreReason reason) {
+      switch (reason) {
+         case KILL:
+            return ScoreEvent.KILL;
+         case MELEE:
+            return ScoreEvent.MELEE_KILL;
+         case FRIENDLY_FIRE:
+            return ScoreEvent.FRIENDLY_FIRE;
+         case VICTORY:
+            return ScoreEvent.VICTORY;
+         default:
+            return null;
+      }
    }
 
    public static Gamemode get(int index) {

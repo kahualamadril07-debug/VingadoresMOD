@@ -1,16 +1,21 @@
 package com.fiskmods.fisktag.common.network;
 
+import com.fiskmods.fisktag.FTPlayerData;
 import com.fiskmods.fisktag.common.game.ShieldBarrier;
+import com.fiskmods.fisktag.common.game.match.FiskTagSession;
+import com.fiskmods.fisktag.common.hero.modifier.FTModifiers;
+import com.fiskmods.heroes.FiskHeroes;
+import com.fiskmods.heroes.common.hero.Hero;
+import com.fiskmods.heroes.common.hero.HeroTracker;
+import com.fiskmods.heroes.common.hero.power.ModifierEntry;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 /** Port fiel de MessageShieldCreate (fisktag 1.7.10).
- *  NOTA (1.21.1): o receive() original adiciona a barreira a partida
- *  (FiskTagSession/getMatch — engine de partida ainda nao portada, lote proprio) e
- *  dispara o cooldown de escudo de quem criou; ate la o corpo fica adiado com NOTA
- *  (o wire format ja esta fiel). Equivalente moderno no recebimento futuro:
- *  Minecraft.getInstance().player.closeContainer() (func_71038_i). */
+ *  F9g: receive() religado fiel — adiciona a barreira a partida, dispara o
+ *  cooldown de escudo de quem criou e fecha o container (func_71038_i). */
 public class MessageShieldCreate extends AbstractMessage<MessageShieldCreate> {
    private ShieldBarrier shield;
    private int id;
@@ -35,6 +40,18 @@ public class MessageShieldCreate extends AbstractMessage<MessageShieldCreate> {
 
    @Override
    public void receive() {
-      // NOTA (1.21.1): match.shields.add(shield) + FTPlayerData.triggerShieldCooldown adiados com a engine de partida
+      FiskTagSession.get(this.getWorld()).map(FiskTagSession::getMatch).ifPresent(t -> {
+         Player player = FiskHeroes.proxy.getPlayer();
+         t.shields.add(this.shield);
+         if (player.getId() == this.id) {
+            Hero hero = HeroTracker.get(player);
+            ModifierEntry e;
+            if (hero != null && (e = hero.getEnabledModifier(player, FTModifiers.SHIELD)) != null) {
+               FTPlayerData.getData(player).triggerShieldCooldown(e);
+            }
+
+            player.closeContainer();
+         }
+      });
    }
 }

@@ -241,6 +241,7 @@ public class FiskHeroes {
          proxy.preInit();
          proxy.init();
          proxy.postInit();
+         com.fiskmods.fisktag.common.interaction.FTInteractions.register(); // fiel: FTInteractions.register() do CommonProxyFT.init() original
          LOGGER.info("Fisk's Superheroes {} — registros fieis carregados (blocos, itens, pocoes, config).", VERSION);
       });
    }

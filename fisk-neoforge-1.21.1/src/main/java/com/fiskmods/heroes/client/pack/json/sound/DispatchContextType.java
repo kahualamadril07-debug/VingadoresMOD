@@ -5,11 +5,11 @@ import java.util.function.Function;
 import net.minecraft.world.level.Level;
 
 // fiel: DispatchContextType original (1.7.10) integral — tipos de contexto de som com factory de leitura
-// NOTA (1.21.1): CONTROL_POINT (fisktag) adiado — a classe ControlPoint nao existe no port (F7); entry preservada com factory null como NONE.
+// F9g: CONTROL_POINT ligado a factories fiéis de ControlPoint (fisktag), que passa a existir no port neste lote.
 public enum DispatchContextType {
    NONE(null),
    ENTITY(EntityContext::fromBytes),
-   CONTROL_POINT(null);
+   CONTROL_POINT(com.fiskmods.fisktag.common.game.ControlPoint::fromBytes);
 
    private final Function<ByteBuf, Function<Level, ?>> func;
 

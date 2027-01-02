@@ -1,6 +1,7 @@
 package com.fiskmods.fisktag.common.configuration;
 
 import com.fiskmods.fisktag.FTMapData;
+import com.fiskmods.fisktag.common.game.FTMap;
 import com.fiskmods.fisktag.common.game.setup.ScoreTeam;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeaponRegistry;
@@ -25,13 +26,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
 /** Port fiel de FiskTagConfig (1.7.10).
- *  NOTA (1.21.1): getMapWeight/isImported/getMaps(FTMapData) adiados com o engine de
- *  partida/schematics (FTMap e o campo maps do FTMapData nao portados ainda). */
+ *  F9g: getMapWeight/isImported/getMaps(FTMapData) religados fieis (FTMap e o campo maps
+ *  do FTMapData portados neste lote). */
 public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
    private final SoundDispatcher dispatcher;
    private final EnumMap<ScoreTeam, FTTeam> teams = new EnumMap<>(ScoreTeam.class);
@@ -110,6 +113,28 @@ public class FiskTagConfig implements IDispatchTarget<FiskTagConfig> {
 
    public ImmutableMap<String, FiskTagConfig.MapRepository> getMaps() {
       return this.maps;
+   }
+
+   public int getMapWeight(FTMap map) {
+      return this.maps.values().stream().filter(t -> t.globalId.equals(map.identifier)).mapToInt(t -> t.weight).findFirst().orElse(1);
+   }
+
+   public boolean isImported(FTMapData data) {
+      synchronized (data.maps) {
+         return this.maps.values().stream().map(t -> t.globalId).allMatch(data.maps::containsKey);
+      }
+   }
+
+   public List<FTMap> getMaps(FTMapData data) {
+      synchronized (data.maps) {
+         return this.maps.values().stream().map(t -> data.maps.get(t.globalId)).collect(Collectors.toList());
+      }
+   }
+
+   public List<FTMap> getMaps(FTMapData data, Predicate<FTMap> pred) {
+      synchronized (data.maps) {
+         return this.maps.values().stream().map(t -> data.maps.get(t.globalId)).filter(pred).collect(Collectors.toList());
+      }
    }
 
    public FTTeam getTeam(ScoreTeam team) {

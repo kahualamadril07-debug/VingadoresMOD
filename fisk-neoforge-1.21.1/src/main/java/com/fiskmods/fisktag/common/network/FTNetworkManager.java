@@ -14,6 +14,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -27,16 +28,15 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * estrutura do SHNetworkManager do port (payloads genericos fisktag:main_client/main_server
  * com discriminador + bytes do AbstractMessage; sem a classe FiskNetworkWrapper do 1.7).
  *
- * <p>NOTA (1.21.1): registrados por ora apenas os discriminadores das mensagens de escudo
- * (26/27/28, numeros originais preservados). As demais 28 mensagens do original entram com
- * seus numeros quando as classes forem portadas, na ordem do ctor original:
- * 0 ReloadChunks, 1 SyncBiomes, 2 SyncHealth, 3 OverlayMessage, 4 SyncMatchInfo,
- * 5 SyncEliminations, 6 SyncPlayerState, 7 SyncExperience, 8 SetConfiguration,
- * 9 DeathMessage, 10 ScoreEvent, 11 RoundStart, 12 LaserImpact, 13 ShuffleAlert,
+ * <p>F9g: registrados os discriminadores das mensagens portadas neste lote (numeros originais
+ * preservados, ordem do ctor original): 3 OverlayMessage, 5 SyncEliminations, 7 SyncExperience,
+ * 8 SetConfiguration, 10 ScoreEvent, 11 RoundStart, 18-20 FTSession.{Enable,SyncGame,StopGame},
+ * 21-25 ControlPoint.{StartWatching,StopWatching,SyncBalance,SyncProgress,Capture} e os de escudo
+ * (26 ShieldCreate, 27/28 ShieldBarrier.{Destroy,SyncHealth}, da F9d).
+ * NOTA (1.21.1): pendentes com seus numeros: 0 ReloadChunks, 1 SyncBiomes, 2 SyncHealth,
+ * 4 SyncMatchInfo, 6 SyncPlayerState, 9 DeathMessage, 12 LaserImpact, 13 ShuffleAlert,
  * 14 LoadoutOverride, 15 Bounty (CLIENT); 16 SelectClass (SERVER); 17 SelectWeapon (ambos);
- * 18 FTSession.Enable, 19 FTSession.SyncGame, 20 FTSession.StopGame, 21 ControlPoint.StartWatching,
- * 22 ControlPoint.StopWatching, 23 ControlPoint.SyncBalance, 24 ControlPoint.SyncProgress,
- * 25 ControlPoint.Capture (CLIENT); 29 FTScoreboard.View (SERVER); 30 FTScoreboard.Sync (CLIENT).</p>
+ * 29 MessageFTScoreboard.View (SERVER); 30 MessageFTScoreboard.Sync (CLIENT) — lotes proprios.</p>
  */
 public class FTNetworkManager {
    public static final Wrapper wrapper = new Wrapper();
@@ -47,6 +47,20 @@ public class FTNetworkManager {
 
    static {
       // numeros do ctor original do FTNetworkManager (1.7.10); demais pendentes (ver NOTA da classe)
+      client(3, MessageOverlayMessage.class, MessageOverlayMessage::new);
+      client(5, MessageSyncEliminations.class, MessageSyncEliminations::new);
+      client(7, MessageSyncExperience.class, MessageSyncExperience::new);
+      client(8, MessageSetConfiguration.class, MessageSetConfiguration::new);
+      client(10, MessageScoreEvent.class, MessageScoreEvent::new);
+      client(11, MessageRoundStart.class, MessageRoundStart::new);
+      client(18, MessageFTSession.Enable.class, MessageFTSession.Enable::new);
+      client(19, MessageFTSession.SyncGame.class, MessageFTSession.SyncGame::new);
+      client(20, MessageFTSession.StopGame.class, MessageFTSession.StopGame::new);
+      client(21, MessageControlPoint.StartWatching.class, MessageControlPoint.StartWatching::new);
+      client(22, MessageControlPoint.StopWatching.class, MessageControlPoint.StopWatching::new);
+      client(23, MessageControlPoint.SyncBalance.class, MessageControlPoint.SyncBalance::new);
+      client(24, MessageControlPoint.SyncProgress.class, MessageControlPoint.SyncProgress::new);
+      client(25, MessageControlPoint.Capture.class, MessageControlPoint.Capture::new);
       client(26, MessageShieldCreate.class, MessageShieldCreate::new);
       client(27, MessageShieldBarrier.Destroy.class, MessageShieldBarrier.Destroy::new);
       client(28, MessageShieldBarrier.SyncHealth.class, MessageShieldBarrier.SyncHealth::new);
@@ -159,6 +173,18 @@ public class FTNetworkManager {
    }
 
    public static class Wrapper {
+      public void sendTo(Object message, ServerPlayer player) {
+         if (message instanceof AbstractMessage<?> msg) {
+            PacketDistributor.sendToPlayer(player, new FtClientPacket(discriminatorOf(msg), toBytes(msg)));
+         }
+      }
+
+      public void sendToAll(Object message) {
+         if (message instanceof AbstractMessage<?> msg) {
+            PacketDistributor.sendToAllPlayers(new FtClientPacket(discriminatorOf(msg), toBytes(msg)));
+         }
+      }
+
       public void sendToDimension(Object message, ResourceKey<Level> dimension) {
          if (message instanceof AbstractMessage<?> msg) {
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();

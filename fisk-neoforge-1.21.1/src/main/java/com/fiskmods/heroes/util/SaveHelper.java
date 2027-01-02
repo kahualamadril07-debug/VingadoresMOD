@@ -375,6 +375,43 @@ public class SaveHelper {
       return new String(abyte, java.nio.charset.StandardCharsets.UTF_8);
    }
 
+   // fiel: ByteBufUtils.writeVarInt/readVarInt do Forge 1.7.10 (mesmo algoritmo e limites)
+   public static void writeVarInt(ByteBuf buf, int varInt, int maxSize) {
+      int position = 0;
+
+      while ((varInt & -128) != 0 && position < maxSize) {
+         buf.writeByte(varInt & 127 | 128);
+         varInt >>>= 7;
+         position++;
+      }
+
+      if (position < maxSize) {
+         buf.writeByte(varInt);
+      }
+   }
+
+   public static int readVarInt(ByteBuf buf, int maxSize) {
+      int varInt = 0;
+      int position = 0;
+
+      while (true) {
+         byte currentByte = buf.readByte();
+         varInt |= (currentByte & 127) << position;
+
+         if ((currentByte & 128) != 128) {
+            break;
+         }
+
+         position += 7;
+
+         if (position >= maxSize * 7) {
+            throw new RuntimeException("VarInt too big");
+         }
+      }
+
+      return varInt;
+   }
+
    public static void writeItemStack(ByteBuf buf, ItemStack stack) {
       CompoundTag tag = (CompoundTag)writeToNBT(stack);
       byte[] abyte = tag.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);

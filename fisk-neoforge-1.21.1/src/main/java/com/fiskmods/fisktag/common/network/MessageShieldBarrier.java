@@ -1,14 +1,13 @@
 package com.fiskmods.fisktag.common.network;
 
 import com.fiskmods.fisktag.common.game.ShieldBarrier;
+import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.heroes.common.network.AbstractMessage;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.world.level.Level;
 
 /** Port fiel de MessageShieldBarrier (fisktag 1.7.10).
- *  NOTA (1.21.1): o receive() original resolve a barreira via FiskTagSession/getMatch
- *  (engine de partida ainda nao portada — lote proprio); ate la o despacho fica adiado
- *  com NOTA e os efeitos (destroy/updateHealth) ja estao fiéis nas subclasses. */
+ *  F9g: receive() religado via FiskTagSession/getMatch/getShield (engine portada neste lote). */
 public abstract class MessageShieldBarrier<T extends MessageShieldBarrier<T>> extends AbstractMessage<T> {
    private int index;
 
@@ -29,7 +28,11 @@ public abstract class MessageShieldBarrier<T extends MessageShieldBarrier<T>> ex
 
    @Override
    public void receive() {
-      // NOTA (1.21.1): FiskTagSession.get(world).getMatch().getShield(index) adiado com a engine de partida
+      Level world = this.getWorld();
+      FiskTagSession.get(world)
+         .map(FiskTagSession::getMatch)
+         .map(t -> t.getShield(this.index))
+         .ifPresent(t -> this.receive(world, t));
    }
 
    public abstract void receive(Level var1, ShieldBarrier var2);

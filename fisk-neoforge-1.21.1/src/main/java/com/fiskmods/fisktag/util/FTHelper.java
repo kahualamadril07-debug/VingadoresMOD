@@ -2,6 +2,9 @@ package com.fiskmods.fisktag.util;
 
 import com.fiskmods.fisktag.FTMapData;
 import com.fiskmods.fisktag.FTPlayerData;
+import com.fiskmods.fisktag.common.game.FTMap;
+import com.fiskmods.fisktag.common.game.match.FiskTagMatch;
+import com.fiskmods.fisktag.common.game.match.FiskTagSession;
 import com.fiskmods.fisktag.common.item.ItemFTWeapon;
 import com.fiskmods.fisktag.common.weapon.FiskTagWeapon;
 import com.fiskmods.heroes.FiskHeroesCore;
@@ -30,22 +33,20 @@ import net.minecraft.world.level.Level;
  *  NOTA (1.21.1): sem o engine de partida (FiskTagSession/FTMap/schematics), os métodos
  *  de sessão reproduzem fielmente o comportamento sem sessão (mapa null, partida
  *  inexistente) e ficam marcados; o tipo da arma em damageEntity e o FiskTagWeapon real do lote F9a.
- *  - getMap/importMap/setPlayerOnMap: adiados (FTMap/FTConfigManager ausentes);
- *  - isGameInProgress/isTournamentInProgress: false (sem FiskTagSession);
- *  - stopGame/stopTournament: no-op (sem sessão para parar);
+ *  - importMap: adiado (FTConfigManager, lote proprio);
+ *  - F9g: getMap/setPlayerOnMap/isGameInProgress/isTournamentInProgress/stopGame/stopTournament
+ *    religados fieis via FiskTagSession (engine portada neste lote);
  *  - prepareRespawn: updateHeldItem (1.7) sem equivalente (inventário moderno sincroniza slots). */
 public class FTHelper {
    public FTHelper() {
    }
 
-   // NOTA (1.21.1): mapa da sessao (FiskTagSession/FiskTagMatch) adiado com o engine de partida — sem sessao, null como no original
-   public static Object getMap(Level world) {
-      return null;
+   public static FTMap getMap(Level world) {
+      return FiskTagSession.get(world).map(FiskTagSession::getMatch).map(FiskTagMatch::getMap).orElse(null);
    }
 
-   // NOTA (1.21.1): mapas por id (FTMapData.maps/FTMap) adiados com o engine de partida
-   public static Object getMap(Level world, String id) {
-      return null;
+   public static FTMap getMap(Level world, String id) {
+      return FTMapData.get(world).maps.get(id);
    }
 
    // NOTA (1.21.1): importacao de mapas (FTMap/FTConfigManager) adiada com o engine de partida — false como no original sem arquivo
@@ -77,8 +78,7 @@ public class FTHelper {
    }
 
    public static boolean isGameInProgress(Level world) {
-      // NOTA (1.21.1): FiskTagSession ausente (engine de partida adiado) — sem sessao, false como no original
-      return false;
+      return FiskTagSession.get(world).map(FiskTagSession::getMatch).isPresent();
    }
 
    public static boolean isPlaying(Player player) {
@@ -86,16 +86,15 @@ public class FTHelper {
    }
 
    public static boolean isTournamentInProgress(Level world) {
-      // NOTA (1.21.1): FiskTagSession ausente (engine de partida adiado) — sem sessao, false como no original
-      return false;
+      return FiskTagSession.get(world).map(FiskTagSession::getTournament).isPresent();
    }
 
    public static void stopGame(Level world) {
-      // NOTA (1.21.1): sem FiskTagSession, nada a parar (engine de partida adiado)
+      FiskTagSession.get(world).ifPresent(t -> t.stopGame(world));
    }
 
    public static void stopTournament(Level world) {
-      // NOTA (1.21.1): sem FiskTagSession, nada a parar (engine de partida adiado)
+      FiskTagSession.get(world).ifPresent(t -> t.stopTournament(world));
    }
 
    public static void setPlayerPos(Player player, BlockPos coords) {
@@ -108,7 +107,10 @@ public class FTHelper {
       setPlayerPos(player, player.level().getSharedSpawnPos());
    }
 
-   // NOTA (1.21.1): setPlayerOnMap (FTMap.getRoofHeight) adiado com o engine de partida/schematics
+   public static void setPlayerOnMap(Player player, FTMap map) {
+      BlockPos coords = FTMapData.get(player.level()).mapCoords.above(map.getRoofHeight());
+      setPlayerPos(player, coords);
+   }
 
    public static void prepareRespawn(Player player) {
       for (int i = 1; i <= 4; i++) {
