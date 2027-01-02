@@ -9,4 +9,9 @@ public class WebHelper {
    public static NoCertificateException failCertificateCheck() {
       return new NoCertificateException("Could not establish secure connection (certificate validation failed)");
    }
+
+   /** fiel: isURL original — prefixos http://, https:// ou www. */
+   public static boolean isURL(String path) {
+      return path.startsWith("http://") || path.startsWith("https://") || path.startsWith("www.");
+   }
 }

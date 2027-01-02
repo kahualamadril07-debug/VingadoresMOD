@@ -30,6 +30,8 @@ import com.fiskmods.heroes.client.render.tile.RenderPizzaOven;
 import com.fiskmods.heroes.client.render.tile.RenderSuitDatabase;
 import com.fiskmods.heroes.client.render.tile.RenderSuitFabricator;
 import com.fiskmods.heroes.client.render.tile.RenderTreadmill;
+import com.fiskmods.heroes.common.book.widget.WidgetType;
+import com.fiskmods.heroes.common.recipe.ManualRecipeVialArrow;
 import com.fiskmods.heroes.common.entity.SHEntities;
 import com.fiskmods.heroes.common.registry.RegistryBuilder;
 import com.fiskmods.heroes.common.tileentity.TileEntityBulletPress;
@@ -80,7 +82,7 @@ import net.minecraft.world.phys.Vec3;
  * Entram aqui apenas o que compila e roda no 1.21.1; o restante tem lote próprio:
  * - registros de keybind, ClientInputHandler, ClientEventHandler e do GuiOverlay:
  *   já no construtor de FiskHeroes (registro por evento no 1.21.1);
- * - Book/PageParserSH, WidgetType/ManualRecipeVialArrow, HeroEffects,
+ * - Book/PageParserSH (GUI do livro), HeroEffects,
  *   AngelicaCompat, handler Battlegear e JSHeroesResources — lotes
  *   book/effects(JS)/render/packs (TextureGetter/HeroEffectManager já
  *   registrados no preInit, como no original);
@@ -148,8 +150,9 @@ public class ClientProxy extends CommonProxy {
       ArrowRendererManager.register(); // fiel: ClientProxy original (preInit)
       TextureGetter.registerFunctions(); // fiel: preInit original
       HeroEffectManager.register(); // fiel: preInit original
+      WidgetType.registerManualRecipe(ManualRecipeVialArrow.INSTANCE); // fiel: preInit original (PageParserSH adiado com a GUI do livro)
       // NOTA (lotes book/effects/render/compat): demais registros do preInit original
-      // (Book/PageParserSH, WidgetType, HeroEffects, AngelicaCompat, Battlegear,
+      // (Book/PageParserSH com a GUI do livro, HeroEffects, AngelicaCompat, Battlegear,
       // JSHeroesResources) entram com suas classes (ver javadoc da classe).
    }
 
