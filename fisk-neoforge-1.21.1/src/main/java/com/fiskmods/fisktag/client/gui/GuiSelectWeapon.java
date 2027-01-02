@@ -263,7 +263,7 @@ public class GuiSelectWeapon extends Screen {
                if (desc != null) {
                   Rectangle b = this.hovered.bounds;
                   // NOTA (1.21.1): renderTooltip moderno nao aceita String crua — linhas viram Component.literal
-                  this.renderTooltip(graphics,
+                  graphics.renderTooltip(this.font,
                      Arrays.stream(desc.split("\\\\n")).map(s -> Component.literal(s).getVisualOrderText()).toList(),
                      b.x + b.width * 3 / 4,
                      b.y + b.height / 3

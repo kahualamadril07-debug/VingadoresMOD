@@ -69,7 +69,7 @@ public enum EliminationTagRenderer {
          FiskTagMatch match = FiskTagSession.get(world).map(FiskTagSession::getMatch).orElse(null);
          if (match != null && match.getGamemode() == Gamemode.RESURGENCE) {
             Optional<FiskTagConfig> config = FTMapData.get(world).config();
-            List<EliminationTagRenderer.PlayerEntry> list = EliminationTagRenderer.PlayerEntry.list((net.minecraft.client.ClientLevel)world, match);
+            List<EliminationTagRenderer.PlayerEntry> list = EliminationTagRenderer.PlayerEntry.list((net.minecraft.client.multiplayer.ClientLevel)world, match);
             if (!list.isEmpty()) {
                int maxRed = list.stream().filter(t -> ScoreTeam.RED.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
                int maxBlue = list.stream().filter(t -> ScoreTeam.BLUE.isMember(t.entity)).mapToInt(t -> t.eliminations.size()).max().orElse(0);
@@ -234,7 +234,7 @@ public enum EliminationTagRenderer {
          this.eliminations = eliminations;
       }
 
-      public static List<EliminationTagRenderer.PlayerEntry> list(net.minecraft.client.ClientLevel world, FiskTagMatch match) {
+      public static List<EliminationTagRenderer.PlayerEntry> list(net.minecraft.client.multiplayer.ClientLevel world, FiskTagMatch match) {
          List<EliminationTagRenderer.PlayerEntry> list = new ArrayList<>();
 
          for (Entity entity : world.entitiesForRendering()) {
