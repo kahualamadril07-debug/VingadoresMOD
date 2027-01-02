@@ -78,20 +78,20 @@ public enum RenderItemFTWeapon {
          scope = Mth.sin(scope * (float)Math.PI / 2.0F);
       }
 
-      compensateHalf(pose);
+      BuiltinItemRenderer.compensateHalf(pose);
       if (weapon.holdingPose == HoldingPose.DOUBLE) {
          pose.translate(0.6F + aiming * (-0.05F - scope * 1.525F), 0.2F + aiming * (0.1F - scope * 0.2F), -0.5F + aiming * (0.1F - scope * 0.6925F));
-         rotateDeg(pose, -10.0F + aiming * (5.0F + scope * 6.0F), 1.0F, 0.0F, 0.0F);
-         rotateDeg(pose, 200.0F + aiming * (5.0F - scope * 10.0F), 0.0F, 0.0F, 1.0F);
-         rotateDeg(pose, 50.0F + aiming * (50.0F - scope * 5.0F), 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, -10.0F + aiming * (5.0F + scope * 6.0F), 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 200.0F + aiming * (5.0F - scope * 10.0F), 0.0F, 0.0F, 1.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 50.0F + aiming * (50.0F - scope * 5.0F), 0.0F, 1.0F, 0.0F);
          pose.translate(0.0F, scope * 0.2F, -scope * 1.2F);
       } else {
          pose.translate(m * (0.8F - aiming * 0.1F - scope * 0.05F), 0.3F + aiming * 0.2F + scope * 0.15F, 0.1F - aiming * 0.5F - scope * 0.537F);
-         rotateDeg(pose, m * 190.0F, 0.0F, 0.0F, 1.0F);
-         rotateDeg(pose, m * (110.0F - aiming * 15.0F + scope * 0.5F), 0.0F, 1.0F, 0.0F);
-         rotateDeg(pose, -10.0F - aiming * 5.0F, 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, m * 190.0F, 0.0F, 0.0F, 1.0F);
+         BuiltinItemRenderer.rotateDeg(pose, m * (110.0F - aiming * 15.0F + scope * 0.5F), 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, -10.0F - aiming * 5.0F, 1.0F, 0.0F, 0.0F);
          if (scope > 0.0F) {
-            rotateDeg(pose, m * -scope * 1.5F, 0.0F, 0.0F, 1.0F);
+            BuiltinItemRenderer.rotateDeg(pose, m * -scope * 1.5F, 0.0F, 0.0F, 1.0F);
          }
       }
 
@@ -103,7 +103,7 @@ public enum RenderItemFTWeapon {
    private void renderEquipped(PoseStack pose, MultiBufferSource buffers, int light, int overlay, LivingEntity entity, ItemStack stack, FiskTagWeapon weapon, WeaponRenderer renderer, float m, boolean mirrored) {
       float aiming = FiskMath.curve(Vars.AIMING_TIMER.interpolate(entity));
       float scale = 1.2F;
-      compensateHalf(pose);
+      BuiltinItemRenderer.compensateHalf(pose);
       if (weapon.holdingPose == HoldingPose.DOUBLE) {
          // fiel: field_70125_A/field_70127_C = rotationPitch/prevRotationPitch -> getXRot/xRotO
          float f = aiming * SHRenderHelper.interpolate(entity.getXRot(), entity.xRotO) / 90.0F;
@@ -114,13 +114,13 @@ public enum RenderItemFTWeapon {
          }
 
          pose.translate(0.35F, 0.2F, flag ? -0.25F : -0.2F);
-         rotateDeg(pose, flag ? 12.0F : 40.0F * (1.0F - aiming), 0.0F, 1.0F, 0.0F);
-         rotateDeg(pose, 15.0F, 0.0F, 0.0F, 1.0F);
-         rotateDeg(pose, flag ? -190.0F : -195.0F - aiming * 15.0F + Math.max(f - 0.4F, 0.0F) * 60.0F, 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, flag ? 12.0F : 40.0F * (1.0F - aiming), 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 15.0F, 0.0F, 0.0F, 1.0F);
+         BuiltinItemRenderer.rotateDeg(pose, flag ? -190.0F : -195.0F - aiming * 15.0F + Math.max(f - 0.4F, 0.0F) * 60.0F, 1.0F, 0.0F, 0.0F);
       } else {
-         rotateDeg(pose, m * 195.0F, 0.0F, 0.0F, 1.0F);
-         rotateDeg(pose, m * 168.0F, 0.0F, 1.0F, 0.0F);
-         rotateDeg(pose, 15.0F - (mirrored ? 10.0F * aiming : 0.0F), 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, m * 195.0F, 0.0F, 0.0F, 1.0F);
+         BuiltinItemRenderer.rotateDeg(pose, m * 168.0F, 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 15.0F - (mirrored ? 10.0F * aiming : 0.0F), 1.0F, 0.0F, 0.0F);
          pose.translate(m * 0.43F, 0.0F, 0.05F);
       }
 
@@ -131,16 +131,16 @@ public enum RenderItemFTWeapon {
 
    // fiel: INVENTORY do original (guiSetup + transforms literais, molde RenderItemChronosRifle)
    private void renderInventory(PoseStack pose, MultiBufferSource buffers, int light, int overlay, LivingEntity entity, ItemStack stack, FiskTagWeapon weapon, WeaponRenderer renderer) {
-      guiSetup(pose);
+      BuiltinItemRenderer.guiSetup(pose);
       float scale = 0.9F;
       if (weapon.holdingPose == HoldingPose.DOUBLE) {
          pose.translate(-0.1F, -0.5F, -0.5F);
-         rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
-         rotateDeg(pose, 90.0F, 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 90.0F, 0.0F, 1.0F, 0.0F);
          pose.scale(scale, scale, scale);
       } else if (weapon.holdingPose == HoldingPose.DUAL) {
          pose.translate(-0.15F, -0.35F, -0.1F);
-         rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
          pose.scale(scale, -scale, -scale);
          pose.pushPose();
          renderer.render(entity, stack, weapon, "INVENTORY", 0.0F, 0.0F, true, pose, buffers, light, overlay);
@@ -148,7 +148,7 @@ public enum RenderItemFTWeapon {
          pose.translate(-0.7F / scale, 0.0F, 0.0F);
       } else {
          pose.translate(-0.15F, -0.45F, -0.5F);
-         rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, -90.0F, 0.0F, 1.0F, 0.0F);
          pose.scale(scale, -scale, -scale);
       }
 
@@ -157,10 +157,10 @@ public enum RenderItemFTWeapon {
 
    // fiel: ENTITY do original
    private void renderEntity(PoseStack pose, MultiBufferSource buffers, int light, int overlay, LivingEntity entity, ItemStack stack, FiskTagWeapon weapon, WeaponRenderer renderer) {
-      compensateHalf(pose);
+      BuiltinItemRenderer.compensateHalf(pose);
       if (weapon.holdingPose == HoldingPose.DOUBLE) {
          pose.translate(0.0F, -0.05F, -0.5F);
-         rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
+         BuiltinItemRenderer.rotateDeg(pose, 180.0F, 1.0F, 0.0F, 0.0F);
       } else if (weapon.holdingPose == HoldingPose.DUAL) {
          pose.translate(0.2F, 0.0F, -0.2F);
          pose.scale(1.0F, -1.0F, -1.0F);
