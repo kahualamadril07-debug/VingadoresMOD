@@ -100,19 +100,19 @@ public class ItemFTWeapon
                   float headX = Math.min(Math.abs(rotationPitch) / (180.0F / (float)Math.PI), 0.6F);
                   float headY = Math.abs(rotationYaw) / (180.0F / (float)Math.PI);
                   float deg = Math.abs(headY) / (float)(Math.PI / 2);
-                  aiming = FiskMath.curve(aiming);
-                  model.rightArm.y += aiming * 1.0F;
-                  model.rightArm.xRot += aiming * (0.1F + headX);
-                  model.rightArm.yRot += aiming * (0.4F + headY - headX * 0.25F);
+                  float curved = FiskMath.curve(aiming);
+                  model.rightArm.y += curved * 1.0F;
+                  model.rightArm.xRot += curved * (0.1F + headX);
+                  model.rightArm.yRot += curved * (0.4F + headY - headX * 0.25F);
                   model.rightArm.x = model.rightArm.x
-                     + aiming * (1.5F + Math.min(headY * 4.0F, 0.0F) * (1.0F - deg) - deg * 2.0F);
-                  model.leftArm.y = model.leftArm.y - aiming * (1.5F + Math.max(headY, -0.5F));
-                  model.leftArm.x = model.leftArm.x - aiming * (0.5F + Math.max(headY, -0.5F));
-                  model.leftArm.z = 2.0F + aiming;
-                  model.leftArm.xRot = model.leftArm.xRot - aiming * (0.5F - headX * 1.3F + Math.min(headX + 1.0F, 0.0F));
+                     + curved * (1.5F + Math.min(headY * 4.0F, 0.0F) * (1.0F - deg) - deg * 2.0F);
+                  model.leftArm.y = model.leftArm.y - curved * (1.5F + Math.max(headY, -0.5F));
+                  model.leftArm.x = model.leftArm.x - curved * (0.5F + Math.max(headY, -0.5F));
+                  model.leftArm.z = 2.0F + curved;
+                  model.leftArm.xRot = model.leftArm.xRot - curved * (0.5F - headX * 1.3F + Math.min(headX + 1.0F, 0.0F));
                   model.leftArm.yRot = model.leftArm.yRot
-                     + aiming * (0.4F + Math.min(headY, 0.5F) * 1.25F - headX * 0.25F + 0.4F * Math.min(headX, 0.0F));
-                  model.leftArm.zRot = model.leftArm.zRot + aiming * (0.2F + Math.max(headX, 0.0F) + Math.min(headX, 0.0F) * 0.7F);
+                     + curved * (0.4F + Math.min(headY, 0.5F) * 1.25F - headX * 0.25F + 0.4F * Math.min(headX, 0.0F));
+                  model.leftArm.zRot = model.leftArm.zRot + curved * (0.2F + Math.max(headX, 0.0F) + Math.min(headX, 0.0F) * 0.7F);
                }
             }
 
