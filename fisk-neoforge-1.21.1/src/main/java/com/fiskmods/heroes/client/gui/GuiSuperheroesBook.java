@@ -39,7 +39,10 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.fiskmods.heroes.client.keybinds.SHKeyBinds;
+import java.lang.reflect.Field;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -887,7 +890,23 @@ public class GuiSuperheroesBook extends Screen {
       text = text.replace("\\n", "\n");
       text = text.replaceAll("&([a-f0-9rklmnor])", "§$1");
       if (text.contains("<") && text.contains(">")) {
-         for (KeyMapping keyBind : KeyMapping.ALL) {
+         // NOTA (1.21.1): sem API publica de enumeracao (KeyMapping.ALL e privado) — universo do
+         // original (gameSettings.keyBinds) = campos KeyMapping publicos de Options (via reflexao)
+         // + as 7 teclas do mod. Nomes de teclas de poder (key.aim etc.) nunca tiveram KeyMapping
+         // proprio nem no 1.7 (so mapas id->slot em JSHero.addKeyBind): ficam literais, como no original.
+         java.util.List<KeyMapping> binds = new java.util.ArrayList<KeyMapping>(java.util.List.of(SHKeyBinds.KEY_MAPPINGS));
+
+         for (Field f : Options.class.getFields()) {
+            if (KeyMapping.class.isAssignableFrom(f.getType())) {
+               try {
+                  binds.add((KeyMapping)f.get(this.minecraft.options));
+               } catch (IllegalAccessException e) {
+                  // inalcancavel: campos publicos
+               }
+            }
+         }
+
+         for (KeyMapping keyBind : binds) {
             String s = String.format("<%s>", keyBind.getName());
             if (text.contains(s)) {
                text = text.replace(s, keyBind.getKey().getDisplayName().getString());
@@ -1182,7 +1201,7 @@ public class GuiSuperheroesBook extends Screen {
                      style = switch (format) {
                         case BOLD -> style.withBold(true);
                         case ITALIC -> style.withItalic(true);
-                        case UNDERLINED -> style.withUnderlined(true);
+                        case UNDERLINE -> style.withUnderlined(true);
                         case STRIKETHROUGH -> style.withStrikethrough(true);
                         case OBFUSCATED -> style.withObfuscated(true);
                         default -> style;
